@@ -128,6 +128,21 @@
       color: var(--accent);
     }
 
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0.6; }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .anim-pop { animation: popIn 0.22s ease-out; }
+    .anim-shake { animation: shakeX 0.32s ease-in-out; }
+
     .best-pill {
       font-family: "JetBrains Mono", monospace;
       font-size: 12px;
@@ -1080,12 +1095,14 @@
         correctCount += 1;
         const gained = 100 + (combo - 1) * 20;
         score += gained;
-        fb.className = "feedback show ok";
+        fb.className = "feedback show ok anim-pop";
         fbHead.textContent = `정답! +${gained}점${combo >= 2 ? ` (${combo}연속 콤보!)` : ""}`;
         playTone(true);
         speakText("정답입니다!");
       } else {
         combo = 0;
+        const board = document.querySelector(".signboard");
+        if (board) { board.classList.remove("anim-shake"); void board.offsetWidth; board.classList.add("anim-shake"); }
         if (mode === "time") {
           timeLeft = Math.max(0, timeLeft - 3);
           fb.className = "feedback show bad";

@@ -124,6 +124,21 @@
       color: var(--blue);
     }
 
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0.6; }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .anim-pop { animation: popIn 0.22s ease-out; }
+    .anim-shake { animation: shakeX 0.32s ease-in-out; }
+
     .best-pill {
       font-family: "JetBrains Mono", monospace;
       font-size: 12px;
@@ -694,6 +709,21 @@
     const getBest = () => Number(localStorage.getItem(bestKey()) || "0");
     const setBest = (v) => localStorage.setItem(bestKey(), String(v));
 
+    function playTone(ok) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const ctx = new AC();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = ok ? "triangle" : "sawtooth";
+        o.frequency.value = ok ? 660 : 200;
+        g.gain.value = 0.05;
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.11);
+      } catch (_) {}
+    }
+
     function speakText(text) {
       if (!ttsEnabled) return;
       try {
@@ -843,11 +873,14 @@
         correctCount += 1;
         const pts = 100 + (combo - 1) * 20;
         score += pts;
-        fb.className = "feedback show ok";
+        fb.className = "feedback show ok anim-pop";
         head.textContent = `정답! +${pts}점${combo >= 2 ? ` (${combo}연속 콤보!)` : ""}`;
+        playTone(true);
         speakText("정답입니다!");
       } else {
         combo = 0;
+        const board = document.querySelector(".bit-board");
+        if (board) { board.classList.remove("anim-shake"); void board.offsetWidth; board.classList.add("anim-shake"); }
         if (mode === "time") {
           timeLeft = Math.max(0, timeLeft - 3);
           fb.className = "feedback show bad";
@@ -857,6 +890,7 @@
           fb.className = "feedback show bad";
           head.textContent = "아쉬워요!";
         }
+        playTone(false);
         speakText("아쉬워요!");
       }
 
