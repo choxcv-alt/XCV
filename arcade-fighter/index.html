@@ -727,7 +727,7 @@
       this.dpr = dpr; this.w = cw; this.h = ch;
       var aspect = cw / ch;
       var vw = W_VIEW;
-      if (aspect > W_VIEW / H_VIEW) vw = clamp(H_VIEW * aspect, W_VIEW, 1200);
+      if (aspect > W_VIEW / H_VIEW) vw = clamp(H_VIEW * aspect, W_VIEW, 1120);
       else if (aspect < 1.5) vw = clamp(H_VIEW * aspect * 0.92, 600, W_VIEW);
       this.vw = vw;
       var scale = Math.min(cw / vw, ch / H_VIEW);
@@ -2411,13 +2411,13 @@
     /* floor */
     var floor = mkCanvas(WORLD_W, 74), fl = floor.getContext('2d');
     var fgr = fl.createLinearGradient(0, 0, 0, 74);
-    fgr.addColorStop(0, '#22304c');
-    fgr.addColorStop(.14, '#131c30');
-    fgr.addColorStop(.55, '#0a1120');
-    fgr.addColorStop(1, '#06080f');
+    fgr.addColorStop(0, '#3a4d75');
+    fgr.addColorStop(.12, '#22304c');
+    fgr.addColorStop(.42, '#141d33');
+    fgr.addColorStop(1, '#0a0e1a');
     fl.fillStyle = fgr; fl.fillRect(0, 0, WORLD_W, 74);
     /* perspective tiles */
-    fl.strokeStyle = 'rgba(120,170,255,0.10)'; fl.lineWidth = 1;
+    fl.strokeStyle = 'rgba(140,190,255,0.16)'; fl.lineWidth = 1;
     for (var gx = -200; gx <= WORLD_W + 200; gx += 80) {
       fl.beginPath();
       fl.moveTo(WORLD_W / 2 + (gx - WORLD_W / 2) * .28, 0);
@@ -2430,17 +2430,18 @@
     /* center emblem */
     fl.save();
     fl.translate(WORLD_W / 2, 30);
-    fl.strokeStyle = 'rgba(90,200,255,0.20)'; fl.lineWidth = 1.6;
+    fl.strokeStyle = 'rgba(110,215,255,0.34)'; fl.lineWidth = 1.8;
     for (var ri = 0; ri < 3; ri++) {
       fl.beginPath(); fl.ellipse(0, 0, 130 - ri * 34, 30 - ri * 8, 0, 0, TAU); fl.stroke();
     }
     fl.restore();
     /* platform edge highlight */
     var eg = fl.createLinearGradient(0, 0, WORLD_W, 0);
-    eg.addColorStop(0, 'rgba(90,200,255,0.05)');
-    eg.addColorStop(.5, 'rgba(150,225,255,0.55)');
-    eg.addColorStop(1, 'rgba(255,90,150,0.05)');
-    fl.fillStyle = eg; fl.fillRect(0, 0, WORLD_W, 2.2);
+    eg.addColorStop(0, 'rgba(90,200,255,0.18)');
+    eg.addColorStop(.32, 'rgba(160,230,255,0.85)');
+    eg.addColorStop(.68, 'rgba(160,230,255,0.85)');
+    eg.addColorStop(1, 'rgba(255,90,150,0.3)');
+    fl.fillStyle = eg; fl.fillRect(0, 0, WORLD_W, 2.6);
 
     return { sky: sky, far: far, mid: mid, crowd: crowd, floor: floor, signs: signs };
   };
@@ -3279,7 +3280,7 @@
     g.save();
     g.globalCompositeOperation = 'lighter';
     var pg = g.createLinearGradient(0, GROUND - 2, 0, GROUND + 12);
-    pg.addColorStop(0, 'rgba(150,225,255,' + (.4 + .16 * Math.sin(t * 3)) + ')');
+    pg.addColorStop(0, 'rgba(170,235,255,' + (.55 + .18 * Math.sin(t * 3)) + ')');
     pg.addColorStop(1, 'rgba(90,180,255,0)');
     g.fillStyle = pg; g.fillRect(0, GROUND - 2, WORLD_W, 14);
     for (var p = 0; p < 3; p++) {
@@ -3468,7 +3469,7 @@
   }
 
   function drawHP(g, f, side, accent, s, vw) {
-    var w = 372 * s, h = 21, y = 24;
+    var w = 372 * s, h = 21, y = 30;
     var x = side === 0 ? 20 : vw - 20 - w;
     var ratio = clamp(f.hp / f.maxHp, 0, 1);
     var ghost = clamp((f.hpGhost == null ? f.hp : f.hpGhost) / f.maxHp, 0, 1);
@@ -3493,7 +3494,7 @@
   }
 
   function drawMeter(g, f, side, accent, s, vw) {
-    var w = 268 * s, h = 13, y = 514;
+    var w = 268 * s, h = 13, y = 512;
     var x = side === 0 ? 26 : vw - 26 - w;
     var ratio = clamp(f.meter / 100, 0, 1);
     var full = ratio >= 1;
