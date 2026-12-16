@@ -1325,8 +1325,13 @@ function tallyNomination() {
   const top = entries.filter(e => e[1] === max).map(e => e[0]);
   G.nom = { counts, top, max };
   if (!max) { sysChat('지목이 모이지 않았다. 아무도 재판대에 서지 않는다.'); G.phase = 'day'; G.stage = 'nomResult'; save(); render(); return; }
-  if (top.length > 1) { sysChat(`표가 갈렸다 (${top.map(id => byId(id).name).join(', ')}). 오늘의 처형은 무효다.`); G.phase = 'day'; G.stage = 'nomResult'; save(); render(); return; }
-  const target = byId(top[0]);
+  let chosen = top[0];
+  if (top.length > 1) {
+    chosen = pick(top);
+    G.nom.tie = true;
+    sysChat(`표가 갈렸다 (${top.map(id => byId(id).name).join(', ')}). 규정에 따라 그중 한 명이 재판대에 선다.`);
+  }
+  const target = byId(chosen);
   target.nominatedCount = (target.nominatedCount || 0) + 1;
   if (target.role === 'politician') {
     G.phase = 'day'; G.stage = 'politician';
@@ -1424,7 +1429,7 @@ function tallyVerdict() {
     if (v === 'yes') yes += voteWeight(p);
     else if (v === 'no') no += voteWeight(p);
   });
-  G.verdict = { yes, no, executed: yes > no };
+  G.verdict = { yes, no, tie: yes === no, executed: yes >= no && (yes + no) > 0 };
   if (yes > no) {
     const p = byId(G.defense.pid);
     p.alive = false; p.death = { round: G.round, type: 'vote' };
@@ -2306,7 +2311,7 @@ function nomResultScreen() {
   <div class="panel">
     <div class="h-sec"><span class="n">!</span> 표 집계</div>
     ${voteSummary()}
-    <p class="muted small-gap">${G.nom && G.nom.max ? '표가 갈려 아무도 재판대에 서지 않았습니다.' : '아무도 지목하지 않았습니다.'} 밤이 다시 시작됩니다.</p>
+    <p class="muted small-gap">아무도 지목하지 않았습니다. 밤이 다시 시작됩니다.</p>
   </div>
   <div class="stack" style="margin-bottom:14px"><button class="btn pri" data-act="continue">🌑 정전으로</button></div>`;
 }
@@ -2406,7 +2411,7 @@ function executeScreen() {
         <div class="em-r" style="color:${role.color}">${role.icon} ${esc(role.name)}</div>
         <div class="em-t">${esc(p.cast.tag)} · ${p.isBot ? '🤖' : '👤'}</div></div>
     </div>
-    <p class="muted small-gap">찬성 ${G.verdict.yes} · 반대 ${G.verdict.no}</p>
+    <p class="muted small-gap">찬성 ${G.verdict.yes} · 반대 ${G.verdict.no}${G.verdict.tie ? ' — 표가 갈려 규정대로 집행되었습니다' : ''}</p>
   </div>
   <div class="stack" style="margin-bottom:14px"><button class="btn pri" data-act="continue">계속 ▶</button></div>`;
 }
