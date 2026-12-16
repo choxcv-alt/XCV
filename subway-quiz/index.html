@@ -550,6 +550,7 @@
         <h1>지하철 노선 맞추기</h1>
       </div>
       <div class="header-right">
+        <button class="icon-toggle" id="pronToggle" title="영어·한자 대신 한글 발음으로 보기">한글발음</button>
         <button class="icon-toggle" id="ttsToggle" title="문제 음성 읽기">🔊 읽기</button>
         <div class="best-pill" id="bestPill">BEST 0</div>
       </div>
@@ -598,6 +599,10 @@
             <button class="mic-btn" id="micBtn" type="button">🎙️ 말로 답하기</button>
             <button class="mic-btn" id="voiceLangBtn" type="button">🌐 한국어</button>
             <span class="voice-status" id="voiceStatus"></span>
+          </div>
+          <div class="voice-row" style="width:100%; max-width:360px;">
+            <input id="textInput" type="text" placeholder="✍️ 글로 입력 (예: 2호선 4호선, 야마노테, 센트럴)" style="flex:1; min-width:0; border:1px solid var(--border); background:var(--surface-muted); color:var(--text); border-radius:999px; padding:8px 14px; font-size:12.5px; outline:none;" />
+            <button class="mic-btn" id="textSubmitBtn" type="button">입력</button>
           </div>
 
           <div class="selected-preview" id="selectedPreview"></div>
@@ -734,14 +739,14 @@
       london: {
         label: "런던",
         lines: {
-          "Central": { name: "Central", color: "#E32017", aliases: ["센트럴", "central"] },
-          "Piccadilly": { name: "Piccadilly", color: "#003688", aliases: ["피카딜리", "piccadilly"] },
-          "Jubilee": { name: "Jubilee", color: "#A0A5A9", aliases: ["주빌리", "jubilee"] },
-          "Victoria": { name: "Victoria", color: "#0098D4", aliases: ["빅토리아", "victoria"] },
-          "Northern": { name: "Northern", color: "#111111", aliases: ["노던", "northern"] },
-          "Bakerloo": { name: "Bakerloo", color: "#B36305", aliases: ["베이컬루", "bakerloo"] },
-          "Circle": { name: "Circle", color: "#FFD300", aliases: ["서클", "circle"] },
-          "District": { name: "District", color: "#00782A", aliases: ["디스트릭트", "district"] }
+          "Central": { name: "Central", koName: "센트럴", color: "#E32017", aliases: ["센트럴", "central"] },
+          "Piccadilly": { name: "Piccadilly", koName: "피카딜리", color: "#003688", aliases: ["피카딜리", "piccadilly"] },
+          "Jubilee": { name: "Jubilee", koName: "주빌리", color: "#A0A5A9", aliases: ["주빌리", "jubilee"] },
+          "Victoria": { name: "Victoria", koName: "빅토리아", color: "#0098D4", aliases: ["빅토리아", "victoria"] },
+          "Northern": { name: "Northern", koName: "노던", color: "#111111", aliases: ["노던", "northern"] },
+          "Bakerloo": { name: "Bakerloo", koName: "베이컬루", color: "#B36305", aliases: ["베이컬루", "bakerloo"] },
+          "Circle": { name: "Circle", koName: "서클", color: "#FFD300", aliases: ["서클", "circle"] },
+          "District": { name: "District", koName: "디스트릭트", color: "#00782A", aliases: ["디스트릭트", "district"] }
         },
         corePool: ["Central", "Piccadilly", "Jubilee", "Victoria", "Northern", "Bakerloo", "Circle", "District"],
         masterPool: ["Central", "Piccadilly", "Jubilee", "Victoria", "Northern", "Bakerloo", "Circle", "District"],
@@ -803,6 +808,7 @@
     let qNumber = 0;
     let locked = false;
     let ttsEnabled = false;
+    let pronMode = false;
     let recognition = null;
     let voiceLang = "ko-KR";
     const VOICE_LANG_CYCLE = [
@@ -894,7 +900,8 @@
         btn.className = "line-btn";
         btn.style.setProperty("--line-color", info.color);
         btn.dataset.line = id;
-        btn.innerHTML = `<span class="dot" style="background:${info.color}"></span><span>${info.name}</span>`;
+        const label = pronMode && info.koName ? info.koName : info.name;
+        btn.innerHTML = `<span class="dot" style="background:${info.color}"></span><span>${label}</span>`;
         btn.addEventListener("click", () => toggleLine(id, btn));
         grid.appendChild(btn);
       });
@@ -976,14 +983,7 @@
       const pack = getPack();
       document.getElementById("qMeta").textContent =
         `${qNumber}번째 역 · ${pack.label}${mode === "time" ? " · ⏱️ 타임어택" : ""}`;
-      document.getElementById("stationName").textContent = current.name;
-      const subEl = document.getElementById("stationSub");
-      if (current.sub) {
-        subEl.textContent = current.sub;
-        subEl.classList.remove("hidden");
-      } else {
-        subEl.classList.add("hidden");
-      }
+      renderStationDisplay();
       document.getElementById("selectedPreview").innerHTML = "";
       document.getElementById("feedbackBox").className = "feedback";
       document.getElementById("voiceStatus").textContent = "";
@@ -1197,6 +1197,82 @@
         micBtn.textContent = "🎙️ 말로 답하기";
       }
     }
+
+    function renderStationDisplay() {
+      if (!current) return;
+      const nameEl = document.getElementById("stationName");
+      const subEl = document.getElementById("stationSub");
+      if (pronMode) {
+        if (city === "tokyo") {
+          nameEl.textContent = current.name.replace(/\s*\([^\x00-\x7F]+\)/g, "").trim();
+          subEl.classList.add("hidden");
+        } else if (city === "london" || city === "nyc") {
+          nameEl.textContent = current.sub || current.name;
+          subEl.classList.add("hidden");
+        } else {
+          nameEl.textContent = current.name;
+          subEl.classList.add("hidden");
+        }
+      } else {
+        nameEl.textContent = current.name;
+        if (current.sub) {
+          subEl.textContent = current.sub;
+          subEl.classList.remove("hidden");
+        } else {
+          subEl.classList.add("hidden");
+        }
+      }
+    }
+
+    function submitTypedAnswer() {
+      if (locked) return;
+      const input = document.getElementById("textInput");
+      const raw = (input.value || "").trim();
+      if (!raw) return;
+      const norm = raw.toLowerCase().replace(/\s+/g, "");
+      const pack = getPack();
+      const pool = getPool();
+      let matched = 0;
+      pool.forEach((id) => {
+        const aliases = pack.lines[id].aliases || [pack.lines[id].name.toLowerCase()];
+        if (aliases.some((a) => norm.includes(a.toLowerCase().replace(/\s+/g, "")))) {
+          selected.add(id);
+          const btn = document.querySelector(`.line-btn[data-line="${id}"]`);
+          if (btn) btn.classList.add("selected");
+          matched += 1;
+        }
+      });
+      renderSelectedPreview();
+      document.getElementById("submitBtn").disabled = selected.size === 0;
+      if (matched > 0) {
+        input.value = "";
+        checkAnswer();
+      } else {
+        document.getElementById("voiceStatus").textContent = `"${raw}" — 노선을 못 찾았어요`;
+      }
+    }
+
+    document.getElementById("pronToggle").addEventListener("click", (e) => {
+      pronMode = !pronMode;
+      e.currentTarget.classList.toggle("on", pronMode);
+      e.currentTarget.textContent = pronMode ? "한글발음 ON" : "한글발음";
+      renderGrid();
+      getPool().forEach((id) => {
+        if (selected.has(id)) {
+          const btn = document.querySelector(`.line-btn[data-line="${id}"]`);
+          if (btn) btn.classList.add("selected");
+        }
+      });
+      renderStationDisplay();
+    });
+
+    document.getElementById("textSubmitBtn").addEventListener("click", submitTypedAnswer);
+    document.getElementById("textInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitTypedAnswer();
+      }
+    });
 
     document.getElementById("ttsToggle").addEventListener("click", (e) => {
       ttsEnabled = !ttsEnabled;

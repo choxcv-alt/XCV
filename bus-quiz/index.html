@@ -488,6 +488,7 @@
         <h1>버스정류장 맞추기</h1>
       </div>
       <div class="header-right">
+        <button class="icon-toggle" id="pronToggle" title="영어·한자 대신 한글 발음으로 보기">한글발음</button>
         <button class="icon-toggle" id="ttsToggle">🔊 읽기</button>
         <div class="best-pill" id="bestPill">BEST 0</div>
       </div>
@@ -535,6 +536,10 @@
             <button class="mic-btn" id="micBtn" type="button">🎙️ 말로 답하기 (1~4번)</button>
             <button class="mic-btn" id="voiceLangBtn" type="button">🌐 한국어</button>
             <span class="voice-status" id="voiceStatus"></span>
+          </div>
+          <div class="voice-row" style="width:100%; max-width:340px;">
+            <input id="textInput" type="text" placeholder="✍️ 번호 또는 보기 글자로 입력 (예: 1번, 혜화)" style="flex:1; min-width:0; border:1px solid #334155; background:#1e293b; color:#f8fafc; border-radius:999px; padding:8px 14px; font-size:12.5px; outline:none;" />
+            <button class="mic-btn" id="textSubmitBtn" type="button">입력</button>
           </div>
         </div>
       </section>
@@ -642,6 +647,7 @@
     let qNum = 0;
     let locked = false;
     let ttsEnabled = false;
+    let pronMode = false;
     let recognition = null;
     let voiceLang = "ko-KR";
     const VOICE_LANG_CYCLE = [
@@ -725,6 +731,22 @@
       }
     }
 
+    function formatBusText(s) {
+      if (!pronMode || !s) return s;
+      return s
+        .replace(/Victoria Coach Station/g, "빅토리아 코치 스테이션")
+        .replace(/Trafalgar Square/g, "트라팔가 광장")
+        .replace(/Oxford Street/g, "옥스퍼드 스트리트")
+        .replace(/Port Authority Bus Terminal/g, "포트 오소리티 버스 터미널")
+        .replace(/5th Ave & 59th St \(Grand Army Plaza\)/g, "5번가 & 59번가 (그랜드 아미 플라자)")
+        .replace(/34th St & Herald Sq/g, "34번가 & 헤럴드 스퀘어")
+        .replace(/\(Busta Shinjuku\)/g, "")
+        .replace(/\(Select Bus Service\)/g, "")
+        .replace(/\s*\([^\x00-\x7F]+\)/g, "")
+        .replace(/\s*\([A-Za-z0-9'&\s-]+\)/g, "")
+        .trim();
+    }
+
     function nextQuestion() {
       const pack = PACKS[city];
       if (deck.length === 0) {
@@ -739,8 +761,8 @@
       document.getElementById("bitCity").textContent = pack.bit;
       document.getElementById("qCount").textContent = `Q${qNum}`;
       document.getElementById("qCategory").textContent = `${pack.label} · ${current.cat}`;
-      document.getElementById("qTitle").textContent = current.q;
-      document.getElementById("qSub").textContent = current.sub;
+      document.getElementById("qTitle").textContent = formatBusText(current.q);
+      document.getElementById("qSub").textContent = formatBusText(current.sub);
       document.getElementById("feedbackBox").className = "feedback";
       document.getElementById("nextBtn").classList.add("hidden");
       document.getElementById("voiceStatus").textContent = "";
@@ -748,13 +770,14 @@
       const indexed = current.options.map((text, idx) => ({ text, isAns: idx === current.ans }));
       const mixed = shuffle(indexed);
       current._correctIdx = mixed.findIndex((o) => o.isAns);
+      current._mixed = mixed;
 
       const box = document.getElementById("choicesBox");
       box.innerHTML = "";
       mixed.forEach((opt, i) => {
         const btn = document.createElement("button");
         btn.className = "choice-btn";
-        btn.innerHTML = `<span class="choice-num">${i + 1}</span><span>${opt.text}</span>`;
+        btn.innerHTML = `<span class="choice-num">${i + 1}</span><span>${formatBusText(opt.text)}</span>`;
         btn.addEventListener("click", () => pickOption(i));
         box.appendChild(btn);
       });
@@ -903,6 +926,54 @@
 
       try { recognition.start(); } catch (_) {}
     }
+
+    function submitTypedAnswer() {
+      if (locked || !current) return;
+      const input = document.getElementById("textInput");
+      const raw = (input.value || "").trim();
+      if (!raw) return;
+      const spoken = raw.toLowerCase().replace(/\s+/g, "");
+      let picked = -1;
+      if (/^[1일]|1번|일번/.test(spoken)) picked = 0;
+      else if (/^[2이]|2번|이번/.test(spoken)) picked = 1;
+      else if (/^[3삼]|3번|삼번/.test(spoken)) picked = 2;
+      else if (/^[4사]|4번|사번/.test(spoken)) picked = 3;
+      else if (current._mixed) {
+        picked = current._mixed.findIndex((o) =>
+          o.text.toLowerCase().replace(/\s+/g, "").includes(spoken)
+        );
+      }
+      if (picked >= 0) {
+        input.value = "";
+        pickOption(picked);
+      } else {
+        document.getElementById("voiceStatus").textContent = `"${raw}" — 보기 번호나 단어를 입력해 주세요`;
+      }
+    }
+
+    document.getElementById("pronToggle").addEventListener("click", (e) => {
+      pronMode = !pronMode;
+      e.currentTarget.classList.toggle("on", pronMode);
+      e.currentTarget.textContent = pronMode ? "한글발음 ON" : "한글발음";
+      if (current) {
+        document.getElementById("qTitle").textContent = formatBusText(current.q);
+        document.getElementById("qSub").textContent = formatBusText(current.sub);
+        const btns = document.querySelectorAll(".choice-btn span:last-child");
+        if (current._mixed) {
+          btns.forEach((el, i) => {
+            if (current._mixed[i]) el.textContent = formatBusText(current._mixed[i].text);
+          });
+        }
+      }
+    });
+
+    document.getElementById("textSubmitBtn").addEventListener("click", submitTypedAnswer);
+    document.getElementById("textInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitTypedAnswer();
+      }
+    });
 
     document.getElementById("ttsToggle").addEventListener("click", (e) => {
       ttsEnabled = !ttsEnabled;
