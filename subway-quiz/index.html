@@ -828,6 +828,8 @@
     let ttsEnabled = false;
     let pronMode = true;
     let recognition = null;
+    let isListening = false;
+    let voiceTimer = null;
     let voiceLang = "ko-KR";
     const VOICE_LANG_CYCLE = [
       { code: "ko-KR", label: "🌐 한국어" },
@@ -1231,6 +1233,19 @@
       if (mode === "time") startTimer();
     }
 
+    function resetMicUI() {
+      isListening = false;
+      if (voiceTimer) {
+        clearTimeout(voiceTimer);
+        voiceTimer = null;
+      }
+      const micBtn = document.getElementById("micBtn");
+      if (micBtn) {
+        micBtn.classList.remove("listening");
+        micBtn.textContent = "🎙️ 말로 답하기";
+      }
+    }
+
     // 음성 입력 (Web Speech API)
     function startVoiceAnswer() {
       if (locked) return;
@@ -1241,22 +1256,44 @@
         status.textContent = "음성 입력은 크롬·사파리 등 외부 웹 브라우저에서 지원돼요!";
         return;
       }
-      if (recognition) {
+      if (isListening && recognition) {
         try { recognition.stop(); } catch (_) {}
+        resetMicUI();
+        return;
       }
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      } catch (_) {}
+
       recognition = new SR();
       recognition.lang = voiceLang;
+      recognition.continuous = false;
       recognition.interimResults = false;
       recognition.maxAlternatives = 3;
+      isListening = true;
       micBtn.classList.add("listening");
-      micBtn.textContent = "🎙️ 듣는 중...";
+      micBtn.textContent = "⏹️ 듣는 중 (누르면 종료)";
       status.textContent = voiceLang.startsWith("ja")
         ? "路線名を話してください！"
         : voiceLang.startsWith("en")
         ? "Say the line name!"
         : "노선 이름을 말씀하세요!";
 
+      if (voiceTimer) clearTimeout(voiceTimer);
+      voiceTimer = setTimeout(() => {
+        if (isListening) {
+          try { recognition.stop(); } catch (_) {}
+          resetMicUI();
+          status.textContent = "시간이 지나 멈췄어요. 다시 눌러보세요.";
+        }
+      }, 7000);
+
+      recognition.onspeechend = () => {
+        try { recognition.stop(); } catch (_) {}
+      };
+
       recognition.onresult = (e) => {
+        resetMicUI();
         const alts = Array.from(e.results[0]).map((r) => r.transcript || "");
         const primary = alts[0] || "";
         status.textContent = `인식: "${primary}"`;
@@ -1285,20 +1322,24 @@
         }
       };
 
-      recognition.onerror = () => {
-        status.textContent = "음성을 못 들었어요. 다시 눌러보세요.";
+      recognition.onerror = (e) => {
+        resetMicUI();
+        if (e && (e.error === "not-allowed" || e.error === "service-not-allowed")) {
+          status.textContent = "마이크 권한(또는 아이폰 받아쓰기)을 허용해 주세요.";
+        } else {
+          status.textContent = "음성을 못 들었어요. 다시 눌러보세요.";
+        }
       };
 
       recognition.onend = () => {
-        micBtn.classList.remove("listening");
-        micBtn.textContent = "🎙️ 말로 답하기";
+        resetMicUI();
       };
 
       try {
         recognition.start();
       } catch (_) {
-        micBtn.classList.remove("listening");
-        micBtn.textContent = "🎙️ 말로 답하기";
+        resetMicUI();
+        status.textContent = "마이크를 시작하지 못했어요. 다시 눌러보세요.";
       }
     }
 
