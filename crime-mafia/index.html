@@ -2648,13 +2648,30 @@ function ttsBtns() {
    AUDIO (guarded — silent where AudioContext is absent)
    ========================================================= */
 let AC = null;
+let AC_UNLOCKED = false;
 let MUTED = false;
 try { MUTED = localStorage.getItem('crimeMafia.mute') === '1'; } catch (e) {}
+function unlockAudio() {
+  if (AC_UNLOCKED) return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!AC) AC = new Ctx();
+    if (AC.state === 'suspended') AC.resume();
+    const b = AC.createBuffer(1, 1, 22050);
+    const s = AC.createBufferSource();
+    s.buffer = b; s.connect(AC.destination); s.start(0);
+    AC_UNLOCKED = true;
+  } catch (e) {}
+}
+['touchstart', 'pointerdown', 'click'].forEach(ev => {
+  document.addEventListener(ev, unlockAudio, { once: false, passive: true });
+});
 function toggleMute() {
   MUTED = !MUTED;
   try { localStorage.setItem('crimeMafia.mute', MUTED ? '1' : '0'); } catch (e) {}
   hdrKey = '';
-  if (!MUTED) playSfx('tap');
+  if (!MUTED) { unlockAudio(); playSfx('tap'); }
   renderHeader();
 }
 function playSfx(kind) {
@@ -2686,30 +2703,30 @@ function playSfx(kind) {
       src.connect(f); f.connect(g); g.connect(AC.destination); src.start(now + t0);
     };
     switch (kind) {
-      case 'tap': note(520, 0, 0.07, 'triangle', 0.05); break;
-      case 'flip': note(300, 0, 0.1, 'square', 0.04, 700); note(700, 0.06, 0.12, 'sine', 0.05); break;
-      case 'sting': note(160, 0, 0.5, 'sawtooth', 0.07, 90); noise(0, 0.35, 0.05, 900); break;
-      case 'gong': note(196, 0, 1.2, 'sine', 0.1); note(392, 0.01, 1.0, 'sine', 0.05); break;
-      case 'heal': note(660, 0, 0.18, 'sine', 0.08); note(880, 0.14, 0.28, 'sine', 0.08); break;
-      case 'shield': note(300, 0, 0.1, 'square', 0.06); note(640, 0.08, 0.25, 'triangle', 0.07); break;
-      case 'death': note(180, 0, 0.7, 'sawtooth', 0.09, 60); noise(0, 0.5, 0.07, 600); break;
-      case 'execute': note(110, 0, 0.5, 'square', 0.08, 55); noise(0.05, 0.5, 0.09, 500); break;
-      case 'relief': note(392, 0, 0.2, 'sine', 0.07); note(523, 0.16, 0.3, 'sine', 0.07); break;
-      case 'dawn': note(440, 0, 0.25, 'sine', 0.05); note(554, 0.2, 0.35, 'sine', 0.05); break;
-      case 'win': [523, 659, 784, 1046].forEach((f, i) => note(f, i * 0.13, 0.35, 'triangle', 0.08)); break;
-      case 'lose': [392, 330, 262, 196].forEach((f, i) => note(f, i * 0.16, 0.45, 'sawtooth', 0.06)); break;
-      case 'chat': note(880, 0, 0.04, 'sine', 0.025); break;
-      case 'tick': note(1240, 0, 0.03, 'sine', 0.02); break;
+      case 'tap': note(540, 0, 0.08, 'triangle', 0.14); break;
+      case 'flip': note(320, 0, 0.1, 'square', 0.12, 720); note(720, 0.06, 0.14, 'sine', 0.15); break;
+      case 'sting': note(160, 0, 0.52, 'sawtooth', 0.2, 85); noise(0, 0.35, 0.14, 900); break;
+      case 'gong': note(196, 0, 1.2, 'sine', 0.25); note(392, 0.01, 1.0, 'sine', 0.14); break;
+      case 'heal': note(660, 0, 0.18, 'sine', 0.2); note(880, 0.14, 0.28, 'sine', 0.2); break;
+      case 'shield': note(300, 0, 0.1, 'square', 0.16); note(640, 0.08, 0.25, 'triangle', 0.18); break;
+      case 'death': note(180, 0, 0.7, 'sawtooth', 0.22, 60); noise(0, 0.5, 0.18, 600); break;
+      case 'execute': note(110, 0, 0.5, 'square', 0.22, 55); noise(0.05, 0.5, 0.22, 500); break;
+      case 'relief': note(392, 0, 0.2, 'sine', 0.18); note(523, 0.16, 0.3, 'sine', 0.18); break;
+      case 'dawn': note(440, 0, 0.25, 'sine', 0.15); note(554, 0.2, 0.35, 'sine', 0.15); break;
+      case 'win': [523, 659, 784, 1046].forEach((f, i) => note(f, i * 0.13, 0.35, 'triangle', 0.2)); break;
+      case 'lose': [392, 330, 262, 196].forEach((f, i) => note(f, i * 0.16, 0.45, 'sawtooth', 0.16)); break;
+      case 'chat': note(880, 0, 0.055, 'sine', 0.1); break;
+      case 'tick': note(1240, 0, 0.04, 'sine', 0.08); break;
       case 'heartbeat':
-        for (let i = 0; i < 3; i++) { note(58, i * 0.62, 0.16, 'sine', 0.13, 40); note(52, i * 0.62 + 0.2, 0.13, 'sine', 0.08, 36); }
+        for (let i = 0; i < 3; i++) { note(58, i * 0.62, 0.18, 'sine', 0.26, 40); note(52, i * 0.62 + 0.2, 0.14, 'sine', 0.18, 36); }
         break;
       case 'gavel':
-        noise(0, 0.12, 0.14, 900); note(92, 0, 0.22, 'square', 0.11, 58);
-        noise(0.26, 0.12, 0.12, 900); note(86, 0.26, 0.26, 'square', 0.1, 52);
+        noise(0, 0.12, 0.24, 900); note(92, 0, 0.22, 'square', 0.22, 58);
+        noise(0.26, 0.12, 0.22, 900); note(86, 0.26, 0.26, 'square', 0.2, 52);
         break;
       case 'objection':
-        [659, 784, 988].forEach((f, i) => note(f, i * 0.05, 0.22, 'sawtooth', 0.05));
-        noise(0, 0.1, 0.05, 2600);
+        [659, 784, 988].forEach((f, i) => note(f, i * 0.05, 0.22, 'sawtooth', 0.15));
+        noise(0, 0.1, 0.14, 2600);
         break;
       case 'shatter':
         noise(0, 0.45, 0.13, 6200); noise(0.02, 0.28, 0.08, 9000); note(2100, 0, 0.2, 'triangle', 0.03, 700);
