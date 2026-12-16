@@ -1046,6 +1046,7 @@ function fillLine(tpl, ctx) {
    STATE
    ========================================================= */
 let G = null;
+let lastLayout = null, lastOv = null;
 const UI = { passOk: null, peek: false, codex: false, caseOpen: false, pick: null, barKey: '', typing: null, flash: null };
 let timers = [];
 function after(ms, fn) { const t = setTimeout(() => { timers = timers.filter(x => x !== t); try { fn(); } catch (e) { console.error(e); } }, ms); timers.push(t); return t; }
@@ -2003,7 +2004,6 @@ function playerRow(p, opts) {
 /* =========================================================
    RENDER
    ========================================================= */
-let lastLayout = null, lastOv = null;
 function layoutKey() {
   const c = Object.assign({}, G);
   delete c._sc; delete c.chat;
