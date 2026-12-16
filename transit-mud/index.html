@@ -537,7 +537,7 @@
     </section>
 
     <div class="cmd-row" id="cmdRow">
-      <input class="cmd-input" id="cmdInput" type="text" placeholder="✍️ 명령어 (예: 이동, 조사, 공격, 피클)" data-i18n-ph="cmdPh" />
+      <input class="cmd-input" id="cmdInput" type="text" placeholder="✍️ 명령어 (예: 이동, 조사, 제압, 우회)" data-i18n-ph="cmdPh" />
       <button class="cmd-btn" id="micBtn" type="button">🎙️</button>
       <button class="cmd-btn" id="sendCmdBtn" type="button" data-i18n="send">실행</button>
     </div>
@@ -1185,7 +1185,7 @@ function showCutin(o) {
         rankTitle: "🏆 온라인 생존 랭킹", close: "닫기", loading: "불러오는 중...",
         nickPh: "닉네임 (예: 형래)", saveScore: "🏆 랭킹 등록",
         restart: "🔄 이 스테이지 다시", next: "➡️ 다음 스테이지",
-        cmdPh: "✍️ 명령어 (예: 이동, 조사, 공격, 피클)", send: "실행",
+        cmdPh: "✍️ 명령어 (예: 이동, 조사, 제압, 우회)", send: "실행",
         endTitleDefault: "생존 기록!",
         locSubDefault: "이상현상을 피해 최종 비상 게이트를 돌파하라",
         locSubBattle: "⚠️ 교전 중: {0} (내구도 {1}/{2})",
@@ -1197,7 +1197,7 @@ function showCutin(o) {
         nodeStart: "출발", nodeA: "점검로", nodeB: "대피로", nodeGate: "게이트", nodeExit: "탈출",
         overchargeChip: "🔋 오버차지(+20%)",
         anomalyNormal: "✅ 정상이다 — 그대로 전진", anomalyDetour: "↩️ 이상현상이다 — 즉시 우회!",
-        actAttack: "⚔️ 돌파 / 해제", actDefend: "🛡️ 방어 & 반격", actFlash: "🔦 손전등 섬광", actFlee: "🏃 긴급 회피",
+        actAttack: "🔧 회로 제압", actDefend: "🏃 엄폐 & 우회", actFlash: "🔦 손전등 교란", actFlee: "💨 긴급 회피",
         wireRed: "🔴 적색선", wireBlue: "🔵 청색선", wireYellow: "🟡 황색선",
         wireCut: "⚡ {0} 절단 (-45%)",
         moveTo: "➡️ {0} 이동", searchBtn: "🔍 주변 정밀 조사", crossBtn: "⚡ 선로 횡단 도박", healBtn: "🍫 비상식량 섭취",
@@ -1228,7 +1228,7 @@ function showCutin(o) {
         nodeStart: "Start", nodeA: "Service Path", nodeB: "Escape Route", nodeGate: "Gate", nodeExit: "Exit",
         overchargeChip: "🔋 Overcharge (+20%)",
         anomalyNormal: "✅ It's normal — move forward", anomalyDetour: "↩️ It's an anomaly — detour now!",
-        actAttack: "⚔️ Break Through", actDefend: "🛡️ Defend & Counter", actFlash: "🔦 Flashlight Burst", actFlee: "🏃 Emergency Evade",
+        actAttack: "🔧 Override Circuit", actDefend: "🏃 Cover & Bypass", actFlash: "🔦 Strobe Disrupt", actFlee: "💨 Emergency Evade",
         wireRed: "🔴 Red Wire", wireBlue: "🔵 Blue Wire", wireYellow: "🟡 Yellow Wire",
         wireCut: "⚡ Cut {0} (-45%)",
         moveTo: "➡️ Move to {0}", searchBtn: "🔍 Search Area", crossBtn: "⚡ Track Crossing Gamble", healBtn: "🍫 Eat Ration",
@@ -1259,7 +1259,7 @@ function showCutin(o) {
         nodeStart: "出発", nodeA: "点検路", nodeB: "避難路", nodeGate: "ゲート", nodeExit: "脱出",
         overchargeChip: "🔋 オーバーチャージ(+20%)",
         anomalyNormal: "✅ 正常だ — そのまま前進", anomalyDetour: "↩️ 異常現象だ — 即時迂回！",
-        actAttack: "⚔️ 突破 / 解除", actDefend: "🛡️ 防御＆反撃", actFlash: "🔦 懐中電灯フラッシュ", actFlee: "🏃 緊急回避",
+        actAttack: "🔧 回路制圧", actDefend: "🏃 遮蔽＆迂回", actFlash: "🔦 閃光攪乱", actFlee: "💨 緊急回避",
         wireRed: "🔴 赤線", wireBlue: "🔵 青線", wireYellow: "🟡 黄線",
         wireCut: "⚡ {0} 切断 (-45%)",
         moveTo: "➡️ {0}へ移動", searchBtn: "🔍 周囲を精密調査", crossBtn: "⚡ 線路横断の賭け", healBtn: "🍫 非常食を摂取",
@@ -1370,12 +1370,12 @@ function showCutin(o) {
       { re: /^👁️ \[8번 출구 이상현상\] (.+)$/, en: "👁️ [Exit 8 Anomaly] $1", ja: "👁️ [8番出口の異常現象] $1" },
       { re: /^🤝 고립된 (.+)을\(를\) 구출해 동행한다! \(\+200점\)$/, en: "🤝 Rescued isolated $1 to join you! (+200 pts)", ja: "🤝 孤立した$1を救出し同行する！(+200点)" },
       { re: /^⚠️ \[경고\] (.+)이\(가\) 앞길을 막았다!$/, en: "⚠️ [Warning] $1 blocks the way!", ja: "⚠️ [警告] $1が行く手を阻んだ！" },
-      { re: /^⚔️ (.+)에 (\d+) 타격! \(남은 내구도 (\d+)\)$/, en: "⚔️ Hit $1 for $2! (Durability left $3)", ja: "⚔️ $1に$2ダメージ！(残り耐久度 $3)" },
-      { re: /^💢 반격! 체력 -(\d+)$/, en: "💢 Counterattack! HP -$1", ja: "💢 反撃！体力 -$1" },
-      { re: /^🛡️ 방어 후 반격\((\d+) 피해\)! 피해 -(\d+)$/, en: "🛡️ Blocked and countered ($1 dmg)! Incoming damage -$2", ja: "🛡️ 防御後に反撃($1ダメージ)！被ダメージ -$2" },
+      { re: /^🔧 (.+) 잠금 (\d+)% 해제! \(남은 잠금 (\d+)\)$/, en: "🔧 Overrode $1 by $2%! (Lock remaining $3)", ja: "🔧 $1のロックを$2%解除！(残り $3)" },
+      { re: /^⚡ 경보 충격! 체력 -(\d+)$/, en: "⚡ Security shock! HP -$1", ja: "⚡ 警報ショック！体力 -$1" },
+      { re: /^🏃 엄폐 후 우회 조작\((\d+)% 해제\)! 충격 -(\d+)$/, en: "🏃 Took cover & bypassed ($1% cleared)! Shock -$2", ja: "🏃 遮蔽後に迂回操作($1%解除)！衝撃 -$2" },
       { re: /^🔦 손전등 섬광! 피해 없이 (\d+) 돌파!$/, en: "🔦 Flashlight burst! Broke through for $1 with no damage!", ja: "🔦 懐中電灯フラッシュ！ノーダメージで$1突破！" },
       { re: /^🎒 \[(.+)\] 획득! \(\+120점\)$/, en: "🎒 Acquired [$1]! (+120 pts)", ja: "🎒 [$1]を入手！(+120点)" },
-      { re: /^"(.+)" — '이동', '조사', '공격', '방어', '회복'으로 입력해 주세요!$/, en: "\"$1\" — try 'move', 'search', 'attack', 'defend', or 'heal'!", ja: "「$1」 — 「移動」「調査」「攻撃」「防御」「回復」と入力してください！" }
+      { re: /^"(.+)" — '이동', '조사', '제압', '우회', '회복'으로 입력해 주세요!$/, en: "\"$1\" — try 'move', 'search', 'override', 'bypass', or 'heal'!", ja: "「$1」 — 「移動」「調査」「制圧」「迂回」「回復」と入力してください！" }
     ];
 
     function trExact(s, lang) {
@@ -1946,21 +1946,21 @@ function showCutin(o) {
       if (battle) {
         turns += 1;
         const bonus = (inv.includes("마스터키") ? 10 : 0) + (inv.includes("손전등") ? 6 : 0) + (inv.includes("충격탄") ? 12 : 0) + (ally && ally.kind === "tech" ? 12 : 0) + (overcharge ? 10 : 0);
-        if (/공격|돌파|해제/.test(c)) {
+        if (/공격|돌파|해제|제압/.test(c)) {
           const dmg = 24 + bonus + Math.floor(Math.random() * 14);
           battle.hp = Math.max(0, battle.hp - dmg); score += 60;
-          addLog(`⚔️ ${battle.name}에 ${dmg} 타격! (남은 내구도 ${battle.hp})`, "good");
+          addLog(`🔧 ${battle.name} 잠금 ${dmg}% 해제! (남은 잠금 ${battle.hp})`, "good");
           if (battle.hp <= 0) {
             const wasBoss = battle.isBoss; score += wasBoss ? 400 : 180; battle = null;
             if (wasBoss) { bossCleared = true; finishGame(true, "clear"); return; }
           } else {
             const edmg = Math.max(4, battle.dmg - (ally && ally.kind === "elec" ? 5 : 0));
-            hp = Math.max(0, hp - edmg); addLog(`💢 반격! 체력 -${edmg}`, "bad");
+            hp = Math.max(0, hp - edmg); addLog(`⚡ 경보 충격! 체력 -${edmg}`, "bad");
           }
-        } else if (/방어|반격/.test(c)) {
+        } else if (/방어|반격|우회|엄폐/.test(c)) {
           const counter = 16 + bonus; battle.hp = Math.max(0, battle.hp - counter);
           const edmg = Math.max(2, Math.floor(battle.dmg * 0.3)); hp = Math.max(0, hp - edmg);
-          addLog(`🛡️ 방어 후 반격(${counter} 피해)! 피해 -${edmg}`, "good");
+          addLog(`🏃 엄폐 후 우회 조작(${counter}% 해제)! 충격 -${edmg}`, "good");
           if (battle.hp <= 0) { const wasBoss = battle.isBoss; battle = null; if (wasBoss) { bossCleared = true; finishGame(true, "clear"); return; } }
         } else if (/섬광|손전등/.test(c)) {
           const dmg = 20 + bonus; battle.hp = Math.max(0, battle.hp - dmg); score += 80;
@@ -2002,7 +2002,7 @@ function showCutin(o) {
       }
 
       if (/이동|다음/.test(c)) { moveTo(NODES[loc].next[0] || "gate"); return; }
-      addLog(`"${cmd}" — '이동', '조사', '공격', '방어', '회복'으로 입력해 주세요!`, "bad");
+      addLog(`"${cmd}" — '이동', '조사', '제압', '우회', '회복'으로 입력해 주세요!`, "bad");
     }
 
     function startGame(idx, keepScore = false) {
