@@ -449,6 +449,7 @@
     g.closePath();
   }
   function shade(hex, amt) {
+    if (typeof hex !== 'string' || hex.charAt(0) !== '#') return typeof hex === 'string' ? hex : 'rgb(150,150,160)';
     var h = hex.replace('#', '');
     if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
     var n = parseInt(h, 16);
@@ -458,6 +459,7 @@
     return 'rgb(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ')';
   }
   function rgba(hex, a) {
+    if (typeof hex !== 'string' || hex.charAt(0) !== '#') return 'rgba(150,150,160,' + a + ')';
     var h = hex.replace('#', '');
     if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
     var n = parseInt(h, 16);
@@ -2890,8 +2892,8 @@
         taper(g, shF, armF.e, b.wArm, b.wArm * .82, col('armUp'), null);
         taper(g, armF.e, armF.h, b.wArm * .82, b.wArm * .64, col('armLow'), null);
         if (!o.noOutline) {
-          rimLine(g, shF, armF.e, b.wArm, b.wArm * .82, rgba(cols.accent, white ? .06 : .26));
-          rimLine(g, armF.e, armF.h, b.wArm * .82, b.wArm * .64, rgba(cols.accent, white ? .06 : .26));
+          rimLine(g, shF, armF.e, b.wArm, b.wArm * .82, rgba(f.def.accent, white ? .06 : .26));
+          rimLine(g, armF.e, armF.h, b.wArm * .82, b.wArm * .64, rgba(f.def.accent, white ? .06 : .26));
         }
         drawHand(g, f, P, armF.h, armF.ang, col, o);
       } else {
