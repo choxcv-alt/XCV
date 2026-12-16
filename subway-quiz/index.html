@@ -596,6 +596,7 @@
 
           <div class="voice-row">
             <button class="mic-btn" id="micBtn" type="button">🎙️ 말로 답하기</button>
+            <button class="mic-btn" id="voiceLangBtn" type="button">🌐 한국어</button>
             <span class="voice-status" id="voiceStatus"></span>
           </div>
 
@@ -702,15 +703,15 @@
       tokyo: {
         label: "도쿄",
         lines: {
-          "야마노테": { name: "야마노테선", color: "#9ACD32", aliases: ["야마노테", "야마노테선"] },
-          "긴자": { name: "긴자선", color: "#FF9500", aliases: ["긴자", "긴자선"] },
-          "마루노우치": { name: "마루노우치선", color: "#F62E36", aliases: ["마루노우치", "마루노우치선"] },
-          "히비야": { name: "히비야선", color: "#B5B5AC", aliases: ["히비야", "히비야선"] },
-          "한조몬": { name: "한조몬선", color: "#8F76D6", aliases: ["한조몬", "한조몬선"] },
-          "치요다": { name: "치요다선", color: "#00BB85", aliases: ["치요다", "치요다선"] },
-          "도자이": { name: "도자이선", color: "#009BBF", aliases: ["도자이", "도자이선"] },
-          "후쿠토신": { name: "후쿠토신선", color: "#9C5E31", aliases: ["후쿠토신", "후쿠토신선"] },
-          "오에도": { name: "오에도선", color: "#B6007A", aliases: ["오에도", "오에도선"] }
+          "야마노테": { name: "야마노테선", color: "#9ACD32", aliases: ["야마노테", "야마노테선", "山手線", "山手", "やまのて", "やまのてせん", "yamanote"] },
+          "긴자": { name: "긴자선", color: "#FF9500", aliases: ["긴자", "긴자선", "銀座線", "銀座", "ぎんざ", "ぎんざせん", "ginza"] },
+          "마루노우치": { name: "마루노우치선", color: "#F62E36", aliases: ["마루노우치", "마루노우치선", "丸ノ内線", "丸の内線", "丸ノ内", "まるのうち", "marunouchi"] },
+          "히비야": { name: "히비야선", color: "#B5B5AC", aliases: ["히비야", "히비야선", "日比谷線", "日比谷", "ひびや", "ひびやせん", "hibiya"] },
+          "한조몬": { name: "한조몬선", color: "#8F76D6", aliases: ["한조몬", "한조몬선", "半蔵門線", "半蔵門", "はんぞうもん", "hanzomon"] },
+          "치요다": { name: "치요다선", color: "#00BB85", aliases: ["치요다", "치요다선", "千代田線", "千代田", "ちよだ", "ちよだせん", "chiyoda"] },
+          "도자이": { name: "도자이선", color: "#009BBF", aliases: ["도자이", "도자이선", "東西線", "東西", "とうざい", "とうざいせん", "tozai"] },
+          "후쿠토신": { name: "후쿠토신선", color: "#9C5E31", aliases: ["후쿠토신", "후쿠토신선", "副都心線", "副都心", "ふくとしん", "fukutoshin"] },
+          "오에도": { name: "오에도선", color: "#B6007A", aliases: ["오에도", "오에도선", "大江戸線", "大江戸", "おおえど", "おおえどせん", "oedo"] }
         },
         corePool: ["야마노테", "긴자", "마루노우치", "히비야", "한조몬", "치요다", "도자이", "후쿠토신", "오에도"],
         masterPool: ["야마노테", "긴자", "마루노우치", "히비야", "한조몬", "치요다", "도자이", "후쿠토신", "오에도"],
@@ -761,14 +762,14 @@
       nyc: {
         label: "뉴욕",
         lines: {
-          "A": { name: "A·C·E (파랑)", color: "#0039A6", aliases: ["a", "c", "e", "에이", "파랑"] },
-          "1": { name: "1·2·3 (빨강)", color: "#EE352E", aliases: ["1", "2", "3", "일", "빨강"] },
-          "4": { name: "4·5·6 (초록)", color: "#00933C", aliases: ["4", "5", "6", "사", "초록"] },
-          "N": { name: "N·Q·R·W (노랑)", color: "#FCCC0A", aliases: ["n", "q", "r", "w", "엔", "노랑"] },
-          "B": { name: "B·D·F·M (주황)", color: "#FF6319", aliases: ["b", "d", "f", "m", "주황"] },
-          "7": { name: "7 (보라)", color: "#B933AD", aliases: ["7", "칠", "보라"] },
-          "L": { name: "L (회색)", color: "#A7A9AC", aliases: ["l", "엘", "회색"] },
-          "G": { name: "G (연두)", color: "#6CBE45", aliases: ["g", "지", "연두"] }
+          "A": { name: "A·C·E (파랑)", color: "#0039A6", aliases: ["a", "c", "e", "에이", "파랑", "blue", "ace"] },
+          "1": { name: "1·2·3 (빨강)", color: "#EE352E", aliases: ["1", "2", "3", "일", "빨강", "red", "one", "two", "three"] },
+          "4": { name: "4·5·6 (초록)", color: "#00933C", aliases: ["4", "5", "6", "사", "초록", "green", "four", "five", "six"] },
+          "N": { name: "N·Q·R·W (노랑)", color: "#FCCC0A", aliases: ["n", "q", "r", "w", "엔", "노랑", "yellow"] },
+          "B": { name: "B·D·F·M (주황)", color: "#FF6319", aliases: ["b", "d", "f", "m", "주황", "orange"] },
+          "7": { name: "7 (보라)", color: "#B933AD", aliases: ["7", "칠", "보라", "purple", "seven"] },
+          "L": { name: "L (회색)", color: "#A7A9AC", aliases: ["l", "엘", "회색", "grey", "gray"] },
+          "G": { name: "G (연두)", color: "#6CBE45", aliases: ["g", "지", "연두", "lime"] }
         },
         corePool: ["A", "1", "4", "N", "B", "7", "L", "G"],
         masterPool: ["A", "1", "4", "N", "B", "7", "L", "G"],
@@ -781,7 +782,7 @@
           { name: "59 St–Columbus Circle", sub: "콜럼버스 서클", lines: ["A", "1", "B"], note: "센트럴파크 남서쪽 입구, A·C(E는 53가)·1·B·D가 만나요." },
           { name: "Fulton St", sub: "풀턴 스트리트", lines: ["A", "1", "4"], note: "월스트리트 근처 대형 환승역! A·C, 2·3, 4·5(및 J·Z)가 모여요." },
           { name: "Bedford Av", sub: "베드포드 애비뉴", lines: ["L"], note: "브루클린 윌리엄스버그 중심, L선 단독역이에요." },
-          { name: "Court Sq", sub: "코트 스퀘어", lines: ["7", "G", "A"], note: "퀸즈 롱아일랜드시티, 7·G·E·M이 만나는 환승역!" }
+          { name: "Court Sq", sub: "코트 스퀘어", lines: ["7", "G", "A", "B"], note: "퀸즈 롱아일랜드시티, 7·G·E·M이 만나는 환승역!" }
         ],
         masterStations: null
       }
@@ -803,6 +804,26 @@
     let locked = false;
     let ttsEnabled = false;
     let recognition = null;
+    let voiceLang = "ko-KR";
+    const VOICE_LANG_CYCLE = [
+      { code: "ko-KR", label: "🌐 한국어" },
+      { code: "en-US", label: "🌐 English" },
+      { code: "ja-JP", label: "🌐 日本語" }
+    ];
+    const CITY_DEFAULT_LANG = {
+      seoul: "ko-KR",
+      tokyo: "ja-JP",
+      london: "en-GB",
+      nyc: "en-US"
+    };
+
+    function updateVoiceLangLabel() {
+      const btn = document.getElementById("voiceLangBtn");
+      if (!btn) return;
+      if (voiceLang.startsWith("en")) btn.textContent = "🌐 English";
+      else if (voiceLang.startsWith("ja")) btn.textContent = "🌐 日本語";
+      else btn.textContent = "🌐 한국어";
+    }
 
     const bestKey = () => `subway_best_${city}_${mode}`;
     const getBest = () => Number(localStorage.getItem(bestKey()) || "0");
@@ -1120,22 +1141,31 @@
         try { recognition.stop(); } catch (_) {}
       }
       recognition = new SR();
-      recognition.lang = "ko-KR";
+      recognition.lang = voiceLang;
       recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
+      recognition.maxAlternatives = 3;
       micBtn.classList.add("listening");
       micBtn.textContent = "🎙️ 듣는 중...";
-      status.textContent = "노선 이름을 말씀하세요!";
+      status.textContent = voiceLang.startsWith("ja")
+        ? "路線名を話してください！"
+        : voiceLang.startsWith("en")
+        ? "Say the line name!"
+        : "노선 이름을 말씀하세요!";
 
       recognition.onresult = (e) => {
-        const spoken = (e.results[0][0].transcript || "").toLowerCase().replace(/\s+/g, "");
-        status.textContent = `인식: "${e.results[0][0].transcript}"`;
+        const alts = Array.from(e.results[0]).map((r) => r.transcript || "");
+        const primary = alts[0] || "";
+        status.textContent = `인식: "${primary}"`;
         const pack = getPack();
         const pool = getPool();
         let matched = 0;
         pool.forEach((id) => {
           const aliases = pack.lines[id].aliases || [pack.lines[id].name.toLowerCase()];
-          if (aliases.some((a) => spoken.includes(a.toLowerCase().replace(/\s+/g, "")))) {
+          const hit = alts.some((alt) => {
+            const norm = alt.toLowerCase().replace(/\s+/g, "");
+            return aliases.some((a) => norm.includes(a.toLowerCase().replace(/\s+/g, "")));
+          });
+          if (hit) {
             selected.add(id);
             const btn = document.querySelector(`.line-btn[data-line="${id}"]`);
             if (btn) btn.classList.add("selected");
@@ -1147,7 +1177,7 @@
         if (matched > 0) {
           checkAnswer();
         } else {
-          status.textContent = `"${e.results[0][0].transcript}" — 노선을 못 찾았어요`;
+          status.textContent = `"${primary}" — 노선을 못 찾았어요`;
         }
       };
 
@@ -1181,11 +1211,22 @@
 
     document.getElementById("micBtn").addEventListener("click", startVoiceAnswer);
 
+    document.getElementById("voiceLangBtn").addEventListener("click", () => {
+      const idx = VOICE_LANG_CYCLE.findIndex((x) =>
+        voiceLang.startsWith(x.code.slice(0, 2))
+      );
+      const next = VOICE_LANG_CYCLE[(idx + 1) % VOICE_LANG_CYCLE.length];
+      voiceLang = next.code;
+      updateVoiceLangLabel();
+    });
+
     document.querySelectorAll(".city-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".city-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         city = btn.dataset.city;
+        voiceLang = CITY_DEFAULT_LANG[city] || "ko-KR";
+        updateVoiceLangLabel();
         startGame(mode);
       });
     });

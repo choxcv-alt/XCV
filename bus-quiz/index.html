@@ -533,6 +533,7 @@
           <p class="q-sub" id="qSub">이 정류장이 있는 동네는 어디일까요?</p>
           <div class="voice-row">
             <button class="mic-btn" id="micBtn" type="button">🎙️ 말로 답하기 (1~4번)</button>
+            <button class="mic-btn" id="voiceLangBtn" type="button">🌐 한국어</button>
             <span class="voice-status" id="voiceStatus"></span>
           </div>
         </div>
@@ -642,6 +643,26 @@
     let locked = false;
     let ttsEnabled = false;
     let recognition = null;
+    let voiceLang = "ko-KR";
+    const VOICE_LANG_CYCLE = [
+      { code: "ko-KR", label: "🌐 한국어" },
+      { code: "en-US", label: "🌐 English" },
+      { code: "ja-JP", label: "🌐 日本語" }
+    ];
+    const CITY_DEFAULT_LANG = {
+      seoul: "ko-KR",
+      tokyo: "ja-JP",
+      london: "en-GB",
+      nyc: "en-US"
+    };
+
+    function updateVoiceLangLabel() {
+      const btn = document.getElementById("voiceLangBtn");
+      if (!btn) return;
+      if (voiceLang.startsWith("en")) btn.textContent = "🌐 English";
+      else if (voiceLang.startsWith("ja")) btn.textContent = "🌐 日本語";
+      else btn.textContent = "🌐 한국어";
+    }
 
     const bestKey = () => `bus_best_${city}_${mode}`;
     const getBest = () => Number(localStorage.getItem(bestKey()) || "0");
@@ -843,24 +864,32 @@
         try { recognition.stop(); } catch (_) {}
       }
       recognition = new SR();
-      recognition.lang = "ko-KR";
+      recognition.lang = voiceLang;
       recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
+      recognition.maxAlternatives = 3;
       micBtn.classList.add("listening");
       micBtn.textContent = "🎙️ 듣는 중...";
-      status.textContent = "1번~4번 중 번호를 말씀하세요!";
+      status.textContent = voiceLang.startsWith("ja")
+        ? "1番〜4番で答えてください！"
+        : voiceLang.startsWith("en")
+        ? "Say 1, 2, 3, or 4!"
+        : "1번~4번 중 번호를 말씀하세요!";
 
       recognition.onresult = (e) => {
-        const spoken = (e.results[0][0].transcript || "").replace(/\s+/g, "");
-        status.textContent = `인식: "${e.results[0][0].transcript}"`;
+        const alts = Array.from(e.results[0]).map((r) => r.transcript || "");
+        const primary = alts[0] || "";
+        status.textContent = `인식: "${primary}"`;
         let picked = -1;
-        if (/1|일번|첫/.test(spoken)) picked = 0;
-        else if (/2|이번|두/.test(spoken)) picked = 1;
-        else if (/3|삼번|세/.test(spoken)) picked = 2;
-        else if (/4|사번|네/.test(spoken)) picked = 3;
+        for (const raw of alts) {
+          const spoken = raw.toLowerCase().replace(/\s+/g, "");
+          if (/1|일번|첫|하나|one|first|いち|ひとつ/.test(spoken)) { picked = 0; break; }
+          if (/2|이번|두|둘|two|second|に|ふたつ/.test(spoken)) { picked = 1; break; }
+          if (/3|삼번|세|셋|three|third|さん|みっつ/.test(spoken)) { picked = 2; break; }
+          if (/4|사번|네|넷|four|fourth|よん|よっつ|し番/.test(spoken)) { picked = 3; break; }
+        }
 
         if (picked >= 0) pickOption(picked);
-        else status.textContent = `"${e.results[0][0].transcript}" — 1~4번으로 말씀해 주세요`;
+        else status.textContent = `"${primary}" — 1~4번으로 말씀해 주세요`;
       };
 
       recognition.onerror = () => {
@@ -888,11 +917,22 @@
 
     document.getElementById("micBtn").addEventListener("click", startVoiceAnswer);
 
+    document.getElementById("voiceLangBtn").addEventListener("click", () => {
+      const idx = VOICE_LANG_CYCLE.findIndex((x) =>
+        voiceLang.startsWith(x.code.slice(0, 2))
+      );
+      const next = VOICE_LANG_CYCLE[(idx + 1) % VOICE_LANG_CYCLE.length];
+      voiceLang = next.code;
+      updateVoiceLangLabel();
+    });
+
     document.querySelectorAll(".city-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".city-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         city = btn.dataset.city;
+        voiceLang = CITY_DEFAULT_LANG[city] || "ko-KR";
+        updateVoiceLangLabel();
         startGame(mode);
       });
     });
