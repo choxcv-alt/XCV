@@ -1216,7 +1216,7 @@ function showCutin(o) {
         rankTitle: "🏆 Online Survival Ranking", close: "Close", loading: "Loading...",
         nickPh: "Nickname (e.g. Hyeong-rae)", saveScore: "🏆 Submit Score",
         restart: "🔄 Retry Stage", next: "➡️ Next Stage",
-        cmdPh: "✍️ Command (e.g. move, search, attack, pickle)", send: "Run",
+        cmdPh: "✍️ Command (e.g. move, search, override, bypass, pickle)", send: "Run",
         endTitleDefault: "Survival Record!",
         locSubDefault: "Avoid anomalies and breach the final emergency gate",
         locSubBattle: "⚠️ In combat: {0} (HP {1}/{2})",
@@ -1247,7 +1247,7 @@ function showCutin(o) {
         rankTitle: "🏆 オンライン生存ランキング", close: "閉じる", loading: "読み込み中...",
         nickPh: "ニックネーム (例: ヒョンレ)", saveScore: "🏆 ランキング登録",
         restart: "🔄 このステージをやり直す", next: "➡️ 次のステージ",
-        cmdPh: "✍️ コマンド (例: 移動、調査、攻撃、ピクル)", send: "実行",
+        cmdPh: "✍️ コマンド (例: 移動、調査、制圧、迂回、ピクル)", send: "実行",
         endTitleDefault: "生存記録！",
         locSubDefault: "異常現象を避け、最終非常ゲートを突破せよ",
         locSubBattle: "⚠️ 交戦中: {0} (耐久度 {1}/{2})",
@@ -1336,6 +1336,11 @@ function showCutin(o) {
       "비상배터리": { en: "Emergency Battery", ja: "非常バッテリー" },
       "손전등": { en: "Flashlight", ja: "懐中電灯" },
       "마스터키": { en: "Master Key", ja: "マスターキー" },
+      "출발": { en: "Start", ja: "出発" },
+      "점검로": { en: "Service Path", ja: "点検路" },
+      "대피로": { en: "Escape Route", ja: "避難路" },
+      "게이트": { en: "Gate", ja: "ゲート" },
+      "탈출": { en: "Exit", ja: "脱出" },
       "자정 구로행 막차가 정전으로 멈췄다! 객실 끝 비상문을 열어 탈출하라.": { en: "The midnight Guro-bound last train stopped in a blackout! Open the emergency door at the end of the car and escape.", ja: "深夜0時の九老行き終電が停電で止まった！車両の端の非常ドアを開けて脱出せよ。" },
       "지하 터널에 빗물이 차오른다! 이상현상과 누전을 피해 배수 셔터를 돌파하라.": { en: "Rainwater is rising in the underground tunnel! Avoid anomalies and short circuits, and break through the drainage shutter.", ja: "地下トンネルに雨水が迫る！異常現象と漏電を避け、排水シャッターを突破せよ。" },
       "시부야 터널 중앙, 정전과 함께 비상 차단기가 작동했다!": { en: "In the middle of the Shibuya tunnel, the emergency breaker tripped with the blackout!", ja: "渋谷トンネル中央、停電とともに非常遮断器が作動した！" },
@@ -1576,6 +1581,9 @@ function showCutin(o) {
         const k = el.getAttribute("data-i18n-ph");
         if (dict[k] != null) el.setAttribute("placeholder", dict[k]);
       });
+      document.querySelectorAll(".log-entry").forEach((el) => {
+        if (el.dataset && el.dataset.raw) el.textContent = trText(el.dataset.raw);
+      });
       updateVoiceButtons();
       if (typeof refreshDynamicLabels === "function") refreshDynamicLabels();
     }
@@ -1610,6 +1618,7 @@ function showCutin(o) {
       const box = document.getElementById("logBox");
       const div = document.createElement("div");
       div.className = `log-entry ${kind}`;
+      div.dataset.raw = text;
       div.textContent = trText(text);
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;

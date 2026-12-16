@@ -1624,6 +1624,9 @@ function showCutin(o) {
         const k = el.getAttribute("data-i18n-ph");
         if (dict[k] != null) el.setAttribute("placeholder", dict[k]);
       });
+      document.querySelectorAll(".log-entry").forEach((el) => {
+        if (el.dataset && el.dataset.raw) el.textContent = loc(el.dataset.raw);
+      });
       updateVoiceButtons();
       if (typeof refreshDynamicLabels === "function") refreshDynamicLabels();
     }
@@ -1658,6 +1661,7 @@ function showCutin(o) {
       const box = document.getElementById("logBox");
       const div = document.createElement("div");
       div.className = `log-entry ${kind}`;
+      div.dataset.raw = text;
       div.textContent = loc(text);
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
