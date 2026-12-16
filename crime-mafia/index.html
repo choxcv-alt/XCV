@@ -530,9 +530,13 @@ input{font-family:inherit;font-size:inherit;color:inherit}
 .cutin.dawn .ci-t{color:#a5f3fc}
 
 /* ============ evidence ============ */
-.clue{align-items:flex-start}
-.clue .cid{display:flex;flex-direction:column;gap:2px;width:74px}
-.clue .mag{font-size:11px;filter:drop-shadow(0 0 5px rgba(245,158,11,.7))}
+.clue{flex-direction:column;gap:6px;align-items:stretch;padding:10px 12px}
+.clue .cid{display:flex;flex-direction:row;align-items:center;gap:5px;width:auto;font-size:9.5px;letter-spacing:.16em;font-weight:700}
+.clue .mag{font-size:10px;filter:drop-shadow(0 0 5px rgba(245,158,11,.7));transform:translateY(-.5px)}
+.clue .ct{font-size:13.5px;line-height:1.5;color:#e4d9c4}
+.row2 > .btn{white-space:nowrap}
+.row2 > .btn.sm{flex:0 0 auto}
+.row2 > .btn:not(.sm){flex:1 1 auto;min-width:0}
 
 /* ============ player rows ============ */
 .prow{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.028)}
@@ -659,22 +663,22 @@ const SAVE_KEY = 'crimeMafia.v2';
 const CAST = [
   {
     name: '민수', persona: '야근 끝에 막차를 탄 회사원', tag: '회사원',
-    alibi: '3호차에서 계속 졸고 있었다',
+    alibi: '{zone} 구석에서 계속 졸고 있었다',
     look: { skin: '#cf9a72', hair: '#12141b', style: 'short', coat: '#1b2434', shirt: '#dbe3ef', acc: 'glasses', accent: '#22d3ee', tie: '#8b1f2f' }
   },
   {
     name: '지연', persona: '야간 근무를 마친 간호사', tag: '간호사',
-    alibi: '2호차 화장실에 다녀왔다',
+    alibi: '화장실에 다녀왔다',
     look: { skin: '#f0c9a8', hair: '#3a2318', style: 'bob', coat: '#12313a', shirt: '#7fd8cd', acc: 'earring', accent: '#f59e0b', tie: null }
   },
   {
     name: '현우', persona: '논문 마감에 쫓기는 대학원생', tag: '대학원생',
-    alibi: '이어폰 끼고 창밖만 봤다',
+    alibi: '이어폰 끼고 창밖만 보고 있었다',
     look: { skin: '#d9a97e', hair: '#20180f', style: 'messy', coat: '#2b2a3f', shirt: '#c9c4dd', acc: 'headphone', accent: '#a78bfa', tie: null }
   },
   {
     name: '수진', persona: '새벽 비행을 앞둔 승무원', tag: '승무원',
-    alibi: '4호차에서 짐을 정리하고 있었다',
+    alibi: '{zone}에서 짐을 정리하고 있었다',
     look: { skin: '#f2d2b6', hair: '#231a1c', style: 'long', coat: '#2a1c2b', shirt: '#f0dfe6', acc: 'scarf', accent: '#f472b6', tie: null }
   },
   {
@@ -684,17 +688,17 @@ const CAST = [
   },
   {
     name: '서연', persona: '현장을 쫓는 프리랜서 사진기자', tag: '사진기자',
-    alibi: '1호차에서 사진을 정리하고 있었다',
+    alibi: '{zone}에서 사진을 정리하고 있었다',
     look: { skin: '#f2d0b4', hair: '#2a1a14', style: 'long', coat: '#241a2c', shirt: '#e7d7ea', acc: 'scarf', accent: '#f472b6', tie: null }
   },
   {
     name: '준호', persona: '막차 시간에만 도는 야간 택배기사', tag: '택배기사',
-    alibi: '화물칸에서 짐을 옮기고 있었다',
+    alibi: '짐을 옮기고 있었다',
     look: { skin: '#c08b60', hair: '#1a1712', style: 'buzz', coat: '#2a2e1c', shirt: '#cfd3b6', acc: 'none', accent: '#a3e635', tie: null }
   },
   {
     name: '유진', persona: '역 편의점 야간 아르바이트', tag: '편의점 직원',
-    alibi: '편의점 카운터에 계속 있었다',
+    alibi: '카운터에서 계속 근무 중이었다',
     look: { skin: '#edc6a4', hair: '#241c22', style: 'bob', coat: '#16222e', shirt: '#bcd8e6', acc: 'glasses', accent: '#38bdf8', tie: null }
   }
 ];
@@ -1053,6 +1057,7 @@ function after(ms, fn) { const t = setTimeout(() => { timers = timers.filter(x =
 function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
 const byId = id => G.players.find(p => p.id === id);
+const alibiOf = p => (p && p.cast ? fillLine(p.cast.alibi, {}) : '');
 const alivePlayers = () => G.players.filter(p => p.alive);
 const aliveHumans = () => G.players.filter(p => p.alive && !p.isBot);
 const aliveBots = () => G.players.filter(p => p.alive && p.isBot);
@@ -1131,14 +1136,13 @@ function buildClues() {
   const sc = SC();
   const maf = G.players.find(p => p.role === 'mafia');
   const innocents = G.players.filter(p => p.role !== 'mafia');
-  const kinds = shuffle(['real', 'flavor', 'false', 'flavor', 'real', 'false', 'real', 'flavor', 'false', 'real']);
-  if (kinds[0] !== 'real') { const i = kinds.indexOf('real'); kinds[0] = 'real'; kinds[i] = 'flavor'; }
+  const kinds = ['real', 'flavor'].concat(shuffle(['false', 'flavor', 'real', 'false', 'real', 'flavor', 'false', 'real']));
   const realPool = shuffle(sc.real);
   const falsePool = shuffle(sc.false);
   const flavPool = shuffle(sc.flavor);
   let ri_ = 0, fi = 0, fli = 0;
   const picks = shuffle(innocents);
-  const fill = (tpl, who) => fillLine(tpl, { name: who.cast.name === who.name ? who.name : who.name, seat: who.seat, alibi: who.cast.alibi });
+  const fill = (tpl, who) => fillLine(tpl, { name: who.name, seat: who.seat, alibi: alibiOf(who) });
   return kinds.map((k, i) => {
     let text = '', sub = null;
     if (k === 'real') { text = fill(realPool[ri_++ % realPool.length], maf); sub = maf.id; }
@@ -1527,7 +1531,7 @@ function resolveNight() {
     if (cand.length) {
       const t = pick(cand);
       const sc = SC();
-      const text = fillLine(pick(sc.false), { name: t.name, seat: t.seat, alibi: t.cast.alibi });
+      const text = fillLine(pick(sc.false), { name: t.name, seat: t.seat, alibi: alibiOf(t) });
       G.clues.push({ id: G.clues.length + 1, text, kind: 'false', sub: t.id, round: 0, forged: true });
     }
   }
@@ -1918,6 +1922,11 @@ const NoirScene = (() => {
     if (!start) start = ts;
     const t = (ts - start) / 1000;
     ctx.clearRect(0, 0, W, H);
+    const zk = 1.035 + Math.sin(t * 0.18) * 0.035;
+    ctx.save();
+    ctx.translate(W / 2 + Math.sin(t * 0.11) * W * 0.02, H / 2 + Math.cos(t * 0.13) * H * 0.02);
+    ctx.scale(zk, zk);
+    ctx.translate(-W / 2, -H / 2);
     const g = ctx.createLinearGradient(0, 0, W * 0.6, H);
     g.addColorStop(0, '#0a0f1a'); g.addColorStop(0.55, '#070a11'); g.addColorStop(1, '#03050a');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -1932,6 +1941,7 @@ const NoirScene = (() => {
     drawWeather(t);
     drawStrobe(t);
     drawGrain(t);
+    ctx.restore();
     const vg = ctx.createRadialGradient(W * 0.5, H * 0.45, H * 0.15, W * 0.5, H * 0.5, W * 0.72);
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.72)');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
@@ -1995,7 +2005,7 @@ function playerRow(p, opts) {
     <div class="pav">${portraitSVG(p, { k: 'av' })}</div>
     <div class="pmeta">
       <div class="pn">${esc(p.name)}${p.id === G.humans[0] ? ' <span class="me-tag">나</span>' : ''}</div>
-      <div class="pt">${esc(p.cast.tag)} · 알리바이: ${esc(p.cast.alibi)}</div>
+      <div class="pt">${esc(p.cast.tag)} · 알리바이: ${esc(alibiOf(p))}</div>
     </div>
     ${o.right || (alive ? '' : '<div class="dead-tag">ELIMINATED</div>')}
   </div>`;
@@ -2197,7 +2207,7 @@ function evidenceCard(c, i) {
   const gi = G.clues.findIndex(x => x.id === c.id);
   const num = pad2((gi >= 0 ? gi : i) + 1);
   return `<div class="clue ${c.kind === 'flavor' ? 'flav' : ''}">
-    <div class="cid"><span class="mag">🔍</span>EVIDENCE #${num}</div>
+    <div class="cid"><span class="mag">🔍</span><span>EVIDENCE #${num}</span></div>
     <div class="ct">${esc(c.text)}</div>
   </div>`;
 }
@@ -2398,7 +2408,7 @@ function executeScreen() {
     </div>
     <p class="muted small-gap">찬성 ${G.verdict.yes} · 반대 ${G.verdict.no}</p>
   </div>
-  <div class="stack" style="margin-bottom:14px"><button class="btn pri" data-act="continue">🌑 정전으로</button></div>`;
+  <div class="stack" style="margin-bottom:14px"><button class="btn pri" data-act="continue">계속 ▶</button></div>`;
 }
 
 /* =========================================================
@@ -2606,7 +2616,7 @@ function peekHTML() {
       <div class="emo">${role.icon}</div>
     </div>
     <div class="peek-extra">
-      <div class="kv"><span>내 알리바이</span><b>${esc(me.cast.alibi)}</b></div>
+      <div class="kv"><span>내 알리바이</span><b>${esc(alibiOf(me))}</b></div>
       <div class="kv"><span>직업 구성</span><b>${G.lineup.map(k => R(k).name).join(' · ')}</b></div>
     </div>
     ${intel.length ? `<div class="panel tight"><div class="h-sec"><span class="n">🔍</span> 조사 기록</div>${intel.map(i => `<div class="ir"><span>${esc(i.name)}</span><b class="${i.verdict === 'mafia' ? 'bad' : 'good'}">${i.verdict === 'mafia' ? '마피아' : '시민'}</b></div>`).join('')}</div>` : ''}
@@ -2625,7 +2635,7 @@ function renderBar() {
   const inner = $('#barinner');
   const chatty = G && (G.phase === 'day' || G.phase === 'defense');
   if (!chatty) { inner.innerHTML = ''; return; }
-  const me = byId(G.humans[0]);
+  const me = byId(pendingActor() || G.humans[0]);
   const listener = me && me.alive;
   inner.innerHTML = `<input class="inp" id="chatInput" maxlength="140" placeholder="${listener ? '알리바이 · 추측 · 반박을 말해보세요' : '관전 중 — 채팅은 읽기만 가능'}" ${listener ? '' : 'disabled'} />
     <button class="send" id="chatSend" ${listener ? '' : 'disabled'}>↑</button>`;
