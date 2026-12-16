@@ -843,7 +843,7 @@
       boot: '#2b2d38', eye: '#1a2030', aura: '#45d8ff', metal: '#d9dde6',
       armUp: '#efece1', armLow: '#e2ddce', pants: '#e6e2d4'
     },
-    body: { s: 1, hurtH: 202, hurtW: 58, hip: 99, torso: 63, headR: 17, neck: 10, shoulderW: 30, upArm: 38, foreArm: 36, thigh: 48, shin: 48, foot: 26, wArm: 14, wLeg: 18, bulk: 1.06 },
+    body: { s: 1, hurtH: 202, hurtW: 58, hip: 99, torso: 63, headR: 18, neck: 10, shoulderW: 30, upArm: 38, foreArm: 36, thigh: 48, shin: 48, foot: 27, wArm: 12.6, wLeg: 17, bulk: 1.06 },
     specials: [
       { cmd: '필살', name: '파동권', en: 'HADO BALL' },
       { cmd: '↓ + 필살', name: '승룡권', en: 'RISING DRAGON' },
@@ -865,7 +865,7 @@
       gi: '#2a1546', giShade: '#3d1d68', giDark: '#150a26', belt: '#ff2fa0',
       armUp: '#3a1a6e', armLow: '#4b2384', glove: '#f7cdb2', pants: '#2a1546'
     },
-    body: { s: .955, hurtH: 194, hurtW: 52, hip: 97, torso: 57, headR: 15.5, neck: 9, shoulderW: 24, upArm: 37, foreArm: 35, thigh: 50, shin: 50, foot: 24, wArm: 11.5, wLeg: 14.5, bulk: .96 },
+    body: { s: .955, hurtH: 194, hurtW: 52, hip: 97, torso: 57, headR: 16.2, neck: 9, shoulderW: 24, upArm: 37, foreArm: 35, thigh: 50, shin: 50, foot: 25, wArm: 10.4, wLeg: 14.2, bulk: .96 },
     specials: [
       { cmd: '필살', name: '전광 돌진 베기', en: 'LIGHTNING RUSH' },
       { cmd: '↓ + 필살 / 공중', name: '공중 급습', en: 'AIR AMBUSH' },
@@ -887,7 +887,7 @@
       gi: '#4a2d18', giShade: '#6b4326', giDark: '#2a1a0f', glove: '#cfd4de',
       armUp: '#c98a5b', armLow: '#c98a5b', pants: '#3b2416'
     },
-    body: { s: 1.06, hurtH: 224, hurtW: 88, hip: 97, torso: 69, headR: 19.5, neck: 11, shoulderW: 45, upArm: 45, foreArm: 43, thigh: 51, shin: 51, foot: 29, wArm: 21, wLeg: 26, bulk: 1.55 },
+    body: { s: 1.06, hurtH: 224, hurtW: 88, hip: 97, torso: 69, headR: 20, neck: 11, shoulderW: 46, upArm: 45, foreArm: 43, thigh: 51, shin: 51, foot: 31, wArm: 18.5, wLeg: 25, bulk: 1.55 },
     specials: [
       { cmd: '필살', name: '강철 래리어트', en: 'STEEL LARIAT' },
       { cmd: '↓ + 필살', name: '지진 스매시', en: 'QUAKE SMASH' },
@@ -909,7 +909,7 @@
       gi: '#0e1622', giShade: '#1a2a3e', giDark: '#070d15', belt: '#ff2f6e',
       armUp: '#17263a', armLow: '#1d3049', glove: '#0b1119', pants: '#12202f'
     },
-    body: { s: 1, hurtH: 198, hurtW: 56, hip: 99, torso: 60, headR: 16, neck: 9.5, shoulderW: 27, upArm: 37, foreArm: 35, thigh: 49, shin: 49, foot: 25, wArm: 12.5, wLeg: 15.5, bulk: 1.0 },
+    body: { s: 1, hurtH: 198, hurtW: 56, hip: 99, torso: 60, headR: 16.8, neck: 9.5, shoulderW: 27, upArm: 37, foreArm: 35, thigh: 49, shin: 49, foot: 26, wArm: 11.4, wLeg: 15.2, bulk: 1.0 },
     specials: [
       { cmd: '필살', name: '플라즈마 단검', en: 'PLASMA EDGE' },
       { cmd: '↓ + 필살', name: '잔상 기습', en: 'AFTERIMAGE RAID' },
@@ -2773,7 +2773,7 @@
     if (outline) { path(2.2); g.fillStyle = outline; g.fill(); }
     path(0); g.fillStyle = color; g.fill();
     if (rim) {
-      g.strokeStyle = rim; g.lineWidth = Math.max(1.1, w1 * .2); g.lineCap = 'round';
+      g.strokeStyle = rim; g.lineWidth = Math.max(.9, w1 * .16); g.lineCap = 'round';
       g.beginPath();
       g.moveTo(a.x + nx * w1 * .55 + w1 * .62, a.y + ny * w1 * .55);
       g.lineTo(b.x + nx * w2 * .55 + w2 * .62, b.y + ny * w2 * .55);
@@ -2794,7 +2794,7 @@
       return cols[k] || '#888';
     }
     var outline = o.noOutline ? null : 'rgba(9,11,20,0.92)';
-    var rim = o.noOutline ? null : rgba(cols.accent || '#88ccff', flash > 0 ? .1 : .38);
+    var rim = o.noOutline ? null : rgba(cols.accent || '#88ccff', flash > 0 ? .08 : .26);
     var hip = { x: P.hipX, y: b.hip - P.hipDip };
     var lean = P.lean;
     var chest = { x: hip.x + Math.sin(lean) * b.torso * .66, y: hip.y + Math.cos(lean) * b.torso };
@@ -2829,8 +2829,11 @@
     taper(g, armB.e, armB.h, b.wArm * .76, b.wArm * .58, shade(col('armLow'), -.34), outline);
     drawHand(g, f, P, armB.h, armB.ang, col, outline, { noOutline: o.noOutline, dim: true });
 
-    /* ── torso ── */
+    /* ── shoulder mass + pelvis sit behind the torso ── */
     var hipW = 15.5 * b.bulk, chestW = b.shoulderW * .7, waistW = hipW * .88;
+    blobCircle(g, shF.x, shF.y, b.wArm * .82, col('armUp'), outline, 2);
+    blobCircle(g, shB.x, shB.y, b.wArm * .78, shade(col('armUp'), -.22), outline, 2);
+    blobCircle(g, hip.x, hip.y + 2, hipW * .92, col('giDark'), outline, 2.2);
     var tg = g.createLinearGradient(chest.x + chestW, chest.y, chest.x - chestW, chest.y - 6);
     tg.addColorStop(0, col('gi'));
     tg.addColorStop(.42, col('giShade'));
@@ -2846,10 +2849,12 @@
     if (outline) { torsoPath(2.2); g.fillStyle = outline; g.fill(); }
     torsoPath(0);
     g.fillStyle = tg; g.fill();
-    /* shoulder mass + pelvis */
-    blobCircle(g, shF.x, shF.y, b.wArm * .96, col('armUp'), outline, 2);
-    blobCircle(g, shB.x, shB.y, b.wArm * .9, shade(col('armUp'), -.22), outline, 2);
-    blobCircle(g, hip.x, hip.y + 2, hipW * .9, col('giDark'), outline, 2);
+    /* trapezius shading */
+    g.strokeStyle = 'rgba(0,0,0,0.14)'; g.lineWidth = 2;
+    g.beginPath();
+    g.moveTo(neck.x - b.headR * .34, neck.y - 6);
+    g.quadraticCurveTo(chest.x - chestW * .3, chest.y + 2, shB.x, shB.y);
+    g.stroke();
 
     /* ── front leg ── */
     taper(g, { x: hip.x + 4, y: hip.y }, legF.k, b.wLeg * .98, b.wLeg * .78, col('pants'), outline);
@@ -2950,9 +2955,9 @@
       /* belt */
       g.save();
       g.translate(hip.x, hip.y + 5); g.rotate(-P.lean * .6);
-      g.fillStyle = col('belt'); g.fillRect(-hw - 4, -4.5, (hw + 4) * 2, 9);
-      g.fillStyle = shade(f.def.colors.belt, .34); g.fillRect(-hw - 4, 2.4, (hw + 4) * 2, 1.8);
-      g.fillStyle = shade(f.def.colors.belt, .12); g.fillRect(-4, -5.5, 9, 11);
+      g.fillStyle = col('belt'); g.fillRect(-hw - 4, -3.6, (hw + 4) * 2, 7.2);
+      g.fillStyle = shade(f.def.colors.belt, .34); g.fillRect(-hw - 4, 1.8, (hw + 4) * 2, 1.5);
+      g.fillStyle = shade(f.def.colors.belt, .12); g.fillRect(-4.5, -4.4, 9, 9);
       g.restore();
       /* headband tails */
       g.strokeStyle = col('band'); g.lineWidth = 5.5; g.lineCap = 'round';
