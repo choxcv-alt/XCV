@@ -85,6 +85,23 @@
       color: var(--text-sub);
       flex-shrink: 0;
     }
+    .card.noir {
+      background: linear-gradient(160deg, #131a28, #07090f 70%);
+      border-color: #2a3345;
+      color: #e9eef7;
+      position: relative;
+      overflow: hidden;
+    }
+    .card.noir::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(60% 120% at 12% 0%, rgba(239, 68, 68, 0.22), transparent 60%);
+    }
+    .card.noir .body p { color: #9aa6bd; }
+    .card.noir .go { color: #ef4444; }
+    .card.noir .icon { background: #07090f; border: 1px solid #39445c; }
     footer { text-align: center; font-size: 12px; color: var(--text-sub); }
   </style>
 </head>
@@ -92,10 +109,19 @@
   <div class="wrap">
     <header>
       <h1>🚇 교통 퀴즈 아케이드 🚌</h1>
-      <p>서울 · 도쿄 · 런던 · 뉴욕 나라별 팩 + 음성 플레이 지원!<br />지하철 노선과 버스 정류장을 맞혀 보세요.</p>
+      <p>서울 · 도쿄 · 런던 · 뉴욕 나라별 팩 + 음성 플레이 지원!<br />막차 추리극부터 지하철 노선·버스 정류장 퀴즈까지.</p>
     </header>
 
     <main class="cards">
+      <a class="card noir" href="./crime-mafia/">
+        <div class="icon">🎭</div>
+        <div class="body">
+          <h2>크라임씬 마피아 : 막차 편</h2>
+          <p>밀실 추리 × 마피아42 · AI 대전 &amp; 한 폰 파티 · 매판 새로운 사건</p>
+        </div>
+        <div class="go" aria-hidden="true">›</div>
+      </a>
+
       <a class="card" href="./subway-quiz/">
         <div class="icon"><img src="./subway-quiz/icon-192.png" alt="지하철 퀴즈 아이콘" /></div>
         <div class="body">
