@@ -123,7 +123,9 @@ input{font-family:inherit;font-size:inherit;color:inherit}
   .castc:hover{transform:translateY(-2px)}
   .btn.ghost:hover{background:rgba(255,255,255,.07)}
 }
-.clue{animation:clueIn .34s ease both}
+/* 증거 카드는 새로 나올 때만 등장 연출 — 다시 그릴 때마다 깜박이지 않도록 */
+.clue.fresh{animation:clueIn .42s ease both}
+.clue{will-change:auto}
 .icon-btn:active{transform:scale(.92)}
 .icon-btn.mute{font-size:12px;opacity:.8}
 .seg button:active{transform:scale(.96)}
@@ -3231,6 +3233,10 @@ function layoutKey() {
   /* chat-only churn (sequence counter, last line) must not rebuild the whole screen,
      otherwise every bot line restarts the panel/clue animations */
   delete c.seq; delete c.lastLine;
+  /* 토론/대면 진행도는 게이트(3)까지만 의미가 있으니, 이후 메시지마다 전체 화면을 다시 그리지 않는다 */
+  c.debateLines = Math.min(c.debateLines || 0, 3);
+  c.openingLines = Math.min(c.openingLines || 0, 3);
+  delete c.said; delete c.voteHistory;
   return JSON.stringify(c) + '|' + (UI.pick || '') + '|' + (UI.mafiaFake ? 1 : 0) + '|' + (UI.passOk || '')
     + '|p' + (UI.peek ? 1 : 0) + '|c' + (UI.caseOpen ? 1 : 0) + '|k' + (UI.peekPid || '') + '|d' + (UI.defStance || '')
     + '|e' + (UI.pinSel || '');
