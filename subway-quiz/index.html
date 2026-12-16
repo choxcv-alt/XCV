@@ -57,10 +57,10 @@
     .wrap {
       max-width: 720px;
       margin: 0 auto;
-      padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+      padding: 14px 16px calc(28px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       min-height: 100dvh;
     }
 
@@ -68,7 +68,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -89,18 +89,43 @@
       font-weight: 800;
       font-size: 15px;
       flex-shrink: 0;
-      letter-spacing: -0.5px;
     }
 
     .brand h1 {
       margin: 0;
       font-family: "Do Hyeon", "Pretendard", sans-serif;
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 400;
-      letter-spacing: -0.2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-toggle {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-toggle.on {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+      color: var(--accent);
     }
 
     .best-pill {
@@ -113,6 +138,35 @@
       border: 1px solid var(--border);
       color: var(--text-sub);
       white-space: nowrap;
+    }
+
+    /* 나라/도시 팩 선택 */
+    .city-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .city-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+    }
+
+    .city-btn.active {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+      color: var(--text);
     }
 
     .mode-tabs {
@@ -133,7 +187,6 @@
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .mode-btn.active {
@@ -152,7 +205,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -172,55 +225,62 @@
 
     .hearts {
       letter-spacing: 2px;
-      font-size: 16px;
+      font-size: 15px;
     }
 
-    /* 서울 지하철 역명판 스타일 카드 */
     .signboard {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       box-shadow: var(--shadow);
       overflow: hidden;
-      position: relative;
     }
 
     .sign-bar {
-      height: 10px;
+      height: 9px;
       background: linear-gradient(90deg, #0052a4 0%, #00a84d 20%, #ef7c1c 40%, #00a5de 60%, #996cac 80%, #e6186c 100%);
     }
 
     .sign-body {
-      padding: 24px 18px 20px;
+      padding: 20px 16px 18px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .q-meta {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-sub);
       background: var(--surface-muted);
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 999px;
     }
 
     .station-pill {
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px 26px;
+      padding: 11px 24px;
       border-radius: 999px;
       border: 4px solid var(--text);
       background: var(--surface);
       font-family: "Do Hyeon", "Pretendard", sans-serif;
-      font-size: clamp(28px, 7vw, 38px);
+      font-size: clamp(24px, 6.2vw, 35px);
       letter-spacing: -0.5px;
       line-height: 1.15;
-      margin: 4px 0;
+      margin: 2px 0;
+    }
+
+    .station-sub {
+      font-family: "Pretendard", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-top: 2px;
     }
 
     .q-hint {
@@ -229,12 +289,45 @@
       margin: 0;
     }
 
+    .voice-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mic-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mic-btn.listening {
+      border-color: #d92d20;
+      background: rgba(217, 45, 32, 0.14);
+      color: #d92d20;
+    }
+
+    .voice-status {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
     .selected-preview {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
-      min-height: 28px;
+      min-height: 26px;
     }
 
     .line-chip {
@@ -246,7 +339,6 @@
       color: #fff;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: -0.2px;
     }
 
     .feedback {
@@ -257,7 +349,7 @@
       line-height: 1.45;
       display: none;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       text-align: left;
     }
 
@@ -279,7 +371,7 @@
 
     .feedback-head {
       font-weight: 800;
-      font-size: 14.5px;
+      font-size: 14px;
     }
 
     .feedback-lines {
@@ -292,17 +384,6 @@
       color: var(--text);
       font-size: 13px;
       margin: 0;
-    }
-
-    /* 노선 선택 그리드 */
-    .grid-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin: 2px 2px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
     .line-grid {
@@ -318,20 +399,19 @@
     }
 
     .line-btn {
-      position: relative;
       border: 2px solid var(--border);
       background: var(--surface);
       color: var(--text);
       border-radius: 14px;
-      padding: 12px 8px;
+      padding: 11px 7px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      font-size: 14px;
+      gap: 6px;
+      font-size: 13px;
       font-weight: 700;
-      transition: transform 0.08s ease, border-color 0.12s ease, background 0.12s ease;
+      transition: transform 0.08s ease, border-color 0.12s ease;
     }
 
     .line-btn:active {
@@ -339,8 +419,8 @@
     }
 
     .line-btn .dot {
-      width: 14px;
-      height: 14px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -375,7 +455,6 @@
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.08s ease;
     }
 
     .btn-primary {
@@ -395,7 +474,6 @@
       flex: 0.55;
     }
 
-    /* 게임 오버 화면 */
     .result-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -471,11 +549,21 @@
         <div class="brand-mark">M</div>
         <h1>지하철 노선 맞추기</h1>
       </div>
-      <div class="best-pill" id="bestPill">BEST 0</div>
+      <div class="header-right">
+        <button class="icon-toggle" id="ttsToggle" title="문제 음성 읽기">🔊 읽기</button>
+        <div class="best-pill" id="bestPill">BEST 0</div>
+      </div>
     </header>
 
-    <div class="mode-tabs" role="tablist">
-      <button class="mode-btn active" data-mode="core" id="modeCore">⚡ 1~9호선</button>
+    <div class="city-strip" role="tablist">
+      <button class="city-btn active" data-city="seoul">🇰🇷 서울</button>
+      <button class="city-btn" data-city="tokyo">🇯🇵 도쿄</button>
+      <button class="city-btn" data-city="london">🇬🇧 런던</button>
+      <button class="city-btn" data-city="nyc">🇺🇸 뉴욕</button>
+    </div>
+
+    <div class="mode-tabs" role="tablist" id="modeTabs">
+      <button class="mode-btn active" data-mode="core" id="modeCore">⚡ 기본 노선</button>
       <button class="mode-btn" data-mode="master" id="modeMaster">🔥 환승 마스터</button>
       <button class="mode-btn" data-mode="time" id="modeTime">⏱️ 60초 타임어택</button>
     </div>
@@ -491,17 +579,26 @@
       </div>
       <div class="hud-box">
         <span class="hud-label" id="thirdHudLabel">남은 기회</span>
-        <span class="hud-val hearts" id="heartsVal">❤️❤️❤️</span>
+        <span class="hud-val hearts" id="thirdVal">❤️❤️❤️</span>
       </div>
     </div>
 
-    <main id="playArea" style="display:flex; flex-direction:column; gap:14px; flex:1;">
+    <main id="playArea" style="display:flex; flex-direction:column; gap:12px; flex:1;">
       <section class="signboard">
         <div class="sign-bar"></div>
         <div class="sign-body">
-          <div class="q-meta" id="qMeta">1번째 역 · 1~9호선 기준</div>
-          <div class="station-pill" id="stationName">사당</div>
+          <div class="q-meta" id="qMeta">1번째 역 · 서울</div>
+          <div class="station-pill" id="stationPill">
+            <span id="stationName">사당</span>
+            <span class="station-sub hidden" id="stationSub"></span>
+          </div>
           <p class="q-hint" id="qHint">이 역을 지나는 노선을 모두 선택하세요</p>
+
+          <div class="voice-row">
+            <button class="mic-btn" id="micBtn" type="button">🎙️ 말로 답하기</button>
+            <span class="voice-status" id="voiceStatus"></span>
+          </div>
+
           <div class="selected-preview" id="selectedPreview"></div>
 
           <div class="feedback" id="feedbackBox">
@@ -511,11 +608,6 @@
           </div>
         </div>
       </section>
-
-      <div class="grid-title">
-        <span id="gridHint">해당하는 노선을 모두 누른 뒤 정답 확인</span>
-        <span id="poolLabel">1~9호선</span>
-      </div>
 
       <div class="line-grid" id="lineGrid"></div>
 
@@ -548,112 +640,154 @@
   </div>
 
   <script>
-    const LINES = {
-      "1": { name: "1호선", color: "#0052A4" },
-      "2": { name: "2호선", color: "#00A84D" },
-      "3": { name: "3호선", color: "#EF7C1C" },
-      "4": { name: "4호선", color: "#00A5DE" },
-      "5": { name: "5호선", color: "#996CAC" },
-      "6": { name: "6호선", color: "#CD7C2F" },
-      "7": { name: "7호선", color: "#747F00" },
-      "8": { name: "8호선", color: "#E6186C" },
-      "9": { name: "9호선", color: "#BDB092" },
-      "신분당": { name: "신분당선", color: "#D4003B" },
-      "수인분당": { name: "수인분당선", color: "#F5A200" },
-      "경의중앙": { name: "경의중앙선", color: "#77C4A3" },
-      "공항": { name: "공항철도", color: "#0090D2" }
+    const PACKS = {
+      seoul: {
+        label: "서울",
+        lines: {
+          "1": { name: "1호선", color: "#0052A4", aliases: ["1호선", "일호선", "1"] },
+          "2": { name: "2호선", color: "#00A84D", aliases: ["2호선", "이호선", "2"] },
+          "3": { name: "3호선", color: "#EF7C1C", aliases: ["3호선", "삼호선", "3"] },
+          "4": { name: "4호선", color: "#00A5DE", aliases: ["4호선", "사호선", "4"] },
+          "5": { name: "5호선", color: "#996CAC", aliases: ["5호선", "오호선", "5"] },
+          "6": { name: "6호선", color: "#CD7C2F", aliases: ["6호선", "육호선", "6"] },
+          "7": { name: "7호선", color: "#747F00", aliases: ["7호선", "칠호선", "7"] },
+          "8": { name: "8호선", color: "#E6186C", aliases: ["8호선", "팔호선", "8"] },
+          "9": { name: "9호선", color: "#BDB092", aliases: ["9호선", "구호선", "9"] },
+          "신분당": { name: "신분당선", color: "#D4003B", aliases: ["신분당", "신분당선"] },
+          "수인분당": { name: "수인분당선", color: "#F5A200", aliases: ["수인분당", "분당선"] },
+          "경의중앙": { name: "경의중앙선", color: "#77C4A3", aliases: ["경의중앙", "경의선", "중앙선"] },
+          "공항": { name: "공항철도", color: "#0090D2", aliases: ["공항철도", "공항선", "공항"] }
+        },
+        corePool: ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+        masterPool: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "신분당", "수인분당", "경의중앙", "공항"],
+        coreStations: [
+          { name: "종각", lines: ["1"], note: "종로1가 중심, 1호선 단독역이에요." },
+          { name: "시청", lines: ["1", "2"], note: "1호선과 2호선이 만나는 도심 환승역이에요." },
+          { name: "동대문", lines: ["1", "4"], note: "흥인지문 앞 1·4호선 환승역이에요." },
+          { name: "종로3가", lines: ["1", "3", "5"], note: "1·3·5호선 3개 노선이 모이는 대표 환승역!" },
+          { name: "신도림", lines: ["1", "2"], note: "1호선과 2호선이 만나는 서남권 핵심 환승역이에요." },
+          { name: "노량진", lines: ["1", "9"], note: "1호선과 9호선 급행이 만나는 역이에요." },
+          { name: "가산디지털단지", lines: ["1", "7"], note: "1호선과 7호선 환승역이에요." },
+          { name: "성수", lines: ["2"], note: "2호선 본선과 성수지선이 갈라지는 역이에요." },
+          { name: "삼성", lines: ["2"], note: "코엑스 앞 2호선 역이에요." },
+          { name: "교대", lines: ["2", "3"], note: "2호선과 3호선이 만나는 서초 환승역이에요." },
+          { name: "사당", lines: ["2", "4"], note: "2호선과 4호선이 만나는 대표 환승역이에요." },
+          { name: "을지로3가", lines: ["2", "3"], note: "2호선과 3호선이 만나는 을지로 환승역이에요." },
+          { name: "동대문역사문화공원", lines: ["2", "4", "5"], note: "2·4·5호선 트리플 환승역이에요." },
+          { name: "건대입구", lines: ["2", "7"], note: "2호선과 7호선이 만나는 역이에요." },
+          { name: "잠실", lines: ["2", "8"], note: "롯데월드타워 앞 2·8호선 환승역이에요." },
+          { name: "합정", lines: ["2", "6"], note: "2호선과 6호선이 만나는 마포 환승역이에요." },
+          { name: "고속터미널", lines: ["3", "7", "9"], note: "3·7·9호선 3개 노선이 만나는 대형 환승역이에요." },
+          { name: "여의도", lines: ["5", "9"], note: "5호선과 9호선이 만나는 금융가 환승역이에요." },
+          { name: "천호", lines: ["5", "8"], note: "5호선과 8호선 환승역이에요." },
+          { name: "혜화", lines: ["4"], note: "대학로 4호선 역이에요." },
+          { name: "이태원", lines: ["6"], note: "6호선 대표 역이에요." },
+          { name: "총신대입구(이수)", lines: ["4", "7"], note: "4호선과 7호선이 만나는 역이에요." }
+        ],
+        masterStations: [
+          { name: "강남", lines: ["2", "신분당"], note: "2호선과 신분당선이 만나는 핵심 환승역!" },
+          { name: "신사", lines: ["3", "신분당"], note: "3호선과 신분당선이 만나요." },
+          { name: "신논현", lines: ["9", "신분당"], note: "9호선과 신분당선이 만나는 역이에요." },
+          { name: "선릉", lines: ["2", "수인분당"], note: "2호선과 수인분당선 환승역이에요." },
+          { name: "왕십리", lines: ["2", "5", "수인분당", "경의중앙"], note: "4개 노선이 모이는 쿼드러플 환승역!" },
+          { name: "홍대입구", lines: ["2", "공항", "경의중앙"], note: "2호선·공항철도·경의중앙선 3개 노선이 만나요." },
+          { name: "공덕", lines: ["5", "6", "공항", "경의중앙"], note: "5·6·공항철도·경의중앙 4개 노선이 모이는 역!" },
+          { name: "용산", lines: ["1", "경의중앙"], note: "1호선과 경의중앙선이 만나는 역이에요." },
+          { name: "이촌", lines: ["4", "경의중앙"], note: "국립중앙박물관 앞 4·경의중앙 환승역이에요." },
+          { name: "마곡나루", lines: ["9", "공항"], note: "9호선과 공항철도가 만나는 강서 환승역이에요." },
+          { name: "고속터미널", lines: ["3", "7", "9"], note: "3·7·9호선 트리플 환승역!" },
+          { name: "종로3가", lines: ["1", "3", "5"], note: "1·3·5호선 트리플 환승역!" }
+        ]
+      },
+      tokyo: {
+        label: "도쿄",
+        lines: {
+          "야마노테": { name: "야마노테선", color: "#9ACD32", aliases: ["야마노테", "야마노테선"] },
+          "긴자": { name: "긴자선", color: "#FF9500", aliases: ["긴자", "긴자선"] },
+          "마루노우치": { name: "마루노우치선", color: "#F62E36", aliases: ["마루노우치", "마루노우치선"] },
+          "히비야": { name: "히비야선", color: "#B5B5AC", aliases: ["히비야", "히비야선"] },
+          "한조몬": { name: "한조몬선", color: "#8F76D6", aliases: ["한조몬", "한조몬선"] },
+          "치요다": { name: "치요다선", color: "#00BB85", aliases: ["치요다", "치요다선"] },
+          "도자이": { name: "도자이선", color: "#009BBF", aliases: ["도자이", "도자이선"] },
+          "후쿠토신": { name: "후쿠토신선", color: "#9C5E31", aliases: ["후쿠토신", "후쿠토신선"] },
+          "오에도": { name: "오에도선", color: "#B6007A", aliases: ["오에도", "오에도선"] }
+        },
+        corePool: ["야마노테", "긴자", "마루노우치", "히비야", "한조몬", "치요다", "도자이", "후쿠토신", "오에도"],
+        masterPool: ["야마노테", "긴자", "마루노우치", "히비야", "한조몬", "치요다", "도자이", "후쿠토신", "오에도"],
+        coreStations: [
+          { name: "도쿄 (東京)", sub: "Tokyo", lines: ["야마노테", "마루노우치"], note: "JR 야마노테선과 메트로 마루노우치선이 지나요." },
+          { name: "긴자 (銀座)", sub: "Ginza", lines: ["긴자", "마루노우치", "히비야"], note: "긴자선·마루노우치선·히비야선 3개 메트로 노선이 만나요!" },
+          { name: "시부야 (渋谷)", sub: "Shibuya", lines: ["야마노테", "긴자", "한조몬", "후쿠토신"], note: "야마노테·긴자·한조몬·후쿠토신선이 모이는 핵심 역!" },
+          { name: "오모테산도 (表参道)", sub: "Omotesando", lines: ["긴자", "한조몬", "치요다"], note: "긴자·한조몬·치요다선이 같은 승강장에서 환승돼요." },
+          { name: "우에노 (上野)", sub: "Ueno", lines: ["야마노테", "긴자", "히비야"], note: "야마노테·긴자·히비야선이 지나는 나리타 스카이라이너 거점!" },
+          { name: "아키하바라 (秋葉原)", sub: "Akihabara", lines: ["야마노테", "히비야"], note: "JR 야마노테선과 메트로 히비야선이 지나요." },
+          { name: "롯폰기 (六本木)", sub: "Roppongi", lines: ["히비야", "오에도"], note: "히비야선과 도영 오에도선이 만나는 역이에요." },
+          { name: "메이지진구마에 (하라주쿠)", sub: "Meiji-jingumae", lines: ["치요다", "후쿠토신"], note: "치요다선과 후쿠토신선이 만나며 하라주쿠역 바로 옆이에요." },
+          { name: "오테마치 (大手町)", sub: "Otemachi", lines: ["마루노우치", "도자이", "치요다", "한조몬"], note: "도쿄 최대급 환승역 중 하나로 메트로 4개 노선이 모여요." },
+          { name: "아사쿠사 (浅草)", sub: "Asakusa", lines: ["긴자"], note: "도쿄 메트로 긴자선의 시종착역이에요." },
+          { name: "신바시 (新橋)", sub: "Shimbashi", lines: ["야마노테", "긴자"], note: "유리카모메 환승 거점이자 야마노테·긴자선이 지나요." },
+          { name: "다카다노바바 (高田馬場)", sub: "Takadanobaba", lines: ["야마노테", "도자이"], note: "야마노테선과 도자이선이 만나는 역이에요." }
+        ],
+        masterStations: null
+      },
+      london: {
+        label: "런던",
+        lines: {
+          "Central": { name: "Central", color: "#E32017", aliases: ["센트럴", "central"] },
+          "Piccadilly": { name: "Piccadilly", color: "#003688", aliases: ["피카딜리", "piccadilly"] },
+          "Jubilee": { name: "Jubilee", color: "#A0A5A9", aliases: ["주빌리", "jubilee"] },
+          "Victoria": { name: "Victoria", color: "#0098D4", aliases: ["빅토리아", "victoria"] },
+          "Northern": { name: "Northern", color: "#111111", aliases: ["노던", "northern"] },
+          "Bakerloo": { name: "Bakerloo", color: "#B36305", aliases: ["베이컬루", "bakerloo"] },
+          "Circle": { name: "Circle", color: "#FFD300", aliases: ["서클", "circle"] },
+          "District": { name: "District", color: "#00782A", aliases: ["디스트릭트", "district"] }
+        },
+        corePool: ["Central", "Piccadilly", "Jubilee", "Victoria", "Northern", "Bakerloo", "Circle", "District"],
+        masterPool: ["Central", "Piccadilly", "Jubilee", "Victoria", "Northern", "Bakerloo", "Circle", "District"],
+        coreStations: [
+          { name: "Oxford Circus", sub: "옥스퍼드 서커스", lines: ["Central", "Victoria", "Bakerloo"], note: "쇼핑 중심지! Central·Victoria·Bakerloo 3개 노선이 만나요." },
+          { name: "Piccadilly Circus", sub: "피카딜리 서커스", lines: ["Piccadilly", "Bakerloo"], note: "전광판 광장 아래 Piccadilly와 Bakerloo선이 지나요." },
+          { name: "King's Cross St. Pancras", sub: "킹스크로스", lines: ["Piccadilly", "Victoria", "Northern", "Circle"], note: "유로스타 출발지! 6개 노선이 모이는 런던 최대 환승 허브(해머스미스·메트로폴리탄 포함)." },
+          { name: "Westminster", sub: "웨스트민스터", lines: ["Jubilee", "Circle", "District"], note: "빅벤 바로 앞! Jubilee·Circle·District선이 지나요." },
+          { name: "Waterloo", sub: "워털루", lines: ["Jubilee", "Northern", "Bakerloo"], note: "런던아이 근처 대표 환승역이에요(Waterloo & City 포함)." },
+          { name: "Victoria", sub: "빅토리아", lines: ["Victoria", "Circle", "District"], note: "버킹엄 궁전 근처 Victoria·Circle·District선 환승역!" },
+          { name: "Bond Street", sub: "본드 스트리트", lines: ["Central", "Jubilee"], note: "Central선과 Jubilee선이 만나요(Elizabeth선 포함)." },
+          { name: "Green Park", sub: "그린 파크", lines: ["Piccadilly", "Jubilee", "Victoria"], note: "히드로 공항 가는 Piccadilly선과 Jubilee·Victoria선이 만나요." },
+          { name: "London Bridge", sub: "런던 브리지", lines: ["Jubilee", "Northern"], note: "버로우 마켓·더 샤드 앞 Jubilee·Northern선 환승역!" },
+          { name: "Leicester Square", sub: "레스터 스퀘어", lines: ["Piccadilly", "Northern"], note: "웨스트엔드 극장가 중심, Piccadilly·Northern선이 만나요." }
+        ],
+        masterStations: null
+      },
+      nyc: {
+        label: "뉴욕",
+        lines: {
+          "A": { name: "A·C·E (파랑)", color: "#0039A6", aliases: ["a", "c", "e", "에이", "파랑"] },
+          "1": { name: "1·2·3 (빨강)", color: "#EE352E", aliases: ["1", "2", "3", "일", "빨강"] },
+          "4": { name: "4·5·6 (초록)", color: "#00933C", aliases: ["4", "5", "6", "사", "초록"] },
+          "N": { name: "N·Q·R·W (노랑)", color: "#FCCC0A", aliases: ["n", "q", "r", "w", "엔", "노랑"] },
+          "B": { name: "B·D·F·M (주황)", color: "#FF6319", aliases: ["b", "d", "f", "m", "주황"] },
+          "7": { name: "7 (보라)", color: "#B933AD", aliases: ["7", "칠", "보라"] },
+          "L": { name: "L (회색)", color: "#A7A9AC", aliases: ["l", "엘", "회색"] },
+          "G": { name: "G (연두)", color: "#6CBE45", aliases: ["g", "지", "연두"] }
+        },
+        corePool: ["A", "1", "4", "N", "B", "7", "L", "G"],
+        masterPool: ["A", "1", "4", "N", "B", "7", "L", "G"],
+        coreStations: [
+          { name: "Times Sq–42 St", sub: "타임스 스퀘어", lines: ["1", "N", "7"], note: "1·2·3, N·Q·R·W, 7호선(및 S·A·C·E 연결)이 모이는 뉴욕 중심!" },
+          { name: "Grand Central–42 St", sub: "그랜드 센트럴", lines: ["4", "7"], note: "동부 맨해튼의 심장, 4·5·6호선과 7호선이 만나요." },
+          { name: "34 St–Herald Sq", sub: "헤럴드 스퀘어", lines: ["B", "N"], note: "메이시스 백화점 앞! 주황 B·D·F·M과 노랑 N·Q·R·W가 만나요." },
+          { name: "14 St–Union Sq", sub: "유니온 스퀘어", lines: ["4", "N", "L"], note: "4·5·6, N·Q·R·W, L선이 만나는 다운타운 허브!" },
+          { name: "34 St–Penn Station", sub: "펜 스테이션 (8번가)", lines: ["A"], note: "8번가 쪽 Penn Station은 파랑 A·C·E 노선이 지나요." },
+          { name: "59 St–Columbus Circle", sub: "콜럼버스 서클", lines: ["A", "1", "B"], note: "센트럴파크 남서쪽 입구, A·C(E는 53가)·1·B·D가 만나요." },
+          { name: "Fulton St", sub: "풀턴 스트리트", lines: ["A", "1", "4"], note: "월스트리트 근처 대형 환승역! A·C, 2·3, 4·5(및 J·Z)가 모여요." },
+          { name: "Bedford Av", sub: "베드포드 애비뉴", lines: ["L"], note: "브루클린 윌리엄스버그 중심, L선 단독역이에요." },
+          { name: "Court Sq", sub: "코트 스퀘어", lines: ["7", "G", "A"], note: "퀸즈 롱아일랜드시티, 7·G·E·M이 만나는 환승역!" }
+        ],
+        masterStations: null
+      }
     };
 
-    const CORE_POOL = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
-    const MASTER_POOL = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "신분당", "수인분당", "경의중앙", "공항"];
-
-    const CORE_STATIONS = [
-      { name: "종각", lines: ["1"], note: "종로1가 중심, 1호선 단독역이에요." },
-      { name: "시청", lines: ["1", "2"], note: "1호선과 2호선이 만나는 도심 환승역이에요." },
-      { name: "동대문", lines: ["1", "4"], note: "흥인지문 앞 1·4호선 환승역이에요." },
-      { name: "종로3가", lines: ["1", "3", "5"], note: "1·3·5호선 3개 노선이 모이는 대표 환승역!" },
-      { name: "신도림", lines: ["1", "2"], note: "1호선과 2호선(신정지선 포함)이 만나는 서남권 핵심 환승역이에요." },
-      { name: "노량진", lines: ["1", "9"], note: "1호선과 9호선 급행이 만나는 역이에요." },
-      { name: "가산디지털단지", lines: ["1", "7"], note: "1호선과 7호선 환승역이에요." },
-      { name: "석계", lines: ["1", "6"], note: "1호선과 6호선이 만나는 동북권 환승역이에요." },
-      { name: "성수", lines: ["2"], note: "2호선 본선과 성수지선이 갈라지는 2호선 역이에요." },
-      { name: "삼성", lines: ["2"], note: "코엑스 앞 2호선 역이에요." },
-      { name: "역삼", lines: ["2"], note: "테헤란로 2호선 단독역이에요." },
-      { name: "신촌", lines: ["2"], note: "지하철 신촌역은 2호선이에요. (경의중앙선 신촌역은 별도)" },
-      { name: "서울대입구", lines: ["2"], note: "관악구 대표 2호선 역이에요." },
-      { name: "교대", lines: ["2", "3"], note: "2호선과 3호선이 만나는 서초 환승역이에요." },
-      { name: "사당", lines: ["2", "4"], note: "2호선과 4호선이 만나는 대표 환승역이에요." },
-      { name: "을지로3가", lines: ["2", "3"], note: "2호선과 3호선이 만나는 을지로 환승역이에요." },
-      { name: "을지로4가", lines: ["2", "5"], note: "2호선과 5호선이 만나는 역이에요." },
-      { name: "동대문역사문화공원", lines: ["2", "4", "5"], note: "2·4·5호선 트리플 환승역이에요." },
-      { name: "건대입구", lines: ["2", "7"], note: "2호선과 7호선이 만나는 역이에요." },
-      { name: "잠실", lines: ["2", "8"], note: "롯데월드타워 앞 2·8호선 환승역이에요." },
-      { name: "당산", lines: ["2", "9"], note: "2호선과 9호선이 만나는 한강 남단 환승역이에요." },
-      { name: "종합운동장", lines: ["2", "9"], note: "잠실종합운동장 앞 2·9호선 환승역이에요." },
-      { name: "대림", lines: ["2", "7"], note: "2호선과 7호선 환승역이에요." },
-      { name: "영등포구청", lines: ["2", "5"], note: "2호선과 5호선이 만나는 영등포 환승역이에요." },
-      { name: "신당", lines: ["2", "6"], note: "2호선과 6호선 환승역이에요." },
-      { name: "합정", lines: ["2", "6"], note: "2호선과 6호선이 만나는 마포 환승역이에요." },
-      { name: "충정로", lines: ["2", "5"], note: "2호선과 5호선 환승역이에요." },
-      { name: "경복궁", lines: ["3"], note: "광화문 서쪽 3호선 역이에요." },
-      { name: "안국", lines: ["3"], note: "북촌·인사동 입구 3호선 역이에요." },
-      { name: "압구정", lines: ["3"], note: "3호선 단독역이에요." },
-      { name: "충무로", lines: ["3", "4"], note: "3호선과 4호선이 만나는 역이에요." },
-      { name: "약수", lines: ["3", "6"], note: "3호선과 6호선 환승역이에요." },
-      { name: "고속터미널", lines: ["3", "7", "9"], note: "3·7·9호선 3개 노선이 만나는 대형 환승역이에요." },
-      { name: "가락시장", lines: ["3", "8"], note: "3호선 종점 부근 3·8호선 환승역이에요." },
-      { name: "불광", lines: ["3", "6"], note: "은평구 3·6호선 환승역이에요." },
-      { name: "혜화", lines: ["4"], note: "대학로 4호선 역이에요." },
-      { name: "명동", lines: ["4"], note: "4호선 대표 도심역이에요." },
-      { name: "총신대입구(이수)", lines: ["4", "7"], note: "4호선(총신대입구)과 7호선(이수)이 만나는 역이에요." },
-      { name: "삼각지", lines: ["4", "6"], note: "4호선과 6호선 환승역이에요." },
-      { name: "동작", lines: ["4", "9"], note: "한강을 건너는 4·9호선 환승역이에요." },
-      { name: "광화문", lines: ["5"], note: "세종대로 아래 5호선 역이에요." },
-      { name: "여의나루", lines: ["5"], note: "여의도 한강공원 앞 5호선 역이에요." },
-      { name: "여의도", lines: ["5", "9"], note: "5호선과 9호선이 만나는 금융가 환승역이에요." },
-      { name: "청구", lines: ["5", "6"], note: "5호선과 6호선 환승역이에요." },
-      { name: "군자", lines: ["5", "7"], note: "5호선과 7호선이 만나는 광진구 환승역이에요." },
-      { name: "천호", lines: ["5", "8"], note: "5호선과 8호선 환승역이에요." },
-      { name: "올림픽공원", lines: ["5", "9"], note: "5호선(마천지선)과 9호선 환승역이에요." },
-      { name: "이태원", lines: ["6"], note: "6호선 대표 역이에요." },
-      { name: "태릉입구", lines: ["6", "7"], note: "6호선과 7호선 환승역이에요." },
-      { name: "청담", lines: ["7"], note: "청담대교 남단 7호선 역이에요." },
-      { name: "어린이대공원", lines: ["7"], note: "세종대 앞 7호선 역이에요." },
-      { name: "석촌", lines: ["8", "9"], note: "8호선과 9호선 환승역이에요." },
-      { name: "암사", lines: ["8"], note: "8호선 강동구 역이에요." },
-      { name: "봉은사", lines: ["9"], note: "코엑스 북쪽 9호선 급행 정차역이에요." },
-      { name: "국회의사당", lines: ["9"], note: "여의도 서쪽 9호선 역이에요." }
-    ];
-
-    const MASTER_STATIONS = [
-      { name: "강남", lines: ["2", "신분당"], note: "2호선과 신분당선이 만나는 핵심 환승역!" },
-      { name: "신사", lines: ["3", "신분당"], note: "3호선과 신분당선 연장선이 만나요." },
-      { name: "양재", lines: ["3", "신분당"], note: "3호선과 신분당선 환승역이에요." },
-      { name: "논현", lines: ["7", "신분당"], note: "7호선과 신분당선 환승역이에요." },
-      { name: "신논현", lines: ["9", "신분당"], note: "9호선과 신분당선이 만나는 역이에요." },
-      { name: "선릉", lines: ["2", "수인분당"], note: "2호선과 수인분당선 환승역이에요." },
-      { name: "강남구청", lines: ["7", "수인분당"], note: "7호선과 수인분당선 환승역이에요." },
-      { name: "선정릉", lines: ["9", "수인분당"], note: "9호선과 수인분당선 환승역이에요." },
-      { name: "모란", lines: ["8", "수인분당"], note: "8호선과 수인분당선이 만나는 성남 환승역!" },
-      { name: "복정", lines: ["8", "수인분당"], note: "8호선과 수인분당선 환승역이에요." },
-      { name: "왕십리", lines: ["2", "5", "수인분당", "경의중앙"], note: "2·5·수인분당·경의중앙 4개 노선 쿼드러플 환승역!" },
-      { name: "홍대입구", lines: ["2", "공항", "경의중앙"], note: "2호선·공항철도·경의중앙선 3개 노선이 만나요." },
-      { name: "공덕", lines: ["5", "6", "공항", "경의중앙"], note: "5·6·공항철도·경의중앙 4개 노선이 모이는 마포 중심역!" },
-      { name: "디지털미디어시티", lines: ["6", "공항", "경의중앙"], note: "6호선·공항철도·경의중앙선 환승역이에요." },
-      { name: "용산", lines: ["1", "경의중앙"], note: "1호선과 경의중앙선이 만나는 역이에요." },
-      { name: "이촌", lines: ["4", "경의중앙"], note: "국립중앙박물관 앞 4·경의중앙 환승역이에요." },
-      { name: "옥수", lines: ["3", "경의중앙"], note: "한강변 3호선·경의중앙선 환승역이에요." },
-      { name: "회기", lines: ["1", "경의중앙"], note: "1호선과 경의중앙선이 갈라지는 동북권 환승역!" },
-      { name: "마곡나루", lines: ["9", "공항"], note: "9호선과 공항철도가 만나는 강서 환승역이에요." },
-      { name: "고속터미널", lines: ["3", "7", "9"], note: "3·7·9호선 트리플 환승역!" },
-      { name: "종로3가", lines: ["1", "3", "5"], note: "1·3·5호선 트리플 환승역!" },
-      { name: "동대문역사문화공원", lines: ["2", "4", "5"], note: "2·4·5호선 트리플 환승역!" },
-      { name: "여의도", lines: ["5", "9"], note: "5호선과 9호선이 만나는 역이에요." },
-      { name: "사당", lines: ["2", "4"], note: "2호선과 4호선이 만나는 역이에요." },
-      { name: "노량진", lines: ["1", "9"], note: "1호선과 9호선이 만나는 역이에요." },
-      { name: "잠실", lines: ["2", "8"], note: "2호선과 8호선이 만나는 역이에요." }
-    ];
-
+    let city = "seoul";
     let mode = "core";
     let deck = [];
     let current = null;
@@ -667,13 +801,23 @@
     let timerId = null;
     let qNumber = 0;
     let locked = false;
+    let ttsEnabled = false;
+    let recognition = null;
 
-    const bestKey = () => `subway_best_${mode}`;
-    function getBest() {
-      return Number(localStorage.getItem(bestKey()) || "0");
-    }
-    function setBest(val) {
-      localStorage.setItem(bestKey(), String(val));
+    const bestKey = () => `subway_best_${city}_${mode}`;
+    const getBest = () => Number(localStorage.getItem(bestKey()) || "0");
+    const setBest = (v) => localStorage.setItem(bestKey(), String(v));
+
+    function speakText(text) {
+      if (!ttsEnabled) return;
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "ko-KR";
+        u.rate = 1.08;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
     }
 
     function playTone(ok) {
@@ -702,13 +846,29 @@
       return copy;
     }
 
+    function getPack() {
+      return PACKS[city];
+    }
+
+    function getPool() {
+      const p = getPack();
+      return mode === "master" ? p.masterPool : p.corePool;
+    }
+
+    function getStations() {
+      const p = getPack();
+      if (mode === "master" && p.masterStations) return p.masterStations;
+      return p.coreStations;
+    }
+
     function renderGrid() {
-      const pool = mode === "core" ? CORE_POOL : MASTER_POOL;
+      const pack = getPack();
+      const pool = getPool();
       const grid = document.getElementById("lineGrid");
-      grid.className = mode === "master" ? "line-grid wide-pool" : "line-grid";
+      grid.className = pool.length > 9 ? "line-grid wide-pool" : "line-grid";
       grid.innerHTML = "";
       pool.forEach((id) => {
-        const info = LINES[id];
+        const info = pack.lines[id];
         const btn = document.createElement("button");
         btn.className = "line-btn";
         btn.style.setProperty("--line-color", info.color);
@@ -717,7 +877,6 @@
         btn.addEventListener("click", () => toggleLine(id, btn));
         grid.appendChild(btn);
       });
-      document.getElementById("poolLabel").textContent = mode === "core" ? "1~9호선" : "1~9호선 + 광역";
     }
 
     function toggleLine(id, btn) {
@@ -736,12 +895,12 @@
     function renderSelectedPreview() {
       const box = document.getElementById("selectedPreview");
       box.innerHTML = "";
-      const pool = mode === "core" ? CORE_POOL : MASTER_POOL;
-      pool.filter((id) => selected.has(id)).forEach((id) => {
+      const pack = getPack();
+      getPool().filter((id) => selected.has(id)).forEach((id) => {
         const chip = document.createElement("span");
         chip.className = "line-chip";
-        chip.style.background = LINES[id].color;
-        chip.textContent = LINES[id].name;
+        chip.style.background = pack.lines[id].color;
+        chip.textContent = pack.lines[id].name;
         box.appendChild(chip);
       });
     }
@@ -786,21 +945,29 @@
 
     function nextQuestion() {
       if (deck.length === 0) {
-        deck = shuffle(mode === "master" ? MASTER_STATIONS : CORE_STATIONS);
+        deck = shuffle(getStations());
       }
       current = deck.pop();
       qNumber += 1;
       selected.clear();
       locked = false;
 
+      const pack = getPack();
       document.getElementById("qMeta").textContent =
-        `${qNumber}번째 역 · ${mode === "master" ? "환승 노선 전체" : mode === "time" ? "⏱️ 60초 타임어택" : "1~9호선 기준"}`;
+        `${qNumber}번째 역 · ${pack.label}${mode === "time" ? " · ⏱️ 타임어택" : ""}`;
       document.getElementById("stationName").textContent = current.name;
+      const subEl = document.getElementById("stationSub");
+      if (current.sub) {
+        subEl.textContent = current.sub;
+        subEl.classList.remove("hidden");
+      } else {
+        subEl.classList.add("hidden");
+      }
       document.getElementById("selectedPreview").innerHTML = "";
       document.getElementById("feedbackBox").className = "feedback";
+      document.getElementById("voiceStatus").textContent = "";
 
-      const gridBtns = document.querySelectorAll(".line-btn");
-      gridBtns.forEach((b) => {
+      document.querySelectorAll(".line-btn").forEach((b) => {
         b.classList.remove("selected", "correct-reveal");
         b.disabled = false;
       });
@@ -809,19 +976,20 @@
       submitBtn.textContent = "정답 확인";
       submitBtn.disabled = true;
       document.getElementById("clearBtn").classList.remove("hidden");
+
+      const spokenName = current.name.replace(/\(.*?\)/g, "").trim();
+      speakText(`${pack.label} ${spokenName}역, 어느 노선이 지날까요?`);
     }
 
     function checkAnswer() {
       if (locked) {
-        if (hearts <= 0) {
-          showGameOver();
-        } else {
-          nextQuestion();
-        }
+        if (hearts <= 0) showGameOver();
+        else nextQuestion();
         return;
       }
 
       locked = true;
+      const pack = getPack();
       const ans = new Set(current.lines);
       const isCorrect = ans.size === selected.size && [...ans].every((x) => selected.has(x));
 
@@ -841,8 +1009,8 @@
       current.lines.forEach((id) => {
         const chip = document.createElement("span");
         chip.className = "line-chip";
-        chip.style.background = LINES[id].color;
-        chip.textContent = LINES[id].name;
+        chip.style.background = pack.lines[id].color;
+        chip.textContent = pack.lines[id].name;
         fbLines.appendChild(chip);
       });
       fbNote.textContent = current.note;
@@ -856,18 +1024,20 @@
         fb.className = "feedback show ok";
         fbHead.textContent = `정답! +${gained}점${combo >= 2 ? ` (${combo}연속 콤보!)` : ""}`;
         playTone(true);
+        speakText("정답입니다!");
       } else {
         combo = 0;
         if (mode === "time") {
           timeLeft = Math.max(0, timeLeft - 3);
           fb.className = "feedback show bad";
-          fbHead.textContent = "아쉬워요! (-3초) 실제 노선 확인";
+          fbHead.textContent = "아쉬워요! (-3초)";
         } else {
           hearts -= 1;
           fb.className = "feedback show bad";
           fbHead.textContent = "아쉬워요! 실제 노선은 다음과 같아요";
         }
         playTone(false);
+        speakText("아쉬워요!");
       }
 
       updateHud();
@@ -880,7 +1050,7 @@
       if (mode === "time") {
         setTimeout(() => {
           if (timeLeft > 0 && locked) nextQuestion();
-        }, 650);
+        }, 700);
         return;
       }
       const submitBtn = document.getElementById("submitBtn");
@@ -894,11 +1064,9 @@
       const card = document.getElementById("resultCard");
       card.classList.add("show");
 
-      const prevBest = getBest();
-      const isNew = score > prevBest;
-      if (isNew) {
-        setBest(score);
-      }
+      const prev = getBest();
+      const isNew = score > prev;
+      if (isNew) setBest(score);
       updateHud();
 
       document.getElementById("finalScore").textContent = score;
@@ -907,7 +1075,7 @@
       document.getElementById("newRecordBadge").classList.toggle("hidden", !isNew);
       document.getElementById("resultEmoji").textContent = score >= 1000 ? "🏆" : score >= 500 ? "🚆" : "🚇";
       document.getElementById("resultTitle").textContent =
-        score >= 1000 ? "서울 지하철 마스터!" : score >= 500 ? "꽤 잘 아시는데요?" : "운행 종료!";
+        score >= 1000 ? `${getPack().label} 지하철 마스터!` : score >= 500 ? "꽤 잘 아시는데요?" : "운행 종료!";
     }
 
     function startGame(newMode) {
@@ -920,17 +1088,107 @@
       hearts = 3;
       timeLeft = 60;
       qNumber = 0;
-      deck = shuffle(mode === "master" ? MASTER_STATIONS : CORE_STATIONS);
+      deck = shuffle(getStations());
+
+      const masterBtn = document.getElementById("modeMaster");
+      masterBtn.classList.toggle("hidden", !getPack().masterStations);
+      if (mode === "master" && !getPack().masterStations) {
+        mode = "core";
+        document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
+        document.getElementById("modeCore").classList.add("active");
+      }
 
       document.getElementById("resultCard").classList.remove("show");
       document.getElementById("playArea").classList.remove("hidden");
       renderGrid();
       updateHud();
       nextQuestion();
-      if (mode === "time") {
-        startTimer();
+      if (mode === "time") startTimer();
+    }
+
+    // 음성 입력 (Web Speech API)
+    function startVoiceAnswer() {
+      if (locked) return;
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const status = document.getElementById("voiceStatus");
+      const micBtn = document.getElementById("micBtn");
+      if (!SR) {
+        status.textContent = "음성 입력은 크롬·사파리 등 외부 웹 브라우저에서 지원돼요!";
+        return;
+      }
+      if (recognition) {
+        try { recognition.stop(); } catch (_) {}
+      }
+      recognition = new SR();
+      recognition.lang = "ko-KR";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      micBtn.classList.add("listening");
+      micBtn.textContent = "🎙️ 듣는 중...";
+      status.textContent = "노선 이름을 말씀하세요!";
+
+      recognition.onresult = (e) => {
+        const spoken = (e.results[0][0].transcript || "").toLowerCase().replace(/\s+/g, "");
+        status.textContent = `인식: "${e.results[0][0].transcript}"`;
+        const pack = getPack();
+        const pool = getPool();
+        let matched = 0;
+        pool.forEach((id) => {
+          const aliases = pack.lines[id].aliases || [pack.lines[id].name.toLowerCase()];
+          if (aliases.some((a) => spoken.includes(a.toLowerCase().replace(/\s+/g, "")))) {
+            selected.add(id);
+            const btn = document.querySelector(`.line-btn[data-line="${id}"]`);
+            if (btn) btn.classList.add("selected");
+            matched += 1;
+          }
+        });
+        renderSelectedPreview();
+        document.getElementById("submitBtn").disabled = selected.size === 0;
+        if (matched > 0) {
+          checkAnswer();
+        } else {
+          status.textContent = `"${e.results[0][0].transcript}" — 노선을 못 찾았어요`;
+        }
+      };
+
+      recognition.onerror = () => {
+        status.textContent = "음성을 못 들었어요. 다시 눌러보세요.";
+      };
+
+      recognition.onend = () => {
+        micBtn.classList.remove("listening");
+        micBtn.textContent = "🎙️ 말로 답하기";
+      };
+
+      try {
+        recognition.start();
+      } catch (_) {
+        micBtn.classList.remove("listening");
+        micBtn.textContent = "🎙️ 말로 답하기";
       }
     }
+
+    document.getElementById("ttsToggle").addEventListener("click", (e) => {
+      ttsEnabled = !ttsEnabled;
+      e.currentTarget.classList.toggle("on", ttsEnabled);
+      e.currentTarget.textContent = ttsEnabled ? "🔊 읽기 ON" : "🔊 읽기";
+      if (!ttsEnabled && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      } else if (ttsEnabled && current) {
+        speakText(`${getPack().label} ${current.name.replace(/\(.*?\)/g, "").trim()}역`);
+      }
+    });
+
+    document.getElementById("micBtn").addEventListener("click", startVoiceAnswer);
+
+    document.querySelectorAll(".city-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".city-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        city = btn.dataset.city;
+        startGame(mode);
+      });
+    });
 
     document.querySelectorAll(".mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
