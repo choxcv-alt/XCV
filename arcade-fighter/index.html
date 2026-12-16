@@ -3065,139 +3065,158 @@
 
   function drawHead(g, f, P, head, headAng, col, outline, o, sil, E) {
     var b = f.def.body, r = b.headR, id = f.def.id;
+    var R = r + (E || 0);
     g.save();
     g.translate(head.x, head.y);
-    g.rotate(-headAng * .5);
-    /* neck */
-    g.strokeStyle = col('skinShade'); g.lineWidth = r * .95; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(0, -r * 1.0); g.lineTo(0, -r * .4); g.stroke();
-    /* skull */
-    ell(g, 0, 0, r * .93, r * 1.06, 0, col('skin'));
-    /* jaw shading (back side) */
-    g.globalAlpha = .35;
-    ell(g, -r * .2, -r * .1, r * .84, r * .96, 0, col('skinShade'));
-    g.globalAlpha = 1;
-    ell(g, r * .08, r * .04, r * .8, r * .93, 0, col('skin'));
-    /* ear */
-    ell(g, -r * .62, -r * .02, r * .18, r * .26, 0, col('skinShade'));
-    /* rim light */
-    if (!o || !o.noOutline) {
-      g.strokeStyle = rgba(f.def.accent, .4); g.lineWidth = 2.4;
-      g.beginPath(); g.ellipse(r * .08, r * .04, r * .8, r * .93, 0, -PI * .92, -PI * .12); g.stroke();
-    }
-    /* eyes */
-    if (id === 'zerok') {
-      g.save();
-      g.fillStyle = '#0a1720';
-      poly(g, [[r * .02, r * .16], [r * .8, r * .1], [r * .78, -r * .16], [r * .0, -r * .12]]);
-      g.fill();
-      g.shadowColor = f.def.colors.trim; g.shadowBlur = 8;
-      g.fillStyle = f.def.colors.trim;
-      g.fillRect(r * .12, -r * .06, r * .6, r * .12);
+    g.rotate(-headAng * .45);
+    if (sil) {
+      g.beginPath(); g.ellipse(0, 0, R * .94, R * 1.04, 0, 0, TAU);
+      g.fillStyle = 'rgba(9,11,20,0.96)'; g.fill();
       g.restore();
-    } else {
-      g.fillStyle = col('eye');
-      ell(g, r * .42, r * .1, r * .19, r * .11, -.2, col('eye'));
-      g.strokeStyle = col('eye'); g.lineWidth = 1.6; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(r * .26, r * .3); g.lineTo(r * .5, r * .26); g.stroke();
-      /* brow */
-      g.strokeStyle = shade(col('skin'), -.35); g.lineWidth = 2.2;
-      g.beginPath(); g.moveTo(r * .22, r * .42); g.lineTo(r * .58, r * .34); g.stroke();
-      /* mouth */
-      g.strokeStyle = shade(col('skin'), -.3); g.lineWidth = 1.4;
-      g.beginPath(); g.moveTo(r * .3, -r * .42); g.lineTo(r * .52, -r * .44); g.stroke();
+      return;
     }
-    /* hair / hood */
-    if (id === 'jin') {
-      g.fillStyle = col('hair');
-      poly(g, [
-        [-r * .98, r * .3], [-r * 1.0, r * .8], [-r * .6, r * .66], [-r * .72, r * 1.16],
-        [-r * .26, r * .8], [-r * .06, r * 1.3], [r * .3, r * .86], [r * .46, r * 1.1],
-        [r * .6, r * .7], [r * .92, r * .78], [r * .86, r * .3], [r * .3, r * .56],
-        [-r * .3, r * .55]
-      ]);
+
+    /* ear */
+    ell(g, -R * .66, -R * .06, R * .2, R * .27, 0, col('skinShade'));
+    /* skull */
+    ell(g, 0, 0, R * .9, R * 1.0, 0, col('skin'));
+    /* back-of-head shade */
+    g.save();
+    g.beginPath(); g.ellipse(0, 0, R * .9, R * 1.0, 0, 0, TAU); g.clip();
+    var sg = g.createLinearGradient(-R * .9, 0, R * .2, 0);
+    sg.addColorStop(0, rgba(f.def.colors.skinShade, .85));
+    sg.addColorStop(1, rgba(f.def.colors.skinShade, 0));
+    g.fillStyle = sg; g.fillRect(-R, -R, R * 2, R * 2);
+    g.restore();
+    /* jaw / chin */
+    g.beginPath();
+    g.moveTo(R * .18, -R * .92);
+    g.quadraticCurveTo(R * .86, -R * .5, R * .78, R * .05);
+    g.quadraticCurveTo(R * .7, R * .5, R * .34, R * .66);
+    g.lineTo(R * .1, R * .3);
+    g.closePath();
+    g.fillStyle = col('skin'); g.fill();
+    if (outline) { g.strokeStyle = outline; g.lineWidth = 1.8; g.stroke(); }
+
+    if (id === 'zerok') {
+      /* cyber mask + visor */
+      g.beginPath();
+      g.moveTo(-R * .95, R * .5);
+      g.quadraticCurveTo(0, R * 1.05, R * .9, R * .52);
+      g.lineTo(R * .86, -R * .12);
+      g.quadraticCurveTo(0, R * .12, -R * .95, R * .02);
+      g.closePath();
+      g.fillStyle = col('suit'); g.fill();
+      if (outline) { g.strokeStyle = outline; g.lineWidth = 2; g.stroke(); }
+      g.beginPath();
+      g.moveTo(R * .06, R * .3);
+      g.lineTo(R * .84, R * .16);
+      g.lineTo(R * .8, -R * .12);
+      g.lineTo(R * .04, R * .02);
+      g.closePath();
+      g.fillStyle = '#08131c'; g.fill();
+      g.save();
+      g.shadowColor = f.def.colors.trim; g.shadowBlur = 10;
+      g.fillStyle = f.def.colors.trim;
+      g.fillRect(R * .1, R * .04, R * .66, R * .1);
+      g.restore();
+      /* scarf around neck */
+      var wob2 = Math.sin(f.t * 7) * R * .3;
+      g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = R * .3 + 4.5; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-R * .6, -R * .85);
+      g.quadraticCurveTo(-R * 1.8, -R * .7 + wob2, -R * 2.5, -R * .1 + wob2 * 1.3); g.stroke();
+      g.strokeStyle = col('scarf'); g.lineWidth = R * .3;
+      g.beginPath(); g.moveTo(-R * .6, -R * .85);
+      g.quadraticCurveTo(-R * 1.8, -R * .7 + wob2, -R * 2.5, -R * .1 + wob2 * 1.3); g.stroke();
+      g.fillStyle = col('suit');
+      poly(g, [[-R * 1.0, R * .62], [-R * .5, R * 1.02], [R * .2, R * .95], [-R * .1, R * .55]]);
       g.fill();
+      g.restore();
+      return;
+    }
+
+    /* eyes */
+    var ex = R * .38, ey = R * .12;
+    g.beginPath();
+    g.ellipse(ex, ey, R * .26, R * .17, -.12, 0, TAU);
+    g.fillStyle = '#f7fbff'; g.fill();
+    if (outline) { g.strokeStyle = 'rgba(20,18,26,0.65)'; g.lineWidth = 1.1; g.stroke(); }
+    ell(g, ex + R * .06, ey - R * .01, R * .11, R * .14, 0, col('eye'));
+    ell(g, ex + R * .1, ey + R * .05, R * .04, R * .05, 0, 'rgba(255,255,255,0.8)');
+    /* brow */
+    g.strokeStyle = id === 'titan' ? shade(f.def.colors.skinShade, -.45) : shade(f.def.colors.hair, .1);
+    g.lineWidth = R * .16; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(R * .14, R * .44); g.lineTo(R * .64, R * .34); g.stroke();
+    /* nose */
+    g.strokeStyle = rgba(f.def.colors.skinShade, .9); g.lineWidth = R * .1;
+    g.beginPath(); g.moveTo(R * .78, R * .06); g.lineTo(R * .8, -R * .12); g.stroke();
+    /* mouth */
+    g.strokeStyle = shade(f.def.colors.skinShade, -.35); g.lineWidth = R * .1;
+    g.beginPath(); g.moveTo(R * .36, -R * .46); g.lineTo(R * .64, -R * .48); g.stroke();
+
+    /* hair */
+    if (id === 'jin') {
+      g.beginPath();
+      var pts = [[-R * .95, R * .3], [-R * 1.02, R * .82], [-R * .58, R * .66], [-R * .72, R * 1.2],
+        [-R * .22, R * .82], [-R * .02, R * 1.32], [R * .36, R * .86], [R * .52, R * 1.12],
+        [R * .62, R * .72], [R * .96, R * .8], [R * .88, R * .3], [R * .3, R * .52], [-R * .3, R * .5]];
+      poly(g, pts); g.fillStyle = col('hair'); g.fill();
       g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = 3; g.stroke();
       g.fillStyle = col('hairLit');
-      poly(g, [[-r * .5, r * .95], [-r * .1, r * .82], [r * .2, r * .95], [-r * .1, r * 1.1]]);
+      poly(g, [[-R * .5, R * .98], [-R * .1, R * .78], [R * .2, R * .92], [-R * .1, R * 1.16]]);
       g.fill();
       /* headband */
-      g.save();
-      g.strokeStyle = col('band'); g.lineWidth = 4.4; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(-r * .92, r * .28); g.quadraticCurveTo(0, r * .46, r * .9, r * .22); g.stroke();
-      g.restore();
+      g.strokeStyle = col('band'); g.lineWidth = R * .2; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-R * .94, R * .32); g.quadraticCurveTo(0, R * .52, R * .92, R * .28); g.stroke();
+      g.strokeStyle = rgba('#000000', .25); g.lineWidth = R * .05;
+      g.beginPath(); g.moveTo(-R * .9, R * .24); g.quadraticCurveTo(0, R * .44, R * .9, R * .2); g.stroke();
     } else if (id === 'reina') {
-      g.fillStyle = col('hair');
-      poly(g, [
-        [-r * .95, r * .2], [-r * 1.0, r * .8], [-r * .5, r * .66], [-r * .35, r * 1.05],
-        [r * .1, r * .72], [r * .5, r * .92], [r * .7, r * .5], [r * .95, r * .25],
-        [r * .5, r * .34], [0, r * .42], [-r * .5, r * .38]
-      ]);
-      g.fill();
+      /* bangs + side lock + ponytail */
+      g.beginPath();
+      poly(g, [[-R * .96, R * .3], [-R * 1.04, R * .86], [-R * .6, R * .7], [-R * .74, R * 1.22],
+        [-R * .28, R * .84], [-R * .08, R * 1.3], [R * .3, R * .88], [R * .5, R * 1.12],
+        [R * .74, R * .74], [R * .98, R * .8], [R * .92, R * .34], [R * .5, R * .56],
+        [R * .22, R * .4], [-R * .2, R * .46]]);
+      g.fillStyle = col('hair'); g.fill();
       g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = 3; g.stroke();
+      /* long side lock */
+      g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = R * .3 + 3.5; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-R * .82, R * .2); g.quadraticCurveTo(-R * 1.15, -R * .7, -R * .8, -R * 1.25); g.stroke();
+      g.strokeStyle = col('hair'); g.lineWidth = R * .3;
+      g.beginPath(); g.moveTo(-R * .82, R * .2); g.quadraticCurveTo(-R * 1.15, -R * .7, -R * .8, -R * 1.25); g.stroke();
       /* ponytail */
-      var swy = Math.sin(f.t * 4.2) * r * .35;
-      g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = r * .5 + 4.5; g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(-r * .8, r * .35);
-      g.quadraticCurveTo(-r * 2.1, r * .2 + swy, -r * 2.8, -r * .9 + swy);
-      g.stroke();
-      g.strokeStyle = col('hair'); g.lineWidth = r * .5; g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(-r * .8, r * .35);
-      g.quadraticCurveTo(-r * 2.1, r * .2 + swy, -r * 2.8, -r * .9 + swy);
-      g.stroke();
-      g.strokeStyle = col('hairLit'); g.lineWidth = r * .18; g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(-r * .9, r * .36);
-      g.quadraticCurveTo(-r * 2.0, r * .2 + swy, -r * 2.6, -r * .75 + swy);
-      g.stroke();
+      var swy = Math.sin(f.t * 4.2) * R * .35;
+      g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = R * .42 + 4.5; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-R * .8, R * .3);
+      g.quadraticCurveTo(-R * 2.1, R * .3 + swy, -R * 2.7, -R * .8 + swy); g.stroke();
+      g.strokeStyle = col('hair'); g.lineWidth = R * .42;
+      g.beginPath(); g.moveTo(-R * .8, R * .3);
+      g.quadraticCurveTo(-R * 2.1, R * .3 + swy, -R * 2.7, -R * .8 + swy); g.stroke();
+      g.strokeStyle = col('hairLit'); g.lineWidth = R * .12;
+      g.beginPath(); g.moveTo(-R * .95, R * .26);
+      g.quadraticCurveTo(-R * 2.0, R * .28 + swy, -R * 2.55, -R * .7 + swy); g.stroke();
     } else if (id === 'titan') {
-      g.fillStyle = col('beard');
-      poly(g, [[-r * .9, -r * .2], [-r * .75, -r * 1.15], [0, -r * 1.3], [r * .78, -r * 1.0], [r * .85, -r * .2], [r * .3, -r * .55], [-r * .3, -r * .6]]);
-      g.fill();
-      g.fillStyle = shade(col('beard'), .18);
-      poly(g, [[-r * .5, -r * .5], [0, -r * .66], [r * .45, -r * .5], [r * .2, -r * .95], [-r * .25, -r * .95]]);
-      g.fill();
-      /* brow ridge */
-      g.strokeStyle = shade(col('skin'), -.45); g.lineWidth = 3.4;
-      g.beginPath(); g.moveTo(r * .1, r * .46); g.lineTo(r * .68, r * .3); g.stroke();
-      /* scars */
-      g.strokeStyle = rgba(f.def.colors.skinShade, .9); g.lineWidth = 1.4;
-      g.beginPath(); g.moveTo(-r * .1, r * .3); g.lineTo(r * .05, -r * .1); g.stroke();
-    } else if (id === 'zerok') {
-      /* hood + mask */
-      g.fillStyle = col('suit');
-      poly(g, [
-        [-r * 1.05, -r * .1], [-r * .9, r * .75], [-r * .2, r * 1.05], [r * .5, r * .9],
-        [r * .9, r * .3], [r * .8, -r * .2], [r * .3, r * .4], [-r * .45, r * .5]
-      ]);
-      g.fill();
+      /* beard + brow ridge + scars */
+      g.beginPath();
+      g.moveTo(-R * .9, R * .05);
+      g.quadraticCurveTo(-R * .95, -R * .75, -R * .3, -R * 1.05);
+      g.quadraticCurveTo(R * .3, -R * 1.2, R * .72, -R * .72);
+      g.quadraticCurveTo(R * .86, -R * .3, R * .66, -R * .18);
+      g.quadraticCurveTo(R * .3, -R * .62, -R * .2, -R * .58);
+      g.quadraticCurveTo(-R * .6, -R * .5, -R * .9, R * .05);
+      g.closePath();
+      g.fillStyle = col('beard'); g.fill();
       g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = 3; g.stroke();
-      g.fillStyle = shade(f.def.colors.suit, .12);
-      poly(g, [[-r * .6, r * .55], [0, r * .82], [r * .5, r * .6], [r * .2, r * .3], [-r * .3, r * .3]]);
-      g.fill();
-      /* mask lower face */
-      g.fillStyle = shade(f.def.colors.suit, .05);
-      poly(g, [[r * .0, -r * .95], [r * .78, -r * .55], [r * .72, r * .05], [r * .2, -r * .1]]);
-      g.fill();
-      /* scarf */
-      var wob2 = Math.sin(f.t * 7) * r * .3;
-      g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = r * .34 + 4; g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(-r * .55, -r * .7);
-      g.quadraticCurveTo(-r * 1.7, -r * .9 + wob2, -r * 2.4, -r * .3 + wob2 * 1.4);
-      g.stroke();
-      g.strokeStyle = col('scarf'); g.lineWidth = r * .34; g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(-r * .55, -r * .7);
-      g.quadraticCurveTo(-r * 1.7, -r * .9 + wob2, -r * 2.4, -r * .3 + wob2 * 1.4);
-      g.stroke();
-      g.strokeStyle = rgba(f.def.colors.trim2, .7); g.lineWidth = r * .1;
-      g.beginPath();
-      g.moveTo(-r * .6, -r * .72);
-      g.quadraticCurveTo(-r * 1.6, -r * .95 + wob2, -r * 2.3, -r * .36 + wob2 * 1.4);
-      g.stroke();
+      g.strokeStyle = rgba(f.def.colors.skinShade, .9); g.lineWidth = R * .08;
+      g.beginPath(); g.moveTo(-R * .1, R * .3); g.lineTo(R * .02, -R * .2); g.stroke();
+      /* topknot shadow */
+      g.beginPath(); g.ellipse(-R * .1, R * .95, R * .34, R * .16, 0, 0, TAU);
+      g.fillStyle = rgba(f.def.colors.skinShade, .5); g.fill();
+    }
+    /* rim light */
+    if (outline) {
+      g.strokeStyle = rgba(f.def.accent, .45); g.lineWidth = 2.2;
+      g.beginPath(); g.ellipse(R * .06, R * .02, R * .88, R * .98, 0, -PI * .85, -PI * .2); g.stroke();
     }
     g.restore();
   }
