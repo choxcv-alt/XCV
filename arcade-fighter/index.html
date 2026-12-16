@@ -40,9 +40,9 @@
   canvas#cv{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none;}
   .vignette{position:absolute; inset:0; pointer-events:none; z-index:2;
     background:radial-gradient(120% 88% at 50% 46%, transparent 52%, rgba(2,4,9,.62) 100%);}
-  .scanlines{position:absolute; inset:0; pointer-events:none; z-index:2; opacity:.16;
-    background:repeating-linear-gradient(180deg, rgba(255,255,255,.06) 0 1px, transparent 1px 3px);
-    mix-blend-mode:overlay;}
+  .scanlines{position:absolute; inset:0; pointer-events:none; z-index:2; opacity:.10;
+    background:repeating-linear-gradient(180deg, rgba(190,220,255,.07) 0 1px, transparent 1px 3px);}
+  @media (max-width:480px){ .scanlines{opacity:.06;} }
 
   /* ── util bar ────────────────────────────────── */
   #util{position:absolute; z-index:8; top:calc(8px + env(safe-area-inset-top,0px)); right:10px; display:flex; gap:7px; align-items:center;}
