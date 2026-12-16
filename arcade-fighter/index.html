@@ -103,6 +103,7 @@
   /* select */
   #scrSelect{justify-content:flex-end; background:linear-gradient(180deg, rgba(4,6,12,0) 0%, rgba(4,6,12,.18) 38%, rgba(4,6,12,.82) 100%);}
   .selSheet{
+    scrollbar-width:thin; scrollbar-color:rgba(120,160,220,.45) transparent;
     max-height:78%; overflow-y:auto; -webkit-overflow-scrolling:touch;
     width:min(900px,100%); margin:0 auto;
     border-radius:22px 22px 0 0;
@@ -117,9 +118,9 @@
   .selHead{display:flex; align-items:center; justify-content:space-between; gap:10px;}
   .selTitle{font-family:var(--mono); font-size:10px; letter-spacing:.3em; color:#93a9c9; text-transform:uppercase;}
   .selTitle span{font-family:var(--font); letter-spacing:.06em; font-size:11px; color:#dbe8fa; margin-left:6px; font-weight:700;}
-  .cards{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
+  .cards{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;}
   .fighterCard{
-    position:relative; display:flex; flex-direction:column; align-items:stretch; gap:0;
+    min-width:0; position:relative; display:flex; flex-direction:column; align-items:stretch; gap:0;
     border-radius:16px; overflow:hidden; cursor:pointer; padding:0; text-align:left;
     border:1px solid rgba(150,185,255,.16);
     background:linear-gradient(170deg, rgba(30,42,72,.75), rgba(8,12,22,.92));
@@ -144,6 +145,9 @@
   .fighterCard .tagP{position:absolute; top:6px; left:6px; font-family:var(--mono); font-size:8px; letter-spacing:.12em;
     background:var(--c1,#22e6ff); color:#04121a; font-weight:800; padding:2px 5px; border-radius:4px; opacity:0; transition:opacity .2s;}
   .fighterCard.on .tagP{opacity:1;}
+  .selSheet::-webkit-scrollbar{width:5px;}
+  .selSheet::-webkit-scrollbar-thumb{background:rgba(120,160,220,.4);border-radius:3px;}
+  .selSheet::-webkit-scrollbar-track{background:transparent;}
   .selRow{display:flex; align-items:center; gap:8px; min-height:30px;}
   .selRow .lbl{font-family:var(--mono); font-size:9px; letter-spacing:.2em; color:#7f93b0; width:44px; flex:0 0 44px; text-transform:uppercase;}
   .chips{display:flex; gap:6px; flex-wrap:wrap;}
@@ -3038,8 +3042,8 @@
       g.strokeStyle = rgba(f.def.colors.metal, .55); g.lineWidth = 2; g.stroke();
       g.strokeStyle = col('belt'); g.lineWidth = 9; g.lineCap = 'round';
       g.beginPath(); g.moveTo(chest.x - sw * .9, chest.y + b.torso * .18); g.lineTo(hip.x + hw * .7, hip.y + 6); g.stroke();
-      blobCircle(g, S.shF.x + 4, S.shF.y + 3, b.wArm * 1.26, shade(f.def.colors.armorLit, -.04), outline, 2.2);
-      blobCircle(g, S.shB.x - 4, S.shB.y + 3, b.wArm * 1.12, shade(f.def.colors.armor, .1), outline, 2.2);
+      blobCircle(g, S.shF.x + 5, S.shF.y + 4, b.wArm * 1.02, shade(f.def.colors.armorLit, -.04), outline, 2.2);
+      blobCircle(g, S.shB.x - 5, S.shB.y + 4, b.wArm * .92, shade(f.def.colors.armor, .1), outline, 2.2);
       g.fillStyle = col('metal');
       NF.roundRect(g, hip.x - 15, hip.y, 30, 14, 4); g.fill();
       g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1.4; g.stroke();
