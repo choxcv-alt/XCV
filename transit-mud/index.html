@@ -599,12 +599,12 @@
       box.innerHTML = `
         <div class="crew-card">
           ${badgeSVG(c.art, { k: "cls-" + playerClass })}
-          <div class="crew-t"><div class="crew-k">PLAYER</div><div class="crew-n">${esc(loc(c.name))}</div><div class="crew-d">${esc(loc(c.tag))}</div></div>
+          <div class="crew-t"><div class="crew-k">PLAYER</div><div class="crew-n">${esc(trText(c.name))}</div><div class="crew-d">${esc(trText(c.tag))}</div></div>
         </div>
         <div class="crew-link">＋</div>
         <div class="crew-card${a ? "" : " empty"}">
           ${a ? badgeSVG(a.art, { k: "ally-" + ally.kind }) : '<div class="crew-empty-ico">?</div>'}
-          <div class="crew-t"><div class="crew-k">ALLY</div><div class="crew-n">${a ? esc(loc(a.name)) : esc(L("crewNotRescued"))}</div><div class="crew-d">${a ? esc(loc(a.tag)) : esc(L("crewFindAlly"))}</div></div>
+          <div class="crew-t"><div class="crew-k">ALLY</div><div class="crew-n">${a ? esc(trText(a.name)) : esc(L("crewNotRescued"))}</div><div class="crew-d">${a ? esc(trText(a.tag)) : esc(L("crewFindAlly"))}</div></div>
         </div>`;
     }
     let curStageIdx = 0;
@@ -1143,9 +1143,9 @@ function showCutin(o) {
     <div class="ct-beam"></div>
     ${port}
     <div class="ct-tx">
-      <div class="ct-k">${esc(loc(o.kicker || ''))}</div>
-      <div class="ct-t">${esc(loc(o.title || ''))}</div>
-      ${o.sub ? `<div class="ct-s">${esc(loc(o.sub))}</div>` : ''}
+      <div class="ct-k">${esc(trText(o.kicker || ''))}</div>
+      <div class="ct-t">${esc(trText(o.title || ''))}</div>
+      ${o.sub ? `<div class="ct-s">${esc(trText(o.sub))}</div>` : ''}
     </div>
     <div class="ct-tag">${esc(o.tag || '★')}</div>
   </div>`;
@@ -1403,7 +1403,7 @@ function showCutin(o) {
       }
       return s;
     }
-    function loc(text) { return translateLine(text, uiLang); }
+    function trText(text) { return translateLine(text, uiLang); }
 
     /* ---------- 발음 정리: 이모지 · 기호 · 괄호를 제거해 또박또박 읽게 ---------- */
     function cleanForSpeech(text) {
@@ -1525,7 +1525,7 @@ function showCutin(o) {
       if (!tts) return;
       try {
         if (!("speechSynthesis" in window)) return;
-        const localized = opts.noLoc ? String(text == null ? "" : text) : loc(text);
+        const localized = opts.noLoc ? String(text == null ? "" : text) : trText(text);
         const clean = cleanForSpeech(localized);
         if (!clean) return;
         const m = MOOD_PROSODY[mood] || MOOD_PROSODY.calm;
@@ -1610,7 +1610,7 @@ function showCutin(o) {
       const box = document.getElementById("logBox");
       const div = document.createElement("div");
       div.className = `log-entry ${kind}`;
-      div.textContent = loc(text);
+      div.textContent = trText(text);
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
       if (kind === "bad") {
@@ -1652,7 +1652,7 @@ function showCutin(o) {
       document.getElementById("locSub").textContent = battle ? L("locSubBattle", battle.name, battle.hp, battle.maxHp) : pendingAnomaly ? L("locSubAnomaly") : L("locSubDefault");
       document.getElementById("tickerText").textContent = leftTurns <= 3
         ? L("tickerAlert", leftTurns)
-        : L("tickerNormal", S.id, loc(NODES[loc].name), ally ? loc(ally.name.split(" ")[0]) + " " + L("companionSuffix") : L("soloSuffix"));
+        : L("tickerNormal", S.id, trText(NODES[loc].name), ally ? trText(ally.name.split(" ")[0]) + " " + L("companionSuffix") : L("soloSuffix"));
       document.getElementById("eggBadge").textContent = `🥚 ${eggsFound.size}/4`;
 
       const scName = escapedWin ? "escape" : battle ? "corridor" : (S.id <= 5 ? "train" : "closed");
@@ -1674,8 +1674,8 @@ function showCutin(o) {
       const invBar = document.getElementById("invBar");
       invBar.innerHTML =
         (overcharge ? `<span class="inv-chip" style="border-color:#f59e0b; color:#fde68a;">${esc(L("overchargeChip"))}</span>` : "") +
-        (ally ? `<span class="inv-chip" style="border-color:#22c55e; color:#86efac;">🤝 ${esc(ALLY_ART[ally.kind] ? loc(ALLY_ART[ally.kind].name) : ally.name)}</span>` : "") +
-        inv.map((it) => `<span class="inv-chip">🎒 ${esc(loc(it))}</span>`).join("");
+        (ally ? `<span class="inv-chip" style="border-color:#22c55e; color:#86efac;">🤝 ${esc(ALLY_ART[ally.kind] ? trText(ALLY_ART[ally.kind].name) : ally.name)}</span>` : "") +
+        inv.map((it) => `<span class="inv-chip">🎒 ${esc(trText(it))}</span>`).join("");
 
       const grid = document.getElementById("actionsGrid");
       grid.innerHTML = "";
@@ -1731,7 +1731,7 @@ function showCutin(o) {
         NODES[loc].next.forEach((nid) => {
           const b = document.createElement("button");
           b.className = "act-btn primary";
-          b.textContent = L("moveTo", loc(NODES[nid].name));
+          b.textContent = L("moveTo", trText(NODES[nid].name));
           b.onclick = () => moveTo(nid);
           grid.appendChild(b);
         });
@@ -1846,8 +1846,8 @@ function showCutin(o) {
         });
       }
 
-      document.getElementById("endTitle").textContent = loc(endTitle);
-      document.getElementById("endDesc").textContent = loc(endDesc);
+      document.getElementById("endTitle").textContent = trText(endTitle);
+      document.getElementById("endDesc").textContent = trText(endDesc);
       const ni = document.getElementById("nickInput");
       if (!ni.value) ni.value = localStorage.getItem("player_nick") || "";
       document.getElementById("saveScoreBtn").disabled = score <= 0;
@@ -2096,7 +2096,7 @@ function showCutin(o) {
       if (tts) {
         const logBox = document.getElementById("logBox");
         const lastRaw = logBox && logBox.lastElementChild ? logBox.lastElementChild.textContent : curStage().intro;
-        speak(L("ttsOnNotice") + " " + loc(lastRaw), "good", { noLoc: true });
+        speak(L("ttsOnNotice") + " " + trText(lastRaw), "good", { noLoc: true });
       } else {
         window.speechSynthesis.cancel();
       }
