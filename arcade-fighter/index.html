@@ -2806,26 +2806,28 @@
       sg.fillStyle = lg; sg.beginPath(); sg.arc(lx, ly, 96, 0, TAU); sg.fill();
       sg.fillStyle = 'rgba(255,214,214,.8)'; sg.fillRect(lx - 15, ly - 1.5, 30, 3);
     }
-    /* far: parked train + tunnel arch */
+    /* far: tunnel arch, then parked trains in front of it */
     var far = mkCanvas(1700, 300), fg = far.getContext('2d');
+    fg.fillStyle = 'rgba(8,3,6,.92)';
+    fg.beginPath(); fg.moveTo(0, 300); fg.lineTo(0, 132); fg.quadraticCurveTo(850, -40, 1700, 132);
+    fg.lineTo(1700, 300); fg.closePath(); fg.fill();
+    fg.strokeStyle = 'rgba(255,90,100,.14)'; fg.lineWidth = 3;
+    fg.beginPath(); fg.moveTo(0, 132); fg.quadraticCurveTo(850, -40, 1700, 132); fg.stroke();
     for (var t2 = 0; t2 < 2; t2++) {
       var tx = 120 + t2 * 830, ty = 118, tw = 650, th = 132;
       fg.fillStyle = '#0a0709'; fg.fillRect(tx, ty, tw, th);
       fg.fillStyle = '#170b11'; fg.fillRect(tx, ty + 10, tw, 32);
       for (var w2 = 0; w2 < 6; w2++) {
         var wx2 = tx + 26 + w2 * 102;
-        fg.fillStyle = 'rgba(255,60,80,' + (.10 + rnd() * .22) + ')';
+        fg.fillStyle = 'rgba(255,70,90,' + (.16 + rnd() * .28) + ')';
         fg.fillRect(wx2, ty + 54, 74, 40);
-        fg.strokeStyle = 'rgba(255,130,130,.16)'; fg.lineWidth = 1; fg.strokeRect(wx2, ty + 54, 74, 40);
+        fg.strokeStyle = 'rgba(255,140,140,.22)'; fg.lineWidth = 1; fg.strokeRect(wx2, ty + 54, 74, 40);
       }
-      fg.fillStyle = 'rgba(255,255,255,.05)'; fg.fillRect(tx, ty + th - 9, tw, 3);
-      fg.fillStyle = 'rgba(255,40,60,.35)'; fg.fillRect(tx, ty + th - 4, tw, 2);
+      fg.fillStyle = 'rgba(255,255,255,.06)'; fg.fillRect(tx, ty + th - 9, tw, 3);
+      fg.fillStyle = 'rgba(255,40,60,.45)'; fg.fillRect(tx, ty + th - 4, tw, 2);
     }
-    fg.fillStyle = 'rgba(10,4,8,.9)';
-    fg.beginPath(); fg.moveTo(0, 300); fg.lineTo(0, 120); fg.quadraticCurveTo(850, -60, 1700, 120);
-    fg.lineTo(1700, 300); fg.closePath(); fg.fill();
     var ffog = fg.createLinearGradient(0, 150, 0, 300);
-    ffog.addColorStop(0, 'rgba(60,10,20,0)'); ffog.addColorStop(1, 'rgba(70,10,22,0.55)');
+    ffog.addColorStop(0, 'rgba(60,10,20,0)'); ffog.addColorStop(1, 'rgba(70,10,22,0.45)');
     fg.fillStyle = ffog; fg.fillRect(0, 150, 1700, 160);
     /* mid: platform columns, cables, vending machines */
     var mid = mkCanvas(1700, 330), md = mid.getContext('2d');
@@ -4137,15 +4139,15 @@
     var rnd = seeded(1000 + Math.floor(G.time * 26));
     g.save();
     g.globalCompositeOperation = 'lighter';
-    for (var i = 0; i < 54; i++) {
-      var base = (i / 54) * TAU + rnd() * .13;
-      var inner = 175 + rnd() * 200;
-      var outer = 800 + rnd() * 360;
-      var w = 2 + rnd() * 7;
+    for (var i = 0; i < 68; i++) {
+      var base = (i / 68) * TAU + rnd() * .16;
+      var inner = 165 + rnd() * 210;
+      var outer = 780 + rnd() * 380;
+      var w = 3 + rnd() * 12;
       var ix = cx + Math.cos(base) * inner * 1.75, iy = cy + Math.sin(base) * inner;
       var ox = cx + Math.cos(base) * outer * 1.75, oy = cy + Math.sin(base) * outer;
       var px = -Math.sin(base), py = Math.cos(base);
-      g.fillStyle = rgba(col, (.07 + .33 * a) * (.45 + rnd()));
+      g.fillStyle = rgba(col, (.12 + .46 * a) * (.5 + rnd() * .7));
       g.beginPath();
       g.moveTo(ix, iy);
       g.lineTo(ox + px * w * 1.75, oy + py * w);
@@ -4628,14 +4630,14 @@
     }
     /* neon crescent trail + limb aura */
     NF.strikeFx(g, f, P);
-    NF.drawFighter(g, f, { flash: f.flash, pose: P, ox: shk });
+    NF.drawFighter(g, f, { flash: f.flash * .6, pose: P, ox: shk });
     /* white / neon hit flash over the silhouette */
     if (f.hitFlashT > 0) {
       var fa = clamp(f.hitFlashT / .15, 0, 1);
       g.save();
       g.globalCompositeOperation = 'lighter';
-      NF.drawFighter(g, f, { pose: P, tint: '#ffffff', alpha: .5 * fa, noOutline: true, ox: shk });
-      NF.drawFighter(g, f, { pose: P, tint: f.def.accent2, alpha: .45 * fa, scale: 1.02, noOutline: true, ox: shk });
+      NF.drawFighter(g, f, { pose: P, tint: '#ffffff', alpha: .34 * fa, noOutline: true, ox: shk });
+      NF.drawFighter(g, f, { pose: P, tint: f.def.accent2, alpha: .3 * fa, scale: 1.035, noOutline: true, ox: shk });
       g.restore();
     }
     drawGuardShield(g, f, opp);
