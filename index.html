@@ -3,163 +3,1041 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0052a4" />
-  <title>교통 퀴즈 아케이드</title>
+  <meta name="theme-color" content="#05070d" />
+  <meta name="description" content="NIGHT LINE ARCADE — 크라임씬 마피아, 막차 밀실 추리, 막차 생존기, 지하철·버스 퀴즈를 한곳에서." />
+  <title>NIGHT LINE ARCADE · 교통 퀴즈 아케이드</title>
   <link rel="icon" href="./subway-quiz/icon-192.png" />
   <style>
     :root {
-      --bg: #f4f5f7;
-      --surface: #ffffff;
-      --text: #14171c;
-      --text-sub: #5c6473;
-      --border: #dfe3ea;
-      --blue: #0052a4;
-      --green: #00a84d;
-      --shadow: 0 10px 28px rgba(16, 24, 40, 0.10);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f1217;
-        --surface: #181c24;
-        --text: #f3f5f8;
-        --text-sub: #9aa3b2;
-        --border: #2c3340;
-        --shadow: 0 10px 28px rgba(0, 0, 0, 0.40);
-      }
+      --bg-deep: #05070d;
+      --bg-mid: #0a1020;
+      --text: #eef3ff;
+      --text-sub: #9fb0cc;
+      --text-dim: #6b7c99;
+      --line: rgba(140, 175, 255, 0.14);
+      --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100dvh;
-      background: var(--bg);
+      min-height: 100%;
+      background: var(--bg-deep);
       color: var(--text);
-      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
+    body {
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(1200px 820px at 50% -12%, #172454 0%, rgba(12, 18, 40, 0.85) 38%, rgba(5, 7, 13, 0) 70%),
+        linear-gradient(180deg, #070b16 0%, #05070d 48%, #04060b 100%);
+      background-attachment: fixed;
+    }
+    /* ── Background layers ─────────────────────────────── */
+    #fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.95;
+    }
+    .bg-aura {
+      position: fixed;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(closest-side at 18% 22%, rgba(124, 58, 237, 0.22), transparent 70%),
+        radial-gradient(closest-side at 84% 12%, rgba(34, 211, 238, 0.16), transparent 70%),
+        radial-gradient(closest-side at 78% 86%, rgba(239, 68, 68, 0.14), transparent 70%),
+        radial-gradient(closest-side at 12% 82%, rgba(16, 185, 129, 0.12), transparent 70%);
+      filter: blur(12px) saturate(120%);
+      animation: auraFloat 22s ease-in-out infinite alternate;
+      opacity: 0.9;
+    }
+    @keyframes auraFloat {
+      0%   { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+      100% { transform: translate3d(1.5%, 1.5%, 0) scale(1.06); }
+    }
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(120% 90% at 50% 40%, transparent 45%, rgba(2, 4, 9, 0.72) 100%),
+        linear-gradient(180deg, rgba(2, 4, 9, 0.25) 0%, transparent 18%, transparent 82%, rgba(2, 4, 9, 0.65) 100%);
+    }
+    .bg-scan {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.22;
+      background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px);
+      mix-blend-mode: overlay;
+    }
+    .cursor-glow {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 520px;
+      height: 520px;
+      margin: -260px 0 0 -260px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.16) 0%, rgba(96, 165, 250, 0.05) 38%, transparent 70%);
+      transform: translate3d(-999px, -999px, 0);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      will-change: transform;
+    }
+
+    /* ── Layout ────────────────────────────────────────── */
     .wrap {
-      max-width: 560px;
+      position: relative;
+      z-index: 2;
+      width: min(1120px, 100%);
       margin: 0 auto;
-      padding: 28px 18px calc(32px + env(safe-area-inset-bottom));
+      padding: clamp(22px, 4vw, 44px) clamp(16px, 3.4vw, 34px) calc(34px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 18px;
-      min-height: 100dvh;
-      justify-content: center;
+      gap: clamp(20px, 3.2vw, 34px);
     }
-    header { text-align: center; display: flex; flex-direction: column; gap: 6px; }
-    header h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
-    header p { margin: 0; font-size: 14.5px; color: var(--text-sub); line-height: 1.5; }
-    .cards { display: grid; gap: 14px; }
-    .card {
+
+    /* ── Hero ──────────────────────────────────────────── */
+    .hero {
       display: flex;
+      flex-direction: column;
       align-items: center;
+      text-align: center;
       gap: 14px;
-      padding: 18px;
-      border-radius: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      padding: clamp(8px, 2vw, 22px) 0 2px;
     }
-    .card:active { transform: scale(0.98); }
-    .card:hover { box-shadow: 0 14px 34px rgba(16, 24, 40, 0.16); }
-    .icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      font-size: 32px;
-      background: var(--bg);
-      overflow: hidden;
+    .studio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 190, 255, 0.24);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 30px -12px rgba(34, 211, 238, 0.45);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      color: #bfe9ff;
+      text-transform: uppercase;
     }
-    .icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-    .body h2 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
-    .body p { margin: 0; font-size: 13px; color: var(--text-sub); line-height: 1.45; }
-    .go {
-      font-size: 20px;
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: livePulse 2.2s ease-out infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(34px, 6.4vw, 66px);
+      line-height: 0.98;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .hero h1 .en {
+      font-family: "Arial Black", "Impact", var(--font);
+      font-style: italic;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      background: linear-gradient(180deg, #ffffff 0%, #c7d9ff 38%, #7cc7ff 62%, #4f7bff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 24px rgba(96, 165, 250, 0.45)) drop-shadow(0 2px 0 rgba(0, 0, 0, 0.55));
+    }
+    .hero h1 .en em {
+      font-style: italic;
+      color: transparent;
+      background: linear-gradient(180deg, #fff 0%, #ffb4b4 40%, #ff4d6d 75%, #b91c3c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 0 22px rgba(255, 77, 109, 0.45));
+    }
+    .hero h1 .ko {
+      margin-top: 8px;
+      font-size: clamp(12px, 1.95vw, 17px);
+      font-weight: 800;
+      letter-spacing: 0.42em;
+      padding-left: 0.42em;
+      color: #9fd6ff;
+      text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+    }
+    .hero p.lede {
+      margin: 2px 0 0;
+      max-width: 640px;
+      font-size: clamp(13.5px, 1.65vw, 16px);
+      line-height: 1.62;
       color: var(--text-sub);
-      flex-shrink: 0;
+      word-break: keep-all;
     }
-    .card.noir {
-      background: linear-gradient(160deg, #131a28, #07090f 70%);
-      border-color: #2a3345;
-      color: #e9eef7;
+    .hero p.lede strong { color: #e9f2ff; font-weight: 800; }
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(140, 170, 255, 0.16);
+      background: rgba(10, 16, 32, 0.55);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: #b9c9e6;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .stat-pill b { color: #fff; font-weight: 800; }
+    .stat-pill i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #60a5fa;
+      box-shadow: 0 0 10px #60a5fa;
+    }
+
+    /* ── Cards grid ────────────────────────────────────── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 22px);
+      perspective: 1400px;
+    }
+    .card {
+      --accent: #60a5fa;
+      --accent-2: #22d3ee;
+      --accent-lit: #bfdbfe;
+      --accent-dark: #1d4ed8;
+      --glow: rgba(96, 165, 250, 0.32);
+      --glow-2: rgba(34, 211, 238, 0.22);
       position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: clamp(18px, 2.2vw, 26px);
+      border-radius: 26px;
+      text-decoration: none;
+      color: var(--text);
       overflow: hidden;
+      background:
+        radial-gradient(130% 110% at 0% 0%, var(--glow) 0%, transparent 46%),
+        radial-gradient(110% 110% at 100% 100%, var(--glow-2) 0%, transparent 52%),
+        linear-gradient(158deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.035) 34%, rgba(6, 10, 20, 0.58) 100%);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      box-shadow:
+        0 22px 55px -18px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -36px 70px rgba(0, 0, 0, 0.38);
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+      will-change: transform;
     }
-    .card.noir::after {
+    /* metallic rim */
+    .card::before {
       content: "";
       position: absolute;
       inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: conic-gradient(from 215deg at 50% 50%,
+        rgba(255, 255, 255, 0.62) 0deg,
+        rgba(255, 255, 255, 0.06) 52deg,
+        var(--accent) 118deg,
+        rgba(255, 255, 255, 0.7) 172deg,
+        rgba(255, 255, 255, 0.06) 232deg,
+        var(--accent-2) 300deg,
+        rgba(255, 255, 255, 0.55) 360deg);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0.52;
+      transition: opacity 0.4s ease;
       pointer-events: none;
-      background: radial-gradient(60% 120% at 12% 0%, rgba(239, 68, 68, 0.22), transparent 60%);
+      z-index: 4;
     }
-    .card.noir .body p { color: #9aa6bd; }
-    .card.noir .go { color: #ef4444; }
-    .card.noir .icon { background: #07090f; border: 1px solid #39445c; }
-    footer { text-align: center; font-size: 12px; color: var(--text-sub); }
+    /* fine top hairline */
+    .card::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-7px) scale(1.012);
+      box-shadow:
+        0 34px 80px -20px rgba(0, 0, 0, 0.92),
+        0 0 46px -10px var(--accent),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -36px 70px rgba(0, 0, 0, 0.34);
+    }
+    .card:hover::before, .card:focus-visible::before { opacity: 1; }
+    .card:active { transform: translateY(-2px) scale(0.992); transition-duration: 0.12s; }
+    .card:focus-visible { outline: 2px solid var(--accent-lit); outline-offset: 4px; }
+    /* hover sheen sweep */
+    .card-sheen {
+      position: absolute;
+      top: -30%;
+      bottom: -30%;
+      left: 0;
+      width: 46%;
+      background: linear-gradient(105deg, transparent 12%, rgba(255, 255, 255, 0.32) 46%, rgba(255, 255, 255, 0.1) 58%, transparent 88%);
+      transform: translateX(-180%) skewX(-18deg);
+      animation: idleSheen 8.5s ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      pointer-events: none;
+      z-index: 2;
+      mix-blend-mode: screen;
+      filter: blur(1px);
+    }
+    .card:hover .card-sheen, .card:focus-visible .card-sheen {
+      animation: hoverSheen 0.95s cubic-bezier(0.22, 0.75, 0.25, 1) 1;
+    }
+    @keyframes idleSheen {
+      0%, 62% { transform: translateX(-180%) skewX(-18deg); opacity: 0; }
+      68% { opacity: 0.85; }
+      86% { transform: translateX(420%) skewX(-18deg); opacity: 0.4; }
+      92%, 100% { transform: translateX(420%) skewX(-18deg); opacity: 0; }
+    }
+    @keyframes hoverSheen {
+      0% { transform: translateX(-180%) skewX(-18deg); opacity: 0.95; }
+      100% { transform: translateX(430%) skewX(-18deg); opacity: 0; }
+    }
+    .card-index {
+      position: absolute;
+      top: 10px;
+      right: 18px;
+      font-family: "Arial Black", Impact, var(--font);
+      font-size: clamp(54px, 8vw, 92px);
+      font-style: italic;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: rgba(255, 255, 255, 0.08);
+      text-shadow: 0 0 30px var(--glow);
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+    .featured .card-index { font-size: clamp(74px, 12vw, 150px); top: 4px; right: 26px; color: rgba(255, 255, 255, 0.075); }
+
+    .card-head {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .icon-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.32) 0%, transparent 46%),
+        linear-gradient(150deg, var(--accent-lit) 0%, var(--accent) 42%, var(--accent-2) 100%);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.34) inset,
+        0 -10px 18px rgba(0, 0, 0, 0.3) inset,
+        0 14px 30px -10px var(--accent);
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .featured .icon-wrap { width: 86px; height: 86px; border-radius: 26px; }
+    .card:hover .icon-wrap { transform: rotate(-4deg) scale(1.05); }
+    .icon-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 42%);
+      pointer-events: none;
+    }
+    .icon-emoji {
+      position: relative;
+      z-index: 1;
+      font-size: 34px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
+    }
+    .featured .icon-emoji { font-size: 42px; }
+    .icon-wrap img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+      position: relative;
+      z-index: 3;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #dbe7fb;
+      background: rgba(8, 13, 26, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      white-space: nowrap;
+    }
+    .badge--hot {
+      color: #ffe4df;
+      border-color: rgba(255, 120, 110, 0.55);
+      background: linear-gradient(100deg, rgba(255, 70, 90, 0.36), rgba(255, 150, 70, 0.24));
+      box-shadow: 0 0 18px -4px rgba(255, 80, 90, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .badge--hot .pulse {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ff6b7f;
+      box-shadow: 0 0 8px #ff6b7f;
+      animation: dotBlink 1.4s ease-in-out infinite;
+    }
+    @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .badge--accent {
+      color: #06131f;
+      border-color: rgba(255, 255, 255, 0.4);
+      background: linear-gradient(100deg, var(--accent-lit), var(--accent));
+    }
+
+    .card-body {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: clamp(19px, 2.15vw, 24px);
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: #f7faff;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+      word-break: keep-all;
+    }
+    .featured h2 { font-size: clamp(24px, 3.4vw, 38px); line-height: 1.12; letter-spacing: -0.02em; }
+    .card h2 .accent {
+      background: linear-gradient(90deg, var(--accent-lit), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .card p {
+      margin: 0;
+      font-size: clamp(12.5px, 1.35vw, 14px);
+      line-height: 1.62;
+      color: #a9bad6;
+      word-break: keep-all;
+    }
+    .featured p { max-width: 64ch; font-size: clamp(13px, 1.45vw, 15px); color: #b7c7e2; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #c9d8f2;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .card-foot {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 2px;
+    }
+    .genre-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: rgba(190, 210, 240, 0.62);
+      text-transform: uppercase;
+    }
+    /* 3D tactile PLAY CTA */
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px 12px 15px;
+      border-radius: 14px;
+      font-family: "Arial Black", var(--font);
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: #05101c;
+      background: linear-gradient(180deg, #ffffff 0%, var(--accent-lit) 22%, var(--accent) 78%, var(--accent-2) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow:
+        0 5px 0 var(--accent-dark),
+        0 16px 26px -8px var(--glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease, filter 0.3s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .cta .play {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: rgba(4, 12, 22, 0.86);
+      color: #ffffff;
+      font-size: 10px;
+      padding-left: 1px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+    .cta .arrow {
+      font-size: 15px;
+      line-height: 1;
+      transform: translateX(0);
+      transition: transform 0.25s ease;
+      opacity: 0.75;
+    }
+    .card:hover .cta, .card:focus-visible .cta {
+      transform: translateY(-2px);
+      box-shadow:
+        0 7px 0 var(--accent-dark),
+        0 20px 30px -8px var(--glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+      filter: brightness(1.06) saturate(110%);
+    }
+    .card:hover .cta .arrow, .card:focus-visible .cta .arrow { transform: translateX(3px); opacity: 1; }
+    .card:active .cta {
+      transform: translateY(3px);
+      box-shadow:
+        0 2px 0 var(--accent-dark),
+        0 8px 14px -8px var(--glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    /* card accent themes */
+    .card--mafia {
+      --accent: #ff5a6e; --accent-2: #ff9a4d; --accent-lit: #ffd0cf; --accent-dark: #991b3a;
+      --glow: rgba(255, 80, 104, 0.34); --glow-2: rgba(255, 154, 77, 0.18);
+      background:
+        radial-gradient(120% 120% at 0% 0%, rgba(239, 68, 68, 0.32) 0%, transparent 48%),
+        radial-gradient(100% 110% at 100% 100%, rgba(255, 154, 77, 0.14) 0%, transparent 52%),
+        linear-gradient(158deg, rgba(255, 255, 255, 0.09) 0%, rgba(24, 10, 16, 0.5) 38%, rgba(5, 6, 12, 0.82) 100%);
+    }
+    .card--mystery {
+      --accent: #38e0ff; --accent-2: #7c6cff; --accent-lit: #c9f4ff; --accent-dark: #0e5f8a;
+      --glow: rgba(56, 224, 255, 0.3); --glow-2: rgba(124, 108, 255, 0.22);
+    }
+    .card--transit {
+      --accent: #4ade80; --accent-2: #fbbf24; --accent-lit: #d1fae5; --accent-dark: #166534;
+      --glow: rgba(74, 222, 128, 0.28); --glow-2: rgba(251, 191, 36, 0.16);
+    }
+    .card--subway {
+      --accent: #5aa2ff; --accent-2: #22d3ee; --accent-lit: #cfe4ff; --accent-dark: #1d4ed8;
+      --glow: rgba(90, 162, 255, 0.3); --glow-2: rgba(34, 211, 238, 0.18);
+    }
+    .card--bus {
+      --accent: #34d399; --accent-2: #38bdf8; --accent-lit: #ccfbf1; --accent-dark: #047857;
+      --glow: rgba(52, 211, 153, 0.28); --glow-2: rgba(56, 189, 248, 0.18);
+    }
+    .card--mafia .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.34) 0%, transparent 46%), linear-gradient(150deg, #ffd0cf 0%, #ff5a6e 45%, #b91c3c 100%); }
+    .card--mystery .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.34) 0%, transparent 46%), linear-gradient(150deg, #c9f4ff 0%, #38e0ff 45%, #5b6bff 100%); }
+    .card--transit .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.34) 0%, transparent 46%), linear-gradient(150deg, #d1fae5 0%, #4ade80 45%, #f59e0b 100%); }
+
+    .card.featured { grid-column: 1 / -1; }
+    .featured .card-head { align-items: center; }
+    .featured .badges { padding-top: 4px; }
+    .featured .card-foot { margin-top: 6px; }
+
+    /* reveal-on-load */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      animation: cardReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      animation-delay: var(--delay, 0s);
+    }
+    @keyframes cardReveal { to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    /* footer */
+    footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      padding-top: 4px;
+      color: var(--text-dim);
+      font-size: 12px;
+      letter-spacing: 0.01em;
+    }
+    footer .foot-brand {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: rgba(160, 190, 235, 0.55);
+      text-transform: uppercase;
+    }
+
+    /* responsive */
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .card.featured { grid-column: auto; }
+      .card { gap: 14px; padding: 20px; border-radius: 24px; }
+      .hero h1 .ko { letter-spacing: 0.3em; padding-left: 0.3em; }
+      .badges { max-width: 62%; }
+      .card-foot { flex-wrap: wrap; row-gap: 10px; }
+      .cta { padding: 10px 16px 11px 13px; font-size: 12.5px; }
+    }
+    @media (max-width: 420px) {
+      .featured .icon-wrap { width: 72px; height: 72px; }
+      .badges { max-width: 58%; }
+      .chips .chip { font-size: 10.5px; }
+    }
+    @media (hover: none) {
+      .cursor-glow { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-aura, .card-sheen, .live-dot, .badge--hot .pulse { animation: none !important; }
+      .card, .icon-wrap, .cta, .cta .arrow { transition: none !important; }
+      .reveal { animation: none !important; opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="bg-aura" aria-hidden="true"></div>
+  <div class="bg-scan" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
   <div class="wrap">
-    <header>
-      <h1>🚇 교통 퀴즈 아케이드 🚌</h1>
-      <p>서울 · 도쿄 · 런던 · 뉴욕 나라별 팩 + 음성 플레이 지원!<br />막차 추리극부터 지하철 노선·버스 정류장 퀴즈까지.</p>
+    <header class="hero">
+      <div class="studio-pill"><span class="live-dot" aria-hidden="true"></span>Pickle Arcade Studio · Night Line 2026</div>
+      <h1>
+        <span class="en">NIGHT LINE <em>ARCADE</em></span>
+        <span class="ko">교통 퀴즈 아케이드</span>
+      </h1>
+      <p class="lede">밤을 달리는 <strong>5개의 게임</strong> — 밀실 추리극부터 막차 생존, 그리고 지하철·버스 퀴즈까지.<br />성우급 <strong>3개국어 음성</strong>과 손맛 있는 조작감으로 바로 플레이하세요.</p>
+      <div class="hero-stats" aria-label="서비스 특성">
+        <span class="stat-pill"><i></i><b>05</b> GAMES</span>
+        <span class="stat-pill"><i></i><b>3</b> LANGUAGES</span>
+        <span class="stat-pill"><i></i>VOICE READY</span>
+        <span class="stat-pill"><i></i>NO INSTALL · FREE PLAY</span>
+      </div>
     </header>
 
     <main class="cards">
-      <a class="card noir" href="./crime-mafia/">
-        <div class="icon">🎭</div>
-        <div class="body">
-          <h2>크라임씬 마피아 : 제로 아워</h2>
-          <p>밀실 추리 × 정체 은닉 · AI 대전 &amp; 한 폰 파티 · 매판 새로운 사건</p>
+      <!-- 01 · FEATURED -->
+      <a class="card card--mafia featured reveal" href="./crime-mafia/" style="--delay: 0.05s;" aria-label="크라임씬 마피아 제로 아워 — ▶ PLAY">
+        <span class="card-sheen" aria-hidden="true" style="--delay: 1.2s;"></span>
+        <span class="card-index" aria-hidden="true">01</span>
+        <div class="card-head">
+          <div class="icon-wrap"><span class="icon-emoji" aria-hidden="true">🎭</span></div>
+          <div class="badges">
+            <span class="badge badge--hot"><span class="pulse" aria-hidden="true"></span>FEATURED</span>
+            <span class="badge">밀실 추리 × 마피아</span>
+            <span class="badge badge--accent">NEW SEASON</span>
+          </div>
         </div>
-        <div class="go" aria-hidden="true">›</div>
+        <div class="card-body">
+          <h2>크라임씬 마피아 <span class="accent">: 제로 아워</span></h2>
+          <p>제로 아워의 밀실에 갇힌 플레이어들. AI 용의자와의 치열한 심문 대전, 서로의 정체를 숨기는 한 폰 파티, 매판 새롭게 뒤집히는 사건과 반전까지 — 목소리로 사건을 추리하세요.</p>
+          <div class="chips">
+            <span class="chip">🎙️ 3개국어 성우급 TTS</span>
+            <span class="chip">🧠 AI 대전 &amp; 토론</span>
+            <span class="chip">📱 한 폰 파티</span>
+            <span class="chip">🕵️ 매판 랜덤 사건</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span class="genre-tag">Mystery · Social Deduction · AI Party</span>
+          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
+        </div>
       </a>
 
-      <a class="card noir" href="./mystery-mud/">
-        <div class="icon">🕵️</div>
-        <div class="body">
+      <!-- 02 · MYSTERY MUD -->
+      <a class="card card--mystery reveal" href="./mystery-mud/" style="--delay: 0.14s;" aria-label="막차 밀실 추리 — ▶ PLAY">
+        <span class="card-sheen" aria-hidden="true" style="--delay: 3.1s;"></span>
+        <span class="card-index" aria-hidden="true">02</span>
+        <div class="card-head">
+          <div class="icon-wrap"><span class="icon-emoji" aria-hidden="true">🕵️</span></div>
+          <div class="badges">
+            <span class="badge badge--accent">밀실 추리</span>
+            <span class="badge">TEXT MUD</span>
+          </div>
+        </div>
+        <div class="card-body">
           <h2>🕵️ 막차 밀실 추리</h2>
-          <p>자정 막차에서 벌어진 밀실 사건 · 용의자 심문 &amp; 증거 추리 · 음성 명령 플레이</p>
+          <p>자정 막차에서 사라진 열쇠. 세 명의 용의자를 심문하고 흩어진 단서를 대조해 진범을 지목하라. 10개 스테이지의 밀실 사건이 기다린다.</p>
+          <div class="chips">
+            <span class="chip">🎙️ 음성 명령</span>
+            <span class="chip">🌐 3개국어</span>
+            <span class="chip">🔎 단서 대조 추리</span>
+          </div>
         </div>
-        <div class="go" aria-hidden="true">›</div>
+        <div class="card-foot">
+          <span class="genre-tag">Locked-Room · Mystery · MUD</span>
+          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
+        </div>
       </a>
 
-      <a class="card" href="./transit-mud/">
-        <div class="icon">🚇</div>
-        <div class="body">
+      <!-- 03 · TRANSIT MUD -->
+      <a class="card card--transit reveal" href="./transit-mud/" style="--delay: 0.22s;" aria-label="막차 생존기 — ▶ PLAY">
+        <span class="card-sheen" aria-hidden="true" style="--delay: 4.5s;"></span>
+        <span class="card-index" aria-hidden="true">03</span>
+        <div class="card-head">
+          <div class="icon-wrap"><span class="icon-emoji" aria-hidden="true">🚇</span></div>
+          <div class="badges">
+            <span class="badge badge--accent">서바이벌</span>
+            <span class="badge">EXIT 8</span>
+          </div>
+        </div>
+        <div class="card-body">
           <h2>🚇 막차 생존기</h2>
-          <p>8번 출구 에디션 · 막차 안에서 펼쳐지는 선택형 생존 어드벤처 · 음성 명령 플레이</p>
+          <p>8번 출구 에디션. 멈춰버린 막차에서 이상현상을 가려내고, 회로를 제압하고, 엄폐하며 우회해 최종 게이트를 탈출하라. 하드코어 모드까지.</p>
+          <div class="chips">
+            <span class="chip">🎙️ 음성 명령</span>
+            <span class="chip">🌐 3개국어</span>
+            <span class="chip">❄️ 하드코어</span>
+          </div>
         </div>
-        <div class="go" aria-hidden="true">›</div>
+        <div class="card-foot">
+          <span class="genre-tag">Survival · Anomaly · Subway</span>
+          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
+        </div>
       </a>
 
-      <a class="card" href="./subway-quiz/">
-        <div class="icon"><img src="./subway-quiz/icon-192.png" alt="지하철 퀴즈 아이콘" /></div>
-        <div class="body">
+      <!-- 04 · SUBWAY QUIZ -->
+      <a class="card card--subway reveal" href="./subway-quiz/" style="--delay: 0.3s;" aria-label="지하철 노선 맞추기 — ▶ PLAY">
+        <span class="card-sheen" aria-hidden="true" style="--delay: 5.8s;"></span>
+        <span class="card-index" aria-hidden="true">04</span>
+        <div class="card-head">
+          <div class="icon-wrap"><img src="./subway-quiz/icon-192.png" alt="" /></div>
+          <div class="badges">
+            <span class="badge badge--accent">교통 퀴즈</span>
+            <span class="badge">SPEED</span>
+          </div>
+        </div>
+        <div class="card-body">
           <h2>🚇 지하철 노선 맞추기</h2>
-          <p>1~9호선 스피드 · 환승 마스터 · 60초 타임어택 · 나라별 팩</p>
+          <p>1~9호선 스피드, 환승 마스터, 60초 타임어택까지. 서울에서 도쿄·런던·뉴욕까지 나라별 팩으로 즐기는 노선 퀴즈.</p>
+          <div class="chips">
+            <span class="chip">🏁 60초 타임어택</span>
+            <span class="chip">🌐 나라별 팩</span>
+            <span class="chip">🎙️ 3개국어 음성</span>
+          </div>
         </div>
-        <div class="go" aria-hidden="true">›</div>
+        <div class="card-foot">
+          <span class="genre-tag">Transit Quiz · Speed · World Packs</span>
+          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
+        </div>
       </a>
 
-      <a class="card" href="./bus-quiz/">
-        <div class="icon"><img src="./bus-quiz/icon-192.png" alt="버스 퀴즈 아이콘" /></div>
-        <div class="body">
-          <h2>🚌 버스정류장 맞추기</h2>
-          <p>서울 버스 노선 색깔 · 번호 체계 · 정류장 퀴즈 · 나라별 팩</p>
+      <!-- 05 · BUS QUIZ -->
+      <a class="card card--bus reveal" href="./bus-quiz/" style="--delay: 0.38s;" aria-label="버스정류장 맞추기 — ▶ PLAY">
+        <span class="card-sheen" aria-hidden="true" style="--delay: 7.1s;"></span>
+        <span class="card-index" aria-hidden="true">05</span>
+        <div class="card-head">
+          <div class="icon-wrap"><img src="./bus-quiz/icon-192.png" alt="" /></div>
+          <div class="badges">
+            <span class="badge badge--accent">교통 퀴즈</span>
+            <span class="badge">CITY BUS</span>
+          </div>
         </div>
-        <div class="go" aria-hidden="true">›</div>
+        <div class="card-body">
+          <h2>🚌 버스정류장 맞추기</h2>
+          <p>서울 버스 노선 색깔과 번호 체계, 정류장 퀴즈까지 — 달리는 도시의 길을 한눈에 맞혀라. 나라별 팩과 음성 플레이 지원.</p>
+          <div class="chips">
+            <span class="chip">🎨 노선 색깔</span>
+            <span class="chip">🔢 번호 체계</span>
+            <span class="chip">🌐 나라별 팩</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span class="genre-tag">Transit Quiz · Bus Route · World Packs</span>
+          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
+        </div>
       </a>
     </main>
 
-    <footer>모바일 홈 화면에 추가하면 앱처럼 즐길 수 있어요.</footer>
+    <footer>
+      <span class="foot-brand">Night Line Arcade · Pickle Arcade Studio</span>
+      <span>모바일 홈 화면에 추가하면 앱처럼 실행됩니다 · 모든 게임 무료 플레이</span>
+    </footer>
   </div>
+
+  <script>
+    /* ── 60fps neon grid + particle backdrop ─────────────────────── */
+    (function () {
+      var cvs = document.getElementById("fx");
+      if (!cvs) return;
+      var ctx = cvs.getContext("2d");
+      var reduce = false;
+      try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (_) {}
+
+      var W = 0, H = 0, DPR = 1;
+      var particles = [];
+      var sprites = {};
+      var PALETTE = ["#22d3ee", "#8b5cf6", "#ff5a6e", "#4ade80", "#fbbf24", "#60a5fa"];
+
+      function hexToRgb(hex) {
+        var h = hex.replace("#", "");
+        if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+        var n = parseInt(h, 16);
+        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+      }
+      function makeSprite(hex) {
+        var c = document.createElement("canvas");
+        c.width = c.height = 64;
+        var g = c.getContext("2d");
+        var rgb = hexToRgb(hex);
+        var gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+        gr.addColorStop(0, "rgba(255,255,255,0.95)");
+        gr.addColorStop(0.16, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.95)");
+        gr.addColorStop(0.42, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.42)");
+        gr.addColorStop(1, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0)");
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 64, 64);
+        return c;
+      }
+      PALETTE.forEach(function (hex) { sprites[hex] = makeSprite(hex); });
+
+      function rand(a, b) { return a + Math.random() * (b - a); }
+      function spawnParticle(anywhere) {
+        return {
+          x: rand(0, W),
+          y: anywhere ? rand(0, H) : H + 20,
+          r: rand(1.1, 3.6),
+          vx: rand(-7, 7),
+          vy: rand(-34, -9),
+          color: PALETTE[(Math.random() * PALETTE.length) | 0],
+          phase: rand(0, Math.PI * 2),
+          tw: rand(0.7, 2.1)
+        };
+      }
+
+      function resize() {
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth || document.documentElement.clientWidth || 1024;
+        H = window.innerHeight || document.documentElement.clientHeight || 768;
+        cvs.width = Math.round(W * DPR);
+        cvs.height = Math.round(H * DPR);
+        cvs.style.width = W + "px";
+        cvs.style.height = H + "px";
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        var target = Math.max(24, Math.min(64, Math.round((W * H) / 30000)));
+        if (particles.length < target) {
+          while (particles.length < target) particles.push(spawnParticle(true));
+        } else {
+          particles.length = target;
+        }
+        if (reduce) draw(0, 0);
+      }
+
+      var pointer = { x: -9999, y: -9999, active: false };
+      window.addEventListener("pointermove", function (e) {
+        pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
+        var glow = document.getElementById("cursorGlow");
+        if (glow) { glow.style.opacity = "1"; glow.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)"; }
+      }, { passive: true });
+      window.addEventListener("pointerleave", function () {
+        pointer.active = false;
+        var glow = document.getElementById("cursorGlow");
+        if (glow) glow.style.opacity = "0";
+      });
+      window.addEventListener("resize", resize, { passive: true });
+
+      var t = 0;
+
+      function draw(dt, elapsed) {
+        ctx.clearRect(0, 0, W, H);
+
+        /* drifting neon grid */
+        var g = 62;
+        var offY = (elapsed * 11) % g;
+        var offX = (elapsed * 5) % g;
+        ctx.lineWidth = 1;
+        var i, y, x;
+        ctx.strokeStyle = "rgba(125, 165, 255, 0.055)";
+        ctx.beginPath();
+        for (y = -g + offY; y < H + g; y += g) { ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(W, Math.round(y) + 0.5); }
+        for (x = -g + offX; x < W + g; x += g) { ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, H); }
+        ctx.stroke();
+        /* brighter major grid lines every 5 cells */
+        ctx.strokeStyle = "rgba(120, 180, 255, 0.075)";
+        ctx.beginPath();
+        var maj = g * 5;
+        var offMajY = ((elapsed * 11) % maj);
+        var offMajX = ((elapsed * 5) % maj);
+        for (y = -maj + offMajY; y < H + maj; y += maj) { ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(W, Math.round(y) + 0.5); }
+        for (x = -maj + offMajX; x < W + maj; x += maj) { ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, H); }
+        ctx.stroke();
+
+        if (reduce) {
+          /* static, gently twinkling dots only */
+          for (i = 0; i < particles.length; i++) {
+            var p0 = particles[i];
+            var sz0 = p0.r * 7;
+            ctx.globalAlpha = 0.5;
+            ctx.drawImage(sprites[p0.color], p0.x - sz0 / 2, p0.y - sz0 / 2, sz0, sz0);
+          }
+          ctx.globalAlpha = 1;
+          return;
+        }
+
+        /* particles */
+        var count = particles.length;
+        for (i = 0; i < count; i++) {
+          var p = particles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          /* gentle drift sway */
+          p.x += Math.sin(elapsed * 0.6 + p.phase) * 6 * dt;
+          if (pointer.active) {
+            var dxp = p.x - pointer.x, dyp = p.y - pointer.y;
+            var dp2 = dxp * dxp + dyp * dyp;
+            if (dp2 < 18000 && dp2 > 1) {
+              var f = (1 - dp2 / 18000) * 34 * dt;
+              p.x += (dxp / Math.sqrt(dp2)) * f;
+              p.y += (dyp / Math.sqrt(dp2)) * f;
+            }
+          }
+          if (p.y < -30) { p.y = H + 20; p.x = rand(0, W); }
+          if (p.x < -30) p.x = W + 20;
+          if (p.x > W + 30) p.x = -20;
+        }
+
+        /* constellation links between near particles */
+        ctx.lineWidth = 1;
+        for (i = 0; i < count; i++) {
+          var a = particles[i];
+          for (var j = i + 1; j < count; j++) {
+            var b = particles[j];
+            var dx = a.x - b.x, dy = a.y - b.y;
+            var d2 = dx * dx + dy * dy;
+            if (d2 < 12100) {
+              var alpha = (1 - d2 / 12100) * 0.14;
+              ctx.strokeStyle = "rgba(140, 190, 255," + alpha.toFixed(3) + ")";
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        /* glowing dots */
+        for (i = 0; i < count; i++) {
+          var q = particles[i];
+          var twinkle = 0.45 + 0.4 * Math.sin(elapsed * q.tw + q.phase);
+          var near = 0;
+          if (pointer.active) {
+            var ddx = q.x - pointer.x, ddy = q.y - pointer.y;
+            var dd = ddx * ddx + ddy * ddy;
+            if (dd < 40000) near = (1 - dd / 40000) * 0.35;
+          }
+          ctx.globalAlpha = Math.max(0.08, Math.min(1, twinkle + near));
+          var sz = q.r * 9;
+          ctx.drawImage(sprites[q.color], q.x - sz / 2, q.y - sz / 2, sz, sz);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      var lastTs = 0;
+      var rafId = 0;
+      function frame(ts) {
+        if (!lastTs) lastTs = ts;
+        var dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        t += dt;
+        draw(dt, t);
+        rafId = window.requestAnimationFrame(frame);
+      }
+
+      resize();
+      if (!reduce) {
+        rafId = window.requestAnimationFrame(frame);
+      } else {
+        draw(0, 0);
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
+        } else if (!reduce && !rafId) {
+          lastTs = 0;
+          rafId = window.requestAnimationFrame(frame);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
