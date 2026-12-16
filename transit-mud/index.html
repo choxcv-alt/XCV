@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>막차 생존기 MUD</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: #101724;
+      --surface-2: #172133;
+      --border: #24334d;
+      --text: #eef2ff;
+      --sub: #94a3b8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --cyan: #22d3ee;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, #0f1d35 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100dvh;
+    }
+
+    body.danger-alert::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 65px rgba(239, 68, 68, 0.45);
+      animation: sirenPulse 1.0s ease-in-out infinite;
+      z-index: 40;
+    }
+
+    @keyframes sirenPulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.9; }
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 12px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 100dvh;
+    }
+
+    .led-ticker {
+      background: #04070d;
+      border: 1px solid #1e3a5f;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: #38bdf8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.16);
+    }
+
+    .led-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22d3ee;
+      margin-right: 6px;
+      animation: sirenPulse 0.9s infinite;
+    }
+
+    header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .title-area { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+    .badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      flex-shrink: 0;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.4);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      font-size: 19px;
+      font-weight: 400;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .head-btns { display: flex; gap: 5px; flex-shrink: 0; }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.on { border-color: var(--cyan); color: #cffafe; background: rgba(34, 211, 238, 0.18); }
+
+    .stage-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+
+    .stg-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--sub);
+      border-radius: 8px;
+      padding: 5px 2px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .stg-btn.active { border-color: var(--cyan); color: #cffafe; background: rgba(34, 211, 238, 0.18); box-shadow: 0 0 10px rgba(34, 211, 238, 0.22); }
+    .stg-btn.cleared { border-color: var(--green); color: #bbf7d0; }
+
+    .editions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+
+    .ed-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--sub);
+      border-radius: 9px;
+      padding: 7px 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ed-btn.active { border-color: var(--cyan); color: var(--text); background: rgba(34, 211, 238, 0.15); }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    .stat {
+      background: rgba(16, 23, 36, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-k { font-size: 10px; color: var(--sub); }
+    .stat-v { font-family: "JetBrains Mono", monospace; font-size: 14.5px; font-weight: 800; }
+    .bar-bg { width: 100%; height: 4px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; transition: width 0.25s ease; }
+
+    .scene-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 110px;
+      background: #04070d;
+    }
+
+    .scene-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.08) brightness(0.84);
+    }
+
+    .scene-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7,11,18,0.18) 0%, rgba(7,11,18,0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 10px 12px;
+    }
+
+    .route-lamps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .lamp {
+      padding: 5px 4px;
+      border-radius: 8px;
+      background: #090e18;
+      border: 1px solid #1e293b;
+      color: var(--sub);
+    }
+
+    .lamp.on {
+      border-color: var(--cyan);
+      color: #cffafe;
+      background: rgba(34, 211, 238, 0.18);
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.25);
+    }
+
+    .inv-bar { display: flex; flex-wrap: wrap; gap: 4px; font-size: 11px; }
+
+    .inv-chip {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+
+    .anim-shake { animation: shakeX 0.35s ease; }
+
+    @keyframes arcFlash {
+      0% { box-shadow: inset 0 0 0 0 rgba(34, 211, 238, 0); }
+      40% { box-shadow: inset 0 0 60px rgba(34, 211, 238, 0.55); }
+      100% { box-shadow: inset 0 0 0 0 rgba(34, 211, 238, 0); }
+    }
+
+    .flash-arc { animation: arcFlash 0.5s ease; }
+
+    .log {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      flex: 1;
+      overflow-y: auto;
+      max-height: 205px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.8px;
+      line-height: 1.48;
+    }
+
+    .log-entry { padding: 7px 10px; border-radius: 9px; background: var(--surface-2); }
+    .log-entry.cmd { background: transparent; color: var(--cyan); font-weight: 700; padding: 2px 4px; }
+    .log-entry.good { background: rgba(34, 197, 94, 0.16); border-left: 3px solid var(--green); }
+    .log-entry.bad { background: rgba(239, 68, 68, 0.16); border-left: 3px solid var(--red); }
+    .log-entry.anomaly { background: rgba(168, 85, 247, 0.18); border-left: 3px solid #a855f7; color: #f3e8ff; }
+    .log-entry.egg { background: rgba(245, 158, 11, 0.18); border-left: 3px solid var(--amber); color: #fde68a; }
+
+    .actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+
+    .act-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .act-btn.primary { border-color: var(--cyan); background: linear-gradient(135deg, rgba(6,182,212,0.26), rgba(37,99,235,0.22)); }
+    .act-btn.danger { border-color: var(--red); background: rgba(239, 68, 68, 0.18); }
+
+    .cmd-row { display: flex; gap: 6px; align-items: center; }
+
+    .cmd-input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .cmd-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .cmd-btn.listening { border-color: var(--red); color: var(--red); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hidden { display: none !important; }
+/* ================= NOIR SCENE HERO ================= */
+.scene-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  height: 160px;
+  background: #04070d;
+  box-shadow: 0 14px 34px -22px rgba(34, 211, 238, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+.scene-card canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene-vig {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 11, 18, 0) 0%, rgba(7, 11, 18, 0.16) 46%, rgba(7, 11, 18, 0.9) 100%);
+}
+.scene-scan {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.13;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 4px);
+}
+.scene-corner { position: absolute; width: 15px; height: 15px; border: 2px solid var(--cyan); opacity: 0.75; pointer-events: none; }
+.scene-corner.tl { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+.scene-corner.br { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+.scene-meta {
+  position: absolute; top: 9px; left: 28px; right: 28px; display: flex; justify-content: space-between;
+  font-family: "JetBrains Mono", monospace; font-size: 8.5px; letter-spacing: 0.18em; color: #a5f3fc;
+  opacity: 0.9; pointer-events: none; text-transform: uppercase;
+}
+.scene-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 10px 12px; pointer-events: none;
+}
+
+/* ================= NOIR ROLE BADGE ================= */
+.rb {
+  position: relative; display: block; width: 100%; aspect-ratio: 1 / 1;
+  border-radius: 11px; overflow: hidden; background: #05070c; border: 1px solid var(--border);
+}
+.rb svg.badge { width: 100%; height: 100%; display: block; }
+.rb-sc {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.22;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+
+/* ================= CREW HUD ================= */
+.crew { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: stretch; }
+.crew-card {
+  display: flex; align-items: center; gap: 8px; padding: 7px; min-width: 0;
+  border-radius: 13px; background: var(--surface); border: 1px solid var(--border);
+}
+.crew-card .rb { width: 46px; flex-shrink: 0; border-radius: 9px; }
+.crew-card.empty { border-style: dashed; background: transparent; opacity: 0.6; }
+.crew-t { min-width: 0; }
+.crew-k { font-family: "JetBrains Mono", monospace; font-size: 8px; letter-spacing: 0.16em; color: var(--sub); }
+.crew-n { font-size: 12.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crew-d { font-size: 9.5px; color: var(--cyan); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crew-card.empty .crew-d { color: var(--sub); }
+.crew-link { display: grid; place-items: center; font-size: 12px; color: var(--sub); padding: 0 1px; }
+.crew-empty-ico {
+  width: 46px; height: 46px; flex-shrink: 0; border-radius: 9px; display: grid; place-items: center;
+  border: 1px dashed var(--border); color: var(--sub); font-size: 16px;
+}
+
+/* ================= SPOTLIGHT CUT-IN ================= */
+#cutinLayer { position: fixed; left: 0; right: 0; top: 21%; z-index: 70; pointer-events: none; display: flex; justify-content: center; padding: 0 10px; }
+.cutin {
+  position: relative; width: 100%; max-width: 720px; display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; overflow: hidden; border-radius: 4px;
+  background: linear-gradient(100deg, rgba(6, 10, 16, 0.97) 0%, rgba(8, 13, 21, 0.95) 70%, rgba(8, 13, 21, 0.9) 100%);
+  border-top: 2px solid var(--cut, #22d3ee); border-bottom: 2px solid var(--cut, #22d3ee);
+  box-shadow: 0 0 36px -8px var(--cut, #22d3ee), 0 20px 44px -22px #000;
+  transform: skewY(-2deg);
+  animation: cutIn 0.42s cubic-bezier(0.15, 0.9, 0.2, 1) both, cutOut 0.44s 2.18s ease-in both;
+}
+@keyframes cutIn { from { opacity: 0; transform: translateX(-10%) skewY(-2deg) scaleX(0.97); } to { opacity: 1; transform: translateX(0) skewY(-2deg) scaleX(1); } }
+@keyframes cutOut { to { opacity: 0; transform: translateX(10%) skewY(-2deg); } }
+.ct-beam {
+  position: absolute; inset: -30% -50%; pointer-events: none;
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, 0.2) 46%, rgba(255, 255, 255, 0.04) 53%, transparent 68%);
+  animation: ctSweep 1.4s ease-out both;
+}
+@keyframes ctSweep { from { transform: translateX(-70%); } to { transform: translateX(70%); } }
+.ct-port {
+  width: 56px; height: 56px; flex-shrink: 0; border-radius: 9px; overflow: hidden; position: relative; z-index: 1;
+  border: 1px solid var(--cut, #22d3ee); box-shadow: 0 0 20px -6px var(--cut, #22d3ee);
+}
+.ct-port svg.badge { width: 100%; height: 100%; display: block; }
+.ct-ico { display: grid; place-items: center; font-size: 26px; background: rgba(255, 255, 255, 0.06); }
+.ct-tx { position: relative; z-index: 1; min-width: 0; flex: 1; }
+.ct-k { font-family: "JetBrains Mono", monospace; font-size: 8px; letter-spacing: 0.24em; color: #94a3b8; text-transform: uppercase; }
+.ct-t { font-family: "Do Hyeon", "Pretendard", sans-serif; font-size: 19px; line-height: 1.14; color: #fff; margin: 2px 0 1px; text-shadow: 0 0 22px var(--cut, #22d3ee); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-s { font-size: 11px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct-tag { margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: 17px; color: var(--cut, #22d3ee); opacity: 0.6; z-index: 1; flex-shrink: 0; }
+.cutin.big { padding: 15px 16px; }
+.cutin.big .ct-t { font-size: 27px; letter-spacing: 0.02em; }
+.cutin.big .ct-port { width: 64px; height: 64px; }
+#screenFlash {
+  position: fixed; inset: 0; z-index: 65; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 32%, var(--fc, #fff) 0%, transparent 62%);
+}
+#screenFlash.go { animation: sf 0.5s ease-out; }
+@keyframes sf { 0% { opacity: 0; } 12% { opacity: 0.45; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cutin, .ct-beam, #screenFlash.go { animation-duration: 0.01s !important; }
+}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="led-ticker">
+      <span><span class="led-dot"></span><span id="tickerText">EXIT 8 ANOMALY · 이상현상 감지 시 즉시 우회하라</span></span>
+      <span id="eggBadge" style="color:#fbbf24;">🥚 0/4</span>
+    </div>
+
+    <header>
+      <div class="title-area">
+        <div class="badge" id="secretBadge" title="🚇">🚇</div>
+        <h1>막차 생존기 : 8번 출구 에디션</h1>
+      </div>
+      <div class="head-btns">
+        <button class="pill-btn" id="rankBtn">🏆 랭킹</button>
+        <button class="pill-btn" id="ttsBtn">🔊 읽기</button>
+      </div>
+    </header>
+
+    <div class="stage-strip" id="stageStrip"></div>
+
+    <div class="editions" id="classBar">
+      <button class="ed-btn active" data-cls="driver">🚇 기관사 (키)</button>
+      <button class="ed-btn" data-cls="guard">🔦 순찰 (손전등)</button>
+      <button class="ed-btn" data-cls="runner">🏃 마라톤 (125)</button>
+      <button class="ed-btn" id="hardBtn" type="button" style="border-color:#7f1d1d;">❄️ 하드코어 OFF</button>
+    </div>
+
+    <div class="crew" id="crewBar"></div>
+
+    <div class="stats">
+      <div class="stat">
+        <span class="stat-k">체력 (HP)</span>
+        <span class="stat-v" id="hpVal" style="color:var(--green)">100</span>
+        <div class="bar-bg"><div class="bar-fill" id="hpBar" style="width:100%; background:var(--green)"></div></div>
+      </div>
+      <div class="stat">
+        <span class="stat-k">멘탈 (SP)</span>
+        <span class="stat-v" id="spVal" style="color:var(--cyan)">100</span>
+        <div class="bar-bg"><div class="bar-fill" id="spBar" style="width:100%; background:var(--cyan)"></div></div>
+      </div>
+      <div class="stat">
+        <span class="stat-k">남은 턴</span>
+        <span class="stat-v" id="turnVal" style="color:var(--amber)">14</span>
+      </div>
+      <div class="stat">
+        <span class="stat-k">총점</span>
+        <span class="stat-v" id="scoreVal">0</span>
+      </div>
+    </div>
+
+    <section class="panel hidden" id="rankPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:14px;">🏆 온라인 생존 랭킹</strong>
+        <button class="pill-btn" id="rankCloseBtn" type="button">닫기</button>
+      </div>
+      <div id="rankList" style="display:flex; flex-direction:column; gap:5px; font-size:12.5px;">불러오는 중...</div>
+    </section>
+
+    <div class="scene-card" id="sceneCard">
+      <canvas id="noirSceneCanvas" data-scene="train" data-phase="calm"></canvas>
+      <div class="scene-vig"></div>
+      <div class="scene-scan"></div>
+      <div class="scene-corner tl"></div>
+      <div class="scene-corner br"></div>
+      <div class="scene-meta"><span id="sceneTag">EXIT 8 · LIVE</span><span id="sceneCode">LINE 01</span></div>
+      <div class="scene-overlay">
+        <div style="font-size:13.5px; font-weight:800; color:#fde68a;" id="locName">ST1 · 서울 1호선 막차</div>
+        <div style="font-size:11px; color:#cbd5e1;" id="locSub">이상현상을 피하고 최종 비상 게이트를 돌파하라</div>
+      </div>
+    </div>
+
+    <div class="route-lamps" id="routeLamps"></div>
+    <div class="inv-bar" id="invBar"></div>
+    <div class="log" id="logBox"></div>
+    <div class="actions-grid" id="actionsGrid"></div>
+
+    <section class="panel hidden" id="endPanel">
+      <strong id="endTitle" style="font-size:15.5px;">생존 기록!</strong>
+      <div id="endDesc" style="font-size:12.5px; color:var(--sub); line-height:1.45;"></div>
+      <div style="display:flex; gap:6px;">
+        <input id="nickInput" class="cmd-input" maxlength="16" placeholder="닉네임 (예: 형래)" />
+        <button class="cmd-btn" id="saveScoreBtn" type="button">🏆 랭킹 등록</button>
+      </div>
+      <div id="rankStatus" style="font-size:12px; color:var(--sub);"></div>
+      <div id="endRankList" style="display:flex; flex-direction:column; gap:5px; font-size:12.5px;"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+        <button class="act-btn" id="restartBtn" type="button">🔄 이 스테이지 다시</button>
+        <button class="act-btn primary" id="nextStageBtn" type="button">➡️ 다음 스테이지</button>
+      </div>
+    </section>
+
+    <div class="cmd-row" id="cmdRow">
+      <input class="cmd-input" id="cmdInput" type="text" placeholder="✍️ 명령어 (예: 이동, 조사, 공격, 피클)" />
+      <button class="cmd-btn" id="micBtn" type="button">🎙️</button>
+      <button class="cmd-btn" id="sendCmdBtn" type="button">실행</button>
+    </div>
+  </div>
+
+  <div id="cutinLayer"></div>
+  <div id="screenFlash"></div>
+
+  <script>
+    const STAGES = [
+      { id: 1, title: "서울 1호선 막차 객실", enemy: "오작동 무인 경비기", boss: "1호차 수동 비상문", dmg: 12, bossHp: 75, intro: "자정 구로행 막차가 정전으로 멈췄다! 객실 끝 비상문을 열어 탈출하라." },
+      { id: 2, title: "서울 2호선 침수 선로", enemy: "누전 순찰 드론", boss: "침수 구역 배수 셔터", dmg: 14, bossHp: 85, intro: "지하 터널에 빗물이 차오른다! 이상현상과 누전을 피해 배수 셔터를 돌파하라." },
+      { id: 3, title: "도쿄 야마노테선 터널", enemy: "고압 아크 로봇", boss: "전동 셔터 제어반", dmg: 15, bossHp: 90, intro: "시부야 터널 중앙, 정전과 함께 비상 차단기가 작동했다!" },
+      { id: 4, title: "뉴욕 A트레인 급행선", enemy: "폭주 보안 터렛", boss: "강철 방화 격벽", dmg: 16, bossHp: 95, intro: "맨해튼 지하 급행 선로, 폭주한 보안 시스템을 뚫고 격벽을 열어라." },
+      { id: 5, title: "4호선 폭설 궤도 구간", enemy: "제설 경비 크레인", boss: "폭설 4호선 연결문", dmg: 17, bossHp: 100, intro: "폭설로 빙결된 선로! 체온이 떨어지기 전에 연결문을 개방하라." },
+      { id: 6, title: "을지로3가역 대합실", enemy: "오작동 개찰구 바리케이드", boss: "역장실 비상 셔터", dmg: 18, bossHp: 105, intro: "역 내 모든 셔터가 내려앉았다! 역장실 비상 셔터 코드를 해독하라." },
+      { id: 7, title: "신주쿠역 환승통로", enemy: "연기 감지 차단 로봇", boss: "환기팬 제어 게이트", dmg: 19, bossHp: 110, intro: "자욱한 연기가 통로를 채운다. 환기 제어 게이트까지 돌파하라!" },
+      { id: 8, title: "타임스퀘어 42번가역", enemy: "3중 보안 감시 드론", boss: "중앙 배전반 게이트", dmg: 20, bossHp: 115, intro: "눈보라가 몰아치는 42번가역, 중앙 배전반 전력을 복구해야 산다." },
+      { id: 9, title: "종각역 지하 3층 통제실", enemy: "고압 스파크 방어기", boss: "마스터 보안 게이트", dmg: 22, bossHp: 125, intro: "지하 3층 중앙 통제실! 최후의 방어선을 뚫고 종착역으로 향하라." },
+      { id: 10, title: "최종장 · 종착역 제로 KTX", enemy: "종착역 제로 AI 파수꾼", boss: "KTX 대피 승강장 최종 셔터", dmg: 24, bossHp: 140, intro: "드디어 마지막 관문! 최종 셔터를 열고 새벽 대피 KTX 열차에 탑승하라!" }
+    ];
+
+    const ANOMALIES = [
+      { text: "안내방송이 거꾸로 재생되며 내 이름을 부르고 있다...", isReal: true },
+      { text: "천장 형광등이 모두 꺼졌는데 바닥 그림자만 선명히 보인다...", isReal: true },
+      { text: "지하철 노선도 모든 역 이름이 '0번 출구'로 바뀌어 있다...", isReal: true },
+      { text: "비상등이 일정한 간격으로 정상 점멸하며 대피 방향을 비추고 있다.", isReal: false },
+      { text: "벽면 소화기 압력 게이지가 정상 녹색 눈금을 가리키고 있다.", isReal: false }
+    ];
+
+    const NODES = {
+      start: { name: "출발", next: ["midA", "midB"] },
+      midA: { name: "점검로", next: ["gate"] },
+      midB: { name: "대피로", next: ["gate"] },
+      gate: { name: "게이트", next: ["exit"] },
+      exit: { name: "탈출", next: [] }
+    };
+
+    const ITEMS = ["비상식량", "절연장갑", "충격탄", "비상배터리", "손전등", "마스터키"];
+
+    /* ---------- noir role badges: player class + rescued allies ----------
+       Swap point for illustrated art: portraits/cls-<class>.png, portraits/ally-<kind>.png */
+    const CLASS_ART = {
+      driver: { name: "기관사", tag: "마스터키 보유", art: { accent: "#38bdf8", hair: "short", gear: "cap" } },
+      guard: { name: "순찰", tag: "손전등 보유", art: { accent: "#f59e0b", hair: "buzz", gear: "flash" } },
+      runner: { name: "마라토너", tag: "체력 125", art: { accent: "#22c55e", hair: "pony", gear: "bolt" } }
+    };
+    const ALLY_ART = {
+      tech: { name: "정비공", tag: "게이트 해제 +12%", art: { accent: "#f59e0b", hair: "buzz", gear: "helmet" } },
+      nurse: { name: "간호사", tag: "매턴 HP +4", art: { accent: "#34d399", hair: "bob", gear: "cross" } },
+      elec: { name: "전기기사", tag: "감전 피해 -50%", art: { accent: "#fbbf24", hair: "messy", gear: "bolt" } }
+    };
+
+    function renderCrew() {
+      const box = document.getElementById("crewBar");
+      if (!box) return;
+      const c = CLASS_ART[playerClass] || CLASS_ART.driver;
+      const a = ally && ALLY_ART[ally.kind];
+      box.innerHTML = `
+        <div class="crew-card">
+          ${badgeSVG(c.art, { k: "cls-" + playerClass })}
+          <div class="crew-t"><div class="crew-k">PLAYER</div><div class="crew-n">${esc(c.name)}</div><div class="crew-d">${esc(c.tag)}</div></div>
+        </div>
+        <div class="crew-link">＋</div>
+        <div class="crew-card${a ? "" : " empty"}">
+          ${a ? badgeSVG(a.art, { k: "ally-" + ally.kind }) : '<div class="crew-empty-ico">?</div>'}
+          <div class="crew-t"><div class="crew-k">ALLY</div><div class="crew-n">${a ? esc(a.name) : "미구출"}</div><div class="crew-d">${a ? esc(a.tag) : "동료를 찾아라"}</div></div>
+        </div>`;
+    }
+    let curStageIdx = 0;
+    let playerClass = "driver";
+    let hardcore = false;
+    let loc = "start";
+    let hp = 100;
+    let sp = 100;
+    let turns = 0;
+    let score = 0;
+    let inv = [];
+    let ally = null;
+    let battle = null;
+    let pendingAnomaly = null;
+    let bossCleared = false;
+    let gameOver = false;
+    let escapedWin = false;
+    let tts = false;
+    let recognition = null;
+    let isListening = false;
+    let voiceTimer = null;
+    let badgeClicks = 0;
+    let overcharge = false;
+    let clearedStages = new Set(JSON.parse(localStorage.getItem("tm_cleared") || "[]"));
+    let eggsFound = new Set(JSON.parse(localStorage.getItem("tm_eggs") || "[]"));
+
+/* =========================================================
+   NOIR ROLE BADGE — silhouette / emblem portrait plates
+   clean backlit-silhouette dossier art, no faces.
+   ART SWAP POINT: every badge is produced by badgeSVG(spec, {k:key}).
+   When illustrated PNG art is available, drop portraits/<key>.png into the
+   mini-app folder and replace the badgeSVG(...) call in artHTML()/showCutin()
+   with `<img src="portraits/${key}.png" alt="">` — keys are stable
+   (sus-<stage>-<idx>, cls-<class>, ally-<kind>, cut-<kind>).
+   ========================================================= */
+const BADGE_HAIR = {
+  short: '<path d="M34,44 C33,25 67,25 66,44 C65,29 61,26 55,27 C50,28 47,24 43,26 C37,28 35,35 34,44 Z"/>',
+  buzz: '<path d="M35,41 C35,26 65,26 65,41 C63,32 57,29 50,29 C43,29 37,32 35,41 Z"/>',
+  messy: '<path d="M33,45 C32,26 38,19 44,23 L46,16 L50,24 L54,16 L57,24 C65,21 68,30 67,45 C65,33 60,29 50,30 C40,30 35,34 33,45 Z"/>',
+  bob: '<path d="M33,46 C31,23 69,23 67,46 L68,60 C65,52 64,36 50,36 C36,36 35,52 32,60 Z"/>',
+  long: '<path d="M34,44 C33,21 67,21 66,44 L68,86 C64,88 60,84 61,76 L60,50 C58,34 54,30 50,30 C46,30 42,34 40,50 L39,76 C40,84 36,88 32,86 Z"/>',
+  pony: '<path d="M64,39 C75,44 79,58 74,79 C72,87 68,90 66,90 C71,78 71,60 62,48 Z"/><path d="M34,44 C33,23 67,23 66,44 C65,32 58,28 50,28 C42,28 35,32 34,44 Z"/>',
+  wave: '<path d="M33,44 C32,21 68,21 67,44 C70,58 66,72 64,83 C61,87 57,82 59,76 C62,64 63,52 61,46 C58,32 54,29 50,29 C46,29 42,32 39,46 C37,52 38,64 41,76 C43,82 39,87 36,83 C34,72 30,58 33,44 Z"/>',
+  none: ''
+};
+
+function badgeGear(kind, a) {
+  const g = '#18222f';            /* gear is lighter than the silhouette body so it reads */
+  const gd = '#0d141d';
+  const st = `stroke="${a}" stroke-width="1.25" stroke-opacity=".95"`;
+  switch (kind) {
+    case 'cap': return `<path d="M33,31 C33,13 67,13 67,31 Z" fill="${g}" ${st}/>
+      <path d="M29,31 L71,31 L71,34.6 C57,38.2 43,38.2 29,34.6 Z" fill="${gd}" ${st}/>
+      <path d="M34,26 C40,20 60,20 66,26" stroke="${a}" stroke-width="1.1" fill="none" opacity=".55"/>
+      <circle cx="50" cy="23" r="1.9" fill="${a}"/>`;
+    case 'helmet': return `<path d="M32,32 C32,9 68,9 68,32 Z" fill="${g}" ${st}/>
+      <path d="M26,32 L74,32 L74,35.8 C57,39.6 43,39.6 26,35.8 Z" fill="${gd}" ${st}/>
+      <path d="M38,20 C42,15 58,15 62,20" stroke="${a}" stroke-width="1.3" fill="none" opacity=".7"/>
+      <path d="M50,10 L50,30" stroke="${a}" stroke-width="1" opacity=".45"/>`;
+    case 'headphone': return `<path d="M32,40 C32,14 68,14 68,40" stroke="${gd}" stroke-width="5.2" fill="none" stroke-linecap="round"/>
+      <path d="M32,40 C32,14 68,14 68,40" stroke="${a}" stroke-width="1.3" fill="none" opacity=".9"/>
+      <rect x="25.5" y="35" width="9" height="15" rx="4" fill="${g}" ${st}/>
+      <rect x="65.5" y="35" width="9" height="15" rx="4" fill="${g}" ${st}/>
+      <circle cx="30" cy="42.5" r="1.9" fill="${a}"/><circle cx="70" cy="42.5" r="1.9" fill="${a}"/>`;
+    case 'visor': return `<rect x="33" y="36.5" width="34" height="7.4" rx="3.7" fill="${a}" opacity=".26"/>
+      <rect x="34" y="38" width="32" height="4.6" rx="2.3" fill="${a}" opacity=".95"/>
+      <path d="M37,39.6 L48,39.6" stroke="#fff" stroke-width="1.3" opacity=".9" stroke-linecap="round"/>
+      <path d="M33,36.5 L33,44 M67,36.5 L67,44" stroke="${a}" stroke-width="1.2" opacity=".8"/>`;
+    case 'hood': return `<path d="M28,54 C28,19 72,19 72,54 L72,66 C65,55 61,47 50,47 C39,47 35,55 28,66 Z" fill="#101824" ${st}/>
+      <path d="M50,66 L50,100" stroke="${a}" stroke-width=".9" opacity=".45"/>`;
+    case 'mask': return `<path d="M37,45 C42,52 58,52 63,45 C63,57 58,66 50,66 C42,66 37,57 37,45 Z" fill="${g}" ${st}/>
+      <path d="M42,53 L58,53 M44,57.5 L56,57.5 M46,62 L54,62" stroke="${a}" stroke-width="1" opacity=".8"/>
+      <path d="M37,45 C42,52 58,52 63,45" stroke="${a}" stroke-width="1.4" fill="none" opacity=".9"/>`;
+    case 'scarf': return `<path d="M35,63 C42,70 58,70 65,63 L69,75 C56,84 44,84 31,75 Z" fill="${g}" ${st}/>
+      <path d="M60,74 L66,97 L58,99 L54,76 Z" fill="${g}" ${st}/>
+      <path d="M35,66 C42,73 58,73 65,66" stroke="${a}" stroke-width="1" fill="none" opacity=".7"/>`;
+    case 'badge': return `<circle cx="66" cy="82" r="8" fill="${a}" opacity=".14"/>
+      <path d="M66,74 l2.6,5.6 6.1,.8 -4.5,4.2 1.2,6.1 -5.4,-3 -5.4,3 1.2,-6.1 -4.5,-4.2 6.1,-.8 Z" fill="${a}" opacity=".92"/>`;
+    case 'flash': return `<path d="M64,74 L99,50 L99,68 L66,83 Z" fill="${a}" opacity=".26"/>
+      <path d="M64,74 L99,58 L99,68 L66,83 Z" fill="${a}" opacity=".2"/>
+      <rect x="57" y="71" width="9" height="13" rx="2.6" fill="${g}" ${st} transform="rotate(-24 61 77)"/>`;
+    case 'camera': return `<rect x="55" y="72" width="26" height="17" rx="3" fill="${g}" ${st}/>
+      <circle cx="68" cy="80.5" r="5.4" fill="${gd}" ${st}/>
+      <circle cx="68" cy="80.5" r="2.4" fill="${a}" opacity=".9"/>
+      <rect x="60" y="69" width="7" height="3.4" rx="1.2" fill="${g}" ${st}/>`;
+    case 'bolt': return `<path d="M52,69 L43,87 L49.5,87 L45,100 L60,79 L52.5,79 L58,69 Z" fill="${a}" opacity=".9"/>`;
+    case 'keyring': return `<circle cx="64" cy="76" r="4.6" fill="none" stroke="${a}" stroke-width="1.8" opacity=".9"/>
+      <path d="M64,80.6 L62,92 M64,80.6 L67,92" stroke="${a}" stroke-width="1.8" opacity=".9"/>
+      <path d="M60.6,88 L64,88 M66,88 L68.6,88" stroke="${a}" stroke-width="1.4" opacity=".8"/>`;
+    case 'armband': return `<path d="M23,80 C26,88 30,95 33,100 L25,100 C21,94 19,87 18,82 Z" fill="${a}" opacity=".85"/>
+      <path d="M22,81 C25,89 29,96 32,100" stroke="#fff" stroke-width=".8" opacity=".5"/>`;
+    case 'cross': return `<path d="M50,72 L50,94 M39,83 L61,83" stroke="${a}" stroke-width="4.4" stroke-linecap="round" opacity=".9"/>`;
+    case 'radio': return `<path d="M66,70 L66,60 M66,60 L61,56 M66,60 L71,56" stroke="${a}" stroke-width="1.5" fill="none" opacity=".85"/>
+      <rect x="59" y="73" width="15" height="19" rx="3" fill="${g}" ${st}/>
+      <circle cx="66.5" cy="78" r="2.6" fill="${gd}" ${st}/>`;
+    default: return '';
+  }
+}
+
+function badgeSVG(sp, opts) {
+  const o = opts || {};
+  const a = sp.accent || '#22d3ee';
+  const a2 = sp.accent2 || a;
+  const key = ('b' + (o.k || sp.gear || 'x') + (sp.hair || '')).replace(/[^a-zA-Z0-9_-]/g, '');
+  const head = '<ellipse cx="50" cy="43" rx="14.6" ry="17.2"/>';
+  const neck = '<path d="M43,56 L57,56 L58,66 C53,69 47,69 42,66 Z"/>';
+  const bust = '<path d="M8,100 C13,77 27,67 40,63 L60,63 C73,67 87,77 92,100 Z"/>';
+  const body = `${head}${neck}${bust}`;
+  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" class="badge${o.cls ? ' ' + o.cls : ''}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <radialGradient id="${key}bg" cx="50%" cy="16%" r="86%">
+    <stop offset="0" stop-color="${a}" stop-opacity=".3"/><stop offset=".5" stop-color="#080c14" stop-opacity="1"/><stop offset="1" stop-color="#04060b"/>
+  </radialGradient>
+  <linearGradient id="${key}cone" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="${a}" stop-opacity=".4"/><stop offset="1" stop-color="${a}" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="${key}vig" cx="50%" cy="42%" r="72%">
+    <stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/>
+  </radialGradient>
+</defs>
+<rect width="100" height="100" fill="url(#${key}bg)"/>
+<g opacity=".55">
+  <path d="M34,0 L20,100 L42,100 L56,0 Z" fill="url(#${key}cone)"/>
+  <path d="M64,0 L50,100 L72,100 L86,0 Z" fill="url(#${key}cone)" opacity=".5"/>
+</g>
+<g opacity=".35">${[...Array(6)].map((_, i) => `<path d="M${-20 + i * 26},100 L${10 + i * 26},0" stroke="${a}" stroke-width=".7" opacity="${i % 2 ? .06 : .1}"/>`).join('')}</g>
+<ellipse cx="50" cy="99" rx="42" ry="7" fill="${a}" opacity=".12"/>
+<g fill="#05070c" stroke="${a}" stroke-width="1" stroke-opacity=".5">${BADGE_HAIR[sp.hair || 'short'] || ''}</g>
+<g>
+  <g fill="none" stroke="${a}" stroke-width="4.2" opacity=".16">${body}</g>
+  <g fill="none" stroke="${a}" stroke-width="1.5" opacity=".75">${body}</g>
+  <g fill="#04060b">${body}</g>
+</g>
+<g transform="translate(0,-1)">
+  ${badgeGear(sp.gear || 'none', a)}
+</g>
+<g opacity=".9">
+  <rect x="78" y="30" width="9" height="9" fill="none" stroke="${a}" stroke-width=".9" opacity=".45"/>
+  <path d="M78,39 L78,44 M87,30 L87,25" stroke="${a}" stroke-width=".9" opacity=".5"/>
+</g>
+<rect x="0.6" y="0.6" width="98.8" height="98.8" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
+<path d="M0.6,13 L0.6,2.6 C0.6,1.5 1.5,0.6 2.6,0.6 L13,0.6" fill="none" stroke="${a}" stroke-width="1.7" opacity=".85"/>
+<path d="M99.4,87 L99.4,97.4 C99.4,98.5 98.5,99.4 97.4,99.4 L87,99.4" fill="none" stroke="${a}" stroke-width="1.7" opacity=".85"/>
+<rect width="100" height="100" fill="url(#${key}vig)"/>
+</svg>`;
+}
+
+/* a plate: badge + name plate, ready to drop into a card */
+function artHTML(sp, key, cls) {
+  return `<div class="rb ${cls || ''}">${badgeSVG(sp, { k: key })}<span class="rb-sc"></span></div>`;
+}
+
+/* =========================================================
+   NOIR SCENE — live 60fps canvas cinematography
+   parallax tunnel rings · volumetric shafts · physics weather · phase lighting
+   ========================================================= */
+const NoirScene = (() => {
+  let cvs = null, ctx = null, raf = 0, W = 0, H = 0, dpr = 1, start = 0, scene = 'train', phase = 'night';
+  let flakes = [], motes = [], fog = [], shards = [], running = false, reduce = false, last = 0, tone = null;
+
+  const TONES = {
+    night: [239, 68, 68], calm: [56, 189, 248], clue: [34, 211, 238], danger: [239, 68, 68],
+    win: [251, 191, 36], escape: [255, 186, 90], anomaly: [168, 85, 247], gold: [251, 191, 36]
+  };
+
+  function build() {
+    flakes = []; motes = []; fog = []; shards = [];
+    for (let i = 0; i < 110; i++) flakes.push({ x: Math.random(), y: Math.random(), r: 0.35 + Math.random() * 1.6, v: 0.05 + Math.random() * 0.16, w: Math.random() * 6.28, a: 0.2 + Math.random() * 0.6 });
+    for (let i = 0; i < 42; i++) motes.push({ x: Math.random(), y: Math.random(), r: 0.3 + Math.random() * 1.0, v: 0.01 + Math.random() * 0.035, w: Math.random() * 6.28, a: 0.1 + Math.random() * 0.3 });
+    for (let i = 0; i < 7; i++) fog.push({ x: Math.random(), y: 0.1 + Math.random() * 0.75, r: 0.3 + Math.random() * 0.55, v: 0.006 + Math.random() * 0.018, a: 0.04 + Math.random() * 0.09, p: Math.random() * 6.28 });
+    for (let i = 0; i < 16; i++) shards.push({ x: Math.random(), y: Math.random(), l: 6 + Math.random() * 22, a: 0.04 + Math.random() * 0.1, v: 0.02 + Math.random() * 0.05 });
+  }
+  function resize() {
+    if (!cvs) return;
+    const r = cvs.getBoundingClientRect();
+    dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    W = Math.max(80, r.width); H = Math.max(80, r.height);
+    cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function rr(x, y, w, h, r) {
+    const k = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + k, y); ctx.arcTo(x + w, y, x + w, y + h, k); ctx.arcTo(x + w, y + h, x, y + h, k);
+    ctx.arcTo(x, y + h, x, y, k); ctx.arcTo(x, y, x + w, y, k); ctx.closePath();
+  }
+  const C = () => tone || TONES.night;
+
+  /* ---------- tunnel: parallax rings + light streaks ---------- */
+  function drawRings(t, speed, scale, alpha, width, boost) {
+    const col = C(), cx = W * 0.62, cy = H * 0.5;
+    for (let i = 0; i < 6; i++) {
+      const p = ((t * speed * boost + i / 6) % 1);
+      const s = 0.06 + p * p * scale;
+      const w = W * 0.52 * s, h = H * 0.98 * s;
+      const a = Math.max(0, alpha * (1 - p) * (1 - p));
+      if (a <= 0.002) continue;
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = `rgb(${col[0]},${col[1]},${col[2]})`;
+      ctx.lineWidth = width + p * 2.4;
+      rr(cx - w / 2, cy - h / 2, w, h, 26 * s + 5); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function drawTunnel(t, boost) {
+    const col = C();
+    boost = boost || 1;
+    ctx.globalCompositeOperation = 'lighter';
+    drawRings(t, 0.09, 1.5, 0.2, 0.9, boost);
+    drawRings(t, 0.21, 2.1, 0.30, 1.1, boost);
+    drawRings(t, 0.44, 2.9, 0.42, 1.5, boost);
+    for (let i = 0; i < 6; i++) {
+      const p = ((t * 0.5 * boost + i / 6) % 1);
+      const y = H * (0.02 + p * 0.96), len = W * (0.008 + p * 0.36);
+      const gr = ctx.createLinearGradient(0, y, len, y);
+      gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+      gr.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},${0.18 + p * 0.4})`);
+      ctx.globalAlpha = 0.5 + p * 0.5;
+      ctx.fillStyle = gr; ctx.fillRect(0, y, len, 1 + p * 1.8);
+      const gr2 = ctx.createLinearGradient(W, y, W - len, y);
+      gr2.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+      gr2.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},${0.14 + p * 0.3})`);
+      ctx.fillStyle = gr2; ctx.fillRect(W - len, y + 2, len, 1 + p * 1.4);
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+  /* ---------- hall: locked station, pillars + column lights ---------- */
+  function drawHall(t) {
+    const col = C();
+    ctx.globalCompositeOperation = 'lighter';
+    const back = ctx.createRadialGradient(W * 0.5, H * 1.25, 0, W * 0.5, H * 1.05, W * 0.95);
+    back.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},.3)`);
+    back.addColorStop(0.55, `rgba(${col[0]},${col[1]},${col[2]},.08)`);
+    back.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = back; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 6; i++) {
+      const x = W * (0.08 + i * 0.17);
+      const w = W * 0.016;
+      const a = 0.34 + 0.16 * Math.sin(t * 2.2 + i * 1.7);
+      ctx.globalAlpha = Math.max(0.1, a);
+      ctx.fillStyle = `rgb(${col[0]},${col[1]},${col[2]})`;
+      ctx.fillRect(x, 0, w, H * 0.34);
+      const gr = ctx.createLinearGradient(0, H * 0.05, 0, H);
+      gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},.3)`);
+      gr.addColorStop(0.55, `rgba(${col[0]},${col[1]},${col[2]},.1)`);
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gr; ctx.fillRect(x - W * 0.07, 0, W * 0.16, H);
+      const fl = ctx.createLinearGradient(0, H * 0.62, 0, H);
+      fl.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},.22)`);
+      fl.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = fl; ctx.fillRect(x - W * 0.05, H * 0.62, W * 0.12, H * 0.38);
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 6; i++) {
+      const x = (i / 6) * W * 1.25 - W * 0.12;
+      ctx.fillStyle = 'rgba(0,0,0,.5)';
+      ctx.fillRect(x, H * 0.24, W * 0.05, H * 0.76);
+      ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},.05)`;
+      ctx.fillRect(x, H * 0.24, W * 0.01, H * 0.76);
+    }
+    ctx.fillStyle = 'rgba(5,7,11,.88)';
+    ctx.fillRect(0, H * 0.87, W, H * 0.13);
+  }
+  /* ---------- corridor: converging perspective for the boss gate ---------- */
+  function drawCorridor(t) {
+    const cx = W * 0.52, cy = H * 0.5, col = C();
+    for (let pass = 0; pass < 2; pass++) {
+      ctx.strokeStyle = `rgba(150,220,235,${pass ? 0.06 : 0.11})`;
+      for (let i = 0; i < 11; i++) {
+        const k = i / 11;
+        ctx.globalAlpha = (0.1 + k * 0.14) * (pass ? 0.5 : 1);
+        ctx.lineWidth = pass ? 2.4 : 1;
+        ctx.beginPath(); ctx.moveTo(-W * 0.1, H * (0.05 + k * 1.0)); ctx.lineTo(cx, cy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(W * 1.1, H * (0.05 + k * 1.0)); ctx.lineTo(cx, cy); ctx.stroke();
+      }
+    }
+    const lx = cx + Math.sin(t * 0.55) * W * 0.16, ly = H * 0.06;
+    const gr = ctx.createRadialGradient(lx, ly, 0, lx, ly, H * 1.05);
+    gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},.24)`);
+    gr.addColorStop(0.5, 'rgba(255,235,190,.07)');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = 0.9; ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+    ctx.fillStyle = 'rgba(0,0,0,.6)';
+    ctx.beginPath(); ctx.moveTo(lx - 5, ly - 6); ctx.lineTo(lx + 5, ly - 6); ctx.lineTo(lx + 3, ly + 8); ctx.lineTo(lx - 3, ly + 8); ctx.closePath(); ctx.fill();
+  }
+  function drawShafts(t) {
+    const col = C();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 3; i++) {
+      const base = W * (0.25 + i * 0.25);
+      const sway = Math.sin(t * 0.22 + i * 2.1) * W * 0.12;
+      const grd = ctx.createLinearGradient(base, -H * 0.1, base + sway, H * 1.05);
+      grd.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},.13)`);
+      grd.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.moveTo(base - W * 0.01, -H * 0.05);
+      ctx.lineTo(base + W * 0.02, -H * 0.05);
+      ctx.lineTo(base + sway + W * 0.16, H * 1.05);
+      ctx.lineTo(base + sway - W * 0.16, H * 1.05);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function drawFigure(t) {
+    if (scene !== 'bunker' && scene !== 'corridor') return;
+    const x = W * (scene === 'bunker' ? 0.2 : 0.78), base = H * 0.94;
+    const h = H * (scene === 'bunker' ? 0.44 : 0.36);
+    const sway = Math.sin(t * 0.8) * 1.4;
+    const col = C();
+    const halo = ctx.createRadialGradient(x, base - h * 0.55, 0, x, base - h * 0.55, h * 1.05);
+    halo.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},.3)`);
+    halo.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = halo; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(x, base); ctx.globalAlpha = 0.86;
+    ctx.fillStyle = '#010204';
+    ctx.beginPath(); ctx.ellipse(0, -h, h * 0.145, h * 0.165, 0, 0, 6.29); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-h * 0.28, 0); ctx.quadraticCurveTo(-h * 0.25, -h * 0.72, 0, -h * 0.8);
+    ctx.quadraticCurveTo(h * 0.25, -h * 0.72, h * 0.28, 0); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},.55)`; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(-h * 0.28 + sway, 0); ctx.quadraticCurveTo(-h * 0.25, -h * 0.7, 0, -h * 0.8);
+    ctx.quadraticCurveTo(h * 0.25, -h * 0.7, h * 0.28, 0); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, -h, h * 0.145, h * 0.165, 0, 0, 6.29); ctx.stroke();
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  function drawFog(t) {
+    const heavy = scene === 'corridor' ? 1.5 : scene === 'closed' ? 1.1 : scene === 'bunker' ? 0.7 : scene === 'escape' ? 0.1 : 0.4;
+    ctx.globalCompositeOperation = 'lighter';
+    fog.forEach((f, i) => {
+      const x = ((f.x + t * f.v * 0.45) % 1.35) - 0.18;
+      const y = f.y + Math.sin(t * 0.35 + f.p) * 0.035;
+      const r = f.r * Math.max(W, H) * (0.85 + 0.15 * Math.sin(t * 0.2 + i));
+      const gr = ctx.createRadialGradient(x * W, y * H, 0, x * W, y * H, r);
+      gr.addColorStop(0, `rgba(158,182,205,${f.a * heavy})`);
+      gr.addColorStop(1, 'rgba(158,182,205,0)');
+      ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  function drawWeather(t, dt) {
+    if (scene === 'train') {
+      ctx.globalCompositeOperation = 'lighter';
+      const wind = Math.sin(t * 0.35) * 0.12 + 0.04;
+      flakes.forEach(f => {
+        f.y = (f.y + f.v * dt * 0.9) % 1;
+        f.x = (f.x + (wind + Math.sin(t * 0.9 + f.w) * 0.05) * dt * 0.05 + 1) % 1;
+        ctx.globalAlpha = f.a * 0.8;
+        ctx.fillStyle = '#eaf4ff';
+        ctx.beginPath(); ctx.arc(f.x * W, f.y * H, f.r, 0, 6.29); ctx.fill();
+      });
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    } else if (scene === 'tunnel' || scene === 'escape') {
+      const sp = scene === 'escape' ? 6.2 : 3.2;
+      const slant = 0.22 + Math.sin(t * 0.4) * 0.05;
+      ctx.globalCompositeOperation = 'lighter';
+      flakes.slice(0, 80).forEach(f => {
+        const y = (f.y + t * f.v * sp) % 1;
+        const x = (f.x + t * 0.06) % 1;
+        ctx.globalAlpha = f.a * (scene === 'escape' ? 0.5 : 0.34);
+        ctx.strokeStyle = scene === 'escape' ? '#ffe0a8' : '#c8e9ff'; ctx.lineWidth = scene === 'escape' ? 1.3 : 0.9;
+        ctx.beginPath(); ctx.moveTo(x * W, y * H); ctx.lineTo(x * W - slant * 26, y * H + 14 + f.v * 40); ctx.stroke();
+      });
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    } else {
+      ctx.globalCompositeOperation = 'lighter';
+      motes.forEach(m => {
+        const y = (m.y - t * m.v + 10) % 1;
+        const x = (m.x + Math.sin(t * 0.28 + m.w) * 0.025) % 1;
+        ctx.globalAlpha = m.a * (0.7 + 0.3 * Math.sin(t * 1.4 + m.w));
+        ctx.fillStyle = scene === 'bunker' ? '#ffb9ab' : '#cfe6ff';
+        ctx.beginPath(); ctx.arc(x * W, y * H, m.r, 0, 6.29); ctx.fill();
+      });
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    }
+  }
+  function drawStrobe(t) {
+    let a = 0; const col = C();
+    if (scene === 'bunker') { const p = (t * 0.55) % 1; a = p < 0.13 ? (1 - p / 0.13) * 0.22 : 0; }
+    else if (scene === 'closed') { const p = (t * 0.4) % 1; a = p < 0.09 ? (1 - p / 0.09) * 0.14 : 0; }
+    else if (scene === 'tunnel' || scene === 'train') { const p = (t * 0.29) % 1; a = p < 0.045 ? 0.15 : 0; }
+    else if (scene === 'escape') { a = 0.14 + 0.06 * Math.sin(t * 3.1); }
+    if (a <= 0) return;
+    const gr = ctx.createRadialGradient(W * 0.5, H * 0.45, 0, W * 0.5, H * 0.5, W * 0.85);
+    gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${a})`);
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+  }
+  function drawTone(t) {
+    const col = C();
+    const pulse = 0.55 + 0.45 * Math.sin(t * 1.6);
+    const gr = ctx.createRadialGradient(W * 0.5, -H * 0.1, 0, W * 0.5, H * 0.4, W * 0.9);
+    gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${0.14 * pulse})`);
+    gr.addColorStop(0.6, `rgba(${col[0]},${col[1]},${col[2]},${0.05 * pulse})`);
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+  }
+  function drawShards(t) {
+    if (scene !== 'corridor' && scene !== 'closed') return;
+    ctx.globalCompositeOperation = 'lighter';
+    shards.forEach(s => {
+      const y = (s.y + t * s.v) % 1;
+      ctx.globalAlpha = s.a;
+      ctx.strokeStyle = '#cfe6ff'; ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.moveTo(s.x * W, y * H); ctx.lineTo(s.x * W + s.l * 1.2, y * H - s.l); ctx.stroke();
+    });
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+  /* ---------- escape: the evacuation train light at the end ---------- */
+  function drawExitGlow(t) {
+    const col = C();
+    const px = W * 0.62, py = H * 0.5;
+    const r = Math.max(W, H) * (0.34 + 0.05 * Math.sin(t * 2.4));
+    ctx.globalCompositeOperation = 'lighter';
+    const gr = ctx.createRadialGradient(px, py, 0, px, py, r);
+    gr.addColorStop(0, 'rgba(255,250,232,.98)');
+    gr.addColorStop(0.045, 'rgba(255,228,172,.95)');
+    gr.addColorStop(0.16, `rgba(${col[0]},${col[1]},${col[2]},.85)`);
+    gr.addColorStop(0.5, `rgba(${col[0]},${col[1]},${col[2]},.26)`);
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 14; i++) {
+      const a0 = (i / 14) * 6.283 + t * 0.14;
+      const len = W * (0.1 + 0.18 * ((i * 7) % 5) / 5);
+      ctx.globalAlpha = 0.1 + 0.12 * Math.abs(Math.sin(t * 1.6 + i));
+      ctx.strokeStyle = '#fff2cf'; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(px + Math.cos(a0) * r * 0.22, py + Math.sin(a0) * r * 0.22);
+      ctx.lineTo(px + Math.cos(a0) * (r * 0.22 + len), py + Math.sin(a0) * (r * 0.22 + len));
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+  function loop(ts) {
+    if (!running || !ctx) return;
+    if (!start) { start = ts; last = ts; }
+    const t = (ts - start) / 1000;
+    const dt = Math.min(3, (ts - last) / 16.7); last = ts;
+    ctx.clearRect(0, 0, W, H);
+    const zk = 1.04 + Math.sin(t * 0.17) * 0.035;
+    ctx.save();
+    ctx.translate(W / 2 + Math.sin(t * 0.1) * W * 0.022, H / 2 + Math.cos(t * 0.12) * H * 0.02);
+    ctx.scale(zk, zk);
+    ctx.translate(-W / 2, -H / 2);
+    const g = ctx.createLinearGradient(0, 0, W * 0.6, H);
+    g.addColorStop(0, '#101a2c'); g.addColorStop(0.55, '#080d16'); g.addColorStop(1, '#02040a');
+    ctx.fillStyle = g; ctx.fillRect(-W * 0.1, -H * 0.1, W * 1.2, H * 1.2);
+    if (scene === 'train' || scene === 'tunnel') drawTunnel(t, 1);
+    else if (scene === 'escape') drawTunnel(t, 1.8);
+    else if (scene === 'station' || scene === 'closed' || scene === 'bunker') drawHall(t);
+    else drawCorridor(t);
+    drawShafts(t);
+    drawFigure(t);
+    drawFog(t);
+    drawWeather(t, dt);
+    drawShards(t);
+    drawStrobe(t);
+    if (scene === 'escape') drawExitGlow(t);
+    ctx.restore();
+    drawTone(t);
+    const vg = ctx.createRadialGradient(W * 0.5, H * 0.45, H * 0.18, W * 0.5, H * 0.5, W * 0.74);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.62)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
+    raf = requestAnimationFrame(loop);
+  }
+  function frameOnce() {
+    if (!ctx) return;
+    running = false; start = 0; last = 0;
+    loop(1); running = false; if (raf) cancelAnimationFrame(raf); raf = 0;
+  }
+  function mount() {
+    const el = document.getElementById('noirSceneCanvas');
+    if (!el || !el.getContext) return;
+    if (cvs === el && running) return;
+    unmount();
+    cvs = el; ctx = cvs.getContext('2d');
+    if (!ctx) return;
+    scene = cvs.dataset.scene || scene || 'train';
+    phase = cvs.dataset.phase || phase || 'night';
+    tone = TONES[phase] || TONES.night;
+    reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    resize(); build();
+    if (reduce) { frameOnce(); return; }
+    running = true; start = 0; last = 0; raf = requestAnimationFrame(loop);
+    if (!mount._bound) {
+      mount._bound = true;
+      window.addEventListener('resize', () => { if (cvs) resize(); });
+      document.addEventListener('visibilitychange', () => {
+        if (!cvs || reduce) return;
+        if (document.hidden) { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
+        else { running = true; start = 0; last = 0; raf = requestAnimationFrame(loop); }
+      });
+    }
+  }
+  function set(ns, np) {
+    if (ns) {
+      cvs && (cvs.dataset.scene = ns);
+      if (ns !== scene) { scene = ns; build(); }
+    }
+    if (np) {
+      cvs && (cvs.dataset.phase = np);
+      phase = np; tone = TONES[np] || TONES.night;
+    }
+  }
+  function unmount() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; cvs = null; ctx = null; }
+  return { mount, unmount, set };
+})();
+
+/* =========================================================
+   SPOTLIGHT CUT-IN — anime insert banners
+   ========================================================= */
+const CUT_COLORS = {
+  clue: '#22d3ee', obj: '#38bdf8', win: '#fbbf24', fail: '#ef4444', anomaly: '#a855f7',
+  ally: '#22c55e', spark: '#38bdf8', gate: '#f59e0b', info: '#94a3b8'
+};
+let _cutTimer = null;
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function screenFlash(color) {
+  const f = document.getElementById('screenFlash');
+  if (!f) return;
+  f.style.setProperty('--fc', color || '#fff');
+  f.classList.remove('go'); void f.offsetWidth; f.classList.add('go');
+}
+function showCutin(o) {
+  const layer = document.getElementById('cutinLayer');
+  if (!layer) return;
+  const kind = o.kind || 'clue';
+  const col = CUT_COLORS[kind] || '#22d3ee';
+  const em = o.icon || '';
+  let port;
+  if (o.badge) port = `<div class="ct-port">${badgeSVG(o.badge, { k: 'cut' + (o.salt || kind) })}</div>`;
+  else port = `<div class="ct-port ct-ico">${em || '⚡'}</div>`;
+  layer.innerHTML = `<div class="cutin ${o.big ? 'big' : ''}" style="--cut:${col}">
+    <div class="ct-beam"></div>
+    ${port}
+    <div class="ct-tx">
+      <div class="ct-k">${esc(o.kicker || '')}</div>
+      <div class="ct-t">${esc(o.title || '')}</div>
+      ${o.sub ? `<div class="ct-s">${esc(o.sub)}</div>` : ''}
+    </div>
+    <div class="ct-tag">${esc(o.tag || '★')}</div>
+  </div>`;
+  layer.classList.add('on');
+  if (_cutTimer) clearTimeout(_cutTimer);
+  _cutTimer = setTimeout(() => { layer.classList.remove('on'); layer.innerHTML = ''; }, o.ms || 2600);
+  if (o.flash !== false) screenFlash(col);
+  try { playSfx(o.sfx || 'good'); } catch (_) {}
+}
+
+    function curStage() { return STAGES[curStageIdx]; }
+    function getMaxTurns() { return hardcore ? 10 : 14; }
+
+    function speak(t) {
+      if (!tts) return;
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(t);
+        u.lang = "ko-KR"; u.rate = 1.08;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+
+    function playSfx(kind) {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        const c = new AC();
+        const o = c.createOscillator();
+        const g = c.createGain();
+        o.type = kind === "bad" ? "sawtooth" : "triangle";
+        o.frequency.value = kind === "good" ? 680 : kind === "egg" ? 880 : kind === "bad" ? 150 : 440;
+        g.gain.value = 0.045;
+        o.connect(g); g.connect(c.destination);
+        o.start(); o.stop(c.currentTime + 0.13);
+      } catch (_) {}
+    }
+
+    function addLog(text, kind = "sys") {
+      const box = document.getElementById("logBox");
+      const div = document.createElement("div");
+      div.className = `log-entry ${kind}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      if (kind === "bad") {
+        document.body.classList.remove("anim-shake"); void document.body.offsetWidth; document.body.classList.add("anim-shake");
+        playSfx("bad");
+      } else if (kind === "good") {
+        const sc = document.getElementById("sceneCard");
+        if (sc) { sc.classList.remove("flash-arc"); void sc.offsetWidth; sc.classList.add("flash-arc"); }
+        playSfx("good");
+      } else if (kind === "egg") playSfx("egg");
+      if (kind !== "cmd") speak(text);
+    }
+
+    function renderStageStrip() {
+      const strip = document.getElementById("stageStrip");
+      strip.innerHTML = "";
+      STAGES.forEach((s, idx) => {
+        const b = document.createElement("button");
+        b.className = "stg-btn" + (idx === curStageIdx ? " active" : "") + (clearedStages.has(s.id) ? " cleared" : "");
+        b.textContent = `${s.id <= 5 ? "🚇" : "🏛️"} ST${s.id}${clearedStages.has(s.id) ? "✓" : ""}`;
+        b.onclick = () => startGame(idx, false);
+        strip.appendChild(b);
+      });
+    }
+
+    function render() {
+      const S = curStage();
+      renderStageStrip();
+      const maxHp = playerClass === "runner" ? 125 : 100;
+      const leftTurns = Math.max(0, getMaxTurns() - turns);
+      document.body.classList.toggle("danger-alert", !gameOver && (leftTurns <= 3 || hp <= 30));
+      document.getElementById("hpVal").textContent = hp;
+      document.getElementById("spVal").textContent = sp;
+      document.getElementById("hpBar").style.width = `${Math.min(100, Math.round((hp / maxHp) * 100))}%`;
+      document.getElementById("spBar").style.width = `${sp}%`;
+      document.getElementById("turnVal").textContent = leftTurns;
+      document.getElementById("scoreVal").textContent = score;
+      document.getElementById("locName").textContent = `ST${S.id} · ${S.title}`;
+      document.getElementById("locSub").textContent = battle ? `⚠️ 교전 중: ${battle.name} (내구도 ${battle.hp}/${battle.maxHp})` : pendingAnomaly ? "👁️ 이상현상 발생! 정상인지 우회할지 선택하세요" : "이상현상을 피해 최종 비상 게이트를 돌파하라";
+      document.getElementById("tickerText").textContent = leftTurns <= 3
+        ? `⚠️ 긴급 경보 · 막차 출발까지 ${leftTurns}턴 남음!`
+        : `EXIT 8 SURVIVAL · ST${S.id} ${NODES[loc].name} · ${ally ? ally.name.split(" ")[0] + " 동행중" : "단독 생존"}`;
+      document.getElementById("eggBadge").textContent = `🥚 ${eggsFound.size}/4`;
+
+      const scName = escapedWin ? "escape" : battle ? "corridor" : (S.id <= 5 ? "train" : "closed");
+      const scPhase = escapedWin ? "escape" : gameOver ? "danger" : (hp <= 30 || leftTurns <= 3) ? "danger" : pendingAnomaly ? "anomaly" : "calm";
+      NoirScene.set(scName, scPhase);
+      document.getElementById("sceneTag").textContent = escapedWin ? "EVACUATION" : gameOver ? "SIGNAL LOST" : battle ? "IN COMBAT" : "EXIT 8 · LIVE";
+      document.getElementById("sceneCode").textContent = (S.id <= 5 ? "LINE " : "STATION ") + String(S.id).padStart(2, "0");
+      renderCrew();
+
+      const lamps = document.getElementById("routeLamps");
+      const midActive = loc === "midA" || loc === "midB";
+      lamps.innerHTML = `
+        <div class="lamp ${loc === "start" ? "on" : ""}">1. 출발</div>
+        <div class="lamp ${midActive ? "on" : ""}">2. ${loc === "midB" ? "대피로" : "점검로"}</div>
+        <div class="lamp ${loc === "gate" ? "on" : ""}">3. 게이트</div>
+        <div class="lamp ${loc === "exit" ? "on" : ""}">4. 탈출</div>
+      `;
+
+      const invBar = document.getElementById("invBar");
+      invBar.innerHTML =
+        (overcharge ? `<span class="inv-chip" style="border-color:#f59e0b; color:#fde68a;">🔋 오버차지(+20%)</span>` : "") +
+        (ally ? `<span class="inv-chip" style="border-color:#22c55e; color:#86efac;">🤝 ${ally.name}</span>` : "") +
+        inv.map((it) => `<span class="inv-chip">🎒 ${it}</span>`).join("");
+
+      const grid = document.getElementById("actionsGrid");
+      grid.innerHTML = "";
+      if (gameOver) {
+        grid.classList.add("hidden");
+        document.getElementById("cmdRow").classList.add("hidden");
+        document.getElementById("endPanel").classList.remove("hidden");
+        document.getElementById("nextStageBtn").classList.toggle("hidden", curStageIdx >= STAGES.length - 1 || !escapedWin);
+        return;
+      }
+
+      grid.classList.remove("hidden");
+      document.getElementById("cmdRow").classList.remove("hidden");
+      document.getElementById("endPanel").classList.add("hidden");
+
+      if (pendingAnomaly) {
+        const goBtn = document.createElement("button");
+        goBtn.className = "act-btn primary";
+        goBtn.textContent = "✅ 정상이다 — 그대로 전진";
+        goBtn.onclick = () => resolveAnomaly(false);
+        const turnBtn = document.createElement("button");
+        turnBtn.className = "act-btn danger";
+        turnBtn.textContent = "↩️ 이상현상이다 — 즉시 우회!";
+        turnBtn.onclick = () => resolveAnomaly(true);
+        grid.appendChild(goBtn);
+        grid.appendChild(turnBtn);
+        return;
+      }
+
+      if (battle) {
+        [
+          { label: "⚔️ 돌파 / 해제", cmd: "공격", cls: "danger" },
+          { label: "🛡️ 방어 & 반격", cmd: "방어", cls: "primary" },
+          { label: "🔦 손전등 섬광", cmd: "섬광", cls: "" },
+          { label: "🏃 긴급 회피", cmd: "도망", cls: "" }
+        ].forEach((a) => {
+          const b = document.createElement("button");
+          b.className = `act-btn ${a.cls}`;
+          b.textContent = a.label;
+          b.onclick = () => runAction(a.cmd);
+          grid.appendChild(b);
+        });
+        if (battle.isBoss) {
+          ["🔴 적색선", "🔵 청색선", "🟡 황색선"].forEach((w, idx) => {
+            const wb = document.createElement("button");
+            wb.className = "act-btn";
+            wb.textContent = `⚡ ${w} 절단 (-45%)`;
+            wb.onclick = () => cutWire(idx);
+            grid.appendChild(wb);
+          });
+        }
+      } else {
+        NODES[loc].next.forEach((nid) => {
+          const b = document.createElement("button");
+          b.className = "act-btn primary";
+          b.textContent = `➡️ ${NODES[nid].name} 이동`;
+          b.onclick = () => moveTo(nid);
+          grid.appendChild(b);
+        });
+        const srch = document.createElement("button");
+        srch.className = "act-btn";
+        srch.textContent = "🔍 주변 정밀 조사";
+        srch.onclick = () => runAction("조사");
+        grid.appendChild(srch);
+        if (loc !== "gate") {
+          const dash = document.createElement("button");
+          dash.className = "act-btn danger";
+          dash.textContent = "⚡ 선로 횡단 도박";
+          dash.onclick = () => runAction("선로횡단");
+          grid.appendChild(dash);
+        }
+        if (inv.includes("비상식량")) {
+          const heal = document.createElement("button");
+          heal.className = "act-btn";
+          heal.textContent = "🍫 비상식량 섭취";
+          heal.onclick = () => runAction("회복");
+          grid.appendChild(heal);
+        }
+      }
+    }
+
+    function resolveAnomaly(choseDetour) {
+      if (!pendingAnomaly) return;
+      const correct = choseDetour === pendingAnomaly.isReal;
+      pendingAnomaly = null;
+      if (correct) {
+        score += 220;
+        const unowned = ITEMS.filter((x) => !inv.includes(x));
+        if (unowned.length > 0) {
+          const item = unowned[Math.floor(Math.random() * unowned.length)];
+          inv.push(item);
+          addLog(`👁️ [판별 성공! +220점] 정확히 간파하고 [${item}]까지 챙겼다!`, "good");
+        } else {
+          sp = Math.min(100, sp + 15);
+          addLog("👁️ [판별 성공! +220점] 침착하게 통과하며 멘탈 +15 회복!", "good");
+        }
+        showCutin({
+          kind: "clue", kicker: "ANOMALY · 판별 성공",
+          title: "이상현상 정확히 간파", sub: "정상/이상을 가려내고 손실 없이 통과 · +220점",
+          icon: "👁️", tag: "OK", ms: 2200
+        });
+      } else {
+        hp = Math.max(0, hp - 18); sp = Math.max(0, sp - 12);
+        addLog("💥 [판별 실패!] 이상현상의 함정에 휘말렸다! (체력 -18, 멘탈 -12)", "bad");
+        if (hp <= 0 || sp <= 0) { finishGame(false, "hp"); return; }
+        showCutin({
+          kind: "fail", kicker: "ANOMALY · 판별 실패",
+          title: "함정에 휘말렸다", sub: "체력 -18 · 멘탈 -12",
+          icon: "💥", tag: "NG", ms: 2200
+        });
+      }
+      render();
+    }
+
+    function unlockEgg(id, msg, bonus) {
+      if (eggsFound.has(id)) { addLog("🥚 이미 발견한 이스터에그입니다!", "egg"); return; }
+      eggsFound.add(id);
+      localStorage.setItem("tm_eggs", JSON.stringify([...eggsFound]));
+      score += bonus;
+      addLog(`🥚 [이스터에그 발견! +${bonus}점] ${msg}`, "egg");
+      render();
+    }
+
+    function finishGame(escaped, reason) {
+      gameOver = true;
+      escapedWin = escaped;
+      document.body.classList.remove("danger-alert");
+      const S = curStage();
+      let endTitle = "", endDesc = "";
+
+      if (escaped) {
+        clearedStages.add(S.id);
+        localStorage.setItem("tm_cleared", JSON.stringify([...clearedStages]));
+        score = Math.round((score + 500 + hp * 3 + sp * 2 + (ally ? 200 : 0)) * (hardcore ? 1.8 : 1));
+        if (S.id === 10 && hardcore) {
+          unlockEgg("hard_st10", "하드코어 모드로 ST10 종착역 제로 정복!", 1500);
+          endTitle = `👑 [TRUE ENDING · 전설의 10호선 마스터] (${score}점)`;
+          endDesc = "폭설 하드코어 속에서 KTX 대피 열차에 탑승했습니다!";
+        } else if (hp <= 25) {
+          endTitle = `⚡ [엔딩 C · 기적의 빈사 생환] (${score}점)`;
+          endDesc = `체력 ${hp}의 아슬아슬한 상태로 마지막 셔터를 뚫었습니다!`;
+        } else if (hp >= 90 && ally) {
+          endTitle = `🏆 [엔딩 A · 완벽한 영웅 생환] (${score}점)`;
+          endDesc = `${ally.name.split(" ")[0]}과(와) 함께 상처 없이 완벽히 돌파했습니다!`;
+        } else {
+          endTitle = `🚄 [엔딩 B · 막차 게이트 돌파] (${score}점)`;
+          endDesc = `ST${S.id} (${S.title}) 돌파 성공!`;
+        }
+        addLog(`🎉 ${endTitle}`, "good");
+        showCutin({
+          kind: "win", big: true,
+          kicker: S.id === 10 && hardcore ? "TRUE ENDING · 전설의 10호선" : "ESCAPED · 탈출 성공",
+          title: S.id === 10 ? "종착역 제로 돌파" : "대피 열차 탑승",
+          sub: `${S.title} · 총점 ${score}점`,
+          badge: (ally && ALLY_ART[ally.kind] ? ALLY_ART[ally.kind].art : CLASS_ART[playerClass].art),
+          salt: "win", tag: "🚄", ms: 3400
+        });
+      } else {
+        endTitle = reason === "time" ? `⏱️ [엔딩 E · 막차 출발 타임오버] (${score}점)` : `💀 [엔딩 D · 어둠 속 고립] (${score}점)`;
+        endDesc = reason === "time" ? "제한 턴이 초과되어 마지막 대피 열차가 떠나버렸습니다..." : "체력 또는 멘탈이 소진되었습니다...";
+        addLog(`💀 ${endTitle}`, "bad");
+        showCutin({
+          kind: "fail", big: true,
+          kicker: reason === "time" ? "SIGNAL LOST · 타임오버" : "SIGNAL LOST · 고립",
+          title: reason === "time" ? "막차가 떠났다" : "어둠 속 고립",
+          sub: `ST${S.id} ${S.title}`,
+          icon: "💀", tag: "💀", ms: 3400
+        });
+      }
+
+      document.getElementById("endTitle").textContent = endTitle;
+      document.getElementById("endDesc").textContent = endDesc;
+      const ni = document.getElementById("nickInput");
+      if (!ni.value) ni.value = localStorage.getItem("player_nick") || "";
+      document.getElementById("saveScoreBtn").disabled = score <= 0;
+      loadLeaderboard("endRankList", `st${S.id}`);
+      render();
+    }
+
+    function cutWire(idx) {
+      if (!battle || !battle.isBoss || gameOver) return;
+      turns += 1;
+      const win = idx === Math.floor(Math.random() * 3) || ((inv.includes("손전등") || inv.includes("절연장갑")) && Math.random() < 0.72);
+      if (win) {
+        battle.hp = Math.max(0, battle.hp - 45); score += 220;
+        addLog("⚡ 정확한 전선 절단! 게이트 잠금 45% 해제! (+220점)", "good");
+        showCutin({
+          kind: "spark", big: true, kicker: "WIRE CUT · 전선 절단",
+          title: "⚡ 전선 절단 성공",
+          sub: `${battle.name} 잠금 45% 해제 · 잔여 ${battle.hp}/${battle.maxHp}`,
+          icon: "⚡", tag: "⚡", ms: 2500
+        });
+        if (battle.hp <= 0) { battle = null; bossCleared = true; finishGame(true, "clear"); return; }
+      } else {
+        const shock = inv.includes("절연장갑") ? 10 : 20;
+        hp = Math.max(0, hp - shock);
+        addLog(`💥 오작동 쇼트! 감전으로 체력 -${shock}!`, "bad");
+        showCutin({
+          kind: "fail", kicker: "WIRE CUT · 오작동",
+          title: "쇼트 발생", sub: `감전으로 체력 -${shock}`,
+          icon: "💥", tag: "NG", ms: 2000
+        });
+        if (hp <= 0) { finishGame(false, "hp"); return; }
+      }
+      if (turns > getMaxTurns()) { finishGame(false, "time"); return; }
+      render();
+    }
+
+    function moveTo(nextId) {
+      if (gameOver) return;
+      if (nextId === "exit" && !bossCleared) {
+        const S = curStage();
+        battle = { name: S.boss, hp: S.bossHp, maxHp: S.bossHp, dmg: S.dmg + 4, isBoss: true };
+        addLog(`⚠️ [최종 게이트] "${S.boss}"이(가) 굳게 잠겨 있다!`, "bad");
+        render(); return;
+      }
+      turns += 1; sp = Math.max(0, sp - 5);
+      if (ally && ally.kind === "nurse") hp = Math.min(125, hp + 4);
+      score += 70; loc = nextId;
+      addLog(`➡️ ${NODES[loc].name} 도착!`, "sys");
+      if (loc === "exit") { finishGame(true, "clear"); return; }
+      if (turns > getMaxTurns()) { finishGame(false, "time"); return; }
+
+      if (loc === "gate" && !bossCleared) {
+        const S = curStage();
+        battle = { name: S.boss, hp: S.bossHp, maxHp: S.bossHp, dmg: S.dmg + 4, isBoss: true };
+        addLog(`🚨 [비상 게이트] ${S.boss} 해제에 돌입한다!`, "bad");
+      } else if (loc !== "start") {
+        const r = Math.random();
+        if (r < 0.35) {
+          pendingAnomaly = ANOMALIES[Math.floor(Math.random() * ANOMALIES.length)];
+          addLog(`👁️ [8번 출구 이상현상] ${pendingAnomaly.text}`, "anomaly");
+          showCutin({
+            kind: "anomaly", kicker: "EXIT 8 · ANOMALY DETECTED",
+            title: "👁️ 8번 출구 이상현상", sub: pendingAnomaly.text,
+            icon: "👁️", tag: "👁", ms: 2700
+          });
+        } else if (!ally && r < 0.6) {
+          const pool = [
+            { name: "정비공 (해제+12%)", kind: "tech" },
+            { name: "간호사 (매턴HP+4)", kind: "nurse" },
+            { name: "전기기사 (감전-50%)", kind: "elec" }
+          ];
+          ally = pool[Math.floor(Math.random() * pool.length)];
+          score += 200;
+          addLog(`🤝 고립된 ${ally.name.split(" ")[0]}을(를) 구출해 동행한다! (+200점)`, "good");
+          showCutin({
+            kind: "ally", kicker: "RESCUE · 동료 구출",
+            title: `${ALLY_ART[ally.kind].name} 구출`,
+            sub: `${ALLY_ART[ally.kind].tag} · +200점`,
+            badge: ALLY_ART[ally.kind].art, salt: "ally" + ally.kind, tag: "🤝", ms: 2900
+          });
+        } else {
+          const S = curStage();
+          battle = { name: S.enemy, hp: 55 + S.id * 5, maxHp: 55 + S.id * 5, dmg: S.dmg, isBoss: false };
+          addLog(`⚠️ [경고] ${battle.name}이(가) 앞길을 막았다!`, "bad");
+        }
+      }
+      render();
+    }
+
+    function runAction(cmd) {
+      if (gameOver) return;
+      const c = cmd.trim().toLowerCase();
+      if (/피클|pickle|sos/.test(c)) { hp = Math.min(125, hp + 30); sp = Math.min(100, sp + 20); unlockEgg("pickle_sos", "비밀 신호 송신! 긴급 구호 보급(HP+30, SP+20)!", 500); return; }
+      if (/기관실|비밀통로/.test(c)) { if (!inv.includes("절연장갑")) inv.push("절연장갑"); loc = "gate"; battle = null; pendingAnomaly = null; unlockEgg("secret_tunnel", "비밀 점검 통로 발견! 게이트 앞 워프 + 절연장갑!", 400); return; }
+
+      if (battle) {
+        turns += 1;
+        const bonus = (inv.includes("마스터키") ? 10 : 0) + (inv.includes("손전등") ? 6 : 0) + (inv.includes("충격탄") ? 12 : 0) + (ally && ally.kind === "tech" ? 12 : 0) + (overcharge ? 10 : 0);
+        if (/공격|돌파|해제/.test(c)) {
+          const dmg = 24 + bonus + Math.floor(Math.random() * 14);
+          battle.hp = Math.max(0, battle.hp - dmg); score += 60;
+          addLog(`⚔️ ${battle.name}에 ${dmg} 타격! (남은 내구도 ${battle.hp})`, "good");
+          if (battle.hp <= 0) {
+            const wasBoss = battle.isBoss; score += wasBoss ? 400 : 180; battle = null;
+            if (wasBoss) { bossCleared = true; finishGame(true, "clear"); return; }
+          } else {
+            const edmg = Math.max(4, battle.dmg - (ally && ally.kind === "elec" ? 5 : 0));
+            hp = Math.max(0, hp - edmg); addLog(`💢 반격! 체력 -${edmg}`, "bad");
+          }
+        } else if (/방어|반격/.test(c)) {
+          const counter = 16 + bonus; battle.hp = Math.max(0, battle.hp - counter);
+          const edmg = Math.max(2, Math.floor(battle.dmg * 0.3)); hp = Math.max(0, hp - edmg);
+          addLog(`🛡️ 방어 후 반격(${counter} 피해)! 피해 -${edmg}`, "good");
+          if (battle.hp <= 0) { const wasBoss = battle.isBoss; battle = null; if (wasBoss) { bossCleared = true; finishGame(true, "clear"); return; } }
+        } else if (/섬광|손전등/.test(c)) {
+          const dmg = 20 + bonus; battle.hp = Math.max(0, battle.hp - dmg); score += 80;
+          addLog(`🔦 손전등 섬광! 피해 없이 ${dmg} 돌파!`, "good");
+          if (battle.hp <= 0) { const wasBoss = battle.isBoss; battle = null; if (wasBoss) { bossCleared = true; finishGame(true, "clear"); return; } }
+        } else if (/도망|회피/.test(c) && !battle.isBoss) {
+          battle = null; sp = Math.max(0, sp - 10); addLog("🏃 무사히 회피했다!", "sys");
+        } else addLog("보스 게이트 앞에서는 물러설 수 없다!", "bad");
+        if (hp <= 0 || sp <= 0) { finishGame(false, "hp"); return; }
+        if (turns > getMaxTurns()) { finishGame(false, "time"); return; }
+        render(); return;
+      }
+
+      if (/선로|횡단/.test(c)) {
+        turns += 1;
+        if (Math.random() < 0.6) { score += 240; loc = "gate"; addLog("⚡ 선로 횡단 대성공! 게이트 앞 도달 (+240점)!", "good"); }
+        else { hp = Math.max(0, hp - 18); addLog("💥 미끄러져 감전! 체력 -18!", "bad"); }
+        if (hp <= 0) { finishGame(false, "hp"); return; }
+        if (turns > getMaxTurns()) { finishGame(false, "time"); return; }
+        render(); return;
+      }
+
+      if (/조사|탐색/.test(c)) {
+        turns += 1;
+        const unowned = ITEMS.filter((x) => !inv.includes(x));
+        if (unowned.length > 0 && Math.random() < 0.72) {
+          const item = unowned[Math.floor(Math.random() * unowned.length)];
+          inv.push(item); score += 120; addLog(`🎒 [${item}] 획득! (+120점)`, "good");
+        } else { sp = Math.min(100, sp + 12); score += 60; addLog("🔍 안전 확인! 멘탈 +12 (+60점).", "good"); }
+        if (turns > getMaxTurns()) { finishGame(false, "time"); return; }
+        render(); return;
+      }
+
+      if (/회복|식량/.test(c)) {
+        const idx = inv.indexOf("비상식량");
+        if (idx >= 0) { inv.splice(idx, 1); hp = Math.min(125, hp + 35); sp = Math.min(100, sp + 20); addLog("🍫 비상식량 섭취! HP+35, SP+20!", "good"); }
+        else addLog("비상식량이 없어요!", "bad");
+        render(); return;
+      }
+
+      if (/이동|다음/.test(c)) { moveTo(NODES[loc].next[0] || "gate"); return; }
+      addLog(`"${cmd}" — '이동', '조사', '공격', '방어', '회복'으로 입력해 주세요!`, "bad");
+    }
+
+    function startGame(idx, keepScore = false) {
+      curStageIdx = Math.max(0, Math.min(STAGES.length - 1, idx));
+      loc = "start"; hp = playerClass === "runner" ? 125 : 100; sp = 100; turns = 0;
+      if (!keepScore) score = 0;
+      inv = playerClass === "driver" ? ["마스터키"] : playerClass === "guard" ? ["손전등"] : [];
+      ally = null; battle = null; pendingAnomaly = null; bossCleared = false; gameOver = false; escapedWin = false;
+      const S = curStage();
+      document.getElementById("logBox").innerHTML = "";
+      addLog(`[ST${S.id} · ${S.title}] ${S.intro}`, "sys");
+      render();
+    }
+
+    function renderLeaderboardRows(targetId, rows) {
+      const box = document.getElementById(targetId);
+      if (!box) return;
+      if (!rows || rows.length === 0) { box.innerHTML = '<div style="color:var(--sub);">아직 등록된 기록이 없어요!</div>'; return; }
+      box.innerHTML = rows.slice(0, 10).map((r, i) => `<div style="display:flex; justify-content:space-between; padding:6px 9px; border-radius:9px; background:var(--surface-2);"><span><strong>${i + 1}. ${r.name}</strong></span><strong>${r.score}점</strong></div>`).join("");
+    }
+
+    async function loadLeaderboard(targetId, edition) {
+      try {
+        const res = await fetch(`api/leaderboard?edition=${encodeURIComponent(edition || "all")}`);
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        renderLeaderboardRows(targetId, data.top || []);
+      } catch (_) {}
+    }
+
+    async function submitOnlineScore() {
+      const btn = document.getElementById("saveScoreBtn");
+      const name = (document.getElementById("nickInput").value || "생존자").trim();
+      localStorage.setItem("player_nick", name); btn.disabled = true;
+      try {
+        const res = await fetch("api/score", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, edition: `st${curStage().id}`, score, hp, escaped: escapedWin })
+        });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        document.getElementById("rankStatus").textContent = "✅ 온라인 랭킹 등록 완료!";
+        renderLeaderboardRows("endRankList", data.top || []);
+      } catch (_) { btn.disabled = false; }
+    }
+
+    function sendTyped() {
+      const inp = document.getElementById("cmdInput");
+      const val = inp.value.trim(); if (!val) return;
+      inp.value = ""; addLog(`> ${val}`, "cmd"); runAction(val);
+    }
+
+    document.getElementById("sendCmdBtn").onclick = sendTyped;
+    document.getElementById("cmdInput").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); sendTyped(); } });
+    document.getElementById("secretBadge").onclick = () => {
+      badgeClicks += 1;
+      if (badgeClicks >= 5) { badgeClicks = 0; overcharge = true; unlockEgg("overcharge", "🔋 피클 오버차지 발동! 돌파력 +20%!", 350); }
+    };
+
+    function resetMicUI() {
+      isListening = false; if (voiceTimer) { clearTimeout(voiceTimer); voiceTimer = null; }
+      const btn = document.getElementById("micBtn"); if (btn) { btn.classList.remove("listening"); btn.textContent = "🎙️"; }
+    }
+
+    document.getElementById("micBtn").onclick = () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const btn = document.getElementById("micBtn");
+      if (!SR) { addLog("음성 명령은 크롬·사파리 등 외부 웹 브라우저에서 지원돼요!", "sys"); return; }
+      if (isListening && recognition) { try { recognition.stop(); } catch (_) {} resetMicUI(); return; }
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+      recognition = new SR(); recognition.lang = "ko-KR"; recognition.continuous = false; recognition.interimResults = false;
+      isListening = true; btn.classList.add("listening"); btn.textContent = "⏹️";
+      voiceTimer = setTimeout(() => { if (isListening) { try { recognition.stop(); } catch (_) {} resetMicUI(); } }, 7000);
+      recognition.onspeechend = () => { try { recognition.stop(); } catch (_) {} };
+      recognition.onresult = (e) => { resetMicUI(); const txt = e.results[0][0].transcript || ""; addLog(`🎙️ "${txt}"`, "cmd"); runAction(txt); };
+      recognition.onerror = () => resetMicUI(); recognition.onend = () => resetMicUI();
+      try { recognition.start(); } catch (_) { resetMicUI(); }
+    };
+
+    document.getElementById("ttsBtn").onclick = (e) => {
+      tts = !tts; e.currentTarget.classList.toggle("on", tts);
+      e.currentTarget.textContent = tts ? "🔊 읽기 ON" : "🔊 읽기";
+      if (!tts && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    };
+    document.getElementById("rankBtn").onclick = () => {
+      const p = document.getElementById("rankPanel"); const open = p.classList.contains("hidden");
+      p.classList.toggle("hidden", !open); if (open) loadLeaderboard("rankList", `st${curStage().id}`);
+    };
+    document.getElementById("rankCloseBtn").onclick = () => document.getElementById("rankPanel").classList.add("hidden");
+    document.getElementById("saveScoreBtn").onclick = submitOnlineScore;
+    document.getElementById("restartBtn").onclick = () => startGame(curStageIdx, false);
+    document.getElementById("nextStageBtn").onclick = () => startGame(curStageIdx + 1, true);
+    document.getElementById("hardBtn").onclick = (e) => {
+      e.stopPropagation(); hardcore = !hardcore;
+      e.currentTarget.textContent = hardcore ? "❄️ 하드코어 ON" : "❄️ 하드코어 OFF";
+      e.currentTarget.style.background = hardcore ? "#7f1d1d" : ""; e.currentTarget.style.color = hardcore ? "#fecaca" : "";
+      startGame(curStageIdx, false);
+    };
+    document.querySelectorAll("#classBar .ed-btn[data-cls]").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll("#classBar .ed-btn[data-cls]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); playerClass = b.dataset.cls; startGame(curStageIdx, false);
+      };
+    });
+
+    NoirScene.mount();
+    startGame(0, false);
+  </script>
+</body>
+</html>
