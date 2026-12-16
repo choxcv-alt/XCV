@@ -1284,7 +1284,8 @@
       this.applyMotion(mv, dt);
       this.updateAttack(mv, opp, dt);
       this.physics(dt);
-      if (this.moveT >= mv.dur) {
+      if (this.cancelOK) this.checkActions(opp);
+      if (this.move && this.moveT >= mv.dur) {
         if (this.state === 'ko') return;
         if (this.onGround || mv.air) { this.move = null; this.setState('idle'); this.vx = 0; }
         else { this.move = null; this.setState('jump'); }
@@ -1307,9 +1308,12 @@
 
     /* --- air control / jumps --- */
     if (!this.onGround) {
-      this.vx = lerp(this.vx, 0, 1 - Math.exp(-3.6 * dt));
-      if (this.in.left) this.vx -= 90 * dt;
-      if (this.in.right) this.vx += 90 * dt;
+      if (this.st < 0.08 && Math.abs(this.vx) < 20 && (this.in.left || this.in.right)) {
+        this.vx = (this.in.left ? -1 : 1) * this.def.walk * .95;
+      }
+      this.vx = lerp(this.vx, 0, 1 - Math.exp(-2.8 * dt));
+      if (this.in.left) this.vx -= 240 * dt;
+      if (this.in.right) this.vx += 240 * dt;
       if (this.pressed('up') && this.jumps < this.maxJumps) {
         this.vy = -this.def.jumpV * .92;
         this.jumps++;
@@ -1367,21 +1371,24 @@
   };
 
   Fighter.prototype.checkActions = function (opp) {
-    if (this.move) return;
-    if (this.spCd > 0 && false) return;
+    var cur = this.move ? this.move.id : null;
+    if (cur && !this.cancelOK) return;
     var down = !!this.in.down;
     if (this.pressed('EX')) {
       if (this.tryStartMove('SUPER', opp)) return;
       if (this.meter < 100) GAME.text('게이지 부족', this.x, this.y - 200, '#ff8aa0', 14, 'fade');
     }
+    if (cur === 'SP1' || cur === 'SP2' || cur === 'AIRSP' || cur === 'SUPER') return;
     if (this.pressed('SP')) {
       if (!this.onGround) { if (this.tryStartMove('AIRSP', opp)) return; }
       else if (this.tryStartMove(down ? 'SP2' : 'SP1', opp)) return;
     }
+    if (cur === 'HP' || cur === 'cHP' || cur === 'jHP') return;
     if (this.pressed('HP')) {
       if (!this.onGround) { if (this.tryStartMove('jHP', opp)) return; }
       else if (this.tryStartMove(down ? 'cHP' : 'HP', opp)) return;
     }
+    if (cur) return;
     if (this.pressed('LP')) {
       if (!this.onGround) { if (this.tryStartMove('jLP', opp)) return; }
       else if (this.tryStartMove(down ? 'cLP' : 'LP', opp)) return;
@@ -1651,6 +1658,7 @@
         Audio.sfx('guard', { pitch: .7 });
         return;
       }
+      var isCounter = def.state === 'attack';
       var wasHit = att.lastHitAt;
       if (this.time - wasHit < 1.0) { /* continuing combo */ } else { att.combo = 0; }
       att.combo++;
@@ -1659,19 +1667,25 @@
       if (att.side === 0) this.stats.maxCombo = Math.max(this.stats.maxCombo, att.combo);
       att.lastHitAt = this.time;
       def.takeHit(ph, att, mv, false);
+      if (isCounter) {
+        def.hp = Math.max(0, def.hp - Math.round(ph.dmg * .18));
+        this.text('COUNTER!', pt.x, pt.y - 44, '#ffd166', 16, 'pop');
+      }
       att.addMeter(ph.meter);
       if (att.side === 0) { this.stats.hits++; }
-      var big = ph.spark === 'heavy' || ph.spark === 'super' || ph.kd;
-      this.spark(pt.x, pt.y, sign(def.x - att.x), ph.spark || 'light', att.def.accent, big ? 16 : 10);
+      var big = ph.spark === 'heavy' || ph.spark === 'super' || ph.kd || isCounter;
+      this.spark(pt.x, pt.y, sign(def.x - att.x), ph.spark || 'light', att.def.accent, big ? 18 : 12);
+      this.ring(pt.x, pt.y, att.def.accent, big ? 86 : 52, .24);
       if (ph.pull) {
         if (Math.abs(def.x - att.x) > 140) {
           def.afterimages.push({ x: def.x, y: def.y, facing: def.facing, life: .3, maxLife: .3, state: def.state, t: def.t });
           def.x = clamp(att.x + att.facing * 104, 60, WORLD_W - 60);
         }
       }
-      this.hitstop = Math.max(this.hitstop, ph.stop || 5);
-      this.shakeIt(ph.spark === 'super' ? 14 : (ph.spark === 'heavy' || ph.kd ? 10 : 5));
+      this.hitstop = Math.max(this.hitstop, (ph.stop || 5) + (isCounter ? 3 : 0));
+      this.shakeIt(ph.spark === 'super' ? 16 : (ph.spark === 'heavy' || ph.kd ? 12 : 6));
       if (ph.spark === 'super') { this.flash = .6; this.flashColor = att.def.accent; }
+      try { if (navigator.vibrate) navigator.vibrate(big ? 24 : 10); } catch (e) {}
       Audio.sfx(ph.sfx || 'hitL', { pitch: rand(.94, 1.06) });
       if (def.hp <= 0) this.onKO(def, att);
     },
@@ -4268,22 +4282,30 @@
 
   /* ── touch stick ───────────────────────────────── */
   var stickEl = $('stick'), knob = $('knob');
-  var stickId = null, stickRect = null, stickMax = 60;
-  function stickSet(dx, dy) {
+  var stickId = null, stickRect = null;
+  function stickSet(dx, dy, max) {
     knob.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px))';
-    var th = stickMax * .34;
-    human.left = dx < -th; human.right = dx > th;
-    human.up = dy < -th; human.down = dy > th;
-    if (human.up) buf.up = .1;
+    var len = Math.hypot(dx, dy);
+    var dead = (max || 50) * .22;
+    if (len < dead) {
+      human.left = human.right = human.up = human.down = false;
+      return;
+    }
+    var nx = dx / len, ny = dy / len;
+    human.left  = nx < -0.36;
+    human.right = nx >  0.36;
+    human.up    = ny < -0.36;
+    human.down  = ny >  0.36;
+    if (human.up) buf.up = .12;
   }
   function stickMove(e) {
     if (e.pointerId !== stickId) return;
     var dx = e.clientX - (stickRect.left + stickRect.width / 2);
     var dy = e.clientY - (stickRect.top + stickRect.height / 2);
     var len = Math.hypot(dx, dy);
-    var max = stickRect.width * .38;
+    var max = stickRect.width * .42;
     if (len > max) { dx *= max / len; dy *= max / len; }
-    stickSet(dx, dy);
+    stickSet(dx, dy, max);
   }
   stickEl.addEventListener('pointerdown', function (e) {
     e.preventDefault();
@@ -4292,7 +4314,6 @@
     stickEl.classList.add('active');
     try { stickEl.setPointerCapture(e.pointerId); } catch (err) { }
     stickRect = stickEl.getBoundingClientRect();
-    stickMax = stickRect.width;
     stickMove(e);
     Audio.unlock();
   });
@@ -4301,7 +4322,7 @@
     if (e.pointerId !== stickId) return;
     stickId = null;
     stickEl.classList.remove('active');
-    stickSet(0, 0);
+    stickSet(0, 0, 50);
     human.left = human.right = human.up = human.down = false;
   }
   stickEl.addEventListener('pointerup', stickEnd);
