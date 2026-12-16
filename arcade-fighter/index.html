@@ -1193,7 +1193,7 @@
     if (this.state === 'ko' || this.state === 'knockdown' && this.st < .4) return;
     var back = this.facing > 0 ? 'left' : 'right';
     this.guard = this.onGround && this.in[back] && !this.move &&
-      this.state !== 'hitstun' && this.state !== 'blockstun' && this.state !== 'attack';
+      this.state !== 'hitstun' && this.state !== 'attack';
     this.guardLow = this.guard && !!this.in.down;
   };
 
@@ -1511,8 +1511,10 @@
       if (mv && mv.cine) this.hitstunT = Math.max(this.hitstunT, 2.6);
       this.hitFlashT = .12;
     } else {
-      var chip = Math.max(1, Math.round((ph.chip || 2)));
-      this.hp = Math.max(1, this.hp - chip);
+      var chip = (mv && (mv.superMove || mv.id === 'SP1' || mv.id === 'SP2' || mv.id === 'AIRSP'))
+        ? Math.max(1, Math.round(ph.chip || 2))
+        : 0;
+      if (chip > 0) this.hp = Math.max(1, this.hp - chip);
       this.blockstunT = Math.max(this.blockstunT, ph.bs || .12);
       var bdir = sign(this.x - from.x) || 1;
       this.vx = bdir * (ph.kb || 40) * .55;
@@ -1647,7 +1649,9 @@
       if (blocked) {
         def.takeHit(ph, att, mv, true);
         att.addMeter(ph.meter * .45);
-        this.spark(pt.x, pt.y, sign(def.x - att.x), 'guard', att.def.accent2, 9);
+        this.spark(pt.x, pt.y, sign(def.x - att.x), 'guard', '#5ce1ff', 10);
+        this.ring(pt.x, pt.y, '#5ce1ff', 48, .2);
+        this.text('GUARD', pt.x, pt.y - 36, '#5ce1ff', 13, 'fade');
         this.hitstop = Math.max(this.hitstop, 4);
         Audio.sfx('guard');
         this.shakeIt(4);
