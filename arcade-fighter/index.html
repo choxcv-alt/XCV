@@ -123,7 +123,7 @@
     box-shadow:0 8px 20px -14px rgba(0,0,0,.9);
   }
   .fighterCard:active{transform:scale(.975);}
-  .fighterCard canvas{width:100%; height:clamp(62px,13vw,96px); display:block; background:radial-gradient(70% 80% at 50% 34%, rgba(255,255,255,.10), transparent 70%);}
+  .fighterCard canvas{width:100%; height:auto; aspect-ratio:320/240; display:block; background:radial-gradient(70% 80% at 50% 34%, rgba(255,255,255,.10), transparent 70%);}
   .fc-body{padding:6px 8px 8px; display:flex; flex-direction:column; gap:2px;}
   .fc-name{font-weight:900; font-size:clamp(12px,3.2vw,15px); letter-spacing:.02em; display:flex; align-items:baseline; gap:5px;}
   .fc-name em{font-style:normal; font-family:var(--mono); font-size:9px; color:#8aa0bd; letter-spacing:.1em;}
@@ -266,7 +266,7 @@
     #util .ubtn{width:30px; height:30px; font-size:13px;}
     .selSheet{max-height:86%; padding-bottom:calc(10px + var(--safe-b));}
     .cards{grid-template-columns:repeat(4,1fr);}
-    .fighterCard canvas{height:clamp(52px,15vh,74px);}
+    .fighterCard canvas{height:auto;}
   }
   @media (orientation:portrait){
     .selSheet{max-height:74%;}
@@ -274,13 +274,15 @@
   @media (min-width:820px){
     .selSheet{max-height:70%; padding-left:max(24px,calc((100% - 780px)/2)); padding-right:max(24px,calc((100% - 780px)/2));}
     .cards{gap:12px;}
-    .fighterCard canvas{height:110px;}
+    .fighterCard canvas{height:auto;}
     #stage{max-height:calc(100dvh - 210px); align-self:center; width:100%;}
   }
   @media (prefers-reduced-motion:reduce){
     .btn.primary,.abtn.ex.ready{animation:none!important;}
     *{transition-duration:.01ms!important;}
   }
+  .portraitOnly{display:none;}
+  @media (orientation:portrait){ .portraitOnly{display:inline;} }
   #err{position:absolute; left:8px; right:8px; bottom:8px; z-index:99; display:none; padding:10px; border-radius:10px;
     background:rgba(120,0,20,.92); color:#fff; font-family:var(--mono); font-size:10px; white-space:pre-wrap; max-height:40%; overflow:auto;}
 </style>
@@ -306,7 +308,7 @@
       </div>
       <div class="titleBottom">
         <button class="btn primary" id="btnStart">▶ TAP TO START</button>
-        <div class="hint"><b>4 파이터</b> · 콤보 · 필살기 · 초필살기 · 가드<br>iPhone 세로/가로 · PC 키보드 지원 · 무료 플레이</div>
+        <div class="hint"><b>4 파이터</b> · 콤보 · 필살기 · 초필살기 · 가드<br>iPhone 세로/가로 · PC 키보드 지원 · 무료 플레이<span class="portraitOnly"> · 가로로 돌리면 더 넓게</span></div>
       </div>
     </div>
 
@@ -712,7 +714,7 @@
 
   /* ── device / fullscreen helpers ─────────────────── */
   var View = {
-    dpr: 1, w: 960, h: 540, rect: { x: 0, y: 0, w: 960, h: 540, scale: 1 },
+    dpr: 1, w: 960, h: 540, vw: 960, rect: { x: 0, y: 0, w: 960, h: 540, scale: 1 },
     resize: function (cv) {
       var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       var cw = cv.clientWidth || 960, ch = cv.clientHeight || 540;
@@ -720,10 +722,17 @@
         cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
       }
       this.dpr = dpr; this.w = cw; this.h = ch;
-      var aspect = W_VIEW / H_VIEW;
-      var w = cw, h = cw / aspect;
-      if (h > ch) { h = ch; w = ch * aspect; }
-      this.rect = { x: (cw - w) / 2, y: (ch - h) / 2, w: w, h: h, scale: w / W_VIEW };
+      var aspect = cw / ch;
+      var vw = W_VIEW;
+      if (aspect > W_VIEW / H_VIEW) vw = clamp(H_VIEW * aspect, W_VIEW, 1200);
+      else if (aspect < 1.5) vw = clamp(H_VIEW * aspect * 0.92, 600, W_VIEW);
+      this.vw = vw;
+      var scale = Math.min(cw / vw, ch / H_VIEW);
+      var w = vw * scale, h = H_VIEW * scale;
+      var x = (cw - w) / 2;
+      var y = (ch - h) / 2;
+      if (ch - h > 24) y = (ch - h) * 0.2; /* portrait: bias upward */
+      this.rect = { x: x, y: y, w: w, h: h, scale: scale };
     }
   };
   var W_VIEW = 960, H_VIEW = 540;
@@ -1239,7 +1248,7 @@
     }
     if (this.state === 'knockdown') {
       this.physics(dt);
-      this.bodyRot = NF.damp(this.bodyRot, -1.35, 9, dt);
+      this.bodyRot = NF.damp(this.bodyRot, 1.4, 9, dt);
       if (this.st > 1.15) {
         this.setState('getup');
         this.invuln = Math.max(this.invuln, .28);
@@ -1278,7 +1287,7 @@
       this.vx = this.onGround ? 0 : this.vx;
       this.crouch = false;
       this.guard = false;
-      if (this.onGround) this.setState(this.state === 'attack' ? 'idle' : (this.hp > 0 ? 'idle' : this.state));
+      if (this.onGround && this.state !== 'win' && this.state !== 'ko' && this.state !== 'knockdown') this.setState('idle');
       this.physics(dt);
       return;
     }
@@ -1429,7 +1438,7 @@
           GAME.dust(this.x, GROUND, this.state === 'hitAir' || this.hitstunT > 0 ? 10 : 6);
         }
         if (this.state === 'jump') { this.setState('idle'); this.vx = 0; }
-        else if (this.state === 'hitAir') { this.setState('knockdown'); this.bodyRot = -.2; this.hitstunT = 0; }
+        else if (this.state === 'hitAir') { this.setState('knockdown'); this.bodyRot = .15; this.hitstunT = 0; }
         else if (this.state === 'attack' && this.move && this.move.air) { this.move = null; this.setState('idle'); }
         this.landT = .1;
       }
@@ -1442,7 +1451,7 @@
   };
 
   Fighter.prototype.koSettle = function (dt) {
-    this.bodyRot = NF.damp(this.bodyRot, this.knockDir > 0 ? 1.5 : -1.5, 7, dt);
+    this.bodyRot = NF.damp(this.bodyRot, 1.5, 7, dt);
     this.y = lerp(this.y, GROUND, 1 - Math.exp(-8 * dt));
   };
 
@@ -1718,11 +1727,9 @@
         if (this.phaseT > 1.55) { this.phase = 'fight'; this.fightCalled = false; }
       }
       if (this.phase === 'ko' || this.phase === 'timeover') {
-        if (this.phaseT > .55 && this.phase !== 'done') {
-          if (this.phase === 'ko') {
-            var w = this.winnerSide === 0 ? this.p1 : this.p2;
-            if (w.state !== 'win' && this.phaseT > 1.5) w.setState('win');
-          }
+        if (this.phaseT > .55) {
+          var w = this.winnerSide === 0 ? this.p1 : (this.winnerSide === 1 ? this.p2 : null);
+          if (w && w.state !== 'win' && w.hp > 0 && this.phaseT > 1.4) w.setState('win');
         }
         if (this.phaseT > 3.4) {
           var wi = this.winnerSide;
@@ -1982,7 +1989,7 @@
       var zoomTarget = clamp(1.16 - d / 2400, .98, 1.14);
       if (this.cine) zoomTarget += .1;
       this.camZoom = NF.damp(this.camZoom, zoomTarget, 3.2, dt);
-      var viewW = NF.W_VIEW / this.camZoom;
+      var viewW = Math.min(1200, NF.View.vw) / this.camZoom;
       var target = clamp(mid - viewW / 2, 0, WORLD_W - viewW);
       this.camX = NF.damp(this.camX, target, 5, dt);
     }
@@ -2001,7 +2008,7 @@
    ══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var NF = window.NF, rand = NF.rand, sign = NF.sign, clamp = NF.clamp;
+  var NF = window.NF, GAME = NF.GAME, rand = NF.rand, sign = NF.sign, clamp = NF.clamp;
 
   var DIFFS = [
     { name: '입문', en: 'ROOKIE', react: .40, block: .10, aggr: .26, sp: .10, superP: .12, jumpIn: .04, aa: .06, chain: .10, retreat: .18 },
@@ -2233,7 +2240,7 @@
    ══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var NF = window.NF, PI = NF.PI, TAU = NF.TAU;
+  var NF = window.NF, GAME = NF.GAME, PI = NF.PI, TAU = NF.TAU;
   var clamp = NF.clamp, lerp = NF.lerp, rand = NF.rand, sign = NF.sign, rgba = NF.rgba, shade = NF.shade, poly = NF.poly;
   var GROUND = NF.GROUND, WORLD_W = NF.WORLD_W;
 
@@ -2250,30 +2257,30 @@
   /* ══════════ background ══════════ */
   NF.makeBackground = function (W, ground) {
     var rnd = seeded(20260902);
-    var sky = mkCanvas(960, 540), sg = sky.getContext('2d');
+    var sky = mkCanvas(1200, 540), sg = sky.getContext('2d');
     var grad = sg.createLinearGradient(0, 0, 0, 540);
     grad.addColorStop(0, '#05070f');
     grad.addColorStop(.38, '#0c1130');
     grad.addColorStop(.62, '#1d1740');
     grad.addColorStop(.82, '#3a1c46');
     grad.addColorStop(1, '#52203f');
-    sg.fillStyle = grad; sg.fillRect(0, 0, 960, 540);
+    sg.fillStyle = grad; sg.fillRect(0, 0, 1200, 540);
     /* horizon glow */
-    var glow = sg.createRadialGradient(480, 400, 20, 480, 400, 560);
+    var glow = sg.createRadialGradient(600, 400, 20, 600, 400, 660);
     glow.addColorStop(0, 'rgba(255,80,140,0.34)');
     glow.addColorStop(.4, 'rgba(150,50,180,0.18)');
     glow.addColorStop(1, 'rgba(20,10,40,0)');
-    sg.fillStyle = glow; sg.fillRect(0, 0, 960, 540);
+    sg.fillStyle = glow; sg.fillRect(0, 0, 1200, 540);
     /* stars */
-    for (var i = 0; i < 130; i++) {
-      var sx = rnd() * 960, sy = rnd() * 380, r = rnd() * 1.5 + .35;
+    for (var i = 0; i < 150; i++) {
+      var sx = rnd() * 1200, sy = rnd() * 380, r = rnd() * 1.5 + .35;
       sg.globalAlpha = .18 + rnd() * .7;
       sg.fillStyle = rnd() > .82 ? '#bfe9ff' : '#dfe8ff';
       sg.beginPath(); sg.arc(sx, sy, r, 0, TAU); sg.fill();
     }
     sg.globalAlpha = 1;
     /* moon */
-    var mx = 772, my = 104, mr = 46;
+    var mx = 880, my = 104, mr = 46;
     var mg = sg.createRadialGradient(mx, my, mr * .4, mx, my, mr * 4.6);
     mg.addColorStop(0, 'rgba(255,238,214,0.30)');
     mg.addColorStop(.34, 'rgba(255,214,190,0.12)');
@@ -2290,7 +2297,7 @@
     /* thin clouds */
     for (var c2 = 0; c2 < 7; c2++) {
       var cy = 120 + rnd() * 210, ch = 6 + rnd() * 16, cw = 200 + rnd() * 420;
-      var cx = rnd() * 960 - 100;
+      var cx = rnd() * 1200 - 100;
       var cg = sg.createLinearGradient(0, cy, 0, cy + ch);
       cg.addColorStop(0, 'rgba(120,110,200,0)');
       cg.addColorStop(.5, 'rgba(150,130,220,0.10)');
@@ -3094,7 +3101,7 @@
     g.save();
     g.globalCompositeOperation = 'lighter';
     for (var i = 0; i < 22; i++) {
-      var sx = (i * 137.7) % 960, sy = (i * 71.3) % 300;
+      var sx = (i * 137.7) % 1200, sy = (i * 71.3) % 300;
       var a = .18 + .18 * Math.sin(t * 1.7 + i);
       g.fillStyle = 'rgba(200,235,255,' + a + ')';
       g.fillRect(sx, sy, 1.6, 1.6);
@@ -3102,10 +3109,10 @@
     g.restore();
     /* moon halo pulse */
     g.save(); g.globalCompositeOperation = 'lighter';
-    var mg = g.createRadialGradient(772, 104, 20, 772, 104, 200);
+    var mg = g.createRadialGradient(880, 104, 20, 880, 104, 200);
     mg.addColorStop(0, 'rgba(255,220,190,' + (.06 + .02 * Math.sin(t * .8)) + ')');
     mg.addColorStop(1, 'rgba(255,200,180,0)');
-    g.fillStyle = mg; g.beginPath(); g.arc(772, 104, 200, 0, TAU); g.fill();
+    g.fillStyle = mg; g.beginPath(); g.arc(880, 104, 200, 0, TAU); g.fill();
     g.restore();
 
     var farOff = -camX * .18 + 40;
@@ -3262,7 +3269,7 @@
    ══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var NF = window.NF, PI = NF.PI, TAU = NF.TAU;
+  var NF = window.NF, GAME = NF.GAME, PI = NF.PI, TAU = NF.TAU;
   var clamp = NF.clamp, lerp = NF.lerp, rgba = NF.rgba, shade = NF.shade;
   var GROUND = NF.GROUND, WORLD_W = NF.WORLD_W;
   var FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
@@ -3303,39 +3310,28 @@
     g.closePath();
     g.fillStyle = 'rgba(4,7,14,0.86)'; g.fill();
     g.strokeStyle = 'rgba(150,190,255,0.28)'; g.lineWidth = 1.4; g.stroke();
-    /* inner clip */
     g.save();
     g.clip();
     var pad = 2.5;
     var ix = x, iy = y + pad, iw = w, ih = h - pad * 2;
-    var draw = function (r, color, alpha) {
+    var draw = function (r, color) {
       if (r <= 0) return;
-      g.globalAlpha = alpha == null ? 1 : alpha;
       g.fillStyle = color;
       if (flip) g.fillRect(ix + iw * (1 - r), iy, iw * r, ih);
       else g.fillRect(ix, iy, iw * r, ih);
-      g.globalAlpha = 1;
     };
-    if (flip) {
-      draw(ghost, 'rgba(255,255,255,0.42)');
-      draw(ratio, 'rgba(90,255,150,0.9)');
-    } else {
-      draw(ghost, 'rgba(255,255,255,0.42)');
-      draw(ratio, 'rgba(90,255,150,0.9)');
-    }
-    /* colour grading */
+    draw(ghost, 'rgba(255,255,255,0.40)');
+    draw(ratio, 'rgba(90,255,150,0.9)');
     var hg = g.createLinearGradient(0, iy, 0, iy + ih);
     if (ratio > .5) { hg.addColorStop(0, 'rgba(120,255,190,0.55)'); hg.addColorStop(1, 'rgba(20,180,110,0.1)'); }
     else if (ratio > .25) { hg.addColorStop(0, 'rgba(255,225,120,0.7)'); hg.addColorStop(1, 'rgba(230,140,20,0.25)'); }
     else { hg.addColorStop(0, 'rgba(255,120,120,0.85)'); hg.addColorStop(1, 'rgba(200,20,50,0.35)'); }
     g.fillStyle = hg; g.fillRect(ix, iy, iw, ih);
-    /* gloss */
     var gl = g.createLinearGradient(0, iy, 0, iy + ih * .6);
     gl.addColorStop(0, 'rgba(255,255,255,0.28)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
     g.fillStyle = gl; g.fillRect(ix, iy, iw, ih * .6);
     g.restore();
     g.restore();
-    /* accent edge */
     g.save();
     g.strokeStyle = rgba(accent, .45); g.lineWidth = 1.6;
     g.beginPath();
@@ -3345,18 +3341,16 @@
     g.restore();
   }
 
-  function drawHP(g, f, side, accent) {
-    var w = 372, h = 21, y = 26;
-    var x = side === 0 ? 30 : 960 - 30 - w;
+  function drawHP(g, f, side, accent, s, vw) {
+    var w = 372 * s, h = 21, y = 24;
+    var x = side === 0 ? 20 : vw - 20 - w;
     var ratio = clamp(f.hp / f.maxHp, 0, 1);
     var ghost = clamp((f.hpGhost == null ? f.hp : f.hpGhost) / f.maxHp, 0, 1);
     bar(g, x, y, w, h, ratio, ghost, side === 1, accent);
-    /* name */
     var nx = side === 0 ? x + 4 : x + w - 4;
-    text(g, f.def.name, nx, y - 13, 17, '#fff', side === 0 ? 'left' : 'right', 900, true);
-    text(g, side === 0 ? '1P' : (GAME.mode === 'training' ? 'DUMMY' : 'CPU ' + GAME.diff), nx + (side === 0 ? 62 : -62), y - 13, 10,
+    text(g, f.def.name, nx, y - 12, 17, '#fff', side === 0 ? 'left' : 'right', 900, true);
+    text(g, side === 0 ? '1P' : (GAME.mode === 'training' ? 'DUMMY' : 'CPU ' + GAME.diff), nx + (side === 0 ? 64 * s : -64 * s), y - 12, 10,
       rgba(accent, .95), side === 0 ? 'left' : 'right', 700);
-    /* win pips */
     for (var i = 0; i < 2; i++) {
       var px = side === 0 ? x + 10 + i * 15 : x + w - 10 - i * 15;
       var on = f.wins > i;
@@ -3370,21 +3364,19 @@
     }
   }
 
-  function drawMeter(g, f, side, accent) {
-    var w = 268, h = 13, y = 512;
-    var x = side === 0 ? 34 : 960 - 34 - w;
+  function drawMeter(g, f, side, accent, s, vw) {
+    var w = 268 * s, h = 13, y = 514;
+    var x = side === 0 ? 26 : vw - 26 - w;
     var ratio = clamp(f.meter / 100, 0, 1);
     var full = ratio >= 1;
     g.save();
-    /* frame */
     g.beginPath();
     g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w - 8, y + h); g.lineTo(x + 8, y + h);
     g.closePath();
     g.fillStyle = 'rgba(4,7,14,.8)'; g.fill();
     g.strokeStyle = full ? rgba(accent, .95) : 'rgba(150,190,255,.24)'; g.lineWidth = 1.4; g.stroke();
-    /* segments */
     for (var i = 0; i < 10; i++) {
-      var sx = x + 4 + i * ((w - 8) / 10), sw = (w - 8) / 10 - 3;
+      var sx = x + 4 + i * ((w - 8) / 10), sw = (w - 8) / 10 - 2.4;
       var on = ratio * 10 > i;
       g.fillStyle = on ? rgba(accent, .92) : 'rgba(255,255,255,.07)';
       g.beginPath();
@@ -3400,18 +3392,17 @@
       g.fillStyle = gr; g.fillRect(x, y, w, h);
     }
     g.restore();
-    text(g, full ? 'SUPER READY' : 'POWER', side === 0 ? x + 2 : x + w - 2, y - 11, 10,
+    text(g, full ? 'SUPER READY' : 'POWER', side === 0 ? x + 2 : x + w - 2, y - 10, 10,
       full ? accent : 'rgba(190,210,240,.75)', side === 0 ? 'left' : 'right', 800);
-    text(g, Math.round(f.meter) + '%', side === 0 ? x + w - 2 : x + 2, y - 11, 10,
+    text(g, Math.round(f.meter) + '%', side === 0 ? x + w - 2 : x + 2, y - 10, 10,
       full ? '#fff' : 'rgba(190,210,240,.7)', side === 0 ? 'right' : 'left', 700);
   }
 
-  function drawTimer(g, G) {
-    var cx = 480, y = 34;
+  function drawTimer(g, G, vw) {
+    var cx = vw / 2, y = 32;
     g.save();
-    /* hex plate */
     g.beginPath();
-    var w = 62, h = 34;
+    var w = 60, h = 32;
     g.moveTo(cx - w, y); g.lineTo(cx + w, y); g.lineTo(cx + w - 12, y + h * 2);
     g.lineTo(cx - w + 12, y + h * 2); g.closePath();
     var gr = g.createLinearGradient(0, y, 0, y + h * 2);
@@ -3423,32 +3414,32 @@
     var sec = Math.ceil(Math.max(0, G.timer));
     var col = G.timer <= 10 ? '#ff5570' : (G.timer <= 30 ? '#ffd166' : '#eaf6ff');
     if (G.timer <= 10) {
-      g.save(); g.globalAlpha = .25 + .2 * Math.sin(G.time * 12);
+      g.save(); g.globalAlpha = .2 + .16 * Math.sin(G.time * 12);
       g.fillStyle = '#ff2f6e'; g.fillRect(cx - 26, y + 6, 52, 44); g.restore();
     }
-    textOut(g, String(sec).padStart(2, '0'), cx, y + 27, 34, col, 'center', 900, true, G.timer <= 10 ? 'rgba(255,60,90,.8)' : null);
-    text(g, 'ROUND ' + Math.min(G.round, 3), cx, y - 12, 10, 'rgba(190,215,245,.8)', 'center', 700);
+    textOut(g, String(sec).padStart(2, '0'), cx, y + 26, 34, col, 'center', 900, true, G.timer <= 10 ? 'rgba(255,60,90,.8)' : null);
+    text(g, 'ROUND ' + Math.min(G.round, 3), cx, y - 11, 10, 'rgba(190,215,245,.8)', 'center', 700);
   }
 
-  function drawHud(g, G) {
+  function drawHud(g, G, vw) {
     if (!G.p1) return;
-    drawHP(g, G.p1, 0, G.p1.def.accent);
-    drawHP(g, G.p2, 1, G.p2.def.accent);
-    drawTimer(g, G);
-    drawMeter(g, G.p1, 0, G.p1.def.accent);
-    drawMeter(g, G.p2, 1, G.p2.def.accent);
-    /* combo counters */
-    comboHud(g, G.p1, 0);
-    comboHud(g, G.p2, 1);
+    var s = clamp(vw / 960, .58, 1);
+    drawHP(g, G.p1, 0, G.p1.def.accent, s, vw);
+    drawHP(g, G.p2, 1, G.p2.def.accent, s, vw);
+    drawTimer(g, G, vw);
+    drawMeter(g, G.p1, 0, G.p1.def.accent, s, vw);
+    drawMeter(g, G.p2, 1, G.p2.def.accent, s, vw);
+    comboHud(g, G.p1, 0, vw);
+    comboHud(g, G.p2, 1, vw);
   }
-  function comboHud(g, f, side) {
+  function comboHud(g, f, side, vw) {
     if (f.combo < 2) return;
-    var x = side === 0 ? 42 : 918;
+    var x = side === 0 ? 34 : vw - 34;
     var al = side === 0 ? 'left' : 'right';
     var pop = clamp(f.comboT / 1.1, 0, 1);
     var sc = 1 + .1 * Math.sin(pop * PI * 6) * pop;
     g.save();
-    g.translate(x, 360);
+    g.translate(x, 352);
     g.scale(sc, sc);
     textOut(g, f.combo + '', 0, 0, 46, '#fff', al, 900, true, f.def.accent);
     text(g, 'HITS', side === 0 ? 3 : -3, 22, 14, f.def.accent, al, 900, true);
@@ -3522,7 +3513,7 @@
   }
 
   /* ══════════ super cinematic ══════════ */
-  function drawCine(g, G, t) {
+  function drawCine(g, G, t, skipBg) {
     var c = G.cine;
     if (!c) return;
     var k = clamp(c.t / c.dur, 0, 1);
@@ -3532,8 +3523,10 @@
     var f = c.f, accent = f.def.accent;
     g.save();
     /* dark */
-    g.fillStyle = 'rgba(2,4,9,' + (.74 * a) + ')';
-    g.fillRect(0, 0, 960, 540);
+    if (!skipBg) {
+      g.fillStyle = 'rgba(2,4,9,' + (.74 * a) + ')';
+      g.fillRect(0, 0, 960, 540);
+    }
     /* speed slats */
     g.save();
     g.globalAlpha = a;
@@ -3591,6 +3584,10 @@
     }
     g.restore();
   }
+  NF.cineAlpha = function (G) {
+    var c = G && G.cine; if (!c) return 0;
+    return Math.min(clamp(c.t / .12, 0, 1), clamp((c.dur - c.t) / .22, 0, 1));
+  };
   function poseWinBust(t) {
     var P = {
       hipX: 0, hipDip: 2, lean: -.05, headTilt: -.06,
@@ -3623,7 +3620,7 @@
   function drawFighterFull(g, f, t) {
     if (!f) return;
     shadow(g, f);
-    if (f.state === 'attack' && f.move && (f.move.anim === 'dashSlash' || f.move.anim === 'superSlash' || f.move.anim === 'teleport') && Math.random() < .55) {
+    if (f.state === 'attack' && f.move && (f.move.anim === 'dashSlash' || f.move.anim === 'superSlash' || f.move.anim === 'teleport') && f.afterimages.length < 5 && Math.random() < .3) {
       f.afterimages.push({ x: f.x, y: f.y, facing: f.facing, life: .26, maxLife: .26, pose: NF.computePose(f), def: f.def, state: f.state, t: f.t, bodyRot: f.bodyRot, move: f.move });
     }
     for (var i = 0; i < f.afterimages.length; i++) {
@@ -3666,6 +3663,7 @@
     g.fillStyle = '#04060a';
     g.fillRect(0, 0, canvas.width, canvas.height);
     var r = V.rect, dpr = V.dpr;
+    var VWID = V.vw || 960;
     var sx = 0, sy = 0;
     if (GAME.shake > 0) {
       sx = (Math.random() - .5) * GAME.shake * 2;
@@ -3673,7 +3671,7 @@
     }
     g.setTransform(dpr * r.scale, 0, 0, dpr * r.scale, dpr * (r.x + sx * r.scale), dpr * (r.y + sy * r.scale));
     g.save();
-    g.beginPath(); g.rect(0, 0, 960, 540); g.clip();
+    g.beginPath(); g.rect(0, 0, VWID, 540); g.clip();
 
     var zoom = GAME.camZoom || 1, camX = GAME.camX || 0;
     if (GAME.scene === 'title' || GAME.scene === 'select') { zoom = 1; camX = 120; }
@@ -3709,18 +3707,28 @@
     }
     g.restore();
 
-    /* HUD (view space) */
+    /* HUD (view space, centred 960-wide layout) */
+    var hs = clamp(VWID / 960, .5, 1);
     if (GAME.scene === 'fight') {
-      drawHud(g, GAME);
-      if (GAME.cine) drawCine(g, GAME, t);
+      drawHud(g, GAME, VWID);
+      g.save();
+      if (GAME.cine) {
+        g.fillStyle = 'rgba(2,4,9,' + (.74 * NF.cineAlpha(GAME)) + ')';
+        g.fillRect(0, 0, VWID, 540);
+      }
+      g.translate(VWID / 2, 270);
+      g.scale(hs, hs);
+      g.translate(-480, -270);
+      if (GAME.cine) drawCine(g, GAME, t, true);
       drawAnnounce(g, GAME);
+      g.restore();
     } else if (GAME.scene === 'result') {
-      drawHud(g, GAME);
+      drawHud(g, GAME, VWID);
     }
     /* flash */
     if (GAME.flash > 0) {
       g.fillStyle = rgba(GAME.flashColor || '#fff', GAME.flash * .55);
-      g.fillRect(0, 0, 960, 540);
+      g.fillRect(0, 0, VWID, 540);
     }
     g.restore();
   };
@@ -3784,11 +3792,10 @@
     var w = canvas.width, h = canvas.height;
     g.clearRect(0, 0, w, h);
     var d = NF.CHARS[charId];
-    var f = { def: d, x: w * .5, y: h * .92, facing: 1, state: 'idle', st: 0, t: 0.6, vy: 0, move: null, bodyRot: 0, flash: 0, guard: false };
-    var s = (h * .86) / 200;
+    var f = { def: d, x: w * .5, y: h * 1.34, facing: 1, state: 'idle', st: 0, t: 0.6, vy: 0, move: null, bodyRot: 0, flash: 0, guard: false };
+    var s = (h * 1.14) / 190;
     g.save();
-    g.translate(0, 0);
-    NF.drawFighter(g, f, { pose: null, scale: s });
+    NF.drawFighter(g, f, { scale: s });
     g.restore();
   };
 })();
@@ -3968,10 +3975,11 @@
   }
   function startFight() {
     Audio.unlock();
+    var p2id = resolveP2();
     GAME.mode = sel.mode;
     GAME.diff = sel.diff;
-    GAME.previewChars = [sel.p1, resolveP2()];
-    GAME.newMatch(sel.p1, resolveP2(), { mode: sel.mode, diff: sel.diff });
+    GAME.previewChars = [sel.p1, p2id];
+    GAME.newMatch(sel.p1, p2id, { mode: sel.mode, diff: sel.diff });
     hideAllMenus();
     setPad(true);
     $('btnPause').classList.remove('hide');
