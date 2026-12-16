@@ -2007,7 +2007,8 @@ function playerRow(p, opts) {
 function layoutKey() {
   const c = Object.assign({}, G);
   delete c._sc; delete c.chat;
-  return JSON.stringify(c) + '|' + (UI.pick || '') + '|' + (UI.mafiaFake ? 1 : 0) + '|' + (UI.passOk || '');
+  return JSON.stringify(c) + '|' + (UI.pick || '') + '|' + (UI.mafiaFake ? 1 : 0) + '|' + (UI.passOk || '')
+    + '|p' + (UI.peek ? 1 : 0) + '|c' + (UI.caseOpen ? 1 : 0) + '|k' + (UI.peekPid || '') + '|d' + (UI.defStance || '');
 }
 function typingHTML() {
   return `<div class="typing"><span class="tdot"></span>${esc((byId(UI.typing) || {}).name || '')} 님이 입력 중…</div>`;
