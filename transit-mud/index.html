@@ -106,6 +106,9 @@
     }
 
     .head-btns { display: flex; gap: 5px; flex-shrink: 0; }
+    header { flex-wrap: wrap; }
+    .voice-bar { flex-basis: 100%; display: flex; gap: 5px; justify-content: flex-end; }
+    .voice-bar .pill-btn { padding: 5px 9px; }
 
     .pill-btn {
       border: 1px solid var(--border);
@@ -451,17 +454,21 @@
         <h1>막차 생존기 : 8번 출구 에디션</h1>
       </div>
       <div class="head-btns">
-        <button class="pill-btn" id="rankBtn">🏆 랭킹</button>
+        <button class="pill-btn" id="rankBtn" data-i18n="rank">🏆 랭킹</button>
         <button class="pill-btn" id="ttsBtn">🔊 읽기</button>
+      </div>
+      <div class="voice-bar">
+        <button class="pill-btn" id="langBtn" type="button" title="Language">🌐 한국어</button>
+        <button class="pill-btn" id="genderBtn" type="button" title="Voice gender">🎭 자동</button>
       </div>
     </header>
 
     <div class="stage-strip" id="stageStrip"></div>
 
     <div class="editions" id="classBar">
-      <button class="ed-btn active" data-cls="driver">🚇 기관사 (키)</button>
-      <button class="ed-btn" data-cls="guard">🔦 순찰 (손전등)</button>
-      <button class="ed-btn" data-cls="runner">🏃 마라톤 (125)</button>
+      <button class="ed-btn active" data-cls="driver" data-i18n="clsDriver">🚇 기관사 (키)</button>
+      <button class="ed-btn" data-cls="guard" data-i18n="clsGuard">🔦 순찰 (손전등)</button>
+      <button class="ed-btn" data-cls="runner" data-i18n="clsRunner">🏃 마라톤 (125)</button>
       <button class="ed-btn" id="hardBtn" type="button" style="border-color:#7f1d1d;">❄️ 하드코어 OFF</button>
     </div>
 
@@ -469,31 +476,31 @@
 
     <div class="stats">
       <div class="stat">
-        <span class="stat-k">체력 (HP)</span>
+        <span class="stat-k" data-i18n="hpLabel">체력 (HP)</span>
         <span class="stat-v" id="hpVal" style="color:var(--green)">100</span>
         <div class="bar-bg"><div class="bar-fill" id="hpBar" style="width:100%; background:var(--green)"></div></div>
       </div>
       <div class="stat">
-        <span class="stat-k">멘탈 (SP)</span>
+        <span class="stat-k" data-i18n="spLabel">멘탈 (SP)</span>
         <span class="stat-v" id="spVal" style="color:var(--cyan)">100</span>
         <div class="bar-bg"><div class="bar-fill" id="spBar" style="width:100%; background:var(--cyan)"></div></div>
       </div>
       <div class="stat">
-        <span class="stat-k">남은 턴</span>
+        <span class="stat-k" data-i18n="turns">남은 턴</span>
         <span class="stat-v" id="turnVal" style="color:var(--amber)">14</span>
       </div>
       <div class="stat">
-        <span class="stat-k">총점</span>
+        <span class="stat-k" data-i18n="score">총점</span>
         <span class="stat-v" id="scoreVal">0</span>
       </div>
     </div>
 
     <section class="panel hidden" id="rankPanel">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="font-size:14px;">🏆 온라인 생존 랭킹</strong>
-        <button class="pill-btn" id="rankCloseBtn" type="button">닫기</button>
+        <strong style="font-size:14px;" data-i18n="rankTitle">🏆 온라인 생존 랭킹</strong>
+        <button class="pill-btn" id="rankCloseBtn" type="button" data-i18n="close">닫기</button>
       </div>
-      <div id="rankList" style="display:flex; flex-direction:column; gap:5px; font-size:12.5px;">불러오는 중...</div>
+      <div id="rankList" style="display:flex; flex-direction:column; gap:5px; font-size:12.5px;" data-i18n="loading">불러오는 중...</div>
     </section>
 
     <div class="scene-card" id="sceneCard">
@@ -515,24 +522,24 @@
     <div class="actions-grid" id="actionsGrid"></div>
 
     <section class="panel hidden" id="endPanel">
-      <strong id="endTitle" style="font-size:15.5px;">생존 기록!</strong>
+      <strong id="endTitle" style="font-size:15.5px;" data-i18n="endTitleDefault">생존 기록!</strong>
       <div id="endDesc" style="font-size:12.5px; color:var(--sub); line-height:1.45;"></div>
       <div style="display:flex; gap:6px;">
-        <input id="nickInput" class="cmd-input" maxlength="16" placeholder="닉네임 (예: 형래)" />
-        <button class="cmd-btn" id="saveScoreBtn" type="button">🏆 랭킹 등록</button>
+        <input id="nickInput" class="cmd-input" maxlength="16" placeholder="닉네임 (예: 형래)" data-i18n-ph="nickPh" />
+        <button class="cmd-btn" id="saveScoreBtn" type="button" data-i18n="saveScore">🏆 랭킹 등록</button>
       </div>
       <div id="rankStatus" style="font-size:12px; color:var(--sub);"></div>
       <div id="endRankList" style="display:flex; flex-direction:column; gap:5px; font-size:12.5px;"></div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-        <button class="act-btn" id="restartBtn" type="button">🔄 이 스테이지 다시</button>
-        <button class="act-btn primary" id="nextStageBtn" type="button">➡️ 다음 스테이지</button>
+        <button class="act-btn" id="restartBtn" type="button" data-i18n="restart">🔄 이 스테이지 다시</button>
+        <button class="act-btn primary" id="nextStageBtn" type="button" data-i18n="next">➡️ 다음 스테이지</button>
       </div>
     </section>
 
     <div class="cmd-row" id="cmdRow">
-      <input class="cmd-input" id="cmdInput" type="text" placeholder="✍️ 명령어 (예: 이동, 조사, 공격, 피클)" />
+      <input class="cmd-input" id="cmdInput" type="text" placeholder="✍️ 명령어 (예: 이동, 조사, 공격, 피클)" data-i18n-ph="cmdPh" />
       <button class="cmd-btn" id="micBtn" type="button">🎙️</button>
-      <button class="cmd-btn" id="sendCmdBtn" type="button">실행</button>
+      <button class="cmd-btn" id="sendCmdBtn" type="button" data-i18n="send">실행</button>
     </div>
   </div>
 
@@ -592,12 +599,12 @@
       box.innerHTML = `
         <div class="crew-card">
           ${badgeSVG(c.art, { k: "cls-" + playerClass })}
-          <div class="crew-t"><div class="crew-k">PLAYER</div><div class="crew-n">${esc(c.name)}</div><div class="crew-d">${esc(c.tag)}</div></div>
+          <div class="crew-t"><div class="crew-k">PLAYER</div><div class="crew-n">${esc(loc(c.name))}</div><div class="crew-d">${esc(loc(c.tag))}</div></div>
         </div>
         <div class="crew-link">＋</div>
         <div class="crew-card${a ? "" : " empty"}">
           ${a ? badgeSVG(a.art, { k: "ally-" + ally.kind }) : '<div class="crew-empty-ico">?</div>'}
-          <div class="crew-t"><div class="crew-k">ALLY</div><div class="crew-n">${a ? esc(a.name) : "미구출"}</div><div class="crew-d">${a ? esc(a.tag) : "동료를 찾아라"}</div></div>
+          <div class="crew-t"><div class="crew-k">ALLY</div><div class="crew-n">${a ? esc(loc(a.name)) : esc(L("crewNotRescued"))}</div><div class="crew-d">${a ? esc(loc(a.tag)) : esc(L("crewFindAlly"))}</div></div>
         </div>`;
     }
     let curStageIdx = 0;
@@ -1136,9 +1143,9 @@ function showCutin(o) {
     <div class="ct-beam"></div>
     ${port}
     <div class="ct-tx">
-      <div class="ct-k">${esc(o.kicker || '')}</div>
-      <div class="ct-t">${esc(o.title || '')}</div>
-      ${o.sub ? `<div class="ct-s">${esc(o.sub)}</div>` : ''}
+      <div class="ct-k">${esc(loc(o.kicker || ''))}</div>
+      <div class="ct-t">${esc(loc(o.title || ''))}</div>
+      ${o.sub ? `<div class="ct-s">${esc(loc(o.sub))}</div>` : ''}
     </div>
     <div class="ct-tag">${esc(o.tag || '★')}</div>
   </div>`;
@@ -1152,15 +1159,436 @@ function showCutin(o) {
     function curStage() { return STAGES[curStageIdx]; }
     function getMaxTurns() { return hardcore ? 10 : 14; }
 
-    function speak(t) {
+    /* =========================================================
+       MULTILINGUAL EXPRESSIVE VOICE ENGINE — 🇰🇷 한국어 / 🇺🇸 English / 🇯🇵 日本語
+       성우 녹음처럼 감정을 실은 TTS · 남/녀 목소리 자동 매칭
+       ========================================================= */
+    const VOICE_LANGS = ["ko", "en", "ja"];
+    const LANG_LABELS = { ko: "🌐 한국어", en: "🌐 English", ja: "🌐 日本語" };
+    const SPEECH_CODES = { ko: "ko-KR", en: "en-US", ja: "ja-JP" };
+    const GENDER_CYCLE = ["auto", "female", "male"];
+    const GENDER_LABELS = {
+      ko: { auto: "🎭 자동", female: "👩 여성", male: "👨 남성" },
+      en: { auto: "🎭 Auto", female: "👩 Female", male: "👨 Male" },
+      ja: { auto: "🎭 自動", female: "👩 女性", male: "👨 男性" }
+    };
+    let uiLang = VOICE_LANGS.includes(localStorage.getItem("tm_lang")) ? localStorage.getItem("tm_lang") : "ko";
+    let voiceGender = GENDER_CYCLE.includes(localStorage.getItem("tm_gender")) ? localStorage.getItem("tm_gender") : "auto";
+    const CHAR_GENDERS = { driver: "male", guard: "male", runner: "female", tech: "male", nurse: "female", elec: "male" };
+
+    const UI = {
+      ko: {
+        rank: "🏆 랭킹", ttsOff: "🔊 읽기", ttsOn: "🔊 읽기 ON",
+        clsDriver: "🚇 기관사 (키)", clsGuard: "🔦 순찰 (손전등)", clsRunner: "🏃 마라톤 (125)",
+        hardOff: "❄️ 하드코어 OFF", hardOn: "❄️ 하드코어 ON",
+        hpLabel: "체력 (HP)", spLabel: "멘탈 (SP)", turns: "남은 턴", score: "총점",
+        rankTitle: "🏆 온라인 생존 랭킹", close: "닫기", loading: "불러오는 중...",
+        nickPh: "닉네임 (예: 형래)", saveScore: "🏆 랭킹 등록",
+        restart: "🔄 이 스테이지 다시", next: "➡️ 다음 스테이지",
+        cmdPh: "✍️ 명령어 (예: 이동, 조사, 공격, 피클)", send: "실행",
+        endTitleDefault: "생존 기록!",
+        locSubDefault: "이상현상을 피해 최종 비상 게이트를 돌파하라",
+        locSubBattle: "⚠️ 교전 중: {0} (내구도 {1}/{2})",
+        locSubAnomaly: "👁️ 이상현상 발생! 정상인지 우회할지 선택하세요",
+        tickerAlert: "⚠️ 긴급 경보 · 막차 출발까지 {0}턴 남음!",
+        tickerNormal: "EXIT 8 SURVIVAL · ST{0} {1} · {2}",
+        companionSuffix: "동행중", soloSuffix: "단독 생존",
+        crewNotRescued: "미구출", crewFindAlly: "동료를 찾아라",
+        nodeStart: "출발", nodeA: "점검로", nodeB: "대피로", nodeGate: "게이트", nodeExit: "탈출",
+        overchargeChip: "🔋 오버차지(+20%)",
+        anomalyNormal: "✅ 정상이다 — 그대로 전진", anomalyDetour: "↩️ 이상현상이다 — 즉시 우회!",
+        actAttack: "⚔️ 돌파 / 해제", actDefend: "🛡️ 방어 & 반격", actFlash: "🔦 손전등 섬광", actFlee: "🏃 긴급 회피",
+        wireRed: "🔴 적색선", wireBlue: "🔵 청색선", wireYellow: "🟡 황색선",
+        wireCut: "⚡ {0} 절단 (-45%)",
+        moveTo: "➡️ {0} 이동", searchBtn: "🔍 주변 정밀 조사", crossBtn: "⚡ 선로 횡단 도박", healBtn: "🍫 비상식량 섭취",
+        noRankYet: "아직 등록된 기록이 없어요!", rankSaved: "✅ 온라인 랭킹 등록 완료!",
+        ttsOnNotice: "음성 읽기를 켰습니다.", langNotice: "언어를 한국어로 바꿨습니다.",
+        genderAutoDemo: "자동 모드. 등장인물의 성별에 맞춰 목소리를 바꿔 읽습니다.",
+        genderFemaleDemo: "여성 목소리로 설정했습니다.",
+        genderMaleDemo: "남성 목소리로 설정했습니다.",
+        ttsUnsupported: "⚠️ 이 앱 내 브라우저에서는 음성 읽기(TTS)가 지원되지 않아요."
+      },
+      en: {
+        rank: "🏆 Rank", ttsOff: "🔊 Read", ttsOn: "🔊 Read ON",
+        clsDriver: "🚇 Driver (Key)", clsGuard: "🔦 Patrol (Flashlight)", clsRunner: "🏃 Marathon (125)",
+        hardOff: "❄️ Hardcore OFF", hardOn: "❄️ Hardcore ON",
+        hpLabel: "HP", spLabel: "Mental (SP)", turns: "Turns Left", score: "Score",
+        rankTitle: "🏆 Online Survival Ranking", close: "Close", loading: "Loading...",
+        nickPh: "Nickname (e.g. Hyeong-rae)", saveScore: "🏆 Submit Score",
+        restart: "🔄 Retry Stage", next: "➡️ Next Stage",
+        cmdPh: "✍️ Command (e.g. move, search, attack, pickle)", send: "Run",
+        endTitleDefault: "Survival Record!",
+        locSubDefault: "Avoid anomalies and breach the final emergency gate",
+        locSubBattle: "⚠️ In combat: {0} (HP {1}/{2})",
+        locSubAnomaly: "👁️ Anomaly detected! Choose whether it's real or to detour",
+        tickerAlert: "⚠️ EMERGENCY · Last train leaves in {0} turns!",
+        tickerNormal: "EXIT 8 SURVIVAL · ST{0} {1} · {2}",
+        companionSuffix: "joined", soloSuffix: "Solo",
+        crewNotRescued: "Not rescued", crewFindAlly: "Find an ally",
+        nodeStart: "Start", nodeA: "Service Path", nodeB: "Escape Route", nodeGate: "Gate", nodeExit: "Exit",
+        overchargeChip: "🔋 Overcharge (+20%)",
+        anomalyNormal: "✅ It's normal — move forward", anomalyDetour: "↩️ It's an anomaly — detour now!",
+        actAttack: "⚔️ Break Through", actDefend: "🛡️ Defend & Counter", actFlash: "🔦 Flashlight Burst", actFlee: "🏃 Emergency Evade",
+        wireRed: "🔴 Red Wire", wireBlue: "🔵 Blue Wire", wireYellow: "🟡 Yellow Wire",
+        wireCut: "⚡ Cut {0} (-45%)",
+        moveTo: "➡️ Move to {0}", searchBtn: "🔍 Search Area", crossBtn: "⚡ Track Crossing Gamble", healBtn: "🍫 Eat Ration",
+        noRankYet: "No records yet!", rankSaved: "✅ Online ranking submitted!",
+        ttsOnNotice: "Voice reading is on.", langNotice: "Language set to English.",
+        genderAutoDemo: "Auto mode. The voice switches to match each character's gender.",
+        genderFemaleDemo: "Female voice selected.",
+        genderMaleDemo: "Male voice selected.",
+        ttsUnsupported: "⚠️ Voice reading (TTS) is not supported in this in-app browser."
+      },
+      ja: {
+        rank: "🏆 ランキング", ttsOff: "🔊 読み上げ", ttsOn: "🔊 読み上げ ON",
+        clsDriver: "🚇 運転士 (鍵)", clsGuard: "🔦 巡回 (懐中電灯)", clsRunner: "🏃 マラソン (125)",
+        hardOff: "❄️ ハードコア OFF", hardOn: "❄️ ハードコア ON",
+        hpLabel: "体力 (HP)", spLabel: "メンタル (SP)", turns: "残りターン", score: "合計点",
+        rankTitle: "🏆 オンライン生存ランキング", close: "閉じる", loading: "読み込み中...",
+        nickPh: "ニックネーム (例: ヒョンレ)", saveScore: "🏆 ランキング登録",
+        restart: "🔄 このステージをやり直す", next: "➡️ 次のステージ",
+        cmdPh: "✍️ コマンド (例: 移動、調査、攻撃、ピクル)", send: "実行",
+        endTitleDefault: "生存記録！",
+        locSubDefault: "異常現象を避け、最終非常ゲートを突破せよ",
+        locSubBattle: "⚠️ 交戦中: {0} (耐久度 {1}/{2})",
+        locSubAnomaly: "👁️ 異常現象発生！正常か迂回するか選んでください",
+        tickerAlert: "⚠️ 緊急警報 · 終電出発まであと{0}ターン！",
+        tickerNormal: "EXIT 8 SURVIVAL · ST{0} {1} · {2}",
+        companionSuffix: "同行中", soloSuffix: "単独生存",
+        crewNotRescued: "未救出", crewFindAlly: "仲間を探せ",
+        nodeStart: "出発", nodeA: "点検路", nodeB: "避難路", nodeGate: "ゲート", nodeExit: "脱出",
+        overchargeChip: "🔋 オーバーチャージ(+20%)",
+        anomalyNormal: "✅ 正常だ — そのまま前進", anomalyDetour: "↩️ 異常現象だ — 即時迂回！",
+        actAttack: "⚔️ 突破 / 解除", actDefend: "🛡️ 防御＆反撃", actFlash: "🔦 懐中電灯フラッシュ", actFlee: "🏃 緊急回避",
+        wireRed: "🔴 赤線", wireBlue: "🔵 青線", wireYellow: "🟡 黄線",
+        wireCut: "⚡ {0} 切断 (-45%)",
+        moveTo: "➡️ {0}へ移動", searchBtn: "🔍 周囲を精密調査", crossBtn: "⚡ 線路横断の賭け", healBtn: "🍫 非常食を摂取",
+        noRankYet: "まだ登録された記録がありません！", rankSaved: "✅ オンラインランキングに登録完了！",
+        ttsOnNotice: "読み上げをオンにしました。", langNotice: "言語を日本語に切り替えました。",
+        genderAutoDemo: "自動モード。登場人物の性別に合わせて声を切り替えます。",
+        genderFemaleDemo: "女性の声に設定しました。",
+        genderMaleDemo: "男性の声に設定しました。",
+        ttsUnsupported: "⚠️ このアプリ内ブラウザでは読み上げ(TTS)に対応していません。"
+      }
+    };
+    function L(key, ...args) {
+      let s = (UI[uiLang] && UI[uiLang][key]) || (UI.ko && UI.ko[key]) || key;
+      args.forEach((a, i) => { s = s.split("{" + i + "}").join(String(a)); });
+      return s;
+    }
+
+    /* ---------- 주요 음성 대사 · 컷인 · 시스템 멘트 번역 사전 ---------- */
+    const TR = {
+      "⚡ 정전 발생!": { en: "⚡ BLACKOUT!", ja: "⚡ 停電発生！" },
+      "정전 발생!": { en: "BLACKOUT!", ja: "停電発生！" },
+      "EMERGENCY · BLACKOUT": { en: "EMERGENCY · BLACKOUT", ja: "EMERGENCY · 停電" },
+      "ANOMALY · 판별 성공": { en: "ANOMALY · Identified", ja: "ANOMALY · 見破り成功" },
+      "이상현상 정확히 간파": { en: "Anomaly Spotted", ja: "異常現象を正確に見抜いた" },
+      "정상/이상을 가려내고 손실 없이 통과 · +220점": { en: "Told real from fake and passed unharmed · +220 pts", ja: "正常と異常を見分け、損失なく突破 · +220点" },
+      "ANOMALY · 판별 실패": { en: "ANOMALY · Misjudged", ja: "ANOMALY · 判別失敗" },
+      "함정에 휘말렸다": { en: "Caught in the Trap", ja: "罠にハマった" },
+      "체력 -18 · 멘탈 -12": { en: "HP -18 · Mental -12", ja: "体力 -18 · メンタル -12" },
+      "ESCAPED · 탈출 성공": { en: "ESCAPED · Escape Success", ja: "ESCAPED · 脱出成功" },
+      "TRUE ENDING · 전설의 10호선": { en: "TRUE ENDING · Legendary Line 10", ja: "TRUE ENDING · 伝説の10号線" },
+      "종착역 제로 돌파": { en: "Breached Terminus Zero", ja: "終着駅ゼロ突破" },
+      "대피 열차 탑승": { en: "Boarded the Evacuation Train", ja: "避難列車に乗車" },
+      "SIGNAL LOST · 타임오버": { en: "SIGNAL LOST · Time Over", ja: "SIGNAL LOST · タイムオーバー" },
+      "SIGNAL LOST · 고립": { en: "SIGNAL LOST · Isolated", ja: "SIGNAL LOST · 孤立" },
+      "막차가 떠났다": { en: "The Last Train Left", ja: "終電が行ってしまった" },
+      "어둠 속 고립": { en: "Isolated in the Dark", ja: "闇の中に孤立" },
+      "WIRE CUT · 전선 절단": { en: "WIRE CUT · Wire Cut", ja: "WIRE CUT · 電線切断" },
+      "⚡ 전선 절단 성공": { en: "⚡ Wire Cut Success", ja: "⚡ 電線切断成功" },
+      "WIRE CUT · 오작동": { en: "WIRE CUT · Malfunction", ja: "WIRE CUT · 誤作動" },
+      "쇼트 발생": { en: "Short Circuit!", ja: "ショート発生" },
+      "EXIT 8 · ANOMALY DETECTED": { en: "EXIT 8 · ANOMALY DETECTED", ja: "EXIT 8 · 異常現象検知" },
+      "👁️ 8번 출구 이상현상": { en: "👁️ Exit 8 Anomaly", ja: "👁️ 8番出口の異常現象" },
+      "RESCUE · 동료 구출": { en: "RESCUE · Ally Rescued", ja: "RESCUE · 仲間救出" },
+      "폭설 하드코어 속에서 KTX 대피 열차에 탑승했습니다!": { en: "Boarded the KTX evacuation train through the snowstorm hardcore run!", ja: "大雪ハードコアの中、KTX避難列車に乗車した！" },
+      "제한 턴이 초과되어 마지막 대피 열차가 떠나버렸습니다...": { en: "Turns ran out and the last evacuation train left without you...", ja: "制限ターンを超過し、最後の避難列車が行ってしまった…" },
+      "체력 또는 멘탈이 소진되었습니다...": { en: "HP or mental strength was completely drained...", ja: "体力またはメンタルが尽きてしまった…" },
+      "🥚 이미 발견한 이스터에그입니다!": { en: "🥚 This easter egg is already found!", ja: "🥚 すでに発見済みのイースターエッグです！" },
+      "👁️ [판별 성공! +220점] 침착하게 통과하며 멘탈 +15 회복!": { en: "👁️ [Identified! +220 pts] Passed calmly and recovered Mental +15!", ja: "👁️ [見破り成功！ +220点] 落ち着いて突破しメンタル+15回復！" },
+      "💥 [판별 실패!] 이상현상의 함정에 휘말렸다! (체력 -18, 멘탈 -12)": { en: "💥 [Misjudged!] Fell into the anomaly's trap! (HP -18, Mental -12)", ja: "💥 [判別失敗！] 異常現象の罠にハマった！(体力 -18、メンタル -12)" },
+      "⚡ 정확한 전선 절단! 게이트 잠금 45% 해제! (+220점)": { en: "⚡ Precise wire cut! Gate lock 45% released! (+220 pts)", ja: "⚡ 正確な電線切断！ゲートロック45%解除！(+220点)" },
+      "🏃 무사히 회피했다!": { en: "🏃 Evaded safely!", ja: "🏃 無事に回避した！" },
+      "보스 게이트 앞에서는 물러설 수 없다!": { en: "You cannot retreat before the boss gate!", ja: "ボスゲートの前からは退けない！" },
+      "⚡ 선로 횡단 대성공! 게이트 앞 도달 (+240점)!": { en: "⚡ Track crossing succeeded! Reached the gate (+240 pts)!", ja: "⚡ 線路横断大成功！ゲート前へ到達 (+240点)！" },
+      "💥 미끄러져 감전! 체력 -18!": { en: "💥 Slipped and got shocked! HP -18!", ja: "💥 滑って感電！体力 -18！" },
+      "🔍 안전 확인! 멘탈 +12 (+60점).": { en: "🔍 Safety check! Mental +12 (+60 pts).", ja: "🔍 安全確認！メンタル+12 (+60点)。" },
+      "🍫 비상식량 섭취! HP+35, SP+20!": { en: "🍫 Ate emergency ration! HP+35, SP+20!", ja: "🍫 非常食を摂取！HP+35、SP+20！" },
+      "비상식량이 없어요!": { en: "No emergency ration left!", ja: "非常食がありません！" },
+      "음성 명령은 크롬·사파리 등 외부 웹 브라우저에서 지원돼요!": { en: "Voice commands work in external browsers like Chrome and Safari!", ja: "音声コマンドはChromeやSafariなど外部ブラウザで利用できます！" },
+      "기관사": { en: "Driver", ja: "運転士" },
+      "마스터키 보유": { en: "Master Key", ja: "マスターキー所持" },
+      "순찰": { en: "Patrol", ja: "巡回" },
+      "손전등 보유": { en: "Flashlight", ja: "懐中電灯所持" },
+      "마라토너": { en: "Marathoner", ja: "マラソナー" },
+      "체력 125": { en: "HP 125", ja: "体力125" },
+      "정비공": { en: "Mechanic", ja: "整備士" },
+      "게이트 해제 +12%": { en: "Gate unlock +12%", ja: "ゲート解除 +12%" },
+      "간호사": { en: "Nurse", ja: "看護師" },
+      "매턴 HP +4": { en: "HP +4 per turn", ja: "毎ターンHP +4" },
+      "전기기사": { en: "Electrician", ja: "電気技師" },
+      "감전 피해 -50%": { en: "Shock damage -50%", ja: "感電ダメージ -50%" },
+      "비상식량": { en: "Emergency Ration", ja: "非常食" },
+      "절연장갑": { en: "Insulated Gloves", ja: "絶縁手袋" },
+      "충격탄": { en: "Stun Round", ja: "衝撃弾" },
+      "비상배터리": { en: "Emergency Battery", ja: "非常バッテリー" },
+      "손전등": { en: "Flashlight", ja: "懐中電灯" },
+      "마스터키": { en: "Master Key", ja: "マスターキー" },
+      "자정 구로행 막차가 정전으로 멈췄다! 객실 끝 비상문을 열어 탈출하라.": { en: "The midnight Guro-bound last train stopped in a blackout! Open the emergency door at the end of the car and escape.", ja: "深夜0時の九老行き終電が停電で止まった！車両の端の非常ドアを開けて脱出せよ。" },
+      "지하 터널에 빗물이 차오른다! 이상현상과 누전을 피해 배수 셔터를 돌파하라.": { en: "Rainwater is rising in the underground tunnel! Avoid anomalies and short circuits, and break through the drainage shutter.", ja: "地下トンネルに雨水が迫る！異常現象と漏電を避け、排水シャッターを突破せよ。" },
+      "시부야 터널 중앙, 정전과 함께 비상 차단기가 작동했다!": { en: "In the middle of the Shibuya tunnel, the emergency breaker tripped with the blackout!", ja: "渋谷トンネル中央、停電とともに非常遮断器が作動した！" },
+      "맨해튼 지하 급행 선로, 폭주한 보안 시스템을 뚫고 격벽을 열어라.": { en: "On the Manhattan underground express track, break through the runaway security system and open the bulkhead.", ja: "マンハッタン地下急行線、暴走したセキュリティシステムを突破し隔壁を開け。" },
+      "폭설로 빙결된 선로! 체온이 떨어지기 전에 연결문을 개방하라.": { en: "The tracks are frozen by heavy snow! Open the connecting door before your body temperature drops.", ja: "大雪で氷結した線路！体温が下がる前に連結扉を開放せよ。" },
+      "역 내 모든 셔터가 내려앉았다! 역장실 비상 셔터 코드를 해독하라.": { en: "Every shutter in the station came down! Decode the emergency shutter code in the stationmaster's office.", ja: "駅内のすべてのシャッターが降りた！駅長室の非常シャッターコードを解読せよ。" },
+      "자욱한 연기가 통로를 채운다. 환기 제어 게이트까지 돌파하라!": { en: "Thick smoke fills the passage. Break through to the ventilation control gate!", ja: "煙が通路を満たす。換気制御ゲートまで突破せよ！" },
+      "눈보라가 몰아치는 42번가역, 중앙 배전반 전력을 복구해야 산다.": { en: "At blizzard-hit 42nd Street Station, you must restore the main switchboard power to survive.", ja: "吹雪の42丁目駅、中央配電盤の電力を復旧しなければ生き残れない。" },
+      "지하 3층 중앙 통제실! 최후의 방어선을 뚫고 종착역으로 향하라.": { en: "Underground B3 central control room! Break the final defense line and head for the terminus.", ja: "地下3階の中央管制室！最後の防御線を突破し終着駅へ向かえ。" },
+      "드디어 마지막 관문! 최종 셔터를 열고 새벽 대피 KTX 열차에 탑승하라!": { en: "Finally, the last gate! Open the final shutter and board the dawn evacuation KTX!", ja: "ついに最後の関門！最終シャッターを開け、夜明けの避難KTX列車に乗車せよ！" }
+    };
+
+    const TR_RULES = [
+      { re: /^(.+) 구출$/, en: "$1 Rescued", ja: "$1を救出" },
+      { re: /^(.+) · \+200점$/, en: "$1 · +200 pts", ja: "$1 · +200点" },
+      { re: /^(.+) · 총점 (\d+)점$/, en: "$1 · Total $2 pts", ja: "$1 · 合計 $2点" },
+      { re: /^👑 \[TRUE ENDING · 전설의 10호선 마스터\] \((\d+)점\)$/, en: "👑 [TRUE ENDING · Legendary Line 10 Master] ($1 pts)", ja: "👑 [TRUE ENDING · 伝説の10号線マスター] ($1点)" },
+      { re: /^⚡ \[엔딩 C · 기적의 빈사 생환\] \((\d+)점\)$/, en: "⚡ [Ending C · Miraculous Narrow Escape] ($1 pts)", ja: "⚡ [エンディングC · 奇跡の瀕死生還] ($1点)" },
+      { re: /^체력 (\d+)의 아슬아슬한 상태로 마지막 셔터를 뚫었습니다!$/, en: "Broke through the final shutter with a razor-thin $1 HP left!", ja: "体力$1の際どい状態で最後のシャッターを突破した！" },
+      { re: /^🏆 \[엔딩 A · 완벽한 영웅 생환\] \((\d+)점\)$/, en: "🏆 [Ending A · Flawless Hero Escape] ($1 pts)", ja: "🏆 [エンディングA · 完璧な英雄生還] ($1点)" },
+      { re: /^(.+)과\(와\) 함께 상처 없이 완벽히 돌파했습니다!$/, en: "Broke through flawlessly, unharmed, together with $1!", ja: "$1と共に傷一つなく完璧に突破した！" },
+      { re: /^🚄 \[엔딩 B · 막차 게이트 돌파\] \((\d+)점\)$/, en: "🚄 [Ending B · Last Train Gate Breached] ($1 pts)", ja: "🚄 [エンディングB · 終電ゲート突破] ($1点)" },
+      { re: /^ST(\d+) \((.+)\) 돌파 성공!$/, en: "ST$1 ($2) breached successfully!", ja: "ST$1 ($2) 突破成功！" },
+      { re: /^⏱️ \[엔딩 E · 막차 출발 타임오버\] \((\d+)점\)$/, en: "⏱️ [Ending E · Last Train Departure Timeover] ($1 pts)", ja: "⏱️ [エンディングE · 終電出発タイムオーバー] ($1点)" },
+      { re: /^💀 \[엔딩 D · 어둠 속 고립\] \((\d+)점\)$/, en: "💀 [Ending D · Isolated in the Dark] ($1 pts)", ja: "💀 [エンディングD · 闇の中の孤立] ($1点)" },
+      { re: /^👁️ \[판별 성공! \+220점\] 정확히 간파하고 \[(.+)\]까지 챙겼다!$/, en: "👁️ [Identified! +220 pts] Spotted it and grabbed [$1] too!", ja: "👁️ [見破り成功！ +220点] 正確に見抜き[$1]も手に入れた！" },
+      { re: /^🥚 \[이스터에그 발견! \+(\d+)점\] (.+)$/, en: "🥚 [Easter Egg Found! +$1 pts] $2", ja: "🥚 [イースターエッグ発見！ +$1点] $2" },
+      { re: /^💥 오작동 쇼트! 감전으로 체력 -(\d+)!$/, en: "💥 Malfunction short! Shocked for HP -$1!", ja: "💥 誤作動ショート！感電で体力 -$1！" },
+      { re: /^⚠️ \[최종 게이트\] "(.+)"이\(가\) 굳게 잠겨 있다!$/, en: "⚠️ [Final Gate] \"$1\" is firmly locked!", ja: "⚠️ [最終ゲート] 「$1」が固く閉ざされている！" },
+      { re: /^➡️ (.+) 도착!$/, en: "➡️ Arrived at $1!", ja: "➡️ $1に到着！" },
+      { re: /^🚨 \[비상 게이트\] (.+) 해제에 돌입한다!$/, en: "🚨 [Emergency Gate] Starting to unlock $1!", ja: "🚨 [非常ゲート] $1の解除に着手する！" },
+      { re: /^👁️ \[8번 출구 이상현상\] (.+)$/, en: "👁️ [Exit 8 Anomaly] $1", ja: "👁️ [8番出口の異常現象] $1" },
+      { re: /^🤝 고립된 (.+)을\(를\) 구출해 동행한다! \(\+200점\)$/, en: "🤝 Rescued isolated $1 to join you! (+200 pts)", ja: "🤝 孤立した$1を救出し同行する！(+200点)" },
+      { re: /^⚠️ \[경고\] (.+)이\(가\) 앞길을 막았다!$/, en: "⚠️ [Warning] $1 blocks the way!", ja: "⚠️ [警告] $1が行く手を阻んだ！" },
+      { re: /^⚔️ (.+)에 (\d+) 타격! \(남은 내구도 (\d+)\)$/, en: "⚔️ Hit $1 for $2! (Durability left $3)", ja: "⚔️ $1に$2ダメージ！(残り耐久度 $3)" },
+      { re: /^💢 반격! 체력 -(\d+)$/, en: "💢 Counterattack! HP -$1", ja: "💢 反撃！体力 -$1" },
+      { re: /^🛡️ 방어 후 반격\((\d+) 피해\)! 피해 -(\d+)$/, en: "🛡️ Blocked and countered ($1 dmg)! Incoming damage -$2", ja: "🛡️ 防御後に反撃($1ダメージ)！被ダメージ -$2" },
+      { re: /^🔦 손전등 섬광! 피해 없이 (\d+) 돌파!$/, en: "🔦 Flashlight burst! Broke through for $1 with no damage!", ja: "🔦 懐中電灯フラッシュ！ノーダメージで$1突破！" },
+      { re: /^🎒 \[(.+)\] 획득! \(\+120점\)$/, en: "🎒 Acquired [$1]! (+120 pts)", ja: "🎒 [$1]を入手！(+120点)" },
+      { re: /^"(.+)" — '이동', '조사', '공격', '방어', '회복'으로 입력해 주세요!$/, en: "\"$1\" — try 'move', 'search', 'attack', 'defend', or 'heal'!", ja: "「$1」 — 「移動」「調査」「攻撃」「防御」「回復」と入力してください！" }
+    ];
+
+    function trExact(s, lang) {
+      if (TR[s] && TR[s][lang]) return TR[s][lang];
+      const m = s.match(/^([^0-9A-Za-z가-힣ぁ-んァ-ヶ一-龥]+)(.+)$/);
+      if (m && TR[m[2]] && TR[m[2]][lang]) return m[1] + TR[m[2]][lang];
+      return null;
+    }
+    function applyRuleTpl(tpl, m) {
+      return tpl.replace(/\$(\d)/g, (_, d) => (m[+d] != null ? m[+d] : ""));
+    }
+    function translateLine(raw, lang) {
+      const s = String(raw == null ? "" : raw);
+      if (lang === "ko" || !s.trim()) return s;
+      const ex = trExact(s, lang);
+      if (ex != null) return ex;
+      for (let i = 0; i < TR_RULES.length; i++) {
+        const m = s.match(TR_RULES[i].re);
+        if (m) return applyRuleTpl(TR_RULES[i][lang], m);
+      }
+      const br = s.match(/^\[([^\]]+)\]\s*(.+)$/);
+      if (br) {
+        const inner = translateLine(br[2], lang);
+        if (inner !== br[2]) return "[" + br[1] + "] " + inner;
+      }
+      return s;
+    }
+    function loc(text) { return translateLine(text, uiLang); }
+
+    /* ---------- 발음 정리: 이모지 · 기호 · 괄호를 제거해 또박또박 읽게 ---------- */
+    function cleanForSpeech(text) {
+      return String(text == null ? "" : text)
+        .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, " ")
+        .replace(/\s*[·•]\s*/g, ", ")
+        .replace(/[\[\]{}]/g, " ")
+        .replace(/["“”「」『』<>]/g, " ")
+        .replace(/[★✓]/g, " ")
+        .replace(/\s+/g, " ")
+        .replace(/\s+([,.!?。！？])/g, "$1")
+        .trim();
+    }
+
+    /* ---------- 감정별 성우 연기 프로소디 ---------- */
+    const MOOD_PROSODY = {
+      calm:      { rate: 1.05, pitch: 1.00, pause: 110 },
+      good:      { rate: 1.00, pitch: 0.95, pause: 140 },
+      clue:      { rate: 1.00, pitch: 0.95, pause: 160 },
+      tense:     { rate: 1.18, pitch: 1.15, pause: 260 },
+      bad:       { rate: 1.18, pitch: 1.15, pause: 260 },
+      objection: { rate: 1.12, pitch: 1.24, pause: 190 },
+      ending:    { rate: 0.92, pitch: 1.00, pause: 320 }
+    };
+    const GENDER_PITCH = { female: 1.12, male: 0.84 };
+    function kindToMood(kind, text) {
+      if (/이의 있음|OBJECTION|異議あり/.test(text || "")) return "objection";
+      if (kind === "bad" || kind === "anomaly") return "tense";
+      if (kind === "clue") return "clue";
+      if (kind === "good" || kind === "egg") return "good";
+      return "calm";
+    }
+
+    /* ---------- 자연스러운 성별/언어 목소리 선택 ---------- */
+    const VOICE_HINTS = {
+      ko: {
+        female: ["yuna", "유나", "sunhi", "선희", "선히", "heami", "혜미", "sora", "소라", "jimin", "지민", "minji", "민지", "female", "여성"],
+        male: ["jinho", "진호", "minho", "민호", "injoon", "인준", "gyeong", "경훈", "hyunsu", "현수", "male", "남성"]
+      },
+      en: {
+        female: ["samantha", "victoria", "karen", "moira", "tessa", "fiona", "susan", "zoe", "ava", "allison", "aria", "jenny", "michelle", "sonia", "libby", "emma", "nicky", "serena", "kate", "stephanie", "female"],
+        male: ["daniel", "alex", "fred", "tom", "aaron", "arthur", "gordon", "david", "mark", "james", "guy", "ryan", "brian", "christopher", "eric", "roger", "steffan", "oliver", "male"]
+      },
+      ja: {
+        female: ["kyoko", "きょうこ", "o-ren", "nanami", "haruka", "ayumi", "sayaka", "mizuki", "emi", "yumi", "female", "女性"],
+        male: ["otoya", "おとや", "hattori", "keita", "takumi", "ichiro", "naoki", "male", "男性"]
+      }
+    };
+    let _voiceCache = [];
+    function refreshVoices() {
+      try { if ("speechSynthesis" in window) _voiceCache = window.speechSynthesis.getVoices() || []; } catch (_) { _voiceCache = []; }
+    }
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      try { window.speechSynthesis.addEventListener("voiceschanged", refreshVoices); } catch (_) { try { window.speechSynthesis.onvoiceschanged = refreshVoices; } catch (_) {} }
+    }
+    function voiceScore(v, langKey, gender) {
+      const n = String(v.name || "").toLowerCase();
+      const h = VOICE_HINTS[langKey] || { female: [], male: [] };
+      let s = 0;
+      const isF = h.female.some((x) => n.includes(x));
+      const isM = h.male.some((x) => n.includes(x));
+      if (isF) s += gender === "female" ? 50 : gender === "male" ? -35 : 8;
+      if (isM) s += gender === "male" ? 50 : gender === "female" ? -35 : 8;
+      if (/siri/.test(n)) s += 14;
+      if (/enhanced|premium|natural|neural/.test(n)) s += 12;
+      if (/google/.test(n)) s += 7;
+      if (/compact|espeak|robot/.test(n)) s -= 8;
+      if (v.localService) s += 2;
+      if (v.default) s += 1;
+      return s;
+    }
+    function pickVoice(langKey, gender) {
+      if (!_voiceCache.length) refreshVoices();
+      const code = (SPEECH_CODES[langKey] || "ko-KR").toLowerCase();
+      let cands = _voiceCache.filter((v) => {
+        const vl = String(v.lang || "").toLowerCase().replace("_", "-");
+        return vl === code || vl.startsWith(langKey + "-") || vl === langKey;
+      });
+      if (!cands.length) cands = _voiceCache.filter((v) => /korean|한국|japanese|日本語|english/i.test(v.name || "") && String(v.lang || "").toLowerCase().startsWith(langKey));
+      if (!cands.length) return null;
+      return cands.slice().sort((a, b) => voiceScore(b, langKey, gender) - voiceScore(a, langKey, gender))[0];
+    }
+    function detectSpeakerGender(text) {
+      const t = String(text || "");
+      try {
+        if (typeof ALLY_ART !== "undefined" && ally && ALLY_ART[ally.kind] && t.includes(ALLY_ART[ally.kind].name)) return CHAR_GENDERS[ally.kind] || "male";
+        if (typeof CLASS_ART !== "undefined" && CLASS_ART[playerClass] && t.includes(CLASS_ART[playerClass].name)) return CHAR_GENDERS[playerClass] || "male";
+      } catch (_) {}
+      if (/(여성|숙녀|아가씨|누나|언니|할머니|소녀|간호사|미나|리사|유나|사라|엄마)/.test(t)) return "female";
+      if (/(남성|아저씨|할아버지|소년|아빠)/.test(t)) return "male";
+      return "male";
+    }
+    function chooseSpeechLang(clean) {
+      if (uiLang === "ko") return "ko";
+      const hangul = (clean.match(/[\uAC00-\uD7A3]/g) || []).length;
+      const kana = (clean.match(/[\u3040-\u30FF]/g) || []).length;
+      const latin = (clean.match(/[A-Za-z]/g) || []).length;
+      const total = hangul + kana + latin;
+      if (uiLang === "en" && hangul > 0 && hangul >= total * 0.45 && kana === 0) return "ko";
+      if (uiLang === "ja" && hangul > 0 && kana === 0 && latin === 0) return "ko";
+      return uiLang;
+    }
+    function splitDramatic(text, mood) {
+      const t = String(text || "").trim();
+      if (!t) return [];
+      const dramatic = (mood === "tense" || mood === "bad" || mood === "objection" || mood === "ending");
+      if (!dramatic && t.length <= 120) return [t];
+      const normalized = t
+        .replace(/\.{3,}|…+/g, "…§")
+        .replace(/([.!?。！？])\s*/g, "$1§");
+      const parts = normalized.split("§").map((x) => x.trim()).filter(Boolean);
+      return parts.length ? parts : [t];
+    }
+
+    let _speakSeq = 0;
+    let _speakSessions = [];
+    function speak(text, mood = "calm", opts = {}) {
       if (!tts) return;
       try {
         if (!("speechSynthesis" in window)) return;
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(t);
-        u.lang = "ko-KR"; u.rate = 1.08;
-        window.speechSynthesis.speak(u);
+        const localized = opts.noLoc ? String(text == null ? "" : text) : loc(text);
+        const clean = cleanForSpeech(localized);
+        if (!clean) return;
+        const m = MOOD_PROSODY[mood] || MOOD_PROSODY.calm;
+        const speechLang = opts.langKey || chooseSpeechLang(clean);
+        const gender = (voiceGender === "auto") ? (opts.gender || detectSpeakerGender(text)) : voiceGender;
+        const pitch = Math.max(0.1, Math.min(2, m.pitch * (GENDER_PITCH[gender] || 1)));
+        const voice = pickVoice(speechLang, gender);
+        const chunks = splitDramatic(clean, mood);
+        const seq = ++_speakSeq;
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+        _speakSessions = [];
+        let i = 0;
+        const next = () => {
+          if (seq !== _speakSeq || i >= chunks.length) return;
+          const part = chunks[i++];
+          const u = new SpeechSynthesisUtterance(part);
+          u.lang = SPEECH_CODES[speechLang];
+          if (voice) u.voice = voice;
+          u.rate = m.rate;
+          u.pitch = pitch;
+          u.volume = 1;
+          _speakSessions.push(u);
+          u.onend = () => { if (seq === _speakSeq && i < chunks.length) setTimeout(next, m.pause); };
+          u.onerror = () => { if (seq === _speakSeq && i < chunks.length) setTimeout(next, 80); };
+          try { window.speechSynthesis.speak(u); } catch (_) {}
+        };
+        setTimeout(next, 40);
       } catch (_) {}
+    }
+
+    function updateVoiceButtons() {
+      const lb = document.getElementById("langBtn");
+      if (lb) lb.textContent = LANG_LABELS[uiLang];
+      const gb = document.getElementById("genderBtn");
+      if (gb) gb.textContent = GENDER_LABELS[uiLang][voiceGender];
+      const tb = document.getElementById("ttsBtn");
+      if (tb) tb.textContent = tts ? L("ttsOn") : L("ttsOff");
+      const hb = document.getElementById("hardBtn");
+      if (hb) hb.textContent = hardcore ? L("hardOn") : L("hardOff");
+    }
+    function applyUiLang() {
+      const dict = UI[uiLang] || UI.ko;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k] != null) el.textContent = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+        const k = el.getAttribute("data-i18n-ph");
+        if (dict[k] != null) el.setAttribute("placeholder", dict[k]);
+      });
+      updateVoiceButtons();
+      if (typeof refreshDynamicLabels === "function") refreshDynamicLabels();
+    }
+    function setUiLang(next) {
+      if (!VOICE_LANGS.includes(next)) next = "ko";
+      uiLang = next;
+      localStorage.setItem("tm_lang", uiLang);
+      document.documentElement.lang = uiLang;
+      applyUiLang();
+      if (tts) speak(L("langNotice"), "good", { noLoc: true });
+    }
+    function refreshDynamicLabels() {
+      try { if (typeof render === "function" && document.getElementById("crewBar") && document.getElementById("crewBar").children.length) render(); } catch (_) {}
     }
 
     function playSfx(kind) {
@@ -1178,11 +1606,11 @@ function showCutin(o) {
       } catch (_) {}
     }
 
-    function addLog(text, kind = "sys") {
+    function addLog(text, kind = "sys", moodHint) {
       const box = document.getElementById("logBox");
       const div = document.createElement("div");
       div.className = `log-entry ${kind}`;
-      div.textContent = text;
+      div.textContent = loc(text);
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
       if (kind === "bad") {
@@ -1193,7 +1621,7 @@ function showCutin(o) {
         if (sc) { sc.classList.remove("flash-arc"); void sc.offsetWidth; sc.classList.add("flash-arc"); }
         playSfx("good");
       } else if (kind === "egg") playSfx("egg");
-      if (kind !== "cmd") speak(text);
+      if (kind !== "cmd") speak(text, moodHint || kindToMood(kind, text));
     }
 
     function renderStageStrip() {
@@ -1221,10 +1649,10 @@ function showCutin(o) {
       document.getElementById("turnVal").textContent = leftTurns;
       document.getElementById("scoreVal").textContent = score;
       document.getElementById("locName").textContent = `ST${S.id} · ${S.title}`;
-      document.getElementById("locSub").textContent = battle ? `⚠️ 교전 중: ${battle.name} (내구도 ${battle.hp}/${battle.maxHp})` : pendingAnomaly ? "👁️ 이상현상 발생! 정상인지 우회할지 선택하세요" : "이상현상을 피해 최종 비상 게이트를 돌파하라";
+      document.getElementById("locSub").textContent = battle ? L("locSubBattle", battle.name, battle.hp, battle.maxHp) : pendingAnomaly ? L("locSubAnomaly") : L("locSubDefault");
       document.getElementById("tickerText").textContent = leftTurns <= 3
-        ? `⚠️ 긴급 경보 · 막차 출발까지 ${leftTurns}턴 남음!`
-        : `EXIT 8 SURVIVAL · ST${S.id} ${NODES[loc].name} · ${ally ? ally.name.split(" ")[0] + " 동행중" : "단독 생존"}`;
+        ? L("tickerAlert", leftTurns)
+        : L("tickerNormal", S.id, loc(NODES[loc].name), ally ? loc(ally.name.split(" ")[0]) + " " + L("companionSuffix") : L("soloSuffix"));
       document.getElementById("eggBadge").textContent = `🥚 ${eggsFound.size}/4`;
 
       const scName = escapedWin ? "escape" : battle ? "corridor" : (S.id <= 5 ? "train" : "closed");
@@ -1237,17 +1665,17 @@ function showCutin(o) {
       const lamps = document.getElementById("routeLamps");
       const midActive = loc === "midA" || loc === "midB";
       lamps.innerHTML = `
-        <div class="lamp ${loc === "start" ? "on" : ""}">1. 출발</div>
-        <div class="lamp ${midActive ? "on" : ""}">2. ${loc === "midB" ? "대피로" : "점검로"}</div>
-        <div class="lamp ${loc === "gate" ? "on" : ""}">3. 게이트</div>
-        <div class="lamp ${loc === "exit" ? "on" : ""}">4. 탈출</div>
+        <div class="lamp ${loc === "start" ? "on" : ""}">1. ${esc(L("nodeStart"))}</div>
+        <div class="lamp ${midActive ? "on" : ""}">2. ${esc(L(loc === "midB" ? "nodeB" : "nodeA"))}</div>
+        <div class="lamp ${loc === "gate" ? "on" : ""}">3. ${esc(L("nodeGate"))}</div>
+        <div class="lamp ${loc === "exit" ? "on" : ""}">4. ${esc(L("nodeExit"))}</div>
       `;
 
       const invBar = document.getElementById("invBar");
       invBar.innerHTML =
-        (overcharge ? `<span class="inv-chip" style="border-color:#f59e0b; color:#fde68a;">🔋 오버차지(+20%)</span>` : "") +
-        (ally ? `<span class="inv-chip" style="border-color:#22c55e; color:#86efac;">🤝 ${ally.name}</span>` : "") +
-        inv.map((it) => `<span class="inv-chip">🎒 ${it}</span>`).join("");
+        (overcharge ? `<span class="inv-chip" style="border-color:#f59e0b; color:#fde68a;">${esc(L("overchargeChip"))}</span>` : "") +
+        (ally ? `<span class="inv-chip" style="border-color:#22c55e; color:#86efac;">🤝 ${esc(ALLY_ART[ally.kind] ? loc(ALLY_ART[ally.kind].name) : ally.name)}</span>` : "") +
+        inv.map((it) => `<span class="inv-chip">🎒 ${esc(loc(it))}</span>`).join("");
 
       const grid = document.getElementById("actionsGrid");
       grid.innerHTML = "";
@@ -1266,11 +1694,11 @@ function showCutin(o) {
       if (pendingAnomaly) {
         const goBtn = document.createElement("button");
         goBtn.className = "act-btn primary";
-        goBtn.textContent = "✅ 정상이다 — 그대로 전진";
+        goBtn.textContent = L("anomalyNormal");
         goBtn.onclick = () => resolveAnomaly(false);
         const turnBtn = document.createElement("button");
         turnBtn.className = "act-btn danger";
-        turnBtn.textContent = "↩️ 이상현상이다 — 즉시 우회!";
+        turnBtn.textContent = L("anomalyDetour");
         turnBtn.onclick = () => resolveAnomaly(true);
         grid.appendChild(goBtn);
         grid.appendChild(turnBtn);
@@ -1279,22 +1707,22 @@ function showCutin(o) {
 
       if (battle) {
         [
-          { label: "⚔️ 돌파 / 해제", cmd: "공격", cls: "danger" },
-          { label: "🛡️ 방어 & 반격", cmd: "방어", cls: "primary" },
-          { label: "🔦 손전등 섬광", cmd: "섬광", cls: "" },
-          { label: "🏃 긴급 회피", cmd: "도망", cls: "" }
+          { labelKey: "actAttack", cmd: "공격", cls: "danger" },
+          { labelKey: "actDefend", cmd: "방어", cls: "primary" },
+          { labelKey: "actFlash", cmd: "섬광", cls: "" },
+          { labelKey: "actFlee", cmd: "도망", cls: "" }
         ].forEach((a) => {
           const b = document.createElement("button");
           b.className = `act-btn ${a.cls}`;
-          b.textContent = a.label;
+          b.textContent = L(a.labelKey);
           b.onclick = () => runAction(a.cmd);
           grid.appendChild(b);
         });
         if (battle.isBoss) {
-          ["🔴 적색선", "🔵 청색선", "🟡 황색선"].forEach((w, idx) => {
+          ["wireRed", "wireBlue", "wireYellow"].forEach((wk, idx) => {
             const wb = document.createElement("button");
             wb.className = "act-btn";
-            wb.textContent = `⚡ ${w} 절단 (-45%)`;
+            wb.textContent = L("wireCut", L(wk));
             wb.onclick = () => cutWire(idx);
             grid.appendChild(wb);
           });
@@ -1303,26 +1731,26 @@ function showCutin(o) {
         NODES[loc].next.forEach((nid) => {
           const b = document.createElement("button");
           b.className = "act-btn primary";
-          b.textContent = `➡️ ${NODES[nid].name} 이동`;
+          b.textContent = L("moveTo", loc(NODES[nid].name));
           b.onclick = () => moveTo(nid);
           grid.appendChild(b);
         });
         const srch = document.createElement("button");
         srch.className = "act-btn";
-        srch.textContent = "🔍 주변 정밀 조사";
+        srch.textContent = L("searchBtn");
         srch.onclick = () => runAction("조사");
         grid.appendChild(srch);
         if (loc !== "gate") {
           const dash = document.createElement("button");
           dash.className = "act-btn danger";
-          dash.textContent = "⚡ 선로 횡단 도박";
+          dash.textContent = L("crossBtn");
           dash.onclick = () => runAction("선로횡단");
           grid.appendChild(dash);
         }
         if (inv.includes("비상식량")) {
           const heal = document.createElement("button");
           heal.className = "act-btn";
-          heal.textContent = "🍫 비상식량 섭취";
+          heal.textContent = L("healBtn");
           heal.onclick = () => runAction("회복");
           grid.appendChild(heal);
         }
@@ -1396,7 +1824,7 @@ function showCutin(o) {
           endTitle = `🚄 [엔딩 B · 막차 게이트 돌파] (${score}점)`;
           endDesc = `ST${S.id} (${S.title}) 돌파 성공!`;
         }
-        addLog(`🎉 ${endTitle}`, "good");
+        addLog(`🎉 ${endTitle}`, "good", "ending");
         showCutin({
           kind: "win", big: true,
           kicker: S.id === 10 && hardcore ? "TRUE ENDING · 전설의 10호선" : "ESCAPED · 탈출 성공",
@@ -1408,7 +1836,7 @@ function showCutin(o) {
       } else {
         endTitle = reason === "time" ? `⏱️ [엔딩 E · 막차 출발 타임오버] (${score}점)` : `💀 [엔딩 D · 어둠 속 고립] (${score}점)`;
         endDesc = reason === "time" ? "제한 턴이 초과되어 마지막 대피 열차가 떠나버렸습니다..." : "체력 또는 멘탈이 소진되었습니다...";
-        addLog(`💀 ${endTitle}`, "bad");
+        addLog(`💀 ${endTitle}`, "bad", "ending");
         showCutin({
           kind: "fail", big: true,
           kicker: reason === "time" ? "SIGNAL LOST · 타임오버" : "SIGNAL LOST · 고립",
@@ -1418,8 +1846,8 @@ function showCutin(o) {
         });
       }
 
-      document.getElementById("endTitle").textContent = endTitle;
-      document.getElementById("endDesc").textContent = endDesc;
+      document.getElementById("endTitle").textContent = loc(endTitle);
+      document.getElementById("endDesc").textContent = loc(endDesc);
       const ni = document.getElementById("nickInput");
       if (!ni.value) ni.value = localStorage.getItem("player_nick") || "";
       document.getElementById("saveScoreBtn").disabled = score <= 0;
@@ -1585,14 +2013,17 @@ function showCutin(o) {
       ally = null; battle = null; pendingAnomaly = null; bossCleared = false; gameOver = false; escapedWin = false;
       const S = curStage();
       document.getElementById("logBox").innerHTML = "";
-      addLog(`[ST${S.id} · ${S.title}] ${S.intro}`, "sys");
+      addLog(`[ST${S.id} · ${S.title}] ${S.intro}`, "sys", "tense");
       render();
+      if (/정전/.test(S.intro)) {
+        showCutin({ kind: "fail", big: true, kicker: "EMERGENCY · BLACKOUT", title: "⚡ 정전 발생!", sub: S.intro, icon: "⚡", tag: "⚡", ms: 2400 });
+      }
     }
 
     function renderLeaderboardRows(targetId, rows) {
       const box = document.getElementById(targetId);
       if (!box) return;
-      if (!rows || rows.length === 0) { box.innerHTML = '<div style="color:var(--sub);">아직 등록된 기록이 없어요!</div>'; return; }
+      if (!rows || rows.length === 0) { box.innerHTML = `<div style="color:var(--sub);">${esc(L("noRankYet"))}</div>`; return; }
       box.innerHTML = rows.slice(0, 10).map((r, i) => `<div style="display:flex; justify-content:space-between; padding:6px 9px; border-radius:9px; background:var(--surface-2);"><span><strong>${i + 1}. ${r.name}</strong></span><strong>${r.score}점</strong></div>`).join("");
     }
 
@@ -1617,7 +2048,7 @@ function showCutin(o) {
         });
         if (!res.ok) throw new Error();
         const data = await res.json();
-        document.getElementById("rankStatus").textContent = "✅ 온라인 랭킹 등록 완료!";
+        document.getElementById("rankStatus").textContent = L("rankSaved");
         renderLeaderboardRows("endRankList", data.top || []);
       } catch (_) { btn.disabled = false; }
     }
@@ -1656,9 +2087,35 @@ function showCutin(o) {
     };
 
     document.getElementById("ttsBtn").onclick = (e) => {
+      if (!("speechSynthesis" in window)) {
+        addLog(L("ttsUnsupported"), "sys");
+        return;
+      }
       tts = !tts; e.currentTarget.classList.toggle("on", tts);
-      e.currentTarget.textContent = tts ? "🔊 읽기 ON" : "🔊 읽기";
-      if (!tts && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      updateVoiceButtons();
+      if (tts) {
+        const logBox = document.getElementById("logBox");
+        const lastRaw = logBox && logBox.lastElementChild ? logBox.lastElementChild.textContent : curStage().intro;
+        speak(L("ttsOnNotice") + " " + loc(lastRaw), "good", { noLoc: true });
+      } else {
+        window.speechSynthesis.cancel();
+      }
+    };
+    const langBtnEl = document.getElementById("langBtn");
+    if (langBtnEl) langBtnEl.onclick = () => {
+      const i = VOICE_LANGS.indexOf(uiLang);
+      setUiLang(VOICE_LANGS[(i + 1) % VOICE_LANGS.length]);
+    };
+    const genderBtnEl = document.getElementById("genderBtn");
+    if (genderBtnEl) genderBtnEl.onclick = () => {
+      const i = GENDER_CYCLE.indexOf(voiceGender);
+      voiceGender = GENDER_CYCLE[(i + 1) % GENDER_CYCLE.length];
+      localStorage.setItem("tm_gender", voiceGender);
+      updateVoiceButtons();
+      if (tts) {
+        const demo = voiceGender === "auto" ? L("genderAutoDemo") : voiceGender === "female" ? L("genderFemaleDemo") : L("genderMaleDemo");
+        speak(demo, "good", { noLoc: true, gender: voiceGender === "auto" ? "male" : voiceGender });
+      }
     };
     document.getElementById("rankBtn").onclick = () => {
       const p = document.getElementById("rankPanel"); const open = p.classList.contains("hidden");
@@ -1670,7 +2127,7 @@ function showCutin(o) {
     document.getElementById("nextStageBtn").onclick = () => startGame(curStageIdx + 1, true);
     document.getElementById("hardBtn").onclick = (e) => {
       e.stopPropagation(); hardcore = !hardcore;
-      e.currentTarget.textContent = hardcore ? "❄️ 하드코어 ON" : "❄️ 하드코어 OFF";
+      updateVoiceButtons();
       e.currentTarget.style.background = hardcore ? "#7f1d1d" : ""; e.currentTarget.style.color = hardcore ? "#fecaca" : "";
       startGame(curStageIdx, false);
     };
@@ -1681,6 +2138,8 @@ function showCutin(o) {
       };
     });
 
+    document.documentElement.lang = uiLang;
+    applyUiLang();
     NoirScene.mount();
     startGame(0, false);
   </script>

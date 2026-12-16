@@ -114,6 +114,9 @@
     }
 
     .head-btns { display: flex; gap: 5px; flex-shrink: 0; }
+    header { flex-wrap: wrap; }
+    .voice-bar { flex-basis: 100%; display: flex; gap: 5px; justify-content: flex-end; }
+    .voice-bar .pill-btn { padding: 5px 9px; }
 
     .pill-btn {
       border: 1px solid var(--border);
@@ -469,26 +472,30 @@
         <h1>크라임씬 : 막차 밀실 추리</h1>
       </div>
       <div class="head-btns">
-        <button class="pill-btn" id="rankBtn">🏆 랭킹</button>
+        <button class="pill-btn" id="rankBtn" data-i18n="rank">🏆 랭킹</button>
         <button class="pill-btn" id="ttsBtn">🔊 읽기</button>
+      </div>
+      <div class="voice-bar">
+        <button class="pill-btn" id="langBtn" type="button" title="Language">🌐 한국어</button>
+        <button class="pill-btn" id="genderBtn" type="button" title="Voice gender">🎭 자동</button>
       </div>
     </header>
 
     <div class="stage-strip" id="stageStrip"></div>
 
     <div class="stats">
-      <div class="stat"><span class="stat-k">남은 턴</span><span class="stat-v" id="turnLeftVal" style="color:var(--amber)">14</span></div>
-      <div class="stat"><span class="stat-k">단서</span><span class="stat-v" id="clueCountVal" style="color:var(--accent)">0/6</span></div>
-      <div class="stat"><span class="stat-k">신뢰도</span><span class="stat-v" id="trustVal" style="color:var(--green)">100</span></div>
-      <div class="stat"><span class="stat-k">총점</span><span class="stat-v" id="scoreVal">0</span></div>
+      <div class="stat"><span class="stat-k" data-i18n="turns">남은 턴</span><span class="stat-v" id="turnLeftVal" style="color:var(--amber)">14</span></div>
+      <div class="stat"><span class="stat-k" data-i18n="clues">단서</span><span class="stat-v" id="clueCountVal" style="color:var(--accent)">0/6</span></div>
+      <div class="stat"><span class="stat-k" data-i18n="trust">신뢰도</span><span class="stat-v" id="trustVal" style="color:var(--green)">100</span></div>
+      <div class="stat"><span class="stat-k" data-i18n="score">총점</span><span class="stat-v" id="scoreVal">0</span></div>
     </div>
 
     <section class="panel hidden" id="rankPanel">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="font-size:14px;">🏆 온라인 추리 랭킹</strong>
-        <button class="pill-btn" id="rankCloseBtn" type="button">닫기</button>
+        <strong style="font-size:14px;" data-i18n="rankTitle">🏆 온라인 추리 랭킹</strong>
+        <button class="pill-btn" id="rankCloseBtn" type="button" data-i18n="close">닫기</button>
       </div>
-      <div id="rankList" style="display:flex; flex-direction:column; gap:5px; font-size:12.5px;">불러오는 중...</div>
+      <div id="rankList" style="display:flex; flex-direction:column; gap:5px; font-size:12.5px;" data-i18n="loading">불러오는 중...</div>
     </section>
 
     <div class="scene-card" id="sceneCard">
@@ -511,24 +518,24 @@
     <div class="act-main-row" id="actionsGrid"></div>
 
     <section class="panel hidden" id="endPanel">
-      <strong id="endTitle" style="font-size:15.5px;">사건 종결!</strong>
+      <strong id="endTitle" style="font-size:15.5px;" data-i18n="endTitleDefault">사건 종결!</strong>
       <div id="endDesc" style="font-size:12.5px; color:var(--sub); line-height:1.45;"></div>
       <div style="display:flex; gap:6px;">
-        <input id="nickInput" class="cmd-input" maxlength="16" placeholder="닉네임 (예: 형래)" />
-        <button class="cmd-btn" id="saveScoreBtn" type="button">🏆 랭킹 등록</button>
+        <input id="nickInput" class="cmd-input" maxlength="16" placeholder="닉네임 (예: 형래)" data-i18n-ph="nickPh" />
+        <button class="cmd-btn" id="saveScoreBtn" type="button" data-i18n="saveScore">🏆 랭킹 등록</button>
       </div>
       <div id="rankStatus" style="font-size:12px; color:var(--sub);"></div>
       <div id="endRankList" style="display:flex; flex-direction:column; gap:5px; font-size:12.5px;"></div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-        <button class="act-btn" id="restartBtn" type="button">🔄 이 스테이지 다시</button>
-        <button class="act-btn primary" id="nextStageBtn" type="button">➡️ 다음 스테이지</button>
+        <button class="act-btn" id="restartBtn" type="button" data-i18n="restart">🔄 이 스테이지 다시</button>
+        <button class="act-btn primary" id="nextStageBtn" type="button" data-i18n="next">➡️ 다음 스테이지</button>
       </div>
     </section>
 
     <div class="cmd-row" id="cmdRow">
-      <input class="cmd-input" id="cmdInput" type="text" placeholder="✍️ 명령어 (예: 조사, 심문 1, 지목 2, 피클)" />
+      <input class="cmd-input" id="cmdInput" type="text" placeholder="✍️ 명령어 (예: 조사, 심문 1, 지목 2, 피클)" data-i18n-ph="cmdPh" />
       <button class="cmd-btn" id="micBtn" type="button">🎙️</button>
-      <button class="cmd-btn" id="sendCmdBtn" type="button">실행</button>
+      <button class="cmd-btn" id="sendCmdBtn" type="button" data-i18n="send">실행</button>
     </div>
   </div>
 
@@ -1237,9 +1244,9 @@ function showCutin(o) {
     <div class="ct-beam"></div>
     ${port}
     <div class="ct-tx">
-      <div class="ct-k">${esc(o.kicker || '')}</div>
-      <div class="ct-t">${esc(o.title || '')}</div>
-      ${o.sub ? `<div class="ct-s">${esc(o.sub)}</div>` : ''}
+      <div class="ct-k">${esc(loc(o.kicker || ''))}</div>
+      <div class="ct-t">${esc(loc(o.title || ''))}</div>
+      ${o.sub ? `<div class="ct-s">${esc(loc(o.sub))}</div>` : ''}
     </div>
     <div class="ct-tag">${esc(o.tag || '★')}</div>
   </div>`;
@@ -1252,17 +1259,384 @@ function showCutin(o) {
 
     function curStage() { return STAGES[curStageIdx]; }
 
-    function speak(t) {
+    /* =========================================================
+       MULTILINGUAL EXPRESSIVE VOICE ENGINE — 🇰🇷 한국어 / 🇺🇸 English / 🇯🇵 日本語
+       성우 녹음처럼 감정을 실은 TTS · 남/녀 목소리 자동 매칭
+       ========================================================= */
+    const VOICE_LANGS = ["ko", "en", "ja"];
+    const LANG_LABELS = { ko: "🌐 한국어", en: "🌐 English", ja: "🌐 日本語" };
+    const SPEECH_CODES = { ko: "ko-KR", en: "en-US", ja: "ja-JP" };
+    const GENDER_CYCLE = ["auto", "female", "male"];
+    const GENDER_LABELS = {
+      ko: { auto: "🎭 자동", female: "👩 여성", male: "👨 남성" },
+      en: { auto: "🎭 Auto", female: "👩 Female", male: "👨 Male" },
+      ja: { auto: "🎭 自動", female: "👩 女性", male: "👨 男性" }
+    };
+    let uiLang = VOICE_LANGS.includes(localStorage.getItem("mud_lang")) ? localStorage.getItem("mud_lang") : "ko";
+    let voiceGender = GENDER_CYCLE.includes(localStorage.getItem("mud_gender")) ? localStorage.getItem("mud_gender") : "auto";
+
+    /* 용의자 성별 (자동 모드에서 화자에 맞는 목소리를 고른다) */
+    const SUSPECT_GENDERS = [
+      ["male", "male", "female"], ["male", "female", "male"], ["male", "female", "male"],
+      ["male", "male", "male"], ["male", "female", "male"], ["male", "male", "female"],
+      ["male", "male", "female"], ["male", "male", "female"], ["male", "male", "male"],
+      ["female", "male", "female"]
+    ];
+
+    const UI = {
+      ko: {
+        rank: "🏆 랭킹", ttsOff: "🔊 읽기", ttsOn: "🔊 읽기 ON",
+        turns: "남은 턴", clues: "단서", trust: "신뢰도", score: "총점",
+        rankTitle: "🏆 온라인 추리 랭킹", close: "닫기", loading: "불러오는 중...",
+        nickPh: "닉네임 (예: 형래)", saveScore: "🏆 랭킹 등록",
+        restart: "🔄 이 스테이지 다시", next: "➡️ 다음 스테이지",
+        cmdPh: "✍️ 명령어 (예: 조사, 심문 1, 지목 2, 피클)", send: "실행",
+        endTitleDefault: "사건 종결!",
+        sceneSolved: "사건 종결 · 진범 검거 완료 — 밀실 개방",
+        sceneFailed: "사건 미해결 · 밀실 영구 봉쇄",
+        sceneProgress: "용의자 3명 · 단서 {0}/{1} · 남은 턴 {2}",
+        tickerAlert: "⚠️ 긴급 경보 · 막차 봉쇄 {0}턴 전 · 즉시 지목하라!",
+        tickerNormal: "CRIME SCENE · {0} · 단서 {1}/{2}",
+        tellUnknown: "특징 미파악", interrogateBtn: "심문", accuseBtn: "지목",
+        noCluesYet: "아직 확보한 단서가 없어요! 아래 '현장 단서 조사'를 눌러 모으세요 👀",
+        investigateBtn: "🔍 현장 단서 조사 ({0}/{1})", scanBtn: "⚡ 단서 대조 추리",
+        noRankYet: "아직 등록된 추리 기록이 없어요!", rankSaved: "✅ 온라인 랭킹 등록 완료!",
+        ttsOnNotice: "음성 읽기를 켰습니다.", langNotice: "언어를 한국어로 바꿨습니다.",
+        genderAutoDemo: "자동 모드. 등장인물의 성별에 맞춰 목소리를 바꿔 읽습니다.",
+        genderFemaleDemo: "여성 목소리로 설정했습니다.",
+        genderMaleDemo: "남성 목소리로 설정했습니다.",
+        ttsUnsupported: "⚠️ 이 앱 내 브라우저에서는 음성 읽기(TTS)가 지원되지 않아요."
+      },
+      en: {
+        rank: "🏆 Rank", ttsOff: "🔊 Read", ttsOn: "🔊 Read ON",
+        turns: "Turns Left", clues: "Clues", trust: "Trust", score: "Score",
+        rankTitle: "🏆 Online Detective Ranking", close: "Close", loading: "Loading...",
+        nickPh: "Nickname (e.g. Hyeong-rae)", saveScore: "🏆 Submit Score",
+        restart: "🔄 Retry Stage", next: "➡️ Next Stage",
+        cmdPh: "✍️ Command (e.g. investigate, interrogate 1, accuse 2, pickle)", send: "Run",
+        endTitleDefault: "Case Closed!",
+        sceneSolved: "Case Closed · Culprit caught — locked room opened",
+        sceneFailed: "Unsolved · The room is sealed forever",
+        sceneProgress: "3 suspects · Clues {0}/{1} · Turns left {2}",
+        tickerAlert: "⚠️ EMERGENCY · Lockdown in {0} turns · Name the culprit now!",
+        tickerNormal: "CRIME SCENE · {0} · Clues {1}/{2}",
+        tellUnknown: "Tell unknown", interrogateBtn: "Interrogate", accuseBtn: "Accuse",
+        noCluesYet: "No clues yet! Tap 'Investigate Scene Clues' below to collect them 👀",
+        investigateBtn: "🔍 Investigate Scene Clues ({0}/{1})", scanBtn: "⚡ Cross-Check Clues",
+        noRankYet: "No detective records yet!", rankSaved: "✅ Online ranking submitted!",
+        ttsOnNotice: "Voice reading is on.", langNotice: "Language set to English.",
+        genderAutoDemo: "Auto mode. The voice switches to match each character's gender.",
+        genderFemaleDemo: "Female voice selected.",
+        genderMaleDemo: "Male voice selected.",
+        ttsUnsupported: "⚠️ Voice reading (TTS) is not supported in this in-app browser."
+      },
+      ja: {
+        rank: "🏆 ランキング", ttsOff: "🔊 読み上げ", ttsOn: "🔊 読み上げ ON",
+        turns: "残りターン", clues: "手がかり", trust: "信頼度", score: "合計点",
+        rankTitle: "🏆 オンライン推理ランキング", close: "閉じる", loading: "読み込み中...",
+        nickPh: "ニックネーム (例: ヒョンレ)", saveScore: "🏆 ランキング登録",
+        restart: "🔄 このステージをやり直す", next: "➡️ 次のステージ",
+        cmdPh: "✍️ コマンド (例: 調査、尋問 1、指名 2、ピクル)", send: "実行",
+        endTitleDefault: "事件終結！",
+        sceneSolved: "事件終結 · 真犯人確保 — 密室開放",
+        sceneFailed: "事件未解決 · 密室は永久封鎖",
+        sceneProgress: "容疑者3名 · 手がかり {0}/{1} · 残りターン {2}",
+        tickerAlert: "⚠️ 緊急警報 · 終電封鎖まであと{0}ターン · 今すぐ指名せよ！",
+        tickerNormal: "CRIME SCENE · {0} · 手がかり {1}/{2}",
+        tellUnknown: "特徴未把握", interrogateBtn: "尋問", accuseBtn: "指名",
+        noCluesYet: "まだ手がかりがありません！下の「現場の手がかりを調査」を押して集めましょう 👀",
+        investigateBtn: "🔍 現場の手がかりを調査 ({0}/{1})", scanBtn: "⚡ 手がかり照合推理",
+        noRankYet: "まだ推理記録がありません！", rankSaved: "✅ オンラインランキングに登録完了！",
+        ttsOnNotice: "読み上げをオンにしました。", langNotice: "言語を日本語に切り替えました。",
+        genderAutoDemo: "自動モード。登場人物の性別に合わせて声を切り替えます。",
+        genderFemaleDemo: "女性の声に設定しました。",
+        genderMaleDemo: "男性の声に設定しました。",
+        ttsUnsupported: "⚠️ このアプリ内ブラウザでは読み上げ(TTS)に対応していません。"
+      }
+    };
+    function L(key, ...args) {
+      let s = (UI[uiLang] && UI[uiLang][key]) || (UI.ko && UI.ko[key]) || key;
+      args.forEach((a, i) => { s = s.split("{" + i + "}").join(String(a)); });
+      return s;
+    }
+
+    /* ---------- 주요 음성 대사 · 컷인 · 시스템 멘트 번역 사전 ---------- */
+    const TR = {
+      "OBJECTION · 단서 대조": { en: "OBJECTION · Evidence Check", ja: "OBJECTION · 証拠照合" },
+      "⚡ 이의 있음!": { en: "⚡ OBJECTION!", ja: "⚡ 異議あり！" },
+      "이의 있음!": { en: "OBJECTION!", ja: "異議あり！" },
+      "⚡ 정전 발생!": { en: "⚡ BLACKOUT!", ja: "⚡ 停電発生！" },
+      "정전 발생!": { en: "BLACKOUT!", ja: "停電発生！" },
+      "EMERGENCY · BLACKOUT": { en: "EMERGENCY · BLACKOUT", ja: "EMERGENCY · 停電" },
+      "SCAN · 대조 실패": { en: "SCAN · Check Failed", ja: "SCAN · 照合失敗" },
+      "결정적 단서 부족": { en: "Not Enough Evidence", ja: "決定的な手がかり不足" },
+      "단서를 더 모아 다시 대조하자": { en: "Gather more clues and try again", ja: "手がかりを集めて再照合しよう" },
+      "TRUE ENDING · 완전 해방": { en: "TRUE ENDING · Full Liberation", ja: "TRUE ENDING · 完全解放" },
+      "CASE CLOSED · 사건 종결": { en: "CASE CLOSED · Case Solved", ja: "CASE CLOSED · 事件解決" },
+      "종착역 제로 해방": { en: "Terminus Zero Liberated", ja: "終着駅ゼロ解放" },
+      "사건 해결": { en: "Case Solved", ja: "事件解決" },
+      "CASE FAILED · 신뢰 붕괴": { en: "CASE FAILED · Trust Broken", ja: "CASE FAILED · 信頼崩壊" },
+      "CASE FAILED · 타임오버": { en: "CASE FAILED · Time Over", ja: "CASE FAILED · タイムオーバー" },
+      "추방 엔딩": { en: "Exiled Ending", ja: "追放エンディング" },
+      "봉쇄 엔딩": { en: "Lockdown Ending", ja: "封鎖エンディング" },
+      "사건 종결 · 진범 검거 완료 — 밀실 개방": { en: "Case closed · Culprit caught — the locked room opens", ja: "事件終結 · 真犯人検挙完了 — 密室開放" },
+      "사건 미해결 · 밀실 영구 봉쇄": { en: "Unsolved · The locked room is sealed forever", ja: "事件未解決 · 密室は永久封鎖" },
+      "먼저 단서를 1개 이상 조사해 주세요!": { en: "Investigate at least one clue first!", ja: "まず手がかりを1つ以上調べてください！" },
+      "🔍 아직 진범을 직접 가리키는 결정적 단서가 부족하다. 더 조사해 보자!": { en: "🔍 Not enough decisive evidence pointing to the culprit yet. Keep investigating!", ja: "🔍 真犯人を直接指す決定的な手がかりがまだ足りない。もっと調べよう！" },
+      "이 스테이지의 모든 단서를 확보했다! 진범을 지목하자!": { en: "All clues in this stage collected! Name the culprit!", ja: "このステージの手がかりをすべて確保した！真犯人を指名しよう！" },
+      "🥚 이미 해금한 이스터에그입니다!": { en: "🥚 This easter egg is already unlocked!", ja: "🥚 すでに解除済みのイースターエッグです！" },
+      "지목할 용의자 이름이나 번호(1~3)를 입력하세요!": { en: "Enter a suspect's name or number (1-3) to accuse!", ja: "指名する容疑者の名前か番号(1〜3)を入力してください！" },
+      "단서 8개를 전부 모아 배후를 제압했습니다. 새벽 첫차가 플랫폼에 들어옵니다!": { en: "All 8 clues gathered and the mastermind defeated. The first train at dawn pulls into the platform!", ja: "手がかり8個をすべて集め黒幕を制圧した。夜明けの始発列車がホームに入ってくる！" },
+      "자정 구로행 막차 정전! 내 가방 속 열차 키가 사라졌다.": { en: "Midnight Guro-bound last train blackout! The train key in my bag is gone.", ja: "深夜0時、九老行き終電が停電！私のカバンの中の列車キーが消えた。" },
+      "신도림역 직전 급정거! 보안 USB가 감쪽같이 사라졌다.": { en: "Sudden stop just before Sindorim Station! The security USB vanished without a trace.", ja: "新道林駅の直前で急停車！セキュリティUSBが跡形もなく消えた。" },
+      "시부야 출발 후 터널 정전! 선반 위 비상 금고 열쇠가 사라졌다.": { en: "Blackout in the tunnel after leaving Shibuya! The emergency vault key on the rack is gone.", ja: "渋谷を出発後、トンネル内で停電！棚の上の非常金庫の鍵が消えた。" },
+      "맨해튼 터널 속 5초 정전! 손목의 암호 디스크가 사라졌다.": { en: "A 5-second blackout in the Manhattan tunnel! The cipher disk on my wrist is gone.", ja: "マンハッタンのトンネルで5秒間の停電！手首の暗号ディスクが消えた。" },
+      "폭설로 멈춘 특실! 열차 전체 제동 해제 카드가 도난당했다.": { en: "Heavy snow halted the special car! The train-wide brake release card was stolen.", ja: "大雪で停車した特別車両！列車全体のブレーキ解除カードが盗まれた。" },
+      "모든 방화셔터가 내려갔다! 역무실 금고 속 마스터키가 사라졌다.": { en: "All fire shutters came down! The master key in the station office safe is gone.", ja: "すべての防火シャッターが降りた！駅務室の金庫のマスターキーが消えた。" },
+      "지하 셔터가 동시에 잠겼다! 역장실 전동 제어카드가 사라졌다.": { en: "Underground shutters locked at once! The stationmaster's power control card is gone.", ja: "地下シャッターが同時に閉まった！駅長室の電動制御カードが消えた。" },
+      "폭설 경보와 함께 게이트가 봉쇄됐다! 통제실 마스터 배지가 사라졌다.": { en: "The gates locked down with a snowstorm warning! The control room master badge is gone.", ja: "大雪警報とともにゲートが封鎖された！管制室のマスターバッジが消えた。" },
+      "모든 노선 신호 정지! 중앙 서버실 암호 동글이 도난당했다.": { en: "All line signals stopped! The central server room's cipher dongle was stolen.", ja: "全路線の信号が停止！中央サーバー室の暗号ドングルが盗まれた。" },
+      "모든 사건의 배후가 숨어 있는 종착역 제로! 탈출 열차 기동 키를 탈환하라.": { en: "Terminus Zero, where the mastermind behind every case hides! Recover the escape train's ignition key.", ja: "すべての事件の黒幕が潜む終着駅ゼロ！脱出列車の起動キーを取り戻せ。" }
+    };
+
+    const TR_RULES = [
+      { re: /^진범 (.+) 검거 · 총점 (\d+)점$/, en: "Culprit $1 caught · Total $2 pts", ja: "真犯人 $1 逮捕 · 合計 $2点" },
+      { re: /^진범은 (.+)$/, en: "The culprit is $1", ja: "真犯人は $1" },
+      { re: /^(.+) ↔ (.+)의 알리바이 붕괴$/, en: "$1 ↔ $2's alibi collapses", ja: "$1 ↔ $2のアリバイ崩壊" },
+      { re: /^❌ (.+)은\(는\) 범인이 아니다! 신뢰도 -40\.$/, en: "❌ $1 is not the culprit! Trust -40.", ja: "❌ $1は犯人ではない！信頼度 -40。" },
+      { re: /^🗣️ (.+) 심문 → "(.+?)\." \(특징: (.+)\)$/, en: "🗣️ Interrogating $1 → \"$2.\" (Tell: $3)", ja: "🗣️ $1を尋問 → 「$2」 (特徴: $3)" },
+      { re: /^🔎 \[단서 (\d+)\/(\d+) · (.+)\] (.+)$/, en: "🔎 [Clue $1/$2 · $3] $4", ja: "🔎 [手がかり $1/$2 · $3] $4" },
+      { re: /^⚡ \[이의 있음!\] "(.+)" 단서는 (.+)의 특징\((.+)\)과 직결된다!$/, en: "⚡ [OBJECTION!] The \"$1\" clue directly matches $2's tell ($3)!", ja: "⚡ [異議あり！] 「$1」の手がかりは$2の特徴（$3）と直結している！" },
+      { re: /^🥚 \[이스터에그 해금! \+(\d+)점\] (.+)$/, en: "🥚 [Easter Egg Unlocked! +$1 pts] $2", ja: "🥚 [イースターエッグ解除！ +$1点] $2" },
+      { re: /^"(.+)" — '조사', '심문 1~3', '지목 1~3'으로 입력해 주세요!$/, en: "\"$1\" — try 'investigate', 'interrogate 1-3', or 'accuse 1-3'!", ja: "「$1」 — 「調査」「尋問 1〜3」「指名 1〜3」と入力してください！" },
+      { re: /^🌟 \[TRUE ENDING\] 종착역 제로 완전 해방! \((\d+)점\)$/, en: "🌟 [TRUE ENDING] Terminus Zero Fully Liberated! ($1 pts)", ja: "🌟 [TRUE ENDING] 終着駅ゼロ完全解放！ ($1点)" },
+      { re: /^🔥 \[엔딩 C · 야생의 직감 검거\] \((\d+)점\)$/, en: "🔥 [Ending C · Wild Instinct Arrest] ($1 pts)", ja: "🔥 [エンディングC · 野生の直感逮捕] ($1点)" },
+      { re: /^🏆 \[엔딩 A · 완벽한 명탐정\] \((\d+)점\)$/, en: "🏆 [Ending A · Perfect Detective] ($1 pts)", ja: "🏆 [エンディングA · 完璧な名探偵] ($1点)" },
+      { re: /^⚖️ \[엔딩 B · 극적 역전 검거\] \((\d+)점\)$/, en: "⚖️ [Ending B · Dramatic Comeback Arrest] ($1 pts)", ja: "⚖️ [エンディングB · 劇的逆転逮捕] ($1点)" },
+      { re: /^💀 \[엔딩 D · 신뢰 붕괴 추방\] \((\d+)점\)$/, en: "💀 [Ending D · Exiled for Lost Trust] ($1 pts)", ja: "💀 [エンディングD · 信頼崩壊追放] ($1点)" },
+      { re: /^⏱️ \[엔딩 E · 막차 타임오버 실종\] \((\d+)점\)$/, en: "⏱️ [Ending E · Last Train Timeover Vanished] ($1 pts)", ja: "⏱️ [エンディングE · 終電タイムオーバー失踪] ($1点)" },
+      { re: /^단서 (\d+)개와 신뢰도 100으로 "(.+)"의 알리바이를 완벽히 깨뜨렸습니다!$/, en: "Shattered $2's alibi with $1 clues and 100 trust!", ja: "手がかり$1個と信頼度100で$2のアリバイを完璧に打ち砕いた！" },
+      { re: /^단서 0개 상태에서 눈빛만으로 "(.+)"을 지목해 맞혔습니다!$/, en: "Named $1 purely from their eyes with zero clues!", ja: "手がかり0個のまま眼光だけで$1を指名し的中させた！" },
+      { re: /^긴박한 상황 속에서도 진범 "(.+)"을 검거했습니다!$/, en: "Arrested the culprit $1 even under pressure!", ja: "緊迫した状況でも真犯人$1を検挙した！" },
+      { re: /^오판이 겹쳐 신뢰를 잃었습니다\. \(진범: (.+)\)$/, en: "Repeated misjudgments cost you trust. (Culprit: $1)", ja: "誤審が重なり信頼を失った。(真犯人: $1)" },
+      { re: /^제한 턴 초과로 밀실이 영구 봉쇄되었습니다\. \(진범: (.+)\)$/, en: "Time ran out and the room was sealed forever. (Culprit: $1)", ja: "制限ターンを超過し密室は永久封鎖された。(真犯人: $1)" }
+    ];
+
+    function trExact(s, lang) {
+      if (TR[s] && TR[s][lang]) return TR[s][lang];
+      const m = s.match(/^([^0-9A-Za-z가-힣ぁ-んァ-ヶ一-龥]+)(.+)$/);
+      if (m && TR[m[2]] && TR[m[2]][lang]) return m[1] + TR[m[2]][lang];
+      return null;
+    }
+    function applyRuleTpl(tpl, m) {
+      return tpl.replace(/\$(\d)/g, (_, d) => (m[+d] != null ? m[+d] : ""));
+    }
+    function translateLine(raw, lang) {
+      const s = String(raw == null ? "" : raw);
+      if (lang === "ko" || !s.trim()) return s;
+      const ex = trExact(s, lang);
+      if (ex != null) return ex;
+      for (let i = 0; i < TR_RULES.length; i++) {
+        const m = s.match(TR_RULES[i].re);
+        if (m) return applyRuleTpl(TR_RULES[i][lang], m);
+      }
+      const br = s.match(/^\[([^\]]+)\]\s*(.+)$/);
+      if (br) {
+        const inner = translateLine(br[2], lang);
+        if (inner !== br[2]) return "[" + br[1] + "] " + inner;
+      }
+      return s;
+    }
+    function loc(text) { return translateLine(text, uiLang); }
+
+    /* ---------- 발음 정리: 이모지 · 기호 · 괄호를 제거해 또박또박 읽게 ---------- */
+    function cleanForSpeech(text) {
+      return String(text == null ? "" : text)
+        .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}\u{2190}-\u{21FF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, " ")
+        .replace(/\s*[·•]\s*/g, ", ")
+        .replace(/[\[\]{}]/g, " ")
+        .replace(/["“”「」『』<>]/g, " ")
+        .replace(/[★✓]/g, " ")
+        .replace(/\s+/g, " ")
+        .replace(/\s+([,.!?。！？])/g, "$1")
+        .trim();
+    }
+
+    /* ---------- 감정별 성우 연기 프로소디 ---------- */
+    const MOOD_PROSODY = {
+      calm:      { rate: 1.05, pitch: 1.00, pause: 110 },
+      good:      { rate: 1.00, pitch: 0.95, pause: 140 },
+      clue:      { rate: 1.00, pitch: 0.95, pause: 160 },
+      tense:     { rate: 1.18, pitch: 1.15, pause: 260 },
+      bad:       { rate: 1.18, pitch: 1.15, pause: 260 },
+      objection: { rate: 1.12, pitch: 1.24, pause: 190 },
+      ending:    { rate: 0.92, pitch: 1.00, pause: 320 }
+    };
+    const GENDER_PITCH = { female: 1.12, male: 0.84 };
+    function kindToMood(kind, text) {
+      if (/이의 있음|OBJECTION|異議あり/.test(text || "")) return "objection";
+      if (kind === "bad" || kind === "anomaly") return "tense";
+      if (kind === "clue") return "clue";
+      if (kind === "good" || kind === "egg") return "good";
+      return "calm";
+    }
+
+    /* ---------- 자연스러운 성별/언어 목소리 선택 ---------- */
+    const VOICE_HINTS = {
+      ko: {
+        female: ["yuna", "유나", "sunhi", "선희", "선히", "heami", "혜미", "sora", "소라", "jimin", "지민", "minji", "민지", "female", "여성"],
+        male: ["jinho", "진호", "minho", "민호", "injoon", "인준", "gyeong", "경훈", "hyunsu", "현수", "male", "남성"]
+      },
+      en: {
+        female: ["samantha", "victoria", "karen", "moira", "tessa", "fiona", "susan", "zoe", "ava", "allison", "aria", "jenny", "michelle", "sonia", "libby", "emma", "nicky", "serena", "kate", "stephanie", "female"],
+        male: ["daniel", "alex", "fred", "tom", "aaron", "arthur", "gordon", "david", "mark", "james", "guy", "ryan", "brian", "christopher", "eric", "roger", "steffan", "oliver", "male"]
+      },
+      ja: {
+        female: ["kyoko", "きょうこ", "o-ren", "nanami", "haruka", "ayumi", "sayaka", "mizuki", "emi", "yumi", "female", "女性"],
+        male: ["otoya", "おとや", "hattori", "keita", "takumi", "ichiro", "naoki", "male", "男性"]
+      }
+    };
+    let _voiceCache = [];
+    function refreshVoices() {
+      try { if ("speechSynthesis" in window) _voiceCache = window.speechSynthesis.getVoices() || []; } catch (_) { _voiceCache = []; }
+    }
+    if ("speechSynthesis" in window) {
+      refreshVoices();
+      try { window.speechSynthesis.addEventListener("voiceschanged", refreshVoices); } catch (_) { try { window.speechSynthesis.onvoiceschanged = refreshVoices; } catch (_) {} }
+    }
+    function voiceScore(v, langKey, gender) {
+      const n = String(v.name || "").toLowerCase();
+      const h = VOICE_HINTS[langKey] || { female: [], male: [] };
+      let s = 0;
+      const isF = h.female.some((x) => n.includes(x));
+      const isM = h.male.some((x) => n.includes(x));
+      if (isF) s += gender === "female" ? 50 : gender === "male" ? -35 : 8;
+      if (isM) s += gender === "male" ? 50 : gender === "female" ? -35 : 8;
+      if (/siri/.test(n)) s += 14;
+      if (/enhanced|premium|natural|neural/.test(n)) s += 12;
+      if (/google/.test(n)) s += 7;
+      if (/compact|espeak|robot/.test(n)) s -= 8;
+      if (v.localService) s += 2;
+      if (v.default) s += 1;
+      return s;
+    }
+    function pickVoice(langKey, gender) {
+      if (!_voiceCache.length) refreshVoices();
+      const code = (SPEECH_CODES[langKey] || "ko-KR").toLowerCase();
+      let cands = _voiceCache.filter((v) => {
+        const vl = String(v.lang || "").toLowerCase().replace("_", "-");
+        return vl === code || vl.startsWith(langKey + "-") || vl === langKey;
+      });
+      if (!cands.length) cands = _voiceCache.filter((v) => /korean|한국|japanese|日本語|english/i.test(v.name || "") && String(v.lang || "").toLowerCase().startsWith(langKey));
+      if (!cands.length) return null;
+      return cands.slice().sort((a, b) => voiceScore(b, langKey, gender) - voiceScore(a, langKey, gender))[0];
+    }
+    function detectSpeakerGender(text) {
+      const t = String(text || "");
+      try {
+        const S = curStage();
+        if (S && S.suspects) {
+          for (let i = 0; i < S.suspects.length; i++) {
+            if (S.suspects[i] && S.suspects[i].name && t.includes(S.suspects[i].name)) {
+              return (SUSPECT_GENDERS[S.id - 1] || ["male", "male", "male"])[i] || "male";
+            }
+          }
+        }
+      } catch (_) {}
+      if (/(여성|숙녀|아가씨|누나|언니|할머니|소녀|미나|리사|유나|사라|엄마)/.test(t)) return "female";
+      if (/(남성|아저씨|할아버지|소년|아빠)/.test(t)) return "male";
+      return "male";
+    }
+    function chooseSpeechLang(clean) {
+      if (uiLang === "ko") return "ko";
+      const hangul = (clean.match(/[\uAC00-\uD7A3]/g) || []).length;
+      const kana = (clean.match(/[\u3040-\u30FF]/g) || []).length;
+      const latin = (clean.match(/[A-Za-z]/g) || []).length;
+      const total = hangul + kana + latin;
+      if (uiLang === "en" && hangul > 0 && hangul >= total * 0.45 && kana === 0) return "ko";
+      if (uiLang === "ja" && hangul > 0 && kana === 0 && latin === 0) return "ko";
+      return uiLang;
+    }
+    function splitDramatic(text, mood) {
+      const t = String(text || "").trim();
+      if (!t) return [];
+      const dramatic = (mood === "tense" || mood === "bad" || mood === "objection" || mood === "ending");
+      if (!dramatic && t.length <= 120) return [t];
+      const normalized = t
+        .replace(/\.{3,}|…+/g, "…§")
+        .replace(/([.!?。！？])\s*/g, "$1§");
+      const parts = normalized.split("§").map((x) => x.trim()).filter(Boolean);
+      return parts.length ? parts : [t];
+    }
+
+    let _speakSeq = 0;
+    let _speakSessions = [];
+    function speak(text, mood = "calm", opts = {}) {
       if (!tts) return;
       try {
         if (!("speechSynthesis" in window)) return;
-        const clean = String(t || "").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim();
+        const localized = opts.noLoc ? String(text == null ? "" : text) : loc(text);
+        const clean = cleanForSpeech(localized);
         if (!clean) return;
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(clean);
-        u.lang = "ko-KR"; u.rate = 1.08;
-        window.speechSynthesis.speak(u);
+        const m = MOOD_PROSODY[mood] || MOOD_PROSODY.calm;
+        const speechLang = opts.langKey || chooseSpeechLang(clean);
+        const gender = (voiceGender === "auto") ? (opts.gender || detectSpeakerGender(text)) : voiceGender;
+        const pitch = Math.max(0.1, Math.min(2, m.pitch * (GENDER_PITCH[gender] || 1)));
+        const voice = pickVoice(speechLang, gender);
+        const chunks = splitDramatic(clean, mood);
+        const seq = ++_speakSeq;
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+        _speakSessions = [];
+        let i = 0;
+        const next = () => {
+          if (seq !== _speakSeq || i >= chunks.length) return;
+          const part = chunks[i++];
+          const u = new SpeechSynthesisUtterance(part);
+          u.lang = SPEECH_CODES[speechLang];
+          if (voice) u.voice = voice;
+          u.rate = m.rate;
+          u.pitch = pitch;
+          u.volume = 1;
+          _speakSessions.push(u);
+          u.onend = () => { if (seq === _speakSeq && i < chunks.length) setTimeout(next, m.pause); };
+          u.onerror = () => { if (seq === _speakSeq && i < chunks.length) setTimeout(next, 80); };
+          try { window.speechSynthesis.speak(u); } catch (_) {}
+        };
+        setTimeout(next, 40);
       } catch (_) {}
+    }
+
+    function updateVoiceButtons() {
+      const lb = document.getElementById("langBtn");
+      if (lb) lb.textContent = LANG_LABELS[uiLang];
+      const gb = document.getElementById("genderBtn");
+      if (gb) gb.textContent = GENDER_LABELS[uiLang][voiceGender];
+      const tb = document.getElementById("ttsBtn");
+      if (tb) tb.textContent = tts ? L("ttsOn") : L("ttsOff");
+    }
+    function applyUiLang() {
+      const dict = UI[uiLang] || UI.ko;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k] != null) el.textContent = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+        const k = el.getAttribute("data-i18n-ph");
+        if (dict[k] != null) el.setAttribute("placeholder", dict[k]);
+      });
+      updateVoiceButtons();
+      if (typeof refreshDynamicLabels === "function") refreshDynamicLabels();
+    }
+    function setUiLang(next) {
+      if (!VOICE_LANGS.includes(next)) next = "ko";
+      uiLang = next;
+      localStorage.setItem("mud_lang", uiLang);
+      document.documentElement.lang = uiLang;
+      applyUiLang();
+      if (tts) speak(L("langNotice"), "good", { noLoc: true });
+    }
+    function refreshDynamicLabels() {
+      try { if (typeof render === "function" && document.getElementById("suspectCards") && document.getElementById("suspectCards").children.length) render(); } catch (_) {}
     }
 
     function playSfx(kind) {
@@ -1280,11 +1654,11 @@ function showCutin(o) {
       } catch (_) {}
     }
 
-    function addLog(text, kind = "sys") {
+    function addLog(text, kind = "sys", moodHint) {
       const box = document.getElementById("logBox");
       const div = document.createElement("div");
       div.className = `log-entry ${kind}`;
-      div.textContent = text;
+      div.textContent = loc(text);
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
       if (kind === "bad") {
@@ -1295,7 +1669,7 @@ function showCutin(o) {
         if (sc) { sc.classList.remove("flash-obj"); void sc.offsetWidth; sc.classList.add("flash-obj"); }
         playSfx("good");
       } else if (kind === "egg") playSfx("egg");
-      if (kind !== "cmd") speak(text);
+      if (kind !== "cmd") speak(text, moodHint || kindToMood(kind, text));
     }
 
     function renderStageStrip() {
@@ -1320,8 +1694,8 @@ function showCutin(o) {
       document.getElementById("scoreVal").textContent = score;
       document.getElementById("sceneTitle").textContent = `${S.mode === "train" ? "🚇" : "🏛️"} ${S.name}`;
       document.getElementById("tickerText").textContent = turnsLeft <= 4
-        ? `⚠️ 긴급 경보 · 막차 봉쇄 ${turnsLeft}턴 전 · 즉시 지목하라!`
-        : `CRIME SCENE · ${S.name} · 단서 ${foundClues.length}/${S.clues.length}`;
+        ? L("tickerAlert", turnsLeft)
+        : L("tickerNormal", S.name, foundClues.length, S.clues.length);
       document.getElementById("eggBadge").textContent = `🥚 ${eggsFound.size}/3`;
       const scName = S.mode === "station" ? (S.id === 10 ? "bunker" : "closed") : "train";
       const scPhase = gameOver ? (gameSolved ? "win" : "danger") : (turnsLeft <= 4 || trust <= 40 ? "danger" : "night");
@@ -1329,8 +1703,8 @@ function showCutin(o) {
       document.getElementById("sceneTag").textContent = gameOver ? "CASE CLOSED" : (turnsLeft <= 4 ? "WARNING" : "CCTV · LIVE");
       document.getElementById("sceneCode").textContent = (S.mode === "station" ? "STATION " : "LINE ") + String(S.id).padStart(2, "0");
       document.getElementById("sceneSub").textContent = gameOver
-        ? (gameSolved ? "사건 종결 · 진범 검거 완료 — 밀실 개방" : "사건 미해결 · 밀실 영구 봉쇄")
-        : `용의자 3명 · 단서 ${foundClues.length}/${S.clues.length} · 남은 턴 ${turnsLeft}`;
+        ? (gameSolved ? L("sceneSolved") : L("sceneFailed"))
+        : L("sceneProgress", foundClues.length, S.clues.length, turnsLeft);
 
       const susBox = document.getElementById("suspectCards");
       susBox.innerHTML = "";
@@ -1341,10 +1715,10 @@ function showCutin(o) {
           ${artHTML(susArt(S.id, idx), `sus${S.id}-${idx}`)}
           <div class="sus-name"><span class="sus-no">${questioned.has(idx) ? "✓" : String(idx + 1).padStart(2, "0")}</span><span class="nm">${esc(s.name)}</span></div>
           <div class="sus-role">${esc(s.role)}</div>
-          <div class="sus-tell${questioned.has(idx) ? "" : " idle"}">${questioned.has(idx) ? `👁️ ${esc(s.tell)}` : "특징 미파악"}</div>
+          <div class="sus-tell${questioned.has(idx) ? "" : " idle"}">${questioned.has(idx) ? `👁️ ${esc(s.tell)}` : L("tellUnknown")}</div>
           <div class="sus-btn-row">
-            <button class="mini-btn" data-act="int">심문</button>
-            <button class="mini-btn acc" data-act="acc">지목</button>
+            <button class="mini-btn" data-act="int">${L("interrogateBtn")}</button>
+            <button class="mini-btn acc" data-act="acc">${L("accuseBtn")}</button>
           </div>
         `;
         card.querySelector('[data-act="int"]').onclick = (e) => { e.stopPropagation(); interrogate(idx); };
@@ -1354,7 +1728,7 @@ function showCutin(o) {
 
       document.getElementById("cluesBar").innerHTML = foundClues.length
         ? foundClues.map((cl) => `<span class="clue-chip">🔎 ${cl.name}</span>`).join("")
-        : `<span style="color:var(--sub); font-size:11.5px;">아직 확보한 단서가 없어요! 아래 '현장 단서 조사'를 눌러 모으세요 👀</span>`;
+        : `<span style="color:var(--sub); font-size:11.5px;">${esc(L("noCluesYet"))}</span>`;
 
       const grid = document.getElementById("actionsGrid");
       grid.innerHTML = "";
@@ -1372,13 +1746,13 @@ function showCutin(o) {
 
       const invBtn = document.createElement("button");
       invBtn.className = "act-btn primary";
-      invBtn.textContent = `🔍 현장 단서 조사 (${foundClues.length}/${S.clues.length})`;
+      invBtn.textContent = L("investigateBtn", foundClues.length, S.clues.length);
       invBtn.onclick = () => investigate();
       grid.appendChild(invBtn);
 
       const scanBtn = document.createElement("button");
       scanBtn.className = "act-btn cyan";
-      scanBtn.textContent = "⚡ 단서 대조 추리";
+      scanBtn.textContent = L("scanBtn");
       scanBtn.onclick = () => {
         if (foundClues.length === 0) { addLog("먼저 단서를 1개 이상 조사해 주세요!", "bad"); return; }
         const key = foundClues.find((cl) => cl.culprit === culpritIdx);
@@ -1432,7 +1806,7 @@ function showCutin(o) {
           endingTitle = `⚖️ [엔딩 B · 극적 역전 검거] (${score}점)`;
           endingDesc = `긴박한 상황 속에서도 진범 "${S.suspects[culpritIdx].name}"을 검거했습니다!`;
         }
-        addLog(`🎉 ${endingTitle}`, "good");
+        addLog(`🎉 ${endingTitle}`, "good", "ending");
         showCutin({
           kind: "win", big: true,
           kicker: S.id === 10 && foundClues.length >= S.clues.length ? "TRUE ENDING · 완전 해방" : "CASE CLOSED · 사건 종결",
@@ -1445,7 +1819,7 @@ function showCutin(o) {
         endingDesc = reason === "trust"
           ? `오판이 겹쳐 신뢰를 잃었습니다. (진범: ${S.suspects[culpritIdx].name})`
           : `제한 턴 초과로 밀실이 영구 봉쇄되었습니다. (진범: ${S.suspects[culpritIdx].name})`;
-        addLog(`💀 ${endingTitle}`, "bad");
+        addLog(`💀 ${endingTitle}`, "bad", "ending");
         showCutin({
           kind: "fail", big: true,
           kicker: reason === "trust" ? "CASE FAILED · 신뢰 붕괴" : "CASE FAILED · 타임오버",
@@ -1455,8 +1829,8 @@ function showCutin(o) {
         });
       }
 
-      document.getElementById("endTitle").textContent = endingTitle;
-      document.getElementById("endDesc").textContent = endingDesc;
+      document.getElementById("endTitle").textContent = loc(endingTitle);
+      document.getElementById("endDesc").textContent = loc(endingDesc);
       const ni = document.getElementById("nickInput");
       if (!ni.value) ni.value = localStorage.getItem("player_nick") || "";
       document.getElementById("saveScoreBtn").disabled = score <= 0;
@@ -1552,14 +1926,17 @@ function showCutin(o) {
       foundClues = []; questioned = new Set(); gameOver = false; gameSolved = false;
       const S = curStage();
       document.getElementById("logBox").innerHTML = "";
-      addLog(`[${S.name}] ${S.intro}`, "sys");
+      addLog(`[${S.name}] ${S.intro}`, "sys", "tense");
       render();
+      if (/정전/.test(S.intro)) {
+        showCutin({ kind: "fail", big: true, kicker: "EMERGENCY · BLACKOUT", title: "⚡ 정전 발생!", sub: S.intro, icon: "⚡", tag: "⚡", ms: 2400 });
+      }
     }
 
     function renderLeaderboardRows(targetId, rows) {
       const box = document.getElementById(targetId);
       if (!box) return;
-      if (!rows || rows.length === 0) { box.innerHTML = '<div style="color:var(--sub);">아직 등록된 추리 기록이 없어요!</div>'; return; }
+      if (!rows || rows.length === 0) { box.innerHTML = `<div style="color:var(--sub);">${esc(L("noRankYet"))}</div>`; return; }
       box.innerHTML = rows.slice(0, 10).map((r, i) => `<div style="display:flex; justify-content:space-between; padding:6px 9px; border-radius:9px; background:var(--surface-2);"><span><strong>${i + 1}. ${r.name}</strong></span><strong>${r.score}점</strong></div>`).join("");
     }
 
@@ -1585,7 +1962,7 @@ function showCutin(o) {
         });
         if (!res.ok) throw new Error();
         const data = await res.json();
-        document.getElementById("rankStatus").textContent = "✅ 온라인 랭킹 등록 완료!";
+        document.getElementById("rankStatus").textContent = L("rankSaved");
         renderLeaderboardRows("endRankList", data.top || []);
       } catch (_) { btn.disabled = false; }
     }
@@ -1634,17 +2011,33 @@ function showCutin(o) {
     }
     if (ttsBtnEl) ttsBtnEl.onclick = (e) => {
       if (!("speechSynthesis" in window)) {
-        addLog("⚠️ 이 앱 내 브라우저에서는 음성 읽기(TTS)가 지원되지 않아요.", "sys");
+        addLog(L("ttsUnsupported"), "sys");
         return;
       }
       tts = !tts; e.currentTarget.classList.toggle("on", tts);
-      e.currentTarget.textContent = tts ? "🔊 읽기 ON" : "🔊 읽기";
+      updateVoiceButtons();
       if (tts) {
         const logBox = document.getElementById("logBox");
-        const lastText = logBox && logBox.lastElementChild ? logBox.lastElementChild.textContent : curStage().intro;
-        speak("음성 읽기를 켰습니다. " + lastText);
+        const lastRaw = logBox && logBox.lastElementChild ? logBox.lastElementChild.textContent : curStage().intro;
+        speak(L("ttsOnNotice") + " " + loc(lastRaw), "good", { noLoc: true });
       } else {
         window.speechSynthesis.cancel();
+      }
+    };
+    const langBtnEl = document.getElementById("langBtn");
+    if (langBtnEl) langBtnEl.onclick = () => {
+      const i = VOICE_LANGS.indexOf(uiLang);
+      setUiLang(VOICE_LANGS[(i + 1) % VOICE_LANGS.length]);
+    };
+    const genderBtnEl = document.getElementById("genderBtn");
+    if (genderBtnEl) genderBtnEl.onclick = () => {
+      const i = GENDER_CYCLE.indexOf(voiceGender);
+      voiceGender = GENDER_CYCLE[(i + 1) % GENDER_CYCLE.length];
+      localStorage.setItem("mud_gender", voiceGender);
+      updateVoiceButtons();
+      if (tts) {
+        const demo = voiceGender === "auto" ? L("genderAutoDemo") : voiceGender === "female" ? L("genderFemaleDemo") : L("genderMaleDemo");
+        speak(demo, "good", { noLoc: true, gender: voiceGender === "auto" ? "male" : voiceGender });
       }
     };
     document.getElementById("rankBtn").onclick = () => {
@@ -1656,6 +2049,8 @@ function showCutin(o) {
     document.getElementById("restartBtn").onclick = () => startCase(curStageIdx, false);
     document.getElementById("nextStageBtn").onclick = () => startCase(curStageIdx + 1, true);
 
+    document.documentElement.lang = uiLang;
+    applyUiLang();
     NoirScene.mount();
     startCase(0);
   </script>
