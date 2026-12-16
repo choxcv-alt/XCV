@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#07090f" />
-<title>크라임씬 마피아 : 막차 편</title>
+<title>크라임씬 마피아 : 제로 아워</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -528,6 +528,8 @@ input{font-family:inherit;font-size:inherit;color:inherit}
 .fr-l{font-size:12.5px;color:#c8d2e2;margin:5px 0 0;position:relative}
 .fr-a{font-size:13px;line-height:1.58;color:#aeb9cc;position:relative;text-align:left;width:100%;margin-top:12px;flex:1}
 .fr-tip{font-size:12px;color:var(--rc);position:relative;padding-top:10px;margin-top:6px;border-top:1px solid rgba(255,255,255,.08);line-height:1.5;text-align:left;width:100%}
+.fr-partner{position:relative;margin:6px 0 0;padding:5px 9px;border-radius:8px;width:100%;text-align:left;
+  font-size:11.5px;font-weight:700;color:#fca5a5;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.14)}
 .lineup{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
 .lp{font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid}
 
@@ -649,6 +651,8 @@ textarea.inp{resize:none;margin-top:10px;line-height:1.5}
 .icon-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;font-size:15px;background:rgba(255,255,255,.04);flex-shrink:0}
 .icon-btn.close{margin-left:auto}
 #hdrrow .icon-btn{width:28px;height:28px;font-size:13px;margin-left:auto}
+#hdrrow .icon-btn.tts{width:25px;height:25px;font-size:10.5px;font-weight:800;margin-left:3px;opacity:.8}
+#hdrrow .icon-btn.tts.on{opacity:1;border-color:rgba(34,211,238,.55);color:#a5f3fc;background:rgba(34,211,238,.12)}
 .codex,.peek{width:100%}
 .cx-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
 .cx-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;color:var(--clue);text-transform:uppercase}
@@ -667,6 +671,145 @@ textarea.inp{resize:none;margin-top:10px;line-height:1.5}
 .peek-extra{margin-top:10px}
 .big-btn{font-size:16px;padding:16px}
 .foot{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dimmer);padding:6px 0 18px;text-transform:uppercase}
+
+/* ============ CASE FILE dossier intro ============ */
+.stamp.file{color:#1a1204;background:linear-gradient(180deg,#fbbf24,#d97706);border-color:#d97706;font-weight:700}
+.dossier{position:relative;border-radius:20px;padding:20px 18px 16px;margin-bottom:12px;overflow:hidden;isolation:isolate;
+  border:1px solid rgba(245,158,11,.3);
+  background:radial-gradient(120% 100% at 50% -10%,rgba(245,158,11,.17),transparent 62%),linear-gradient(180deg,#121520,#080a10);
+  animation:dosIn .72s cubic-bezier(.2,.9,.2,1) both}
+@keyframes dosIn{from{opacity:0;transform:translateY(16px) scale(.975);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+.dossier::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.45;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+.dossier::after{content:"";position:absolute;left:-40%;top:-10%;bottom:-10%;width:42%;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,235,190,.1),transparent);
+  transform:skewX(-14deg);animation:dosSweep 3.6s ease-in-out .35s both}
+@keyframes dosSweep{0%{left:-45%}55%{left:125%}100%{left:125%}}
+.dossier > *{position:relative;z-index:1}
+.dos-top{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;color:var(--clue);margin-bottom:12px}
+.dos-top .dot{width:6px;height:6px;border-radius:50%;background:var(--mafia);box-shadow:0 0 10px var(--mafia);animation:blink 1.7s ease-in-out infinite}
+.dos-stamp{margin-left:auto;font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.14em;color:#ef4444;
+  border:2px solid #ef4444;border-radius:4px;padding:2px 6px;transform:rotate(-7deg);opacity:.85}
+.dossier h2{font-family:var(--display);font-weight:400;font-size:clamp(23px,6.8vw,30px);line-height:1.1;color:#fff;text-shadow:0 0 26px rgba(245,158,11,.3)}
+.dossier h2 span{color:var(--clue);font-size:.78em}
+.dossier .dsub{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:var(--dim);margin-top:7px;text-transform:uppercase}
+.dos-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0 10px}
+.dos-cell{background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:10px;padding:8px 10px;animation:dosLine .5s ease both}
+.dos-cell span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;color:var(--dimmer);text-transform:uppercase;margin-bottom:1px}
+.dos-cell b{font-size:13px;color:#f1e6d1;font-weight:700}
+.dos-line{font-size:13px;line-height:1.55;color:#dcd2c0;padding:5px 0 5px 15px;position:relative;animation:dosLine .55s ease both}
+.dos-line::before{content:"";position:absolute;left:0;top:12px;width:7px;height:1px;background:var(--clue);opacity:.75}
+@keyframes dosLine{from{opacity:0;transform:translateX(-9px)}to{opacity:1;transform:none}}
+.dos-foot{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px;padding-top:10px;
+  border-top:1px dashed rgba(245,158,11,.26);font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--dimmer)}
+.dos-foot b{color:var(--clue);font-weight:700}
+.dos-foot .sep{opacity:.45}
+
+/* ============ tension bar ============ */
+.tension{position:relative;display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:12px;margin-bottom:12px;
+  border:1px solid var(--line);background:linear-gradient(95deg,rgba(239,68,68,.07),rgba(245,158,11,.02) 60%,transparent);overflow:hidden}
+.tension .tk{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--dimmer);flex-shrink:0}
+.tension .tbar{position:relative;flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.tension .tbar i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:99px;overflow:hidden;
+  background:linear-gradient(90deg,#22d3ee,#f59e0b 58%,#ef4444);transition:width .7s cubic-bezier(.2,.9,.2,1)}
+.tension .tbar i::after{content:"";position:absolute;inset:0;border-radius:99px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);animation:tensionSweep 2.3s linear infinite}
+@keyframes tensionSweep{0%{transform:translateX(-110%)}100%{transform:translateX(110%)}}
+.tension .tval{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--clue);flex-shrink:0;min-width:66px;text-align:right}
+.tension.hot{border-color:rgba(239,68,68,.42);animation:tensionPulse 1.7s ease-in-out infinite}
+@keyframes tensionPulse{0%,100%{box-shadow:0 0 0 1px rgba(239,68,68,.1) inset}50%{box-shadow:0 0 0 1px rgba(239,68,68,.45) inset,0 0 24px -12px rgba(239,68,68,1)}}
+
+/* ============ detective board / pins ============ */
+.clue.pickable{cursor:pointer;position:relative;transition:border-color .16s,transform .16s,box-shadow .16s,background .16s}
+.clue.pickable:active{transform:scale(.99)}
+@media(hover:hover){.clue.pickable:hover{border-color:rgba(245,158,11,.55);transform:translateY(-1px)}}
+.clue.sel{border-color:rgba(245,158,11,.75);background:linear-gradient(100deg,rgba(245,158,11,.22),rgba(245,158,11,.04));
+  box-shadow:0 0 0 1px rgba(245,158,11,.4) inset,0 12px 28px -20px rgba(245,158,11,1)}
+.clue .pinrow{display:flex;flex-wrap:wrap;gap:4px;margin-top:1px}
+.clue .pinrow span{font-size:10px;font-weight:700;padding:1px 7px;border-radius:99px;color:#fcd34d;
+  border:1px solid rgba(245,158,11,.35);background:rgba(245,158,11,.1)}
+.clue .selmark{position:absolute;right:9px;top:8px;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--clue);opacity:.9}
+.boardhint{font-size:11.5px;color:var(--dimmer);line-height:1.55;margin-bottom:9px}
+.boardhint b{color:var(--clue)}
+.suspgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+@media(min-width:520px){.suspgrid{grid-template-columns:repeat(5,1fr)}}
+.susp{position:relative;padding:6px 6px 4px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+  text-align:center;min-width:0;
+  transition:transform .16s cubic-bezier(.2,.9,.2,1),border-color .16s,background .16s,box-shadow .16s}
+.susp:active{transform:scale(.95)}
+@media(hover:hover){.susp:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.26);background:rgba(255,255,255,.06)}}
+.susp .spav{width:100%;aspect-ratio:1/1.1;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#0a0d14}
+.susp .spn{font-size:11.5px;font-weight:700;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.susp .sps{font-size:8.5px;color:var(--dimmer);font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.susp.pinned{border-color:rgba(245,158,11,.62);background:rgba(245,158,11,.1);box-shadow:0 0 20px -10px rgba(245,158,11,.95)}
+.susp.armed{animation:choosing .9s ease-in-out infinite}
+@keyframes choosing{0%,100%{border-color:var(--line);box-shadow:0 0 0 1px rgba(245,158,11,.06) inset}50%{border-color:rgba(245,158,11,.34);box-shadow:0 0 0 1px rgba(245,158,11,.24) inset}}
+.susp .pinbadge{position:absolute;top:-6px;right:-4px;z-index:2;font-size:9px;font-weight:800;padding:1px 5px;border-radius:99px;
+  color:#1a1204;background:var(--clue);box-shadow:0 4px 12px -4px rgba(245,158,11,1);animation:pinPop .3s cubic-bezier(.2,.9,.2,1) both}
+@keyframes pinPop{0%{transform:scale(.4) rotate(-16deg)}65%{transform:scale(1.16) rotate(4deg)}100%{transform:scale(1) rotate(0)}}
+
+/* ============ chat polish ============ */
+.msg .who{display:flex;align-items:center;gap:5px;min-width:0}
+.msg .who .rdot{width:5px;height:5px;flex-shrink:0;border-radius:50%;background:var(--ac,#5c667a);box-shadow:0 0 6px var(--ac,#5c667a)}
+.msg .who .mtag{margin-left:auto;flex-shrink:0;font-style:normal;font-family:var(--mono);font-size:8.5px;
+  letter-spacing:.05em;color:var(--dimmer);opacity:.85}
+.msg .tx{border-left:2px solid var(--ac,#3b4457);box-shadow:inset 3px 0 10px -8px var(--ac,#3b4457)}
+.msg.me .tx{border-left-color:var(--ac,#22d3ee)}
+.msg.sys .tx{border-left:0;box-shadow:none}
+@media(hover:hover){.msg .tx{transition:border-color .15s,background .15s}}
+
+/* ============ opening scene / debate / silent ============ */
+.scene-p{font-size:13px;line-height:1.6;color:#d9d2c4;padding:3px 0}
+.scenenote{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line2);font-size:12px;color:var(--dimmer);line-height:1.55}
+.silentline{margin:0 0 12px;padding:9px 12px;border-radius:11px;font-size:12px;line-height:1.5;color:#fecaca;
+  border:1px solid rgba(239,68,68,.32);background:linear-gradient(90deg,rgba(239,68,68,.14),rgba(239,68,68,.03))}
+.debatebox .dbar{position:relative;height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:9px}
+.debatebox .dbar i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:99px;
+  background:linear-gradient(90deg,#f59e0b,#ef4444);transition:width .5s cubic-bezier(.2,.9,.2,1)}
+.debatebox .tiny{margin-bottom:2px}
+.silentbar{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.silentbar .sk{font-size:11.5px;font-weight:800;color:#fca5a5;letter-spacing:.02em}
+.silentbar .st{font-size:10.5px;color:var(--dimmer);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar .gbar{display:flex;gap:6px;flex:1;min-width:0}
+.gbtn{flex:1;min-width:0;padding:9px 6px;border-radius:10px;border:1px solid rgba(239,68,68,.3);
+  background:rgba(239,68,68,.1);font-size:11px;font-weight:700;color:#fecaca;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:transform .14s,border-color .14s,background .14s}
+.gbtn:active{transform:scale(.95)}
+
+/* ============ phase transition banner ============ */
+#phasefx{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;pointer-events:none}
+#phasefx.on{display:flex;pointer-events:auto;background:#04060b;animation:pfxBg 1.2s ease both}
+@keyframes pfxBg{0%{opacity:0}12%{opacity:1}82%{opacity:1}100%{opacity:0}}
+#phasefx .pfx-beam{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 66%);
+  animation:pfxSweep .9s cubic-bezier(.3,.7,.2,1) both}
+@keyframes pfxSweep{0%{transform:translateX(-80%)}100%{transform:translateX(80%)}}
+#phasefx .pfx-in{text-align:center;padding:0 24px;animation:pfxSlam .52s cubic-bezier(.2,1.1,.25,1) both}
+@keyframes pfxSlam{0%{opacity:0;transform:scale(1.35);filter:blur(10px)}55%{opacity:1;transform:scale(.985);filter:blur(0)}100%{transform:scale(1)}}
+#phasefx .pfx-k{font-family:var(--mono);font-size:10px;letter-spacing:.42em;color:var(--clue);margin-bottom:10px}
+#phasefx .pfx-t{font-family:var(--display);font-weight:400;font-size:clamp(30px,10vw,46px);line-height:1.05;color:#fff;
+  text-shadow:0 0 34px rgba(239,68,68,.85),0 0 80px rgba(245,158,11,.45),0 3px 0 rgba(0,0,0,.6)}
+#phasefx .pfx-s{margin-top:10px;font-size:12.5px;color:#cfd6e4;letter-spacing:.02em}
+#phasefx.night{background:radial-gradient(80% 70% at 50% 40%,rgba(120,10,20,.92),rgba(2,3,6,.96))}
+#phasefx.night .pfx-t{text-shadow:0 0 40px rgba(239,68,68,1),0 0 90px rgba(239,68,68,.6)}
+#phasefx.day{background:radial-gradient(80% 70% at 50% 40%,rgba(120,70,10,.85),rgba(3,4,8,.96))}
+#phasefx.exec{background:radial-gradient(80% 70% at 50% 40%,rgba(90,60,10,.9),rgba(3,4,8,.96))}
+#phasefx.open{background:radial-gradient(80% 70% at 50% 40%,rgba(20,40,60,.9),rgba(2,3,6,.96))}
+#phasefx .pfx-skip{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:rgba(255,255,255,.42)}
+
+/* ============ screen shake ============ */
+body.shake-soft #app{animation:shkSoft .55s cubic-bezier(.36,.07,.19,.97) both}
+body.shake-hard #app{animation:shkHard .66s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes shkSoft{10%,90%{transform:translate(-1px,1px)}30%,70%{transform:translate(2px,-2px)}50%{transform:translate(-2px,2px)}}
+@keyframes shkHard{8%,92%{transform:translate(-3px,2px) rotate(-.3deg)}28%,68%{transform:translate(5px,-4px) rotate(.4deg)}48%{transform:translate(-6px,3px) rotate(-.4deg)}75%{transform:translate(3px,2px)}}
+
+/* ============ title ============ */
+.title-wrap h1{text-shadow:0 0 30px rgba(239,68,68,.55),0 0 70px rgba(239,68,68,.28),0 3px 0 rgba(127,29,29,.6)}
+.tape{margin:12px auto 0;display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:4px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;font-weight:700;color:#14100a;
+  background:repeating-linear-gradient(45deg,#f5c34b 0 12px,#e0a92f 12px 24px);
+  box-shadow:0 6px 18px -10px rgba(245,158,11,.9),inset 0 1px 0 rgba(255,255,255,.4);transform:rotate(-1.4deg)}
 </style>
 </head>
 <body>
@@ -677,10 +820,11 @@ textarea.inp{resize:none;margin-top:10px;line-height:1.5}
 <div id="bar"><div class="inner" id="barinner"></div></div>
 <div id="overlay"><div class="ov" id="ov"></div></div>
 <div id="toast"></div>
+<div id="phasefx" data-act="skipfx"></div>
 <script>
 "use strict";
 /* =========================================================
-   크라임씬 마피아 : 막차 편 — pure client-side game engine
+   크라임씬 마피아 : 제로 아워 — pure client-side game engine
    ========================================================= */
 const $  = (s, r = document) => r.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -780,11 +924,13 @@ const ROLES = {
 };
 const R = k => ROLES[k];
 
-function roleLineup(total) {
+function roleLineup(total, mafiaN) {
+  const twoMaf = (+mafiaN >= 2) && total >= 5;   // 2마피아는 5인전에서만 균형이 맞는다
   if (total <= 2) return ['mafia', 'citizen'];
   if (total === 3) return ['mafia', 'police', 'citizen'];
   if (total === 4) return ['mafia', 'police', 'doctor', 'citizen'];
   const pool = shuffle(['soldier', 'medium', 'politician', 'citizen']);
+  if (twoMaf) return ['mafia', 'mafia', 'police', 'doctor', pool[0]];
   return ['mafia', 'police', 'doctor', pool[0], pool[1]];
 }
 
@@ -1028,7 +1174,7 @@ function composeCase(cfg) {
     code: cfg.code, scene: loc.bg,
     name: loc.name, zone: loc.zone, seat: loc.seat, kicker: loc.kicker,
     title: loc.name + ' — ' + tr.name,
-    trick: tr.name, motive: mo.name, weather: we.name, motiveLine: mo.line,
+    trick: tr.name, motive: mo.name, weather: we.name, weatherId: we.id, motiveLine: mo.line,
     victim: { name: cfg.vname, role: loc.victimRole, age: cfg.vage },
     brief: [loc.brief[0], tr.brief, we.line],
     real: SHARED_REAL.concat(tr.real),
@@ -1113,10 +1259,175 @@ const CHAT = {
   }
 };
 
-const TIER_NAME = { low: '하 · 어수룩', normal: '보통 · 평범한 어른', high: '상 · 치밀함' };
+/* ---------------- extended dialogue banks ----------------
+   반응형 잡담 · 단서 인용 · 특정인 압박 · 마피아 물타기 · 공범 보호 */
+const CHAT2 = {
+  scene: [
+    '“{vname} 씨가 저기 누워 있어요. 숨을 안 쉬어요.”',
+    '{zone} 문이 안에서 잠겨 있었다면서요? 그게 말이 돼요?',
+    '창밖에는 발자국이 없어요. 그럼 범인은 이 안에 있다는 거죠.',
+    '{trick}… 그거 누가 만들 수 있어요? 보통 사람은 못 하죠.',
+    '지금 다들 여기 있는데, 그럼 범인도 우리 중에 있네요.',
+    '{seatN} 쪽에 자국이 남아 있었어요. 다들 봤죠?',
+    '비상등이 꺼지면 또 어떻게 되는 거예요. 여기서 기다리는 건가요.',
+    '“{vname} 씨한테 마지막으로 말 건 사람 누구예요?”',
+    '{wx} 때문에 밖은 완전히 막혔어요. 구조대는 못 와요.',
+    '휴대폰이 하나도 안 터져요. 이거 진짜 이상한데요.',
+    '누가 문쪽에 서 있어요. 아까부터 계속 거기 있어요.',
+    '제가 본 게 있는데… 말해도 믿어줄지 모르겠어요.',
+    '{zone} 쪽 공기가 달라요. 냄새가 나요.',
+    '다들 아무것도 안 만졌죠? 현장 보존이라는 게 있잖아요.',
+    '저는 여기서 나갈 수 있을 때까지 이 자리에 있을게요. 움직이기 싫어요.',
+    '{vrole}가 이렇게 죽었다는 게 아직도 안 믿겨요.'
+  ],
+  react: [
+    '방금 그 말, 다시 한 번만 해줄래요?',
+    '그건 좀 아닌 것 같은데요. 근거가 뭐예요?',
+    '어, 그거 방금 저도 생각했어요.',
+    '잠깐. 방금 말이랑 아까 말이 다르잖아요.',
+    '흠… 저는 다르게 봤어요.',
+    '그렇게 말하면 반박하기가 어렵네요.',
+    '지금 그 말, 녹음해두고 싶네요.',
+    '아까부터 느꼈는데 말이 너무 매끄러워요. 무서울 정도로.',
+    '좋아요, 그럼 그 기준으로 다시 봐요.',
+    '그건 제가 한 말이 아닌데요.',
+    '다들 조용한데 저만 떠들고 있나요?',
+    '이 얘기 지금 하고 있는 거 맞죠?',
+    '갑자기 조용해지니까 더 무섭네요.',
+    '누구 한 명씩만 말해요. 그래야 정리가 돼요.',
+    '저 지금 기록하고 있어요. 다들 말 조심하세요.',
+    '그 말에 동의는 하는데, 결론은 안 나오네요.',
+    '조금 전이랑 온도가 달라진 것 같은데요.'
+  ],
+  alibiq: [
+    '{name} 씨는 그때 어디 있었어요? 아까 말이랑 조금 달라서요.',
+    '{name} 씨 알리바이, 한 번만 더 정확하게 말해줄래요?',
+    '{name} 씨, 아까 {zone} 쪽이라고 했죠? 거기 몇 분쯤 있었어요?',
+    '{name} 씨를 본 사람 있어요? 저 말고는 아무도 못 봤다면 곤란한데.',
+    '{name} 씨 알리바이를 확인해 줄 사람이 여기 있나요?',
+    '{name} 씨, 방금 손이 떨리던데요.',
+    '{name} 씨는 왜 아까부터 제 쪽만 봐요?',
+    '저는 {alibi}. 계속 그래요. {name} 씨는요?',
+    '{name} 씨가 {zone}에 있었다면, 거기서 누굴 만났는지 말해줘요.',
+    '순서를 바꿔서 {name} 씨부터 들어볼까요.',
+    '{name} 씨, 그 시간에 정확히 뭘 하고 있었어요? “있었다” 말고요.',
+    '{name} 씨가 사건 직후에 어디로 갔는지 아는 사람 있어요?'
+  ],
+  pressure: [
+    '{name} 씨, 대답이 자꾸 늦어요.',
+    '{name} 씨는 왜 제 말에만 반응해요?',
+    '{name} 씨, 지금 웃었죠?',
+    '{name} 씨 알리바이에는 구멍이 하나 있어요.',
+    '{name} 씨, 아까 그 단서 나왔을 때 표정이 변했어요.',
+    '저는 {name} 씨가 제일 걸려요. 이유는 말 안 해도 아시죠?',
+    '{name} 씨, 지금 변명이 세 번째예요.',
+    '{name} 씨한테만 질문이 몰리네요. 이상하지 않아요?',
+    '{name} 씨, 잠깐만 조용히 해줄래요? 정리가 안 되니까.',
+    '다들 {name} 씨를 봐요. 저만 이상하게 보는 거 아니죠?',
+    '{name} 씨, 제 눈 보고 말해봐요.',
+    '{name} 씨가 아까 말한 시각이랑 단서에 적힌 시각이 안 맞아요.'
+  ],
+  evref: [
+    'EVIDENCE #{cid} — “{ctext}” 이거 {name} 씨 설명이랑 안 맞아요.',
+    '단서 #{cid} 다시 읽어봤는데, {name} 씨 쪽이 걸려요.',
+    'EVIDENCE #{cid}에 {name} 씨 이름이 들어 있는 게 제일 걸려요.',
+    '#{cid} 보고 왔어요. “{ctext}” … 이건 누가 봐도 누명이에요.',
+    'EVIDENCE #{cid}가 오늘의 핵심이에요. 다들 이거부터 보세요.',
+    '단서 #{cid}는 너무 정확해요. 진짜라면 {name} 씨는 바로 끝이죠.',
+    '#{cid}에 나온 자국, 저는 그거 밖에서 남길 수 있다고 봐요.',
+    'EVIDENCE #{cid} — “{ctext}” 여기서 시간이 안 맞아요.',
+    '단서 #{cid} 읽고 나서 {name} 씨 쪽으로 마음이 기울었어요.',
+    '#{cid}는 모순이에요. 같은 사건을 두 번 말하는 느낌이에요.',
+    'EVIDENCE #{cid}가 누가 심은 단서 같다는 생각 안 해봤어요?',
+    '지금까지 나온 건 #{cid}까지예요. 그중 하나는 가짜라고 봐요.',
+    '#{cid}를 설명할 수 있는 사람은 한 명뿐이에요. {name} 씨요.',
+    '단서 #{cid}에 있는 그 부분, 아까 {name} 씨가 먼저 말했죠. 이상해요.'
+  ],
+  summary: [
+    '정리하면 ① {name} 씨 알리바이 ② EVIDENCE #{cid} ③ {other} 씨 침묵. 저는 ②가 제일 걸려요.',
+    '지금까지 {name} 씨 쪽 증거가 두 개, {other} 씨 쪽이 하나예요. 수로는 {name} 씨예요.',
+    '단서를 시간 순서로 놓으면 {name} 씨만 설명이 안 돼요.',
+    '{other} 씨는 계속 조용하고, {name} 씨는 계속 말이 많아요. 저는 둘 다 의심스러워요.',
+    '확실한 건 하나예요. 범인은 이 안에 있고, 단서는 누군가가 만들었다는 것.',
+    '저는 {name} 씨부터 정리하고 싶어요. 다른 분들 생각은 달라도 그건 확인해야 해요.',
+    '근거 약한 지목은 오늘 하루를 버리는 거예요. 저는 한 명만 확실히 하고 싶어요.',
+    '지금 표를 모으면 {name} 씨 아니면 {other} 씨예요. 그 둘 중 하나는 반드시 범인이에요.'
+  ],
+  joke: [
+    '이 열차가 어디쯤인지도 모르겠어요. 폰 배터리 12%예요.',
+    '저 커피 마시다 쏟았어요. 그래서 셔츠가 이래요. 안 믿으시겠지만요.',
+    '여기 난방 왜 이래요. 발이 얼어서 말이 안 나와요.',
+    '아까 창밖에 누가 서 있는 줄 알았는데, 아니더라고요. 진짜 무서웠어요.',
+    '저 원래 이런 거 잘 맞히는 편인데, 오늘은 감이 안 와요.',
+    '만약 제가 범인이면 이렇게 떨지도 않았겠죠.',
+    '이 상황이 영화 같아요. 안 좋은 쪽으로요.',
+    '누구 핸드폰 진동 소리 났어요? 지금.',
+    '아무도 안 내리고 아무도 안 도와주고, 이게 말이 되나 싶어요.',
+    '저 {tag}인데, 이런 데서 이렇게 만나네요. 참.',
+    '집에 가면 이 얘기 아무한테도 못 하겠어요. 아무도 안 믿어줄 거라서.',
+    '배고픈 사람 저밖에 없나요? 아까부터 그 생각만 나요.'
+  ],
+  deflect: [
+    '{other} 씨가 조용한 게 저는 더 걸려요. {name} 씨 말은 앞뒤가 맞아요.',
+    '지금 {name} 씨를 지목하면 시간만 버려요. {other} 씨 알리바이부터 봐야 해요.',
+    '저도 {name} 씨가 의심스럽긴 한데, 지금 흐름은 누가 만든 것 같아요.',
+    '그 단서는 {name} 씨가 아니라 {other} 씨 자리에서 나온 거예요.',
+    '다들 한 사람만 보는 것 같은데, 저는 {other} 씨가 오늘 대답을 한 번도 안 했어요.',
+    '{name} 씨를 끝내면 정보가 하나도 안 남아요. 저는 반대예요.',
+    '솔직히 지금 분위기가 무서워요. 다들 한 명씩 몰아가고 있잖아요.',
+    '저라면 {other} 씨를 먼저 물어볼 거예요. 순서가 이상해요.',
+    '{name} 씨 말도 일리가 있어요. 그런데 그럼 {other} 씨는 왜 가만히 있어요?'
+  ],
+  partnerdef: [
+    '{name} 씨는 아까 제 옆에 있었어요. 제가 봤어요.',
+    '{name} 씨 지목은 좀 억울한 것 같은데요. 확실한 근거 있어야죠.',
+    '저는 {name} 씨보다 {other} 씨가 훨씬 수상해요.',
+    '{name} 씨 말이 사실이라면 오늘은 다른 사람을 봐야 해요.',
+    '{name} 씨한테 그런 단서가 나왔다고 해서 바로 범인은 아니잖아요.',
+    '한 번만 더 생각해봐요. {name} 씨를 보내면 내일 우리가 더 위험해요.'
+  ],
+  settle: [
+    '좋아요, {name} 씨로 가죠. 대신 내일 설명할 수 있어야 해요.',
+    '저는 아직 반대예요. 단서 하나로 사람을 보내면 안 되죠.',
+    '지금 결정하면 돌아올 수 없어요. 한 번만 더 확인해요.',
+    '분위기에 밀려서 정하지 말아요. 근거부터 다시 읽어요.',
+    '저는 {name} 씨요. 틀리면 제 책임이에요.',
+    '모두 다 같은 생각인 게 오히려 이상해요.'
+  ]
+};
+Object.assign(CHAT, CHAT2);
+/* 기존 등급별 대사도 넉넉하게 늘린다 */
+const _more = (bank, lines) => { if (Array.isArray(bank)) bank.push.apply(bank, lines); };
+_more(CHAT.open.low, ['누가 좀 도와주세요. 저는 이게 처음이에요.', '아무 말이라도 해야겠죠… 저는 잘 못 했어요.', '단서가 뭐예요? 무슨 뜻인지 하나도 모르겠어요.', '다들 저만 보지 말아 주세요. 무서워요.']);
+_more(CHAT.open.normal, ['저는 오늘 처음 겪는 일이라… 다들 봐주세요.', '창밖이 너무 조용해요. 그게 제일 무서워요.', '누가 정리해주면 좋겠는데, 없으면 제가 할게요.', '지금부터 한 명씩 알리바이 말하는 거 어때요?', '단서 두 개면 풀 수 있는 사건이에요. 다들 포기하지 마요.']);
+_more(CHAT.open.high, ['먼저 용의선상에서 빼야 할 사람부터 정하죠. 시간이 없어요.', '지금 말이 많고 적음이 아니라, 말이 바뀌는 사람을 봐야 해요.', '단서 조합이 이미 특정 인물을 가리켜요. 확인만 하면 돼요.']);
+_more(CHAT.clue.normal, ['단서가 두 개인데 서로 다른 사람을 가리켜요. 하나는 누가 만들었겠죠.', '이 단서, 시간이 아니라 위치가 이상해요. 거기 있을 이유가 없어요.', '아까부터 단서만 보고 있는데 손이 떨려요. 내용이 너무 구체적이에요.']);
+_more(CHAT.clue.high, ['단서의 시간과 알리바이의 시간을 겹쳐 보면 한 사람만 안 맞아요.', '이건 정황이 아니라 물리적 증거예요. 반박하려면 다른 근거가 필요해요.']);
+_more(CHAT.accuse.normal, ['{name} 씨, 아까 그 얘기 안 했으면 아무도 몰랐을 거예요. 왜 먼저 말했어요?', '{name} 씨는 알리바이를 두 번 바꿨어요. 그게 제일 큰 문제예요.', '{name} 씨 말이 맞다면 단서 하나가 통째로 설명이 안 돼요.']);
+_more(CHAT.accuse.high, ['{name} 씨가 {other} 씨를 감싸는 말을 두 번 했어요. 관계가 있는 건가요?', '{name} 씨는 지금 단서를 사람 쪽으로 돌리고 있어요. 그 습관이 걸려요.']);
+_more(CHAT.defend.normal, ['저는 {alibi}. 그 자리에서 한 발도 안 움직였어요.', '그 단서가 저를 가리키는 것처럼 보이는 게 오히려 이상해요. 너무 정확하니까요.', '저 지금 화난 게 아니라 무서운 거예요. 구분 좀 해주세요.']);
+_more(CHAT.defend.high, ['저를 지목하는 근거가 단서 하나라면, 그 단서를 먼저 만든 사람을 찾아야 해요.', '제 알리바이는 처음부터 끝까지 같아요. 바뀐 사람을 보세요.']);
+_more(CHAT.agree.normal, ['그 말은 저도 동의해요. 그럼 {name} 씨부터 확인해보죠.', '좋아요, 방향은 맞아요. 다만 결정은 조금 더 듣고 해요.']);
+_more(CHAT.doubt.normal, ['아직 아무것도 정해진 게 없어요. 다들 너무 빨라요.', '이러다 진짜 범인 놓치고 엉뚱한 사람 보내는 거 아니에요?']);
+_more(CHAT.nervous.normal, ['불이 또 깜빡이면 저는 진짜 못 버텨요.', '누가 숨 크게 쉬는 소리 들려요. 지금.']);
+_more(CHAT.forensic.normal, ['문이 안에서 잠겼다는 말은 아무 의미 없어요. 바깥에서도 만들 수 있으니까요.', '시간이 맞지 않으면 그 시간에 움직인 사람을 봐야 해요.', '증거가 사람 이름을 부르면 그건 누가 써준 대본이에요.']);
+
+const TIER_NAME = {
+  1: '1단계 · 초보', 2: '2단계 · 일반', 3: '3단계 · 보통', 4: '4단계 · 고수', 5: '5단계 · 마스터',
+  low: '1단계 · 초보', normal: '3단계 · 보통', high: '5단계 · 마스터'
+};
+const TIER_DESC = {
+  1: '기분과 눈치로만 움직입니다. 단서를 절반쯤 흘려듣고 남의 말에 쉽게 넘어갑니다.',
+  2: '단서를 알아보지만 분위기에 잘 휩쓸립니다. 확신 없이 표를 던집니다.',
+  3: '단서와 알리바이를 합리적으로 엮습니다. 다만 가끔 확신에 차서 틀립니다.',
+  4: '투표 이력과 알리바이 모순을 추적하고, 마피아의 거짓 주장까지 의심합니다.',
+  5: '감식을 교차심문하듯 파고들고, 마피아끼리 말을 맞추며 경찰·의사까지 사칭합니다.'
+};
+const TNUM = t => (typeof t === 'number' ? Math.max(1, Math.min(5, t)) : t === 'low' ? 1 : t === 'high' ? 5 : 3);
+const TBAND = t => { const n = TNUM(t); return n <= 2 ? 'low' : n <= 3 ? 'normal' : 'high'; };
 
 function fillLine(tpl, ctx) {
-  return String(tpl).replace(/\{(name|other|seat|seatN|zone|n|alibi)\}/g, (m, k) => {
+  return String(tpl).replace(/\{(name|other|seat|seatN|zone|n|alibi|cid|ctext|tag|vname|vrole|trick|wx)\}/g, (m, k) => {
     if (k === 'seatN') return SC().seat;
     if (k === 'zone') return SC().zone;
     return ctx[k] != null ? ctx[k] : '';
@@ -1127,7 +1438,7 @@ function fillLine(tpl, ctx) {
    ========================================================= */
 let G = null;
 let lastLayout = null, lastOv = null;
-const UI = { passOk: null, peek: false, codex: false, caseOpen: false, pick: null, barKey: '', typing: null, flash: null };
+const UI = { passOk: null, peek: false, codex: false, caseOpen: false, pick: null, barKey: '', typing: null, flash: null, pinSel: null };
 let timers = [];
 function after(ms, fn) { const t = setTimeout(() => { timers = timers.filter(x => x !== t); try { fn(); } catch (e) { console.error(e); } }, ms); timers.push(t); return t; }
 function clearTimers() { timers.forEach(clearTimeout); timers = []; }
@@ -1154,21 +1465,24 @@ function startGame(cfg) {
   const caseCfg = (cfg.caseCfg && cfg.caseCfg.loc) ? cfg.caseCfg : rollCase();
   const total = Math.max(2, Math.min(5, cfg.total));
   const humans = Math.max(1, Math.min(total, cfg.humans));
+  const mafiaN = (total >= 5 && +cfg.mafiaN === 2) ? 2 : 1;
   G = {
-    v: 3,
-    cfg: { case: caseCfg, total, humans, tier: cfg.tier, names: (cfg.names || []).slice(0, humans) },
+    v: 4,
+    cfg: { case: caseCfg, total, humans, tier: cfg.tier, mafiaN, names: (cfg.names || []).slice(0, humans) },
     phase: 'deal', stage: 'deal', round: 1,
     players: [], humans: [], lineup: [],
-    clues: [], chat: [], votes: {}, verdicts: {},
+    clues: [], chat: [], votes: {}, verdicts: {}, pins: {},
     nom: null, defense: null, verdict: null, exec: null, dawn: null, night: {},
     turn: null, winner: null, seq: 0, lastLine: '',
+    said: [], claims: {}, voteHistory: [], nightMafiaTarget: null,
+    openingLines: 0, openingAt: 0, debateLines: 0, debateOpen: false,
     stats: { days: 0, nights: 0, clues: 0 },
     startedAt: Date.now()
   };
   G.cfg.names = G.cfg.names.map((n, i) => (n || '').trim());
   buildPlayers();
   G.clues = buildClues();
-  UI.passOk = null; UI.peek = false; UI.pick = null; UI.caseOpen = false; UI.typing = null; UI.barKey = ''; UI.mafiaFake = false; UI.peekPid = null;
+  UI.passOk = null; UI.peek = false; UI.pick = null; UI.caseOpen = false; UI.typing = null; UI.barKey = ''; UI.mafiaFake = false; UI.peekPid = null; UI.pinSel = null;
   lastLayout = null; lastOv = null;
   G.dealIdx = 0;
   G.dealPhase = 'intro';
@@ -1178,7 +1492,7 @@ function startGame(cfg) {
 function buildPlayers() {
   const { total, humans, names } = G.cfg;
   const tierFor = () => G.cfg.tier;
-  G.lineup = roleLineup(total);
+  G.lineup = roleLineup(total, G.cfg.mafiaN);
   const roles = shuffle(G.lineup);
   const taken = new Set();
   const players = [];
@@ -1210,7 +1524,7 @@ function buildPlayers() {
 
 function buildClues() {
   const sc = SC();
-  const maf = G.players.find(p => p.role === 'mafia');
+  const mafs = G.players.filter(p => p.role === 'mafia');
   const innocents = G.players.filter(p => p.role !== 'mafia');
   const kinds = ['real', 'flavor'].concat(shuffle(['false', 'flavor', 'real', 'false', 'real', 'flavor', 'false', 'real']));
   const realPool = shuffle(sc.real);
@@ -1221,8 +1535,12 @@ function buildClues() {
   const fill = (tpl, who) => fillLine(tpl, { name: who.name, seat: who.seat, alibi: alibiOf(who) });
   return kinds.map((k, i) => {
     let text = '', sub = null;
-    if (k === 'real') { text = fill(realPool[ri_++ % realPool.length], maf); sub = maf.id; }
-    else if (k === 'false') { const t = picks[fi % picks.length]; fi++; text = fill(falsePool[(fi - 1) % falsePool.length], t); sub = t.id; }
+    if (k === 'real') {
+      /* 2마피아 판: 진짜 단서가 두 사람에게 번갈아 걸리도록 돌려 쓴다 */
+      const idx = ri_++;
+      const who = mafs[idx % mafs.length];
+      text = fill(realPool[idx % realPool.length], who); sub = who.id;
+    } else if (k === 'false') { const t = picks[fi % picks.length]; fi++; text = fill(falsePool[(fi - 1) % falsePool.length], t); sub = t.id; }
     else { text = flavPool[fli++ % flavPool.length]; }
     return { id: i + 1, text, kind: k, sub, round: 0 };
   });
@@ -1239,17 +1557,19 @@ function revealClues(n, round) {
    CHAT
    ========================================================= */
 function addChat(who, text, kind) {
-  G.chat.push({ id: ++G.seq, pid: who ? who.id : null, name: who ? who.cast.name === who.name ? who.name : who.name : '', text, kind: kind || 'bot', round: G.round });
+  if ((kind === 'bot') && text && typeof claimLine === 'function') claimLine(text);
+  if ((kind === 'bot') && text) speak(text, G.phase === 'night' ? 'night' : 'calm', who ? !!who.fem : false);
+  G.chat.push({ id: ++G.seq, pid: who ? who.id : null, name: who ? who.name : '', text, kind: kind || 'bot', round: G.round, t: Date.now() });
   if (G.chat.length > 140) G.chat = G.chat.slice(-140);
   G.lastLine = text;
 }
 function sysChat(text) {
-  G.chat.push({ id: ++G.seq, pid: null, name: '', text, kind: 'sys', round: G.round });
+  G.chat.push({ id: ++G.seq, pid: null, name: '', text, kind: 'sys', round: G.round, t: Date.now() });
   if (G.chat.length > 140) G.chat = G.chat.slice(-140);
 }
 
 function pickTargetFor(bot, exclude) {
-  const pool = alivePlayers().filter(p => p.id !== bot.id && p.id !== exclude);
+  const pool = alivePlayers().filter(p => p.id !== bot.id && p.id !== exclude && !isPartner(bot, p));
   if (!pool.length) return null;
   const scored = pool.map(p => ({ p, s: pubSuspicion(p.id) + Math.random() * 1.2 }));
   scored.sort((a, b) => b.s - a.s);
@@ -1260,59 +1580,325 @@ function pubSuspicion(id) {
   G.clues.forEach(c => { if (c.round && c.sub === id) s += (c.kind === 'real' ? 1.3 : 1.0); });
   const p = byId(id);
   if (p) s += (p.nominatedCount || 0) * 0.4;
+  const h = (G.voteHistory || []).slice(-1)[0];
+  if (h && h.votes) s += Object.keys(h.votes).filter(k => h.votes[k] === id).length * 0.45;
   return s;
 }
 
-function botLine(bot, kind) {
-  const bank = (CHAT[kind] && (CHAT[kind][bot.tier] || CHAT[kind].normal)) || CHAT.doubt.normal;
-  const others = alivePlayers().filter(p => p.id !== bot.id);
-  const t = pickTargetFor(bot);
-  const other = others.filter(p => !t || p.id !== t.id)[0];
-  const ctx = {
-    name: t ? t.name : '', other: other ? other.name : (t ? t.name : ''),
-    seat: t ? t.seat : bot.seat, n: alivePlayers().length
-  };
-  let line = pick(bank);
-  for (let i = 0; i < 4 && fillLine(line, ctx) === G.lastLine; i++) line = pick(bank);
-  return fillLine(line, ctx);
+/* =========================================================
+   AI 대화 · 추리 엔진
+   - 한 판에 같은 문장을 두 번 하지 않는다 (G.said)
+   - 맥락(단서·지목·투표 이력·직업 정보)을 문장에 직접 끌어온다
+   ========================================================= */
+function mafiasAlive() { return G.players.filter(p => p.role === 'mafia' && p.alive); }
+function isPartner(a, b) { return !!(a && b && a.role === 'mafia' && b.role === 'mafia' && a.id !== b.id); }
+function partnerOf(p) { return (p && p.role === 'mafia') ? (G.players.find(x => x.role === 'mafia' && x.id !== p.id) || null) : null; }
+function clueAgainst(pid) { const l = G.clues.filter(c => c.round && c.sub === pid); return l.length ? l[l.length - 1] : null; }
+function shortText(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+function claimLine(t) {
+  if (!t) return t;
+  if (!Array.isArray(G.said)) G.said = [];
+  if (G.said.indexOf(t) < 0) G.said.push(t);
+  if (G.said.length > 420) G.said = G.said.slice(-420);
+  return t;
+}
+function isSaid(t) { return Array.isArray(G.said) && G.said.indexOf(t) >= 0; }
+function freshFrom(lines) { const pool = lines.filter(l => l && !isSaid(l)); return pool.length ? pick(pool) : null; }
+function bankFor(kind, tier) {
+  const b = CHAT[kind];
+  if (!b) return CHAT.doubt.normal || [];
+  if (Array.isArray(b)) return b;
+  return b[TBAND(tier)] || b.normal || b.low || [];
+}
+function canFill(tpl, ctx) {
+  const need = String(tpl).match(/\{(\w+)\}/g) || [];
+  return need.every(tag => { const k = tag.slice(1, -1); return ctx[k] != null && ctx[k] !== ''; });
 }
 
-function scheduleChat() {
-  const bots = aliveBots();
-  if (!bots.length) return;
-  const speakers = shuffle(bots).slice(0, Math.min(bots.length, 2 + ri(2)));
-  let delay = 1100;
-  speakers.forEach((b) => {
-    after(delay, () => {
-      if (!G || (G.phase !== 'day' && G.phase !== 'defense')) return;
-      const kind = chance(0.45) ? 'clue' : (chance(0.5) ? 'open' : 'forensic');
-      addChat(b, botLine(b, kind), 'bot');
-      save(); render();
-    });
-    delay += rnd(1500, 3400);
+function ctxFor(bot, opts) {
+  opts = opts || {};
+  const pool = alivePlayers().filter(p => p.id !== bot.id && !isPartner(bot, p));
+  const rank = pool.map(p => ({ p, s: pubSuspicion(p.id) + Math.random() * 1.1 })).sort((a, b) => b.s - a.s).map(x => x.p);
+  const preferTown = bot.role === 'mafia' ? (rank.find(p => p.role !== 'mafia') || rank[0]) : rank[0];
+  const target = opts.target || preferTown || null;
+  const other = rank.find(p => !target || p.id !== target.id) || null;
+  const clues = G.clues.filter(c => c.round);
+  const clue = opts.clue || (clues.length ? clues[ri(clues.length)] : null);
+  return {
+    name: target ? target.name : '', other: other ? other.name : (target ? target.name : ''),
+    seat: target ? target.seat : bot.seat, n: alivePlayers().length,
+    alibi: alibiOf(bot), tag: bot.cast.tag,
+    vname: SC().victim ? SC().victim.name : '피해자',
+    vrole: SC().victim ? SC().victim.role : '피해자',
+    trick: SC().trick, wx: SC().weather,
+    cid: clue ? pad2(clueNoById(clue.id)) : null,
+    ctext: clue ? shortText(clue.text, 38) : null,
+    target, otherP: other, clue
+  };
+}
+
+/* 특정 맥락이 필요한 대사는 직접 조립한다 (지목·직업 주장·투표 이력) */
+function specialLine(bot, kind, ctx) {
+  const tier = TNUM(bot.tier);
+  if (kind === 'claimPolice' && bot.role === 'police') {
+    const hits = bot.intel.filter(i => { const p = byId(i.targetId); return i.verdict === 'mafia' && p && p.alive; });
+    if (!hits.length) return null;
+    if (tier <= 2 && !chance(0.45)) return null;
+    const h = hits[hits.length - 1];
+    G.claims = G.claims || {}; G.claims[bot.id] = 'police';
+    return claimLine(freshFrom([
+      `저 경찰이에요. 밤에 ${h.name} 씨를 조사했는데 마피아였어요.`,
+      `더는 못 숨기겠어요. 제가 경찰이고, ${h.name} 씨는 마피아예요.`,
+      `조사 결과부터 말할게요. ${h.name} 씨 — 마피아. 이건 제가 직접 본 거예요.`,
+      `밤에 확인한 게 있어요. ${h.name} 씨는 마피아입니다. 저 경찰이에요.`
+    ]) || `저 경찰이에요. ${h.name} 씨는 마피아예요.`);
+  }
+  if (kind === 'mediumReveal' && bot.role === 'medium') {
+    const dead = G.players.filter(p => !p.alive);
+    if (!dead.length) return null;
+    const liars = Object.keys(G.claims || {}).map(byId).filter(p => p && p.alive && dead.some(d => d.role === G.claims[p.id]));
+    if (liars.length) {
+      const l = liars[0], d = dead.find(x => x.role === G.claims[l.id]);
+      return claimLine(freshFrom([
+        `${l.name} 씨가 ${R(G.claims[l.id]).name}라고 했죠. 그런데 죽은 ${d.name} 씨가 ${R(d.role).name}이었어요.`,
+        `잠깐, ${l.name} 씨. 진짜 ${R(G.claims[l.id]).name}는 ${d.name} 씨였어요. 저는 그걸 봤어요.`
+      ]) || `${l.name} 씨 말은 거짓이에요.`);
+    }
+    const d = pick(dead);
+    return claimLine(freshFrom([
+      `죽은 ${d.name} 씨는 ${R(d.role).name}이었어요. 저는 그걸 볼 수 있어요.`,
+      `${d.name} 씨의 직업은 ${R(d.role).name}이었습니다. 그 사람이 왜 죽었는지 생각해봐요.`,
+      `제가 보는 게 있어요. ${d.name} 씨는 ${R(d.role).name}. 이건 숨길 수 없는 거예요.`
+    ]));
+  }
+  if (kind === 'bluff' && bot.role === 'mafia') {
+    if (bot.bluffUsed || tier <= 2) return null;
+    const t = ctx.target && ctx.target.role !== 'mafia' ? ctx.target : null;
+    if (!t) return null;
+    const claim = (tier >= 5 && chance(0.5)) ? 'doctor' : 'police';
+    const line = claim === 'police'
+      ? freshFrom([`저 사실 경찰이에요. ${t.name} 씨 조사했는데 시민이었어요.`, `숨기려 했는데… 저 경찰이에요. ${t.name} 씨는 시민이에요.`])
+      : freshFrom([`저 의사예요. 어젯밤 ${t.name} 씨를 치료했어요.`, `제가 의사예요. ${t.name} 씨 살리려고 밤새 그쪽에 있었어요.`]);
+    if (!line) return null;
+    bot.bluffUsed = true;
+    G.claims = G.claims || {}; G.claims[bot.id] = claim;
+    return claimLine(line);
+  }
+  if (kind === 'partnerdef') {
+    const p = partnerOf(bot);
+    if (!p) return null;
+    const t = (ctx.target && ctx.target.id !== p.id && ctx.target.role !== 'mafia') ? ctx.target.name : (ctx.other || '다른 사람');
+    return claimLine(freshFrom([
+      `${p.name} 씨는 아까 제 옆에 있었어요. 제가 봤어요.`,
+      `${p.name} 씨 지목은 억울해 보여요. 확실한 근거 있어요?`,
+      `저는 ${p.name} 씨보다 ${t} 씨가 훨씬 수상해요.`,
+      `${p.name} 씨를 보내면 오늘 얻는 게 없어요. ${t} 씨부터 봐야죠.`
+    ]));
+  }
+  if (kind === 'deflect' && bot.role === 'mafia') {
+    const t = ctx.target && ctx.target.role !== 'mafia' ? ctx.target : null;
+    if (!t) return null;
+    const c = clueAgainst(t.id);
+    const lines = c ? [
+      `EVIDENCE #${pad2(clueNoById(c.id))}이 ${t.name} 씨를 직접 부르고 있어요. 이건 설명이 안 돼요.`,
+      `단서 #${pad2(clueNoById(c.id))} — “${shortText(c.text, 32)}” 이 정도면 ${t.name} 씨 얘기는 끝난 거죠.`,
+      `${t.name} 씨, #${pad2(clueNoById(c.id))}에 나온 그 자리 설명 좀 해봐요.`
+    ] : [
+      `저는 ${t.name} 씨가 계속 말을 돌리는 게 걸려요.`,
+      `${t.name} 씨는 왜 질문에는 답을 안 해요?`
+    ];
+    return claimLine(freshFrom(lines));
+  }
+  if (kind === 'crossVote') {
+    const h = (G.voteHistory || []).slice(-1)[0];
+    if (!h || !h.votes) return null;
+    const entries = Object.keys(h.votes).filter(pid => { const t = byId(h.votes[pid]); return t && t.alive && pid !== bot.id; });
+    if (!entries.length) return null;
+    const pid = pick(entries), voter = byId(pid), tgt = byId(h.votes[pid]);
+    if (!voter || !tgt) return null;
+    return claimLine(freshFrom([
+      `${h.round}일차에 ${voter.name} 씨가 ${tgt.name} 씨한테 표를 줬죠. 그 판단 지금도 유효해요?`,
+      `지난 투표에서 ${voter.name} 씨는 ${tgt.name} 씨를 지목했어요. 오늘은 왜 조용해요?`,
+      `${voter.name} 씨, 어제 ${tgt.name} 씨를 의심했으면서 오늘은 다른 사람을 보는 이유가 뭐예요?`
+    ]));
+  }
+  if (kind === 'evref') {
+    const t = ctx.target;
+    const c = t ? clueAgainst(t.id) : null;
+    if (c && chance(0.72)) {
+      return claimLine(freshFrom([
+        `EVIDENCE #${pad2(clueNoById(c.id))} — “${shortText(c.text, 36)}” 이거 ${t.name} 씨 알리바이랑 정면으로 부딪혀요.`,
+        `#${pad2(clueNoById(c.id))}이 ${t.name} 씨를 가리키는데, 그 자리에 있었다는 말과 안 맞아요.`,
+        `${t.name} 씨, #${pad2(clueNoById(c.id))} 설명부터 해줘요. 지금 말이 두 개예요.`
+      ]));
+    }
+  }
+  if (kind === 'defend' && ctx.alibi) {
+    return claimLine(freshFrom([
+      `저요? 저는 ${ctx.alibi}. 그 자리에서 안 움직였어요.`,
+      `제 알리바이는 ${ctx.alibi}. 처음부터 한 번도 안 바뀌었어요.`
+    ]));
+  }
+  return null;
+}
+
+function composeLine(bot, ctx) {
+  const who = ctx.name || '누군가';
+  const pre = ['솔직히 말하면', '지금 상황에서', '다시 생각해도', '한 가지만 짚으면', '제가 보기엔'];
+  const body = [
+    `${who} 씨 쪽으로 마음이 기우는데, 확신은 없어요.`,
+    '단서가 아직 적어서 이르다는 생각도 들어요.',
+    '말이 많아질수록 누가 숨기고 있는지 보이기 시작하네요.',
+    '오늘 정리하지 못하면 내일은 더 어려워져요.',
+    `${who} 씨 말이 계속 머리에 남아요.`
+  ];
+  for (let i = 0; i < 24; i++) {
+    const t = pick(pre) + ' ' + pick(body);
+    if (!isSaid(t)) return t;
+  }
+  return pick(pre) + ' ' + who + ' 씨부터 다시 짚어봅시다.';
+}
+
+function aiLine(bot, kind) {
+  const ctx = ctxFor(bot);
+  const special = specialLine(bot, kind, ctx);
+  if (special) return special;
+  const bank = bankFor(kind, bot.tier);
+  for (let i = 0; i < 22; i++) {
+    const tpl = bank[ri(bank.length)];
+    if (!tpl || !canFill(tpl, ctx)) continue;
+    const t = fillLine(tpl, ctx);
+    if (t && t.length > 4 && !isSaid(t)) return claimLine(t);
+  }
+  const alts = ['joke', 'react', 'doubt', 'alibiq', 'nervous'];
+  for (const k of shuffle(alts)) {
+    const bank2 = bankFor(k, bot.tier);
+    for (let i = 0; i < 10; i++) {
+      const tpl = bank2[ri(bank2.length)];
+      if (!tpl || !canFill(tpl, ctx)) continue;
+      const t = fillLine(tpl, ctx);
+      if (t && t.length > 4 && !isSaid(t)) return claimLine(t);
+    }
+  }
+  return claimLine(composeLine(bot, ctx));
+}
+
+function chooseKind(bot) {
+  const tier = TNUM(bot.tier);
+  const clues = G.clues.filter(c => c.round);
+  const p = partnerOf(bot);
+  const pPressure = p && (Object.keys(G.votes || {}).some(k => G.votes[k] === p.id) || (G.nom && ((G.nom.top || []).indexOf(p.id) >= 0)));
+  const dead = G.players.filter(x => !x.alive);
+  const w = [];
+  const add = (k, n) => { for (let i = 0; i < n; i++) w.push(k); };
+  if (G.phase === 'opening') {
+    add('scene', 6); add('react', 3); add('nervous', 3); add('alibiq', 2); add('joke', 2); add('doubt', 1);
+    return pick(w) || 'scene';
+  }
+  if (bot.role === 'mafia') {
+    if (pPressure) add('partnerdef', 5);
+    if (G.round >= 2) add('bluff', tier >= 5 ? 3 : tier >= 4 ? 2 : 0);
+    add('deflect', tier >= 3 ? 5 : 2);
+    if (clues.length) add('evref', 3);
+    add('pressure', 2); add('react', 2); add('joke', 2);
+    add('summary', tier >= 4 ? 3 : 1);
+  } else if (bot.role === 'police' && bot.intel.some(i => i.verdict === 'mafia')) {
+    add('claimPolice', tier >= 4 ? 7 : 4);
+    add('pressure', 3); add('evref', 2); add('crossVote', 2);
+  } else if (bot.role === 'medium' && dead.length) {
+    add('mediumReveal', tier >= 4 ? 4 : 2);
+    add('evref', 3); add('pressure', 2); add('react', 2); add('joke', 1);
+  } else if (bot.role === 'doctor') {
+    add('summary', 3); if (clues.length) add('evref', 3); add('alibiq', 3);
+    add('pressure', 2); add('joke', 1); add('react', 2);
+  } else {
+    if (clues.length) { add('evref', 4); add('forensic', tier >= 4 ? 4 : 2); }
+    add('summary', 2); add('alibiq', 3); add('pressure', 2); add('react', 3);
+    add('joke', 2); add('doubt', 2);
+    if ((G.voteHistory || []).length && tier >= 4) add('crossVote', 3);
+  }
+  if (tier <= 2) { add('joke', 4); add('doubt', 3); add('react', 3); }
+  return pick(w) || 'react';
+}
+
+function botSpeak(bot, kind) {
+  if (!bot || !bot.alive || !G) return;
+  if (isSilent(bot)) {
+    const gesture = pick([
+      '(말을 잇지 못한 채 떨리는 손으로 한쪽을 가리킨다…)',
+      '(고개를 세차게 젓는다… 🤫)',
+      '(숨을 몰아쉬며 벽을 짚는다. 아무 말도 나오지 않는다.)',
+      '(눈으로만 한 사람을 응시한다. 말은 하지 못한다.)',
+      '(입술을 몇 번 떼었다가 닫는다. 소리가 나오지 않는다.)'
+    ]);
+    addChat(bot, gesture, 'bot');
+    if (G.phase === 'day') G.debateLines = Math.min(9, (G.debateLines || 0) + 1);
+    if (G.phase === 'opening') G.openingLines = (G.openingLines || 0) + 1;
+    save(); render(); return;
+  }
+  const line = aiLine(bot, kind || chooseKind(bot));
+  if (!line) return;
+  addChat(bot, line, 'bot');
+  if (G.phase === 'day') G.debateLines = Math.min(9, (G.debateLines || 0) + 1);
+  if (G.phase === 'opening') G.openingLines = (G.openingLines || 0) + 1;
+  save(); render();
+}
+function queueSpeak(bot, delay, kind) {
+  if (!bot || !bot.alive) return;
+  const at = Math.max(380, delay);
+  after(Math.max(150, at - 750), () => {
+    if (!G || !bot.alive || UI.typing) return;
+    UI.typing = bot.id; render();
+  });
+  after(at, () => {
+    if (!G || !bot.alive) return;
+    if (G.phase !== 'day' && G.phase !== 'defense' && G.phase !== 'opening') return;
+    if (UI.typing === bot.id) UI.typing = null;
+    botSpeak(bot, kind);
   });
 }
+function startTalkRound(n) {
+  if (!G) return;
+  const bots = shuffle(aliveBots());
+  if (!bots.length) return;
+  const count = Math.min(bots.length, n || 3);
+  const base = [500, 1500, 2500, 3600];
+  for (let i = 0; i < count; i++) queueSpeak(bots[i], base[i] + rnd(0, 420));
+}
+function startOpening() {
+  if (!G) return;
+  const bots = shuffle(aliveBots());
+  const kinds = ['scene', 'nervous', 'scene', 'alibiq'];
+  bots.slice(0, Math.min(bots.length, 3)).forEach((b, i) => queueSpeak(b, 700 + i * 1200 + rnd(0, 320), kinds[i % kinds.length]));
+  after(7600, () => { if (G && G.phase === 'opening') startTalkRound(2); });
+}
+function scheduleChat() {
+  if (!G) return;
+  if (G.phase === 'opening') { startOpening(); return; }
+  startTalkRound(3);
+}
+function botLine(bot, kind) { return aiLine(bot, kind || chooseKind(bot)); }
 
 function humanSay(text) {
   text = String(text || '').trim().slice(0, 160);
   if (!text) return;
   const me = byId(G.humans[0]);
-  const speaker = (G.phase === 'day' || G.phase === 'defense') ? (byId(G.turn && G.turn.kind === 'nominate' ? currentTurnPid() : null) || me) : me;
+  const speaker = (G.phase === 'day' || G.phase === 'defense' || G.phase === 'opening')
+    ? (byId(G.turn && G.turn.kind === 'nominate' ? currentTurnPid() : null) || me) : me;
   addChat(speaker, text, 'me');
+  if (G.phase === 'day') G.debateLines = Math.min(9, (G.debateLines || 0) + 1);
   save(); render();
   const bots = aliveBots();
   if (!bots.length) return;
-  const named = bots.find(b => text.includes(b.name));
-  const responder = named || pick(bots);
-  UI.typing = responder.id;
-  render();
-  after(rnd(900, 2200), () => {
-    if (!G || (G.phase !== 'day' && G.phase !== 'defense')) return;
-    UI.typing = null;
-    const kind = named ? 'defend' : (chance(0.5) ? 'agree' : 'accuse');
-    addChat(responder, botLine(responder, kind), 'bot');
-    save(); render();
-  });
+  const named = bots.filter(b => text.indexOf(b.name) >= 0);
+  const pool = bots.filter(b => !speaker || b.id !== speaker.id);
+  const first = named[0] || (pool.length ? pick(pool) : bots[0]);
+  if (!first) return;
+  const aboutClue = /단서|증거|트릭|밀실|감식|EVIDENCE|#\d/.test(text);
+  const kind1 = named.length ? 'defend' : aboutClue ? 'evref' : (chance(0.55) ? 'react' : 'pressure');
+  queueSpeak(first, rnd(750, 1700), kind1);
+  const rest = shuffle(bots.filter(b => b.id !== first.id));
+  if (rest[0] && chance(0.88)) queueSpeak(rest[0], rnd(2200, 3900), aboutClue ? 'forensic' : (chance(0.5) ? 'agree' : 'accuse'));
 }
 
 /* =========================================================
@@ -1346,22 +1932,56 @@ function needPass(pid) {
 function dealNext() {
   UI.peek = false; UI.passOk = null;
   G.dealIdx++;
-  if (G.dealIdx >= G.players.filter(p => !p.isBot).length) { beginDay(true); return; }
+  if (G.dealIdx >= G.players.filter(p => !p.isBot).length) { beginBrief(); return; }
   save(); render();
 }
 
+/* ---------------- case file intro ---------------- */
+function beginBrief() {
+  UI.pick = null; UI.peek = false; UI.passOk = null; UI.typing = null; UI.pinSel = null;
+  G.phase = 'brief'; G.stage = 'dossier';
+  playSfx('file'); haptic([30, 30, 60]);
+  save(); render();
+}
+
+/* ---------------- opening roleplay (DAY 1 · 사건 직후) ---------------- */
+function beginOpening() {
+  UI.pick = null; UI.peek = false; UI.passOk = null; UI.typing = null; UI.pinSel = null;
+  G.phase = 'opening'; G.stage = 'rp';
+  G.round = 1;
+  G.turn = null; G.votes = {}; G.verdicts = {}; G.nom = null; G.defense = null; G.verdict = null; G.exec = null; G.dawn = null;
+  G.openingLines = 0; G.openingAt = Date.now(); G.debateLines = 0; G.debateOpen = false;
+  G.silent = []; G.event = { type: 'scene' };
+  G.stats.days = 1;
+  sysChat('사건이 일어났다. 아직 아무도 움직이지 않았다 — 서로를 살펴보세요.');
+  phaseFx('open', '🧾 사건 발생', `${SC().name} · 첫 정전 전의 정적`);
+  save(); render();
+  startOpening();
+}
+
 /* ---------------- day ---------------- */
-function beginDay(first) {
+function beginDay() {
   UI.pick = null; UI.peek = false; UI.passOk = null; UI.typing = null;
   G.phase = 'day'; G.stage = 'talk';
   G.votes = {}; G.verdicts = {}; G.nom = null; G.defense = null; G.verdict = null; G.exec = null; G.dawn = null;
+  G.debateLines = 0; G.debateOpen = false; G.turn = null;
   G.stats.days++;
-  if (first) { revealClues(2, 1); sysChat('사건 현장 감식이 시작됐다. 단서 2건이 공개됐다.'); }
-  beginTurn('nominate', aliveHumans().map(p => p.id));
+  if (G.round === 2) sysChat('사건 현장 감식이 시작됐다. 단서 2건이 공개됐다.');
   if (alivePlayers().length <= 3) playSfx('heartbeat');
+  phaseFx('day', '💡 비상등 점등', `DAY ${G.round} · 상황극과 추궁이 시작됩니다`);
   save(); render();
   scheduleChat();
+}
+
+function openDebate() {
+  if (!G || G.phase !== 'day' || G.debateOpen) return;
+  G.debateOpen = true;
+  beginTurn('nominate', aliveHumans().map(p => p.id));
+  playSfx('gong'); haptic([26]);
+  toast('⚖️ 지목 투표가 열렸습니다');
+  save(); render();
   if (!G.turn.ids.length) after(700, runBotVotes);
+  else startTalkRound(2);
 }
 
 function castNomination(pid, targetId) {
@@ -1374,10 +1994,14 @@ function castNomination(pid, targetId) {
 }
 
 function botNominate(bot) {
-  if (bot.tier === 'low' && chance(0.18)) return 'skip';
+  const tier = TNUM(bot.tier);
+  if (tier <= 2 && chance(0.14)) return 'skip';
+  /* 경찰은 확인된 마피아를 지목한다 */
+  const hit = bot.intel.find(i => i.verdict === 'mafia' && byId(i.targetId) && byId(i.targetId).alive && !isPartner(bot, byId(i.targetId)));
+  if (hit && (bot.role === 'police' || chance(0.5))) return hit.targetId;
   let best = null, bestS = -999;
   alivePlayers().forEach(t => {
-    if (t.id === bot.id) return;
+    if (t.id === bot.id || isPartner(bot, t)) return;
     const s = suspicion(bot, t);
     if (s > bestS) { bestS = s; best = t; }
   });
@@ -1397,6 +2021,12 @@ function tallyNomination() {
     const t = G.votes[p.id];
     if (t && t !== 'skip' && byId(t) && byId(t).alive) counts[t] = (counts[t] || 0) + voteWeight(p);
   });
+  /* 투표 이력을 남겨 다음 날 AI가 교차심문에 쓴다 */
+  if (!Array.isArray(G.voteHistory)) G.voteHistory = [];
+  const snapshot = {};
+  Object.keys(G.votes || {}).forEach(k => { if (G.votes[k] !== 'skip') snapshot[k] = G.votes[k]; });
+  if (Object.keys(snapshot).length) G.voteHistory.push({ round: G.round, votes: snapshot });
+  if (G.voteHistory.length > 6) G.voteHistory = G.voteHistory.slice(-6);
   const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
   const max = entries.length ? entries[0][1] : 0;
   const top = entries.filter(e => e[1] === max).map(e => e[0]);
@@ -1430,7 +2060,8 @@ function beginDefense(pid) {
   if (p.isBot) {
     G.defense.kind = 'auto';
     G.defense.text = botLastWords(p);
-    G.defense.strength = p.tier === 'high' ? 1 : p.tier === 'low' ? -0.4 : 0.3;
+    const tn = TNUM(p.tier);
+    G.defense.strength = tn >= 4 ? 1 : tn <= 2 ? -0.4 : 0.3;
     addChat(p, G.defense.text, 'bot');
     playSfx('objection');
     save(); render();
@@ -1442,7 +2073,7 @@ function beginDefense(pid) {
 }
 
 function botLastWords(p) {
-  const bank = CHAT.lastWords[p.tier] || CHAT.lastWords.normal;
+  const bank = CHAT.lastWords[TBAND(p.tier)] || CHAT.lastWords.normal;
   return pick(bank);
 }
 
@@ -1488,14 +2119,17 @@ function runBotVerdicts() {
 }
 
 function botVerdict(bot, target) {
+  const tier = TNUM(bot.tier);
   if (bot.role === 'mafia') return target.role === 'mafia' ? 'no' : 'yes';
   const others = alivePlayers().filter(p => p.id !== target.id && p.id !== bot.id);
   const avg = others.length ? others.reduce((a, p) => a + pubSuspicion(p.id), 0) / others.length : 0;
-  let rel = suspicion(bot, target) - avg;
+  const rel = suspicion(bot, target) - avg;
   const intel = bot.intel.find(i => i.targetId === target.id);
-  let p = (bot.tier === 'high' ? 0.4 : bot.tier === 'normal' ? 0.46 : 0.42) + rel * 0.2;
-  p -= (G.defense.strength || 0) * (bot.tier === 'high' ? 0.3 : bot.tier === 'normal' ? 0.16 : 0.06);
-  if (intel) p += intel.verdict === 'mafia' ? 0.4 : -0.35;
+  const base = tier <= 2 ? 0.42 : tier === 3 ? 0.46 : 0.44;
+  let p = base + rel * (tier >= 4 ? 0.26 : 0.18);
+  p -= (G.defense.strength || 0) * (tier >= 5 ? 0.34 : tier >= 4 ? 0.28 : tier === 3 ? 0.16 : 0.08);
+  if (intel) p += intel.verdict === 'mafia' ? 0.45 : -0.4;
+  if (tier >= 4 && G.claims && G.claims[target.id] && !intel) p -= 0.12;
   p = Math.max(0.05, Math.min(0.95, p));
   return Math.random() < p ? 'yes' : 'no';
 }
@@ -1535,12 +2169,15 @@ function beginNight() {
   UI.pick = null; UI.peek = false; UI.passOk = null; UI.typing = null;
   G.phase = 'night'; G.stage = 'act';
   G.night = {}; G.votes = {}; G.verdicts = {}; G.defense = null; G.verdict = null; G.exec = null; G.dawn = null;
+  G.nightMafiaTarget = null;
+  G.silent = [];
   G.stats.nights++;
   const ids = aliveHumans().filter(p => R(p.role).night).map(p => p.id);
   const order = { mafia: 0, police: 1, doctor: 2 };
   ids.sort((a, b) => (order[byId(a).role] || 9) - (order[byId(b).role] || 9));
   beginTurn('night', ids);
-  playSfx('siren');
+  playSfx('siren'); haptic([40, 30, 80]);
+  phaseFx('night', '⚡ 정전 발생', `NIGHT ${G.round} · 불이 꺼진다`);
   save(); render();
   if (!ids.length) after(800, resolveNight);
 }
@@ -1556,42 +2193,49 @@ function castNight(pid, targetId) {
 
 function botNight(pid, role) {
   const bot = byId(pid);
+  const tier = TNUM(bot.tier);
   const pool = alivePlayers().filter(p => p.id !== pid);
   if (!pool.length) return { mode: 'skip', target: null };
   if (role === 'mafia') {
-    // 마피아 AI: 위협적인 사람(단서가 적은 사람)을 노린다
     const cand = pool.filter(p => p.role !== 'mafia');
     if (!cand.length) return { mode: 'fake', target: null };
-    if (bot.tier === 'high') {
-      // 가장 신뢰받는(단서가 적은) 사람을 노려 판을 흔든다
+    const shared = G.nightMafiaTarget ? byId(G.nightMafiaTarget) : null;
+    if (shared && shared.alive && shared.role !== 'mafia') return { mode: chance(0.92) ? 'kill' : 'fake', target: shared.id };
+    let target;
+    if (tier >= 4) {
+      const claim = Object.keys(G.claims || {}).map(byId).find(x => x && x.alive && x.role !== 'mafia');
       const sorted = cand.slice().sort((a, b) => pubSuspicion(a.id) - pubSuspicion(b.id));
-      const pri = sorted[0] || pick(cand);
-      return { mode: chance(0.85) ? 'kill' : 'fake', target: pri.id };
-    }
-    if (bot.tier === 'low') return { mode: chance(0.85) ? 'kill' : 'fake', target: pick(cand).id };
-    return { mode: chance(0.8) ? 'kill' : 'fake', target: pick(cand).id };
+      target = (claim && tier >= 5 ? claim : (sorted[0] || pick(cand))).id;
+    } else target = pick(cand).id;
+    G.nightMafiaTarget = target;
+    return { mode: chance(tier >= 4 ? 0.92 : 0.85) ? 'kill' : 'fake', target };
   }
   if (role === 'police') {
-    const cand = pool.filter(p => !bot.intel.some(i => i.targetId === p.id));
-    return { mode: 'investigate', target: (cand.length ? pick(cand) : pick(pool)).id };
+    const fresh = pool.filter(p => !bot.intel.some(i => i.targetId === p.id));
+    let cands = fresh.length ? fresh : pool;
+    if (tier >= 4) cands = cands.slice().sort((a, b) => pubSuspicion(b.id) - pubSuspicion(a.id));
+    return { mode: 'investigate', target: (tier >= 4 ? cands[0] : pick(cands)).id };
   }
   if (role === 'doctor') {
-    const self = chance(bot.tier === 'high' ? 0.3 : 0.2);
+    const claimants = Object.keys(G.claims || {}).map(byId).filter(x => x && x.alive && x.id !== pid);
+    if (claimants.length && chance(tier >= 4 ? 0.8 : 0.45)) return { mode: 'heal', target: pick(claimants).id };
+    if (tier >= 4) {
+      const trusted = pool.filter(p => p.role !== 'doctor').sort((a, b) => pubSuspicion(a.id) - pubSuspicion(b.id));
+      if (trusted.length && chance(0.65)) return { mode: 'heal', target: trusted[0].id };
+    }
+    const self = chance(tier >= 5 ? 0.3 : tier >= 4 ? 0.26 : 0.2);
     return { mode: 'heal', target: self ? pid : pick(pool).id };
   }
   return { mode: 'skip', target: null };
 }
 
 function resolveNight() {
-  const mafia = G.players.find(p => p.role === 'mafia' && p.alive);
+  /* 2마피아: 사람 마피아의 선택이 우선, 봇끼리는 같은 표적을 공유한다 */
+  const mafiaList = G.players.filter(p => p.role === 'mafia' && p.alive).sort((a, b) => (a.isBot ? 1 : 0) - (b.isBot ? 1 : 0));
   const police = G.players.find(p => p.role === 'police' && p.alive);
   const doctor = G.players.find(p => p.role === 'doctor' && p.alive);
-  const act = k => {
-    const p = G.players.find(x => x.role === k && x.alive);
-    if (!p) return null;
-    return G.night[p.id] || (p.isBot ? botNight(p.id, k) : null) || null;
-  };
-  const mAct = mafia ? (G.night[mafia.id] || (mafia.isBot ? botNight(mafia.id, 'mafia') : null)) : null;
+  const mActs = mafiaList.map(m => G.night[m.id] || (m.isBot ? botNight(m.id, 'mafia') : null)).filter(Boolean);
+  const mAct = mActs[0] || null;
   const dAct = doctor ? (G.night[doctor.id] || (doctor.isBot ? botNight(doctor.id, 'doctor') : null)) : null;
   const pAct = police ? (G.night[police.id] || (police.isBot ? botNight(police.id, 'police') : null)) : null;
 
@@ -1600,15 +2244,13 @@ function resolveNight() {
     const t = byId(pAct.target);
     police.intel.push({ round: G.round, targetId: t.id, name: t.name, verdict: t.role === 'mafia' ? 'mafia' : 'town' });
   }
-  if (mAct) {
-    if (mAct.mode === 'fake') forged = true;
-    else if (mAct.target) {
-      const v = byId(mAct.target);
-      if (v && v.alive) {
-        if (dAct && dAct.target === v.id) saved = true;
-        else if (v.role === 'soldier' && !v.bulletUsed) { v.bulletUsed = true; bullet = true; }
-        else { v.alive = false; v.death = { round: G.round, type: 'night' }; victim = v; }
-      }
+  if (mActs.some(a => a.mode === 'fake')) forged = true;
+  if (mAct && mAct.mode === 'kill' && mAct.target) {
+    const v = byId(mAct.target);
+    if (v && v.alive && v.role !== 'mafia') {
+      if (dAct && dAct.target === v.id) saved = true;
+      else if (v.role === 'soldier' && !v.bulletUsed) { v.bulletUsed = true; bullet = true; }
+      else { v.alive = false; v.death = { round: G.round, type: 'night' }; victim = v; }
     }
   }
   if (forged) playSfx('shatter');
@@ -1625,8 +2267,20 @@ function resolveNight() {
   revealClues(2, G.round + 1);
   G.round += 1;
   G.dawn = { victim: victim ? victim.id : null, saved, bullet, forged, bulletPid: bullet ? (mAct && mAct.target) : null, newClues: G.clues.filter(c => c.round === G.round).map(c => c.id) };
+  /* 사건에 맞춘 연출 이벤트 + 충격으로 말을 잃은 사람 */
+  const struck = mAct && mAct.target ? byId(mAct.target) : null;
+  G.event = saved ? { type: 'save', pid: struck ? struck.id : null }
+    : bullet ? { type: 'bullet', pid: struck ? struck.id : null }
+    : victim ? { type: 'death', pid: victim.id }
+    : forged ? { type: 'forged' } : { type: 'quiet' };
+  G.silent = [];
+  /* 침묵(발언 불가)은 매일 일어나지 않는다 — 특수 사건에서만 가끔 (약 25~30%) */
+  if ((saved || bullet) && struck && struck.alive && chance(0.28)) G.silent = [struck.id];
+  else if (!saved && !bullet && chance(0.06)) { const a = alivePlayers(); if (a.length > 2) G.silent = [pick(a).id]; }
   G.phase = 'dawn'; G.stage = 'result';
   if (saved) playSfx('heal'); else if (bullet) playSfx('shield'); else if (victim) playSfx('death'); else playSfx('dawn');
+  haptic(saved || bullet ? [50, 30, 70] : victim ? [120, 40, 160] : [30]);
+  shake(saved || bullet ? 'soft' : victim ? 'hard' : '');
   save(); render();
 }
 
@@ -1642,41 +2296,192 @@ function checkWin() {
   const maf = alive.filter(p => p.role === 'mafia').length;
   const town = alive.length - maf;
   if (!maf) return 'town';
-  if (maf >= town) return 'mafia';
+  if (town === 0) return 'mafia';
+  /* 마피아가 시민보다 많아져야 승리 — 2마피아 판에서도 최소 하루는 더 간다 */
+  if (maf > town) return 'mafia';
   return null;
 }
 
 function endGame(winner) {
   G.phase = 'end'; G.stage = 'result'; G.winner = winner;
-  const maf = mafiaOf();
-  if (G.players.some(p => !p.isBot)) {
-    addChat(maf, pick(CHAT.win.mafia), 'bot');
+  const mafs = G.players.filter(p => p.role === 'mafia');
+  if (G.players.some(p => !p.isBot) && mafs.length) {
+    addChat(mafs[0], pick(CHAT.win.mafia), 'bot');
   }
   playSfx(winner === 'town' ? 'win' : 'lose');
+  haptic(winner === 'town' ? [60, 40, 60, 40, 120] : [120, 40, 160]);
+  if (G) { G.silent = []; G.debateOpen = false; }
   save(); render();
 }
 
 /* ---------------- AI suspicion ---------------- */
 function suspicion(bot, t) {
   if (t.id === bot.id) return -99;
-  const tier = bot.tier;
+  if (isPartner(bot, t)) return -99;
+  const tier = TNUM(bot.tier);
   let s = 0;
   G.clues.forEach(c => {
     if (!c.round || c.sub !== t.id) return;
     let w = c.kind === 'real' ? 1.15 : 0.85;
     if (c.forged) w = 0.85;
-    if (tier === 'low') { if (chance(0.5)) return; w *= 0.7; }
-    if (tier === 'high') w *= 1.3;
+    if (tier <= 2) { if (chance(0.4)) return; w *= 0.75; }
+    if (tier >= 4) w *= 1.3;
+    if (tier >= 5) w *= 1.1;
     s += w;
   });
   const intel = bot.intel.find(i => i.targetId === t.id);
-  if (intel) s += intel.verdict === 'mafia' ? (tier === 'high' ? 9 : 5) : -7;
+  if (intel) s += intel.verdict === 'mafia' ? (tier >= 4 ? 9 : 5) : -7;
+  if (tier >= 4) {
+    const h = (G.voteHistory || []).slice(-1)[0];
+    if (h && h.votes) s += Object.keys(h.votes).filter(k => h.votes[k] === t.id).length * 0.45;
+    if (G.claims && G.claims[t.id] && bot.role !== 'mafia' && tier >= 5) s += 0.5;
+  }
   if (bot.role === 'mafia') {
-    s = pubSuspicion(t.id) * 1.5 + Math.random() * 1.6;
+    s = pubSuspicion(t.id) * 1.5 + Math.random() * (tier >= 4 ? 1.1 : 1.6);
+    if (tier >= 4) s += (t.nominatedCount || 0) * 0.5;
   } else {
-    s += Math.random() * (tier === 'low' ? 2.4 : tier === 'normal' ? 1.3 : 0.6);
+    s += Math.random() * (tier <= 2 ? 2.2 : tier === 3 ? 1.2 : 0.55);
   }
   return s;
+}
+
+/* =========================================================
+   DRAMA — haptics · screen shake · phase transition · silence
+   ========================================================= */
+function haptic(pattern) {
+  try { if (navigator && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+}
+function shake(kind) {
+  const b = document.getElementById('app');
+  if (!b) return;
+  b.classList.remove('shake-soft', 'shake-hard');
+  void b.offsetWidth;
+  if (kind === 'hard') b.classList.add('shake-hard');
+  else if (kind === 'soft') b.classList.add('shake-soft');
+  setTimeout(() => b.classList.remove('shake-soft', 'shake-hard'), 720);
+}
+function isSilent(p) { return !!(p && G && Array.isArray(G.silent) && G.silent.indexOf(p.id) >= 0); }
+function openingReady() {
+  if (!G) return false;
+  return (G.openingLines || 0) >= 3 || (Date.now() - (G.openingAt || 0)) > 15000;
+}
+function phaseFx(kind, title, sub) {
+  const el = document.getElementById('phasefx');
+  if (!el) return;
+  el.className = 'on ' + (kind || 'day');
+  el.innerHTML = `<div class="pfx-beam"></div>
+    <div class="pfx-in"><div class="pfx-k">${kind === 'night' ? 'BLACKOUT' : kind === 'day' ? 'EMERGENCY LIGHT' : kind === 'exec' ? 'VERDICT' : 'CASE FILE OPENED'}</div>
+      <div class="pfx-t">${title}</div><div class="pfx-s">${sub || ''}</div></div>
+    <div class="pfx-skip">탭하여 건너뛰기</div>`;
+  clearTimeout(phaseFx._t);
+  phaseFx._t = setTimeout(dismissFx, 1200);
+  speakEvent(kind, title);
+}
+function dismissFx() {
+  const el = document.getElementById('phasefx');
+  if (!el) return;
+  clearTimeout(phaseFx._t);
+  el.className = '';
+  el.innerHTML = '';
+}
+const GESTURES = {
+  point: '(말을 잇지 못한 채 떨리는 손으로 한 사람을 가리킨다…)',
+  clear: '(고개를 세차게 젓는다. 제발, 나는 아니라고…)',
+  hush: '(입을 다문 채 어둠만 바라본다… 🤫)'
+};
+function sendGesture(kind) {
+  const me = byId(pendingActor() || G.humans[0]);
+  if (!me || !isSilent(me)) return;
+  addChat(me, GESTURES[kind] || GESTURES.hush, 'me');
+  playSfx('tick'); haptic(18);
+  save(); render();
+  const bots = aliveBots();
+  if (!bots.length) return;
+  queueSpeak(pick(bots), rnd(900, 1900), kind === 'point' ? 'react' : 'alibiq');
+}
+
+/* =========================================================
+   TTS — 한/영/일 · 감정 피치 · 성별 목소리
+   ========================================================= */
+const TTS = { ok: (typeof window !== 'undefined' && 'speechSynthesis' in window), on: false, lang: 'ko', voice: 'auto' };
+let TTS_SAVED = null;
+try { TTS_SAVED = JSON.parse(localStorage.getItem('cm.tts') || 'null'); } catch (e) { TTS_SAVED = null; }
+if (TTS_SAVED && typeof TTS_SAVED === 'object') {
+  TTS.on = !!TTS_SAVED.on;
+  TTS.lang = ['ko', 'en', 'ja'].indexOf(TTS_SAVED.lang) >= 0 ? TTS_SAVED.lang : 'ko';
+  TTS.voice = ['auto', 'fem', 'men'].indexOf(TTS_SAVED.voice) >= 0 ? TTS_SAVED.voice : 'auto';
+}
+const TTS_LANG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP' };
+const TTS_ANNOUNCE = {
+  ko: { night: '정전. 불이 꺼집니다.', day: '비상등이 켜집니다. 토론을 시작하세요.', open: '사건이 발생했습니다.', exec: '최후 변론.' },
+  en: { night: 'Blackout. The lights go out.', day: 'Emergency lights on. The debate begins.', open: 'A case has opened.', exec: 'Final defense.' },
+  ja: { night: '停電。明かりが消えます。', day: '非常灯が点きます。議論を始めましょう。', open: '事件が発生しました。', exec: '最後の弁論。' }
+};
+function ttsSave() { try { localStorage.setItem('cm.tts', JSON.stringify({ on: TTS.on, lang: TTS.lang, voice: TTS.voice })); } catch (e) {} }
+function ttsPickVoice(lang, fem) {
+  let list = [];
+  try { list = window.speechSynthesis.getVoices() || []; } catch (e) { list = []; }
+  if (!list.length) return null;
+  const base = (TTS_LANG[lang] || 'ko-KR').split('-')[0];
+  const pool = list.filter(v => String(v.lang || '').replace('_', '-').toLowerCase().indexOf(base) === 0);
+  const use = pool.length ? pool : list;
+  const F = /(female|woman|yuna|sora|kyoko|samantha|karen|moira|tessa|nara|heami|지유|유나|여성)/i;
+  const M = /(male|man|gyeong|inho|otoya|daniel|alex|fred|남성)/i;
+  const want = TTS.voice === 'auto' ? (fem ? F : M) : (TTS.voice === 'fem' ? F : M);
+  return use.find(v => want.test(v.name)) || use[0] || null;
+}
+function speak(text, emo, fem) {
+  if (!TTS.ok || !TTS.on || MUTED) return;
+  let clean = String(text || '')
+    .replace(/[(（][^)）]*[)）]/g, ' ')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, ' ')
+    .replace(/[“”"'`]/g, '')
+    .replace(/EVIDENCE\s*#?\s*(\d+)/gi, '증거 $1번')
+    .replace(/#\s*(\d+)/g, '$1번')
+    .replace(/[…\.]{2,}/g, ' ')
+    .replace(/[\*\|<>\[\]{}]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (clean.length < 2) return;
+  if (!/[가-힣a-zA-Z0-9]/.test(clean)) return;
+  try {
+    const u = new SpeechSynthesisUtterance(clean.slice(0, 170));
+    const v = ttsPickVoice('ko', fem);
+    if (v) { u.voice = v; u.lang = String(v.lang || 'ko-KR').replace('_', '-'); }
+    else { u.lang = 'ko-KR'; }
+    let pitch = 1, rate = 1;
+    if (emo === 'night') { pitch = 0.82; rate = 0.86; }
+    else if (emo === 'sharp') { pitch = 1.1; rate = 1.12; }
+    else if (emo === 'calm') { pitch = 0.98; rate = 0.96; }
+    if (fem === true) pitch += 0.14; else if (fem === false) pitch -= 0.12;
+    u.pitch = Math.max(0.4, Math.min(1.8, pitch));
+    u.rate = Math.max(0.6, Math.min(1.5, rate));
+    u.volume = 0.95;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function speakEvent(kind, title) {
+  if (!TTS.ok || !TTS.on) return;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  const pack = TTS_ANNOUNCE[TTS.lang] || TTS_ANNOUNCE.ko;
+  const line = pack[kind] || title || '';
+  if (!line) return;
+  try {
+    const u = new SpeechSynthesisUtterance(line);
+    const v = ttsPickVoice(TTS.lang, false);
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = TTS_LANG[TTS.lang] || 'ko-KR';
+    u.pitch = kind === 'night' ? 0.8 : 0.98;
+    u.rate = kind === 'night' ? 0.85 : 1;
+    u.volume = 1;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function ttsBtns() {
+  if (!TTS.ok) return '';
+  const L = { ko: '한', en: 'EN', ja: '日' }[TTS.lang] || '한';
+  const V = TTS.voice === 'auto' ? '🎭' : TTS.voice === 'fem' ? '👩' : '👨';
+  return `<button class="icon-btn tts${TTS.on ? ' on' : ''}" data-act="tts" title="읽어주기">🗣</button>`
+    + (TTS.on ? `<button class="icon-btn tts" data-act="ttslang" title="읽기 언어">${L}</button><button class="icon-btn tts" data-act="ttsvoice" title="목소리">${V}</button>` : '');
 }
 
 /* =========================================================
@@ -1754,6 +2559,13 @@ function playSfx(kind) {
         break;
       case 'band':
         [392, 523, 659, 784].forEach((f, i) => note(f, i * 0.08, 0.5, 'triangle', 0.05));
+        break;
+      case 'file':
+        noise(0, 0.16, 0.07, 2200); note(196, 0.02, 0.42, 'sine', 0.05, 150); note(392, 0.16, 0.3, 'triangle', 0.035);
+        noise(0.3, 0.1, 0.04, 3200);
+        break;
+      case 'pin':
+        note(720, 0, 0.05, 'triangle', 0.05, 480); noise(0, 0.06, 0.05, 3400);
         break;
     }
   } catch (e) { /* silent */ }
@@ -2026,7 +2838,7 @@ ${frame ? `<rect x="1.2" y="1.2" width="97.6" height="127.6" rx="9" fill="none" 
    multi-layer parallax · volumetric shafts · physics weather · phase lighting
    ========================================================= */
 const NoirScene = (() => {
-  let cvs = null, ctx = null, raf = 0, W = 0, H = 0, dpr = 1, start = 0, scene = 'train', phase = 'night';
+  let cvs = null, ctx = null, raf = 0, W = 0, H = 0, dpr = 1, start = 0, scene = 'train', phase = 'night', weather = '';
   let flakes = [], motes = [], fog = [], shards = [], running = false, reduce = false, last = 0, tone = null;
 
   const TONES = {
@@ -2189,7 +3001,60 @@ const NoirScene = (() => {
     });
     ctx.globalCompositeOperation = 'source-over';
   }
+  function snowLayer(t, dt, power) {
+    const k = power || 1;
+    ctx.globalCompositeOperation = 'lighter';
+    const wind = Math.sin(t * 0.35) * 0.12 + 0.04;
+    flakes.forEach(f => {
+      f.y = (f.y + f.v * dt * 0.9 * k) % 1;
+      f.x = (f.x + (wind + Math.sin(t * 0.9 + f.w) * 0.05) * dt * 0.05 + 1) % 1;
+      ctx.globalAlpha = f.a * 0.8 * (0.55 + 0.45 * k);
+      ctx.fillStyle = '#eaf4ff';
+      ctx.beginPath(); ctx.arc(f.x * W, f.y * H, f.r * (0.7 + 0.5 * k), 0, 6.29); ctx.fill();
+    });
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+  function rainLayer(t, dt) {
+    ctx.globalCompositeOperation = 'lighter';
+    const slant = 0.16 + Math.sin(t * 0.5) * 0.03;
+    flakes.forEach(f => {
+      const y = (f.y + t * f.v * 6.4) % 1;
+      const x = (f.x + t * 0.03) % 1;
+      ctx.globalAlpha = f.a * 0.42;
+      ctx.strokeStyle = '#cfe8ff'; ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.moveTo(x * W, y * H); ctx.lineTo(x * W - slant * 20, y * H + 16 + f.v * 30); ctx.stroke();
+    });
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    /* 번개 — 가끔 화면이 하얗게 번쩍인다 */
+    const p = (t * 0.19) % 1;
+    if (p < 0.018) {
+      ctx.fillStyle = `rgba(214,238,255,${(1 - p / 0.018) * 0.5})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+  }
+  function drawBeacons(t) {
+    if (scene !== 'bunker' && scene !== 'station') return;
+    const cols = scene === 'bunker' ? [[255, 70, 60], [255, 170, 60]] : [[255, 170, 60]];
+    ctx.globalCompositeOperation = 'lighter';
+    cols.forEach((c, i) => {
+      const cx = W * (scene === 'bunker' ? (0.26 + i * 0.42) : 0.5), cy = H * 0.1;
+      const a = 0.16 + 0.1 * Math.sin(t * (1.1 + i * 0.4) + i);
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, W * 0.5);
+      g.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},${Math.max(0.03, a)})`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.sin(t * (0.7 + i * 0.25) + i * 2) * 0.55);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(-0.34) * W * 0.62, Math.sin(-0.34) * H * 0.62);
+      ctx.lineTo(Math.cos(0.34) * W * 0.62, Math.sin(0.34) * H * 0.62);
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  }
   function drawWeather(t, dt) {
+    if (weather === 'rain') { rainLayer(t, dt); return; }
+    if (weather === 'blizzard') { snowLayer(t, dt, 1.2); return; }
+    if (weather === 'cold') { snowLayer(t, dt, 0.4); return; }
+    if (weather === 'fogw') { snowLayer(t, dt, 0.18); return; }
     if (scene === 'train') {
       ctx.globalCompositeOperation = 'lighter';
       const wind = Math.sin(t * 0.35) * 0.12 + 0.04;
@@ -2274,6 +3139,7 @@ const NoirScene = (() => {
     drawShafts(t);
     drawFigure(t);
     drawFog(t);
+    drawBeacons(t);
     drawWeather(t, dt);
     drawShards(t);
     drawStrobe(t);
@@ -2287,11 +3153,18 @@ const NoirScene = (() => {
   function mount() {
     const el = document.getElementById('noirSceneCanvas');
     if (!el || !el.getContext) return;
-    if (cvs === el && running) return;
+    if (cvs === el && running) {
+      scene = el.dataset.scene || scene;
+      weather = el.dataset.weather || '';
+      phase = el.dataset.phase || phase;
+      tone = TONES[phase] || TONES.night;
+      return;
+    }
     unmount();
     cvs = el; ctx = cvs.getContext('2d');
     if (!ctx) return;
     scene = el.dataset.scene || 'train';
+    weather = el.dataset.weather || '';
     phase = el.dataset.phase || 'night';
     tone = TONES[phase] || TONES.night;
     reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2318,7 +3191,7 @@ function heroHTML(mode, compact, custom) {
   const sc = SC();
   if (!sc) return '';
   return `<div class="hero ${mode || 'night'}${compact ? ' compact' : ''}">
-    <canvas id="noirSceneCanvas" data-scene="${esc(sc.scene || 'train')}" data-phase="${esc(mode || 'night')}"></canvas>
+    <canvas id="noirSceneCanvas" data-scene="${esc(sc.scene || 'train')}" data-weather="${esc(sc.weatherId || '')}" data-phase="${esc(mode || 'night')}"></canvas>
     <div class="hero-beam"></div>
     <div class="hero-dust">${dustHTML()}</div>
     <div class="hero-grid"></div>
@@ -2355,8 +3228,12 @@ function playerRow(p, opts) {
 function layoutKey() {
   const c = Object.assign({}, G);
   delete c._sc; delete c.chat;
+  /* chat-only churn (sequence counter, last line) must not rebuild the whole screen,
+     otherwise every bot line restarts the panel/clue animations */
+  delete c.seq; delete c.lastLine;
   return JSON.stringify(c) + '|' + (UI.pick || '') + '|' + (UI.mafiaFake ? 1 : 0) + '|' + (UI.passOk || '')
-    + '|p' + (UI.peek ? 1 : 0) + '|c' + (UI.caseOpen ? 1 : 0) + '|k' + (UI.peekPid || '') + '|d' + (UI.defStance || '');
+    + '|p' + (UI.peek ? 1 : 0) + '|c' + (UI.caseOpen ? 1 : 0) + '|k' + (UI.peekPid || '') + '|d' + (UI.defStance || '')
+    + '|e' + (UI.pinSel || '');
 }
 function typingHTML() {
   return `<div class="typing"><span class="tdot"></span>${esc((byId(UI.typing) || {}).name || '')} 님이 입력 중…</div>`;
@@ -2386,16 +3263,18 @@ function renderHeader() {
   const sc = SC();
   let stamp = '<div class="stamp">SETUP</div>';
   if (G.phase === 'deal') stamp = '<div class="stamp">ROLE DEAL</div>';
+  else if (G.phase === 'brief') stamp = '<div class="stamp file">CASE FILE</div>';
+  else if (G.phase === 'opening') stamp = `<div class="stamp day">DAY ${G.round}</div>`;
   else if (G.phase === 'day' || G.phase === 'defense' || G.phase === 'verdict' || G.phase === 'execute') stamp = `<div class="stamp day">DAY ${G.round}</div>`;
   else if (G.phase === 'night') stamp = `<div class="stamp night">NIGHT ${G.round}</div>`;
   else if (G.phase === 'dawn') stamp = `<div class="stamp night">DAWN ${G.round}</div>`;
   else if (G.phase === 'end') stamp = '<div class="stamp end">CLOSED</div>';
-  const key = sc.kicker + '|' + (G.phase !== 'deal' ? 1 : 0) + '|' + stamp + '|' + (MUTED ? 'm' : 's');
+  const key = sc.kicker + '|' + (G.phase !== 'deal' ? 1 : 0) + '|' + stamp + '|' + (MUTED ? 'm' : 's') + '|' + (TTS.on ? TTS.lang + TTS.voice : 'off');
   if (key === hdrKey) return;
   hdrKey = key;
   const peekBtn = (G.phase !== 'deal') ? `<button class="icon-btn" data-act="peek" title="내 역할">🎭</button>` : '';
-  const muteBtn = `<button class="icon-btn mute" data-act="mute" title="소리">${MUTED ? '🔇' : '🔊'}</button>`;
-  $('#hdrrow').innerHTML = `<div class="case">${esc(sc.kicker)} <b>· ${esc(sc.name)}</b></div>${peekBtn}${muteBtn}${stamp}`;
+  const muteBtn = `<button class="icon-btn mute" data-act="mute" title="소리">${MUTED ? '🔇' : '🔈'}</button>`;
+  $('#hdrrow').innerHTML = `<div class="case">${esc(sc.kicker)} <b>· ${esc(sc.name)}</b></div>${ttsBtns()}${peekBtn}${muteBtn}${stamp}`;
 }
 
 function screenKey() {
@@ -2404,6 +3283,8 @@ function screenKey() {
 function screenHTML() {
   switch (G.phase) {
     case 'deal': return dealScreen();
+    case 'brief': return briefScreen();
+    case 'opening': return openingScreen();
     case 'day': return G.stage === 'nomResult' ? nomResultScreen() : G.stage === 'politician' ? politicianScreen() : dayScreen();
     case 'defense': return defenseScreen();
     case 'verdict': return verdictScreen();
@@ -2428,7 +3309,7 @@ function renderSetup() {
   if (st.humans > st.total) st.humans = st.total;
   if (!UI.previewCfg) { UI.previewCfg = rollCase(); UI.preview = composeCase(UI.previewCfg); }
   const pv = UI.preview;
-  $('#hdrrow').innerHTML = `<div class="case">CRIME SCENE · MAFIA <b>· PROCEDURAL</b></div><div class="stamp">SETUP</div>`;
+  $('#hdrrow').innerHTML = `<div class="case">CRIME SCENE · MAFIA <b>· PROCEDURAL</b></div>${ttsBtns()}<div class="stamp">SETUP</div>`;
   const saved = readSave();
   const resume = saved && saved.phase && saved.phase !== 'end' && saved.players && saved.players.length ? saved : null;
   const resumeName = resume ? (composeCase(resume.cfg.case).name) : '';
@@ -2436,7 +3317,8 @@ function renderSetup() {
   $('#main').innerHTML = `
   ${heroHTML('setup', false, `<div class="hk">${esc(pv.kicker)}</div>
       <h1 class="ht xl">크라임씬 <em>마피아</em></h1>
-      <div class="hsub">막차 밀실 추리 × 정체 은닉</div>`)}
+      <div class="hsub">제로 아워 · ZERO HOUR — 밀실 추리 × 정체 은닉</div>
+      <div class="tape">⛔ CRIME SCENE · DO NOT CROSS ⛔</div>`)}
 
   <div class="dailybadge">
     <span class="db-icon">📅</span>
@@ -2466,9 +3348,13 @@ function renderSetup() {
       <div class="seg cy">${[1, 2, 3, 4, 5].map(n => `<button data-act="humans" data-v="${n}" class="${st.humans === n ? 'on' : ''}" ${n > st.total ? 'disabled' : ''}>${n}명</button>`).join('')}</div>
       <div class="hint">${st.humans === st.total ? '<b>전원 사람</b> 플레이 — 한 폰으로 돌려가며 역할을 확인합니다.' : `사람 <b>${st.humans}명</b> + AI <b>${st.total - st.humans}명</b> · AI는 게임이 끝날 때까지 정체를 숨깁니다.`}</div>
     </div>
-    <div class="field" style="margin-bottom:0"><label>AI 지능</label>
-      <div class="seg amb">${[['low', '하'], ['normal', '보통'], ['high', '상']].map(([k, n]) => `<button data-act="tier" data-v="${k}" class="${st.tier === k ? 'on' : ''}" ${st.humans === st.total ? 'disabled' : ''}>${n}</button>`).join('')}</div>
-      <div class="hint">${st.humans === st.total ? 'AI 없이 사람끼리만 진행합니다.' : st.tier === 'low' ? '<b>하 · 어수룩</b> — 단서를 절반쯤 흘려듣고 분위기에 휩쓸립니다.' : st.tier === 'high' ? '<b>상 · 치밀함</b> — 알리바이·투표 흐름·단서를 끝까지 추적합니다.' : '<b>보통 · 평범한 어른</b> — 단서를 합리적으로 엮지만 가끔 확신에 차서 틀립니다.'}</div>
+    <div class="field"><label>마피아 수 — 5인전에서 2명 권장</label>
+      <div class="seg">${[1, 2].map(n => `<button data-act="mafian" data-v="${n}" class="${(st.mafiaN || 1) === n ? 'on' : ''}" ${(n === 2 && st.total < 5) ? 'disabled' : ''}>${n}명</button>`).join('')}</div>
+      <div class="hint">${st.total < 5 ? '<b>2명</b>은 5인전에서만 열립니다 — 4인 이하에서 둘이면 시작부터 마피아가 유리해집니다.' : (st.mafiaN === 2 ? '<b>공범 2명</b> — 서로를 알고, 서로에게 투표하지 않습니다. 마피아가 시민보다 많아지면 승리.' : '<b>단독 범인</b> — 고전적인 1인 마피아 구성.')}</div>
+    </div>
+    <div class="field" style="margin-bottom:0"><label>AI 지능 — 5단계</label>
+      <div class="seg amb">${[1, 2, 3, 4, 5].map(n => `<button data-act="tier" data-v="${n}" class="${+st.tier === n ? 'on' : ''}" ${st.humans === st.total ? 'disabled' : ''}>${n}</button>`).join('')}</div>
+      <div class="hint">${st.humans === st.total ? 'AI 없이 사람끼리만 진행합니다.' : `<b>${TIER_NAME[+st.tier] || TIER_NAME[3]}</b> — ${TIER_DESC[+st.tier] || TIER_DESC[3]}`}</div>
     </div>
   </div>
 
@@ -2531,6 +3417,7 @@ function dealScreen() {
           <div class="fr-ico">${role.icon}</div>
           <div class="fr-n" style="color:${role.color}">${esc(role.name)}</div>
           <div class="fr-l">${esc(role.line)}</div>
+          ${(p.role === 'mafia' && partnerOf(p)) ? `<div class="fr-partner">🤝 공범 — ${esc(partnerOf(p).name)} · ${esc(partnerOf(p).cast.tag)}</div>` : ''}
           <div class="fr-a">${esc(role.ability)}</div>
           <div class="fr-tip">💡 ${esc(role.tip)}</div>
         </div>
@@ -2544,14 +3431,154 @@ function dealScreen() {
   <div class="foot">이번 판 직업 구성 · ${G.players.length}인</div>`;
 }
 /* =========================================================
+   CASE FILE BRIEFING — noir dossier intro
+   ========================================================= */
+function briefScreen() {
+  const sc = SC();
+  const n = G.players.length;
+  const files = [
+    ['장소', sc.name],
+    ['밤의 기상', sc.weather],
+    ['밀실 트릭', sc.trick],
+    ['추정 동기', sc.motive]
+  ];
+  return `${heroHTML('dawn', true, `<div class="hk">${esc(sc.kicker)}</div>
+      <h2 class="ht">CASE FILE — ${esc(sc.code)}</h2>
+      <div class="hsub">${esc(sc.victim.name)} · ${esc(sc.victim.role)}</div>`)}
+  <div class="dossier">
+    <div class="dos-top"><span class="dot"></span><span>[ CASE FILE OPENED ]</span><span class="dos-stamp">CONFIDENTIAL</span></div>
+    <h2>${esc(sc.name)}<br/><span>${esc(sc.trick)}</span></h2>
+    <div class="dsub">${esc(sc.kicker)} · CODE ${esc(sc.code)}</div>
+    <div class="dos-grid">
+      ${files.map((f, i) => `<div class="dos-cell" style="animation-delay:${0.12 + i * 0.07}s"><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('')}
+    </div>
+    <div class="dos-lines">
+      ${sc.brief.map((b, i) => `<div class="dos-line" style="animation-delay:${0.32 + i * 0.12}s">${esc(b)}</div>`).join('')}
+    </div>
+    <div class="dos-foot"><span>용의자 <b>${n}명</b></span><span class="sep">/</span><span>그중 <b>1명</b>이 범인</span><span class="sep">/</span><span>감식 결과 <b>2건</b> 도착</span></div>
+  </div>
+  <div class="panel tight">
+    <div class="h-sec"><span class="n">!</span> 수사 지침</div>
+    <div class="tiny" style="line-height:1.62">낮에는 단서로 지목하고, 최후 변론 뒤 찬반 투표로 처형을 정합니다. 범인은 밤마다 한 명을 처리합니다. 단서 카드를 탭한 뒤 승객을 탭하면 <b style="color:var(--clue)">📌 의심 핀</b>이 꽂혀 토론이 쉬워집니다.</div>
+  </div>
+  <div class="stack" style="margin-bottom:14px"><button class="btn pri big-btn" data-act="continue">🕯️ 수사 개시 — DAY 1</button></div>
+  <div class="foot">${esc(sc.victim.name)} (${sc.victim.age}세, ${esc(sc.victim.role)}) · ${esc(sc.weather)}</div>`;
+}
+
+/* =========================================================
+   OPENING ROLEPLAY — 1일차 낮 · 사건 직후 대면
+   ========================================================= */
+function openingScreen() {
+  const sc = SC();
+  const alive = alivePlayers();
+  const lines = Math.min(G.openingLines || 0, 3);
+  const ready = openingReady();
+  const silenced = alive.filter(isSilent);
+  return `${heroHTML('night', true)}
+  ${phaseBand('day', '1일차 낮 · 사건 직후', `생존 ${alive.length}/${G.players.length} · 알리바이 대면`)}
+  ${tensionHTML()}
+  <div class="panel">
+    <div class="h-sec"><span class="n">02</span> OPENING SCENE <span class="hx">${esc(sc.code)}</span></div>
+    <div class="cbt">${esc(sc.title)}</div>
+    ${sc.brief.map(b => `<p class="scene-p">${esc(b)}</p>`).join('')}
+    <div class="scenenote">아직 아무도 죽지 않았다. 모두가 서로를 살피고 있다 — 첫 정전이 오기 전에 말을 걸어보세요.</div>
+  </div>
+  <div class="panel">
+    <div class="h-sec"><span class="n">03</span> LIVE ALIBI <span class="hx">${alive.length}명</span></div>
+    <div class="chat" id="chatlog">${chatHTML()}${UI.typing ? `<div class="typing"><span class="tdot"></span>${esc((byId(UI.typing) || {}).name || '')} 님이 입력 중…</div>` : ''}</div>
+    <button class="btn ghost sm small-gap" data-act="moretalk">💬 말 걸어보기</button>
+  </div>
+  <div class="panel">
+    <div class="h-sec"><span class="n">04</span> 이 자리에 있는 사람들 <span class="hx">${alive.length}명</span></div>
+    <div class="suspgrid">${alive.map(p => `<div class="susp${isSilent(p) ? ' pinned' : ''}">
+      <div class="spav">${portraitSVG(p, { k: 'rp', frame: false })}</div>
+      <div class="spn">${esc(p.name)}</div>
+      <div class="sps">${esc(p.cast.tag)}</div>
+      ${isSilent(p) ? '<span class="pinbadge">🔇</span>' : ''}
+    </div>`).join('')}</div>
+  </div>
+  <div class="stack" style="margin-bottom:14px">
+    <button class="btn pri big-btn" data-act="firstnight" ${ready ? '' : 'disabled'}>🌑 자정 — 첫 정전</button>
+  </div>
+  <div class="tiny" style="text-align:center">${ready ? '이제 불이 꺼집니다. 역할이 있는 사람은 조용히 움직이세요.' : `대화 ${lines}/3 — 조금 더 이야기하면 밤이 옵니다.`}</div>
+  ${silenced.length ? `<div class="silentline">🔇 ${silenced.map(p => esc(p.name)).join(', ')} — 아직 말을 잃었습니다.</div>` : ''}`;
+}
+
+/* =========================================================
    DAY SCREEN
    ========================================================= */
-function evidenceCard(c, i) {
-  const gi = G.clues.findIndex(x => x.id === c.id);
-  const num = pad2((gi >= 0 ? gi : i) + 1);
-  return `<div class="clue ${c.kind === 'flavor' ? 'flav' : ''}">
+function clueNoById(id) {
+  const i = G.clues.findIndex(x => x.id === id);
+  return (i >= 0 ? i : 0) + 1;
+}
+/* ---- detective pins (per viewing human) ---- */
+function pinViewer() {
+  const a = pendingActor();
+  const p = a ? byId(a) : null;
+  const me = (p && !p.isBot) ? p : byId(G.humans[0]);
+  return me ? me.id : 'me';
+}
+function pinStore(vid) {
+  if (!G.pins || typeof G.pins !== 'object') G.pins = {};
+  const k = vid || 'me';
+  if (!G.pins[k] || typeof G.pins[k] !== 'object') G.pins[k] = {};
+  return G.pins[k];
+}
+function evidencesPinnedOn(store, sid, cid) {
+  return (store[sid] || []).indexOf(cid) >= 0;
+}
+function tensionInfo() {
+  const msgs = G.chat.filter(m => m.round === G.round && (m.kind === 'me' || m.kind === 'bot')).length;
+  const votes = Object.keys(G.votes || {}).length;
+  const clues = G.clues.filter(c => c.round).length;
+  let v = 12 + msgs * 3.4 + votes * 9 + clues * 2.4;
+  if (G.defense) v += 18;
+  v = Math.max(8, Math.min(100, Math.round(v)));
+  const lv = v < 25 ? '정적' : v < 48 ? '긴장' : v < 72 ? '고조' : '폭발 직전';
+  return { v, lv };
+}
+function tensionHTML() {
+  const t = tensionInfo();
+  return `<div class="tension${t.v >= 72 ? ' hot' : ''}">
+    <span class="tk">TENSION</span>
+    <span class="tbar"><i style="--w:${t.v}%"></i></span>
+    <span class="tval">${t.lv} ${t.v}%</span>
+  </div>`;
+}
+function suspectBoard() {
+  const vid = pinViewer();
+  const store = pinStore(vid);
+  const alive = alivePlayers();
+  const sel = UI.pinSel ? G.clues.find(c => c.id === UI.pinSel) : null;
+  const total = Object.keys(store).reduce((a, sid) => a + ((store[sid] || []).length), 0);
+  return `<div class="panel">
+    <div class="h-sec"><span class="n">03</span> DETECTIVE BOARD <span class="hx">📌 ${total}</span></div>
+    <div class="boardhint">${sel ? `선택된 단서 <b>EVIDENCE #${pad2(clueNoById(sel.id))}</b> — 의심 가는 승객을 탭해 핀을 꽂으세요.` : '단서 카드를 먼저 탭하면 승객에게 <b>📌 의심 핀</b>을 꽂을 수 있습니다.'}</div>
+    <div class="suspgrid">${alive.map(p => {
+      const pins = store[p.id] || [];
+      return `<button class="susp${pins.length ? ' pinned' : ''}${sel ? ' armed' : ''}" data-act="pinsus" data-pid="${p.id}">
+        ${pins.length ? `<span class="pinbadge">📌 ${pins.length}</span>` : ''}
+        <div class="spav">${portraitSVG(p, { k: 'sp', frame: false })}</div>
+        <div class="spn">${esc(p.name)}</div>
+        <div class="sps">${p.seat}번${pins.length ? ' · ' + pins.map(id => 'E' + pad2(clueNoById(id))).join(' ') : ''}</div>
+      </button>`;
+    }).join('')}</div>
+    ${total ? `<button class="btn ghost sm small-gap" data-act="pinclear">🧹 핀 모두 빼기</button>` : ''}
+  </div>`;
+}
+function evidenceCard(c, i, o) {
+  o = o || {};
+  const num = pad2(clueNoById(c.id) || (i + 1));
+  const store = o.pin ? pinStore(pinViewer()) : {};
+  const who = o.pin ? Object.keys(store).filter(sid => (store[sid] || []).indexOf(c.id) >= 0)
+    .map(sid => byId(sid)).filter(Boolean).map(p => p.name) : [];
+  const sel = !!(o.pin && UI.pinSel === c.id);
+  const cls = ['clue', c.kind === 'flavor' ? 'flav' : '', o.pin ? 'pickable' : '', sel ? 'sel' : ''].filter(Boolean).join(' ');
+  return `<div class="${cls}"${o.pin ? ` data-act="evsel" data-cid="${c.id}" role="button" tabindex="0"` : ''}>
     <div class="cid"><span class="mag">🔍</span><span>EVIDENCE #${num}</span></div>
     <div class="ct">${esc(c.text)}</div>
+    ${who.length ? `<div class="pinrow">${who.map(n => `<span>📌 ${esc(n)}</span>`).join('')}</div>` : ''}
+    ${sel ? '<span class="selmark">PICKING</span>' : ''}
   </div>`;
 }
 function caseStrip() {
@@ -2571,9 +3598,13 @@ function chatHTML() {
     if (m.kind === 'sys') return `<div class="msg sys"><div class="tx">${esc(m.text)}</div></div>`;
     const p = m.pid ? byId(m.pid) : null;
     const me = p && G.humans.includes(p.id);
-    return `<div class="msg${me ? ' me' : ''}">
+    const ac = (p && p.cast && p.cast.look && p.cast.look.accent) || '#5c667a';
+    const d = m.t ? new Date(m.t) : null;
+    const hh = d ? pad2(d.getHours()) + ':' + pad2(d.getMinutes()) : '--:--';
+    const tag = 'D' + (m.round || 1) + ' · ' + hh;
+    return `<div class="msg${me ? ' me' : ''}" style="--ac:${esc(ac)}">
       ${p ? `<div class="av">${portraitSVG(p, { k: 'msg', frame: false })}</div>` : ''}
-      <div class="body"><div class="who">${esc(m.name)}${m.kind === 'bot' ? '' : ' <i>YOU</i>'}</div>
+      <div class="body"><div class="who"><span class="rdot"></span>${esc(m.name)}${m.kind === 'bot' ? '' : ' <i>YOU</i>'}<i class="mtag">${tag}</i></div>
       <div class="tx">${esc(m.text)}</div></div></div>`;
   }).join('');
 }
@@ -2595,6 +3626,8 @@ function dayScreen() {
   const isMafia = mine && mine.role === 'mafia';
   const canVote = vp && !vp.isBot && !G.votes[vp.id];
   const passNeeded = canVote && needPass(vp.id);
+  const silenced = alive.filter(isSilent);
+  const need = 3;
 
   if (passNeeded) {
     return `${heroHTML('day', true)}
@@ -2607,24 +3640,35 @@ function dayScreen() {
   }
 
   return `${heroHTML('day', true)}
-  ${phaseBand('day', `비상등 · DAY ${G.round}`, `생존 ${alive.length}/${G.players.length} · 지목 투표 ${voted}/${alive.length}`)}
+  ${phaseBand('day', `비상등 · DAY ${G.round}`, `생존 ${alive.length}/${G.players.length} · ${G.debateOpen ? '지목 투표 ' + voted + '/' + alive.length : '상황극 · 추궁'}`)}
+  ${tensionHTML()}
+  ${silenced.length ? `<div class="silentline">🔇 ${silenced.map(p => esc(p.name)).join(', ')} — 충격으로 오늘은 말을 잇지 못합니다. 몸짓만 봐야 합니다.</div>` : ''}
   ${caseStrip()}
   <div class="daygrid">
     <div>
       <div class="panel">
         <div class="h-sec"><span class="n">02</span> EVIDENCE <span class="hx">${clues.length}건 공개</span></div>
-        ${clues.length ? clues.map((c, i) => evidenceCard(c, i)).join('') : '<div class="muted">아직 감식 결과가 없습니다.</div>'}
+        ${clues.length ? clues.map((c, i) => evidenceCard(c, i, { pin: true })).join('') : '<div class="muted">아직 감식 결과가 없습니다.</div>'}
         ${(fresh.length && G.round > 1) ? `<div class="freshnote">▲ 이번 밤에 새로 나온 단서 ${fresh.length}건</div>` : ''}
       </div>
+      ${suspectBoard()}
       <div class="panel">
-        <div class="h-sec"><span class="n">03</span> LIVE ALIBI <span class="hx">${alive.length}명 접속</span></div>
+        <div class="h-sec"><span class="n">04</span> LIVE ALIBI <span class="hx">${alive.length}명 접속</span></div>
         <div class="chat" id="chatlog">${chatHTML()}${UI.typing ? `<div class="typing"><span class="tdot"></span>${esc((byId(UI.typing) || {}).name || '')} 님이 입력 중…</div>` : ''}</div>
+        <button class="btn ghost sm small-gap" data-act="moretalk">💬 토론 이어가기</button>
       </div>
     </div>
     <div>
       <div class="panel">
-        <div class="h-sec"><span class="n">04</span> 지목 투표 <span class="hx">${voted}/${alive.length}</span></div>
-        ${canVote ? `<div class="tiny" style="margin-bottom:8px">가장 수상한 승객을 지목하세요. 최다 지목을 받은 사람이 최후 변론대에 섭니다.</div>
+        <div class="h-sec"><span class="n">05</span> 지목 투표 <span class="hx">${G.debateOpen ? voted + '/' + alive.length : '토론 단계'}</span></div>
+        ${!G.debateOpen ? `<div class="debatebox">
+          <div class="dbar"><i style="--w:${Math.min(100, ((G.debateLines || 0) / need) * 100)}%"></i></div>
+          <p class="tiny">토론 ${Math.min(G.debateLines || 0, need)}/${need} — 단서를 읽고 서로를 추궁하세요. 어느 정도 이야기가 오가면 지목이 열립니다.</p>
+          <div class="row2 small-gap">
+            <button class="btn ghost sm" data-act="moretalk">💬 토론 이어가기</button>
+            <button class="btn pri" data-act="opendebate" ${(G.debateLines || 0) >= need ? '' : 'disabled'}>⚖️ 지목 투표 열기</button>
+          </div></div>`
+        : canVote ? `<div class="tiny" style="margin-bottom:8px">가장 수상한 승객을 지목하세요. 최다 지목을 받은 사람이 최후 변론대에 섭니다.</div>
           ${targetGrid(alive.filter(p => p.id !== vp.id).map(p => p.id), 'pick')}
           <div class="row2 small-gap">
             <button class="btn pri" data-act="nominate" ${UI.pick ? '' : 'disabled'}>🗳 ${UI.pick ? esc(byId(UI.pick).name) + ' 지목' : '대상 선택'}</button>
@@ -2634,7 +3678,7 @@ function dayScreen() {
          <div class="votebar">${alive.map(p => `<div class="vb${G.votes[p.id] ? ' on' : ''}">${esc(p.name)}</div>`).join('')}</div>`}
       </div>
       <div class="panel">
-        <div class="h-sec"><span class="n">05</span> 내 정보</div>
+        <div class="h-sec"><span class="n">06</span> 내 정보</div>
         ${playerRow(mine, { right: `<div class="pill ${isMafia ? 'red' : 'cy'}">${R(mine.role).icon} ${esc(R(mine.role).name)}</div>` })}
         <button class="btn ghost sm small-gap" data-act="peek">🎭 내 역할 카드 다시 보기</button>
       </div>
@@ -2778,7 +3822,9 @@ function nightScreen() {
     const pool = me.role === 'doctor' ? alive.slice() : others;
     let head = '', body = '';
     if (me.role === 'mafia') {
-      head = UI.mafiaFake ? '빗나가게 할 승객의 자리를 흔들어 두세요' : '이번 정전에 처리할 승객을 고르세요';
+      const pt = partnerOf(me);
+      head = (UI.mafiaFake ? '빗나가게 할 승객의 자리를 흔들어 두세요' : '이번 정전에 처리할 승객을 고르세요')
+        + (pt ? ` · 🤝 공범 ${esc(pt.name)} 씨와 같은 표적을 노립니다.` : '');
       body = `${targetGrid(others.map(p => p.id), 'pick', 'red')}
         <button class="toggle ${UI.mafiaFake ? 'on' : ''}" data-act="fake">🔀 제거 대신 <b>단서를 조작</b>한다</button>`;
     } else if (me.role === 'police') {
@@ -2836,6 +3882,7 @@ function dawnScreen() {
       : d.bullet ? '<p class="muted">마피아의 공격이 적중했지만 <b>군인</b>이 방탄으로 버텼습니다. 오늘 밤 아무도 죽지 않았습니다.</p>'
       : '<p class="muted">아무 일도 일어나지 않았습니다. 하지만 범인은 아직 이 안에 있습니다.</p>'}
     ${d.forged ? '<div class="warnbar">현장에 없던 단서가 하나 섞여 있습니다 — 누군가 조작한 것일지도 모릅니다.</div>' : ''}
+    ${(G.silent && G.silent.length) ? `<div class="silentline">🔇 ${G.silent.map(id => esc((byId(id) || {}).name || '')).join(', ')} — 충격으로 오늘은 말을 잇지 못합니다. 몸짓과 표정만 남았습니다.</div>` : ''}
   </div>
   <div class="panel">
     <div class="h-sec"><span class="n">02</span> 새 증거 <span class="hx">${newClues.length}건</span></div>
@@ -2848,21 +3895,21 @@ function dawnScreen() {
    END
    ========================================================= */
 function endScreen() {
-  const maf = mafiaOf();
+  const mafs = G.players.filter(p => p.role === 'mafia');
   const townWin = G.winner === 'town';
   return `${heroHTML(townWin ? 'win' : 'lose', true)}
   <div class="big ${townWin ? 'town' : 'mafia'}">
     <div class="ic">${townWin ? '🏆' : '💀'}</div>
-    <h2>${townWin ? '시민 & 탐정 승리!' : '마피아 승객 장악!'}</h2>
+    <h2>${townWin ? '시민 & 탐정 승리!' : (mafs.length > 1 ? '마피아 공범 승리!' : '마피아 승객 장악!')}</h2>
     <p>${townWin ? '밀실의 범인은 잡혔습니다. 막차는 무사히 종착역에 도착했습니다.' : '범인은 마지막까지 웃었습니다. 이 열차의 주인은 마피아입니다.'}</p>
   </div>
   <div class="panel">
-    <div class="h-sec"><span class="n">!</span> 범인 공개</div>
-    <div class="exec-card">
-      <div class="exec-port" style="--rc:${R('mafia').color}">${portraitSVG(maf, { k: 'maf', rim: '#ef4444' })}</div>
-      <div class="exec-meta"><div class="em-r" style="color:#ef4444">🔪 마피아</div><div class="em-n">${esc(maf.name)}</div>
-        <div class="em-t">${maf.isBot ? '🤖 AI' : '👤 사람'} · ${esc(maf.cast.tag)}</div></div>
-    </div>
+    <div class="h-sec"><span class="n">!</span> 범인 공개 <span class="hx">${mafs.length}명</span></div>
+    <div class="stack">${mafs.map(m => `<div class="exec-card">
+      <div class="exec-port" style="--rc:${R('mafia').color}">${portraitSVG(m, { k: 'maf' + m.id, rim: '#ef4444' })}</div>
+      <div class="exec-meta"><div class="em-r" style="color:#ef4444">🔪 마피아</div><div class="em-n">${esc(m.name)}</div>
+        <div class="em-t">${m.isBot ? '🤖 AI' : '👤 사람'} · ${esc(m.cast.tag)} · ${m.death ? '사망' : '생존'}</div></div>
+    </div>`).join('')}</div>
     <p class="muted small-gap">동기 — ${esc(SC().motiveLine)}<br/>트릭 — ${esc(SC().trick)} · ${esc(SC().weather)}</p>
   </div>
   <div class="panel">
@@ -2884,7 +3931,8 @@ function endScreen() {
     <div class="kv"><span>사건 코드</span><b>${esc(SC().code)}</b></div>
     <div class="kv"><span>진행</span><b>${G.round}일차</b></div>
     <div class="kv"><span>공개된 단서</span><b>${G.clues.filter(c => c.round).length}건</b></div>
-    <div class="kv"><span>AI 지능</span><b>${TIER_NAME[G.cfg.tier].split(' · ')[0]}</b></div>
+    <div class="kv"><span>AI 지능</span><b>${(TIER_NAME[G.cfg.tier] || '3단계 · 보통').split(' · ')[0]}</b></div>
+    <div class="kv"><span>마피아</span><b>${mafs.length}명</b></div>
   </div>
   <div class="stack" style="margin-bottom:14px">
     <button class="btn pri" data-act="again">🔄 같은 설정으로 다시</button>
@@ -2931,11 +3979,19 @@ function codexHTML() {
       ${rows.map(([n, ic, c, a, b]) => `<div class="cx-tr"><span class="cx-n" style="color:${c}">${ic} ${n}</span><span class="cx-a">${a}</span><span class="cx-b">${b}</span></div>`).join('')}
     </div>
     <div class="cx-flow">
-      <div class="cf-t">낮의 2단계 처형</div>
+      <div class="cf-t">진행 순서 — 제로 아워</div>
       <div class="cf-steps">
-        <div class="cf-s"><b>①</b> 지목 투표 — 최다 득표자를 뽑는다</div>
-        <div class="cf-s"><b>②</b> 최후 변론 & 찬반 투표 — 👍 처형 / 👎 살리기</div>
+        <div class="cf-s"><b>00</b> 사건 직후 대면 — 아직 아무도 지목하지 않는다. 알리바이와 눈치만.</div>
+        <div class="cf-s"><b>①</b> 첫 정전 — 마피아·경찰·의사가 조용히 움직인다.</div>
+        <div class="cf-s"><b>②</b> 다음 날 비상등 — 사상자와 EVIDENCE #01/#02 공개, 토론이 먼저.</div>
+        <div class="cf-s"><b>③</b> 토론이 무르익으면 <b>지목 투표</b>가 열린다.</div>
+        <div class="cf-s"><b>④</b> 최후 변론 & 찬반 투표 — 👍 처형 / 👎 살리기</div>
       </div>
+    </div>
+    <div class="cx-flow">
+      <div class="cf-t">승리 조건</div>
+      <div class="cf-s">시민 · 마피아를 <b>전부</b> 잡으면 승리</div>
+      <div class="cf-s">마피아 · 생존 마피아가 생존 시민보다 많아지면 승리(공범 2인은 서로를 안다)</div>
     </div>
     <button class="btn pri" data-act="closeov">닫기</button>
   </div>`;
@@ -2960,6 +4016,7 @@ function peekHTML() {
     </div>
     <div class="peek-extra">
       <div class="kv"><span>내 알리바이</span><b>${esc(alibiOf(me))}</b></div>
+      ${(me.role === 'mafia' && partnerOf(me)) ? `<div class="kv"><span>공범</span><b>🤝 ${esc(partnerOf(me).name)} · ${esc(partnerOf(me).cast.tag)}</b></div>` : ''}
       <div class="kv"><span>직업 구성</span><b>${G.lineup.map(k => R(k).name).join(' · ')}</b></div>
     </div>
     ${intel.length ? `<div class="panel tight"><div class="h-sec"><span class="n">🔍</span> 조사 기록</div>${intel.map(i => `<div class="ir"><span>${esc(i.name)}</span><b class="${i.verdict === 'mafia' ? 'bad' : 'good'}">${i.verdict === 'mafia' ? '마피아' : '시민'}</b></div>`).join('')}</div>` : ''}
@@ -2976,10 +4033,19 @@ function renderBar() {
   if (key === UI.barKey) return;
   UI.barKey = key;
   const inner = $('#barinner');
-  const chatty = G && (G.phase === 'day' || G.phase === 'defense');
+  const chatty = G && (G.phase === 'day' || G.phase === 'defense' || G.phase === 'opening');
   if (!chatty) { inner.innerHTML = ''; return; }
   const me = byId(pendingActor() || G.humans[0]);
   const listener = me && me.alive;
+  if (me && isSilent(me)) {
+    inner.innerHTML = `<div class="silentbar"><span class="sk">🔇 발언 불가</span><span class="st">충격으로 이번 낮에는 말을 잇지 못합니다</span></div>
+      <div class="gbar">
+        <button class="gbtn" data-act="gesture" data-v="point">👉 의심 가리키기</button>
+        <button class="gbtn" data-act="gesture" data-v="clear">🙅 결백 손짓</button>
+        <button class="gbtn" data-act="gesture" data-v="hush">😰 침묵</button>
+      </div>`;
+    return;
+  }
   inner.innerHTML = `<input class="inp" id="chatInput" maxlength="140" placeholder="${listener ? '알리바이 · 추측 · 반박을 말해보세요' : '관전 중 — 채팅은 읽기만 가능'}" ${listener ? '' : 'disabled'} />
     <button class="send" id="chatSend" ${listener ? '' : 'disabled'}>↑</button>`;
   const inp = $('#chatInput');
@@ -3002,18 +4068,19 @@ document.addEventListener('click', e => {
   if (!t) return;
   const act = t.dataset.act;
   if (act === 'closeov') { closeOverlay(); return; }
-  const setupActs = ['start', 'codex', 'reroll', 'total', 'humans', 'tier', 'resume', 'discard'];
+  const setupActs = ['start', 'codex', 'reroll', 'total', 'humans', 'tier', 'mafian', 'resume', 'discard', 'tts', 'ttslang', 'ttsvoice'];
   if (!G && setupActs.indexOf(act) < 0) return;
-  playSfx('tap');
+  if (act !== 'skipfx') { playSfx('tap'); haptic(18); }
   switch (act) {
-    case 'total': UI.setup.total = +t.dataset.v; if (UI.setup.humans > UI.setup.total) UI.setup.humans = UI.setup.total; renderSetup(); break;
-    case 'humans': UI.setup.humans = +t.dataset.v; if (UI.setup.tier == null) UI.setup.tier = 'normal'; renderSetup(); break;
-    case 'tier': UI.setup.tier = t.dataset.v; renderSetup(); break;
+    case 'total': UI.setup.total = +t.dataset.v; if (UI.setup.humans > UI.setup.total) UI.setup.humans = UI.setup.total; if (UI.setup.total < 5) UI.setup.mafiaN = 1; renderSetup(); break;
+    case 'humans': UI.setup.humans = +t.dataset.v; renderSetup(); break;
+    case 'tier': UI.setup.tier = +t.dataset.v; renderSetup(); break;
+    case 'mafian': UI.setup.mafiaN = +t.dataset.v; renderSetup(); break;
     case 'reroll': { UI.previewCfg = rollCase(); UI.preview = composeCase(UI.previewCfg); renderSetup(); toast('🎲 새로운 사건이 생성됐습니다 · ' + UI.preview.code); break; }
     case 'start': {
-      const cfg = UI.setup || { total: 5, humans: 1, tier: 'normal', names: [] };
+      const cfg = UI.setup || { total: 5, humans: 1, tier: 3, mafiaN: 2, names: [] };
       if (!UI.previewCfg) { UI.previewCfg = rollCase(); UI.preview = composeCase(UI.previewCfg); }
-      startGame({ total: cfg.total, humans: cfg.humans, tier: cfg.tier, names: cfg.names, caseCfg: UI.previewCfg });
+      startGame({ total: cfg.total, humans: cfg.humans, tier: cfg.tier, mafiaN: cfg.mafiaN, names: cfg.names, caseCfg: UI.previewCfg });
       UI.previewCfg = rollCase(); UI.preview = composeCase(UI.previewCfg);
       break;
     }
@@ -3021,8 +4088,37 @@ document.addEventListener('click', e => {
     case 'discard': { wipeSave(); renderSetup(); toast('기록을 삭제했습니다'); break; }
     case 'codex': UI.codex = true; renderOverlay(); break;
     case 'mute': toggleMute(); break;
+    case 'tts': { TTS.on = !TTS.on; ttsSave(); hdrKey = ''; if (G) renderHeader(); else renderSetup(); toast(TTS.on ? '🗣 읽어주기 켜짐' : '🔈 읽어주기 꺼짐'); if (TTS.on) speak('읽어주기를 시작합니다.', 'calm', true); break; }
+    case 'ttslang': { TTS.lang = TTS.lang === 'ko' ? 'en' : TTS.lang === 'en' ? 'ja' : 'ko'; ttsSave(); hdrKey = ''; if (G) renderHeader(); else renderSetup(); speakEvent('open', ''); break; }
+    case 'ttsvoice': { TTS.voice = TTS.voice === 'auto' ? 'fem' : TTS.voice === 'fem' ? 'men' : 'auto'; ttsSave(); hdrKey = ''; if (G) renderHeader(); else renderSetup(); if (TTS.on) speak('목소리를 바꿨어요.', 'calm', TTS.voice === 'fem'); break; }
     case 'peek': UI.peekPid = currentTurnPid() || G.humans[0]; UI.peek = true; renderOverlay(); playSfx('flip'); break;
     case 'casetoggle': UI.caseOpen = !UI.caseOpen; render(); break;
+    case 'evsel': {
+      const cid = +t.dataset.cid;
+      UI.pinSel = UI.pinSel === cid ? null : cid;
+      if (UI.pinSel) playSfx('tick');
+      render(); break;
+    }
+    case 'pinsus': {
+      const sid = t.dataset.pid;
+      const store = pinStore(pinViewer());
+      if (!UI.pinSel) {
+        if ((store[sid] || []).length) { store[sid] = []; save(); render(); toast('📌 이 승객의 핀을 모두 뺐습니다'); }
+        else toast('먼저 단서 카드를 탭하세요');
+        break;
+      }
+      const arr = (store[sid] || []).slice();
+      const at = arr.indexOf(UI.pinSel);
+      if (at >= 0) { arr.splice(at, 1); toast('📌 핀을 뺐습니다'); }
+      else { arr.push(UI.pinSel); playSfx('pin'); toast('📌 의심 핀을 꽂았습니다'); }
+      store[sid] = arr;
+      save(); render(); break;
+    }
+    case 'pinclear': {
+      G.pins[pinViewer()] = {};
+      UI.pinSel = null;
+      save(); render(); toast('🧹 보드를 비웠습니다'); break;
+    }
     case 'flip': UI.peek = !UI.peek; playSfx('flip'); render(); break;
     case 'dealnext': playSfx('tap'); dealNext(); break;
     case 'pass': { const pid = pendingActor(); UI.passOk = pid; render(); break; }
@@ -3034,7 +4130,16 @@ document.addEventListener('click', e => {
     case 'verdict': { const v = currentTurnPid(); if (v) castVerdict(v, t.dataset.v); break; }
     case 'nightact': { const a = currentTurnPid(); if (a) castNight(a, UI.pick); break; }
     case 'continue': continueFlow(); break;
-    case 'again': { const cfg = G.cfg; const names = cfg.names.slice(); const total = cfg.total, humans = cfg.humans, tier = cfg.tier; G = null; wipeSave(); startGame({ total, humans, tier, names, caseCfg: rollCase() }); break; }
+    case 'firstnight': { if (G.phase === 'opening' && openingReady()) beginNight(); break; }
+    case 'opendebate': openDebate(); break;
+    case 'moretalk': {
+      if (G.phase === 'day' || G.phase === 'opening' || G.phase === 'defense') {
+        startTalkRound(3); toast('💬 승객들이 다시 입을 엽니다'); haptic(18);
+      } break;
+    }
+    case 'gesture': sendGesture(t.dataset.v); break;
+    case 'skipfx': dismissFx(); break;
+    case 'again': { const cfg = G.cfg; const names = cfg.names.slice(); const total = cfg.total, humans = cfg.humans, tier = cfg.tier, mafiaN = cfg.mafiaN; G = null; wipeSave(); startGame({ total, humans, tier, mafiaN, names, caseCfg: rollCase() }); break; }
     case 'settings': G = null; wipeSave(); lastLayout = null; lastOv = null; UI.barKey = ''; UI.previewCfg = rollCase(); UI.preview = composeCase(UI.previewCfg); renderSetup(); break;
   }
 });
@@ -3045,6 +4150,8 @@ document.addEventListener('input', e => {
 
 function continueFlow() {
   if (!G) return;
+  if (G.phase === 'brief') { beginOpening(); return; }
+  if (G.phase === 'opening') { beginNight(); return; }
   if (G.phase === 'defense' && G.defense && G.defense.kind === 'auto') { beginVerdict(); return; }
   if (G.phase === 'day') { afterDay(); return; }
   if (G.phase === 'execute') { afterDay(); return; }
@@ -3060,6 +4167,7 @@ function toast(msg) {
 function resumeTimers() {
   if (!G) return;
   clearTimers();
+  if (G.phase === 'opening') startOpening();
   if (G.phase === 'day' && G.stage === 'talk') scheduleChat();
   if (G.phase === 'defense' && G.defense && G.defense.kind === 'auto' && !G.verdict) {
     after(2200, () => { if (G && G.phase === 'defense') beginVerdict(); });
@@ -3071,7 +4179,7 @@ function resumeTimers() {
    BOOT
    ========================================================= */
 (function boot() {
-  UI.setup = { total: 5, humans: 1, tier: 'normal', names: ['', '', '', '', ''] };
+  UI.setup = { total: 5, humans: 1, tier: 3, mafiaN: 2, names: ['', '', '', '', ''] };
   UI.previewCfg = rollCase();
   UI.preview = composeCase(UI.previewCfg);
   document.addEventListener('visibilitychange', () => {
