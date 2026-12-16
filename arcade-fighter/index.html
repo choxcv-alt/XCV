@@ -207,10 +207,13 @@
     background:radial-gradient(circle at 50% 44%, rgba(28,44,72,.92), rgba(8,13,24,.96) 72%);
     border:1px solid rgba(150,185,255,.22);
     box-shadow:inset 0 4px 18px rgba(0,0,0,.7), inset 0 -2px 0 rgba(255,255,255,.06), 0 8px 24px -12px #000;}
-  .stick::before{content:""; position:absolute; inset:11%; border-radius:50%; border:1px dashed rgba(150,185,255,.14);}
-  .stick .axis{position:absolute; left:50%; top:50%; width:76%; height:1px; transform:translate(-50%,-50%);
-    background:linear-gradient(90deg,transparent,rgba(150,185,255,.16),transparent);}
+  .stick::before{content:""; position:absolute; inset:11%; border-radius:50%; border:1px dashed rgba(150,185,255,.18);}
+  .stick::after{content:""; position:absolute; inset:28%; border-radius:50%; border:1px solid rgba(34,230,255,.14); pointer-events:none;}
+  .stick .axis{position:absolute; left:50%; top:50%; width:78%; height:1px; transform:translate(-50%,-50%);
+    background:linear-gradient(90deg,transparent,rgba(150,185,255,.14),transparent);}
   .stick .axis.v{transform:translate(-50%,-50%) rotate(90deg);}
+  .stick .axis.d1{transform:translate(-50%,-50%) rotate(45deg); opacity:.7;}
+  .stick .axis.d2{transform:translate(-50%,-50%) rotate(-45deg); opacity:.7;}
   .stick .arw{position:absolute; font-size:10px; color:rgba(170,200,240,.42); font-family:var(--mono);}
   .stick .arw.u{left:50%; top:6px; transform:translateX(-50%);}
   .stick .arw.d{left:50%; bottom:6px; transform:translateX(-50%);}
@@ -386,7 +389,7 @@
 
   <div id="pad">
     <div class="stick" id="stick">
-      <div class="axis"></div><div class="axis v"></div>
+      <div class="axis"></div><div class="axis v"></div><div class="axis d1"></div><div class="axis d2"></div>
       <span class="arw u">▲</span><span class="arw d">▼</span><span class="arw l">◀</span><span class="arw r">▶</span>
       <div class="knob" id="knob"></div>
     </div>
@@ -1327,9 +1330,9 @@
     }
 
     /* --- ground --- */
-    if (this.pressed('up')) {
+    if (this.in.up && !this.in.down) {
       this.vy = -this.def.jumpV;
-      this.vx = (this.in.left ? -1 : this.in.right ? 1 : 0) * this.def.walk * .92;
+      this.vx = (this.in.left ? -1 : this.in.right ? 1 : 0) * this.def.walk * .96;
       this.onGround = false; this.air = true; this.jumps = 1;
       this.crouch = false;
       Audio.sfx('jump');
