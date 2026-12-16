@@ -31,7 +31,7 @@
     text-rendering:optimizeLegibility;
   }
   #app{
-    position:relative; display:flex; flex-direction:column;
+    position:relative; display:flex; overflow:hidden; flex-direction:column;
     height:100vh; height:100dvh; width:100%;
     padding-left:var(--safe-l); padding-right:var(--safe-r);
   }
@@ -1469,7 +1469,7 @@
       this.dmgTaken += dmg;
       this.hitsTaken++;
       this.addMeter(3.2);
-      this.flash = 1;
+      this.flash = 0.8;
       this.hitstunT = Math.max(this.hitstunT, ph.hs);
       this.blockstunT = 0;
       this.move = null;
@@ -1606,7 +1606,7 @@
     },
 
     beginCine: function (f, mv) {
-      this.cine = { f: f, mv: mv, t: 0, dur: 1.05, side: f.side };
+      this.cine = { f: f, mv: mv, t: 0, dur: 1.25, side: f.side };
       this.hitstop = 20;
       this.flash = .9; this.flashColor = f.def.accent2;
       Audio.sfx('super');
@@ -1666,9 +1666,6 @@
       this.shakeIt(ph.spark === 'super' ? 14 : (ph.spark === 'heavy' || ph.kd ? 10 : 5));
       if (ph.spark === 'super') { this.flash = .6; this.flashColor = att.def.accent; }
       Audio.sfx(ph.sfx || 'hitL', { pitch: rand(.94, 1.06) });
-      if (att.combo >= 2) {
-        this.text(att.combo + ' HITS!', def.x, def.y - 200, att.def.accent, 20 + Math.min(10, att.combo), 'combo');
-      }
       if (def.hp <= 0) this.onKO(def, att);
     },
 
@@ -3478,8 +3475,10 @@
     bar(g, x, y, w, h, ratio, ghost, side === 1, accent);
     var nx = side === 0 ? x + 4 : x + w - 4;
     text(g, f.def.name, nx, y - 12, 17, '#fff', side === 0 ? 'left' : 'right', 900, true);
-    text(g, side === 0 ? '1P' : (GAME.mode === 'training' ? 'DUMMY' : 'CPU ' + GAME.diff), nx + (side === 0 ? 64 * s : -64 * s), y - 12, 10,
-      rgba(accent, .95), side === 0 ? 'left' : 'right', 700);
+    g.font = '900 italic 17px ' + FONT;
+    var nw = g.measureText(f.def.name).width + 8;
+    text(g, side === 0 ? '1P' : (GAME.mode === 'training' ? 'DUMMY' : 'CPU ' + GAME.diff),
+      nx + (side === 0 ? nw : -nw), y - 12, 10, rgba(accent, .95), side === 0 ? 'left' : 'right', 700);
     for (var i = 0; i < 2; i++) {
       var px = side === 0 ? x + 10 + i * 15 : x + w - 10 - i * 15;
       var on = f.wins > i;
@@ -4170,7 +4169,7 @@
     $('btnMute2').classList.toggle('on', !Audio.muted);
   }
   function syncVoice() {
-    var map = { ko: '🗣️', en: 'EN', ja: '日', off: '🚫' };
+    var map = { ko: 'KR', en: 'EN', ja: 'JP', off: '🚫' };
     $('btnVoice').textContent = map[Voice.lang] || '🗣️';
     $('btnVoice').title = '아나운서: ' + Voice.lang.toUpperCase();
     $('btnVoice2').textContent = '🗣️ 아나운서 ' + (Voice.lang === 'off' ? 'OFF' : Voice.lang.toUpperCase());
