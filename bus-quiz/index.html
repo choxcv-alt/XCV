@@ -882,10 +882,10 @@
         let picked = -1;
         for (const raw of alts) {
           const spoken = raw.toLowerCase().replace(/\s+/g, "");
-          if (/1|일번|첫|하나|one|first|いち|ひとつ/.test(spoken)) { picked = 0; break; }
-          if (/2|이번|두|둘|two|second|に|ふたつ/.test(spoken)) { picked = 1; break; }
-          if (/3|삼번|세|셋|three|third|さん|みっつ/.test(spoken)) { picked = 2; break; }
-          if (/4|사번|네|넷|four|fourth|よん|よっつ|し番/.test(spoken)) { picked = 3; break; }
+          if (/1|일번|첫|하나|one|first|いち|ひとつ|イチ|ヒトツ/.test(spoken)) { picked = 0; break; }
+          if (/2|이번|두|둘|two|second|に|ふたつ|ニ|フタツ/.test(spoken)) { picked = 1; break; }
+          if (/3|삼번|세|셋|three|third|さん|みっつ|サン|ミッツ/.test(spoken)) { picked = 2; break; }
+          if (/4|사번|네|넷|four|fourth|よん|よっつ|し番|ヨン|ヨッツ/.test(spoken)) { picked = 3; break; }
         }
 
         if (picked >= 0) pickOption(picked);
