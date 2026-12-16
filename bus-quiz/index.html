@@ -138,8 +138,8 @@
 
     .city-strip {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
     }
 
     .city-btn {
@@ -147,8 +147,8 @@
       background: var(--surface);
       color: var(--text-sub);
       border-radius: 12px;
-      padding: 8px 4px;
-      font-size: 12.5px;
+      padding: 8px 2px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -488,7 +488,7 @@
         <h1>버스정류장 맞추기</h1>
       </div>
       <div class="header-right">
-        <button class="icon-toggle" id="pronToggle" title="영어·한자 대신 한글 발음으로 보기">한글발음</button>
+        <button class="icon-toggle on" id="pronToggle" title="영어·한자 대신 한글 발음으로 보기">한글발음 ON</button>
         <button class="icon-toggle" id="ttsToggle">🔊 읽기</button>
         <div class="best-pill" id="bestPill">BEST 0</div>
       </div>
@@ -499,6 +499,7 @@
       <button class="city-btn" data-city="tokyo">🇯🇵 도쿄</button>
       <button class="city-btn" data-city="london">🇬🇧 런던</button>
       <button class="city-btn" data-city="nyc">🇺🇸 뉴욕</button>
+      <button class="city-btn" data-city="world">🌍 전세계</button>
     </div>
 
     <div class="mode-tabs" role="tablist">
@@ -647,7 +648,7 @@
     let qNum = 0;
     let locked = false;
     let ttsEnabled = false;
-    let pronMode = false;
+    let pronMode = true;
     let recognition = null;
     let voiceLang = "ko-KR";
     const VOICE_LANG_CYCLE = [
@@ -740,6 +741,12 @@
         .replace(/Port Authority Bus Terminal/g, "포트 오소리티 버스 터미널")
         .replace(/5th Ave & 59th St \(Grand Army Plaza\)/g, "5번가 & 59번가 (그랜드 아미 플라자)")
         .replace(/34th St & Herald Sq/g, "34번가 & 헤럴드 스퀘어")
+        .replace(/Night/g, "나이트")
+        .replace(/North/g, "노스")
+        .replace(/New/g, "뉴")
+        .replace(/Non-stop/g, "논스톱")
+        .replace(/Oyster/g, "오이스터")
+        .replace(/Suica\/PASMO/g, "스이카·파스모")
         .replace(/\(Busta Shinjuku\)/g, "")
         .replace(/\(Select Bus Service\)/g, "")
         .replace(/\s*\([^\x00-\x7F]+\)/g, "")
@@ -748,19 +755,30 @@
     }
 
     function nextQuestion() {
-      const pack = PACKS[city];
       if (deck.length === 0) {
-        if (mode === "stop") deck = shuffle(pack.stops);
-        else if (mode === "route") deck = shuffle(pack.routes);
-        else deck = shuffle([...pack.stops, ...pack.routes]);
+        if (city === "world") {
+          const all = [];
+          ["seoul", "tokyo", "london", "nyc"].forEach((c) => {
+            const p = PACKS[c];
+            const items = mode === "stop" ? p.stops : mode === "route" ? p.routes : [...p.stops, ...p.routes];
+            items.forEach((it) => all.push({ ...it, _city: c }));
+          });
+          deck = shuffle(all);
+        } else {
+          const p = PACKS[city];
+          if (mode === "stop") deck = shuffle(p.stops);
+          else if (mode === "route") deck = shuffle(p.routes);
+          else deck = shuffle([...p.stops, ...p.routes]);
+        }
       }
       current = deck.pop();
+      const pack = PACKS[city === "world" ? (current._city || "seoul") : city];
       qNum += 1;
       locked = false;
 
-      document.getElementById("bitCity").textContent = pack.bit;
+      document.getElementById("bitCity").textContent = city === "world" ? `WORLD · ${pack.bit}` : pack.bit;
       document.getElementById("qCount").textContent = `Q${qNum}`;
-      document.getElementById("qCategory").textContent = `${pack.label} · ${current.cat}`;
+      document.getElementById("qCategory").textContent = `${city === "world" ? "🌍 " : ""}${pack.label} · ${current.cat}`;
       document.getElementById("qTitle").textContent = formatBusText(current.q);
       document.getElementById("qSub").textContent = formatBusText(current.sub);
       document.getElementById("feedbackBox").className = "feedback";

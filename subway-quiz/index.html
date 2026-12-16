@@ -143,8 +143,8 @@
     /* 나라/도시 팩 선택 */
     .city-strip {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
     }
 
     .city-btn {
@@ -152,14 +152,14 @@
       background: var(--surface);
       color: var(--text-sub);
       border-radius: 12px;
-      padding: 8px 4px;
-      font-size: 12.5px;
+      padding: 8px 2px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       transition: all 0.14s ease;
     }
 
@@ -550,7 +550,7 @@
         <h1>지하철 노선 맞추기</h1>
       </div>
       <div class="header-right">
-        <button class="icon-toggle" id="pronToggle" title="영어·한자 대신 한글 발음으로 보기">한글발음</button>
+        <button class="icon-toggle on" id="pronToggle" title="영어·한자 대신 한글 발음으로 보기">한글발음 ON</button>
         <button class="icon-toggle" id="ttsToggle" title="문제 음성 읽기">🔊 읽기</button>
         <div class="best-pill" id="bestPill">BEST 0</div>
       </div>
@@ -561,6 +561,7 @@
       <button class="city-btn" data-city="tokyo">🇯🇵 도쿄</button>
       <button class="city-btn" data-city="london">🇬🇧 런던</button>
       <button class="city-btn" data-city="nyc">🇺🇸 뉴욕</button>
+      <button class="city-btn" data-city="world">🌍 전세계</button>
     </div>
 
     <div class="mode-tabs" role="tablist" id="modeTabs">
@@ -767,14 +768,14 @@
       nyc: {
         label: "뉴욕",
         lines: {
-          "A": { name: "A·C·E (파랑)", color: "#0039A6", aliases: ["a", "c", "e", "에이", "파랑", "blue", "ace"] },
-          "1": { name: "1·2·3 (빨강)", color: "#EE352E", aliases: ["1", "2", "3", "일", "빨강", "red", "one", "two", "three"] },
-          "4": { name: "4·5·6 (초록)", color: "#00933C", aliases: ["4", "5", "6", "사", "초록", "green", "four", "five", "six"] },
-          "N": { name: "N·Q·R·W (노랑)", color: "#FCCC0A", aliases: ["n", "q", "r", "w", "엔", "노랑", "yellow"] },
-          "B": { name: "B·D·F·M (주황)", color: "#FF6319", aliases: ["b", "d", "f", "m", "주황", "orange"] },
-          "7": { name: "7 (보라)", color: "#B933AD", aliases: ["7", "칠", "보라", "purple", "seven"] },
-          "L": { name: "L (회색)", color: "#A7A9AC", aliases: ["l", "엘", "회색", "grey", "gray"] },
-          "G": { name: "G (연두)", color: "#6CBE45", aliases: ["g", "지", "연두", "lime"] }
+          "A": { name: "A·C·E (파랑)", koName: "에이·씨·이 (파랑)", color: "#0039A6", aliases: ["a", "c", "e", "에이", "파랑", "blue", "ace"] },
+          "1": { name: "1·2·3 (빨강)", koName: "1·2·3 (빨강)", color: "#EE352E", aliases: ["1", "2", "3", "일", "빨강", "red", "one", "two", "three"] },
+          "4": { name: "4·5·6 (초록)", koName: "4·5·6 (초록)", color: "#00933C", aliases: ["4", "5", "6", "사", "초록", "green", "four", "five", "six"] },
+          "N": { name: "N·Q·R·W (노랑)", koName: "엔·큐·알·더블유 (노랑)", color: "#FCCC0A", aliases: ["n", "q", "r", "w", "엔", "노랑", "yellow"] },
+          "B": { name: "B·D·F·M (주황)", koName: "비·디·에프·엠 (주황)", color: "#FF6319", aliases: ["b", "d", "f", "m", "주황", "orange"] },
+          "7": { name: "7 (보라)", koName: "7 (보라)", color: "#B933AD", aliases: ["7", "칠", "보라", "purple", "seven"] },
+          "L": { name: "L (회색)", koName: "엘 (회색)", color: "#A7A9AC", aliases: ["l", "엘", "회색", "grey", "gray"] },
+          "G": { name: "G (연두)", koName: "지 (연두)", color: "#6CBE45", aliases: ["g", "지", "연두", "lime"] }
         },
         corePool: ["A", "1", "4", "N", "B", "7", "L", "G"],
         masterPool: ["A", "1", "4", "N", "B", "7", "L", "G"],
@@ -808,7 +809,7 @@
     let qNumber = 0;
     let locked = false;
     let ttsEnabled = false;
-    let pronMode = false;
+    let pronMode = true;
     let recognition = null;
     let voiceLang = "ko-KR";
     const VOICE_LANG_CYCLE = [
@@ -873,8 +874,12 @@
       return copy;
     }
 
+    function getActiveCity() {
+      return city === "world" && current && current._city ? current._city : (city === "world" ? "seoul" : city);
+    }
+
     function getPack() {
-      return PACKS[city];
+      return PACKS[getActiveCity()];
     }
 
     function getPool() {
@@ -883,6 +888,15 @@
     }
 
     function getStations() {
+      if (city === "world") {
+        const all = [];
+        ["seoul", "tokyo", "london", "nyc"].forEach((c) => {
+          const p = PACKS[c];
+          const list = mode === "master" && p.masterStations ? p.masterStations : p.coreStations;
+          list.forEach((st) => all.push({ ...st, _city: c }));
+        });
+        return all;
+      }
       const p = getPack();
       if (mode === "master" && p.masterStations) return p.masterStations;
       return p.coreStations;
@@ -981,8 +995,13 @@
       locked = false;
 
       const pack = getPack();
+      if (city === "world") {
+        renderGrid();
+        voiceLang = CITY_DEFAULT_LANG[getActiveCity()] || "ko-KR";
+        updateVoiceLangLabel();
+      }
       document.getElementById("qMeta").textContent =
-        `${qNumber}번째 역 · ${pack.label}${mode === "time" ? " · ⏱️ 타임어택" : ""}`;
+        `${qNumber}번째 역 · ${city === "world" ? "🌍 " : ""}${pack.label}${mode === "time" ? " · ⏱️ 타임어택" : ""}`;
       renderStationDisplay();
       document.getElementById("selectedPreview").innerHTML = "";
       document.getElementById("feedbackBox").className = "feedback";
@@ -1096,7 +1115,7 @@
       document.getElementById("newRecordBadge").classList.toggle("hidden", !isNew);
       document.getElementById("resultEmoji").textContent = score >= 1000 ? "🏆" : score >= 500 ? "🚆" : "🚇";
       document.getElementById("resultTitle").textContent =
-        score >= 1000 ? `${getPack().label} 지하철 마스터!` : score >= 500 ? "꽤 잘 아시는데요?" : "운행 종료!";
+        score >= 1000 ? `${city === "world" ? "🌍 전세계" : getPack().label} 지하철 마스터!` : score >= 500 ? "꽤 잘 아시는데요?" : "운행 종료!";
     }
 
     function startGame(newMode) {
@@ -1112,8 +1131,9 @@
       deck = shuffle(getStations());
 
       const masterBtn = document.getElementById("modeMaster");
-      masterBtn.classList.toggle("hidden", !getPack().masterStations);
-      if (mode === "master" && !getPack().masterStations) {
+      const hasMaster = city === "world" || Boolean(getPack().masterStations);
+      masterBtn.classList.toggle("hidden", !hasMaster);
+      if (mode === "master" && !hasMaster) {
         mode = "core";
         document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
         document.getElementById("modeCore").classList.add("active");
@@ -1121,9 +1141,9 @@
 
       document.getElementById("resultCard").classList.remove("show");
       document.getElementById("playArea").classList.remove("hidden");
-      renderGrid();
       updateHud();
       nextQuestion();
+      if (city !== "world") renderGrid();
       if (mode === "time") startTimer();
     }
 
@@ -1200,13 +1220,14 @@
 
     function renderStationDisplay() {
       if (!current) return;
+      const ac = getActiveCity();
       const nameEl = document.getElementById("stationName");
       const subEl = document.getElementById("stationSub");
       if (pronMode) {
-        if (city === "tokyo") {
+        if (ac === "tokyo") {
           nameEl.textContent = current.name.replace(/\s*\([^\x00-\x7F]+\)/g, "").trim();
           subEl.classList.add("hidden");
-        } else if (city === "london" || city === "nyc") {
+        } else if (ac === "london" || ac === "nyc") {
           nameEl.textContent = current.sub || current.name;
           subEl.classList.add("hidden");
         } else {
