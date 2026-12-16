@@ -1926,9 +1926,15 @@ function startExchange() {
     `${b.name} 씨, 그거 “별거 아니에요”라고 하기엔 좀…`,
     `저도 봤어요. ${b.name} 씨 그거, 아까는 없었어요.`
   ]) : null;
-  if (lineA) queueSay(a, 500, lineA);
-  if (lineB) queueSay(b, 2100, lineB);
-  if (lineC) queueSay(c, 3900, lineC);
+  if (lineA && lineB) {
+    queueSay(a, 450, lineA);
+    queueSay(b, 1850, lineB);
+    if (lineC) queueSay(c, 3400, lineC);
+  } else {
+    queueSpeak(a, 450);
+    queueSpeak(b, 1750);
+    if (c) queueSpeak(c, 3100);
+  }
 }
 
 function startTalkRound(n) {
@@ -4220,7 +4226,13 @@ document.addEventListener('click', e => {
     case 'opendebate': openDebate(); break;
     case 'moretalk': {
       if (G.phase === 'day' || G.phase === 'opening' || G.phase === 'defense') {
-        startTalkRound(3); toast('💬 승객들이 다시 입을 엽니다'); haptic(18);
+        const bots = shuffle(aliveBots());
+        if (bots.length) {
+          botSpeak(bots[0]);
+          if (bots[1]) queueSpeak(bots[1], 1100);
+          if (bots[2]) queueSpeak(bots[2], 2300);
+        }
+        toast('💬 승객들이 다시 입을 엽니다'); haptic(18);
       } break;
     }
     case 'gesture': sendGesture(t.dataset.v); break;
