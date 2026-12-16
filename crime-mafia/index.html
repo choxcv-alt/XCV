@@ -2546,7 +2546,7 @@ function renderOverlay() {
   const ov = $('#overlay');
   const key = UI.codex ? 'codex' : (UI.peek && G && G.phase !== 'deal') ? ('peek:' + (UI.peekPid || '')) : '';
   if (!key) {
-    if (lastOv !== null) { ov.classList.remove('on'); $('#ov').innerHTML = ''; lastOv = null; }
+    ov.classList.remove('on'); $('#ov').innerHTML = ''; lastOv = null;
     return;
   }
   if (key === lastOv) { ov.classList.add('on'); return; }
@@ -2554,7 +2554,10 @@ function renderOverlay() {
   $('#ov').innerHTML = key === 'codex' ? codexHTML() : peekHTML();
   ov.classList.add('on');
 }
-function closeOverlay() { UI.codex = false; UI.peek = false; lastOv = null; renderOverlay(); }
+function closeOverlay() {
+  UI.codex = false; UI.peek = false; lastOv = null;
+  const ov = $('#overlay'); ov.classList.remove('on'); $('#ov').innerHTML = '';
+}
 
 function codexHTML() {
   const rows = [
