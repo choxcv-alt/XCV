@@ -1694,14 +1694,14 @@ function hairFront(style, L) {
   const g = `url(#${pu('hair')})`;
   switch (style) {
     case 'bob':
-      return `<path d="M29,52 C30,34 40,27 50,27 C60,27 70,34 71,52 C69,44 66,40 62,40 L60,48 L56,40 L51,47 L46,39 L42,47 L38,39 C34,41 31,45 29,52 Z" fill="${g}"/>
+      return `<path d="M29,54 C30,34 40,27 50,27 C60,27 70,34 71,54 C69,45 66,41 62,41 C60,46 58,50 55,53 C57,47 57,43 56,40 C53,43 50,47 48,52 C49,45 48,41 47,38 C43,42 39,46 36,53 C35,47 33,46 31,54 Z" fill="${g}"/>
         <path d="M29,52 C28,60 29,66 32,70 C31,62 31,56 32,52 Z" fill="${g}"/>
         <path d="M71,52 C72,60 71,66 68,70 C69,62 69,56 68,52 Z" fill="${g}"/>`;
     case 'messy':
       return `<path d="M28,54 C27,34 34,25 41,29 L43,21 L47,29 L50,20 L54,29 L58,22 L61,30 C69,26 73,34 72,54 C70,42 65,36 58,38 L54,45 L50,37 L45,45 L41,37 C34,37 30,44 28,54 Z" fill="${g}"/>
         <path d="M40,33 L44,46 L47,35 Z" fill="${g}" opacity=".95"/>`;
     case 'long':
-      return `<path d="M29,52 C31,32 40,26 50,26 C60,26 69,32 71,52 C68,43 64,38 58,39 L55,48 L51,38 L46,47 L42,38 L38,46 L34,39 C32,41 30,46 29,52 Z" fill="${g}"/>
+      return `<path d="M29,53 C31,32 40,26 50,26 C60,26 69,32 71,53 C68,44 64,39 59,40 C57,45 55,49 52,52 C54,46 54,42 53,39 C50,42 47,46 45,51 C46,44 45,40 44,37 C40,41 36,45 33,52 C32,47 30,47 29,53 Z" fill="${g}"/>
         <path d="M29,50 C26,64 27,78 31,88 C30,74 31,60 33,52 Z" fill="${g}"/>
         <path d="M71,50 C74,64 73,78 69,88 C70,74 69,60 67,52 Z" fill="${g}"/>`;
     case 'ponytail':
@@ -1709,7 +1709,7 @@ function hairFront(style, L) {
     case 'buzz':
       return `<path d="M32,50 C33,34 41,29 50,29 C59,29 67,34 68,50 C66,41 60,36 50,36 C40,36 34,41 32,50 Z" fill="${g}" opacity=".96"/>`;
     default:
-      return `<path d="M29,52 C30,33 39,27 50,27 C61,27 70,33 71,52 C68,42 63,38 57,39 L54,49 L50,38 L46,48 L42,38 L37,46 C33,42 31,46 29,52 Z" fill="${g}"/>`;
+      return `<path d="M29,52 C30,33 39,27 50,27 C61,27 70,33 71,52 C68,44 64,40 59,40 C57,45 55,48 52,51 C54,45 54,41 53,38 C51,41 48,44 46,50 C47,43 46,39 45,36 C41,39 37,44 34,51 C33,46 31,47 29,52 Z" fill="${g}"/>`;
   }
 }
 function hairShine(style) {
@@ -1820,16 +1820,20 @@ function accMarkup(acc, L) {
 /* ---------- eyes ---------- */
 function eyeGroup(cx, cy, L) {
   return `<g>
-    <path d="M${cx - 7},${cy + 1.2} C${cx - 6.6},${cy - 5.4} ${cx - 1.8},${cy - 6.8} ${cx + 2.6},${cy - 6} C${cx + 6.4},${cy - 5.2} ${cx + 7},${cy - 1.2} ${cx + 6.6},${cy + 1.6} C${cx + 6},${cy + 5.6} ${cx + 1.2},${cy + 6.8} ${cx - 2.8},${cy + 6} C${cx - 6},${cy + 5.2} ${cx - 7.2},${cy + 3.2} ${cx - 7},${cy + 1.2} Z" fill="#fdfaf5"/>
-    <circle cx="${cx}" cy="${cy + 0.6}" r="4.5" fill="url(#${pu('iris')})"/>
-    <circle cx="${cx}" cy="${cy + 0.6}" r="4.5" fill="none" stroke="${shade(L.eye, -60)}" stroke-width=".7" opacity=".8"/>
-    <ellipse cx="${cx}" cy="${cy + 1.4}" rx="1.6" ry="2.4" fill="#120c12"/>
-    <circle cx="${cx - 1.6}" cy="${cy - 1.6}" r="1.7" fill="#fff" opacity=".97"/>
-    <circle cx="${cx + 1.9}" cy="${cy + 2}" r=".9" fill="#fff" opacity=".6"/>
-    <path d="M${cx - 5.6},${cy + 5} C${cx - 2},${cy + 6.6} ${cx + 2.6},${cy + 6.2} ${cx + 5.6},${cy + 4.2}" stroke="#2a1a20" stroke-width=".9" fill="none" opacity=".5"/>
-    <path d="M${cx - 7.4},${cy + 1} C${cx - 7},${cy - 5.8} ${cx - 1.6},${cy - 7.4} ${cx + 3},${cy - 6.6} C${cx + 6.8},${cy - 5.8} ${cx + 7.6},${cy - 1.2} ${cx + 7},${cy + 1.6}" stroke="#150d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <path d="M${cx + 6.6},${cy + 1.4} L${cx + 9.6},${cy - 2.6}" stroke="#150d12" stroke-width="2" stroke-linecap="round"/>
-    <path d="M${cx - 7.6},${cy - 1} L${cx - 9.4},${cy - 2.4}" stroke="#150d12" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M${cx - 5.9},${cy + 1.4} C${cx - 5.6},${cy - 3.4} ${cx - 1.6},${cy - 4.8} ${cx + 2.2},${cy - 4.2} C${cx + 5.2},${cy - 3.6} ${cx + 5.9},${cy - 0.6} ${cx + 5.7},${cy + 1.4} C${cx + 5.4},${cy + 4.4} ${cx + 1.4},${cy + 5.4} ${cx - 2},${cy + 4.8} C${cx - 5},${cy + 4.2} ${cx - 6},${cy + 3} ${cx - 5.9},${cy + 1.4} Z" fill="#fdfaf5"/>
+    <clipPath id="${pu('eyeclip' + Math.round(cx))}"><path d="M${cx - 6},${cy + 1.4} C${cx - 5.6},${cy - 3.6} ${cx - 1.6},${cy - 5} ${cx + 2.2},${cy - 4.4} C${cx + 5.4},${cy - 3.8} ${cx + 6},${cy - 0.6} ${cx + 5.8},${cy + 1.4} C${cx + 5.4},${cy + 4.6} ${cx + 1.4},${cy + 5.6} ${cx - 2},${cy + 5} C${cx - 5.2},${cy + 4.4} ${cx - 6.1},${cy + 3} ${cx - 6},${cy + 1.4} Z"/></clipPath>
+    <g clip-path="url(#${pu('eyeclip' + Math.round(cx))})">
+      <circle cx="${cx}" cy="${cy + 0.4}" r="3.35" fill="url(#${pu('iris')})"/>
+      <circle cx="${cx}" cy="${cy + 0.4}" r="3.35" fill="none" stroke="${shade(L.eye, -70)}" stroke-width=".6" opacity=".9"/>
+      <ellipse cx="${cx}" cy="${cy + 1}" rx="1.15" ry="1.75" fill="#120c12"/>
+      <circle cx="${cx - 1.1}" cy="${cy - 1}" r="1.15" fill="#fff" opacity=".96"/>
+      <circle cx="${cx + 1.5}" cy="${cy + 1.9}" r=".62" fill="#fff" opacity=".55"/>
+      <path d="M${cx - 6},${cy - 2.4} C${cx - 4},${cy - 5} ${cx + 3},${cy - 5.4} ${cx + 6},${cy - 2}" fill="#1a1016" opacity=".16"/>
+    </g>
+    <path d="M${cx - 4.6},${cy + 4.4} C${cx - 1.8},${cy + 5.6} ${cx + 2},${cy + 5.2} ${cx + 4.6},${cy + 3.6}" stroke="#2a1a20" stroke-width=".8" fill="none" opacity=".45"/>
+    <path d="M${cx - 6.2},${cy + 1} C${cx - 6},${cy - 4.2} ${cx - 1.4},${cy - 5.6} ${cx + 2.4},${cy - 5} C${cx + 5.6},${cy - 4.4} ${cx + 6.4},${cy - 0.8} ${cx + 6},${cy + 1.4}" stroke="#130c11" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+    <path d="M${cx + 5.8},${cy + 1} L${cx + 8.6},${cy - 2.2}" stroke="#130c11" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M${cx - 6.4},${cy - 0.6} L${cx - 8},${cy - 1.8}" stroke="#130c11" stroke-width="1.3" stroke-linecap="round"/>
   </g>`;
 }
 
@@ -1849,7 +1853,7 @@ function portraitSVG(p, opts) {
     <stop offset="0" stop-color="${shade(L.accent, -110)}"/><stop offset="0.55" stop-color="#0a0d16"/><stop offset="1" stop-color="#05070c"/>
   </linearGradient>
   <radialGradient id="${uid('aura')}" cx="50%" cy="38%" r="62%">
-    <stop offset="0" stop-color="${rim}" stop-opacity=".55"/><stop offset="0.55" stop-color="${rim}" stop-opacity=".12"/><stop offset="1" stop-color="${rim}" stop-opacity="0"/>
+    <stop offset="0" stop-color="${rim}" stop-opacity=".34"/><stop offset="0.55" stop-color="${rim}" stop-opacity=".07"/><stop offset="1" stop-color="${rim}" stop-opacity="0"/>
   </radialGradient>
   <linearGradient id="${pu('hair')}" x1="0.2" y1="0" x2="0.8" y2="1">
     <stop offset="0" stop-color="${shade(L.hair, 46)}"/><stop offset="0.45" stop-color="${L.hair}"/><stop offset="1" stop-color="${shade(L.hair, -26)}"/>
@@ -1869,7 +1873,7 @@ function portraitSVG(p, opts) {
 </defs>
 <rect width="100" height="130" fill="url(#${uid('bg')})"/>
 <rect width="100" height="130" fill="url(#${uid('aura')})"/>
-<g opacity=".5">${[...Array(6)].map((_, i) => `<path d="M${-20 + i * 24},130 L${10 + i * 24},0" stroke="${rim}" stroke-width="${i % 2 ? 1 : 2}" opacity="${i % 2 ? .06 : .1}"/>`).join('')}</g>
+<g opacity=".4">${[...Array(5)].map((_, i) => `<path d="M${-16 + i * 26},130 L${14 + i * 26},0" stroke="${rim}" stroke-width="${i % 2 ? 1 : 1.6}" opacity="${i % 2 ? .04 : .07}"/>`).join('')}</g>
 <circle cx="${18 + (key.length % 3) * 22}" cy="${24 + (key.length % 4) * 8}" r="1.4" fill="${rim}" opacity=".5"/>
 <circle cx="${76 - (key.length % 3) * 14}" cy="${38 + (key.length % 3) * 10}" r="1" fill="${rim}" opacity=".35"/>
 ${hairBack(L.style, L)}
@@ -1878,16 +1882,16 @@ ${hairBack(L.style, L)}
   <path d="M43,74 L57,74 L58,92 C54,95 46,95 42,92 Z" fill="${shade(L.skin, -42)}"/>
   <path d="M44,76 C46,86 54,86 56,76 C54,84 46,84 44,76 Z" fill="${shade(L.skin, -70)}" opacity=".55"/>
   <ellipse cx="50" cy="58" rx="17.4" ry="24" fill="url(#${uid('skin')})"/>
-  <path d="M50,82 C41,82 34,74 33,60 C32,46 37,34 50,34 C63,34 68,46 67,60 C66,74 59,82 50,82 Z" fill="url(#${uid('skin')})"/>
+  <path d="M50,84 C42.6,84 36.6,76 34.8,62 C33.2,47.5 38,35 50,35 C62,35 66.8,47.5 65.2,62 C63.4,76 57.4,84 50,84 Z" fill="url(#${uid('skin')})"/>
   <ellipse cx="32.6" cy="60" rx="2.6" ry="3.8" fill="${shade(L.skin, -16)}"/>
   <ellipse cx="67.4" cy="60" rx="2.6" ry="3.8" fill="${shade(L.skin, -16)}"/>
   <path d="M33,52 C38,40 44,36 50,36 C56,36 62,40 67,52 C62,44 57,42 50,42 C43,42 38,44 33,52 Z" fill="${shade(L.skin, -48)}" opacity=".22"/>
   <ellipse cx="40" cy="66" rx="4.6" ry="2.4" fill="${eye1}" opacity=".16"/>
   <ellipse cx="60" cy="66" rx="4.6" ry="2.4" fill="${eye1}" opacity=".16"/>
-  ${eyeGroup(41.5, 57.5, L)}
-  ${eyeGroup(58.5, 57.5, L)}
-  <path d="M34.6,48.4 C37.4,45.4 42.4,44.6 45.6,46.6" stroke="${shade(L.hair, 8)}" stroke-width="1.9" fill="none" stroke-linecap="round"/>
-  <path d="M65.4,48.4 C62.6,45.4 57.6,44.6 54.4,46.6" stroke="${shade(L.hair, 8)}" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+  ${eyeGroup(41.8, 58.6, L)}
+  ${eyeGroup(58.2, 58.6, L)}
+  <path d="M35.2,50.6 C37.6,48 42.2,47.4 45.2,49.2" stroke="${shade(L.hair, 14)}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/>
+  <path d="M64.8,50.6 C62.4,48 57.8,47.4 54.8,49.2" stroke="${shade(L.hair, 14)}" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/>
   <path d="M50,60 L48.4,67.4 L51.4,68" stroke="${shade(L.skin, -58)}" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M45.6,73.6 C47.6,75.4 52.4,75.4 54.4,73.6" stroke="${shade(L.skin, -78)}" stroke-width="1.5" fill="none" stroke-linecap="round"/>
   <path d="M47.4,75.6 C49.4,76.6 50.6,76.6 52.6,75.6" stroke="${shade(L.skin, -22)}" stroke-width="1" fill="none" stroke-linecap="round" opacity=".7"/>
