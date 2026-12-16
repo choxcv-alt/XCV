@@ -2096,7 +2096,7 @@ function todayKey() {
 
 function renderSetup() {
   clearTimers();
-  lastLayout = null; lastOv = null;
+  lastLayout = null; lastOv = null; hdrKey = '';
   const st = UI.setup || (UI.setup = { total: 5, humans: 1, tier: 'normal', names: ['', '', '', '', ''] });
   if (st.humans > st.total) st.humans = st.total;
   if (!UI.previewCfg) { UI.previewCfg = rollCase(); UI.preview = composeCase(UI.previewCfg); }
