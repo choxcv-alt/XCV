@@ -758,6 +758,11 @@ textarea.inp{resize:none;margin-top:10px;line-height:1.5}
 .msg .tx{border-left:2px solid var(--ac,#3b4457);box-shadow:inset 3px 0 10px -8px var(--ac,#3b4457)}
 .msg.me .tx{border-left-color:var(--ac,#22d3ee)}
 .msg.sys .tx{border-left:0;box-shadow:none}
+/* 환경 묘사 비트 — 상황극의 정적 */
+.msg.env{justify-content:center;padding:2px 0}
+.msg.env .tx{background:rgba(120,170,220,.07);color:#a7bcd4;font-size:11.5px;font-style:italic;line-height:1.5;
+  border:1px dashed rgba(120,170,220,.24);border-left:1px dashed rgba(120,170,220,.24);border-radius:9px;
+  padding:6px 11px;text-align:center;box-shadow:none;max-width:96%}
 @media(hover:hover){.msg .tx{transition:border-color .15s,background .15s}}
 
 /* ============ opening scene / debate / silent ============ */
@@ -1859,10 +1864,78 @@ function queueSpeak(bot, delay, kind) {
     botSpeak(bot, kind);
   });
 }
+function queueSay(bot, delay, text) {
+  if (!bot || !bot.alive || !text) return;
+  const at = Math.max(320, delay);
+  after(Math.max(120, at - 700), () => {
+    if (!G || !bot.alive || UI.typing) return;
+    UI.typing = bot.id; render();
+  });
+  after(at, () => {
+    if (!G || !bot.alive) return;
+    if (G.phase !== 'day' && G.phase !== 'defense' && G.phase !== 'opening') return;
+    if (UI.typing === bot.id) UI.typing = null;
+    addChat(bot, claimLine(text), 'bot');
+    if (G.phase === 'day') G.debateLines = Math.min(9, (G.debateLines || 0) + 1);
+    if (G.phase === 'opening') G.openingLines = (G.openingLines || 0) + 1;
+    save(); render();
+  });
+}
+
+/* ---- 환경 묘사 · 서로를 찌르는 2~3비트 대화 ---- */
+const ENV_BEATS = [
+  '형광등이 한 번 깜빡인다. 다들 고개를 든다.',
+  '금속 문고리에서 잠금장치가 흔들리는 소리가 난다.',
+  '터널 쪽에서 찬 바람이 발목을 스친다.',
+  '멀리서 안내방송이 지지직거린다. 무슨 말인지 알 수 없다.',
+  '어딘가에서 물방울 떨어지는 소리. 일정한 간격이다.',
+  '난방 팬이 멈춘다. 숨소리만 남는다.',
+  '바닥 타일이 삐걱인다. 누군가 무게를 옮겼다.',
+  '비상등이 짧게 두 번 깜빡인다.',
+  '창밖에서 무언가 스치는 소리. 아무것도 보이지 않는다.',
+  '누군가 코트 자락을 여민다. 천 소리만 남는다.',
+  '스피커에서 하얀 잡음이 흘러나온다. 3초 뒤 끊긴다.',
+  '누군가의 구두가 바닥을 긁는다. 소리가 너무 크다.'
+];
+const DETAILS = ['코트 소매에 얼룩이', '손등에 긁힌 자국이', '구두에 진흙이', '목덜미에 먼지가', '손목에 시계 자국이', '옷깃에 실밥이'];
+function envBeat(text) {
+  if (!G) return;
+  const line = text || claimLine(freshFrom(ENV_BEATS) || pick(ENV_BEATS));
+  G.chat.push({ id: ++G.seq, pid: null, name: '', text: line, kind: 'env', round: G.round, t: Date.now() });
+  if (G.chat.length > 140) G.chat = G.chat.slice(-140);
+  save(); render();
+}
+function startExchange() {
+  if (!G) return;
+  const bots = shuffle(aliveBots());
+  if (bots.length < 2) return;
+  const a = bots[0], b = bots[1], c = bots[2] || null;
+  const d = pick(DETAILS);
+  const lineA = freshFrom([
+    `${b.name} 씨, ${d} 묻어 있어요. 그거 뭐예요?`,
+    `잠깐, ${b.name} 씨. ${d} 보이는데요.`,
+    `${b.name} 씨, 아까부터 ${d} 신경 쓰였어요.`
+  ]);
+  const lineB = freshFrom([
+    `어? 이거요… 아까 뭐에 스쳤나 봐요. 별거 아니에요.`,
+    `아, 이거… ${a.name} 씨가 그러니까 괜히 신경 쓰이네요. 그냥 먼지예요.`,
+    `이거요? 그냥 그런 거예요. 그보다 ${a.name} 씨는 왜 그걸 보고 있어요?`
+  ]);
+  const lineC = c ? freshFrom([
+    `방금 대답이 좀 늦었어요, ${b.name} 씨.`,
+    `${b.name} 씨, 그거 “별거 아니에요”라고 하기엔 좀…`,
+    `저도 봤어요. ${b.name} 씨 그거, 아까는 없었어요.`
+  ]) : null;
+  if (lineA) queueSay(a, 500, lineA);
+  if (lineB) queueSay(b, 2100, lineB);
+  if (lineC) queueSay(c, 3900, lineC);
+}
+
 function startTalkRound(n) {
   if (!G) return;
   const bots = shuffle(aliveBots());
   if (!bots.length) return;
+  if (bots.length >= 2 && chance(0.5)) { startExchange(); return; }
   const count = Math.min(bots.length, n || 3);
   const base = [500, 1500, 2500, 3600];
   for (let i = 0; i < count; i++) queueSpeak(bots[i], base[i] + rnd(0, 420));
@@ -1870,9 +1943,13 @@ function startTalkRound(n) {
 function startOpening() {
   if (!G) return;
   const bots = shuffle(aliveBots());
-  const kinds = ['scene', 'nervous', 'scene', 'alibiq'];
-  bots.slice(0, Math.min(bots.length, 3)).forEach((b, i) => queueSpeak(b, 700 + i * 1200 + rnd(0, 320), kinds[i % kinds.length]));
-  after(7600, () => { if (G && G.phase === 'opening') startTalkRound(2); });
+  if (bots.length) queueSpeak(bots[0], 900 + rnd(0, 200), 'scene');
+  after(300, () => { if (G && G.phase === 'opening') envBeat(); });
+  after(2400, () => { if (G && G.phase === 'opening') startExchange(); });
+  after(4300, () => { if (G && G.phase === 'opening') envBeat(); });
+  if (bots[1]) queueSpeak(bots[1], 5200 + rnd(0, 400), 'scene');
+  after(6800, () => { if (G && G.phase === 'opening') startTalkRound(2); });
+  after(9200, () => { if (G && G.phase === 'opening') envBeat(); });
 }
 function scheduleChat() {
   if (!G) return;
@@ -1971,6 +2048,7 @@ function beginDay() {
   if (G.round === 2) sysChat('사건 현장 감식이 시작됐다. 단서 2건이 공개됐다.');
   if (alivePlayers().length <= 3) playSfx('heartbeat');
   phaseFx('day', '💡 비상등 점등', `DAY ${G.round} · 상황극과 추궁이 시작됩니다`);
+  after(320, () => { if (G && G.phase === 'day') envBeat('비상등이 켜진다. 다들 눈이 부셔 눈을 가린다.'); });
   save(); render();
   scheduleChat();
 }
@@ -2180,6 +2258,7 @@ function beginNight() {
   beginTurn('night', ids);
   playSfx('siren'); haptic([40, 30, 80]);
   phaseFx('night', '⚡ 정전 발생', `NIGHT ${G.round} · 불이 꺼진다`);
+  after(300, () => { if (G && G.phase === 'night') envBeat('모든 불이 꺼진다. 손끝조차 보이지 않는다.'); });
   save(); render();
   if (!ids.length) after(800, resolveNight);
 }
@@ -3602,6 +3681,7 @@ function chatHTML() {
   if (!msgs.length) return `<div class="emptychat">아직 아무도 말이 없습니다. 먼저 입을 열어보세요.</div>`;
   return msgs.map(m => {
     if (m.kind === 'sys') return `<div class="msg sys"><div class="tx">${esc(m.text)}</div></div>`;
+    if (m.kind === 'env') return `<div class="msg env"><div class="tx">${esc(m.text)}</div></div>`;
     const p = m.pid ? byId(m.pid) : null;
     const me = p && G.humans.includes(p.id);
     const ac = (p && p.cast && p.cast.look && p.cast.look.accent) || '#5c667a';
