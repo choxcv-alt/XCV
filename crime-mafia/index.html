@@ -1913,22 +1913,29 @@ ${frame ? `<rect x="1.2" y="1.2" width="97.6" height="127.6" rx="9" fill="none" 
    SHARED UI PIECES
    ========================================================= */
 /* =========================================================
-   NOIR SCENE — live canvas cinematography (no static images)
+   NOIR SCENE — live canvas cinematography
+   multi-layer parallax · volumetric shafts · physics weather · phase lighting
    ========================================================= */
 const NoirScene = (() => {
-  let cvs = null, ctx = null, raf = 0, W = 0, H = 0, dpr = 1, start = 0, scene = 'train';
-  let flakes = [], motes = [], fog = [], running = false, reduce = false;
+  let cvs = null, ctx = null, raf = 0, W = 0, H = 0, dpr = 1, start = 0, scene = 'train', phase = 'night';
+  let flakes = [], motes = [], fog = [], shards = [], running = false, reduce = false, last = 0, tone = null;
+
+  const TONES = {
+    night: [239, 68, 68], dawn: [245, 158, 11], day: [34, 211, 238],
+    setup: [120, 160, 220], deal: [150, 170, 210], win: [251, 191, 36], lose: [239, 68, 68]
+  };
 
   function build() {
-    flakes = []; motes = []; fog = [];
-    for (let i = 0; i < 110; i++) flakes.push({ x: Math.random(), y: Math.random(), r: 0.4 + Math.random() * 1.6, v: 0.012 + Math.random() * 0.05, w: Math.random() * 6.28, a: 0.25 + Math.random() * 0.6 });
-    for (let i = 0; i < 42; i++) motes.push({ x: Math.random(), y: Math.random(), r: 0.4 + Math.random() * 1.1, v: 0.004 + Math.random() * 0.012, w: Math.random() * 6.28, a: 0.12 + Math.random() * 0.35 });
-    for (let i = 0; i < 7; i++) fog.push({ x: Math.random(), y: 0.15 + Math.random() * 0.7, r: 0.35 + Math.random() * 0.5, v: 0.006 + Math.random() * 0.012, a: 0.05 + Math.random() * 0.1 });
+    flakes = []; motes = []; fog = []; shards = [];
+    for (let i = 0; i < 130; i++) flakes.push({ x: Math.random(), y: Math.random(), r: 0.35 + Math.random() * 1.7, v: 0.05 + Math.random() * 0.16, w: Math.random() * 6.28, a: 0.2 + Math.random() * 0.65 });
+    for (let i = 0; i < 48; i++) motes.push({ x: Math.random(), y: Math.random(), r: 0.35 + Math.random() * 1.1, v: 0.01 + Math.random() * 0.035, w: Math.random() * 6.28, a: 0.1 + Math.random() * 0.32 });
+    for (let i = 0; i < 9; i++) fog.push({ x: Math.random(), y: 0.1 + Math.random() * 0.75, r: 0.3 + Math.random() * 0.55, v: 0.006 + Math.random() * 0.018, a: 0.04 + Math.random() * 0.09, p: Math.random() * 6.28 });
+    for (let i = 0; i < 18; i++) shards.push({ x: Math.random(), y: Math.random(), l: 6 + Math.random() * 22, a: 0.04 + Math.random() * 0.1, v: 0.02 + Math.random() * 0.05 });
   }
   function resize() {
     if (!cvs) return;
     const r = cvs.getBoundingClientRect();
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    dpr = Math.min(1.75, window.devicePixelRatio || 1);
     W = Math.max(80, r.width); H = Math.max(80, r.height);
     cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1939,181 +1946,232 @@ const NoirScene = (() => {
     ctx.moveTo(x + k, y); ctx.arcTo(x + w, y, x + w, y + h, k); ctx.arcTo(x + w, y + h, x, y + h, k);
     ctx.arcTo(x, y + h, x, y, k); ctx.arcTo(x, y, x + w, y, k); ctx.closePath();
   }
-  function tint() {
-    return scene === 'bunker' ? [255, 90, 90] : scene === 'closed' ? [255, 170, 90] : scene === 'corridor' ? [140, 220, 235] : scene === 'tunnel' ? [120, 210, 250] : [190, 220, 255];
+  const C = () => tone || TONES.night;
+
+  /* ---------- background structure ---------- */
+  function drawRings(t, speed, scale, alpha, width) {
+    const col = C(), cx = W * 0.62, cy = H * 0.5;
+    for (let i = 0; i < 6; i++) {
+      const p = ((t * speed + i / 6) % 1);
+      const s = 0.06 + p * p * scale;
+      const w = W * 0.52 * s, h = H * 0.98 * s;
+      const a = Math.max(0, alpha * (1 - p) * (1 - p));
+      if (a <= 0.002) continue;
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = `rgb(${col[0]},${col[1]},${col[2]})`;
+      ctx.lineWidth = width + p * 2.4;
+      rr(cx - w / 2, cy - h / 2, w, h, 26 * s + 5); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
   }
   function drawTunnel(t) {
-    const cx = W * 0.64, cy = H * 0.52, col = tint();
+    const col = C();
     ctx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 8; i++) {
-      const p = ((t * 0.19 + i / 8) % 1);
-      const s = 0.07 + p * p * 2.3;
-      const w = W * 0.5 * s, h = H * 0.95 * s;
-      const a = Math.max(0, 0.7 * (1 - p) * (1 - p));
-      ctx.globalAlpha = a;
-      ctx.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${a})`;
-      ctx.lineWidth = 1 + p * 2.6;
-      rr(cx - w / 2, cy - h / 2, w, h, 30 * s + 6); ctx.stroke();
-    }
-    for (let i = 0; i < 5; i++) {
-      const p = ((t * 0.42 + i / 5) % 1);
-      const y = H * (0.06 + p * 0.9);
-      const len = W * (0.01 + p * 0.34);
-      ctx.globalAlpha = 0.1 + p * 0.3;
+    drawRings(t, 0.09, 1.5, 0.16, 0.8);
+    drawRings(t, 0.21, 2.1, 0.30, 1.1);
+    drawRings(t, 0.44, 2.9, 0.42, 1.5);
+    for (let i = 0; i < 6; i++) {
+      const p = ((t * 0.5 + i / 6) % 1);
+      const y = H * (0.02 + p * 0.96), len = W * (0.008 + p * 0.36);
       const gr = ctx.createLinearGradient(0, y, len, y);
       gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},0)`);
-      gr.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},.55)`);
-      ctx.fillStyle = gr; ctx.fillRect(0, y, len, 1.4 + p * 1.6);
+      gr.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},${0.18 + p * 0.4})`);
+      ctx.globalAlpha = 0.5 + p * 0.5;
+      ctx.fillStyle = gr; ctx.fillRect(0, y, len, 1 + p * 1.8);
+      const gr2 = ctx.createLinearGradient(W, y, W - len, y);
+      gr2.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+      gr2.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},${0.14 + p * 0.3})`);
+      ctx.fillStyle = gr2; ctx.fillRect(W - len, y + 2, len, 1 + p * 1.4);
     }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   }
   function drawHall(t) {
-    const col = tint();
+    const col = C();
     ctx.globalCompositeOperation = 'lighter';
-    for (let i = 0; i < 5; i++) {
-      const x = W * (0.12 + i * 0.19), h = W * 0.012;
-      ctx.globalAlpha = 0.24 + 0.06 * Math.sin(t * 2 + i);
-      ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},.8)`;
-      ctx.fillRect(x, 0, h, H * 0.34);
+    for (let i = 0; i < 6; i++) {
+      const x = W * (0.08 + i * 0.17);
+      const w = W * 0.014;
+      const a = 0.18 + 0.09 * Math.sin(t * 2.2 + i * 1.7);
+      ctx.globalAlpha = Math.max(0.04, a);
+      ctx.fillStyle = `rgb(${col[0]},${col[1]},${col[2]})`;
+      ctx.fillRect(x, 0, w, H * 0.3);
+      const gr = ctx.createLinearGradient(0, H * 0.05, 0, H);
+      gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},.18)`);
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gr; ctx.fillRect(x - W * 0.06, 0, W * 0.14, H);
     }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = 'rgba(0,0,0,.45)';
     for (let i = 0; i < 6; i++) {
-      const x = (i / 6) * W * 1.2 - W * 0.1;
-      ctx.fillRect(x, H * 0.28, W * 0.045, H * 0.72);
+      const x = (i / 6) * W * 1.25 - W * 0.12;
+      ctx.fillStyle = 'rgba(0,0,0,.5)';
+      ctx.fillRect(x, H * 0.24, W * 0.05, H * 0.76);
+      ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},.05)`;
+      ctx.fillRect(x, H * 0.24, W * 0.01, H * 0.76);
     }
-    ctx.fillStyle = 'rgba(6,8,12,.85)';
-    ctx.fillRect(0, H * 0.86, W, H * 0.14);
+    ctx.fillStyle = 'rgba(5,7,11,.88)';
+    ctx.fillRect(0, H * 0.87, W, H * 0.13);
   }
   function drawCorridor(t) {
-    const cx = W * 0.52, cy = H * 0.5;
-    ctx.strokeStyle = 'rgba(150,220,235,.10)';
-    for (let i = 0; i < 10; i++) {
-      const k = i / 10;
-      ctx.globalAlpha = 0.1 + k * 0.13;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(0, H * (0.1 + k * 0.9)); ctx.lineTo(cx, cy); ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(W, H * (0.1 + k * 0.9)); ctx.lineTo(cx, cy); ctx.stroke();
+    const cx = W * 0.52, cy = H * 0.5, col = C();
+    for (let pass = 0; pass < 2; pass++) {
+      ctx.strokeStyle = `rgba(150,220,235,${pass ? 0.06 : 0.11})`;
+      for (let i = 0; i < 11; i++) {
+        const k = i / 11;
+        ctx.globalAlpha = (0.1 + k * 0.14) * (pass ? 0.5 : 1);
+        ctx.lineWidth = pass ? 2.4 : 1;
+        ctx.beginPath(); ctx.moveTo(-W * 0.1, H * (0.05 + k * 1.0)); ctx.lineTo(cx, cy); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(W * 1.1, H * (0.05 + k * 1.0)); ctx.lineTo(cx, cy); ctx.stroke();
+      }
     }
-    const swing = Math.sin(t * 0.7) * 0.5;
-    const lx = cx + Math.sin(t * 0.7) * W * 0.14, ly = H * 0.1;
-    const gr = ctx.createRadialGradient(lx, ly, 0, lx, ly, H * 0.95);
-    gr.addColorStop(0, 'rgba(255,235,190,.20)'); gr.addColorStop(1, 'rgba(255,235,190,0)');
-    ctx.globalAlpha = 0.7 + swing * 0.1; ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
-    ctx.globalAlpha = 1;
+    const lx = cx + Math.sin(t * 0.55) * W * 0.16, ly = H * 0.06;
+    const gr = ctx.createRadialGradient(lx, ly, 0, lx, ly, H * 1.05);
+    gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},.24)`);
+    gr.addColorStop(0.5, 'rgba(255,235,190,.07)');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = 0.9; ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+    ctx.fillStyle = 'rgba(0,0,0,.6)';
+    ctx.beginPath(); ctx.moveTo(lx - 5, ly - 6); ctx.lineTo(lx + 5, ly - 6); ctx.lineTo(lx + 3, ly + 8); ctx.lineTo(lx - 3, ly + 8); ctx.closePath(); ctx.fill();
+  }
+  function drawShafts(t) {
+    const col = C();
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 3; i++) {
+      const base = W * (0.25 + i * 0.25);
+      const sway = Math.sin(t * 0.22 + i * 2.1) * W * 0.12;
+      const grd = ctx.createLinearGradient(base, -H * 0.1, base + sway, H * 1.05);
+      grd.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},.13)`);
+      grd.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
+      ctx.fillStyle = grd;
+      ctx.beginPath();
+      ctx.moveTo(base - W * 0.01, -H * 0.05);
+      ctx.lineTo(base + W * 0.02, -H * 0.05);
+      ctx.lineTo(base + sway + W * 0.16, H * 1.05);
+      ctx.lineTo(base + sway - W * 0.16, H * 1.05);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
   }
   function drawFigure(t) {
     if (scene !== 'bunker' && scene !== 'corridor') return;
-    const x = W * (scene === 'bunker' ? 0.22 : 0.76), base = H * 0.92;
-    const h = H * (scene === 'bunker' ? 0.42 : 0.34);
-    const sway = Math.sin(t * 0.9) * 1.2;
-    ctx.save(); ctx.translate(x, base); ctx.globalAlpha = 0.55;
-    ctx.fillStyle = '#020306';
-    ctx.beginPath(); ctx.ellipse(0, -h, h * 0.16, h * 0.18, 0, 0, 6.29); ctx.fill();
+    const x = W * (scene === 'bunker' ? 0.2 : 0.78), base = H * 0.94;
+    const h = H * (scene === 'bunker' ? 0.44 : 0.36);
+    const sway = Math.sin(t * 0.8) * 1.4;
+    ctx.save(); ctx.translate(x, base); ctx.globalAlpha = 0.62;
+    ctx.fillStyle = '#010204';
+    ctx.beginPath(); ctx.ellipse(0, -h, h * 0.145, h * 0.165, 0, 0, 6.29); ctx.fill();
     ctx.beginPath();
-    ctx.moveTo(-h * 0.3, 0); ctx.quadraticCurveTo(-h * 0.26, -h * 0.72, 0, -h * 0.8);
-    ctx.quadraticCurveTo(h * 0.26, -h * 0.72, h * 0.3, 0); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,120,120,.16)'; ctx.lineWidth = 1.2;
-    ctx.beginPath(); ctx.moveTo(-h * 0.3 + sway, 0); ctx.quadraticCurveTo(-h * 0.26, -h * 0.7, 0, -h * 0.8); ctx.stroke();
+    ctx.moveTo(-h * 0.28, 0); ctx.quadraticCurveTo(-h * 0.25, -h * 0.72, 0, -h * 0.8);
+    ctx.quadraticCurveTo(h * 0.25, -h * 0.72, h * 0.28, 0); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = `rgba(${C()[0]},${C()[1]},${C()[2]},.22)`; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(-h * 0.28 + sway, 0); ctx.quadraticCurveTo(-h * 0.25, -h * 0.7, 0, -h * 0.8); ctx.stroke();
     ctx.restore(); ctx.globalAlpha = 1;
   }
   function drawFog(t) {
-    const heavy = scene === 'corridor' ? 1 : scene === 'closed' ? 0.6 : 0.25;
+    const heavy = scene === 'corridor' ? 1.5 : scene === 'closed' ? 0.9 : scene === 'bunker' ? 0.7 : 0.4;
     ctx.globalCompositeOperation = 'lighter';
     fog.forEach((f, i) => {
-      const x = ((f.x + t * f.v * 0.4) % 1.3) - 0.15;
-      const y = f.y + Math.sin(t * 0.4 + i) * 0.03;
-      const r = f.r * Math.max(W, H);
+      const x = ((f.x + t * f.v * 0.45) % 1.35) - 0.18;
+      const y = f.y + Math.sin(t * 0.35 + f.p) * 0.035;
+      const r = f.r * Math.max(W, H) * (0.85 + 0.15 * Math.sin(t * 0.2 + i));
       const gr = ctx.createRadialGradient(x * W, y * H, 0, x * W, y * H, r);
-      gr.addColorStop(0, `rgba(150,175,200,${f.a * heavy})`);
-      gr.addColorStop(1, 'rgba(150,175,200,0)');
+      gr.addColorStop(0, `rgba(158,182,205,${f.a * heavy})`);
+      gr.addColorStop(1, 'rgba(158,182,205,0)');
       ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
     });
     ctx.globalCompositeOperation = 'source-over';
   }
-  function drawWeather(t) {
-    const snowy = scene === 'train';
-    const rainy = scene === 'tunnel';
-    if (snowy) {
+  function drawWeather(t, dt) {
+    if (scene === 'train') {
       ctx.globalCompositeOperation = 'lighter';
+      const wind = Math.sin(t * 0.35) * 0.12 + 0.04;
       flakes.forEach(f => {
-        const y = (f.y + t * f.v) % 1;
-        const x = (f.x + Math.sin(t * 0.5 + f.w) * 0.03 + t * 0.01) % 1;
-        ctx.globalAlpha = f.a * 0.75;
-        ctx.fillStyle = '#e8f2ff';
-        ctx.beginPath(); ctx.arc(x * W, y * H, f.r, 0, 6.29); ctx.fill();
+        f.y = (f.y + f.v * dt * 0.9) % 1;
+        f.x = (f.x + (wind + Math.sin(t * 0.9 + f.w) * 0.05) * dt * 0.05 + 1) % 1;
+        ctx.globalAlpha = f.a * 0.8;
+        ctx.fillStyle = '#eaf4ff';
+        ctx.beginPath(); ctx.arc(f.x * W, f.y * H, f.r, 0, 6.29); ctx.fill();
       });
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    } else if (rainy) {
-      flakes.slice(0, 70).forEach(f => {
-        const y = (f.y + t * f.v * 7) % 1;
-        const x = (f.x + t * 0.05) % 1;
-        ctx.globalAlpha = f.a * 0.4;
-        ctx.strokeStyle = '#bfe6ff'; ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.moveTo(x * W, y * H); ctx.lineTo(x * W - 3, y * H + 9 + f.v * 80); ctx.stroke();
+    } else if (scene === 'tunnel') {
+      const slant = 0.22 + Math.sin(t * 0.4) * 0.05;
+      flakes.slice(0, 90).forEach(f => {
+        const y = (f.y + t * f.v * 3.2) % 1;
+        const x = (f.x + t * 0.06) % 1;
+        ctx.globalAlpha = f.a * 0.34;
+        ctx.strokeStyle = '#c8e9ff'; ctx.lineWidth = 0.9;
+        ctx.beginPath(); ctx.moveTo(x * W, y * H); ctx.lineTo(x * W - slant * 26, y * H + 14 + f.v * 40); ctx.stroke();
       });
       ctx.globalAlpha = 1;
     } else {
       ctx.globalCompositeOperation = 'lighter';
       motes.forEach(m => {
         const y = (m.y - t * m.v + 10) % 1;
-        const x = (m.x + Math.sin(t * 0.3 + m.w) * 0.02) % 1;
-        ctx.globalAlpha = m.a;
-        ctx.fillStyle = scene === 'bunker' ? '#ffb4a8' : '#cfe6ff';
+        const x = (m.x + Math.sin(t * 0.28 + m.w) * 0.025) % 1;
+        ctx.globalAlpha = m.a * (0.7 + 0.3 * Math.sin(t * 1.4 + m.w));
+        ctx.fillStyle = scene === 'bunker' ? '#ffb9ab' : '#cfe6ff';
         ctx.beginPath(); ctx.arc(x * W, y * H, m.r, 0, 6.29); ctx.fill();
       });
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     }
   }
   function drawStrobe(t) {
-    let a = 0, col = '255,70,70';
-    if (scene === 'bunker') { const p = (t * 0.6) % 1; a = p < 0.14 ? (1 - p / 0.14) * 0.20 : 0; }
-    else if (scene === 'closed') { const p = (t * 0.42) % 1; a = p < 0.1 ? (1 - p / 0.1) * 0.13 : 0; col = '255,180,110'; }
-    else if (scene === 'tunnel') { const p = (t * 0.31) % 1; a = p < 0.05 ? 0.16 : 0; col = '180,235,255'; }
+    let a = 0, col = C();
+    if (scene === 'bunker') { const p = (t * 0.55) % 1; a = p < 0.13 ? (1 - p / 0.13) * 0.22 : 0; }
+    else if (scene === 'closed') { const p = (t * 0.4) % 1; a = p < 0.09 ? (1 - p / 0.09) * 0.14 : 0; }
+    else if (scene === 'tunnel') { const p = (t * 0.29) % 1; a = p < 0.045 ? 0.17 : 0; }
     if (a <= 0) return;
-    const gr = ctx.createRadialGradient(W * 0.5, H * 0.5, 0, W * 0.5, H * 0.5, W * 0.8);
-    gr.addColorStop(0, `rgba(${col},${a})`); gr.addColorStop(1, `rgba(${col},0)`);
+    const gr = ctx.createRadialGradient(W * 0.5, H * 0.45, 0, W * 0.5, H * 0.5, W * 0.85);
+    gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${a})`);
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
   }
-  function drawGrain(t) {
-    ctx.globalAlpha = 0.05;
-    ctx.fillStyle = '#9db6d4';
-    for (let i = 0; i < 26; i++) {
-      const x = (Math.sin(i * 12.9898 + t * 3) * 43758.5453) % 1;
-      const y = (Math.sin(i * 78.233 + t * 2) * 12543.123) % 1;
-      ctx.fillRect(Math.abs(x) * W, Math.abs(y) * H, 1, 1);
-    }
-    ctx.globalAlpha = 1;
+  function drawTone(t) {
+    const col = C();
+    const pulse = phase === 'night' ? 0.55 + 0.45 * Math.sin(t * 1.6) : 0.75 + 0.25 * Math.sin(t * 0.9);
+    const gr = ctx.createRadialGradient(W * 0.5, -H * 0.1, 0, W * 0.5, H * 0.4, W * 0.9);
+    gr.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${0.13 * pulse})`);
+    gr.addColorStop(0.6, `rgba(${col[0]},${col[1]},${col[2]},${0.05 * pulse})`);
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+  }
+  function drawShards(t) {
+    if (scene !== 'corridor' && scene !== 'closed') return;
+    ctx.globalCompositeOperation = 'lighter';
+    shards.forEach(s => {
+      const y = (s.y + t * s.v) % 1;
+      ctx.globalAlpha = s.a;
+      ctx.strokeStyle = '#cfe6ff'; ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.moveTo(s.x * W, y * H); ctx.lineTo(s.x * W + s.l * 1.2, y * H - s.l); ctx.stroke();
+    });
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   }
   function loop(ts) {
     if (!running || !ctx) return;
-    if (!start) start = ts;
+    if (!start) { start = ts; last = ts; }
     const t = (ts - start) / 1000;
+    const dt = Math.min(3, (ts - last) / 16.7); last = ts;
     ctx.clearRect(0, 0, W, H);
-    const zk = 1.035 + Math.sin(t * 0.18) * 0.035;
+    const zk = 1.04 + Math.sin(t * 0.17) * 0.035;
     ctx.save();
-    ctx.translate(W / 2 + Math.sin(t * 0.11) * W * 0.02, H / 2 + Math.cos(t * 0.13) * H * 0.02);
+    ctx.translate(W / 2 + Math.sin(t * 0.1) * W * 0.022, H / 2 + Math.cos(t * 0.12) * H * 0.02);
     ctx.scale(zk, zk);
     ctx.translate(-W / 2, -H / 2);
     const g = ctx.createLinearGradient(0, 0, W * 0.6, H);
-    g.addColorStop(0, '#0a0f1a'); g.addColorStop(0.55, '#070a11'); g.addColorStop(1, '#03050a');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    const gr2 = ctx.createRadialGradient(W * 0.6, H * 0.5, 0, W * 0.6, H * 0.5, W * 0.7);
-    gr2.addColorStop(0, 'rgba(40,60,90,.45)'); gr2.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = gr2; ctx.fillRect(0, 0, W, H);
+    g.addColorStop(0, '#0a0f1a'); g.addColorStop(0.55, '#06090f'); g.addColorStop(1, '#02040a');
+    ctx.fillStyle = g; ctx.fillRect(-W * 0.1, -H * 0.1, W * 1.2, H * 1.2);
     if (scene === 'train' || scene === 'tunnel') drawTunnel(t);
     else if (scene === 'station' || scene === 'bunker') drawHall(t);
     else drawCorridor(t);
+    drawShafts(t);
     drawFigure(t);
     drawFog(t);
-    drawWeather(t);
+    drawWeather(t, dt);
+    drawShards(t);
     drawStrobe(t);
-    drawGrain(t);
     ctx.restore();
-    const vg = ctx.createRadialGradient(W * 0.5, H * 0.45, H * 0.15, W * 0.5, H * 0.5, W * 0.72);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.72)');
+    drawTone(t);
+    const vg = ctx.createRadialGradient(W * 0.5, H * 0.45, H * 0.18, W * 0.5, H * 0.5, W * 0.74);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.74)');
     ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
     raf = requestAnimationFrame(loop);
   }
@@ -2125,13 +2183,14 @@ const NoirScene = (() => {
     cvs = el; ctx = cvs.getContext('2d');
     if (!ctx) return;
     scene = el.dataset.scene || 'train';
+    phase = el.dataset.phase || 'night';
+    tone = TONES[phase] || TONES.night;
     reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    resize(); build(); start = 0;
-    if (reduce) { running = true; loop(0); running = false; cancelAnimationFrame(raf); return; }
+    resize(); build(); start = 0; last = 0;
     running = true; raf = requestAnimationFrame(loop);
     if (!mount._bound) {
       mount._bound = true;
-      window.addEventListener('resize', () => { if (cvs) { resize(); } });
+      window.addEventListener('resize', () => { if (cvs) resize(); });
       document.addEventListener('visibilitychange', () => {
         if (!cvs) return;
         if (document.hidden) { running = false; cancelAnimationFrame(raf); }
@@ -2150,7 +2209,7 @@ function heroHTML(mode, compact, custom) {
   const sc = SC();
   if (!sc) return '';
   return `<div class="hero ${mode || 'night'}${compact ? ' compact' : ''}">
-    <canvas id="noirSceneCanvas" data-scene="${esc(sc.scene || 'train')}"></canvas>
+    <canvas id="noirSceneCanvas" data-scene="${esc(sc.scene || 'train')}" data-phase="${esc(mode || 'night')}"></canvas>
     <div class="hero-beam"></div>
     <div class="hero-dust">${dustHTML()}</div>
     <div class="hero-grid"></div>
@@ -2267,7 +2326,7 @@ function renderSetup() {
   $('#main').innerHTML = `
   ${heroHTML('setup', false, `<div class="hk">${esc(pv.kicker)}</div>
       <h1 class="ht xl">크라임씬 <em>마피아</em></h1>
-      <div class="hsub">막차 밀실 추리 × 마피아42</div>`)}
+      <div class="hsub">막차 밀실 추리 × 정체 은닉</div>`)}
 
   <div class="dailybadge">
     <span class="db-icon">📅</span>
@@ -2314,7 +2373,7 @@ function renderSetup() {
 
   <div class="stack" style="margin-bottom:14px">
     <button class="btn pri big-btn" data-act="start">🎬 사건 현장에 들어가기</button>
-    <button class="btn ghost" data-act="codex">📖 직업 도감 — 마피아 vs 마피아42</button>
+    <button class="btn ghost" data-act="codex">📖 직업 도감 — 이 게임의 직업 7종</button>
   </div>
   <div class="foot">${esc(pv.kicker)} · 설치 없이 브라우저에서 바로</div>`;
   renderBarSetup();
@@ -2746,19 +2805,19 @@ function closeOverlay() {
 
 function codexHTML() {
   const rows = [
-    ['마피아', '🔪', '#ef4444', '밤마다 시민 1명 처형', '정전마다 1명 처리 + 단서 조작(누명), 지목되면 최후 변론으로 생존'],
+    ['마피아', '🔪', '#ef4444', '밤마다 한 명을 처리', '정전마다 1명 처형 + 단서 조작(누명). 지목되면 최후 변론으로 살아남기'],
     ['경찰', '🔍', '#22d3ee', '밤마다 1명 조사', '조사 결과 마피아 / 시민 판별 — 결과는 본인만 열람'],
-    ['의사', '💉', '#34d399', '밤마다 1명 치료', '마피아 공격 대상을 막아내면 “치료 성공!” 연출, 자기 자신도 가능'],
-    ['군인', '🛡️', '#f59e0b', '— (클래식에 없음)', '마피아의 밤 공격 1회 방탄 — 첫 습격에서 살아남는다'],
-    ['영매', '🕯️', '#a78bfa', '— (클래식에 없음)', '죽은 사람의 직업을 투시한다'],
-    ['정치인', '🏛️', '#fbbf24', '— (클래식에 없음)', '투표권 2표 + 낮 처형 면제 (지목되면 특권 발동 연출)'],
-    ['시민', '🧍', '#94a3b8', '단서로 추리', '현장 단서 · 알리바이 · 찬반 투표로 범인을 몰아낸다']
+    ['의사', '💉', '#34d399', '밤마다 1명 치료', '마피아의 공격 대상을 막아낸다 · “치료 성공!” 연출 · 자기 자신도 가능'],
+    ['군인', '🛡️', '#f59e0b', '1회 방탄', '마피아의 밤 공격을 한 번 버틴다 · 첫 습격에서 살아남는다'],
+    ['영매', '🕯️', '#a78bfa', '사망자 투시', '죽은 사람의 직업을 꿰뚫어 본다'],
+    ['정치인', '🏛️', '#fbbf24', '투표권 2표', '투표권 2표 + 낮 처형 면제 · 지목되면 특권 발동 연출'],
+    ['시민', '🧍', '#94a3b8', '특수 능력 없음', '현장 단서 · 알리바이 · 찬반 투표로 범인을 몰아낸다']
   ];
   return `<div class="codex">
-    <div class="cx-head"><div><div class="cx-k">ROLE CODEX</div><h2>📖 직업 도감</h2><div class="cx-s">클래식 마피아 × 마피아42 — 이 게임에서의 실제 능력</div></div>
+    <div class="cx-head"><div><div class="cx-k">ROLE CODEX</div><h2>📖 직업 도감</h2><div class="cx-s">정체 은닉 추리극 — 직업별 실제 능력과 승리 조건</div></div>
       <button class="icon-btn close" data-act="closeov">✕</button></div>
     <div class="cx-table">
-      <div class="cx-tr cx-th"><span>직업</span><span>클래식</span><span>이 게임 (마피아42식)</span></div>
+      <div class="cx-tr cx-th"><span>직업</span><span>기본 능력</span><span>이 게임에서의 능력</span></div>
       ${rows.map(([n, ic, c, a, b]) => `<div class="cx-tr"><span class="cx-n" style="color:${c}">${ic} ${n}</span><span class="cx-a">${a}</span><span class="cx-b">${b}</span></div>`).join('')}
     </div>
     <div class="cx-flow">
