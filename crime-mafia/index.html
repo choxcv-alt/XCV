@@ -108,7 +108,28 @@ input{font-family:inherit;font-size:inherit;color:inherit}
   transition:transform .12s ease,filter .12s ease,opacity .12s;
   width:100%;
 }
-.btn:active{transform:scale(.975)}
+.btn:active{transform:scale(.965) translateY(1px);filter:brightness(.96)}
+.btn.pri{position:relative;overflow:hidden}
+.btn.pri::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(60% 120% at 50% 0%,rgba(255,255,255,.28),transparent 60%);opacity:.5}
+.tbtn{transition:transform .14s cubic-bezier(.2,.9,.2,1),border-color .14s,background .14s,box-shadow .14s}
+.tbtn:active{transform:scale(.97)}
+.tbtn.on{animation:popIn .26s cubic-bezier(.2,.9,.2,1)}
+@keyframes popIn{0%{transform:scale(.94)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.pcard,.castc,.rv,.prow,.clue,.panel{transition:border-color .16s,background .16s,transform .16s}
+@media(hover:hover){
+  .tbtn:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+  .pcard:hover,.rv:hover{border-color:rgba(255,255,255,.2)}
+  .castc:hover{transform:translateY(-2px)}
+  .btn.ghost:hover{background:rgba(255,255,255,.07)}
+}
+.clue{animation:clueIn .34s ease both}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn.mute{font-size:12px;opacity:.8}
+.seg button:active{transform:scale(.96)}
+.flipwrap:active .flip.on{transform:rotateY(180deg) scale(.995)}
+#hdr .icon-btn{margin-left:0}
+#hdrrow .case{flex:1;min-width:0}
 .btn.pri{
   border-color:transparent;color:#fff;
   background:linear-gradient(180deg,#f05252,#b91c1c);
@@ -334,6 +355,12 @@ input{font-family:inherit;font-size:inherit;color:inherit}
 .rv .who2{font-size:11px;color:var(--dimmer);flex-shrink:0}
 .rv .x{font-size:11px;color:var(--dimmer)}
 .rv.dead{opacity:.72}
+.reveal .rv{animation:rowIn .42s cubic-bezier(.2,.9,.2,1) both}
+.reveal .rv:nth-child(2){animation-delay:.05s}
+.reveal .rv:nth-child(3){animation-delay:.1s}
+.reveal .rv:nth-child(4){animation-delay:.15s}
+.reveal .rv:nth-child(5){animation-delay:.2s}
+@keyframes rowIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* ---------- overlay ---------- */
 #overlay{
@@ -1296,6 +1323,7 @@ function beginDay(first) {
   G.stats.days++;
   if (first) { revealClues(2, 1); sysChat('사건 현장 감식이 시작됐다. 단서 2건이 공개됐다.'); }
   beginTurn('nominate', aliveHumans().map(p => p.id));
+  if (alivePlayers().length <= 3) playSfx('heartbeat');
   save(); render();
   scheduleChat();
   if (!G.turn.ids.length) after(700, runBotVotes);
@@ -1369,7 +1397,7 @@ function beginDefense(pid) {
     G.defense.text = botLastWords(p);
     G.defense.strength = p.tier === 'high' ? 1 : p.tier === 'low' ? -0.4 : 0.3;
     addChat(p, G.defense.text, 'bot');
-    playSfx('sting');
+    playSfx('objection');
     save(); render();
     after(2600, () => { if (G && G.phase === 'defense' && G.defense && G.defense.kind === 'auto' && !G.verdict) beginVerdict(); });
   } else {
@@ -1450,6 +1478,7 @@ function tallyVerdict() {
     p.alive = false; p.death = { round: G.round, type: 'vote' };
     G.exec = { pid: p.id, role: p.role };
     G.phase = 'execute'; G.stage = 'result';
+    playSfx('gavel');
     addChat(p, '……결국 이렇게 되는군요.', 'bot');
     playSfx('execute');
   } else {
@@ -1476,6 +1505,7 @@ function beginNight() {
   const order = { mafia: 0, police: 1, doctor: 2 };
   ids.sort((a, b) => (order[byId(a).role] || 9) - (order[byId(b).role] || 9));
   beginTurn('night', ids);
+  playSfx('siren');
   save(); render();
   if (!ids.length) after(800, resolveNight);
 }
@@ -1546,6 +1576,7 @@ function resolveNight() {
       }
     }
   }
+  if (forged) playSfx('shatter');
   if (forged) {
     // 단서 조작: 무고한 사람을 가리키는 가짜 단서를 심는다
     const cand = alivePlayers().filter(p => p.role !== 'mafia');
@@ -1617,7 +1648,17 @@ function suspicion(bot, t) {
    AUDIO (guarded — silent where AudioContext is absent)
    ========================================================= */
 let AC = null;
+let MUTED = false;
+try { MUTED = localStorage.getItem('crimeMafia.mute') === '1'; } catch (e) {}
+function toggleMute() {
+  MUTED = !MUTED;
+  try { localStorage.setItem('crimeMafia.mute', MUTED ? '1' : '0'); } catch (e) {}
+  hdrKey = '';
+  if (!MUTED) playSfx('tap');
+  renderHeader();
+}
 function playSfx(kind) {
+  if (MUTED) return;
   try {
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return;
@@ -1658,6 +1699,27 @@ function playSfx(kind) {
       case 'win': [523, 659, 784, 1046].forEach((f, i) => note(f, i * 0.13, 0.35, 'triangle', 0.08)); break;
       case 'lose': [392, 330, 262, 196].forEach((f, i) => note(f, i * 0.16, 0.45, 'sawtooth', 0.06)); break;
       case 'chat': note(880, 0, 0.04, 'sine', 0.025); break;
+      case 'tick': note(1240, 0, 0.03, 'sine', 0.02); break;
+      case 'heartbeat':
+        for (let i = 0; i < 3; i++) { note(58, i * 0.62, 0.16, 'sine', 0.13, 40); note(52, i * 0.62 + 0.2, 0.13, 'sine', 0.08, 36); }
+        break;
+      case 'gavel':
+        noise(0, 0.12, 0.14, 900); note(92, 0, 0.22, 'square', 0.11, 58);
+        noise(0.26, 0.12, 0.12, 900); note(86, 0.26, 0.26, 'square', 0.1, 52);
+        break;
+      case 'objection':
+        [659, 784, 988].forEach((f, i) => note(f, i * 0.05, 0.22, 'sawtooth', 0.05));
+        noise(0, 0.1, 0.05, 2600);
+        break;
+      case 'shatter':
+        noise(0, 0.45, 0.13, 6200); noise(0.02, 0.28, 0.08, 9000); note(2100, 0, 0.2, 'triangle', 0.03, 700);
+        break;
+      case 'siren':
+        note(420, 0, 0.55, 'sine', 0.05, 620); note(620, 0.55, 0.55, 'sine', 0.045, 420);
+        break;
+      case 'band':
+        [392, 523, 659, 784].forEach((f, i) => note(f, i * 0.08, 0.5, 'triangle', 0.05));
+        break;
     }
   } catch (e) { /* silent */ }
 }
@@ -2281,11 +2343,12 @@ function renderHeader() {
   else if (G.phase === 'night') stamp = `<div class="stamp night">NIGHT ${G.round}</div>`;
   else if (G.phase === 'dawn') stamp = `<div class="stamp night">DAWN ${G.round}</div>`;
   else if (G.phase === 'end') stamp = '<div class="stamp end">CLOSED</div>';
-  const key = sc.kicker + '|' + (G.phase !== 'deal' ? 1 : 0) + '|' + stamp;
+  const key = sc.kicker + '|' + (G.phase !== 'deal' ? 1 : 0) + '|' + stamp + '|' + (MUTED ? 'm' : 's');
   if (key === hdrKey) return;
   hdrKey = key;
   const peekBtn = (G.phase !== 'deal') ? `<button class="icon-btn" data-act="peek" title="내 역할">🎭</button>` : '';
-  $('#hdrrow').innerHTML = `<div class="case">${esc(sc.kicker)} <b>· ${esc(sc.name)}</b></div>${peekBtn}${stamp}`;
+  const muteBtn = `<button class="icon-btn mute" data-act="mute" title="소리">${MUTED ? '🔇' : '🔊'}</button>`;
+  $('#hdrrow').innerHTML = `<div class="case">${esc(sc.kicker)} <b>· ${esc(sc.name)}</b></div>${peekBtn}${muteBtn}${stamp}`;
 }
 
 function screenKey() {
@@ -2910,6 +2973,7 @@ document.addEventListener('click', e => {
     case 'resume': { const s = readSave(); if (s) { G = s; G._sc = null; UI.passOk = null; UI.peek = false; UI.pick = null; UI.barKey = ''; lastLayout = null; lastOv = null; render(); resumeTimers(); } break; }
     case 'discard': { wipeSave(); renderSetup(); toast('기록을 삭제했습니다'); break; }
     case 'codex': UI.codex = true; renderOverlay(); break;
+    case 'mute': toggleMute(); break;
     case 'peek': UI.peekPid = currentTurnPid() || G.humans[0]; UI.peek = true; renderOverlay(); playSfx('flip'); break;
     case 'casetoggle': UI.caseOpen = !UI.caseOpen; render(); break;
     case 'flip': UI.peek = !UI.peek; playSfx('flip'); render(); break;
