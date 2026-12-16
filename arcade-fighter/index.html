@@ -840,10 +840,10 @@
     maxHp: 1000, walk: 196, back: 158, jumpV: 660, gravity: 1900, dmgMul: 1, spdMul: 1, reachMul: 1, maxJumps: 1,
     accent: '#45d8ff', accent2: '#a9f2ff', glow: '#2a8cff',
     colors: {
-      skin: '#f1c39b', skinShade: '#cf9d72', gi: '#efece1', giShade: '#c9c4b4', giDark: '#a8a292',
+      skin: '#f1c39b', skinShade: '#cf9d72', gi: '#f8f6ee', giShade: '#ded9c9', giDark: '#a8a292',
       belt: '#1b1d26', hair: '#181d2b', hairLit: '#2e3548', band: '#e8362d', glove: '#ded9cb',
       boot: '#2b2d38', eye: '#1a2030', aura: '#45d8ff', metal: '#d9dde6',
-      armUp: '#efece1', armLow: '#e2ddce', pants: '#e6e2d4'
+      armUp: '#f8f6ee', armLow: '#f1c39b', pants: '#eeeade'
     },
     body: { s: 1, hurtH: 202, hurtW: 58, hip: 99, torso: 63, headR: 18, neck: 10, shoulderW: 30, upArm: 38, foreArm: 36, thigh: 48, shin: 48, foot: 27, wArm: 12.6, wLeg: 17, bulk: 1.06 },
     specials: [
@@ -2472,8 +2472,8 @@
       var br = Math.sin(t * 3.05);
       P.hipDip = 9.5 + br * 1.6;
       P.lean = 0.06 + br * .02;
-      P.aF = [0.78 + br * .05, 2.18];
-      P.aB = [0.1 - br * .04, 2.3];
+      P.aF = [0.2 + br * .05, 2.24];
+      P.aB = [-0.14 - br * .04, 2.32];
       P.fF = [24, 0]; P.fB = [-31, 0];
       P.headTilt = -.02;
     } else if (st === 'walk' || st === 'walkBack') {
@@ -2484,19 +2484,19 @@
       P.fB = [-29 - sw * 16, Math.max(0, -sw) * 14];
       P.hipDip = 9 + Math.abs(sw) * 3.4;
       P.lean = dir > 0 ? .1 : -.02;
-      P.aF = [0.6 - sw * .18, 2.3];
-      P.aB = [-0.26 + sw * .26, 2.38];
+      P.aF = [0.22 - sw * .16, 2.2];
+      P.aB = [-0.2 + sw * .22, 2.28];
       if (f.guard) {
-        P.aF = [1.02, 2.24]; P.aB = [0.86, 2.32];
+        P.aF = [0.42, 2.3]; P.aB = [0.3, 2.36];
         P.lean = -.04; P.fF = [20, 0]; P.fB = [-33, 0]; P.hipDip = 12;
         P.guard = 1;
       }
     } else if (st === 'crouch' || st === 'blockLow') {
       P.hipDip = 44; P.lean = .26;
       P.fF = [30, 0]; P.fB = [-36, 0];
-      P.aF = [0.92, 2.22]; P.aB = [0.12, 2.3];
+      P.aF = [0.3, 2.24]; P.aB = [0.02, 2.32];
       P.headTilt = .07; P.crouch = 1;
-      if (f.guard) { P.aF = [1.1, 2.28]; P.aB = [0.95, 2.34]; P.guard = 1; P.lean = .12; }
+      if (f.guard) { P.aF = [0.46, 2.32]; P.aB = [0.34, 2.38]; P.guard = 1; P.lean = .12; }
     } else if (st === 'jump') {
       var falling = f.vy > 60;
       P.hipDip = -2;
@@ -2518,7 +2518,7 @@
       P.fF = [26, 30]; P.fB = [-8, 16];
     } else if (st === 'blockstun') {
       P.lean = -.08; P.hipDip = 10;
-      P.aF = [1.1, 2.3]; P.aB = [0.95, 2.36];
+      P.aF = [0.42, 2.32]; P.aB = [0.3, 2.38];
       P.fF = [16, 0]; P.fB = [-34, 0];
       P.guard = 1;
       P.headTilt = .05;
