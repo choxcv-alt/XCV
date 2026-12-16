@@ -3645,74 +3645,97 @@
   function drawCine(g, G, t, skipBg) {
     var c = G.cine;
     if (!c) return;
-    var k = clamp(c.t / c.dur, 0, 1);
     var fadeIn = clamp(c.t / .12, 0, 1);
     var fadeOut = clamp((c.dur - c.t) / .22, 0, 1);
     var a = Math.min(fadeIn, fadeOut);
     var f = c.f, accent = f.def.accent;
     g.save();
-    /* dark */
     if (!skipBg) {
-      g.fillStyle = 'rgba(2,4,9,' + (.74 * a) + ')';
+      g.fillStyle = 'rgba(2,4,9,' + (.78 * a) + ')';
       g.fillRect(0, 0, 960, 540);
     }
-    /* speed slats */
+    /* diagonal speed slats */
     g.save();
     g.globalAlpha = a;
     g.translate(480, 300);
     g.rotate(-.22);
-    for (var i = -8; i < 9; i++) {
-      var yy = i * 46 + ((t * 90) % 46);
-      var grd = g.createLinearGradient(-700, 0, 700, 0);
+    for (var i = -9; i < 10; i++) {
+      var yy = i * 44 + ((t * 110) % 44);
+      var grd = g.createLinearGradient(-760, 0, 760, 0);
       grd.addColorStop(0, rgba(accent, 0));
-      grd.addColorStop(.5, rgba(accent, .16));
+      grd.addColorStop(.45, rgba(accent, .17));
       grd.addColorStop(1, rgba(accent, 0));
       g.fillStyle = grd;
-      g.fillRect(-760, yy, 1520, 2.4);
+      g.fillRect(-800, yy, 1600, 2.2);
     }
     g.restore();
-    /* portrait panel */
-    var px = 210 + (1 - NF.easeOut(clamp(c.t / .3, 0, 1))) * -120;
+
+    /* fighter bust on the left */
+    var slide = (1 - NF.easeOut(clamp(c.t / .32, 0, 1))) * -150;
+    var px = 250 + slide;
+    var fake = { def: f.def, charId: f.charId, x: px, y: 606, facing: 1, t: t, vy: 0, state: 'win', st: 0, bodyRot: 0, flash: 0, move: null, guard: false };
     g.save();
     g.globalAlpha = a;
-    g.beginPath();
-    g.moveTo(px - 300, 40); g.lineTo(px + 170, 40); g.lineTo(px + 120, 500); g.lineTo(px - 340, 500);
-    g.closePath();
-    g.fillStyle = 'rgba(6,10,20,.86)'; g.fill();
-    g.save(); g.clip();
-    var gr = g.createLinearGradient(px - 320, 100, px + 160, 460);
-    gr.addColorStop(0, rgba(accent, .30));
-    gr.addColorStop(1, 'rgba(4,6,14,0)');
-    g.fillStyle = gr; g.fillRect(px - 340, 40, 520, 470);
-    /* character bust */
-    var fake = { def: f.def, x: px + 4, y: 592, facing: 1, t: t, vy: 0, state: 'win', st: 0, bodyRot: 0, flash: 0, move: null };
-    NF.drawFighter(g, fake, { pose: poseWinBust(t), scale: 2.3, noOutline: false });
+    var halo = g.createRadialGradient(px, 330, 30, px, 330, 380);
+    halo.addColorStop(0, rgba(accent, .38));
+    halo.addColorStop(1, rgba(accent, 0));
+    g.fillStyle = halo;
+    g.fillRect(0, 0, 620, 540);
+    NF.drawFighter(g, fake, { pose: poseWinBust(t), scale: 2.42 });
     g.restore();
-    /* panel border */
-    g.strokeStyle = rgba(accent, .9); g.lineWidth = 2.5;
-    g.beginPath();
-    g.moveTo(px + 170, 40); g.lineTo(px + 120, 500);
-    g.stroke();
-    g.restore();
-    /* move name */
+
+    /* fade the right side into a dark text stage */
     g.save();
     g.globalAlpha = a;
-    var tx = 420 + (1 - NF.easeOut(clamp((c.t - .05) / .35, 0, 1))) * 80;
-    text(g, f.def.name + ' · SUPER ARTS', tx, 244, 15, rgba(accent, .95), 'left', 800);
+    var side = g.createLinearGradient(340, 0, 700, 0);
+    side.addColorStop(0, 'rgba(4,6,14,0)');
+    side.addColorStop(.42, 'rgba(4,6,14,.62)');
+    side.addColorStop(.72, 'rgba(4,6,14,.94)');
+    side.addColorStop(1, 'rgba(4,6,14,.94)');
+    g.fillStyle = side; g.fillRect(0, 0, 960, 540);
+    var top = g.createLinearGradient(0, 0, 0, 540);
+    top.addColorStop(0, 'rgba(4,6,14,.5)');
+    top.addColorStop(.28, 'rgba(4,6,14,0)');
+    top.addColorStop(.8, 'rgba(4,6,14,0)');
+    top.addColorStop(1, 'rgba(4,6,14,.55)');
+    g.fillStyle = top; g.fillRect(0, 0, 960, 540);
+    g.restore();
+
+    /* accent frame */
     g.save();
-    g.transform(1, 0, -.16, 1, 0, 0);
-    textOut(g, c.mv.name, tx + 6, 292, c.mv.name.length > 7 ? 52 : 62, '#ffffff', 'left', 900, true, accent);
+    g.globalAlpha = a;
+    g.fillStyle = rgba(accent, .9);
+    g.fillRect(0, 96, 960, 2);
+    g.fillRect(0, 448, 960, 2);
+    g.globalAlpha = a * .35;
+    g.fillStyle = rgba(accent, .5);
+    g.fillRect(0, 100, 960, 1);
+    g.restore();
+
+    /* texts */
+    var tx = 430 + (1 - NF.easeOut(clamp((c.t - .04) / .34, 0, 1))) * 90;
+    g.save();
+    g.globalAlpha = a;
+    text(g, 'SUPER ARTS', tx, 178, 12, rgba(accent, .95), 'left', 800);
+    text(g, f.def.name, tx, 214, 26, '#ffffff', 'left', 900, true);
+    g.save();
+    g.transform(1, 0, -.15, 1, 0, 0);
+    textOut(g, c.mv.name, tx, 296, c.mv.name.length > 7 ? 54 : 66, '#ffffff', 'left', 900, true, accent);
     g.restore();
     var en = (f.def.specials[2] && f.def.specials[2].en) || '';
-    text(g, en, tx, 340, 16, 'rgba(220,235,255,.8)', 'left', 700);
+    text(g, en, tx, 360, 17, 'rgba(215,232,255,.85)', 'left', 700);
+    if (f.def.specials[2]) {
+      text(g, '게이지 100% · 초필살기', tx, 392, 12, rgba(accent, .8), 'left', 600);
+    }
     g.restore();
-    /* flash */
-    if (c.t < .16) {
-      g.fillStyle = 'rgba(255,255,255,' + (.6 * (1 - c.t / .16)) + ')';
+
+    if (c.t < .18) {
+      g.fillStyle = 'rgba(255,255,255,' + (.62 * (1 - c.t / .18)) + ')';
       g.fillRect(0, 0, 960, 540);
     }
     g.restore();
   }
+
   NF.cineAlpha = function (G) {
     var c = G && G.cine; if (!c) return 0;
     return Math.min(clamp(c.t / .12, 0, 1), clamp((c.dur - c.t) / .22, 0, 1));
