@@ -550,6 +550,7 @@
         <h1>지하철 노선 맞추기</h1>
       </div>
       <div class="header-right">
+        <button class="icon-toggle" id="rankToggle" title="온라인 랭킹 보기">🏆 랭킹</button>
         <button class="icon-toggle on" id="pronToggle" title="영어·한자 대신 한글 발음으로 보기">한글발음 ON</button>
         <button class="icon-toggle" id="ttsToggle" title="문제 음성 읽기">🔊 읽기</button>
         <div class="best-pill" id="bestPill">BEST 0</div>
@@ -584,6 +585,14 @@
         <span class="hud-val hearts" id="thirdVal">❤️❤️❤️</span>
       </div>
     </div>
+
+    <section class="result-card hidden" id="rankPanel" style="display:flex; padding:16px; gap:10px; text-align:left;">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <strong style="font-size:15px;">🏆 온라인 랭킹 (<span id="rankCityLabel">서울</span>)</strong>
+        <button class="icon-toggle" id="rankCloseBtn" type="button">닫기</button>
+      </div>
+      <div id="rankList" style="display:flex; flex-direction:column; gap:6px; font-size:13px;">불러오는 중...</div>
+    </section>
 
     <main id="playArea" style="display:flex; flex-direction:column; gap:12px; flex:1;">
       <section class="signboard">
@@ -641,6 +650,14 @@
           <div class="stat-num" id="finalCombo">0</div>
           <div class="stat-lbl">최대 콤보</div>
         </div>
+      </div>
+      <div id="saveScoreBox" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="display:flex; gap:6px;">
+          <input id="nickInput" type="text" maxlength="16" placeholder="닉네임 (예: 형래)" style="flex:1; min-width:0; border:1px solid var(--border); background:var(--surface-muted); color:var(--text); border-radius:12px; padding:10px 12px; font-size:13.5px; outline:none;" />
+          <button class="btn-secondary" id="saveScoreBtn" type="button" style="flex:0 0 auto; padding:10px 14px; font-size:13.5px;">🏆 랭킹 등록</button>
+        </div>
+        <div id="rankSubmitStatus" style="font-size:12.5px; color:var(--text-sub);"></div>
+        <div id="resultRankList" style="display:flex; flex-direction:column; gap:5px; text-align:left; font-size:12.5px;"></div>
       </div>
       <button class="btn-primary" id="restartBtn">다시 도전하기</button>
     </section>
@@ -1116,6 +1133,73 @@
       document.getElementById("resultEmoji").textContent = score >= 1000 ? "🏆" : score >= 500 ? "🚆" : "🚇";
       document.getElementById("resultTitle").textContent =
         score >= 1000 ? `${city === "world" ? "🌍 전세계" : getPack().label} 지하철 마스터!` : score >= 500 ? "꽤 잘 아시는데요?" : "운행 종료!";
+      const nickInput = document.getElementById("nickInput");
+      if (nickInput && !nickInput.value) {
+        nickInput.value = localStorage.getItem("player_nick") || "";
+      }
+      document.getElementById("rankSubmitStatus").textContent = "";
+      document.getElementById("saveScoreBtn").disabled = score <= 0;
+      loadLeaderboard("resultRankList", city);
+    }
+
+    function renderLeaderboardRows(targetId, rows) {
+      const box = document.getElementById(targetId);
+      if (!box) return;
+      if (!rows || rows.length === 0) {
+        box.innerHTML = '<div style="color:var(--text-sub); padding:6px 0;">아직 등록된 기록이 없어요. 첫 1등에 도전해 보세요!</div>';
+        return;
+      }
+      box.innerHTML = rows.slice(0, 10).map((r, i) => {
+        const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`;
+        const cLabel = r.city === "world" ? "🌍전세계" : (PACKS[r.city]?.label || r.city);
+        return `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 10px; border-radius:10px; background:var(--surface-muted);">
+          <span><strong>${medal} ${r.name}</strong> <span style="color:var(--text-sub); font-size:11.5px;">(${cLabel})</span></span>
+          <strong style="font-family:'JetBrains Mono', monospace;">${r.score}점</strong>
+        </div>`;
+      }).join("");
+    }
+
+    async function loadLeaderboard(targetId, targetCity) {
+      const box = document.getElementById(targetId);
+      if (!box) return;
+      try {
+        const res = await fetch(`api/leaderboard?city=${encodeURIComponent(targetCity || "all")}`);
+        if (!res.ok) throw new Error("no_api");
+        const data = await res.json();
+        renderLeaderboardRows(targetId, data.top || []);
+      } catch (_) {
+        if (window.initialData && Array.isArray(window.initialData.top)) {
+          const filtered = targetCity && targetCity !== "all"
+            ? window.initialData.top.filter((r) => r.city === targetCity)
+            : window.initialData.top;
+          renderLeaderboardRows(targetId, filtered);
+        } else {
+          box.innerHTML = '<div style="color:var(--text-sub); padding:6px 0;">실시간 온라인 랭킹은 피클 미니앱에서 친구 초대 시 함께 공유돼요!</div>';
+        }
+      }
+    }
+
+    async function submitOnlineScore() {
+      const btn = document.getElementById("saveScoreBtn");
+      const status = document.getElementById("rankSubmitStatus");
+      const name = (document.getElementById("nickInput").value || "플레이어").trim();
+      localStorage.setItem("player_nick", name);
+      btn.disabled = true;
+      status.textContent = "랭킹에 올리는 중...";
+      try {
+        const res = await fetch("api/score", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, city, mode, score, correct: correctCount, combo: maxCombo })
+        });
+        if (!res.ok) throw new Error("no_api");
+        const data = await res.json();
+        status.textContent = "✅ 온라인 랭킹에 등록됐어요!";
+        renderLeaderboardRows("resultRankList", data.top || []);
+      } catch (_) {
+        btn.disabled = false;
+        status.textContent = "온라인 랭킹 등록은 피클 미니앱에서 지원돼요!";
+      }
     }
 
     function startGame(newMode) {
@@ -1342,6 +1426,26 @@
       document.querySelectorAll(".line-btn").forEach((b) => b.classList.remove("selected"));
       renderSelectedPreview();
       document.getElementById("submitBtn").disabled = true;
+    });
+
+    document.getElementById("rankToggle").addEventListener("click", () => {
+      const panel = document.getElementById("rankPanel");
+      const opening = panel.classList.contains("hidden");
+      panel.classList.toggle("hidden", !opening);
+      if (opening) {
+        document.getElementById("rankCityLabel").textContent = city === "world" ? "🌍 전세계" : getPack().label;
+        loadLeaderboard("rankList", city);
+      }
+    });
+    document.getElementById("rankCloseBtn").addEventListener("click", () => {
+      document.getElementById("rankPanel").classList.add("hidden");
+    });
+    document.getElementById("saveScoreBtn").addEventListener("click", submitOnlineScore);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && !document.getElementById("rankPanel").classList.contains("hidden")) {
+        loadLeaderboard("rankList", city);
+      }
     });
 
     document.getElementById("submitBtn").addEventListener("click", checkAnswer);
