@@ -670,42 +670,50 @@ const CAST = [
   {
     name: '민수', persona: '야근 끝에 막차를 탄 회사원', tag: '회사원',
     alibi: '{zone} 구석에서 계속 졸고 있었다',
-    look: { skin: '#cf9a72', hair: '#12141b', style: 'short', coat: '#1b2434', shirt: '#dbe3ef', acc: 'glasses', accent: '#22d3ee', tie: '#8b1f2f' }
+    look: { skin: '#f0c8a4', hair: '#141620', style: 'short', eye: '#5fd8e8', outfit: 'blazer',
+      coat: '#1b2434', shirt: '#e6ecf6', acc: 'glasses', accent: '#22d3ee', tie: '#8b1f2f', pin: '#c9a86a' }
   },
   {
     name: '지연', persona: '야간 근무를 마친 간호사', tag: '간호사',
     alibi: '화장실에 다녀왔다',
-    look: { skin: '#f0c9a8', hair: '#3a2318', style: 'bob', coat: '#12313a', shirt: '#7fd8cd', acc: 'earring', accent: '#f59e0b', tie: null }
+    look: { skin: '#f7d8bc', hair: '#3a2318', style: 'bob', eye: '#f2b544', outfit: 'turtleneck',
+      coat: '#14343c', shirt: '#7fd8cd', acc: 'earring', accent: '#f59e0b', tie: null, pin: '#e8c37a' }
   },
   {
     name: '현우', persona: '논문 마감에 쫓기는 대학원생', tag: '대학원생',
     alibi: '이어폰 끼고 창밖만 보고 있었다',
-    look: { skin: '#d9a97e', hair: '#20180f', style: 'messy', coat: '#2b2a3f', shirt: '#c9c4dd', acc: 'headphone', accent: '#a78bfa', tie: null }
+    look: { skin: '#ecc39c', hair: '#1e1810', style: 'messy', eye: '#a78bfa', outfit: 'hoodie',
+      coat: '#2b2a3f', shirt: '#c9c4dd', acc: 'headphone', accent: '#a78bfa', tie: null, pin: '#c9b6ff' }
   },
   {
     name: '수진', persona: '새벽 비행을 앞둔 승무원', tag: '승무원',
     alibi: '{zone}에서 짐을 정리하고 있었다',
-    look: { skin: '#f2d2b6', hair: '#231a1c', style: 'long', coat: '#2a1c2b', shirt: '#f0dfe6', acc: 'scarf', accent: '#f472b6', tie: null }
+    look: { skin: '#f7dcc6', hair: '#221a1c', style: 'long', eye: '#ff8fb1', outfit: 'blazer',
+      coat: '#2a1c2b', shirt: '#f0dfe6', acc: 'scarf', accent: '#f472b6', tie: null, pin: '#e8c37a' }
   },
   {
     name: '태호', persona: '전직 경비원, 지금은 무직', tag: '경비원 출신',
     alibi: '비상벨 근처에 서 있었다',
-    look: { skin: '#b98459', hair: '#0f1013', style: 'buzz', coat: '#2c2118', shirt: '#cbb894', acc: 'badge', accent: '#f59e0b', tie: null }
+    look: { skin: '#c99263', hair: '#0f1013', style: 'buzz', eye: '#ffb347', outfit: 'bomber',
+      coat: '#2c2118', shirt: '#cbb894', acc: 'badge', extra: 'scar', accent: '#f59e0b', tie: null, pin: '#c9a86a' }
   },
   {
     name: '서연', persona: '현장을 쫓는 프리랜서 사진기자', tag: '사진기자',
     alibi: '{zone}에서 사진을 정리하고 있었다',
-    look: { skin: '#f2d0b4', hair: '#2a1a14', style: 'long', coat: '#241a2c', shirt: '#e7d7ea', acc: 'scarf', accent: '#f472b6', tie: null }
+    look: { skin: '#f7d8bc', hair: '#2a1a14', style: 'ponytail', eye: '#ff6fa5', outfit: 'trench',
+      coat: '#241a2c', shirt: '#e7d7ea', acc: 'cuff', accent: '#f472b6', tie: null, pin: '#e8c37a' }
   },
   {
     name: '준호', persona: '막차 시간에만 도는 야간 택배기사', tag: '택배기사',
     alibi: '짐을 옮기고 있었다',
-    look: { skin: '#c08b60', hair: '#1a1712', style: 'buzz', coat: '#2a2e1c', shirt: '#cfd3b6', acc: 'none', accent: '#a3e635', tie: null }
+    look: { skin: '#dba87c', hair: '#1a1712', style: 'short', eye: '#a3e635', outfit: 'bomber',
+      coat: '#2a2e1c', shirt: '#cfd3b6', acc: 'mole', accent: '#a3e635', tie: null, pin: '#c9a86a' }
   },
   {
     name: '유진', persona: '역 편의점 야간 아르바이트', tag: '편의점 직원',
     alibi: '카운터에서 계속 근무 중이었다',
-    look: { skin: '#edc6a4', hair: '#241c22', style: 'bob', coat: '#16222e', shirt: '#bcd8e6', acc: 'glasses', accent: '#38bdf8', tie: null }
+    look: { skin: '#f0c8a4', hair: '#241c22', style: 'bob', eye: '#38bdf8', outfit: 'uniform',
+      coat: '#16222e', shirt: '#bcd8e6', acc: 'glasses', accent: '#38bdf8', tie: null, pin: '#8fd8ff' }
   }
 ];
 
@@ -1654,95 +1662,13 @@ function playSfx(kind) {
   } catch (e) { /* silent */ }
 }
 /* =========================================================
-   CHARACTER PORTRAITS (hand-built noir SVG)
+   CHARACTER PORTRAITS — anime cel-shaded SVG (Honkai/Arknights mood)
    ========================================================= */
+let _puid = 'p0';
+const pu = s => 'pg' + _puid + s;
 const DUST = Array.from({ length: 18 }, (_, i) => ({
   l: (i * 41 + 7) % 100, d: 6 + ((i * 13) % 9), dl: (i * 7) % 11, s: 1 + (i % 3) * 0.7, o: 0.18 + ((i * 17) % 40) / 100
 }));
-
-function hairMarkup(style, color) {
-  const h = `fill="${color}"`;
-  switch (style) {
-    case 'bob': return `<path d="M27.5,51 C25.5,23 74.5,23 72.5,51 L72.5,63 C72.5,52 70,31 50,31 C30,31 27.5,52 27.5,63 Z" ${h}/>`;
-    case 'messy': return `<path d="M29,51 C26,29 33,24 39,29 L42,22 L46,29 L50,21 L54,29 L59,22 L62,29 C70,24 74,31 71,51 C68,38 62,31 50,31 C38,31 32,38 29,51 Z" ${h}/>`;
-    case 'long': return `<path d="M28,49 C26,23 74,23 72,49 L75,92 L68,92 L68,53 C66,34 60,30 50,30 C40,30 34,34 32,53 L32,92 L25,92 Z" ${h}/>`;
-    case 'buzz': return `<path d="M31,47 C31,29 69,29 69,47 C69,40 63,33 50,33 C37,33 31,40 31,47 Z" ${h} opacity=".92"/>`;
-    default: return `<path d="M29.5,49 C28,26 72,26 70.5,49 C70,40 65,31 50,31 C35,31 30,40 29.5,49 Z" ${h}/>`;
-  }
-}
-function accMarkup(acc, L) {
-  switch (acc) {
-    case 'glasses': return `<g stroke="${L.accent}" stroke-width="1.2" fill="rgba(160,220,235,.10)" opacity=".95">
-      <rect x="36.5" y="45.5" width="13" height="9" rx="2.4"/><rect x="50.5" y="45.5" width="13" height="9" rx="2.4"/>
-      <path d="M49.5,49.5 L50.5,49.5" stroke-width="1.4"/><path d="M36.5,48 L31,46.5" stroke-width="1"/><path d="M63.5,48 L69,46.5" stroke-width="1"/></g>`;
-    case 'earring': return `<circle cx="29.5" cy="57" r="1.5" fill="${L.accent}"/><circle cx="70.5" cy="57" r="1.5" fill="${L.accent}"/>`;
-    case 'headphone': return `<g><path d="M27,48 C27,22 73,22 73,48" stroke="#20242e" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <rect x="23" y="42" width="7" height="13" rx="3.2" fill="#2b3140" stroke="${L.accent}" stroke-width="1"/>
-      <rect x="70" y="42" width="7" height="13" rx="3.2" fill="#2b3140" stroke="${L.accent}" stroke-width="1"/></g>`;
-    case 'scarf': return `<path d="M36,72 C42,78 58,78 64,72 L66,80 C58,86 42,86 34,80 Z" fill="#e4586f"/>
-      <path d="M58,80 L62,96 L56,96 L54,82 Z" fill="#c9445c"/>`;
-    case 'badge': return `<g><rect x="64" y="92" width="9" height="12" rx="1.6" fill="#d9c48a" stroke="#8a7340"/>
-      <path d="M68.5,95 l1.2,2.4 2.6,.3 -1.9,1.8 .5,2.6 -2.4,-1.3 -2.4,1.3 .5,-2.6 -1.9,-1.8 2.6,-.3 Z" fill="#6b5a2a"/></g>`;
-    default: return '';
-  }
-}
-
-function portraitSVG(p, opts) {
-  const o = opts || {};
-  const L = p.cast.look;
-  const k = (p.id || 'x') + (o.k || '');
-  const uid = s => `pg${k}${s}`;
-  const rim = o.rim || L.accent;
-  const glow = o.glow != null ? o.glow : 0.55;
-  return `<svg viewBox="0 0 100 120" class="port${o.cls ? ' ' + o.cls : ''}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="${uid('bg')}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#141a26"/><stop offset="1" stop-color="#080a11"/>
-    </linearGradient>
-    <radialGradient id="${uid('rim')}" cx=".5" cy=".42" r=".55">
-      <stop offset="0" stop-color="${rim}" stop-opacity="${glow}"/><stop offset="1" stop-color="${rim}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="${uid('coat')}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${L.coat}"/><stop offset="1" stop-color="#0a0d14"/>
-    </linearGradient>
-    <linearGradient id="${uid('skin')}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${L.skin}"/><stop offset="1" stop-color="${shade(L.skin, -26)}"/>
-    </linearGradient>
-    <linearGradient id="${uid('hair')}" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${shade(L.hair, 26)}"/><stop offset="1" stop-color="${L.hair}"/>
-    </linearGradient>
-    <radialGradient id="${uid('vig')}" cx=".5" cy=".45" r=".72">
-      <stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".62"/>
-    </radialGradient>
-  </defs>
-  <rect width="100" height="120" fill="url(#${uid('bg')})"/>
-  <g opacity=".22">${[...Array(8)].map((_, i) => `<rect x="${i * 13}" y="0" width="6" height="120" fill="${rim}" opacity=".12"/>`).join('')}</g>
-  <ellipse cx="50" cy="46" rx="30" ry="32" fill="url(#${uid('rim')})"/>
-  <g class="breath">
-    <path d="M6,120 C9,95 25,83 39,80 L61,80 C75,83 91,95 94,120 Z" fill="url(#${uid('coat')})"/>
-    <path d="M39,80 L50,103 L61,80 Z" fill="${L.shirt}" opacity=".92"/>
-    <path d="M39,80 L50,93 L44,80 Z" fill="${shade(L.coat, 18)}"/>
-    <path d="M61,80 L50,93 L56,80 Z" fill="${shade(L.coat, 18)}"/>
-    ${L.tie ? `<path d="M50,85 L46.5,95 L50,111 L53.5,95 Z" fill="${L.tie}"/>` : ''}
-    ${accMarkup(L.acc, L)}
-    <path d="M43,62 L57,62 L57,80 L43,80 Z" fill="${shade(L.skin, -34)}"/>
-    <ellipse cx="50" cy="48" rx="19.5" ry="22" fill="url(#${uid('skin')})"/>
-    <ellipse cx="29.5" cy="50" rx="3" ry="4" fill="${shade(L.skin, -14)}"/>
-    <ellipse cx="70.5" cy="50" rx="3" ry="4" fill="${shade(L.skin, -14)}"/>
-    ${hairMarkup(L.style, `url(#${uid('hair')})`)}
-    <path d="M39,43.5 C42,41.6 46,41.6 48,43" stroke="${shade(L.hair, 30)}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-    <path d="M52,43 C54,41.6 58,41.6 61,43.5" stroke="${shade(L.hair, 30)}" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-    <ellipse cx="43" cy="49.5" rx="3.4" ry="2.7" fill="#f7f4ee"/><ellipse cx="57" cy="49.5" rx="3.4" ry="2.7" fill="#f7f4ee"/>
-    <circle cx="43.4" cy="49.7" r="1.75" fill="${shade(L.hair, -4)}"/><circle cx="57.4" cy="49.7" r="1.75" fill="${shade(L.hair, -4)}"/>
-    <circle cx="42.9" cy="49" r=".6" fill="#fff" opacity=".95"/><circle cx="56.9" cy="49" r=".6" fill="#fff" opacity=".95"/>
-    <path d="M50,50.5 L48.6,56.4 L52,57.2" stroke="${shade(L.skin, -40)}" stroke-width="1" fill="none" stroke-linecap="round"/>
-    <path d="M45.6,62.4 Q50,65.2 54.4,62.4" stroke="${shade(L.skin, -46)}" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-    <path d="M32,46 C30,52 31,58 34,63" stroke="${rim}" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round"/>
-    <path d="M14,112 C18,96 28,86 38,82" stroke="${rim}" stroke-width="1.4" fill="none" opacity=".32" stroke-linecap="round"/>
-  </g>
-  <rect width="100" height="120" fill="url(#${uid('vig')})"/>
-</svg>`;
-}
 
 function shade(hex, amt) {
   const h = String(hex).replace('#', '');
@@ -1750,6 +1676,233 @@ function shade(hex, amt) {
   let r = (n >> 16) + amt, g = ((n >> 8) & 255) + amt, b = (n & 255) + amt;
   r = Math.max(0, Math.min(255, r)); g = Math.max(0, Math.min(255, g)); b = Math.max(0, Math.min(255, b));
   return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+
+/* ---------- hair ---------- */
+function hairBack(style, L) {
+  const g = `url(#${pu('hair')})`;
+  switch (style) {
+    case 'long': return `<path d="M27,58 C24,28 76,28 73,58 L77,118 C73,120 68,118 67,112 L66,64 C64,42 58,36 50,36 C42,36 36,42 34,64 L33,112 C32,118 27,120 23,118 Z" fill="${g}"/>`;
+    case 'ponytail': return `<path d="M68,44 C80,46 88,60 86,86 C85,100 79,108 74,110 C80,98 80,78 72,62 Z" fill="${g}"/>
+      <path d="M30,56 C28,28 72,28 70,56 C70,42 62,34 50,34 C38,34 30,42 30,56 Z" fill="${g}"/>`;
+    case 'bob': return `<path d="M27,56 C25,26 75,26 73,56 L74,76 C71,70 70,44 50,44 C30,44 29,70 26,76 Z" fill="${g}"/>`;
+    case 'buzz': return `<path d="M32,54 C32,32 68,32 68,54 C68,42 62,36 50,36 C38,36 32,42 32,54 Z" fill="${g}"/>`;
+    default: return `<path d="M29,56 C27,26 73,26 71,56 C71,40 63,32 50,32 C37,32 29,40 29,56 Z" fill="${g}"/>`;
+  }
+}
+function hairFront(style, L) {
+  const g = `url(#${pu('hair')})`;
+  switch (style) {
+    case 'bob':
+      return `<path d="M29,52 C30,34 40,27 50,27 C60,27 70,34 71,52 C69,44 66,40 62,40 L60,48 L56,40 L51,47 L46,39 L42,47 L38,39 C34,41 31,45 29,52 Z" fill="${g}"/>
+        <path d="M29,52 C28,60 29,66 32,70 C31,62 31,56 32,52 Z" fill="${g}"/>
+        <path d="M71,52 C72,60 71,66 68,70 C69,62 69,56 68,52 Z" fill="${g}"/>`;
+    case 'messy':
+      return `<path d="M28,54 C27,34 34,25 41,29 L43,21 L47,29 L50,20 L54,29 L58,22 L61,30 C69,26 73,34 72,54 C70,42 65,36 58,38 L54,45 L50,37 L45,45 L41,37 C34,37 30,44 28,54 Z" fill="${g}"/>
+        <path d="M40,33 L44,46 L47,35 Z" fill="${g}" opacity=".95"/>`;
+    case 'long':
+      return `<path d="M29,52 C31,32 40,26 50,26 C60,26 69,32 71,52 C68,43 64,38 58,39 L55,48 L51,38 L46,47 L42,38 L38,46 L34,39 C32,41 30,46 29,52 Z" fill="${g}"/>
+        <path d="M29,50 C26,64 27,78 31,88 C30,74 31,60 33,52 Z" fill="${g}"/>
+        <path d="M71,50 C74,64 73,78 69,88 C70,74 69,60 67,52 Z" fill="${g}"/>`;
+    case 'ponytail':
+      return `<path d="M30,52 C32,32 40,26 50,26 C60,26 68,32 70,52 C67,43 63,39 57,40 L54,47 L50,38 L45,46 L41,38 C35,39 32,44 30,52 Z" fill="${g}"/>`;
+    case 'buzz':
+      return `<path d="M32,50 C33,34 41,29 50,29 C59,29 67,34 68,50 C66,41 60,36 50,36 C40,36 34,41 32,50 Z" fill="${g}" opacity=".96"/>`;
+    default:
+      return `<path d="M29,52 C30,33 39,27 50,27 C61,27 70,33 71,52 C68,42 63,38 57,39 L54,49 L50,38 L46,48 L42,38 L37,46 C33,42 31,46 29,52 Z" fill="${g}"/>`;
+  }
+}
+function hairShine(style) {
+  const s = 'stroke="rgba(255,255,255,.55)" stroke-linecap="round" fill="none"';
+  if (style === 'buzz') return `<path d="M36,40 C42,34 58,34 64,40" stroke-width="1.6" ${s} opacity=".35"/>`;
+  if (style === 'long' || style === 'ponytail')
+    return `<path d="M36,40 C42,35 58,35 64,41" stroke-width="2.2" ${s} opacity=".42"/>
+      <path d="M33,58 C34,50 36,44 39,41" stroke-width="1.5" ${s} opacity=".3"/>
+      <path d="M67,58 C66,50 64,44 61,41" stroke-width="1.5" ${s} opacity=".3"/>`;
+  return `<path d="M36,39 C42,34 58,34 64,40" stroke-width="2.2" ${s} opacity=".45"/>
+    <path d="M40,35 C45,32 55,32 60,35" stroke-width="1.2" ${s} opacity=".3"/>`;
+}
+
+/* ---------- outfit ---------- */
+function outfitMarkup(kind, L) {
+  const coat = `url(#${pu('coat')})`;
+  const dark = shade(L.coat, -18);
+  const light = shade(L.coat, 22);
+  const gold = L.pin || '#e8c37a';
+  const base = `<path d="M2,130 C6,103 23,93 37,89 L63,89 C77,93 94,103 98,130 Z" fill="${coat}"/>
+    <path d="M2,130 C6,103 23,93 37,89 L44,89 C34,97 26,110 22,130 Z" fill="${shade(L.coat, -12)}" opacity=".65"/>`;
+  switch (kind) {
+    case 'trench':
+      return `${base}
+        <path d="M37,89 L50,103 L63,89 L66,96 L50,112 L34,96 Z" fill="${dark}"/>
+        <path d="M34,96 L50,112 L50,130 L26,130 Z" fill="${light}" opacity=".28"/>
+        <path d="M66,96 L50,112 L50,130 L74,130 Z" fill="${dark}" opacity=".5"/>
+        <path d="M42,90 L50,99 L58,90" stroke="${gold}" stroke-width="1.1" fill="none" opacity=".85"/>
+        <circle cx="52" cy="106" r="1.5" fill="${gold}"/><circle cx="52" cy="114" r="1.5" fill="${gold}"/>
+        <path d="M30,120 L70,120" stroke="${gold}" stroke-width="1.2" opacity=".5"/>`;
+    case 'blazer':
+      return `${base}
+        <path d="M38,89 L50,106 L62,89 L64,94 L50,114 L36,94 Z" fill="${dark}"/>
+        <path d="M42,90 L50,101 L58,90 Z" fill="${L.shirt}" opacity=".95"/>
+        <path d="M50,101 L47,108 L50,124 L53,108 Z" fill="${L.tie || '#8b1f2f'}"/>
+        <path d="M36,94 L44,89" stroke="${light}" stroke-width="1.2" opacity=".7"/>
+        <path d="M64,94 L56,89" stroke="${light}" stroke-width="1.2" opacity=".7"/>
+        <circle cx="66" cy="104" r="1.7" fill="${gold}"/>`;
+    case 'turtleneck':
+      return `${base}
+        <path d="M40,86 C44,94 56,94 60,86 L62,96 C56,102 44,102 38,96 Z" fill="${light}"/>
+        <path d="M40,86 C44,92 56,92 60,86" stroke="${dark}" stroke-width="1" fill="none" opacity=".6"/>
+        <path d="M38,97 C44,103 56,103 62,97" stroke="${dark}" stroke-width=".9" fill="none" opacity=".45"/>
+        <path d="M2,130 C8,110 22,100 34,96" stroke="${light}" stroke-width="1" fill="none" opacity=".35"/>`;
+    case 'hoodie':
+      return `${base}
+        <path d="M34,86 C36,74 64,74 66,86 C60,94 40,94 34,86 Z" fill="${light}" opacity=".9"/>
+        <path d="M40,92 L46,108" stroke="${gold}" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M60,92 L54,108" stroke="${gold}" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="46" cy="109" r="1.6" fill="${gold}"/><circle cx="54" cy="109" r="1.6" fill="${gold}"/>
+        <path d="M50,96 L50,130" stroke="${dark}" stroke-width="1" opacity=".5"/>`;
+    case 'bomber':
+      return `${base}
+        <path d="M37,89 L50,100 L63,89 L65,95 L50,108 L35,95 Z" fill="${dark}"/>
+        <path d="M50,100 L50,130" stroke="${light}" stroke-width="1.6" opacity=".55"/>
+        <path d="M30,116 L30,130 M70,116 L70,130" stroke="${dark}" stroke-width="1.2" opacity=".6"/>
+        <path d="M62,92 L70,96" stroke="${gold}" stroke-width="1.3" opacity=".8"/>`;
+    default:
+      return `${base}
+        <path d="M38,89 L50,104 L62,89 L64,94 L50,112 L36,94 Z" fill="${dark}"/>
+        <path d="M35,92 L44,89 M65,92 L56,89" stroke="${light}" stroke-width="1.1" opacity=".6"/>
+        <path d="M64,96 L74,100" stroke="${gold}" stroke-width="1.4" opacity=".8"/>
+        <circle cx="75" cy="101" r="1.5" fill="${gold}"/>`;
+  }
+}
+
+/* ---------- accessories ---------- */
+function accMarkup(acc, L) {
+  const gold = L.pin || '#e8c37a';
+  switch (acc) {
+    case 'glasses':
+      return `<g>
+        <rect x="34" y="52" width="15" height="11" rx="3.4" fill="rgba(150,225,245,.14)" stroke="${gold}" stroke-width="1.3"/>
+        <rect x="51" y="52" width="15" height="11" rx="3.4" fill="rgba(150,225,245,.14)" stroke="${gold}" stroke-width="1.3"/>
+        <path d="M49,56 L51,56" stroke="${gold}" stroke-width="1.5"/>
+        <path d="M34,55 L29,52" stroke="${gold}" stroke-width="1.1"/><path d="M66,55 L71,52" stroke="${gold}" stroke-width="1.1"/>
+        <path d="M37,54 L44,61" stroke="rgba(255,255,255,.75)" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M54,54 L61,61" stroke="rgba(255,255,255,.5)" stroke-width="1.2" stroke-linecap="round"/></g>`;
+    case 'headphone':
+      return `<g>
+        <path d="M27,52 C27,26 73,26 73,52" stroke="#1b1f2a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M27,52 C27,28 73,28 73,52" stroke="${L.accent}" stroke-width="1.2" fill="none" opacity=".8"/>
+        <rect x="22" y="48" width="8" height="14" rx="3.6" fill="#252b3a" stroke="${L.accent}" stroke-width="1.2"/>
+        <rect x="70" y="48" width="8" height="14" rx="3.6" fill="#252b3a" stroke="${L.accent}" stroke-width="1.2"/>
+        <circle cx="26" cy="55" r="1.4" fill="${L.accent}"/></g>`;
+    case 'earring':
+      return `<circle cx="31" cy="64" r="1.7" fill="${gold}"/><path d="M31,66 L31,69" stroke="${gold}" stroke-width="1"/><circle cx="31" cy="70" r="1.2" fill="${gold}"/>`;
+    case 'scarf':
+      return `<g><path d="M36,88 C42,96 58,96 64,88 L68,100 C58,108 42,108 32,100 Z" fill="#c8445e"/>
+        <path d="M36,88 C42,96 58,96 64,88 L65,93 C57,100 43,100 35,93 Z" fill="#e2627b" opacity=".75"/>
+        <path d="M60,99 L66,120 L58,121 L55,101 Z" fill="#b13a52"/>
+        <path d="M60,99 L66,120" stroke="#8f2b40" stroke-width="1" opacity=".7"/></g>`;
+    case 'badge':
+      return `<g><rect x="62" y="100" width="11" height="14" rx="2" fill="#e6cf95" stroke="#8b6f36"/>
+        <path d="M67.5,103 l1.4,2.9 1.8,.3 -1.3,1.7 .3,2.2 -2.2,-1.2 -2.2,1.2 .3,-2.2 -1.3,-1.7 1.8,-.3 Z" fill="#6f5a26"/>
+        <rect x="62" y="106" width="11" height="1.6" fill="#8b6f36" opacity=".5"/></g>`;
+    case 'cuff':
+      return `<g><path d="M74,100 C78,104 79,110 78,116" stroke="${gold}" stroke-width="1.6" fill="none"/>
+        <circle cx="78" cy="117" r="1.8" fill="${L.accent}"/></g>`;
+    case 'mole':
+      return `<circle cx="60" cy="70" r=".9" fill="#5a3a35" opacity=".85"/>`;
+    case 'scar':
+      return `<path d="M36,56 L40,68" stroke="${shade(L.skin, -40)}" stroke-width="1" opacity=".55"/>`;
+    default: return '';
+  }
+}
+
+/* ---------- eyes ---------- */
+function eyeGroup(cx, cy, L) {
+  return `<g>
+    <path d="M${cx - 7},${cy + 1.2} C${cx - 6.6},${cy - 5.4} ${cx - 1.8},${cy - 6.8} ${cx + 2.6},${cy - 6} C${cx + 6.4},${cy - 5.2} ${cx + 7},${cy - 1.2} ${cx + 6.6},${cy + 1.6} C${cx + 6},${cy + 5.6} ${cx + 1.2},${cy + 6.8} ${cx - 2.8},${cy + 6} C${cx - 6},${cy + 5.2} ${cx - 7.2},${cy + 3.2} ${cx - 7},${cy + 1.2} Z" fill="#fdfaf5"/>
+    <circle cx="${cx}" cy="${cy + 0.6}" r="4.5" fill="url(#${pu('iris')})"/>
+    <circle cx="${cx}" cy="${cy + 0.6}" r="4.5" fill="none" stroke="${shade(L.eye, -60)}" stroke-width=".7" opacity=".8"/>
+    <ellipse cx="${cx}" cy="${cy + 1.4}" rx="1.6" ry="2.4" fill="#120c12"/>
+    <circle cx="${cx - 1.6}" cy="${cy - 1.6}" r="1.7" fill="#fff" opacity=".97"/>
+    <circle cx="${cx + 1.9}" cy="${cy + 2}" r=".9" fill="#fff" opacity=".6"/>
+    <path d="M${cx - 5.6},${cy + 5} C${cx - 2},${cy + 6.6} ${cx + 2.6},${cy + 6.2} ${cx + 5.6},${cy + 4.2}" stroke="#2a1a20" stroke-width=".9" fill="none" opacity=".5"/>
+    <path d="M${cx - 7.4},${cy + 1} C${cx - 7},${cy - 5.8} ${cx - 1.6},${cy - 7.4} ${cx + 3},${cy - 6.6} C${cx + 6.8},${cy - 5.8} ${cx + 7.6},${cy - 1.2} ${cx + 7},${cy + 1.6}" stroke="#150d12" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M${cx + 6.6},${cy + 1.4} L${cx + 9.6},${cy - 2.6}" stroke="#150d12" stroke-width="2" stroke-linecap="round"/>
+    <path d="M${cx - 7.6},${cy - 1} L${cx - 9.4},${cy - 2.4}" stroke="#150d12" stroke-width="1.6" stroke-linecap="round"/>
+  </g>`;
+}
+
+/* ---------- portrait ---------- */
+function portraitSVG(p, opts) {
+  const o = opts || {};
+  const L = p.cast.look;
+  const key = String(p.id || 'x') + (o.k || '');
+  const uid = s => `pg${key}${s}`.replace(/[^a-zA-Z0-9_-]/g, '');
+  _puid = ('pg' + key).replace(/[^a-zA-Z0-9_-]/g, '');
+  const rim = o.rim || L.accent;
+  const frame = o.frame !== false;
+  const eye1 = L.eye || L.accent;
+  return `<svg viewBox="0 0 100 130" class="port${o.cls ? ' ' + o.cls : ''}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <linearGradient id="${uid('bg')}" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="${shade(L.accent, -110)}"/><stop offset="0.55" stop-color="#0a0d16"/><stop offset="1" stop-color="#05070c"/>
+  </linearGradient>
+  <radialGradient id="${uid('aura')}" cx="50%" cy="38%" r="62%">
+    <stop offset="0" stop-color="${rim}" stop-opacity=".55"/><stop offset="0.55" stop-color="${rim}" stop-opacity=".12"/><stop offset="1" stop-color="${rim}" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="${pu('hair')}" x1="0.2" y1="0" x2="0.8" y2="1">
+    <stop offset="0" stop-color="${shade(L.hair, 46)}"/><stop offset="0.45" stop-color="${L.hair}"/><stop offset="1" stop-color="${shade(L.hair, -26)}"/>
+  </linearGradient>
+  <linearGradient id="${uid('skin')}" x1="0.25" y1="0" x2="0.85" y2="1">
+    <stop offset="0" stop-color="${shade(L.skin, 16)}"/><stop offset="0.6" stop-color="${L.skin}"/><stop offset="1" stop-color="${shade(L.skin, -34)}"/>
+  </linearGradient>
+  <linearGradient id="${pu('coat')}" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="${shade(L.coat, 30)}"/><stop offset="0.6" stop-color="${L.coat}"/><stop offset="1" stop-color="${shade(L.coat, -24)}"/>
+  </linearGradient>
+  <radialGradient id="${pu('iris')}" cx="42%" cy="30%" r="72%">
+    <stop offset="0" stop-color="${shade(eye1, 70)}"/><stop offset="0.42" stop-color="${eye1}"/><stop offset="1" stop-color="${shade(eye1, -80)}"/>
+  </radialGradient>
+  <radialGradient id="${uid('vig')}" cx="50%" cy="42%" r="72%">
+    <stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/>
+  </radialGradient>
+</defs>
+<rect width="100" height="130" fill="url(#${uid('bg')})"/>
+<rect width="100" height="130" fill="url(#${uid('aura')})"/>
+<g opacity=".5">${[...Array(6)].map((_, i) => `<path d="M${-20 + i * 24},130 L${10 + i * 24},0" stroke="${rim}" stroke-width="${i % 2 ? 1 : 2}" opacity="${i % 2 ? .06 : .1}"/>`).join('')}</g>
+<circle cx="${18 + (key.length % 3) * 22}" cy="${24 + (key.length % 4) * 8}" r="1.4" fill="${rim}" opacity=".5"/>
+<circle cx="${76 - (key.length % 3) * 14}" cy="${38 + (key.length % 3) * 10}" r="1" fill="${rim}" opacity=".35"/>
+${hairBack(L.style, L)}
+<g class="breath">
+  ${outfitMarkup(L.outfit || 'trench', L)}
+  <path d="M43,74 L57,74 L58,92 C54,95 46,95 42,92 Z" fill="${shade(L.skin, -42)}"/>
+  <path d="M44,76 C46,86 54,86 56,76 C54,84 46,84 44,76 Z" fill="${shade(L.skin, -70)}" opacity=".55"/>
+  <ellipse cx="50" cy="58" rx="17.4" ry="24" fill="url(#${uid('skin')})"/>
+  <path d="M50,82 C41,82 34,74 33,60 C32,46 37,34 50,34 C63,34 68,46 67,60 C66,74 59,82 50,82 Z" fill="url(#${uid('skin')})"/>
+  <ellipse cx="32.6" cy="60" rx="2.6" ry="3.8" fill="${shade(L.skin, -16)}"/>
+  <ellipse cx="67.4" cy="60" rx="2.6" ry="3.8" fill="${shade(L.skin, -16)}"/>
+  <path d="M33,52 C38,40 44,36 50,36 C56,36 62,40 67,52 C62,44 57,42 50,42 C43,42 38,44 33,52 Z" fill="${shade(L.skin, -48)}" opacity=".22"/>
+  <ellipse cx="40" cy="66" rx="4.6" ry="2.4" fill="${eye1}" opacity=".16"/>
+  <ellipse cx="60" cy="66" rx="4.6" ry="2.4" fill="${eye1}" opacity=".16"/>
+  ${eyeGroup(41.5, 57.5, L)}
+  ${eyeGroup(58.5, 57.5, L)}
+  <path d="M34.6,48.4 C37.4,45.4 42.4,44.6 45.6,46.6" stroke="${shade(L.hair, 8)}" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+  <path d="M65.4,48.4 C62.6,45.4 57.6,44.6 54.4,46.6" stroke="${shade(L.hair, 8)}" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+  <path d="M50,60 L48.4,67.4 L51.4,68" stroke="${shade(L.skin, -58)}" stroke-width="1.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45.6,73.6 C47.6,75.4 52.4,75.4 54.4,73.6" stroke="${shade(L.skin, -78)}" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M47.4,75.6 C49.4,76.6 50.6,76.6 52.6,75.6" stroke="${shade(L.skin, -22)}" stroke-width="1" fill="none" stroke-linecap="round" opacity=".7"/>
+  ${hairFront(L.style, L)}
+  ${hairShine(L.style)}
+  <path d="M32,58 C30.4,64 31,70 34,74" stroke="${rim}" stroke-width="2.4" fill="none" opacity=".38" stroke-linecap="round"/>
+  <path d="M33.4,56 C32.2,62 32.8,67 34.6,70" stroke="${rim}" stroke-width="1.1" fill="none" opacity=".85" stroke-linecap="round"/>
+  <path d="M14,120 C18,102 26,93 36,90" stroke="${rim}" stroke-width="1.6" fill="none" opacity=".3" stroke-linecap="round"/>
+  ${accMarkup(L.acc, L)}${L.extra ? accMarkup(L.extra, L) : ''}
+</g>
+<rect width="100" height="130" fill="url(#${uid('vig')})"/>
+${frame ? `<rect x="1.2" y="1.2" width="97.6" height="127.6" rx="9" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+<path d="M1.2,14 L1.2,5 C1.2,3 3,1.2 5,1.2 L16,1.2" fill="none" stroke="${rim}" stroke-width="1.6" opacity=".8"/>
+<path d="M98.8,116 L98.8,125 C98.8,127 97,128.8 95,128.8 L84,128.8" fill="none" stroke="${rim}" stroke-width="1.6" opacity=".8"/>` : ''}
+</svg>`;
 }
 
 /* =========================================================
@@ -2015,7 +2168,7 @@ function playerRow(p, opts) {
   const o = opts || {};
   const alive = p.alive;
   return `<div class="prow${alive ? '' : ' dead'}${o.sel ? ' sel' : ''}" ${o.attr || ''}>
-    <div class="pav">${portraitSVG(p, { k: 'av' })}</div>
+    <div class="pav">${portraitSVG(p, { k: 'av', frame: false })}</div>
     <div class="pmeta">
       <div class="pn">${esc(p.name)}${p.id === G.humans[0] ? ' <span class="me-tag">나</span>' : ''}</div>
       <div class="pt">${esc(p.cast.tag)} · 알리바이: ${esc(alibiOf(p))}</div>
@@ -2246,7 +2399,7 @@ function chatHTML() {
     const p = m.pid ? byId(m.pid) : null;
     const me = p && G.humans.includes(p.id);
     return `<div class="msg${me ? ' me' : ''}">
-      ${p ? `<div class="av">${portraitSVG(p, { k: 'msg' })}</div>` : ''}
+      ${p ? `<div class="av">${portraitSVG(p, { k: 'msg', frame: false })}</div>` : ''}
       <div class="body"><div class="who">${esc(m.name)}${m.kind === 'bot' ? '' : ' <i>YOU</i>'}</div>
       <div class="tx">${esc(m.text)}</div></div></div>`;
   }).join('');
@@ -2544,7 +2697,7 @@ function endScreen() {
     <div class="reveal">${G.players.map(p => {
       const r = R(p.role);
       return `<div class="rv ${p.alive ? '' : 'dead'}">
-        <div class="rvpav">${portraitSVG(p, { k: 'rv' })}</div>
+        <div class="rvpav">${portraitSVG(p, { k: 'rv', frame: false })}</div>
         <div class="rvmeta">
           <div class="rvn">${esc(p.name)} <span class="who2">${p.isBot ? '🤖 AI' : '👤 사람'}</span></div>
           <div class="rvt">${p.death ? (p.death.type === 'night' ? 'NIGHT ' + p.death.round + ' 사망' : 'DAY ' + p.death.round + ' 처형') : '생존'} · ${esc(p.cast.tag)}</div>
