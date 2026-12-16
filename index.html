@@ -608,9 +608,18 @@
       --accent: #34d399; --accent-2: #38bdf8; --accent-lit: #ccfbf1; --accent-dark: #047857;
       --glow: rgba(52, 211, 153, 0.28); --glow-2: rgba(56, 189, 248, 0.18);
     }
+    .card--fighter {
+      --accent: #ff4d5e; --accent-2: #ffb347; --accent-lit: #ffd9df; --accent-dark: #8c0f28;
+      --glow: rgba(255, 77, 94, 0.4); --glow-2: rgba(255, 179, 71, 0.22);
+      background:
+        radial-gradient(120% 120% at 0% 0%, rgba(255, 77, 94, 0.34) 0%, transparent 46%),
+        radial-gradient(100% 110% at 100% 100%, rgba(255, 179, 71, 0.18) 0%, transparent 52%),
+        linear-gradient(158deg, rgba(255, 255, 255, 0.09) 0%, rgba(30, 8, 18, 0.5) 38%, rgba(6, 5, 12, 0.84) 100%);
+    }
     .card--mafia .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.34) 0%, transparent 46%), linear-gradient(150deg, #ffd0cf 0%, #ff5a6e 45%, #b91c3c 100%); }
     .card--mystery .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.34) 0%, transparent 46%), linear-gradient(150deg, #c9f4ff 0%, #38e0ff 45%, #5b6bff 100%); }
     .card--transit .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.34) 0%, transparent 46%), linear-gradient(150deg, #d1fae5 0%, #4ade80 45%, #f59e0b 100%); }
+    .card--fighter .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.36) 0%, transparent 46%), linear-gradient(150deg, #ffe0e4 0%, #ff4d5e 42%, #b3122f 100%); }
 
     .card.featured { grid-column: 1 / -1; }
     .featured .card-head { align-items: center; }
@@ -686,9 +695,9 @@
         <span class="en">NIGHT LINE <em>ARCADE</em></span>
         <span class="ko">교통 퀴즈 아케이드</span>
       </h1>
-      <p class="lede">밤을 달리는 <strong>5개의 게임</strong> — 밀실 추리극부터 막차 생존, 그리고 지하철·버스 퀴즈까지.<br />성우급 <strong>3개국어 음성</strong>과 손맛 있는 조작감으로 바로 플레이하세요.</p>
+      <p class="lede">밤을 달리는 <strong>6개의 게임</strong> — 1:1 아케이드 격투부터 밀실 추리극, 막차 생존, 지하철·버스 퀴즈까지.<br />성우급 <strong>3개국어 음성</strong>과 손맛 있는 조작감으로 바로 플레이하세요.</p>
       <div class="hero-stats" aria-label="서비스 특성">
-        <span class="stat-pill"><i></i><b>05</b> GAMES</span>
+        <span class="stat-pill"><i></i><b>06</b> GAMES</span>
         <span class="stat-pill"><i></i><b>3</b> LANGUAGES</span>
         <span class="stat-pill"><i></i>VOICE READY</span>
         <span class="stat-pill"><i></i>NO INSTALL · FREE PLAY</span>
@@ -824,6 +833,34 @@
         </div>
         <div class="card-foot">
           <span class="genre-tag">Transit Quiz · Bus Route · World Packs</span>
+          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
+        </div>
+      </a>
+
+      <!-- 06 · NEON FIST -->
+      <a class="card card--fighter reveal" href="./arcade-fighter/" style="--delay: 0.46s;" aria-label="NEON FIST 1:1 아케이드 격투 — ▶ PLAY">
+        <span class="card-sheen" aria-hidden="true" style="--delay: 8.6s;"></span>
+        <span class="card-index" aria-hidden="true">06</span>
+        <div class="card-head">
+          <div class="icon-wrap"><span class="icon-emoji" aria-hidden="true">🥊</span></div>
+          <div class="badges">
+            <span class="badge badge--hot"><span class="pulse" aria-hidden="true"></span>NEW</span>
+            <span class="badge">1:1 격투</span>
+            <span class="badge badge--accent">60FPS CANVAS</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <h2>🥊 NEON FIST <span class="accent">: 1:1 격투</span></h2>
+          <p>진·레이나·타이탄·제로-K, 성격 다른 네 파이터가 네온 스테이지에서 맞붙는다. 콤보·필살기·초필살기·자동 가드까지 정통 아케이드 문법을 60fps 캔버스에 담았습니다.</p>
+          <div class="chips">
+            <span class="chip">🥊 4 파이터 · 고유 필살기</span>
+            <span class="chip">🔥 콤보 &amp; 초필살기</span>
+            <span class="chip">📱 가상 아케이드 패드</span>
+            <span class="chip">🤖 5단계 AI · 연습 모드</span>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span class="genre-tag">Fighting · Arcade · 60FPS Canvas</span>
           <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
         </div>
       </a>
