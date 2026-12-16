@@ -1,4 +1,4 @@
-const CACHE = "subway-quiz-v11";
+const CACHE = "subway-quiz-v12";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./banner.png"];
 
 self.addEventListener("install", (event) => {

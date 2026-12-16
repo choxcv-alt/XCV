@@ -69,6 +69,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
+      row-gap: 8px;
     }
 
     .brand {
@@ -76,6 +78,7 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex: 1 1 170px;
     }
 
     .brand-mark {
@@ -104,8 +107,24 @@
     .header-right {
       display: flex;
       align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
       gap: 6px;
       flex-shrink: 0;
+    }
+
+    @media (max-width: 420px) {
+      .header-right {
+        gap: 4px;
+      }
+      .icon-toggle {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
+      .best-pill {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
     }
 
     .icon-toggle {
@@ -208,6 +227,15 @@
       background: var(--surface);
       color: var(--text);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    @media (max-width: 400px) {
+      .only-wide { display: none; }
+      .mode-btn { font-size: 11.5px; padding: 9px 3px; }
+    }
+
+    @media (max-width: 340px) {
+      .city-btn { font-size: 10px; gap: 2px; padding: 7px 1px; white-space: nowrap; }
     }
 
     .hud {
@@ -583,7 +611,7 @@
     <div class="mode-tabs" role="tablist" id="modeTabs">
       <button class="mode-btn active" data-mode="core" id="modeCore">⚡ 기본 노선</button>
       <button class="mode-btn" data-mode="master" id="modeMaster">🔥 환승 마스터</button>
-      <button class="mode-btn" data-mode="time" id="modeTime">⏱️ 60초 타임어택</button>
+      <button class="mode-btn" data-mode="time" id="modeTime">⏱️ <span class="only-wide">60초 </span>타임어택</button>
     </div>
 
     <div class="hud">
@@ -621,9 +649,11 @@
           </div>
           <p class="q-hint" id="qHint">이 역을 지나는 노선을 모두 선택하세요</p>
 
-          <div class="voice-row">
+          <div class="voice-row" style="flex-wrap:wrap;">
+            <button class="mic-btn" id="doubleBtn" type="button">🔥 ×2배팅</button>
             <button class="mic-btn" id="micBtn" type="button">🎙️ 말로 답하기</button>
-            <button class="mic-btn" id="voiceLangBtn" type="button">🌐 한국어</button>
+            <button class="mic-btn" id="voiceLangBtn" type="button" title="음성 입력·읽기 언어 전환">🇰🇷 한국어</button>
+            <button class="mic-btn" id="voiceGenderBtn" type="button" title="읽기 목소리 (🎭 자동 / 👩 여성 / 👨 남성)">🎭 자동</button>
             <span class="voice-status" id="voiceStatus"></span>
           </div>
           <div class="voice-row" style="width:100%; max-width:360px;">
@@ -846,11 +876,20 @@
     let recognition = null;
     let isListening = false;
     let voiceTimer = null;
+    let usedDouble = false;
+    let doubleActive = false;
+    let qStartMs = Date.now();
     let voiceLang = "ko-KR";
+    let ttsGender = "auto";
+    try {
+      const savedGender = localStorage.getItem("subway_tts_gender");
+      if (savedGender === "female" || savedGender === "male" || savedGender === "auto") ttsGender = savedGender;
+    } catch (_) {}
+    const TTS_SUPPORTED = ("speechSynthesis" in window) && (typeof SpeechSynthesisUtterance !== "undefined");
     const VOICE_LANG_CYCLE = [
-      { code: "ko-KR", label: "🌐 한국어" },
-      { code: "en-US", label: "🌐 English" },
-      { code: "ja-JP", label: "🌐 日本語" }
+      { code: "ko-KR", label: "🇰🇷 한국어" },
+      { code: "en-US", label: "🇺🇸 English" },
+      { code: "ja-JP", label: "🇯🇵 日本語" }
     ];
     const CITY_DEFAULT_LANG = {
       seoul: "ko-KR",
@@ -858,29 +897,241 @@
       london: "en-GB",
       nyc: "en-US"
     };
+    const TTS_GENDER_CYCLE = [
+      { id: "auto", label: "🎭 자동" },
+      { id: "female", label: "👩 여성" },
+      { id: "male", label: "👨 남성" }
+    ];
+    const TTS_EMOTION = {
+      question: { pitch: 1.0, rate: 1.04 },
+      correct: { pitch: 1.12, rate: 1.1 },
+      excited: { pitch: 1.24, rate: 1.18 },
+      urgent: { pitch: 1.14, rate: 1.3 },
+      win: { pitch: 1.3, rate: 1.08 },
+      sad: { pitch: 0.86, rate: 0.95 }
+    };
+    const TTS_PHRASES = {
+      ko: {
+        correct: "정답입니다!",
+        combo: (c) => `${c}연속 정답! 대단해요!`,
+        double: "더블 배팅 성공!",
+        wrong: "아쉬워요!",
+        urgent: (s) => `${s}초 남았어요! 서둘러요!`,
+        win: "새 기록 달성! 축하합니다!",
+        end: "수고하셨어요!"
+      },
+      en: {
+        correct: "That's correct!",
+        combo: (c) => `${c} in a row! Amazing!`,
+        double: "Double bet success!",
+        wrong: "So close!",
+        urgent: (s) => `${s} seconds left! Hurry up!`,
+        win: "New record! Congratulations!",
+        end: "Good game!"
+      },
+      ja: {
+        correct: "正解です！",
+        combo: (c) => `${c}連続正解！すごい！`,
+        double: "ダブルベット成功！",
+        wrong: "残念！",
+        urgent: (s) => `残り${s}秒！急いで！`,
+        win: "新記録達成！おめでとう！",
+        end: "お疲れさまでした！"
+      }
+    };
+    const TTS_PACK_LABELS = {
+      seoul: { ko: "서울", en: "Seoul", ja: "ソウル" },
+      tokyo: { ko: "도쿄", en: "Tokyo", ja: "東京" },
+      london: { ko: "런던", en: "London", ja: "ロンドン" },
+      nyc: { ko: "뉴욕", en: "New York", ja: "ニューヨーク" }
+    };
+    const VOICE_FEMALE_HINTS = ["female", "woman", "여성", "女性", "yuna", "유나", "heami", "sunhi", "지영", "jiyoung", "samantha", "victoria", "karen", "moira", "tessa", "fiona", "serena", "allison", "ava", "susan", "zoe", "kyoko", "nanami", "haruka", "sayaka", "o-ren", "oren", "zira", "jenny", "aria", "michelle", "google 한국의", "google 日本語"];
+    const VOICE_MALE_HINTS = ["남성", "男性", "alex", "daniel", "fred", "tom", "aaron", "otoya", "hattori", "keita", "daichi", "naoki", "guy", "davis", "david", "mark", "george", "james", "ryan", "injoon", "인준"];
+
+    function ttsBaseLang() {
+      if (voiceLang.startsWith("ja")) return "ja";
+      if (voiceLang.startsWith("en")) return "en";
+      return "ko";
+    }
+    function ttsLangCode() {
+      const b = ttsBaseLang();
+      return b === "ja" ? "ja-JP" : b === "en" ? "en-US" : "ko-KR";
+    }
+    function ttsPhrase() {
+      return TTS_PHRASES[ttsBaseLang()];
+    }
+    function guessVoiceGender(v) {
+      const n = ((v && v.name) || "").toLowerCase();
+      if (/female|woman|여성|女性/.test(n)) return "female";
+      if (/\bmale\b|남성|男性/.test(n)) return "male";
+      if (VOICE_FEMALE_HINTS.some((k) => n.includes(k))) return "female";
+      if (VOICE_MALE_HINTS.some((k) => n.includes(k))) return "male";
+      if (/^google (us|uk) english$/.test(n.trim())) return "female";
+      return "unknown";
+    }
+    function pickTtsVoice(lang, gender) {
+      let voices = [];
+      try { voices = window.speechSynthesis.getVoices() || []; } catch (_) { return null; }
+      const want = lang.toLowerCase();
+      const base = want.slice(0, 2);
+      const norm = (l) => (l || "").toLowerCase().replace("_", "-");
+      let cands = voices.filter((v) => norm(v.lang) === want);
+      if (!cands.length) cands = voices.filter((v) => norm(v.lang).startsWith(base));
+      if (!cands.length) return null;
+      if (gender === "female" || gender === "male") {
+        const hit = cands.find((v) => guessVoiceGender(v) === gender);
+        if (hit) return { voice: hit, gender: gender };
+      }
+      const v = cands.find((x) => x.default) || cands[0];
+      return { voice: v, gender: guessVoiceGender(v) };
+    }
+    function genderPitchFactor(requested, actual) {
+      if (requested === "auto") return 1;
+      if (requested === "male") return actual === "male" ? 0.94 : 0.72;
+      if (requested === "female") return actual === "female" ? 1.06 : 1.24;
+      return 1;
+    }
 
     function updateVoiceLangLabel() {
       const btn = document.getElementById("voiceLangBtn");
       if (!btn) return;
-      if (voiceLang.startsWith("en")) btn.textContent = "🌐 English";
-      else if (voiceLang.startsWith("ja")) btn.textContent = "🌐 日本語";
-      else btn.textContent = "🌐 한국어";
+      if (voiceLang.startsWith("en")) btn.textContent = "🇺🇸 English";
+      else if (voiceLang.startsWith("ja")) btn.textContent = "🇯🇵 日本語";
+      else btn.textContent = "🇰🇷 한국어";
+    }
+    function updateVoiceGenderLabel() {
+      const btn = document.getElementById("voiceGenderBtn");
+      if (!btn) return;
+      const g = TTS_GENDER_CYCLE.find((x) => x.id === ttsGender) || TTS_GENDER_CYCLE[0];
+      btn.textContent = g.label;
     }
 
     const bestKey = () => `subway_best_${city}_${mode}`;
     const getBest = () => Number(localStorage.getItem(bestKey()) || "0");
     const setBest = (v) => localStorage.setItem(bestKey(), String(v));
 
-    function speakText(text) {
-      if (!ttsEnabled) return;
+    function cleanTtsText(text) {
+      return String(text || "")
+        .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, " ")
+        .replace(/[×✕✖]/g, " x ")
+        .replace(/&/g, ttsBaseLang() === "en" ? " and " : ", ")
+        .replace(/[–—]/g, ", ")
+        .replace(/[·•]/g, ", ")
+        .replace(/\s+([,.!?])/g, "$1")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+    const HANGUL_CHO = ["g","kk","n","d","tt","r","m","b","pp","s","ss","","j","jj","ch","k","t","p","h"];
+    const HANGUL_JUNG = ["a","ae","ya","yae","eo","e","yeo","ye","o","wa","wae","oe","yo","u","wo","we","wi","yu","eu","ui","i"];
+    const HANGUL_JONG = ["","k","k","ks","n","nj","nh","t","l","lg","lm","lb","ls","lt","lp","lh","m","p","ps","t","t","ng","t","t","k","t","p","h"];
+    const HANGUL_KANA_ROWS = [
+      "ア エ ヤ イェ オ エ ヨ イェ オ ワ ウェ ウェ ヨ ウ ウォ ウェ ウィ ユ ウ ウィ イ".split(" "),
+      "ガ ゲ ギャ ギェ ゴ ゲ ギョ ギェ ゴ グヮ グウェ グウェ ギョ グ グォ グウェ グウィ ギュ グ グウィ ギ".split(" "),
+      "ナ ネ ニャ ニェ ノ ネ ニョ ニェ ノ ヌァ ヌェ ヌェ ニョ ヌ ヌォ ヌェ ヌィ ニュ ヌ ヌィ ニ".split(" "),
+      "ダ デ ヂャ ヂェ ド デ ヂョ ヂェ ド ドァ ドェ ドェ ヂョ ドゥ ドォ ドェ ドィ ヂュ ドゥ ドィ ヂ".split(" "),
+      "ラ レ リャ リェ ロ レ リョ リェ ロ ルァ ルェ ルェ リョ ル ルォ ルェ ルィ リュ ル ルィ リ".split(" "),
+      "マ メ ミャ ミェ モ メ ミョ ミェ モ ムァ ムェ ムェ ミョ ム ムォ ムェ ムィ ミュ ム ムィ ミ".split(" "),
+      "バ ベ ビャ ビェ ボ ベ ビョ ビェ ボ ブァ ブェ ブェ ビョ ブ ブォ ブェ ブィ ビュ ブ ブィ ビ".split(" "),
+      "サ セ シャ シェ ソ セ ショ シェ ソ スァ スェ スェ ショ ス スォ スェ スィ シュ ス スィ シ".split(" "),
+      "ジャ ジェ ジャ ジェ ジョ ジェ ジョ ジェ ジョ ジャ ジェ ジェ ジョ ジュ ジョ ジェ ジ ジュ ジュ ジ ジ".split(" "),
+      "チャ チェ チャ チェ チョ チェ チョ チェ チョ チャ チェ チェ チョ チュ チョ チェ チ チュ チュ チ チ".split(" "),
+      "カ ケ キャ キェ コ ケ キョ キェ コ クヮ クウェ クウェ キョ ク クォ クウェ クウィ キュ ク クウィ キ".split(" "),
+      "タ テ チャ チェ ト テ チョ チェ ト トァ トェ トェ チョ トゥ トォ トェ トィ チュ トゥ トィ チ".split(" "),
+      "パ ペ ピャ ピェ ポ ペ ピョ ピェ ポ プァ プェ プェ ピョ プ プォ プェ プィ ピュ プ プィ ピ".split(" "),
+      "ハ ヘ ヒャ ヒェ ホ ヘ ヒョ ヒェ ホ ファ フェ フェ ヒョ フ フォ フェ フィ ヒュ フ フィ ヒ".split(" ")
+    ];
+    const HANGUL_CHO_TO_ROW = [1,1,2,3,3,4,5,6,6,7,7,0,8,8,9,10,11,12,13];
+    const HANGUL_JONG_KANA = ["","ク","ク","ク","ン","ン","ン","ッ","ル","ク","ム","ル","ル","ル","プ","ル","ム","プ","プ","ッ","ッ","ン","ッ","ッ","ク","ッ","プ","ッ"];
+    function isHangulSyllable(code) { return code >= 0xAC00 && code <= 0xD7A3; }
+    function hangulToRoman(text) {
+      let out = "";
+      for (const ch of String(text || "")) {
+        const code = ch.codePointAt(0);
+        if (isHangulSyllable(code)) {
+          const s = code - 0xAC00;
+          out += HANGUL_CHO[Math.floor(s / 588)] + HANGUL_JUNG[Math.floor((s % 588) / 28)] + HANGUL_JONG[s % 28];
+        } else out += ch;
+      }
+      return out.replace(/\s+/g, " ").trim();
+    }
+    function hangulToKana(text) {
+      let out = "";
+      for (const ch of String(text || "")) {
+        const code = ch.codePointAt(0);
+        if (isHangulSyllable(code)) {
+          const s = code - 0xAC00;
+          const cho = Math.floor(s / 588);
+          const jung = Math.floor((s % 588) / 28);
+          out += HANGUL_KANA_ROWS[HANGUL_CHO_TO_ROW[cho]][jung] + HANGUL_JONG_KANA[s % 28];
+        } else out += ch;
+      }
+      return out.replace(/\s+/g, " ").trim();
+    }
+    function capWords(s) {
+      return String(s || "").replace(/(^|[\s(])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+    }
+
+    // 성우톤 TTS: 3개 언어(ko-KR / en-US / ja-JP) + 감정 연기 + 성별 목소리
+    function speak(text, emotion = "question", opts = {}) {
+      if (!ttsEnabled || !TTS_SUPPORTED || !text) return;
       try {
-        if (!("speechSynthesis" in window)) return;
+        const clean = cleanTtsText(text);
+        if (!clean) return;
+        const em = TTS_EMOTION[emotion] || TTS_EMOTION.question;
+        const lang = opts.lang || ttsLangCode();
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = "ko-KR";
-        u.rate = 1.08;
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = lang;
+        const picked = pickTtsVoice(lang, ttsGender);
+        if (picked && picked.voice) u.voice = picked.voice;
+        const gf = genderPitchFactor(ttsGender, picked ? picked.gender : "unknown");
+        u.pitch = Math.max(0.1, Math.min(2, em.pitch * gf));
+        u.rate = Math.max(0.5, Math.min(2, em.rate));
+        u.volume = 1;
         window.speechSynthesis.speak(u);
       } catch (_) {}
+    }
+    function speakText(text) { speak(text, "question"); }
+
+    function spokenStationName(lang) {
+      if (!current) return "";
+      const ac = getActiveCity();
+      const base = (lang || ttsLangCode()).slice(0, 2);
+      const raw = current.name || "";
+      const paren = raw.match(/\(([^)]+)\)/);
+      const noParen = raw.replace(/\s*\(.*?\)\s*/g, "").trim();
+      const hasJaScript = (s) => /[\u3040-\u30ff\u3400-\u9fff]/.test(s || "");
+      if (base === "ja") {
+        if (ac === "tokyo") {
+          if (paren && hasJaScript(paren[1])) return paren[1];
+          return hangulToKana(noParen);
+        }
+        if (ac === "seoul") return hangulToKana(noParen);
+        return raw;
+      }
+      if (base === "en") {
+        if (ac === "tokyo") return current.sub || noParen;
+        if (ac === "seoul") return capWords(hangulToRoman(noParen));
+        return raw;
+      }
+      if (ac === "tokyo") return noParen;
+      if (ac === "london" || ac === "nyc") return pronMode && current.sub ? current.sub.replace(/\s*\(.*?\)\s*/g, "").trim() : raw;
+      return noParen;
+    }
+    function buildQuestionSpeech() {
+      const ac = getActiveCity();
+      const base = ttsBaseLang();
+      const name = spokenStationName(ttsLangCode());
+      const pl = (TTS_PACK_LABELS[ac] || TTS_PACK_LABELS.seoul)[base];
+      if (base === "en") return `${/\bstation$/i.test(name) ? name : name + " station"}. Which lines pass through?`;
+      if (base === "ja") return `${name}駅。どの路線が通っていますか？`;
+      if (name === pl) return `${name}역, 어느 노선이 지날까요?`;
+      return `${pl} ${name}역, 어느 노선이 지날까요?`;
+    }
+    function speakQuestion() {
+      if (!ttsEnabled || !current) return;
+      const urgent = mode === "time" && timeLeft <= 15;
+      speak(buildQuestionSpeech(), urgent ? "urgent" : "question");
     }
 
     function playTone(ok) {
@@ -1013,6 +1264,9 @@
       timerId = setInterval(() => {
         timeLeft -= 1;
         updateHud();
+        if (timeLeft === 10 && ttsEnabled) {
+          speak(ttsPhrase().urgent(10), "urgent");
+        }
         if (timeLeft <= 0) {
           stopTimer();
           showGameOver();
@@ -1021,6 +1275,10 @@
     }
 
     function nextQuestion() {
+      qStartMs = Date.now();
+      doubleActive = false;
+      const bd = document.getElementById("doubleBtn");
+      if (bd && !usedDouble) bd.classList.remove("listening");
       if (deck.length === 0) {
         deck = shuffle(getStations());
       }
@@ -1052,8 +1310,7 @@
       submitBtn.disabled = true;
       document.getElementById("clearBtn").classList.remove("hidden");
 
-      const spokenName = current.name.replace(/\(.*?\)/g, "").trim();
-      speakText(`${pack.label} ${spokenName}역, 어느 노선이 지날까요?`);
+      speakQuestion();
     }
 
     function checkAnswer() {
@@ -1094,12 +1351,22 @@
         combo += 1;
         maxCombo = Math.max(maxCombo, combo);
         correctCount += 1;
-        const gained = 100 + (combo - 1) * 20;
+        const elapsedSec = (Date.now() - qStartMs) / 1000;
+        const speedBonus = elapsedSec < 3.5 ? 40 : elapsedSec < 7 ? 20 : 0;
+        let gained = 100 + Math.min(100, (combo - 1) * 20) + speedBonus;
+        if (doubleActive) gained *= 2;
         score += gained;
         fb.className = "feedback show ok anim-pop";
-        fbHead.textContent = `정답! +${gained}점${combo >= 2 ? ` (${combo}연속 콤보!)` : ""}`;
+        fbHead.textContent = `정답! +${gained}점${doubleActive ? " (🔥×2)" : ""}${speedBonus ? ` ⚡스피드+${speedBonus}` : ""}${combo >= 2 ? ` (${combo}콤보)` : ""}`;
         playTone(true);
-        speakText("정답입니다!");
+        const ph = ttsPhrase();
+        const isDouble = doubleActive;
+        const hotCombo = combo >= 3;
+        let line = ph.correct;
+        if (isDouble && hotCombo) line = `${ph.double} ${ph.combo(combo)}`;
+        else if (isDouble) line = ph.double;
+        else if (hotCombo) line = ph.combo(combo);
+        speak(line, (isDouble || hotCombo) ? "excited" : "correct");
       } else {
         combo = 0;
         const board = document.querySelector(".signboard");
@@ -1114,7 +1381,7 @@
           fbHead.textContent = "아쉬워요! 실제 노선은 다음과 같아요";
         }
         playTone(false);
-        speakText("아쉬워요!");
+        speak(ttsPhrase().wrong, "sad");
       }
 
       updateHud();
@@ -1150,6 +1417,10 @@
       document.getElementById("finalCorrect").textContent = `${correctCount}개`;
       document.getElementById("finalCombo").textContent = `${maxCombo}콤보`;
       document.getElementById("newRecordBadge").classList.toggle("hidden", !isNew);
+      if (ttsEnabled) {
+        if (isNew) speak(ttsPhrase().win, "win");
+        else speak(ttsPhrase().end, "question");
+      }
       document.getElementById("resultEmoji").textContent = score >= 1000 ? "🏆" : score >= 500 ? "🚆" : "🚇";
       document.getElementById("resultTitle").textContent =
         score >= 1000 ? `${city === "world" ? "🌍 전세계" : getPack().label} 지하철 마스터!` : score >= 500 ? "꽤 잘 아시는데요?" : "운행 종료!";
@@ -1225,6 +1496,9 @@
     function startGame(newMode) {
       stopTimer();
       if (newMode) mode = newMode;
+      usedDouble = false; doubleActive = false;
+      const bd = document.getElementById("doubleBtn");
+      if (bd) { bd.disabled = false; bd.style.opacity = "1"; bd.classList.remove("listening"); }
       score = 0;
       combo = 0;
       maxCombo = 0;
@@ -1439,14 +1713,23 @@
     });
 
     document.getElementById("ttsToggle").addEventListener("click", (e) => {
+      if (!TTS_SUPPORTED) return;
       ttsEnabled = !ttsEnabled;
       e.currentTarget.classList.toggle("on", ttsEnabled);
       e.currentTarget.textContent = ttsEnabled ? "🔊 읽기 ON" : "🔊 읽기";
-      if (!ttsEnabled && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      } else if (ttsEnabled && current) {
-        speakText(`${getPack().label} ${current.name.replace(/\(.*?\)/g, "").trim()}역`);
+      if (!ttsEnabled) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      } else if (current) {
+        speakQuestion();
       }
+    });
+
+    document.getElementById("voiceGenderBtn").addEventListener("click", () => {
+      const idx = TTS_GENDER_CYCLE.findIndex((x) => x.id === ttsGender);
+      ttsGender = TTS_GENDER_CYCLE[(idx + 1) % TTS_GENDER_CYCLE.length].id;
+      updateVoiceGenderLabel();
+      try { localStorage.setItem("subway_tts_gender", ttsGender); } catch (_) {}
+      if (ttsEnabled && current) speakQuestion();
     });
 
     document.getElementById("micBtn").addEventListener("click", startVoiceAnswer);
@@ -1458,6 +1741,7 @@
       const next = VOICE_LANG_CYCLE[(idx + 1) % VOICE_LANG_CYCLE.length];
       voiceLang = next.code;
       updateVoiceLangLabel();
+      if (ttsEnabled && current) speakQuestion();
     });
 
     document.querySelectorAll(".city-btn").forEach((btn) => {
@@ -1507,8 +1791,26 @@
       }
     });
 
+    document.getElementById("doubleBtn").addEventListener("click", () => {
+      if (locked || usedDouble || !current) return;
+      usedDouble = true;
+      doubleActive = true;
+      const bd = document.getElementById("doubleBtn");
+      bd.disabled = true;
+      bd.classList.add("listening");
+    });
+
     document.getElementById("submitBtn").addEventListener("click", checkAnswer);
     document.getElementById("restartBtn").addEventListener("click", () => startGame(mode));
+
+    if (!TTS_SUPPORTED) {
+      const tt = document.getElementById("ttsToggle");
+      if (tt) tt.classList.add("hidden");
+      const gb = document.getElementById("voiceGenderBtn");
+      if (gb) gb.classList.add("hidden");
+    }
+    updateVoiceLangLabel();
+    updateVoiceGenderLabel();
 
     startGame("core");
     if ("serviceWorker" in navigator) {
