@@ -2787,11 +2787,11 @@
     var rnd = seeded(773311);
     var sky = mkCanvas(1200, 540), sg = sky.getContext('2d');
     var grad = sg.createLinearGradient(0, 0, 0, 540);
-    grad.addColorStop(0, '#08040a'); grad.addColorStop(.36, '#160810');
-    grad.addColorStop(.68, '#230a11'); grad.addColorStop(1, '#330b12');
+    grad.addColorStop(0, '#0c0509'); grad.addColorStop(.36, '#230c15');
+    grad.addColorStop(.68, '#34101a'); grad.addColorStop(1, '#47131e');
     sg.fillStyle = grad; sg.fillRect(0, 0, 1200, 540);
     var gl = sg.createRadialGradient(600, 340, 30, 600, 340, 640);
-    gl.addColorStop(0, 'rgba(255,60,70,0.28)'); gl.addColorStop(.42, 'rgba(170,26,50,0.14)');
+    gl.addColorStop(0, 'rgba(255,70,80,0.34)'); gl.addColorStop(.42, 'rgba(180,30,55,0.18)');
     gl.addColorStop(1, 'rgba(20,4,8,0)');
     sg.fillStyle = gl; sg.fillRect(0, 0, 1200, 540);
     /* tiled wall */
@@ -2806,28 +2806,28 @@
       sg.fillStyle = lg; sg.beginPath(); sg.arc(lx, ly, 96, 0, TAU); sg.fill();
       sg.fillStyle = 'rgba(255,214,214,.8)'; sg.fillRect(lx - 15, ly - 1.5, 30, 3);
     }
-    /* far: tunnel arch, then parked trains in front of it */
+    /* far: tunnel wall with two lit trains */
     var far = mkCanvas(1700, 300), fg = far.getContext('2d');
-    fg.fillStyle = 'rgba(8,3,6,.92)';
-    fg.beginPath(); fg.moveTo(0, 300); fg.lineTo(0, 132); fg.quadraticCurveTo(850, -40, 1700, 132);
-    fg.lineTo(1700, 300); fg.closePath(); fg.fill();
-    fg.strokeStyle = 'rgba(255,90,100,.14)'; fg.lineWidth = 3;
-    fg.beginPath(); fg.moveTo(0, 132); fg.quadraticCurveTo(850, -40, 1700, 132); fg.stroke();
+    var wg = fg.createLinearGradient(0, 0, 0, 300);
+    wg.addColorStop(0, '#1c0a13'); wg.addColorStop(.55, '#2e0f1a'); wg.addColorStop(1, '#40141f');
+    fg.fillStyle = wg; fg.fillRect(0, 0, 1700, 300);
+    fg.strokeStyle = 'rgba(255,120,120,.07)'; fg.lineWidth = 1;
+    for (var ty2 = 10; ty2 < 300; ty2 += 22) { fg.beginPath(); fg.moveTo(0, ty2); fg.lineTo(1700, ty2); fg.stroke(); }
     for (var t2 = 0; t2 < 2; t2++) {
-      var tx = 120 + t2 * 830, ty = 118, tw = 650, th = 132;
-      fg.fillStyle = '#0a0709'; fg.fillRect(tx, ty, tw, th);
-      fg.fillStyle = '#170b11'; fg.fillRect(tx, ty + 10, tw, 32);
+      var tx = 150 + t2 * 860, ty = 92, tw = 620, th = 152;
+      fg.fillStyle = '#150a11'; fg.fillRect(tx, ty, tw, th);
+      fg.fillStyle = '#291120'; fg.fillRect(tx, ty + 10, tw, 42);
+      fg.strokeStyle = 'rgba(255,95,105,.30)'; fg.lineWidth = 2; fg.strokeRect(tx, ty, tw, th);
       for (var w2 = 0; w2 < 6; w2++) {
-        var wx2 = tx + 26 + w2 * 102;
-        fg.fillStyle = 'rgba(255,70,90,' + (.16 + rnd() * .28) + ')';
-        fg.fillRect(wx2, ty + 54, 74, 40);
-        fg.strokeStyle = 'rgba(255,140,140,.22)'; fg.lineWidth = 1; fg.strokeRect(wx2, ty + 54, 74, 40);
+        var wx2 = tx + 26 + w2 * 100;
+        fg.fillStyle = 'rgba(255,' + (140 + Math.floor(rnd() * 60)) + ',152,' + (.30 + rnd() * .32) + ')';
+        fg.fillRect(wx2, ty + 62, 70, 46);
+        fg.fillStyle = 'rgba(255,240,220,.12)'; fg.fillRect(wx2, ty + 62, 70, 13);
       }
-      fg.fillStyle = 'rgba(255,255,255,.06)'; fg.fillRect(tx, ty + th - 9, tw, 3);
-      fg.fillStyle = 'rgba(255,40,60,.45)'; fg.fillRect(tx, ty + th - 4, tw, 2);
+      fg.fillStyle = 'rgba(255,60,80,.55)'; fg.fillRect(tx + 8, ty + th - 8, tw - 16, 4);
     }
     var ffog = fg.createLinearGradient(0, 150, 0, 300);
-    ffog.addColorStop(0, 'rgba(60,10,20,0)'); ffog.addColorStop(1, 'rgba(70,10,22,0.45)');
+    ffog.addColorStop(0, 'rgba(60,10,20,0)'); ffog.addColorStop(1, 'rgba(70,10,22,0.35)');
     fg.fillStyle = ffog; fg.fillRect(0, 150, 1700, 160);
     /* mid: platform columns, cables, vending machines */
     var mid = mkCanvas(1700, 330), md = mid.getContext('2d');
@@ -2876,7 +2876,7 @@
         cg2.beginPath(); cg2.ellipse(hx, hy + r * 1.9, r * 2.2, r * 1.5, 0, PI, TAU); cg2.fill();
       }
     }
-    rows(54, 1, '#060309', .98); rows(98, .82, '#0c060b', .9);
+    rows(54, 1, '#150a12', .98); rows(98, .82, '#1b0d16', .92);
     /* concrete platform floor */
     var floor = mkCanvas(W, 74), fl = floor.getContext('2d');
     var fgr = fl.createLinearGradient(0, 0, 0, 74);
