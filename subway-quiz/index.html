@@ -910,13 +910,13 @@
       document.getElementById("comboVal").textContent = combo;
       if (mode === "time") {
         document.getElementById("thirdHudLabel").textContent = "남은 시간";
-        const el = document.getElementById("heartsVal");
+        const el = document.getElementById("thirdVal");
         el.className = "hud-val";
         el.style.color = timeLeft <= 10 ? "var(--bad)" : "var(--text)";
         el.textContent = `${timeLeft}s`;
       } else {
         document.getElementById("thirdHudLabel").textContent = "남은 기회";
-        const el = document.getElementById("heartsVal");
+        const el = document.getElementById("thirdVal");
         el.className = "hud-val hearts";
         el.style.color = "";
         el.textContent = "❤️".repeat(hearts) + "🤍".repeat(Math.max(0, 3 - hearts));
