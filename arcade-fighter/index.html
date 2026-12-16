@@ -2887,6 +2887,8 @@
         taper(g, legF.k, { x: legF.f.x, y: legF.f.y + 6 }, b.wLeg * .74, b.wLeg * .56, shade(cols.pants, -.06), null);
       }
       drawShoe(g, legF.f, b, sil ? OUT : col('boot'), null, b.foot, E);
+      /* clothing details sit under the head */
+      if (!sil) drawTorsoDecor(g, f, P, { hip: hip, chest: chest, shF: shF, shB: shB, hw: hipW, sw: chestW }, col, o.noOutline ? null : OUT);
       /* neck + head */
       taper(g, { x: neck.x, y: neck.y - b.headR * .2 }, head, b.neck * .6 + E, b.neck * .52 + E, col('skinShade', sil), null);
       drawHead(g, f, P, head, headAng, col, sil ? null : OUT, o, sil, E);
@@ -2905,7 +2907,6 @@
         blobCircle(g, armF.h.x, armF.h.y, b.wArm * .62 + E, OUT, null);
       }
       if (!sil) {
-        drawTorsoDecor(g, f, P, { hip: hip, chest: chest, shF: shF, shB: shB, hw: hipW, sw: chestW }, col, o.noOutline ? null : OUT);
         if (P.wpn > .05 && id !== 'titan') drawWeapon(g, f, P, armF, col, o);
       }
     }
@@ -3042,8 +3043,8 @@
       g.strokeStyle = rgba(f.def.colors.metal, .55); g.lineWidth = 2; g.stroke();
       g.strokeStyle = col('belt'); g.lineWidth = 9; g.lineCap = 'round';
       g.beginPath(); g.moveTo(chest.x - sw * .9, chest.y + b.torso * .18); g.lineTo(hip.x + hw * .7, hip.y + 6); g.stroke();
-      blobCircle(g, S.shF.x + 5, S.shF.y + 4, b.wArm * 1.02, shade(f.def.colors.armorLit, -.04), outline, 2.2);
-      blobCircle(g, S.shB.x - 5, S.shB.y + 4, b.wArm * .92, shade(f.def.colors.armor, .1), outline, 2.2);
+      blobCircle(g, S.shF.x + 7, S.shF.y + 2, b.wArm * .86, shade(f.def.colors.armorLit, -.04), outline, 2.2);
+      blobCircle(g, S.shB.x - 7, S.shB.y + 2, b.wArm * .8, shade(f.def.colors.armor, .1), outline, 2.2);
       g.fillStyle = col('metal');
       NF.roundRect(g, hip.x - 15, hip.y, 30, 14, 4); g.fill();
       g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1.4; g.stroke();
