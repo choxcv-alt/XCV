@@ -1,28 +1,17 @@
-const CACHE = "bus-quiz-v3";
-const ASSETS = [
+const CACHE = "bus-quiz-v4";
+const SHELL = [
   "./",
   "./index.html",
   "./packs.js",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
-  "./assets/bg-seoul.jpg",
-  "./assets/bg-busan.jpg",
-  "./assets/bg-daegu.jpg",
-  "./assets/bg-daejeon.jpg",
-  "./assets/bg-airport.jpg",
-  "./assets/bg-tokyo.jpg",
-  "./assets/bg-kyoto.jpg",
-  "./assets/bg-nyc.jpg",
-  "./assets/bg-sf.jpg",
-  "./assets/bg-london.jpg",
-  "./assets/bg-berlin.jpg",
-  "./assets/bg-heidelberg.jpg"
+  "./assets/bus-interior.png"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
   );
 });
 
@@ -34,8 +23,21 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+/* 셸은 캐시 우선, 풍경 이미지는 한 번 받으면 캐시에서 (오프라인 여행 모드) */
 self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        const url = new URL(req.url);
+        if (res.ok && url.origin === self.location.origin) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => cached);
+    })
   );
 });

@@ -94,49 +94,47 @@
     /* ── 차창 밖 풍경 ── */
     .window-band {
       position: relative; border-radius: 20px; overflow: hidden;
-      border: 4px solid #fff; box-shadow: var(--shadow), 0 0 0 1px var(--border);
-      height: 122px; background: linear-gradient(135deg, #cbe9ff, #e8fff6);
-      isolation: isolate;
+      border: 3px solid #fff; box-shadow: var(--shadow), 0 0 0 1px var(--border);
+      aspect-ratio: 2.04 / 1; background: #dff3ff; isolation: isolate;
     }
-    .window-band.no-img { height: 0; border: 0; margin: 0; box-shadow: none; }
-    .window-band img {
+    .window-band.hide { display: none; }
+    .window-band .scenery {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
       animation: windowRide 16s ease-in-out infinite alternate;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.4s ease;
+    }
+    .window-band .bus-frame {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
     }
     @keyframes windowRide {
       from { transform: scale(1.06) translate3d(-1.4%, 0, 0); }
       to { transform: scale(1.1) translate3d(1.6%, -1%, 0); }
     }
-    .window-glass {
-      position: absolute; inset: 0; pointer-events: none;
-      background:
-        linear-gradient(115deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 38%),
-        linear-gradient(0deg, rgba(8,32,52,0.30) 0%, rgba(8,32,52,0) 46%);
-    }
     .win-badge {
-      position: absolute; top: 8px; left: 9px; display: inline-flex; align-items: center; gap: 5px;
-      background: rgba(255,255,255,0.9); color: #0d3a5c; font-weight: 800; font-size: 10.5px;
-      padding: 4px 9px; border-radius: 999px; box-shadow: 0 3px 10px rgba(10,40,70,0.16);
-      max-width: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      position: absolute; top: 7px; left: 8px; display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(12,38,60,0.66); color: #fff; font-weight: 800; font-size: 10px;
+      padding: 3px 9px; border-radius: 999px; box-shadow: 0 3px 10px rgba(10,40,70,0.22);
+      backdrop-filter: blur(4px);
+      max-width: 58%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .win-q {
-      position: absolute; top: 8px; right: 9px;
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 800;
-      background: rgba(8,32,52,0.42); color: #fff; padding: 4px 9px; border-radius: 999px;
+      position: absolute; top: 7px; right: 8px;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 800;
+      background: rgba(12,38,60,0.66); color: #fff; padding: 3px 9px; border-radius: 999px;
+      backdrop-filter: blur(4px);
     }
 
     /* 노선 바 + 주행하는 버스 */
     .route-bar {
-      position: absolute; left: 8px; right: 8px; bottom: 8px; height: 34px;
+      position: absolute; left: 13%; right: 13%; bottom: 7px; height: 30px;
       background: rgba(255,255,255,0.9); border-radius: 999px; box-shadow: 0 4px 14px rgba(10,40,70,0.18);
       backdrop-filter: blur(6px);
     }
     .rb-track {
-      position: absolute; left: 8%; right: 8%; top: 13px; height: 3px; border-radius: 999px;
+      position: absolute; left: 8%; right: 8%; top: 12px; height: 3px; border-radius: 999px;
       background: repeating-linear-gradient(90deg, rgba(11,116,209,0.35) 0 8px, rgba(11,116,209,0.12) 8px 14px);
     }
-    .rb-node { position: absolute; top: 6px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .rb-node { position: absolute; top: 4px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 1px; }
     .rb-node i {
       width: 9px; height: 9px; border-radius: 50%; background: #fff; border: 2px solid #b9d4ea; display: block;
     }
@@ -189,7 +187,7 @@
     /* ── 안내방송 카드 ── */
     .info-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      box-shadow: var(--shadow); padding: 10px 12px 11px; display: flex; flex-direction: column; gap: 7px;
+      box-shadow: var(--shadow); padding: 9px 12px 10px; display: flex; flex-direction: column; gap: 6px;
     }
     .plate-row { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
     .route-plate {
@@ -247,8 +245,8 @@
     @media (min-width: 540px) { .choices { grid-template-columns: 1fr 1fr; } }
     .choice-btn {
       border: 2px solid var(--border); background: #fff; color: var(--ink); border-radius: 14px;
-      padding: 10px 12px; font-size: 13.5px; font-weight: 800; text-align: left; cursor: pointer;
-      display: flex; align-items: center; gap: 9px; min-height: 46px; box-shadow: 0 3px 10px rgba(20,80,140,0.06);
+      padding: 9px 12px; font-size: 13.5px; font-weight: 800; text-align: left; cursor: pointer;
+      display: flex; align-items: center; gap: 9px; min-height: 44px; box-shadow: 0 3px 10px rgba(20,80,140,0.06);
     }
     .choice-num {
       width: 23px; height: 23px; border-radius: 8px; background: var(--surface-soft); color: var(--accent);
@@ -320,8 +318,8 @@
     <div class="pack-note" id="packNote">서울 · 간선·지선·순환·광역 + 도심 주요 정류장</div>
 
     <section class="window-band" id="windowBand">
-      <img id="windowImg" src="assets/bg-seoul.jpg" alt="버스 창밖 풍경" />
-      <div class="window-glass"></div>
+      <img class="scenery" id="windowImg" src="assets/bg-seoul.jpg" alt="버스 창밖 풍경" />
+      <img class="bus-frame" src="assets/bus-interior.png" alt="버스 내부" aria-hidden="true" onerror="this.style.display='none'" />
       <span class="win-badge" id="winBadge">🇰🇷 서울 · 차창 밖</span>
       <span class="win-q" id="qCount">Q1</span>
       <div class="route-bar" aria-hidden="true">
@@ -435,21 +433,47 @@
     const PACKS = window.BUS_PACKS;
     const GROUPS = window.BUS_GROUPS;
 
-    /* 권역별 차창 밖 풍경 */
-    const BG = {
-      korea: "assets/bg-seoul.jpg", seoul: "assets/bg-seoul.jpg", gyeonggi: "assets/bg-seoul.jpg",
-      busan: "assets/bg-busan.jpg", daegu: "assets/bg-daegu.jpg", daejeon: "assets/bg-daejeon.jpg",
-      airport: "assets/bg-airport.jpg",
-      japan: "assets/bg-tokyo.jpg", tokyo: "assets/bg-tokyo.jpg", kyoto: "assets/bg-kyoto.jpg",
-      osaka: "assets/bg-kyoto.jpg", fukuoka: "assets/bg-tokyo.jpg", sapporo: "assets/bg-tokyo.jpg", nagoya: "assets/bg-tokyo.jpg",
-      usa: "assets/bg-nyc.jpg", nyc: "assets/bg-nyc.jpg", la: "assets/bg-sf.jpg", sf: "assets/bg-sf.jpg",
-      chicago: "assets/bg-nyc.jpg", dc: "assets/bg-nyc.jpg", boston: "assets/bg-nyc.jpg", vegas: "assets/bg-sf.jpg",
-      uk: "assets/bg-london.jpg", london: "assets/bg-london.jpg", manchester: "assets/bg-london.jpg",
-      edinburgh: "assets/bg-london.jpg", liverpool: "assets/bg-london.jpg", oxford: "assets/bg-london.jpg", brighton: "assets/bg-london.jpg",
-      germany: "assets/bg-berlin.jpg", berlin: "assets/bg-berlin.jpg", munich: "assets/bg-berlin.jpg",
-      frankfurt: "assets/bg-berlin.jpg", hamburg: "assets/bg-berlin.jpg", heidelberg: "assets/bg-heidelberg.jpg",
-      world: "assets/bg-seoul.jpg"
+    /* 권역별 차창 밖 풍경 풀 — 문제마다 랜덤, 연속 중복 없음 */
+    const SC = {
+      seoul: ["assets/bg-seoul.jpg", "assets/bg-seoul-2.jpg"],
+      gyeonggi: ["assets/bg-seoul.jpg", "assets/bg-seoul-2.jpg"],
+      busan: ["assets/bg-busan.jpg", "assets/bg-busan-2.jpg"],
+      daegu: ["assets/bg-daegu.jpg"],
+      daejeon: ["assets/bg-daejeon.jpg"],
+      airport: ["assets/bg-airport.jpg"],
+      tokyo: ["assets/bg-tokyo.jpg", "assets/bg-tokyo-2.jpg"],
+      kyoto: ["assets/bg-kyoto.jpg", "assets/bg-kyoto-2.jpg"],
+      osaka: ["assets/bg-osaka.jpg"],
+      fukuoka: ["assets/bg-tokyo.jpg", "assets/bg-tokyo-2.jpg"],
+      sapporo: ["assets/bg-tokyo.jpg", "assets/bg-tokyo-2.jpg"],
+      nagoya: ["assets/bg-tokyo.jpg", "assets/bg-tokyo-2.jpg"],
+      nyc: ["assets/bg-nyc.jpg", "assets/bg-nyc-2.jpg"],
+      la: ["assets/bg-la.jpg", "assets/bg-la-2.jpg"],
+      sf: ["assets/bg-sf.jpg"],
+      chicago: ["assets/bg-nyc.jpg", "assets/bg-nyc-2.jpg"],
+      dc: ["assets/bg-nyc.jpg", "assets/bg-nyc-2.jpg"],
+      boston: ["assets/bg-nyc.jpg", "assets/bg-nyc-2.jpg"],
+      vegas: ["assets/bg-la.jpg", "assets/bg-la-2.jpg"],
+      london: ["assets/bg-london.jpg", "assets/bg-london-2.jpg"],
+      manchester: ["assets/bg-london.jpg", "assets/bg-london-2.jpg"],
+      edinburgh: ["assets/bg-london.jpg", "assets/bg-london-2.jpg"],
+      liverpool: ["assets/bg-london.jpg", "assets/bg-london-2.jpg"],
+      oxford: ["assets/bg-london.jpg", "assets/bg-london-2.jpg"],
+      brighton: ["assets/bg-london.jpg", "assets/bg-london-2.jpg"],
+      berlin: ["assets/bg-berlin.jpg", "assets/bg-berlin-2.jpg"],
+      munich: ["assets/bg-munich.jpg", "assets/bg-munich-2.jpg"],
+      frankfurt: ["assets/bg-berlin.jpg", "assets/bg-berlin-2.jpg"],
+      hamburg: ["assets/bg-berlin.jpg", "assets/bg-berlin-2.jpg"],
+      heidelberg: ["assets/bg-heidelberg.jpg"]
     };
+    const COUNTRY_POOL = {
+      kr: ["assets/bg-seoul.jpg", "assets/bg-seoul-2.jpg", "assets/bg-busan.jpg", "assets/bg-busan-2.jpg", "assets/bg-daegu.jpg", "assets/bg-daejeon.jpg", "assets/bg-airport.jpg"],
+      jp: ["assets/bg-tokyo.jpg", "assets/bg-tokyo-2.jpg", "assets/bg-kyoto.jpg", "assets/bg-kyoto-2.jpg", "assets/bg-osaka.jpg"],
+      us: ["assets/bg-nyc.jpg", "assets/bg-nyc-2.jpg", "assets/bg-la.jpg", "assets/bg-la-2.jpg", "assets/bg-sf.jpg"],
+      uk: ["assets/bg-london.jpg", "assets/bg-london-2.jpg"],
+      de: ["assets/bg-berlin.jpg", "assets/bg-berlin-2.jpg", "assets/bg-munich.jpg", "assets/bg-munich-2.jpg", "assets/bg-heidelberg.jpg"]
+    };
+    const ALL_SCENERY = [].concat(COUNTRY_POOL.kr, COUNTRY_POOL.jp, COUNTRY_POOL.us, COUNTRY_POOL.uk, COUNTRY_POOL.de);
 
     /* ─────────── 상태 ─────────── */
     let country = "kr";
@@ -1019,34 +1043,53 @@
     }
 
     /* ─────────── 차창 풍경 ─────────── */
-    const preloaded = {};
-    function preloadScenery() {
-      const seen = {};
-      Object.keys(BG).forEach((k) => {
-        const src = BG[k];
-        if (seen[src]) return;
-        seen[src] = 1;
+    const loadedScenery = {};
+    let lastScenery = "";
+    function poolFor(packId) {
+      const p = packOf(packId);
+      const g = groupOf(packId);
+      const countryPool = COUNTRY_POOL[g.id] || [];
+      if (p.union) return countryPool.length ? countryPool : ALL_SCENERY;
+      const own = SC[packId] || [];
+      if (own.length >= 2) return own;
+      return countryPool.length ? countryPool : (own.length ? own : ALL_SCENERY);
+    }
+    function pickScenery(packId) {
+      const pool = poolFor(packId);
+      let list = pool.filter((f) => f !== lastScenery);
+      if (!list.length) list = pool;
+      const f = list[Math.floor(Math.random() * list.length)];
+      lastScenery = f;
+      return f;
+    }
+    function preloadPool(packId) {
+      poolFor(packId).forEach((src) => {
+        if (loadedScenery[src]) return;
+        loadedScenery[src] = 1;
         const im = new Image();
         im.src = src;
-        preloaded[src] = im;
       });
     }
-    function setScenery(packId) {
+    function setScenery(src) {
       const band = document.getElementById("windowBand");
       const img = document.getElementById("windowImg");
-      const src = BG[packId] || BG.seoul;
-      if (scenerySrc === src) return;
-      scenerySrc = src;
+      if (!src) return;
+      if (img.dataset.src === src) return;
+      img.dataset.src = src;
+      img.style.opacity = "0";
       const loader = new Image();
       loader.onload = () => {
-        img.style.opacity = "0";
         setTimeout(() => {
           img.src = src;
           img.style.opacity = "1";
-        }, 130);
-        band.classList.remove("no-img");
+          band.classList.remove("hide");
+        }, 110);
       };
-      loader.onerror = () => band.classList.add("no-img");
+      loader.onerror = () => {
+        img.src = src;
+        img.style.opacity = "1";
+        band.classList.add("hide");
+      };
       loader.src = src;
     }
 
@@ -1123,7 +1166,7 @@
       locked = false;
 
       document.body.dataset.group = groupOf(city).id;
-      setScenery(picked.pack);
+      setScenery(pickScenery(picked.pack));
       document.getElementById("winBadge").textContent = packLabel(city) + " · " + pack.label;
       document.getElementById("qCount").textContent = "Q" + qNum;
       document.getElementById("routePlate").textContent = current.kind === "stop"
@@ -1529,7 +1572,8 @@
       document.body.dataset.group = country;
       document.getElementById("packNote").textContent = pack.label + " · " + pack.note;
       if (langAuto && pack.lang) { voiceLang = pack.lang; updateLangLabel(); }
-      setScenery(pack.union ? pack.union[0] : id);
+      preloadPool(id);
+      setScenery(pickScenery(pack.union ? pack.union[0] : id));
       renderCountryRow();
       renderCityRow();
       startGame(mode);
@@ -1651,13 +1695,13 @@
       if (gb) gb.classList.add("hidden");
     }
 
-    preloadScenery();
+    preloadPool(city);
     renderCountryRow();
     renderCityRow();
     updateLangLabel();
     updateGenderLabel();
     document.getElementById("packNote").textContent = packOf(city).label + " · " + packOf(city).note;
-    setScenery("seoul");
+    setScenery(pickScenery(city));
     startGame("stop");
 
     if ("serviceWorker" in navigator) {
