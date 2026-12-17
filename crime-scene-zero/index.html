@@ -2065,6 +2065,22 @@ h2.sec-title em{color:#ff2e88;text-shadow:0 0 26px rgba(255,46,136,.55)}
 #fx .fx-beam{inset:auto}
 #fx .fx-ring{inset:auto}
 
+/* banner centering fix — typoSlam transform override 방지 */
+.cut-trick .cut-banner,.cut-evi .ce-banner{
+  left:0;right:0;width:auto;transform:none;
+  animation:bannerSlam .55s cubic-bezier(.1,1.4,.3,1) both;
+}
+@keyframes bannerSlam{
+  0%{opacity:0;transform:rotate(-11deg) scale(1.42)}
+  100%{opacity:1;transform:rotate(-2deg) scale(1)}
+}
+.cut-evi .ce-banner{top:50%}
+.cut-trick .cut-banner{top:44%}
+.cut-trick .cut-banner span,.cut-evi .ce-banner span{display:block;padding:0 14px}
+.cut-trick .cut-banner span{font-size:clamp(8px,2.3vw,11px);letter-spacing:.12em;white-space:normal;line-height:1.6}
+.cut-evi .ce-banner span{letter-spacing:.16em}
+#fx .fx-shell{background:radial-gradient(72% 70% at 50% 46%, #050b12, #03050a 78%)}
+
 </style>
 </head>
 <body>
