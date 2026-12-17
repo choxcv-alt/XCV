@@ -417,8 +417,8 @@
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(114deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.16) 100%),
-        radial-gradient(130% 100% at 50% -30%, rgba(255, 255, 255, 0.3), transparent 64%);
+        linear-gradient(114deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0) 64%, rgba(255, 255, 255, 0.12) 100%),
+        radial-gradient(130% 100% at 50% -30%, rgba(255, 255, 255, 0.2), transparent 64%);
       mix-blend-mode: screen;
       z-index: 2;
     }
@@ -2883,8 +2883,8 @@
       /* 🇰🇷 한국 */
       seoul: [
         { img: "assets/kr-han-river.jpg", caption: "한강 · 남산" },
-        { img: "assets/kr-gyeongbokgung.jpg", caption: "경복궁 · 광화문" },
-        { img: "assets/kr-lotte-tower.jpg", caption: "잠실 · 롯데월드타워" }
+        { img: "assets/kr-gyeongbokgung.jpg", caption: "경복궁 · 광화문", f: "50% 52%" },
+        { img: "assets/kr-lotte-tower.jpg", caption: "잠실 · 롯데월드타워", f: "50% 40%" }
       ],
       busan: [
         { img: "assets/kr-busan.jpg", caption: "광안대교 · 해운대" },
@@ -2895,18 +2895,18 @@
         { img: "assets/kr-daegu-monorail.jpg", caption: "수성못 · 모노레일" }
       ],
       daejeon: [
-        { img: "assets/kr-daejeon.jpg", caption: "엑스포 · 한빛탑" }
+        { img: "assets/kr-daejeon.jpg", caption: "엑스포 · 한빛탑", f: "50% 45%" }
       ],
       /* 🇯🇵 일본 */
       tokyo: [
-        { img: "assets/jp-fuji.jpg", caption: "도쿄 · 후지산" },
+        { img: "assets/jp-fuji.jpg", caption: "도쿄 · 후지산", f: "50% 46%" },
         { img: "assets/jp-tokyo-shibuya.jpg", caption: "시부야 · 스크램블" }
       ],
       osaka: [
-        { img: "assets/jp-osaka.jpg", caption: "오사카성 · 모트" }
+        { img: "assets/jp-osaka.jpg", caption: "오사카성 · 모트", f: "50% 50%" }
       ],
       kyoto: [
-        { img: "assets/jp-kyoto.jpg", caption: "청수사 · 교토" }
+        { img: "assets/jp-kyoto.jpg", caption: "청수사 · 교토", f: "50% 50%" }
       ],
       nagoya: [
         { img: "assets/jp-nagoya.jpg", caption: "나고야성" }
@@ -2928,7 +2928,7 @@
         { img: "assets/us-2.jpg", caption: "금문교 · 샌프란시스코" }
       ],
       washingtondc: [
-        { img: "assets/us-washingtondc.jpg", caption: "워싱턴 · 국회의사당" }
+        { img: "assets/us-washingtondc.jpg", caption: "워싱턴 · 국회의사당", f: "50% 44%" }
       ],
       boston: [
         { img: "assets/us-boston.jpg", caption: "보스턴 · 찰스강" }
@@ -2954,11 +2954,11 @@
       kr: ["seoul", "busan", "daegu", "daejeon"].reduce((a, c) => a.concat(CITY_VIEWS[c]), []),
       jp: ["tokyo", "osaka", "kyoto", "nagoya", "fukuoka", "sapporo"].reduce((a, c) => a.concat(CITY_VIEWS[c]), []),
       us: ["nyc", "chicago", "washingtondc", "boston", "sf", "la"].reduce((a, c) => a.concat(CITY_VIEWS[c]), []),
-      uk: [{ img: "assets/uk-london.jpg", caption: "템스강 · 빅벤" }, { img: "assets/uk-2.jpg", caption: "에든버러성" }],
+      uk: [{ img: "assets/uk-london.jpg", caption: "템스강 · 빅벤" }, { img: "assets/uk-2.jpg", caption: "에든버러성", f: "50% 44%" }],
       de: [
         { img: "assets/de-berlin.jpg", caption: "브란덴부르크문" },
         { img: "assets/de-munich.jpg", caption: "마리엔플라츠" },
-        { img: "assets/de-2.jpg", caption: "노이슈반슈타인성" }
+        { img: "assets/de-2.jpg", caption: "노이슈반슈타인성", f: "50% 45%" }
       ]
     };
     const RT_STOPS = 8;
@@ -2996,6 +2996,9 @@
       const cap = document.getElementById("viewCaption");
       const tag = document.getElementById("viewCityTag");
       if (!img) return;
+      const focus = v.f || "50% 56%";
+      img.style.objectPosition = focus;
+      if (swap) swap.style.objectPosition = focus;
       const cur = img.getAttribute("src") || "";
       if (cur.indexOf(v.img) === -1) {
         if (!swap) {
