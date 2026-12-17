@@ -965,63 +965,63 @@ function roleLineup(total, mafiaN) {
    매 판마다 장소 · 밀실 트릭 · 동기 · 기상 · 피해자 · 단서 순서를 새로 조합한다. */
 const LOCATIONS = [
   {
-    id: 'snow', name: '설야 특급', bg: 'train', zone: '객실', seat: '침대',
-    kicker: 'CASE 00:12 — THE SNOWBOUND SLEEPER', victimRole: '설야호 차장',
-    brief: ['폭설로 선로가 막혀 특급 설야호가 산 중턱에 멈춰 섰다. 승무원은 아무도 내리지 못한다.'],
+    id: 'villa', name: '폭설 고립 산장 별장', bg: 'station', zone: '서재', seat: '소파',
+    kicker: 'CASE 00:12 — THE SNOWBOUND MANOR', victimRole: '별장 주인',
+    brief: ['폭설로 산길이 끊겨 고립된 산장 별장. 자정이 지나자 서재 안에서 별장 주인이 숨진 채 발견됐다.'],
     flavor: [
-      '창밖에는 발자국이 없다. 범인은 이 열차 안에 있다.',
-      '난방이 꺼져 있었다. 누군가 보일러 밸브를 잠갔다.',
-      '식당차 커피포트는 아직 따뜻하다. 방금 여기 있던 사람이 있다.',
-      '복도 끝, 비상 해머가 사라졌다.',
-      '3호실 창틀에 성에가 껴 있다. 밖은 영하 12도.'
+      '눈 쌓인 창밖에는 발자국이 하나도 없다. 범인은 이 별장 안에 있다.',
+      '벽난로 불은 꺼졌는데 잿더미만 아직 따뜻하다.',
+      '응접실 와인잔 하나에만 립스틱 자국이 지워져 있다.',
+      '복도 끝 비상 전화기는 선이 끊겨 있었다.',
+      '서재 창틀에 성에가 두껍게 껴 있다. 밖은 영하 15도.'
     ]
   },
   {
-    id: 'line2', name: '심야 2호선', bg: 'tunnel', zone: '객차', seat: '좌석',
-    kicker: 'CASE 01:40 — LAST TRAIN, LINE 2', victimRole: '전동차 기관사',
-    brief: ['막차가 종점을 지나 비상 정차했다. 기관실 문은 안쪽에서 잠긴 채였다.'],
+    id: 'cruise', name: '자정의 호화 크루즈', bg: 'train', zone: 'VIP 라운지', seat: '테이블',
+    kicker: 'CASE 01:40 — MIDNIGHT CRUISE', victimRole: '선박 수석 항해사',
+    brief: ['공해상을 항해하던 호화 유람선이 갑자기 정전됐다. 불이 돌아왔을 때 VIP 라운지 문은 안쪽에서 잠긴 채였다.'],
     flavor: [
-      '객차 문은 하나만 열려 있었다. 그 문의 안쪽 손잡이가 부러져 있다.',
-      '비상 인터폰은 선이 끊겨 있었다.',
-      '차내 방송은 1분마다 같은 안내를 반복한다.',
-      '창밖은 터널이다. 어디쯤인지 알 수 없다.',
-      '승객은 모두 이 한 칸에 모여 있다.'
+      '갑판으로 나가는 해치는 폭풍우 때문에 밖에서 잠겨 있었다.',
+      '라운지 바닥에 깨진 샴페인 잔 조각이 흩어져 있다.',
+      '선내 방송 스피커에서 하얀 잡음만 흘러나온다.',
+      '창밖은 끝없는 검은 바다다. 아무도 배에서 내릴 수 없다.',
+      '초대받은 손님들은 모두 이 라운지 근처에 모여 있었다.'
     ]
   },
   {
-    id: 'closed', name: '폐쇄된 종착역', bg: 'station', zone: '대합실', seat: '의자',
-    kicker: 'CASE 02:14 — CLOSED STATION', victimRole: '종착역 역무원',
-    brief: ['막차가 떠난 뒤 역이 폐쇄됐다. 지하 창고에서 역무원이 숨진 채 발견됐다.'],
+    id: 'penthouse', name: '42층 밀실 펜트하우스', bg: 'corridor', zone: '거실', seat: '소파',
+    kicker: 'CASE 02:14 — LOCKED PENTHOUSE', victimRole: 'IT 기업 대표',
+    brief: ['초고층 펜트하우스 비밀 파티 직후 엘리베이터가 멈췄다. 안쪽에서 잠긴 안방에서 대표가 숨진 채 발견됐다.'],
     flavor: [
-      '출입문은 밖에서 잠겼다. 안에 남은 사람은 나갈 수 없다.',
-      '비상등만 남은 대합실. 발소리가 세 배로 들린다.',
-      '대합실 시계는 00:00에서 멈춰 있다. 고장인지 조작인지 모른다.',
-      '지하 창고 환풍기가 멈춰 있다. 누군가 차단기를 내렸다.',
-      '안내방송 스피커에서 아직 지지직 소리가 난다.'
+      '지문 인식 엘리베이터 로그가 자정 이후 전부 삭제됐다.',
+      '거실 홈바에 얼음이 녹다 만 위스키 잔이 놓여 있다.',
+      '금고 문이 반쯤 열려 있지만 현금은 그대로다.',
+      '복도 CCTV는 파티 시작 직전부터 녹화가 멈춰 있었다.',
+      '화려한 샹들리에 아래, 비상등만 희미하게 켜져 있다.'
     ]
   },
   {
-    id: 'fog', name: '안개 낀 환승통로', bg: 'corridor', zone: '통로', seat: '벤치',
-    kicker: 'CASE 03:20 — THE FOG CORRIDOR', victimRole: '시설 관리원',
-    brief: ['야간 작업 중이던 관리원이 환승통로에서 숨진 채 발견됐다. 안개가 통로를 덮쳐 3m 앞도 보이지 않는다.'],
+    id: 'museum', name: '폐관 후 프라이빗 미술관', bg: 'station', zone: '특별전시실', seat: '벤치',
+    kicker: 'CASE 03:20 — GALLERY AFTER HOURS', victimRole: '수석 큐레이터',
+    brief: ['VIP 프리뷰가 끝난 심야 미술관. 방화 셔터가 내려진 특별전시실에서 큐레이터가 쓰러진 채 발견됐다.'],
     flavor: [
-      '안개 때문에 CCTV에는 형체만 남았다.',
-      '통로의 형광등 하나가 깜빡인다. 누가 건드린 것처럼.',
-      '바닥 타일이 젖어 있다. 비가 새는 곳은 이 구간뿐.',
-      '환풍구에서 낮은 진동음이 계속 난다.',
-      '비상 유도등이 하나만 꺼져 있다.'
+      '셔터가 내려진 뒤 보안실 기록에는 출입자가 없었다.',
+      '전시실 중앙 조각상 받침대에 긁힌 자국이 선명하다.',
+      '바닥 대리석에 젖은 구두 자국이 두 걸음만 남아 있다.',
+      '습도 조절기에서 낮은 기계음이 계속 울린다.',
+      '비상 유도등 하나만 꺼져 있어 구석이 어둡다.'
     ]
   },
   {
-    id: 'bunker', name: '정전된 지하 벙커', bg: 'bunker', zone: '벙커', seat: '의자',
-    kicker: 'CASE 04:44 — BLACKOUT BUNKER', victimRole: '야간 경비반장',
-    brief: ['비상 발전기가 멈추면서 지하 벙커가 암전됐다. 불이 돌아왔을 때 반장이 쓰러져 있었다.'],
+    id: 'ward', name: '정전된 구관 격리병동', bg: 'bunker', zone: '간호사실', seat: '의자',
+    kicker: 'CASE 04:44 — BLACKOUT WARD', victimRole: '당직 과장',
+    brief: ['폭우로 비상 발전기가 멈추며 병원 구관 4층이 암전됐다. 불이 돌아왔을 때 당직 과장이 숨져 있었다.'],
     flavor: [
-      '비상등은 3분만 버틴다. 그 안에 모든 것이 끝났다.',
-      '철문은 자동 잠금. 안에서 손으로 열 수 없다.',
-      '벙커 안 시계는 모두 같은 시각에 멈췄다.',
-      '환기구에서 찬 공기가 내려온다. 문은 닫혀 있는데.',
-      '비상 식량 상자가 열려 있다. 누가 뭘 가져갔는지 모른다.'
+      '비상등은 3분만 버틴다. 그 어둠 속에서 모든 일이 끝났다.',
+      '철제 방화문은 자동 잠금 상태다. 외부인은 들어올 수 없다.',
+      '간호사실 벽시계와 모니터가 모두 같은 시각에 멈춰 있다.',
+      '복도 끝 환기구에서 빗물 떨어지는 소리가 일정하게 들린다.',
+      '약품 보관함 자물쇠가 부서져 있다. 누군가 무언가를 꺼냈다.'
     ]
   }
 ];
@@ -1583,12 +1583,36 @@ function revealClues(n, round) {
 /* =========================================================
    CHAT
    ========================================================= */
+let _typeTimer = null;
+function startTypewriterLoop() {
+  if (_typeTimer) return;
+  _typeTimer = setInterval(() => {
+    if (!G || !Array.isArray(G.chat)) { clearInterval(_typeTimer); _typeTimer = null; return; }
+    let any = false;
+    for (const m of G.chat) {
+      if ((m.kind === 'bot' || m.kind === 'me') && typeof m.shownLen === 'number' && m.shownLen < m.text.length) {
+        any = true;
+        const step = m.kind === 'me' ? 2 : 1;
+        m.shownLen = Math.min(m.text.length, m.shownLen + step);
+        const el = document.querySelector(`.msg[data-mid="${m.id}"] .tx`);
+        if (el) el.textContent = m.text.slice(0, m.shownLen);
+        const log = document.getElementById('chatlog');
+        if (log) log.scrollTop = log.scrollHeight;
+      }
+    }
+    if (!any) { clearInterval(_typeTimer); _typeTimer = null; }
+  }, 42);
+}
 function addChat(who, text, kind) {
-  if ((kind === 'bot') && text && typeof claimLine === 'function') claimLine(text);
-  if ((kind === 'bot') && text) speak(text, G.phase === 'night' ? 'night' : 'calm', who ? !!who.fem : false);
-  G.chat.push({ id: ++G.seq, pid: who ? who.id : null, name: who ? who.name : '', text, kind: kind || 'bot', round: G.round, t: Date.now() });
+  const k = kind || 'bot';
+  if (k === 'bot' && text && typeof claimLine === 'function') claimLine(text);
+  if (k === 'bot' && text) speak(text, G.phase === 'night' ? 'night' : 'calm', who ? !!who.fem : false);
+  const s = String(text || '');
+  const shownLen = (k === 'bot' || k === 'me') && s.length > 0 ? 0 : s.length;
+  G.chat.push({ id: ++G.seq, pid: who ? who.id : null, name: who ? who.name : '', text: s, shownLen, kind: k, round: G.round, t: Date.now() });
   if (G.chat.length > 140) G.chat = G.chat.slice(-140);
-  G.lastLine = text;
+  G.lastLine = s;
+  if (shownLen < s.length) startTypewriterLoop();
 }
 function sysChat(text) {
   G.chat.push({ id: ++G.seq, pid: null, name: '', text, kind: 'sys', round: G.round, t: Date.now() });
@@ -2007,13 +2031,13 @@ function startExchange() {
     }
   }
   if (lineA && lineB) {
-    queueSay(a, 450, lineA);
-    queueSay(b, 1850, lineB);
-    if (lineC) queueSay(c, 3400, lineC);
+    queueSay(a, 900, lineA);
+    queueSay(b, 4200, lineB);
+    if (lineC) queueSay(c, 7600, lineC);
   } else {
-    queueSpeak(a, 450);
-    queueSpeak(b, 1750);
-    if (c) queueSpeak(c, 3100);
+    queueSpeak(a, 900);
+    queueSpeak(b, 4000);
+    if (c) queueSpeak(c, 7200);
   }
 }
 
@@ -2023,8 +2047,8 @@ function startTalkRound(n) {
   if (!bots.length) return;
   if (bots.length >= 2 && chance(0.45)) { startExchange(); return; }
   const count = Math.min(bots.length, n || 3);
-  const base = [500, 1500, 2500, 3600];
-  for (let i = 0; i < count; i++) queueSpeak(bots[i], base[i] + rnd(0, 420));
+  const base = [1200, 4200, 7400, 10800];
+  for (let i = 0; i < count; i++) queueSpeak(bots[i], base[i] + rnd(0, 600));
 }
 function startOpening() {
   if (!G) return;
@@ -2074,9 +2098,9 @@ function humanSay(text) {
   if (!first) return;
   const aboutClue = /단서|증거|트릭|밀실|감식|EVIDENCE|#\d/.test(text);
   const kind1 = named.length ? 'defend' : aboutClue ? 'evref' : (chance(0.55) ? 'react' : 'pressure');
-  queueSpeak(first, rnd(750, 1700), kind1);
+  queueSpeak(first, rnd(1300, 2600), kind1);
   const rest = shuffle(bots.filter(b => b.id !== first.id));
-  if (rest[0] && chance(0.88)) queueSpeak(rest[0], rnd(2200, 3900), aboutClue ? 'forensic' : (chance(0.5) ? 'agree' : 'accuse'));
+  if (rest[0] && chance(0.88)) queueSpeak(rest[0], rnd(4200, 6400), aboutClue ? 'forensic' : (chance(0.5) ? 'agree' : 'accuse'));
 }
 
 /* =========================================================
@@ -3635,11 +3659,11 @@ function dealScreen() {
         </div>
         <div class="flip-face front" style="--rc:${role.color}">
           <div class="fc-pat" style="background:repeating-linear-gradient(135deg,${role.color}22 0 2px,transparent 2px 9px)"></div>
-          <div class="fr-k">${esc(p.name)} · SECRET ROLE</div>
+          <div class="fr-k">${esc(p.name)} · 캐릭터: ${esc(p.cast.tag)} · SECRET ROLE</div>
           <div class="fr-ico">${role.icon}</div>
           <div class="fr-n" style="color:${role.color}">${esc(role.name)}</div>
           <div class="fr-l">${esc(role.line)}</div>
-          ${(p.role === 'mafia' && partnerOf(p)) ? `<div class="fr-partner">🤝 공범 — ${esc(partnerOf(p).name)} · ${esc(partnerOf(p).cast.tag)}</div>` : ''}
+          ${(p.role === 'mafia' && partnerOf(p)) ? `<div class="fr-partner">🤝 공범 (마피아) — ${esc(partnerOf(p).name)} (${esc(partnerOf(p).cast.tag)})</div>` : ''}
           <div class="fr-a">${esc(role.ability)}</div>
           <div class="fr-tip">💡 ${esc(role.tip)}</div>
         </div>
@@ -3817,18 +3841,19 @@ function chatHTML() {
   const msgs = G.chat.slice(-40);
   if (!msgs.length) return `<div class="emptychat">아직 아무도 말이 없습니다. 먼저 입을 열어보세요.</div>`;
   return msgs.map(m => {
-    if (m.kind === 'sys') return `<div class="msg sys"><div class="tx">${esc(m.text)}</div></div>`;
-    if (m.kind === 'env') return `<div class="msg env"><div class="tx">${esc(m.text)}</div></div>`;
+    const shown = (typeof m.shownLen === 'number' && m.shownLen < m.text.length) ? m.text.slice(0, m.shownLen) : m.text;
+    if (m.kind === 'sys') return `<div class="msg sys" data-mid="${m.id}"><div class="tx">${esc(shown)}</div></div>`;
+    if (m.kind === 'env') return `<div class="msg env" data-mid="${m.id}"><div class="tx">${esc(shown)}</div></div>`;
     const p = m.pid ? byId(m.pid) : null;
     const me = p && G.humans.includes(p.id);
     const ac = (p && p.cast && p.cast.look && p.cast.look.accent) || '#5c667a';
     const d = m.t ? new Date(m.t) : null;
     const hh = d ? pad2(d.getHours()) + ':' + pad2(d.getMinutes()) : '--:--';
     const tag = 'D' + (m.round || 1) + ' · ' + hh;
-    return `<div class="msg${me ? ' me' : ''}" style="--ac:${esc(ac)}">
+    return `<div class="msg${me ? ' me' : ''}" data-mid="${m.id}" style="--ac:${esc(ac)}">
       ${p ? `<div class="av">${portraitHTML(p)}</div>` : ''}
       <div class="body"><div class="who"><span class="rdot"></span>${esc(m.name)}${m.kind === 'bot' ? '' : ' <i>YOU</i>'}<i class="mtag">${tag}</i></div>
-      <div class="tx">${esc(m.text)}</div></div></div>`;
+      <div class="tx">${esc(shown)}</div></div></div>`;
   }).join('');
 }
 function targetGrid(ids, act, extraCls) {
@@ -4232,7 +4257,7 @@ function peekHTML() {
       <button class="icon-btn close" data-act="closeov">✕</button></div>
     <div class="role-card" style="--rc:${role.color}">
       <div class="wm">${esc(role.name)}</div>
-      <div class="rt"><div class="rk">${esc(me.cast.tag)} · ${esc(me.name)}</div>
+      <div class="rt"><div class="rk">${esc(me.name)} · 캐릭터 직업: ${esc(me.cast.tag)} · 배정 역할: ${esc(role.name)}</div>
         <h2 style="color:#fff">${role.icon} ${esc(role.name)}</h2>
         <div class="rd">${esc(role.ability)}</div>
         <div class="rd" style="margin-top:8px;color:${role.color}">💡 ${esc(role.tip)}</div></div>
@@ -4240,7 +4265,7 @@ function peekHTML() {
     </div>
     <div class="peek-extra">
       <div class="kv"><span>내 알리바이</span><b>${esc(alibiOf(me))}</b></div>
-      ${(me.role === 'mafia' && partnerOf(me)) ? `<div class="kv"><span>공범</span><b>🤝 ${esc(partnerOf(me).name)} · ${esc(partnerOf(me).cast.tag)}</b></div>` : ''}
+      ${(me.role === 'mafia' && partnerOf(me)) ? `<div class="kv"><span>공범 (마피아)</span><b>🤝 ${esc(partnerOf(me).name)} (${esc(partnerOf(me).cast.tag)})</b></div>` : ''}
       <div class="kv"><span>직업 구성</span><b>${G.lineup.map(k => R(k).name).join(' · ')}</b></div>
     </div>
     ${intel.length ? `<div class="panel tight"><div class="h-sec"><span class="n">🔍</span> 조사 기록</div>${intel.map(i => `<div class="ir"><span>${esc(i.name)}</span><b class="${i.verdict === 'mafia' ? 'bad' : 'good'}">${i.verdict === 'mafia' ? '마피아' : '시민'}</b></div>`).join('')}</div>` : ''}
@@ -4409,7 +4434,7 @@ function resumeTimers() {
    BOOT
    ========================================================= */
 (function boot() {
-  UI.setup = { total: 5, humans: 1, tier: 3, mafiaN: 2, names: ['', '', '', '', ''] };
+  UI.setup = { total: 5, humans: 1, tier: 3, mafiaN: 1, names: ['', '', '', '', ''] };
   UI.previewCfg = rollCase();
   UI.preview = composeCase(UI.previewCfg);
   document.addEventListener('visibilitychange', () => {
