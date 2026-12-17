@@ -2575,6 +2575,8 @@ function viewerPid() {
 }
 function searchZone(zid) {
   if (!G || (G.phase !== 'day' && G.phase !== 'opening')) return;
+  const viewer = byId(viewerPid());
+  if (!viewer || !viewer.alive) return;
   const sc = SC();
   const z = (sc.zones || []).filter(x => x.id === zid)[0];
   if (!z) return;
