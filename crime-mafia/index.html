@@ -323,9 +323,12 @@ input{font-family:inherit;font-size:inherit;color:inherit}
 /* ---------- action ---------- */
 .targets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tbtn{
-  padding:12px 10px;border-radius:12px;border:1px solid var(--line);text-align:left;
+  padding:9px 10px;border-radius:12px;border:1px solid var(--line);text-align:left;
   background:rgba(255,255,255,.03);transition:.14s;min-width:0;
+  display:flex;align-items:center;gap:8px;
 }
+.tbtn .tp{width:34px;height:40px;flex:0 0 auto;border-radius:8px;overflow:hidden;border:1px solid var(--line2);background:#0a0d14}
+.tbtn .tmeta{min-width:0;flex:1}
 .tbtn .tn{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tbtn .ts{font-family:var(--mono);font-size:10px;color:var(--dimmer);margin-top:2px}
 .tbtn.on{border-color:var(--mafia);background:rgba(239,68,68,.16);box-shadow:0 0 0 1px rgba(239,68,68,.35) inset}
@@ -460,6 +463,18 @@ input{font-family:inherit;font-size:inherit;color:inherit}
 .hero.night::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;animation:redPulse 4.4s ease-in-out infinite;
   background:radial-gradient(70% 70% at 30% 20%,rgba(239,68,68,.22),transparent 65%)}
 @keyframes redPulse{0%,100%{opacity:.5}50%{opacity:1}}
+/* ---------- illustrated key visual poster ---------- */
+.hero.poster{height:300px;border-color:rgba(255,255,255,.18);background:#05070c}
+.hero.poster.compact{height:186px}
+.hero.poster .hero-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;z-index:0;
+  will-change:transform;animation:coverDrift 32s ease-in-out infinite alternate}
+@keyframes coverDrift{from{transform:scale(1.02) translateX(-.5%)}to{transform:scale(1.075) translateX(.6%)}}
+.hero.poster .hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(4,6,10,.18) 0%,rgba(4,6,10,.08) 32%,rgba(4,6,10,.78) 74%,rgba(4,6,10,.97) 100%),
+    radial-gradient(70% 60% at 14% 18%,rgba(239,68,68,.24),transparent 62%),
+    radial-gradient(70% 60% at 88% 26%,rgba(34,211,238,.2),transparent 62%)}
+.hero.poster .hero-txt{z-index:4}
+.hero.poster .hero-grid{z-index:3;opacity:.18}
 .hero.dawn::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(180deg,rgba(34,211,238,.10),transparent 60%)}
 .hero.win::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;animation:goldBurst 3.6s ease-in-out infinite;
@@ -503,6 +518,10 @@ input{font-family:inherit;font-size:inherit;color:inherit}
 
 /* ============ portrait svg ============ */
 .port{width:100%;height:100%;display:block}
+img.port{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 16%;-webkit-user-drag:none}
+.cav img,.pav img,.ci-port img,.exec-port img,.rvpav img,.susp .spav img,.pcard-port img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 14%}
+.msg .av img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 12%;border-radius:8px}
+.exec-port img{filter:saturate(.92) contrast(1.04)}
 .breath{transform-origin:50px 110px;animation:breath 6.2s ease-in-out infinite}
 @keyframes breath{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.012) translateY(-.4px)}}
 
@@ -2935,6 +2954,17 @@ function eyeGroup(cx, cy, L) {
   </g>`;
 }
 
+/* ---------- portrait (illustrated PNG/WebP assets) ---------- */
+const PORTRAIT_SRC = {};
+CAST.forEach((c, i) => { PORTRAIT_SRC[c.name] = 'assets/p' + (i + 1) + '.webp'; });
+function portraitHTML(p, opts) {
+  const o = opts || {};
+  const nm = (p && p.cast && p.cast.name) || (p && p.name) || '';
+  const src = PORTRAIT_SRC[nm] || 'assets/p1.webp';
+  const cls = 'port' + (o.cls ? ' ' + o.cls : '');
+  return `<img class="${cls}" src="${src}" alt="" loading="lazy" decoding="async" draggable="false" />`;
+}
+
 /* ---------- portrait ---------- */
 function portraitSVG(p, opts) {
   const o = opts || {};
@@ -3375,6 +3405,16 @@ function heroHTML(mode, compact, custom) {
     <div class="hero-txt">${custom || `<div class="hk">${esc(sc.kicker)}</div><h2 class="ht">${esc(sc.title)}</h2>`}</div>
   </div>`;
 }
+function posterHTML(mode, compact, custom) {
+  return `<div class="hero poster ${mode || 'setup'}${compact ? ' compact' : ''}">
+    <img class="hero-cover" src="assets/cover.webp" alt="" fetchpriority="high" decoding="async" draggable="false" />
+    <div class="hero-shade"></div>
+    <div class="hero-beam"></div>
+    <div class="hero-dust">${dustHTML()}</div>
+    <div class="hero-grid"></div>
+    <div class="hero-txt">${custom || ''}</div>
+  </div>`;
+}
 function phaseBand(kind, label, sub) {
   return `<div class="phaseband ${kind}"><div class="pl">${label}</div><div class="ps">${sub || ''}</div></div>`;
 }
@@ -3382,7 +3422,7 @@ function cutinHTML(kind, title, sub, pid) {
   const p = pid ? byId(pid) : null;
   return `<div class="cutin ${kind}">
     <div class="ci-beam"></div>
-    ${p ? `<div class="ci-port">${portraitSVG(p, { k: 'ci', rim: kind === 'heal' ? '#34d399' : kind === 'shield' ? '#f59e0b' : kind === 'pol' ? '#fbbf24' : '#ef4444' })}</div>` : ''}
+    ${p ? `<div class="ci-port">${portraitHTML(p)}</div>` : ''}
     <div class="ci-tx"><div class="ci-k">SPOTLIGHT</div><div class="ci-t">${title}</div><div class="ci-s">${sub || ''}</div></div>
   </div>`;
 }
@@ -3390,7 +3430,7 @@ function playerRow(p, opts) {
   const o = opts || {};
   const alive = p.alive;
   return `<div class="prow${alive ? '' : ' dead'}${o.sel ? ' sel' : ''}" ${o.attr || ''}>
-    <div class="pav">${portraitSVG(p, { k: 'av', frame: false })}</div>
+    <div class="pav">${portraitHTML(p)}</div>
     <div class="pmeta">
       <div class="pn">${esc(p.name)}${p.id === G.humans[0] ? ' <span class="me-tag">나</span>' : ''}</div>
       <div class="pt">${esc(p.cast.tag)} · 알리바이: ${esc(alibiOf(p))}</div>
@@ -3496,7 +3536,7 @@ function renderSetup() {
   const resumeName = resume ? (composeCase(resume.cfg.case).name) : '';
 
   $('#main').innerHTML = `
-  ${heroHTML('setup', false, `<div class="hk">${esc(pv.kicker)}</div>
+  ${posterHTML('setup', false, `<div class="hk">${esc(pv.kicker)}</div>
       <h1 class="ht xl">크라임씬 <em>마피아</em></h1>
       <div class="hsub">제로 아워 · ZERO HOUR — 밀실 추리 × 정체 은닉</div>
       <div class="tape">⛔ CRIME SCENE · DO NOT CROSS ⛔</div>`)}
@@ -3543,7 +3583,7 @@ function renderSetup() {
     <div class="h-sec"><span class="n">03</span> CAST</div>
     <div class="names">${[...Array(st.humans)].map((_, i) => `<div class="one"><span class="lbl">P${i + 1}</span><input class="inp" data-name="${i}" maxlength="8" placeholder="${i === 0 ? '내 이름' : '플레이어' + (i + 1)}" value="${esc(st.names[i] || '')}" /></div>`).join('')}</div>
     <div class="hint">비워두면 기본 이름이 배정됩니다. 인물 그림·프로필·알리바이는 이름에 맞춰 자동으로 붙습니다.</div>
-    <div class="caststrip">${CAST.map(c => `<div class="castc"><div class="cav">${portraitSVG({ id: 'cast' + c.name, cast: c }, { k: c.name })}</div><div class="cn">${esc(c.name)}</div><div class="ct">${esc(c.tag)}</div></div>`).join('')}</div>
+    <div class="caststrip">${CAST.map(c => `<div class="castc"><div class="cav">${portraitHTML({ cast: c })}</div><div class="cn">${esc(c.name)}</div><div class="ct">${esc(c.tag)}</div></div>`).join('')}</div>
   </div>
 
   ${resume ? `<div class="panel resume"><div class="h-sec"><span class="n">!</span> RESUME</div><p class="muted">진행 중인 사건이 있습니다 — DAY ${resume.round} · ${esc(resumeName)}</p><div class="row2 small-gap"><button class="btn pri" data-act="resume">이어하기</button><button class="btn ghost" data-act="discard">기록 삭제</button></div></div>` : ''}
@@ -3623,7 +3663,7 @@ function briefScreen() {
     ['밀실 트릭', sc.trick],
     ['추정 동기', sc.motive]
   ];
-  return `${heroHTML('dawn', true, `<div class="hk">${esc(sc.kicker)}</div>
+  return `${posterHTML('dawn', true, `<div class="hk">${esc(sc.kicker)}</div>
       <h2 class="ht">CASE FILE — ${esc(sc.code)}</h2>
       <div class="hsub">${esc(sc.victim.name)} · ${esc(sc.victim.role)}</div>`)}
   <div class="dossier">
@@ -3672,7 +3712,7 @@ function openingScreen() {
   <div class="panel">
     <div class="h-sec"><span class="n">04</span> 이 자리에 있는 사람들 <span class="hx">${alive.length}명</span></div>
     <div class="suspgrid">${alive.map(p => `<div class="susp${isSilent(p) ? ' pinned' : ''}">
-      <div class="spav">${portraitSVG(p, { k: 'rp', frame: false })}</div>
+      <div class="spav">${portraitHTML(p)}</div>
       <div class="spn">${esc(p.name)}</div>
       <div class="sps">${esc(p.cast.tag)}</div>
       ${isSilent(p) ? '<span class="pinbadge">🔇</span>' : ''}
@@ -3739,7 +3779,7 @@ function suspectBoard() {
       const pins = store[p.id] || [];
       return `<button class="susp${pins.length ? ' pinned' : ''}${sel ? ' armed' : ''}" data-act="pinsus" data-pid="${p.id}">
         ${pins.length ? `<span class="pinbadge">📌 ${pins.length}</span>` : ''}
-        <div class="spav">${portraitSVG(p, { k: 'sp', frame: false })}</div>
+        <div class="spav">${portraitHTML(p)}</div>
         <div class="spn">${esc(p.name)}</div>
         <div class="sps">${p.seat}번${pins.length ? ' · ' + pins.map(id => 'E' + pad2(clueNoById(id))).join(' ') : ''}</div>
       </button>`;
@@ -3785,7 +3825,7 @@ function chatHTML() {
     const hh = d ? pad2(d.getHours()) + ':' + pad2(d.getMinutes()) : '--:--';
     const tag = 'D' + (m.round || 1) + ' · ' + hh;
     return `<div class="msg${me ? ' me' : ''}" style="--ac:${esc(ac)}">
-      ${p ? `<div class="av">${portraitSVG(p, { k: 'msg', frame: false })}</div>` : ''}
+      ${p ? `<div class="av">${portraitHTML(p)}</div>` : ''}
       <div class="body"><div class="who"><span class="rdot"></span>${esc(m.name)}${m.kind === 'bot' ? '' : ' <i>YOU</i>'}<i class="mtag">${tag}</i></div>
       <div class="tx">${esc(m.text)}</div></div></div>`;
   }).join('');
@@ -3794,7 +3834,8 @@ function targetGrid(ids, act, extraCls) {
   return `<div class="targets">${ids.map(id => {
     const p = byId(id);
     return `<button class="tbtn ${UI.pick === id ? 'on ' + (extraCls || '') : ''}" data-act="${act}" data-pid="${id}" ${p.alive ? '' : 'disabled'}>
-      <div class="tn">${esc(p.name)}</div><div class="ts">${p.seat}번 · ${esc(p.cast.tag)}</div></button>`;
+      <div class="tp">${portraitHTML(p)}</div>
+      <div class="tmeta"><div class="tn">${esc(p.name)}</div><div class="ts">${p.seat}번 · ${esc(p.cast.tag)}</div></div></button>`;
   }).join('')}</div>`;
 }
 function dayScreen() {
@@ -3970,7 +4011,7 @@ function executeScreen() {
   <div class="panel">
     <div class="h-sec"><span class="n">!</span> 집행 결과</div>
     <div class="exec-card">
-      <div class="exec-port" style="--rc:${role.color}">${portraitSVG(p, { k: 'ex' })}<div class="exec-stamp">EXECUTED</div></div>
+      <div class="exec-port" style="--rc:${role.color}">${portraitHTML(p)}<div class="exec-stamp">EXECUTED</div></div>
       <div class="exec-meta"><div class="em-n">${esc(p.name)}</div>
         <div class="em-r" style="color:${role.color}">${role.icon} ${esc(role.name)}</div>
         <div class="em-t">${esc(p.cast.tag)} · ${p.isBot ? '🤖' : '👤'}</div></div>
@@ -4088,7 +4129,7 @@ function endScreen() {
   <div class="panel">
     <div class="h-sec"><span class="n">!</span> 범인 공개 <span class="hx">${mafs.length}명</span></div>
     <div class="stack">${mafs.map(m => `<div class="exec-card">
-      <div class="exec-port" style="--rc:${R('mafia').color}">${portraitSVG(m, { k: 'maf' + m.id, rim: '#ef4444' })}</div>
+      <div class="exec-port" style="--rc:${R('mafia').color}">${portraitHTML(m)}</div>
       <div class="exec-meta"><div class="em-r" style="color:#ef4444">🔪 마피아</div><div class="em-n">${esc(m.name)}</div>
         <div class="em-t">${m.isBot ? '🤖 AI' : '👤 사람'} · ${esc(m.cast.tag)} · ${m.death ? '사망' : '생존'}</div></div>
     </div>`).join('')}</div>
@@ -4099,7 +4140,7 @@ function endScreen() {
     <div class="reveal">${G.players.map(p => {
       const r = R(p.role);
       return `<div class="rv ${p.alive ? '' : 'dead'}">
-        <div class="rvpav">${portraitSVG(p, { k: 'rv', frame: false })}</div>
+        <div class="rvpav">${portraitHTML(p)}</div>
         <div class="rvmeta">
           <div class="rvn">${esc(p.name)} <span class="who2">${p.isBot ? '🤖 AI' : '👤 사람'}</span></div>
           <div class="rvt">${p.death ? (p.death.type === 'night' ? 'NIGHT ' + p.death.round + ' 사망' : 'DAY ' + p.death.round + ' 처형') : '생존'} · ${esc(p.cast.tag)}</div>
