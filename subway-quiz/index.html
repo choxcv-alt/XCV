@@ -361,56 +361,147 @@
       overflow: hidden;
     }
 
-    /* ── 열차 창밖 여행 뷰 ── */
+    /* ── 지하철 객실 안에서 바라보는 창밖 여행 뷰 ── */
     .view-window {
       position: relative;
-      height: 126px;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 16px 34px rgba(11, 74, 120, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
-      background: #bfe6ff;
+      width: 100%;
+      height: 0;
+      padding-bottom: 51.28%;
+      flex-shrink: 0;
       isolation: isolate;
+      transform-origin: 50% 68%;
+      animation: carSway 9.5s ease-in-out infinite;
+      will-change: transform;
     }
 
-    .view-window img {
+    /* 창문 유리 안쪽(투명 홀)에 깔리는 풍경 */
+    .vw-hole {
+      position: absolute;
+      left: 6.53%;
+      top: 35.81%;
+      width: 86.05%;
+      height: 44.70%;
+      overflow: hidden;
+      background: #8fc5ee;
+      z-index: 1;
+    }
+
+    .vw-hole img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 56%;
       display: block;
-      transform: scale(1.02);
-      animation: viewDrift 26s ease-in-out infinite alternate;
+      transform: scale(1.05);
+      animation: viewDrift 30s ease-in-out infinite alternate;
+      transition: opacity 0.4s ease;
     }
 
     @keyframes viewDrift {
-      0% { transform: scale(1.02) translateX(0); }
-      100% { transform: scale(1.08) translateX(-2.2%); }
+      0% { transform: scale(1.05) translateX(0); }
+      100% { transform: scale(1.12) translateX(-2.6%); }
     }
 
-    .view-glass {
+    /* 유리 반사·김서림 */
+    .vw-glass {
       position: absolute;
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(120deg, rgba(255, 255, 255, 0.28) 0%, transparent 22%, transparent 76%, rgba(255, 255, 255, 0.22) 100%),
-        radial-gradient(120% 90% at 50% -20%, rgba(255, 255, 255, 0.35), transparent 60%);
+        linear-gradient(114deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 24%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, 0.16) 100%),
+        radial-gradient(130% 100% at 50% -30%, rgba(255, 255, 255, 0.3), transparent 64%);
       mix-blend-mode: screen;
+      z-index: 2;
     }
 
-    .view-window::after {
+    .vw-hole::after {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      border-radius: 20px;
-      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.55), inset 0 0 26px rgba(10, 60, 100, 0.22);
+      z-index: 3;
+      box-shadow: inset 0 0 14px rgba(8, 46, 76, 0.42), inset 0 2px 3px rgba(255, 255, 255, 0.5);
+    }
+
+    /* 객실 내부 아트(창문만 투명하게 뚫린 RGBA 프레임) */
+    .vw-frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    @keyframes carSway {
+      0% { transform: translate3d(0, 0, 0) rotate(-0.1deg) scale(1.004); }
+      50% { transform: translate3d(0, -1.1px, 0) rotate(0.12deg) scale(1.004); }
+      100% { transform: translate3d(0, 0, 0) rotate(-0.1deg) scale(1.004); }
+    }
+
+    /* 객실 벽·시트가 이어지는 본문 영역 */
+    .car-cabin {
+      position: relative;
+      margin-top: -4px;
+      padding: 12px 9px 50px;
+      border-radius: 0 0 26px 26px;
+      background-color: #f0e7d8;
+      background-image: url("assets/train-wall.jpg");
+      background-size: 100% 100%;
+      background-position: center top;
+      background-blend-mode: multiply;
+      box-shadow:
+        inset 0 20px 26px -18px rgba(60, 36, 10, 0.5),
+        inset 0 -16px 24px -18px rgba(60, 36, 10, 0.42),
+        0 18px 34px rgba(11, 58, 94, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 0;
+    }
+
+    /* 바닥 쪽 시트 등받이 띠 */
+    .car-cabin::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 40px;
+      border-radius: 0 0 26px 26px;
+      background-image: url("assets/train-seat.jpg");
+      background-repeat: repeat-x;
+      background-size: auto 100%;
+      background-position: center bottom;
+      box-shadow: inset 0 12px 16px -10px rgba(20, 30, 60, 0.55);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.95;
+    }
+
+    .car-cabin > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .car-cabin {
+        background-color: #6d6156;
+        box-shadow:
+          inset 0 22px 28px -18px rgba(0, 0, 0, 0.7),
+          inset 0 -16px 24px -18px rgba(0, 0, 0, 0.6),
+          0 18px 34px rgba(0, 0, 0, 0.45);
+      }
     }
 
     .view-caption {
       position: absolute;
-      left: 12px;
-      bottom: 10px;
-      right: 12px;
+      left: 10px;
+      bottom: 6px;
+      right: 10px;
+      z-index: 5;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1118,15 +1209,20 @@
       <div id="rankList" style="display:flex; flex-direction:column; gap:6px; font-size:13px;">불러오는 중...</div>
     </section>
 
-    <main id="playArea" style="display:flex; flex-direction:column; gap:12px; flex:1;">
+    <main id="playArea" style="display:flex; flex-direction:column; flex:1;">
       <section class="view-window" id="viewWindow">
-        <img id="viewImg" src="assets/kr-han-river.jpg" alt="열차 창밖 풍경" />
-        <div class="view-glass"></div>
-        <div class="view-caption">
-          <span id="viewCaption">한강 · 남산</span>
-          <span class="vc-move">🚆 창밖 풍경</span>
+        <div class="vw-hole" id="vwHole">
+          <img id="viewImg" src="assets/kr-han-river.jpg" alt="열차 창밖 풍경" />
+          <div class="vw-glass"></div>
+          <div class="view-caption">
+            <span id="viewCaption">한강 · 남산</span>
+            <span class="vc-move" id="viewCityTag">🚆 창밖 풍경</span>
+          </div>
         </div>
+        <img class="vw-frame" src="assets/train-interior.webp" alt="지하철 객실 내부" />
       </section>
+
+      <div class="car-cabin" id="carCabin">
 
       <div class="route-tracker" id="routeTracker">
         <div class="rt-rail"><div class="rt-fill" id="rtFill"></div></div>
@@ -1171,6 +1267,7 @@
       <div class="actions">
         <button class="btn-secondary" id="clearBtn">초기화</button>
         <button class="btn-primary" id="submitBtn" disabled>정답 확인</button>
+      </div>
       </div>
     </main>
 
@@ -2771,31 +2868,161 @@
     }
 
     /* ── 창밖 풍경·노선 트래커 ── */
+    /* ── 도시·지역별 창밖 풍경 풀 (매 문제 랜덤) ── */
+    const CITY_VIEWS = {
+      /* 🇰🇷 한국 */
+      seoul: [
+        { img: "assets/kr-han-river.jpg", caption: "한강 · 남산" },
+        { img: "assets/kr-gyeongbokgung.jpg", caption: "경복궁 · 광화문" },
+        { img: "assets/kr-lotte-tower.jpg", caption: "잠실 · 롯데월드타워" }
+      ],
+      busan: [
+        { img: "assets/kr-busan.jpg", caption: "광안대교 · 해운대" },
+        { img: "assets/kr-busan-gamcheon.jpg", caption: "감천문화마을" }
+      ],
+      daegu: [
+        { img: "assets/kr-daegu.jpg", caption: "83타워 · 신천" },
+        { img: "assets/kr-daegu-monorail.jpg", caption: "수성못 · 모노레일" }
+      ],
+      daejeon: [
+        { img: "assets/kr-daejeon.jpg", caption: "엑스포 · 한빛탑" }
+      ],
+      /* 🇯🇵 일본 */
+      tokyo: [
+        { img: "assets/jp-fuji.jpg", caption: "도쿄 · 후지산" },
+        { img: "assets/jp-tokyo-shibuya.jpg", caption: "시부야 · 스크램블" }
+      ],
+      osaka: [
+        { img: "assets/jp-osaka.jpg", caption: "오사카성 · 모트" }
+      ],
+      kyoto: [
+        { img: "assets/jp-kyoto.jpg", caption: "청수사 · 교토" }
+      ],
+      nagoya: [
+        { img: "assets/jp-nagoya.jpg", caption: "나고야성" }
+      ],
+      fukuoka: [
+        { img: "assets/jp-fukuoka.jpg", caption: "모모치 · 후쿠오카타워" }
+      ],
+      sapporo: [
+        { img: "assets/jp-sapporo.jpg", caption: "오도리 · 삿포로" }
+      ],
+      /* 🇺🇸 미국 */
+      nyc: [
+        { img: "assets/us-manhattan.jpg", caption: "맨해튼 · 브루클린" }
+      ],
+      chicago: [
+        { img: "assets/us-chicago.jpg", caption: "시카고 · 미시간호" }
+      ],
+      sf: [
+        { img: "assets/us-2.jpg", caption: "금문교 · 샌프란시스코" }
+      ],
+      washingtondc: [
+        { img: "assets/us-washingtondc.jpg", caption: "워싱턴 · 국회의사당" }
+      ],
+      boston: [
+        { img: "assets/us-boston.jpg", caption: "보스턴 · 찰스강" }
+      ],
+      la: [
+        { img: "assets/us-la.jpg", caption: "LA · 다운타운" }
+      ],
+      /* 🇬🇧 영국 */
+      london: [
+        { img: "assets/uk-london.jpg", caption: "템스강 · 빅벤" }
+      ],
+      /* 🇩🇪 독일 */
+      berlin: [
+        { img: "assets/de-berlin.jpg", caption: "브란덴부르크문" }
+      ],
+      munich: [
+        { img: "assets/de-munich.jpg", caption: "마리엔플라츠" }
+      ]
+    };
+
+    /* 도시 풀이 없는 팩은 같은 나라 풍경을 섞어 쓴다 */
     const NATION_VIEWS = {
-      kr: { img: "assets/kr-han-river.jpg", caption: "한강 · 남산" },
-      jp: { img: "assets/jp-fuji.jpg", caption: "도쿄 · 후지산" },
-      us: { img: "assets/us-manhattan.jpg", caption: "맨해튼 · 골든게이트" },
-      uk: { img: "assets/uk-london.jpg", caption: "템스강 · 빅벤" },
-      de: { img: "assets/de-berlin.jpg", caption: "베를린 · 브란덴부르크문" }
+      kr: ["seoul", "busan", "daegu", "daejeon"].reduce((a, c) => a.concat(CITY_VIEWS[c]), []),
+      jp: ["tokyo", "osaka", "kyoto", "nagoya", "fukuoka", "sapporo"].reduce((a, c) => a.concat(CITY_VIEWS[c]), []),
+      us: ["nyc", "chicago", "washingtondc", "boston", "sf", "la"].reduce((a, c) => a.concat(CITY_VIEWS[c]), []),
+      uk: [{ img: "assets/uk-london.jpg", caption: "템스강 · 빅벤" }, { img: "assets/uk-2.jpg", caption: "에든버러성" }],
+      de: [
+        { img: "assets/de-berlin.jpg", caption: "브란덴부르크문" },
+        { img: "assets/de-munich.jpg", caption: "마리엔플라츠" },
+        { img: "assets/de-2.jpg", caption: "노이슈반슈타인성" }
+      ]
     };
     const RT_STOPS = 8;
 
-    function updateViewWindow() {
+    let lastViewSrc = "";
+    const viewPreload = {};
+
+    function viewPoolFor(key) {
+      if (CITY_VIEWS[key]) return CITY_VIEWS[key];
+      const nat = nationOfCity(key) || "kr";
+      return NATION_VIEWS[nat] || NATION_VIEWS.kr;
+    }
+
+    /* 방금 본 풍경은 건너뛰고 풀에서 랜덤 선택 */
+    function pickView(pool) {
+      if (!pool || !pool.length) return { img: "assets/kr-han-river.jpg", caption: "한강 · 남산" };
+      const usable = pool.length > 1 ? pool.filter((v) => v.img !== lastViewSrc) : pool;
+      const chose = usable[Math.floor(Math.random() * usable.length)] || pool[0];
+      lastViewSrc = chose.img;
+      return chose;
+    }
+
+    function preloadPool(pool) {
+      (pool || []).forEach((v) => {
+        if (viewPreload[v.img]) return;
+        viewPreload[v.img] = true;
+        const im = new Image();
+        im.src = v.img;
+      });
+    }
+
+    function paintView(active, v) {
       const img = document.getElementById("viewImg");
       const cap = document.getElementById("viewCaption");
+      const tag = document.getElementById("viewCityTag");
       if (!img) return;
-      const active = META_PACKS[city] ? (current && current._city ? current._city : "seoul") : city;
-      const nat = active === "world" ? "kr" : nationOfCity(active);
-      const v = NATION_VIEWS[nat] || NATION_VIEWS.kr;
       const cur = img.getAttribute("src") || "";
       if (cur.indexOf(v.img) === -1) {
-        img.style.opacity = "0.35";
+        img.style.opacity = "0";
         img.src = v.img;
         const show = () => { img.style.opacity = "1"; };
-        if (img.complete) setTimeout(show, 40);
+        if (img.complete && img.naturalWidth) requestAnimationFrame(() => setTimeout(show, 30));
         else img.addEventListener("load", show, { once: true });
+      } else {
+        img.style.opacity = "1";
       }
       if (cap) cap.textContent = v.caption;
+      if (tag) {
+        const lab = NATIONS.find((n) => n.id === nationOfCity(active));
+        tag.textContent = `${lab ? lab.flag : "🚆"} ${v.caption.split(" · ")[0]} 창밖`;
+      }
+    }
+
+    function activeViewKey() {
+      return META_PACKS[city] ? (current && current._city ? current._city : "seoul") : city;
+    }
+
+    /* 팩을 고를 때: 현재 풍경이 이 지역 풀이 아니면 새로 고른다 */
+    function updateViewWindow() {
+      const act = activeViewKey();
+      const pool = viewPoolFor(act);
+      const img = document.getElementById("viewImg");
+      const cur = img ? img.getAttribute("src") || "" : "";
+      const kept = pool.find((v) => cur.indexOf(v.img) !== -1);
+      paintView(act, kept || pickView(pool));
+      preloadPool(pool);
+    }
+
+    /* 문제가 바뀔 때마다 다른 풍경으로 */
+    function rollViewWindow() {
+      const act = activeViewKey();
+      const pool = viewPoolFor(act);
+      preloadPool(pool);
+      paintView(act, pickView(pool));
     }
 
     function renderTrackerStops() {
@@ -3029,7 +3256,7 @@
       document.getElementById("selectedPreview").innerHTML = "";
       document.getElementById("feedbackBox").className = "feedback";
       document.getElementById("voiceStatus").textContent = "";
-      updateViewWindow();
+      rollViewWindow();
       updateTracker();
 
       document.querySelectorAll(".line-btn").forEach((b) => {
@@ -3266,7 +3493,6 @@
       if (!META_CITIES.includes(city)) renderGrid();
       applyPackTheme();
       renderPackNote();
-      updateViewWindow();
       updateTracker();
       if (mode === "time") startTimer();
     }
