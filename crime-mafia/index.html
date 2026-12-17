@@ -803,6 +803,49 @@ textarea.inp{resize:none;margin-top:10px;line-height:1.5}
   transition:transform .14s,border-color .14s,background .14s}
 .gbtn:active{transform:scale(.95)}
 
+/* ============ active investigation / interrogation ============ */
+.zonegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.zone{display:flex;flex-direction:column;gap:1px;padding:9px 8px;border-radius:11px;min-width:0;text-align:left;
+  border:1px solid var(--line);background:linear-gradient(180deg,rgba(245,158,11,.09),rgba(255,255,255,.02));
+  transition:transform .15s,border-color .15s,background .15s}
+.zone:active{transform:scale(.955)}
+@media(hover:hover){.zone:not(:disabled):hover{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.12)}}
+.zone .zi{font-size:16px;line-height:1.1}
+.zone .zn{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zone .zs{font-family:var(--mono);font-size:8.5px;letter-spacing:.05em;color:var(--clue);margin-top:1px}
+.zone:disabled{opacity:.45;filter:grayscale(.35)}
+.zone.done{border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.07)}
+.zone.done .zs{color:var(--ok)}
+.invlog{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+.invrow{display:flex;gap:8px;padding:7px 9px;border-radius:9px;background:rgba(245,158,11,.07);border-left:2px solid var(--clue)}
+.invrow.found{background:rgba(52,211,153,.07);border-left-color:var(--ok)}
+.invrow .ik{font-size:13px;flex-shrink:0;line-height:1.3}
+.invrow .it{font-size:12px;line-height:1.45;color:#e6ddc9;min-width:0}
+.invrow .iz{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--dimmer);margin-bottom:1px}
+.invrow.found .it{color:#d6f5e6}
+.susp.iq .sps{color:var(--clue)}
+.susp.iq{border-color:rgba(245,158,11,.18)}
+.susp.iq:active{transform:scale(.94)}
+.iqlog{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+.iqrow{display:flex;gap:7px;font-size:11.5px;line-height:1.45;color:#d4dbe6;padding:6px 8px;border-radius:8px;
+  background:rgba(34,211,238,.06);border-left:2px solid rgba(34,211,238,.45)}
+.iqrow b{color:#a5f3fc;font-weight:800;flex-shrink:0}
+.msg.inv{justify-content:center;padding:2px 0}
+.msg.inv .tx{background:rgba(245,158,11,.1);color:#f0dcb2;font-size:12px;line-height:1.5;text-align:center;
+  border:1px dashed rgba(245,158,11,.32);border-left:1px dashed rgba(245,158,11,.32);border-radius:9px;padding:6px 11px;box-shadow:none;max-width:96%}
+.casetl{display:flex;flex-direction:column;margin:11px 0 4px;padding-left:11px;border-left:1px dashed rgba(245,158,11,.3)}
+.casetl .tl{position:relative;display:flex;gap:9px;padding:5px 0;font-size:12px;line-height:1.5;color:#d9d0bd}
+.casetl .tl::before{content:"";position:absolute;left:-15px;top:11px;width:6px;height:6px;border-radius:50%;
+  background:var(--clue);box-shadow:0 0 8px rgba(245,158,11,.7)}
+.casetl .tl b{font-family:var(--mono);font-size:10.5px;color:var(--clue);flex-shrink:0;padding-top:1px}
+.ties{display:flex;flex-direction:column;gap:5px}
+.tie{display:flex;gap:7px;font-size:12px;line-height:1.45;color:#cfd6e2;padding:6px 8px;border-radius:8px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line)}
+.tie .tt{font-family:var(--mono);font-size:9px;color:var(--clue);flex-shrink:0;padding-top:2px;opacity:.9}
+.vicbox{margin-top:12px;padding:9px 11px;border-radius:10px;font-size:12px;line-height:1.5;color:#e2d8c5;
+  background:rgba(255,255,255,.04);border:1px dashed rgba(245,158,11,.3)}
+.vicbox b{color:#fff}
+
 /* ============ phase transition banner ============ */
 #phasefx{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;pointer-events:none}
 #phasefx.on{display:flex;pointer-events:auto;background:#04060b;animation:pfxBg 1.2s ease both}
@@ -967,7 +1010,56 @@ const LOCATIONS = [
   {
     id: 'villa', name: '폭설 고립 산장 별장', bg: 'station', zone: '서재', seat: '소파',
     kicker: 'CASE 00:12 — THE SNOWBOUND MANOR', victimRole: '별장 주인',
-    brief: ['폭설로 산길이 끊겨 고립된 산장 별장. 자정이 지나자 서재 안에서 별장 주인이 숨진 채 발견됐다.'],
+    victimDesc: '산길 일대를 사들인 건설사 회장. 인허가 서류 한 장으로 사람 목숨값을 쥐고 있다는 소문이 있었다.',
+    story: [
+      '폭설이 산길을 삼킨 밤이었다. 해발 800미터, 마지막 차량이 도착한 것은 22시 40분. 별장 주인이 연말 송년 모임이라며 사람들을 불러 모았고, 벽난로 앞에는 아직 마개를 따지 않은 와인병이 세 병 놓여 있었다. 전화는 23시부터 먹통이었고, 라디오는 폭설 특보만 반복했다.',
+      '주인은 이번 겨울, 이 산의 개발 인허가를 손에 쥐고 있었다. 땅을 넘기려는 사람, 땅을 지키려는 사람, 그 서류 한 장에 회사가 걸린 사람 — 이 별장에 모인 얼굴들은 하나같이 그 서류를 의식하고 있었다. 서재 책상에는 수신인을 적지 않은 봉투가 하나 놓여 있었고, 금고는 반쯤 열린 채였다.',
+      '자정을 15분 남기고 집 전체가 세 번 깜빡이더니 꺼졌다. 발전기는 3분 만에 돌아왔지만, 그 3분 동안 서재 문은 안쪽에서 잠겼다. 열쇠는 주인의 조끼 주머니에, 창문은 성에로 안이 보이지 않게 얼어붙어 있었다. 눈 쌓인 마당에는 발자국이 하나도 없었다.',
+      '문을 부수고 들어간 것은 00시 12분. 주인은 벽난로 앞 의자에 앉은 채였다. 발밑에는 구겨진 종이 한 장 — “미안하다”는 말이 주인 필체가 아닌 글씨로 적혀 있었다. 손가락 사이에는 깨진 와인잔 조각이, 바닥에는 마른 물자국이 남아 있었다. 벽난로의 재는 아직 미지근했다.'
+    ],
+    timeline: [
+      ['22:40', '차량 세 대가 차례로 도착. 눈이 내리기 시작한다.'],
+      ['23:05', '저녁 식사. 주인이 인허가 이야기를 꺼내자 자리가 조용해진다.'],
+      ['23:45', '3분 정전. 발전기가 돌아왔을 때 서재 문이 안쪽에서 잠겨 있다.'],
+      ['00:00', '자정. 복도 비상 전화기가 끊긴다.'],
+      ['00:12', '서재 문이 부서져 열리고, 주인이 숨진 채 발견된다.']
+    ],
+    zones: [
+      { id: 'desk', name: '서재 책상', icon: '🕯️',
+        look: '서류 더미가 흐트러져 있고, 수신인을 적지 않은 봉투가 바닥에 떨어져 있다.',
+        finds: [
+          '책상 서랍 안쪽에서 같은 이름이 열 번 넘게 적힌 메모가 나왔다. 필압이 갈수록 세진다.',
+          '잉크가 번진 봉투 — 봉인은 사건이 끝난 뒤에 뜯긴 흔적이다.',
+          '카펫에 구두 굽이 눌린 자국이 두 쌍. 한 쌍은 피해자의 것이다.'
+        ] },
+      { id: 'fire', name: '벽난로', icon: '🔥',
+        look: '재가 반쯤 식어 있고, 철망에 탄 종이 조각이 걸려 있다.',
+        finds: [
+          '타다 만 종이에 “인허가 취소”라는 글자가 남아 있다. 누군가 급히 태웠다.',
+          '재 더미에서 녹다 만 얼음 조각. 무언가를 얼려 들고 온 사람이 있다.',
+          '장작 아래에서 피해자의 안경이 나왔다. 깨지지 않았다 — 스스로 벗어둔 것이다.'
+        ] },
+      { id: 'hall', name: '복도 창가', icon: '❄️',
+        look: '성에가 두껍게 껴 있어 밖이 보이지 않는다. 비상 전화기 선이 바닥에 늘어져 있다.',
+        finds: [
+          '창틀 홈에 테이프를 붙였다 뜯은 자국. 무언가를 고정했던 흔적이다.',
+          '끊긴 전화선 단면이 지나치게 깔끔하다. 칼로 자른 것이다.',
+          '러그가 한쪽으로 밀려 있다. 누군가 문 앞에서 버티고 섰던 자리다.'
+        ] }
+    ],
+    ties: [
+      '「{name}」 · {tag} — 피해자에게 3억을 빌렸다는 차용증이 금고에서 나왔다.',
+      '{tag} 「{name}」 — 10년 전 이 산에서 난 사고의 유일한 목격자다.',
+      '「{name}」 · {tag} — 인허가가 취소되면 회사가 끝난다고 말해 왔다.',
+      '{tag} 「{name}」 — 피해자의 금고 비밀번호를 알고 있었다는 증언이 있다.',
+      '「{name}」 · {tag} — 이번 모임 초대를 세 번 거절하다 마지막에야 응했다.',
+      '{tag} 「{name}」 — 피해자가 남긴 봉투의 수신인과 같은 이름의 사람이다.'
+    ],
+    leads: [
+      '{name} 씨의 장갑 한 짝이 벽난로 뒤에서 나왔다. 반대쪽은 없다.',
+      '{name} 씨의 구두 밑창에서 이 서재 카펫에만 쓰인 양모 섬유가 검출됐다.',
+      '피해자의 주머니에서 {name} 씨 앞으로 쓴 편지가 나왔다. “마지막으로 한 번만”이라는 문장에서 끊겨 있다.'
+    ],
     flavor: [
       '눈 쌓인 창밖에는 발자국이 하나도 없다. 범인은 이 별장 안에 있다.',
       '벽난로 불은 꺼졌는데 잿더미만 아직 따뜻하다.',
@@ -978,8 +1070,57 @@ const LOCATIONS = [
   },
   {
     id: 'cruise', name: '자정의 호화 크루즈', bg: 'train', zone: 'VIP 라운지', seat: '테이블',
-    kicker: 'CASE 01:40 — MIDNIGHT CRUISE', victimRole: '선박 수석 항해사',
-    brief: ['공해상을 항해하던 호화 유람선이 갑자기 정전됐다. 불이 돌아왔을 때 VIP 라운지 문은 안쪽에서 잠긴 채였다.'],
+    kicker: 'CASE 01:40 — MIDNIGHT CRUISE', victimRole: '수석 항해사',
+    victimDesc: '이 배의 항로와 화물 목록을 전부 아는 사람. 승무원들 사이에서 “선장보다 무서운 사람”이라 불렸다.',
+    story: [
+      '출항 사흘째 새벽. 배는 폭풍의 가장자리를 비껴 항해 중이었고, 만찬장에는 아직 샴페인이 남아 있었다. 위성 통신이 23시 50분부터 끊겼고, 선내 방송은 “잠시 후 안내”라는 말만 세 번 반복했다.',
+      '수석 항해사는 이번 항해의 화물 목록과 승객 명단을 동시에 들고 있는 유일한 사람이었다. 목록에는 이 배에 실려서는 안 될 상자 세 개가 적혀 있었다. 선내 금고 열람 기록은 00시 직전에 지워졌고, 그 사실을 아는 사람은 세 명뿐이었다.',
+      '01시 12분, 배 전체가 4분간 암전됐다. 불이 돌아왔을 때 VIP 라운지 문은 안쪽에서 잠겨 있었고, 갑판으로 통하는 해치는 폭풍 때문에 밖에서 걸어 잠근 상태였다. 조타실은 “그 시간 아무도 들어오지 않았다”고 기록했다.',
+      '01시 40분, 라운지 문이 열렸다. 항해사는 테이블에 기대인 채였고, 바닥에는 깨진 샴페인 잔이 흩어져 있었다. 벽의 구명조끼 하나가 사라졌고, 스피커에서는 하얀 잡음만 흘러나왔다. 창밖은 끝없는 검은 바다였다.'
+    ],
+    timeline: [
+      ['22:50', '출항 사흘째 만찬 시작. 선내 방송이 폭풍 특보를 알린다.'],
+      ['23:50', '위성 통신 두절. 승객들의 휴대폰이 모두 먹통이 된다.'],
+      ['00:05', '선내 금고 열람 기록이 삭제된다.'],
+      ['01:12', '4분간 전면 정전. 비상등만 남는다.'],
+      ['01:40', 'VIP 라운지 문이 열리고 항해사가 숨진 채 발견된다.']
+    ],
+    zones: [
+      { id: 'bar', name: '라운지 바', icon: '🥂',
+        look: '바 카운터에 잔이 세 개. 하나만 립스틱 자국이 지워져 있다.',
+        finds: [
+          '얼음통이 비어 있다. 이 시간에 얼음을 꺼낸 사람은 한 명뿐이다.',
+          '칵테일 냅킨에 눌러쓴 숫자 — 선실 번호다. 지우다 만 자국이 남았다.',
+          '바 아래 쓰레기통에서 깨진 잔 조각이 나왔다. 라운지 바닥과 같은 각도로 깨졌다.'
+        ] },
+      { id: 'hatch', name: '갑판 해치', icon: '⚓',
+        look: '해치는 밖에서 잠겨 있다. 손잡이에 물이 묻어 있다.',
+        finds: [
+          '손잡이에서 소금기가 아닌 기름때가 묻어 있다. 기관실 사람이 만졌다는 뜻이다.',
+          '계단에 젖은 발자국이 위로 향해 있다. 내려온 자국은 없다.',
+          '비상 열쇠함이 비어 있다. 열쇠는 라운지 어딘가에 있다.'
+        ] },
+      { id: 'lounge', name: 'VIP 소파', icon: '🛋️',
+        look: '소파는 한쪽만 꺼져 있다. 테이블 다리에 실이 걸려 있다.',
+        finds: [
+          '소파 밑에서 구명조끼 끈이 잘린 채 나왔다. 누군가 조끼를 뜯어냈다.',
+          '테이블 다리에 걸린 실은 승무원 제복 안감과 같은 재질이다.',
+          '벽 스피커 선이 반쯤 뽑혀 있다. 방송을 끊으려 한 흔적이다.'
+        ] }
+    ],
+    ties: [
+      '「{name}」 · {tag} — 화물 목록에 오른 상자 세 개의 발송인과 같은 이름이다.',
+      '{tag} 「{name}」 — 승객 명단에 없는 이름으로 승선했다는 기록이 있다.',
+      '「{name}」 · {tag} — 피해자에게 이번 항해 후 하선하라는 통보를 받았다.',
+      '{tag} 「{name}」 — 선내 금고 열람 권한을 신청했다가 거절당했다.',
+      '「{name}」 · {tag} — 피해자와 00시 직전에 언성을 높였다는 증언이 있다.',
+      '{tag} 「{name}」 — 피해자의 구명조끼를 빌려달라고 했다는 목격담이 있다.'
+    ],
+    leads: [
+      '{name} 씨의 손목시계 유리에 소금기가 앉아 있다. 갑판에 나갔던 사람만 남는 자국이다.',
+      '{name} 씨의 선실 쓰레기통에서 잘린 구명조끼 끈이 나왔다.',
+      '피해자의 호출기 기록에 사건 4분 전 {name} 씨의 선실 번호가 남아 있다.'
+    ],
     flavor: [
       '갑판으로 나가는 해치는 폭풍우 때문에 밖에서 잠겨 있었다.',
       '라운지 바닥에 깨진 샴페인 잔 조각이 흩어져 있다.',
@@ -991,7 +1132,56 @@ const LOCATIONS = [
   {
     id: 'penthouse', name: '42층 밀실 펜트하우스', bg: 'corridor', zone: '거실', seat: '소파',
     kicker: 'CASE 02:14 — LOCKED PENTHOUSE', victimRole: 'IT 기업 대표',
-    brief: ['초고층 펜트하우스 비밀 파티 직후 엘리베이터가 멈췄다. 안쪽에서 잠긴 안방에서 대표가 숨진 채 발견됐다.'],
+    victimDesc: '상장을 앞둔 스타트업 대표. 투자 계약서 두 장과, 지우고 싶은 과거 하나를 함께 가지고 있었다.',
+    story: [
+      '상장 하루 전 밤. 42층 펜트하우스에는 초대장 대신 문자 한 통으로 사람이 모였다. 엘리베이터는 지문으로만 열리고, 계단은 41층에서 잠겨 있었다. 거실 홈바에는 얼음이 녹다 만 위스키 잔이 놓여 있었다.',
+      '대표는 마지막 투자 계약서에 아직 서명하지 않았다. 그 서명 하나로 회사의 절반이 누군가의 손에 넘어가고, 다른 누군가는 빚더미에 앉게 되어 있었다. 금고에는 계약서 사본과 “삭제 요청”이 붙은 파일 목록이 함께 들어 있었다.',
+      '01시 02분, 42층 전체가 2분간 암전됐다. 불이 돌아왔을 때 안방 문은 안쪽에서 잠겨 있었다. 복도 CCTV는 23시 40분부터 같은 화면을 반복하고 있었고, 엘리베이터 로그는 자정 이후가 전부 지워져 있었다.',
+      '02시 14분, 문이 열렸다. 대표는 침대 옆에 쓰러져 있었고, 금고 문은 반쯤 열려 있는데 현금은 그대로였다. 발코니 문은 잠겨 있는데 커튼 아래쪽만 젖어 있었다. 샹들리에 아래 비상등이 희미하게 깜빡였다.'
+    ],
+    timeline: [
+      ['23:10', '파티 시작. 엘리베이터 지문 기록이 이때부터 남는다.'],
+      ['23:40', '복도 CCTV가 같은 화면을 반복하기 시작한다.'],
+      ['00:00', '엘리베이터 로그가 삭제된다.'],
+      ['01:02', '2분간 정전. 안방 문이 안쪽에서 잠긴다.'],
+      ['02:14', '문이 열리고 대표가 숨진 채 발견된다.']
+    ],
+    zones: [
+      { id: 'homebar', name: '거실 홈바', icon: '🥃',
+        look: '홈바에는 위스키 잔 두 개. 하나는 얼음이 다 녹았다.',
+        finds: [
+          '잔 하나에서 립스틱이 아닌 손가락 자국이 지워져 있다. 닦은 방향이 안쪽이다.',
+          '얼음통 물이 바닥까지 흘러 있다. 이 자리에 누군가 오래 서 있었다.',
+          '위스키 병 라벨에 작은 메모 — “계약 후에”라고 적혀 있다.'
+        ] },
+      { id: 'safe', name: '안방 금고', icon: '🔐',
+        look: '금고는 반쯤 열려 있다. 서류 뭉치가 눌린 자국이 남아 있다.',
+        finds: [
+          '계약서 사본에서 서명란만 정확히 오려져 있다. 칼자국이 곧다.',
+          '파일 목록 맨 아래 이름 하나가 검은 테이프로 가려져 있다.',
+          '금고 안쪽 지문 센서 — 마지막 기록이 01시 03분이다.'
+        ] },
+      { id: 'balcony', name: '발코니 창', icon: '🌃',
+        look: '발코니 문은 잠겨 있는데 커튼 아래쪽만 젖어 있다.',
+        finds: [
+          '문 손잡이에 비 오지 않은 날의 물기. 누군가 젖은 손으로 만졌다.',
+          '난간에 천이 스친 자국이 있다. 42층 아래로는 아무것도 보이지 않는다.',
+          '배수구에 젖은 종이 조각 — 계약서 마지막 장이다.'
+        ] }
+    ],
+    ties: [
+      '「{name}」 · {tag} — 계약서에 서명하면 회사 지분 절반을 넘기게 되는 사람이다.',
+      '{tag} 「{name}」 — 대표에게 삭제 요청을 받았다고 말해 왔다.',
+      '「{name}」 · {tag} — 상장 첫날 주식을 팔겠다는 계약을 맺었다.',
+      '{tag} 「{name}」 — 42층 출입 지문을 몰래 등록했다는 기록이 있다.',
+      '「{name}」 · {tag} — 대표의 과거 횡령 의혹을 취재하던 사람이다.',
+      '{tag} 「{name}」 — 사건 전날 “내일이면 다 끝난다”고 말했다는 증언이 있다.'
+    ],
+    leads: [
+      '{name} 씨의 신발 밑창에서 42층 복도에만 깔린 카펫 섬유가 나왔다.',
+      '{name} 씨의 휴대폰에 삭제된 계약서 파일의 사본이 남아 있다.',
+      '금고 지문 인식 기록 — 01시 03분, {name} 씨의 오른손 엄지다.'
+    ],
     flavor: [
       '지문 인식 엘리베이터 로그가 자정 이후 전부 삭제됐다.',
       '거실 홈바에 얼음이 녹다 만 위스키 잔이 놓여 있다.',
@@ -1003,7 +1193,56 @@ const LOCATIONS = [
   {
     id: 'museum', name: '폐관 후 프라이빗 미술관', bg: 'station', zone: '특별전시실', seat: '벤치',
     kicker: 'CASE 03:20 — GALLERY AFTER HOURS', victimRole: '수석 큐레이터',
-    brief: ['VIP 프리뷰가 끝난 심야 미술관. 방화 셔터가 내려진 특별전시실에서 큐레이터가 쓰러진 채 발견됐다.'],
+    victimDesc: '이번 전시의 모든 작품과 서류를 혼자 관리한 사람. 위작 의혹을 덮으려 했다는 소문이 있었다.',
+    story: [
+      '경매 전날 밤의 프라이빗 프리뷰. 정문 셔터는 내려갔고, 남은 사람은 명단에 이름을 올린 열두 명뿐이었다. 전시장 조명은 작품 보호를 위해 절반만 켜져 있었고, 와인 대신 미지근한 물이 돌았다.',
+      '수석 큐레이터는 이번 전시 감정서에 서명한 유일한 사람이었다. 위작으로 판명되면 전시도 경매도, 큐레이터의 경력도 함께 끝났다. 감정서 원본은 목에 건 체인 열쇠로만 열리는 보관함에 들어 있었다.',
+      '03시 20분, 방화 셔터가 자동으로 내려오고 전시장 조명이 꺼졌다. 비상 유도등 하나만 남았다. 특별전시실 문은 안쪽에서 잠겼고, 보안실 기록에는 그 시간 출입자가 없다. 대리석 바닥에는 젖은 구두 자국이 두 걸음만 남아 있었다.',
+      '03시 26분, 문이 열렸다. 큐레이터는 조각상 받침대 옆에 쓰러져 있었고, 손에는 감정서 한 장이 쥐여 있었다. 받침대에는 새 긁힌 자국이, 구석에는 꺼진 유도등이 있었다. 습도 조절기의 낮은 기계음만 계속 울렸다.'
+    ],
+    timeline: [
+      ['22:00', '프리뷰 개장. 정문 셔터가 내려간다.'],
+      ['00:20', '마지막 외부 손님이 나간다.'],
+      ['02:50', '보안 순찰. 특별전시실 이상 없음.'],
+      ['03:20', '방화 셔터가 내려오고 조명이 꺼진다.'],
+      ['03:26', '특별전시실 문이 열리고 큐레이터가 발견된다.']
+    ],
+    zones: [
+      { id: 'plinth', name: '조각상 받침대', icon: '🗿',
+        look: '받침대에 새 긁힌 자국이 있다. 바닥에는 가루가 떨어져 있다.',
+        finds: [
+          '받침대 모서리에 석고 가루가 묻은 장갑 자국. 누군가 작품을 옮기려 했다.',
+          '조각상 밑면에 다른 번호가 새겨져 있다. 전시 목록과 다르다.',
+          '받침대 뒤쪽에 감정서 한 장이 접힌 채 끼어 있다.'
+        ] },
+      { id: 'security', name: '보안 기록', icon: '📋',
+        look: '보안실 출입 기록은 종이로만 남아 있다. 03시 20분 칸이 비어 있다.',
+        finds: [
+          '기록지 03시 20분 칸에 볼펜 눌린 자국만 있다. 나중에 지운 흔적이다.',
+          '모니터 하나가 꺼져 있다. 전원이 아니라 케이블이 뽑혀 있다.',
+          '서랍에서 셔터 수동 개방 키가 사라졌다.'
+        ] },
+      { id: 'locker', name: '직원 탈의실', icon: '🚪',
+        look: '탈의실 사물함 하나가 닫히지 않았다.',
+        finds: [
+          '열린 사물함에 젖은 수건이 뭉쳐 있다. 비에 젖은 것과 같은 냄새가 난다.',
+          '사물함 안쪽에 “감정서 원본”이라고 적힌 테이프 자국이 있다.',
+          '탈의실 바닥에 구두 굽 자국 두 걸음. 전시장 자국과 같은 무늬다.'
+        ] }
+    ],
+    ties: [
+      '「{name}」 · {tag} — 이번 전시 작품을 감정한 사람이다.',
+      '{tag} 「{name}」 — 위작 의혹을 제기했다가 해고 통보를 받았다.',
+      '「{name}」 · {tag} — 경매 낙찰이 무산되면 회사가 무너진다.',
+      '{tag} 「{name}」 — 감정서 원본을 봤다는 증언이 있다.',
+      '「{name}」 · {tag} — 셔터 수동 개방 키를 요청했다가 거절당했다.',
+      '{tag} 「{name}」 — 사건 전날 밤 전시장에 혼자 남아 있었다.'
+    ],
+    leads: [
+      '{name} 씨의 구두 굽 무늬가 대리석의 젖은 자국과 일치한다.',
+      '{name} 씨의 사물함에서 감정서 원본 일부가 나왔다. 페이지가 찢겨 있다.',
+      '보안 기록지 지운 자리 아래 — {name} 씨의 서명이 눌려 있다.'
+    ],
     flavor: [
       '셔터가 내려진 뒤 보안실 기록에는 출입자가 없었다.',
       '전시실 중앙 조각상 받침대에 긁힌 자국이 선명하다.',
@@ -1015,7 +1254,56 @@ const LOCATIONS = [
   {
     id: 'ward', name: '정전된 구관 격리병동', bg: 'bunker', zone: '간호사실', seat: '의자',
     kicker: 'CASE 04:44 — BLACKOUT WARD', victimRole: '당직 과장',
-    brief: ['폭우로 비상 발전기가 멈추며 병원 구관 4층이 암전됐다. 불이 돌아왔을 때 당직 과장이 숨져 있었다.'],
+    victimDesc: '구관 4층의 약품과 인력 배치를 전부 관리하던 사람. 누군가의 퇴원 서류를 묶어둔 채였다.',
+    story: [
+      '폭우가 하수도를 넘긴 밤. 신관은 정상 가동 중이었지만 구관 4층은 폐쇄를 앞두고 마지막 당직조만 남아 있었다. 복도 형광등 절반이 나가 있었고, 각자 다른 병실에서 잠을 청하던 시간이었다.',
+      '당직 과장은 다음 달 인력 감축 명단과 약품 재고 장부를 동시에 들고 있었다. 이 층에 남은 사람들 대부분은 그 명단에 이름이 있었다. 과장은 누군가의 퇴원 서류도 묶어둔 채였다.',
+      '04시 12분, 비상 발전기가 멈추며 4층이 암전됐다. 3분 뒤 복구. 철제 방화문은 자동 잠금 상태였고, 병실 사이 문은 안쪽에서 잠그게 되어 있었다. 모두 각자 다른 방에 있었다고 말하지만, 그 말을 확인해 줄 사람은 없다.',
+      '04시 44분, 간호사실 문이 열렸다. 과장은 의자에 기대인 채였고, 벽시계와 모니터가 같은 시각에 멈춰 있었다. 약품 보관함 자물쇠는 부서져 있었고, 젖은 발자국이 문 앞에서 끊겨 있었다.'
+    ],
+    timeline: [
+      ['03:30', '야간 교대. 구관 4층에 당직조만 남는다.'],
+      ['04:12', '비상 발전기 정지. 3분간 암전.'],
+      ['04:15', '전원 복구. 방화문이 자동 잠금 상태로 확인된다.'],
+      ['04:20', '방화문이 열린다. 복도에 아무도 없다.'],
+      ['04:44', '간호사실에서 과장이 숨진 채 발견된다.']
+    ],
+    zones: [
+      { id: 'drugs', name: '약품 보관함', icon: '💊',
+        look: '보관함 자물쇠가 부서져 있다. 안쪽이 어수선하다.',
+        finds: [
+          '빈 앰풀 두 개. 라벨이 뜯겨 있다.',
+          '재고 장부의 마지막 줄이 다른 필체로 지워져 있다.',
+          '보관함 뒤에서 부러진 주사기. 내용물은 비어 있다.'
+        ] },
+      { id: 'hall2', name: '병실 복도', icon: '🩺',
+        look: '비상등이 한 칸씩 깜빡인다. 젖은 발자국이 문 앞에서 끊긴다.',
+        finds: [
+          '복도 끝 창문이 안쪽에서 잠겨 있다. 대신 창틀에 물이 고여 있다.',
+          '벽에 휠체어 바퀴 자국이 새로 나 있다. 이 층엔 휠체어가 없다.',
+          '병실 문 하나의 손잡이가 미지근하다. 최근에 누가 오래 잡고 있었다.'
+        ] },
+      { id: 'power', name: '비상 발전실', icon: '⚡',
+        look: '배전반 커버가 열려 있다.',
+        finds: [
+          '차단기 하나가 손으로 내려가 있다. 자동 정지가 아니다.',
+          '배전반에 장갑 자국. 손바닥 모양이 남아 있다.',
+          '바닥에 떨어진 명찰 하나. 이름 부분이 긁혀 있다.'
+        ] }
+    ],
+    ties: [
+      '「{name}」 · {tag} — 감축 명단에 이름이 올라 있다.',
+      '{tag} 「{name}」 — 퇴원 서류를 과장이 붙잡고 있었다.',
+      '「{name}」 · {tag} — 약품 재고 장부에 이름이 여러 번 오르내렸다.',
+      '{tag} 「{name}」 — 비상 발전실 열쇠를 가지고 있던 사람이다.',
+      '「{name}」 · {tag} — 사건 전날 과장과 크게 다퉜다는 증언이 있다.',
+      '{tag} 「{name}」 — 04시 무렵 복도에서 목격됐지만 본인은 부인한다.'
+    ],
+    leads: [
+      '{name} 씨의 손바닥에서 배전반에 쓰인 절연유가 검출됐다.',
+      '{name} 씨의 명찰이 발전실 바닥에서 나왔다. 이름 부분이 긁혀 있다.',
+      '피해자의 주머니에서 {name} 씨의 퇴원 서류가 접힌 채 나왔다.'
+    ],
     flavor: [
       '비상등은 3분만 버틴다. 그 어둠 속에서 모든 일이 끝났다.',
       '철제 방화문은 자동 잠금 상태다. 외부인은 들어올 수 없다.',
@@ -1025,7 +1313,6 @@ const LOCATIONS = [
     ]
   }
 ];
-
 const TRICKS = [
   {
     id: 'fishing', name: '낚싯줄 문잠금',
@@ -1202,8 +1489,13 @@ function composeCase(cfg) {
     name: loc.name, zone: loc.zone, seat: loc.seat, kicker: loc.kicker,
     title: loc.name + ' — ' + tr.name,
     trick: tr.name, motive: mo.name, weather: we.name, weatherId: we.id, motiveLine: mo.line,
-    victim: { name: cfg.vname, role: loc.victimRole, age: cfg.vage },
-    brief: [loc.brief[0], tr.brief, we.line],
+    victim: { name: cfg.vname, role: loc.victimRole, age: cfg.vage, desc: loc.victimDesc },
+    story: loc.story.slice(),
+    timeline: loc.timeline.slice(),
+    zones: loc.zones,
+    ties: loc.ties,
+    leads: loc.leads,
+    brief: [loc.story[0], tr.brief, we.line],
     real: SHARED_REAL.concat(tr.real),
     false: FALSE_BANK,
     flavor: loc.flavor.concat(we.flavor, tr.flavor)
@@ -1420,6 +1712,28 @@ const CHAT2 = {
     '분위기에 밀려서 정하지 말아요. 근거부터 다시 읽어요.',
     '저는 {name} 씨요. 틀리면 제 책임이에요.',
     '모두 다 같은 생각인 게 오히려 이상해요.'
+  ],
+  probe: [
+    '방금 나온 그 자국… 아까는 없었는데요.',
+    '그 구역은 사건 전까지만 해도 잠겨 있었어요. 누가 열었죠?',
+    '조사 결과가 방금 전 말이랑 안 맞는데요. 한 번만 다시 설명해줘요.',
+    '지금 나온 거, 누가 심은 단서일 수도 있어요. 너무 깔끔하잖아요.',
+    '그 자리를 먼저 본 사람이 있으면 손 들어보세요.',
+    '단서가 늘수록 말이 바뀌는 사람이 한 명 있어요. 다들 알고 있죠?',
+    '방금 그거 설명할 수 있는 사람, 이 자리에 몇 명이에요?',
+    '현장을 다 뒤지기 전에 결론부터 내지 마요. 시간이 없어진다고요.'
+  ],
+  interReact: [
+    '잠깐, 방금 대답이 아까랑 달라졌어요.',
+    '그 말이 사실이면 그 시간 기록이 설명이 안 돼요.',
+    '숨소리가 이상해요. 다들 들었죠?',
+    '지금 대답에 고개를 끄덕인 사람 있어요. 저만 본 거 아니죠?',
+    '그렇게 말하면 제가 대답할 차례가 없잖아요.',
+    '한 명씩 들어야 됩니다. 지금 너무 한쪽으로 몰리고 있어요.',
+    '방금 그 변명은 처음 듣는 얘기예요. 왜 여태 안 했죠?',
+    '그 시간에 그 자리에 있었으면, 사건 때는 어디로 간 거예요?',
+    '압박 넣는 건 좋은데, 동시에 여러 명이 하는 건 멈춰요.',
+    '대답이 너무 빨라요. 준비해 둔 말 같아요.'
   ]
 };
 Object.assign(CHAT, CHAT2);
@@ -1468,7 +1782,7 @@ let lastLayout = null, lastOv = null;
 const UI = { passOk: null, peek: false, codex: false, caseOpen: false, pick: null, barKey: '', typing: null, flash: null, pinSel: null };
 let timers = [];
 function after(ms, fn) { const t = setTimeout(() => { timers = timers.filter(x => x !== t); try { fn(); } catch (e) { console.error(e); } }, ms); timers.push(t); return t; }
-function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+function clearTimers() { timers.forEach(clearTimeout); timers = []; if (typeof resetSpeakQueue === 'function') resetSpeakQueue(); }
 
 const byId = id => G.players.find(p => p.id === id);
 const alibiOf = p => (p && p.cast ? fillLine(p.cast.alibi, {}) : '');
@@ -1503,13 +1817,15 @@ function startGame(cfg) {
     turn: null, winner: null, seq: 0, lastLine: '',
     said: [], claims: {}, voteHistory: [], nightMafiaTarget: null,
     openingLines: 0, openingAt: 0, debateLines: 0, debateOpen: false,
-    stats: { days: 0, nights: 0, clues: 0 },
+    inv: null, inter: null,
+    stats: { days: 0, nights: 0, clues: 0, searches: 0, asks: 0 },
     startedAt: Date.now()
   };
   G.cfg.names = G.cfg.names.map((n, i) => (n || '').trim());
   buildPlayers();
   G.clues = buildClues();
   UI.passOk = null; UI.peek = false; UI.pick = null; UI.caseOpen = false; UI.typing = null; UI.barKey = ''; UI.mafiaFake = false; UI.peekPid = null; UI.pinSel = null;
+  resetSpeakQueue();
   lastLayout = null; lastOv = null;
   G.dealIdx = 0;
   G.dealPhase = 'intro';
@@ -1547,6 +1863,19 @@ function buildPlayers() {
   }
   G.players = players;
   G.humans = players.filter(p => !p.isBot).map(p => p.id);
+  /* 피해자와 엮인 사람별 연결 단서 — 매 판 고정 */
+  const tiePool = shuffle((SC().ties || []).slice());
+  players.forEach((p, i) => {
+    p.tie = tiePool.length ? fillTie(tiePool[i % tiePool.length], p) : '';
+  });
+}
+function fillTie(tpl, p) {
+  return String(tpl || '').replace(/\{name\}/g, p.name).replace(/\{tag\}/g, (p.cast && p.cast.tag) || '용의자');
+}
+function tieTail(p) {
+  const s = String((p && p.tie) || '');
+  const i = s.indexOf('— ');
+  return i >= 0 ? s.slice(i + 2) : s;
 }
 
 function buildClues() {
@@ -1583,25 +1912,26 @@ function revealClues(n, round) {
 /* =========================================================
    CHAT
    ========================================================= */
+/* 대사를 한 글자씩 찍는다. 한 번에 '가장 먼저 들어온 미완성 메시지' 하나만 진행되므로
+   두 사람이 동시에 타자 치는 일이 없고, 뒤에 들어온 메시지는 앞 메시지가 끝나야 시작한다. */
 let _typeTimer = null;
 function startTypewriterLoop() {
   if (_typeTimer) return;
   _typeTimer = setInterval(() => {
     if (!G || !Array.isArray(G.chat)) { clearInterval(_typeTimer); _typeTimer = null; return; }
-    let any = false;
+    let cur = null;
     for (const m of G.chat) {
-      if ((m.kind === 'bot' || m.kind === 'me') && typeof m.shownLen === 'number' && m.shownLen < m.text.length) {
-        any = true;
-        const step = m.kind === 'me' ? 2 : 1;
-        m.shownLen = Math.min(m.text.length, m.shownLen + step);
-        const el = document.querySelector(`.msg[data-mid="${m.id}"] .tx`);
-        if (el) el.textContent = m.text.slice(0, m.shownLen);
-        const log = document.getElementById('chatlog');
-        if (log) log.scrollTop = log.scrollHeight;
-      }
+      if (m.kind !== 'bot' && m.kind !== 'me') continue;
+      if (typeof m.shownLen === 'number' && m.shownLen < m.text.length) { cur = m; break; }
     }
-    if (!any) { clearInterval(_typeTimer); _typeTimer = null; }
-  }, 42);
+    if (!cur) { clearInterval(_typeTimer); _typeTimer = null; return; }
+    const step = cur.kind === 'me' ? 2 : 1;
+    cur.shownLen = Math.min(cur.text.length, cur.shownLen + step);
+    const el = document.querySelector(`.msg[data-mid="${cur.id}"] .tx`);
+    if (el) el.textContent = cur.text.slice(0, cur.shownLen);
+    const log = document.getElementById('chatlog');
+    if (log) log.scrollTop = log.scrollHeight;
+  }, 40);
 }
 function addChat(who, text, kind) {
   const k = kind || 'bot';
@@ -1609,14 +1939,25 @@ function addChat(who, text, kind) {
   if (k === 'bot' && text) speak(text, G.phase === 'night' ? 'night' : 'calm', who ? !!who.fem : false);
   const s = String(text || '');
   const shownLen = (k === 'bot' || k === 'me') && s.length > 0 ? 0 : s.length;
-  G.chat.push({ id: ++G.seq, pid: who ? who.id : null, name: who ? who.name : '', text: s, shownLen, kind: k, round: G.round, t: Date.now() });
+  const m = { id: ++G.seq, pid: who ? who.id : null, name: who ? who.name : '', text: s, shownLen, kind: k, round: G.round, t: Date.now() };
+  G.chat.push(m);
   if (G.chat.length > 140) G.chat = G.chat.slice(-140);
   G.lastLine = s;
   if (shownLen < s.length) startTypewriterLoop();
+  return m;
 }
 function sysChat(text) {
-  G.chat.push({ id: ++G.seq, pid: null, name: '', text, kind: 'sys', round: G.round, t: Date.now() });
+  const m = { id: ++G.seq, pid: null, name: '', text, kind: 'sys', round: G.round, t: Date.now() };
+  G.chat.push(m);
   if (G.chat.length > 140) G.chat = G.chat.slice(-140);
+  return m;
+}
+function noteChat(text) {
+  const m = { id: ++G.seq, pid: null, name: '', text, kind: 'inv', round: G.round, t: Date.now() };
+  G.chat.push(m);
+  if (G.chat.length > 140) G.chat = G.chat.slice(-140);
+  G.lastLine = text;
+  return m;
 }
 
 function pickTargetFor(bot, exclude) {
@@ -1872,59 +2213,127 @@ function chooseKind(bot) {
   return pick(w) || 'react';
 }
 
-function botSpeak(bot, kind) {
-  if (!bot || !bot.alive || !G) return;
-  if (isSilent(bot)) {
-    const gesture = pick([
-      '(말을 잇지 못한 채 떨리는 손으로 한쪽을 가리킨다…)',
-      '(고개를 세차게 젓는다… 🤫)',
-      '(숨을 몰아쉬며 벽을 짚는다. 아무 말도 나오지 않는다.)',
-      '(눈으로만 한 사람을 응시한다. 말은 하지 못한다.)',
-      '(입술을 몇 번 떼었다가 닫는다. 소리가 나오지 않는다.)'
-    ]);
-    addChat(bot, gesture, 'bot');
-    if (G.phase === 'day') G.debateLines = Math.min(9, (G.debateLines || 0) + 1);
-    if (G.phase === 'opening') G.openingLines = (G.openingLines || 0) + 1;
-    save(); render(); return;
-  }
-  const line = aiLine(bot, kind || chooseKind(bot));
-  if (!line) return;
-  addChat(bot, line, 'bot');
+/* ---- 발언 카운트 ---- */
+function commitLine(bot) {
+  if (!G) return;
   if (G.phase === 'day') G.debateLines = Math.min(9, (G.debateLines || 0) + 1);
   if (G.phase === 'opening') G.openingLines = (G.openingLines || 0) + 1;
   save(); render();
 }
+function botSpeak(bot, kind) {
+  if (!bot || !bot.alive || !G) return;
+  if (isSilent(bot)) {
+    addChat(bot, silentGesture(), 'bot');
+    commitLine(bot); return;
+  }
+  const line = aiLine(bot, kind || chooseKind(bot));
+  if (!line) return;
+  addChat(bot, line, 'bot');
+  commitLine(bot);
+}
+function silentGesture() {
+  return pick([
+    '(말을 잇지 못한 채 떨리는 손으로 한쪽을 가리킨다…)',
+    '(고개를 세차게 젓는다… 🤫)',
+    '(숨을 몰아쉬며 벽을 짚는다. 아무 말도 나오지 않는다.)',
+    '(눈으로만 한 사람을 응시한다. 말은 하지 못한다.)',
+    '(입술을 몇 번 떼었다가 닫는다. 소리가 나오지 않는다.)'
+  ]);
+}
+
+/* =========================================================
+   순차 발화 큐 — 한 번에 한 명만 '입력 중…' → 타자
+   앞 발언의 타자가 끝나고 0.8~1.3초 뒤에 다음 차례가 열린다.
+   ========================================================= */
+const SQ = { q: [], busy: false, gen: 0, nextAt: 0 };
+function phaseSpeakable() {
+  return !!G && (G.phase === 'day' || G.phase === 'defense' || G.phase === 'opening');
+}
+function resetSpeakQueue() {
+  SQ.q.length = 0;
+  SQ.busy = false;
+  SQ.gen++;
+  SQ.nextAt = 0;
+  UI.typing = null;
+}
+function enqueue(job, delay) {
+  if (!G || !job) return;
+  SQ.q.push({ job: job, at: Date.now() + Math.max(0, +delay || 0) });
+  pumpSpeakQueue();
+}
+function pumpSpeakQueue() {
+  if (SQ.busy || !SQ.q.length || !G) return;
+  while (SQ.q.length && !phaseSpeakable()) SQ.q.shift();
+  if (!SQ.q.length) return;
+  const it = SQ.q[0];
+  const wait = Math.max(0, (it.at || 0) - Date.now(), SQ.nextAt - Date.now());
+  const gen = SQ.gen;
+  SQ.busy = true;
+  after(wait, () => {
+    if (gen !== SQ.gen) return;
+    SQ.q.shift();
+    runSpeakJob(it.job, gen, () => {
+      if (gen !== SQ.gen) return;
+      SQ.busy = false;
+      pumpSpeakQueue();
+    });
+  });
+}
+function waitForTyping(m, done) {
+  const t0 = Date.now();
+  const tick = () => {
+    if (!G || !m) return done();
+    if (!(typeof m.shownLen === 'number' && m.shownLen < m.text.length)) return done();
+    if (Date.now() - t0 > 14000) { m.shownLen = m.text.length; return done(); }
+    after(70, tick);
+  };
+  after(70, tick);
+}
+function runSpeakJob(job, gen, done) {
+  if (!G || !phaseSpeakable()) return done();
+  const gapThen = () => { SQ.nextAt = Date.now() + rnd(820, 1320); done(); };
+  if (job.type === 'env') {
+    const line = job.text || claimLine(freshFrom(ENV_BEATS) || pick(ENV_BEATS));
+    envBeat(line);
+    SQ.nextAt = Date.now() + rnd(500, 900);
+    return done();
+  }
+  const bot = job.pid ? byId(job.pid) : null;
+  if (!bot || !bot.alive) return done();
+  let text = job.text;
+  if (job.type === 'inter') {
+    text = interrogationAnswer(bot);
+    const st = iqState();
+    if (st && text) {
+      st.log.push({ pid: bot.id, name: bot.name, text: text, round: G.round });
+      if (st.log.length > 8) st.log = st.log.slice(-8);
+    }
+  }
+  if (!text) text = aiLine(bot, job.kind || chooseKind(bot));
+  if (!text) return done();
+  if (isSilent(bot)) text = silentGesture();
+  /* 1) 입력 중… */
+  UI.typing = bot.id; render();
+  const think = Math.min(1500, 380 + String(text).length * 15);
+  after(think, () => {
+    if (gen !== SQ.gen || !G) return;
+    UI.typing = null;
+    const m = addChat(bot, text, job.type === 'me' ? 'me' : 'bot');
+    if (job.type === 'me') { save(); render(); } else commitLine(bot);
+    /* 2) 타자가 끝날 때까지 기다린 뒤 다음 차례 */
+    waitForTyping(m, () => { if (gen === SQ.gen) gapThen(); });
+  });
+}
 function queueSpeak(bot, delay, kind) {
   if (!bot || !bot.alive) return;
-  const at = Math.max(380, delay);
-  after(Math.max(150, at - 750), () => {
-    if (!G || !bot.alive || UI.typing) return;
-    UI.typing = bot.id; render();
-  });
-  after(at, () => {
-    if (!G || !bot.alive) return;
-    if (G.phase !== 'day' && G.phase !== 'defense' && G.phase !== 'opening') return;
-    if (UI.typing === bot.id) UI.typing = null;
-    botSpeak(bot, kind);
-  });
+  enqueue({ type: 'say', pid: bot.id, kind: kind }, delay);
 }
 function queueSay(bot, delay, text) {
   if (!bot || !bot.alive || !text) return;
-  const at = Math.max(320, delay);
-  after(Math.max(120, at - 700), () => {
-    if (!G || !bot.alive || UI.typing) return;
-    UI.typing = bot.id; render();
-  });
-  after(at, () => {
-    if (!G || !bot.alive) return;
-    if (G.phase !== 'day' && G.phase !== 'defense' && G.phase !== 'opening') return;
-    if (UI.typing === bot.id) UI.typing = null;
-    addChat(bot, claimLine(text), 'bot');
-    if (G.phase === 'day') G.debateLines = Math.min(9, (G.debateLines || 0) + 1);
-    if (G.phase === 'opening') G.openingLines = (G.openingLines || 0) + 1;
-    save(); render();
-  });
+  enqueue({ type: 'say', pid: bot.id, text: text }, delay);
 }
+function queueEnv(text, delay) { enqueue({ type: 'env', text: text }, delay); }
+function queueMe(pid, text, delay) { enqueue({ type: 'me', pid: pid, text: text }, delay); }
 
 /* ---- 환경 묘사 · 서로를 찌르는 2~3비트 대화 ---- */
 const ENV_BEATS = [
@@ -2031,13 +2440,13 @@ function startExchange() {
     }
   }
   if (lineA && lineB) {
-    queueSay(a, 900, lineA);
-    queueSay(b, 4200, lineB);
-    if (lineC) queueSay(c, 7600, lineC);
+    queueSay(a, 700, lineA);
+    queueSay(b, 0, lineB);
+    if (lineC) queueSay(c, 0, lineC);
   } else {
-    queueSpeak(a, 900);
-    queueSpeak(b, 4000);
-    if (c) queueSpeak(c, 7200);
+    queueSpeak(a, 600);
+    queueSpeak(b, 0);
+    if (c) queueSpeak(c, 0);
   }
 }
 
@@ -2047,31 +2456,30 @@ function startTalkRound(n) {
   if (!bots.length) return;
   if (bots.length >= 2 && chance(0.45)) { startExchange(); return; }
   const count = Math.min(bots.length, n || 3);
-  const base = [1200, 4200, 7400, 10800];
-  for (let i = 0; i < count; i++) queueSpeak(bots[i], base[i] + rnd(0, 600));
+  for (let i = 0; i < count; i++) queueSpeak(bots[i], i === 0 ? rnd(500, 900) : 0);
 }
 function startOpening() {
   if (!G) return;
   const bots = shuffle(aliveBots());
-  const mode = rnd(0, 2);
+  const mode = ri(3);
   if (mode === 0) {
-    if (bots.length) queueSpeak(bots[0], 700 + rnd(0, 250), 'scene');
-    after(250, () => { if (G && G.phase === 'opening') envBeat(); });
-    after(2200, () => { if (G && G.phase === 'opening') startExchange(); });
-    if (bots[1]) queueSpeak(bots[1], 5600 + rnd(0, 400), 'nervous');
-    after(7400, () => { if (G && G.phase === 'opening') startTalkRound(2); });
+    queueEnv(null, 300);
+    if (bots[0]) queueSpeak(bots[0], 500, 'scene');
+    if (bots[1]) queueSpeak(bots[1], 0, 'nervous');
+    startExchange();
+    if (bots[2]) queueSpeak(bots[2], 0, 'doubt');
   } else if (mode === 1) {
-    after(200, () => { if (G && G.phase === 'opening') startExchange(); });
-    after(3900, () => { if (G && G.phase === 'opening') envBeat(); });
-    if (bots[0]) queueSpeak(bots[0], 4800 + rnd(0, 300), 'alibiq');
-    if (bots[1]) queueSpeak(bots[1], 6500 + rnd(0, 300), 'doubt');
-    after(8400, () => { if (G && G.phase === 'opening') envBeat(); });
+    startExchange();
+    queueEnv(null, 0);
+    if (bots[0]) queueSpeak(bots[0], 0, 'alibiq');
+    if (bots[1]) queueSpeak(bots[1], 0, 'doubt');
+    queueEnv(null, 0);
   } else {
-    if (bots[0]) queueSpeak(bots[0], 600 + rnd(0, 250), 'nervous');
-    if (bots[1]) queueSpeak(bots[1], 1900 + rnd(0, 300), 'react');
-    after(3400, () => { if (G && G.phase === 'opening') envBeat(); });
-    after(4300, () => { if (G && G.phase === 'opening') startExchange(); });
-    if (bots[2]) queueSpeak(bots[2], 8200 + rnd(0, 350), 'joke');
+    if (bots[0]) queueSpeak(bots[0], 400, 'nervous');
+    if (bots[1]) queueSpeak(bots[1], 0, 'react');
+    queueEnv(null, 0);
+    startExchange();
+    if (bots[2]) queueSpeak(bots[2], 0, 'joke');
   }
 }
 function scheduleChat() {
@@ -2087,7 +2495,7 @@ function humanSay(text) {
   const me = byId(G.humans[0]);
   const speaker = (G.phase === 'day' || G.phase === 'defense' || G.phase === 'opening')
     ? (byId(G.turn && G.turn.kind === 'nominate' ? currentTurnPid() : null) || me) : me;
-  addChat(speaker, text, 'me');
+  queueMe(speaker.id, text, 0);
   if (G.phase === 'day') G.debateLines = Math.min(9, (G.debateLines || 0) + 1);
   save(); render();
   const bots = aliveBots();
@@ -2098,9 +2506,134 @@ function humanSay(text) {
   if (!first) return;
   const aboutClue = /단서|증거|트릭|밀실|감식|EVIDENCE|#\d/.test(text);
   const kind1 = named.length ? 'defend' : aboutClue ? 'evref' : (chance(0.55) ? 'react' : 'pressure');
-  queueSpeak(first, rnd(1300, 2600), kind1);
+  queueSpeak(first, 400, kind1);
   const rest = shuffle(bots.filter(b => b.id !== first.id));
-  if (rest[0] && chance(0.88)) queueSpeak(rest[0], rnd(4200, 6400), aboutClue ? 'forensic' : (chance(0.5) ? 'agree' : 'accuse'));
+  if (rest[0] && chance(0.88)) queueSpeak(rest[0], 0, aboutClue ? 'forensic' : (chance(0.5) ? 'agree' : 'accuse'));
+}
+
+/* =========================================================
+   현장 구역 조사 · 알리바이 추궁
+   ========================================================= */
+const INV_MAX = 2;
+
+function invState() {
+  if (!G) return null;
+  if (!G.inv || G.inv.round !== G.round) G.inv = { round: G.round, used: 0, zones: {}, log: [] };
+  return G.inv;
+}
+function iqState() {
+  if (!G) return null;
+  if (!G.inter || G.inter.round !== G.round) G.inter = { round: G.round, log: [] };
+  return G.inter;
+}
+function viewerPid() {
+  const a = pendingActor();
+  const p = a ? byId(a) : null;
+  if (p && !p.isBot && p.alive) return p.id;
+  const h = G.humans.map(byId).filter(x => x && x.alive)[0] || byId(G.humans[0]);
+  return h ? h.id : null;
+}
+function searchZone(zid) {
+  if (!G || (G.phase !== 'day' && G.phase !== 'opening')) return;
+  const sc = SC();
+  const z = (sc.zones || []).filter(x => x.id === zid)[0];
+  if (!z) return;
+  const st = invState();
+  if (st.used >= INV_MAX) { toast('이번 라운드 조사는 두 곳까지입니다'); return; }
+  if (st.zones[zid]) { toast('이미 조사한 구역입니다'); return; }
+  st.used++;
+  st.zones[zid] = true;
+  G.stats.searches = (G.stats.searches || 0) + 1;
+  const detail = freshFrom(z.finds) || pick(z.finds);
+  claimLine(detail);
+  noteChat(`🔍 ${z.name} — ${detail}`);
+  /* 숨은 단서: 아직 공개되지 않은 단서를 끌어오고, 없으면 현장에 맞는 증거를 새로 만든다 */
+  let found = null;
+  const hidden = G.clues.filter(c => !c.round);
+  if (hidden.length && chance(0.66)) {
+    const c = pick(hidden);
+    c.round = G.round; c.foundBy = 'search'; G.stats.clues++;
+    found = c;
+  } else {
+    const mafs = alivePlayers().filter(p => p.role === 'mafia');
+    const pool = alivePlayers().filter(p => p.role !== 'mafia');
+    const who = (mafs.length && chance(0.55)) ? pick(mafs) : (pool.length ? pick(pool) : null);
+    if (who && (sc.leads || []).length) {
+      const text = fillLine(pick(sc.leads), { name: who.name, seat: who.seat, alibi: alibiOf(who) });
+      found = { id: G.clues.length + 1, text: text, kind: who.role === 'mafia' ? 'real' : 'false', sub: who.id, round: G.round, foundBy: 'search' };
+      G.clues.push(found); G.stats.clues++;
+    }
+  }
+  if (found) {
+    claimLine(found.text);
+    noteChat(`📎 새 증거 확보 — ${found.text}`);
+    st.log.push({ zid: zid, name: z.name, icon: z.icon, text: found.text, clue: true });
+    playSfx('pin');
+  } else {
+    st.log.push({ zid: zid, name: z.name, icon: z.icon, text: detail, clue: false });
+    playSfx('tick');
+  }
+  haptic(18);
+  save(); render();
+  const bots = aliveBots();
+  if (bots.length) queueSpeak(pick(bots), 200, 'probe');
+}
+
+function questionFor(t) {
+  const c = clueAgainst(t.id);
+  if (c) return `「${t.name} 씨, EVIDENCE #${pad2(clueNoById(c.id))}에 나온 그 자리 — 설명해 줄래요?」`;
+  return `「${t.name} 씨, 사건 시각에 정확히 뭘 하고 있었어요? “있었다” 말고요.」`;
+}
+function interrogationAnswer(bot) {
+  const c = clueAgainst(bot.id);
+  const al = alibiOf(bot);
+  const tier = TNUM(bot.tier);
+  const ctx = ctxFor(bot);
+  const other = ctx.other || '다른 사람';
+  const lines = [];
+  if (bot.role === 'mafia') {
+    if (c) lines.push(
+      `그 단서요? “${shortText(c.text, 26)}” … 그 자리에 있었던 건 맞아요. 근데 그건 사건 전이에요. 왜 하필 그 시간만 집어서…`,
+      `잠깐만요. 그 자국은 누구나 남길 수 있어요. 저를 그 자리에 묶어두려는 사람이 있다는 뜻이죠.`,
+      `제 알리바이는 ${al}. 단서가 나왔다고 바로 제가 되는 건 아니잖아요. ${other} 씨 쪽은 확인해 보셨어요?`
+    );
+    else lines.push(
+      `저요? 저는 ${al}. 한 발짝도 안 움직였어요. 그 질문을 왜 저한테만 하죠?`,
+      `그 시간에 제가 뭘 했는지 물으시는 거면, ${al}. 확인해 줄 사람도 있어요.`,
+      `지금 저를 몰아세우면 오늘 하루를 그냥 버리는 거예요. ${other} 씨는 왜 안 물어봐요?`
+    );
+  } else {
+    if (c) lines.push(
+      `그 단서 때문에 저를 보는 거죠? 억울해요. 저는 ${al}. 그 단서가 왜 저한테 붙었는지가 더 이상해요.`,
+      `아니에요, 그거 제가 아니에요. ${al} — 그 자리에 없었다고요. 그 단서를 누가 만들었는지 보세요.`,
+      `떨리는 건 무서워서예요. 이 단서 하나로 저를 몰면 진짜 범인이 웃어요.`
+    );
+    else lines.push(
+      `저는 ${al}. 그때 근처에 ${other} 씨도 있었어요. 물어보세요.`,
+      `그 시간이면… ${al}. 그 자리에서 나간 적 없어요. 저를 본 사람도 있을 거예요.`,
+      `갑자기 왜 저죠? …아, 아까 제 말이 걸린 거군요. 그건 오해예요. 다시 말할게요.`
+    );
+  }
+  const base = freshFrom(lines) || lines[0];
+  const hem = (tier <= 2 && chance(0.45)) ? pick(['어, 그게… ', '잠깐만요, 그건— ', '아… 네? ']) : '';
+  return hem + base;
+}
+function interrogate(pid) {
+  if (!G || (G.phase !== 'day' && G.phase !== 'opening')) return;
+  const t = byId(pid);
+  const mePid = viewerPid();
+  const me = mePid ? byId(mePid) : null;
+  if (!t || !t.alive || !me) return;
+  if (t.id === me.id) { toast('자기 자신은 추궁할 수 없습니다'); return; }
+  if (SQ.q.length > 5 || SQ.busy && SQ.q.length > 3) { toast('아직 대화가 이어지는 중입니다 — 잠시만요'); return; }
+  iqState();
+  G.stats.asks = (G.stats.asks || 0) + 1;
+  queueMe(me.id, questionFor(t), 0);
+  enqueue({ type: 'inter', pid: t.id }, 600);
+  const others = aliveBots().filter(b => b.id !== t.id);
+  if (others.length && chance(0.9)) enqueue({ type: 'say', pid: pick(others).id, kind: 'interReact' }, 0);
+  playSfx('objection'); haptic(18);
+  save(); render();
 }
 
 /* =========================================================
@@ -2149,6 +2682,9 @@ function beginBrief() {
 /* ---------------- opening roleplay (DAY 1 · 사건 직후) ---------------- */
 function beginOpening() {
   UI.pick = null; UI.peek = false; UI.passOk = null; UI.typing = null; UI.pinSel = null;
+  resetSpeakQueue();
+  G.inv = { round: 1, used: 0, zones: {}, log: [] };
+  G.inter = { round: 1, log: [] };
   G.phase = 'opening'; G.stage = 'rp';
   G.round = 1;
   G.turn = null; G.votes = {}; G.verdicts = {}; G.nom = null; G.defense = null; G.verdict = null; G.exec = null; G.dawn = null;
@@ -2164,6 +2700,9 @@ function beginOpening() {
 /* ---------------- day ---------------- */
 function beginDay() {
   UI.pick = null; UI.peek = false; UI.passOk = null; UI.typing = null;
+  resetSpeakQueue();
+  G.inv = { round: G.round, used: 0, zones: {}, log: [] };
+  G.inter = { round: G.round, log: [] };
   G.phase = 'day'; G.stage = 'talk';
   G.votes = {}; G.verdicts = {}; G.nom = null; G.defense = null; G.verdict = null; G.exec = null; G.dawn = null;
   G.debateLines = 0; G.debateOpen = false; G.turn = null;
@@ -2190,8 +2729,8 @@ function openDebate() {
 function castNomination(pid, targetId) {
   G.votes[pid] = targetId;
   const me = byId(pid);
-  if (targetId === 'skip') addChat(me, '오늘은 지목하지 않을게요. 근거가 약해요.', 'me');
-  else { const t = byId(targetId); addChat(me, `저는 ${t.name} 씨라고 봐요.`, 'me'); }
+  if (targetId === 'skip') queueMe(me.id, '오늘은 지목하지 않을게요. 근거가 약해요.', 0);
+  else { const t = byId(targetId); queueMe(me.id, `저는 ${t.name} 씨라고 봐요.`, 0); }
   save(); render();
   after(500, () => { if (advanceTurn()) runBotVotes(); else render(); });
 }
@@ -2246,7 +2785,7 @@ function tallyNomination() {
   target.nominatedCount = (target.nominatedCount || 0) + 1;
   if (target.role === 'politician') {
     G.phase = 'day'; G.stage = 'politician';
-    addChat(target, '🏛️ 정치인 특권 발동! 오늘 저는 처형되지 않습니다.', 'bot');
+    queueSay(target, 0, '🏛️ 정치인 특권 발동! 오늘 저는 처형되지 않습니다.');
     playSfx('gong');
     save(); render(); return;
   }
@@ -2255,6 +2794,7 @@ function tallyNomination() {
 
 /* ---------------- defense ---------------- */
 function beginDefense(pid) {
+  resetSpeakQueue();
   const p = byId(pid);
   G.phase = 'defense'; G.stage = 'defense';
   G.defense = { pid, kind: null, text: null, strength: 0 };
@@ -2370,6 +2910,7 @@ function afterDay() {
 /* ---------------- night ---------------- */
 function beginNight() {
   UI.pick = null; UI.peek = false; UI.passOk = null; UI.typing = null;
+  resetSpeakQueue();
   G.phase = 'night'; G.stage = 'act';
   G.night = {}; G.votes = {}; G.verdicts = {}; G.defense = null; G.verdict = null; G.exec = null; G.dawn = null;
   G.nightMafiaTarget = null;
@@ -2507,6 +3048,7 @@ function checkWin() {
 }
 
 function endGame(winner) {
+  resetSpeakQueue();
   G.phase = 'end'; G.stage = 'result'; G.winner = winner;
   const mafs = G.players.filter(p => p.role === 'mafia');
   if (G.players.some(p => !p.isBot) && mafs.length) {
@@ -2596,12 +3138,11 @@ const GESTURES = {
 function sendGesture(kind) {
   const me = byId(pendingActor() || G.humans[0]);
   if (!me || !isSilent(me)) return;
-  addChat(me, GESTURES[kind] || GESTURES.hush, 'me');
+  queueMe(me.id, GESTURES[kind] || GESTURES.hush, 0);
   playSfx('tick'); haptic(18);
-  save(); render();
   const bots = aliveBots();
   if (!bots.length) return;
-  queueSpeak(pick(bots), rnd(900, 1900), kind === 'point' ? 'react' : 'alibiq');
+  queueSpeak(pick(bots), 0, kind === 'point' ? 'react' : 'alibiq');
 }
 
 /* =========================================================
@@ -3644,7 +4185,7 @@ function dealScreen() {
   <div class="panel casebrief">
     <div class="h-sec"><span class="n">CASE</span> 사건 개요</div>
     <div class="cbt">${esc(sc.title)}</div>
-    ${sc.brief.map(b => `<p class="cbp">${esc(b)}</p>`).join('')}
+    ${sc.story.slice(0, 2).map(b => `<p class="cbp">${esc(b)}</p>`).join('')}
     <div class="cbv">피해자 · ${esc(sc.victim.name)} (${sc.victim.age}세, ${esc(sc.victim.role)})</div>
   </div>
   <div class="dealwho">${esc(p.name)} 님의 역할</div>
@@ -3699,13 +4240,23 @@ function briefScreen() {
       ${files.map((f, i) => `<div class="dos-cell" style="animation-delay:${0.12 + i * 0.07}s"><span>${esc(f[0])}</span><b>${esc(f[1])}</b></div>`).join('')}
     </div>
     <div class="dos-lines">
-      ${sc.brief.map((b, i) => `<div class="dos-line" style="animation-delay:${0.32 + i * 0.12}s">${esc(b)}</div>`).join('')}
+      ${sc.story.map((b, i) => `<div class="dos-line" style="animation-delay:${0.28 + i * 0.1}s">${esc(b)}</div>`).join('')}
     </div>
+    <div class="vicbox">피해자 · <b>${esc(sc.victim.name)}</b> (${sc.victim.age}세, ${esc(sc.victim.role)}) — ${esc(sc.victim.desc || '')}</div>
     <div class="dos-foot"><span>용의자 <b>${n}명</b></span><span class="sep">/</span><span>그중 <b>1명</b>이 범인</span><span class="sep">/</span><span>감식 결과 <b>2건</b> 도착</span></div>
+  </div>
+  <div class="panel">
+    <div class="h-sec"><span class="n">⏱</span> 사건 타임라인 <span class="hx">${esc(sc.kicker.split('—')[0].replace('CASE', '').trim())}</span></div>
+    <div class="casetl">${(sc.timeline || []).map(t => `<div class="tl"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join('')}</div>
+  </div>
+  <div class="panel">
+    <div class="h-sec"><span class="n">🕸</span> 엮인 사람들의 연결 단서 <span class="hx">${n}명</span></div>
+    <div class="boardhint">수사 본부가 확인한 사실만 적어 두었습니다. 진짜 동기인지, 누가 심은 말인지는 아직 모릅니다.</div>
+    <div class="ties">${G.players.map(p => `<div class="tie"><span class="tt">${p.seat}번</span><span>${esc(p.tie || '')}</span></div>`).join('')}</div>
   </div>
   <div class="panel tight">
     <div class="h-sec"><span class="n">!</span> 수사 지침</div>
-    <div class="tiny" style="line-height:1.62">낮에는 단서로 지목하고, 최후 변론 뒤 찬반 투표로 처형을 정합니다. 범인은 밤마다 한 명을 처리합니다. 단서 카드를 탭한 뒤 승객을 탭하면 <b style="color:var(--clue)">📌 의심 핀</b>이 꽂혀 토론이 쉬워집니다.</div>
+    <div class="tiny" style="line-height:1.62">낮에는 단서로 지목하고, 최후 변론 뒤 찬반 투표로 처형을 정합니다. 범인은 밤마다 한 명을 처리합니다. 단서 카드를 탭한 뒤 승객을 탭하면 <b style="color:var(--clue)">📌 의심 핀</b>이 꽂혀 토론이 쉬워집니다. 낮과 사건 직후에는 <b style="color:var(--clue)">🔍 현장 조사</b>와 <b style="color:var(--clue)">👉 알리바이 추궁</b>으로 직접 뚫고 들어갈 수 있습니다.</div>
   </div>
   <div class="stack" style="margin-bottom:14px"><button class="btn pri big-btn" data-act="continue">🕯️ 수사 개시 — DAY 1</button></div>
   <div class="foot">${esc(sc.victim.name)} (${sc.victim.age}세, ${esc(sc.victim.role)}) · ${esc(sc.weather)}</div>`;
@@ -3726,9 +4277,12 @@ function openingScreen() {
   <div class="panel">
     <div class="h-sec"><span class="n">02</span> OPENING SCENE <span class="hx">${esc(sc.code)}</span></div>
     <div class="cbt">${esc(sc.title)}</div>
-    ${sc.brief.map(b => `<p class="scene-p">${esc(b)}</p>`).join('')}
-    <div class="scenenote">아직 아무도 죽지 않았다. 모두가 서로를 살피고 있다 — 첫 정전이 오기 전에 말을 걸어보세요.</div>
+    ${sc.story.slice(2).map(b => `<p class="scene-p">${esc(b)}</p>`).join('')}
+    <div class="casetl">${(sc.timeline || []).map(t => `<div class="tl"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join('')}</div>
+    <div class="scenenote">아직 아무도 죽지 않았다. 모두가 서로를 살피고 있다 — 첫 정전이 오기 전에 현장을 뜯어보고, 사람을 조여 보세요.</div>
   </div>
+  ${invPanel()}
+  ${iqPanel()}
   <div class="panel">
     <div class="h-sec"><span class="n">03</span> LIVE ALIBI <span class="hx">${alive.length}명</span></div>
     <div class="chat" id="chatlog">${chatHTML()}${UI.typing ? `<div class="typing"><span class="tdot"></span>${esc((byId(UI.typing) || {}).name || '')} 님이 입력 중…</div>` : ''}</div>
@@ -3742,6 +4296,7 @@ function openingScreen() {
       <div class="sps">${esc(p.cast.tag)}</div>
       ${isSilent(p) ? '<span class="pinbadge">🔇</span>' : ''}
     </div>`).join('')}</div>
+    <div class="ties small-gap">${alive.map(p => `<div class="tie"><span class="tt">${p.seat}번</span><span><b style="color:#e8eef7">${esc(p.name)}</b> — ${esc(tieTail(p))}</span></div>`).join('')}</div>
   </div>
   <div class="stack" style="margin-bottom:14px">
     <button class="btn pri big-btn" data-act="firstnight" ${ready ? '' : 'disabled'}>🌑 자정 — 첫 정전</button>
@@ -3777,7 +4332,9 @@ function tensionInfo() {
   const msgs = G.chat.filter(m => m.round === G.round && (m.kind === 'me' || m.kind === 'bot')).length;
   const votes = Object.keys(G.votes || {}).length;
   const clues = G.clues.filter(c => c.round).length;
-  let v = 12 + msgs * 3.4 + votes * 9 + clues * 2.4;
+  const asks = (G.inter && G.inter.round === G.round) ? G.inter.log.length : 0;
+  const digs = (G.inv && G.inv.round === G.round) ? G.inv.used : 0;
+  let v = 12 + msgs * 3.4 + votes * 9 + clues * 2.4 + asks * 4.5 + digs * 4;
   if (G.defense) v += 18;
   v = Math.max(8, Math.min(100, Math.round(v)));
   const lv = v < 25 ? '정적' : v < 48 ? '긴장' : v < 72 ? '고조' : '폭발 직전';
@@ -3791,6 +4348,51 @@ function tensionHTML() {
     <span class="tval">${t.lv} ${t.v}%</span>
   </div>`;
 }
+/* ---- 능동적 현장 조사 ---- */
+function invPanel() {
+  if (!G || (G.phase !== 'day' && G.phase !== 'opening')) return '';
+  const sc = SC();
+  const st = invState();
+  const zones = sc.zones || [];
+  const left = Math.max(0, INV_MAX - st.used);
+  return `<div class="panel invpanel">
+    <div class="h-sec"><span class="n">🔍</span> 현장 구역 조사 <span class="hx">${st.used}/${INV_MAX}</span></div>
+    <div class="boardhint">${left > 0
+      ? `이번 라운드에 <b>${left}곳</b>을 직접 조사할 수 있습니다. 숨은 단서나 현장 묘사를 즉시 확보합니다.`
+      : '이번 라운드 조사는 끝났습니다 — 다음 라운드에 다시 열립니다.'}</div>
+    <div class="zonegrid">${zones.map(z => {
+      const done = !!st.zones[z.id];
+      const dis = done || left <= 0;
+      return `<button class="zone${done ? ' done' : ''}" data-act="searchzone" data-zid="${esc(z.id)}" ${dis ? 'disabled' : ''}>
+        <span class="zi">${z.icon}</span><span class="zn">${esc(z.name)}</span>
+        <span class="zs">${done ? '조사 완료' : left <= 0 ? '한도 소진' : '조사하기'}</span></button>`;
+    }).join('')}</div>
+    ${st.log.length ? `<div class="invlog">${st.log.map(r => `<div class="invrow${r.clue ? ' found' : ''}">
+      <span class="ik">${r.icon}</span><span class="it"><span class="iz">${esc(r.name)}${r.clue ? ' · 새 증거' : ''}</span>${esc(r.text)}</span></div>`).join('')}</div>` : ''}
+  </div>`;
+}
+
+/* ---- 용의자 알리바이 추궁 ---- */
+function iqPanel() {
+  if (!G || (G.phase !== 'day' && G.phase !== 'opening')) return '';
+  const mePid = viewerPid();
+  const me = mePid ? byId(mePid) : null;
+  const others = alivePlayers().filter(p => !me || p.id !== me.id);
+  if (!me || !others.length) return '';
+  const st = iqState();
+  const asked = {};
+  st.log.forEach(r => { asked[r.pid] = (asked[r.pid] || 0) + 1; });
+  return `<div class="panel iqpanel">
+    <div class="h-sec"><span class="n">👉</span> 알리바이 추궁 <span class="hx">${st.log.length}회</span></div>
+    <div class="boardhint">생존자를 탭하면 <b>즉시 압박 질문</b>이 들어갑니다. 상대는 알리바이와 단서에 맞춰 바로 대답하고, 주변 인물도 반응합니다.</div>
+    <div class="suspgrid">${others.map(p => `<button class="susp iq" data-act="interrogate" data-pid="${p.id}">
+      <div class="spav">${portraitHTML(p)}</div>
+      <div class="spn">${esc(p.name)}</div>
+      <div class="sps">${asked[p.id] ? '추궁 ' + asked[p.id] + '회' : '추궁하기'}</div></button>`).join('')}</div>
+    ${st.log.length ? `<div class="iqlog">${st.log.slice(-3).map(r => `<div class="iqrow"><b>${esc(r.name)}</b><span>${esc(shortText(r.text, 62))}</span></div>`).join('')}</div>` : ''}
+  </div>`;
+}
+
 function suspectBoard() {
   const vid = pinViewer();
   const store = pinStore(vid);
@@ -3833,7 +4435,8 @@ function caseStrip() {
     <div class="cs-row"><span class="cs-k">CASE ${esc(sc.code)}</span>
       <span class="cs-t">${esc(sc.victim.name)} · ${esc(sc.trick)} · ${esc(sc.weather)}</span>
       <span class="cs-x">${UI.caseOpen ? '▲' : '▼'}</span></div>
-    ${UI.caseOpen ? `<div class="cs-body">${sc.brief.map(b => `<p>${esc(b)}</p>`).join('')}
+    ${UI.caseOpen ? `<div class="cs-body">${sc.story.map(b => `<p>${esc(b)}</p>`).join('')}
+      <div class="casetl">${(sc.timeline || []).map(t => `<div class="tl"><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join('')}</div>
       <div class="cs-meta"><span>동기 · ${esc(sc.motive)}</span><span>트릭 · ${esc(sc.trick)}</span></div></div>` : ''}
   </div>`;
 }
@@ -3844,6 +4447,7 @@ function chatHTML() {
     const shown = (typeof m.shownLen === 'number' && m.shownLen < m.text.length) ? m.text.slice(0, m.shownLen) : m.text;
     if (m.kind === 'sys') return `<div class="msg sys" data-mid="${m.id}"><div class="tx">${esc(shown)}</div></div>`;
     if (m.kind === 'env') return `<div class="msg env" data-mid="${m.id}"><div class="tx">${esc(shown)}</div></div>`;
+    if (m.kind === 'inv') return `<div class="msg inv" data-mid="${m.id}"><div class="tx">${esc(shown)}</div></div>`;
     const p = m.pid ? byId(m.pid) : null;
     const me = p && G.humans.includes(p.id);
     const ac = (p && p.cast && p.cast.look && p.cast.look.accent) || '#5c667a';
@@ -3900,6 +4504,8 @@ function dayScreen() {
         ${clues.length ? clues.map((c, i) => evidenceCard(c, i, { pin: true })).join('') : '<div class="muted">아직 감식 결과가 없습니다.</div>'}
         ${(fresh.length && G.round > 1) ? `<div class="freshnote">▲ 이번 밤에 새로 나온 단서 ${fresh.length}건</div>` : ''}
       </div>
+      ${invPanel()}
+      ${iqPanel()}
       ${suspectBoard()}
       <div class="panel">
         <div class="h-sec"><span class="n">04</span> LIVE ALIBI <span class="hx">${alive.length}명 접속</span></div>
@@ -4363,6 +4969,8 @@ document.addEventListener('click', e => {
       store[sid] = arr;
       save(); render(); break;
     }
+    case 'searchzone': { searchZone(t.dataset.zid); break; }
+    case 'interrogate': { interrogate(t.dataset.pid); break; }
     case 'pinclear': {
       G.pins[pinViewer()] = {};
       UI.pinSel = null;
@@ -4385,9 +4993,9 @@ document.addEventListener('click', e => {
       if (G.phase === 'day' || G.phase === 'opening' || G.phase === 'defense') {
         const bots = shuffle(aliveBots());
         if (bots.length) {
-          botSpeak(bots[0]);
-          if (bots[1]) queueSpeak(bots[1], 1100);
-          if (bots[2]) queueSpeak(bots[2], 2300);
+          queueSpeak(bots[0], 0);
+          if (bots[1]) queueSpeak(bots[1], 0);
+          if (bots[2]) queueSpeak(bots[2], 0);
         }
         toast('💬 승객들이 다시 입을 엽니다'); haptic(18);
       } break;
