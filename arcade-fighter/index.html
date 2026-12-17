@@ -416,7 +416,7 @@
     .selSheet{max-height:74%;}
   }
   @media (min-width:820px){
-    .selSheet{max-height:72%;}
+    .selSheet{max-height:88%;}
     .cards{gap:12px;}
     #stage{max-height:calc(100dvh - 210px); align-self:center; width:100%;}
   }
@@ -878,6 +878,8 @@
     resize: function (cv) {
       var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       var cw = cv.clientWidth || 960, ch = cv.clientHeight || 540;
+      /* cap backing-store width so large/software canvases still hold 60fps */
+      if (cw * dpr > 1440) dpr = 1440 / cw;
       if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(ch * dpr)) {
         cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
       }
@@ -2799,11 +2801,19 @@
   var GROUND = NF.GROUND, WORLD_W = NF.WORLD_W;
 
   /* ══════════ SANABI-style artwork (portraits + key visual) ══════════ */
-  NF.Art = { portraits: {}, keyvis: null, ok: {} };
+  NF.Art = { portraits: {}, thumb: {}, keyvis: null, ok: {} };
   (function () {
     ['jin', 'reina', 'titan', 'zerok'].forEach(function (id) {
       var im = new Image();
-      im.onload = function () { NF.Art.ok[id] = true; };
+      im.onload = function () {
+        NF.Art.ok[id] = true;
+        /* small 128px thumbnail cached for the HUD (cheap per-frame blit) */
+        try {
+          var tc = document.createElement('canvas'); tc.width = 128; tc.height = 128;
+          tc.getContext('2d').drawImage(im, 0, 0, 128, 128);
+          NF.Art.thumb[id] = tc;
+        } catch (e) { }
+      };
       im.onerror = function () { NF.Art.ok[id] = false; };
       im.src = 'assets/' + id + '.png';
       NF.Art.portraits[id] = im;
@@ -4241,12 +4251,14 @@
       }
       g.restore();
     }
-    /* spotlights from top (cached beams) */
-    g.save();
-    g.globalCompositeOperation = 'lighter';
-    g.drawImage(bg.beamImgA, -20 + Math.sin(t * .5) * 14, -50);
-    g.drawImage(bg.beamImgB, 810 + Math.cos(t * .42) * 14, -50);
-    g.restore();
+    /* spotlights from top (cached beams) — skipped on the key-visual rooftop where the art already carries the light */
+    if (!(kvOn && kind === 'rooftop')) {
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      g.drawImage(bg.beamImgA, -20 + Math.sin(t * .5) * 14, -50);
+      g.drawImage(bg.beamImgB, 810 + Math.cos(t * .42) * 14, -50);
+      g.restore();
+    }
     /* moving energy pulse on the stage edge */
     g.save();
     g.globalCompositeOperation = 'lighter';
@@ -4642,7 +4654,7 @@
       else { g.moveTo(x, y); g.lineTo(x + w - sk, y); g.lineTo(x + w, y + h); g.lineTo(x + sk, y + h); }
       g.closePath();
     }
-    var img = NF.artPortrait(id);
+    var img = (NF.Art.thumb && NF.Art.thumb[id]) || NF.artPortrait(id);
     g.save();
     /* back shadow + accent glow */
     g.save();
@@ -5132,8 +5144,8 @@
   function reflection(g, f, t) {
     g.save();
     g.beginPath(); g.rect(0, GROUND + 2, WORLD_W, 74); g.clip();
-    g.globalAlpha = .34;
-    NF.drawFighter(g, f, { flipY: true, alpha: .18, tint: null, ySquash: .92 });
+    g.globalAlpha = .30;
+    NF.drawFighter(g, f, { flipY: true, alpha: .22, tint: '#8fb8e6', noOutline: true, ySquash: .92 });
     g.restore();
   }
 
@@ -5368,18 +5380,27 @@
     g.restore();
   };
 
+  var underGlowCache = {};
+  function underGlowSprite(color) {
+    var sp = underGlowCache[color];
+    if (sp) return sp;
+    sp = document.createElement('canvas'); sp.width = 220; sp.height = 220;
+    var sg = sp.getContext('2d');
+    var gr = sg.createRadialGradient(110, 110, 2, 110, 110, 110);
+    gr.addColorStop(0, rgba(color, .30));
+    gr.addColorStop(1, rgba(color, 0));
+    sg.fillStyle = gr; sg.beginPath(); sg.arc(110, 110, 110, 0, TAU); sg.fill();
+    underGlowCache[color] = sp;
+    return sp;
+  }
   function drawUnderGlow(g, G) {
     var p1 = G.p1, p2 = G.p2;
     if (!p1) return;
     g.save();
     g.globalCompositeOperation = 'lighter';
-    [p1, p2].forEach(function (f) {
-      var gr = g.createRadialGradient(f.x, GROUND, 2, f.x, GROUND, 110);
-      gr.addColorStop(0, rgba(f.def.accent, .16));
-      gr.addColorStop(1, rgba(f.def.accent, 0));
-      g.fillStyle = gr;
-      g.beginPath(); g.ellipse(f.x, GROUND, 110, 22, 0, 0, TAU); g.fill();
-    });
+    g.globalAlpha = .55;
+    g.drawImage(underGlowSprite(p1.def.accent), p1.x - 110, GROUND - 22, 220, 44);
+    if (p2) g.drawImage(underGlowSprite(p2.def.accent), p2.x - 110, GROUND - 22, 220, 44);
     g.restore();
   }
 
