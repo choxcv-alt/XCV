@@ -132,7 +132,19 @@
     box-shadow:0 8px 20px -14px rgba(0,0,0,.9);
   }
   .fighterCard:active{transform:scale(.975);}
-  .fighterCard canvas{width:100%; height:auto; aspect-ratio:320/240; display:block; background:radial-gradient(70% 80% at 50% 34%, rgba(255,255,255,.10), transparent 70%);}
+  .fc-art{position:relative; width:100%; aspect-ratio:1/1; overflow:hidden; background:#070b14;}
+  .fc-art .fc-fb{position:absolute; inset:0; width:100%; height:100%; display:block; background:radial-gradient(70% 80% at 50% 34%, rgba(255,255,255,.10), transparent 70%);}
+  .fc-art .fc-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; z-index:1;
+    filter:saturate(.80) brightness(.86); transition:transform .28s ease, filter .28s ease;}
+  .fc-art::after{content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    background:linear-gradient(180deg, rgba(4,6,14,0) 40%, rgba(4,6,14,.94) 100%),
+      repeating-linear-gradient(180deg, rgba(190,220,255,.06) 0 1px, transparent 1px 3px);}
+  .fc-art::before{content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), inset 0 -26px 22px -14px rgba(4,6,14,.9);}
+  .fc-num{position:absolute; right:6px; bottom:4px; z-index:3; font-family:var(--mono); font-size:9px; letter-spacing:.14em;
+    color:rgba(220,240,255,.78); text-shadow:0 1px 3px #000;}
+  .fighterCard.on .fc-art .fc-img{filter:saturate(1.1) brightness(1.05); transform:scale(1.055);}
+  .fighterCard.cursor .fc-art .fc-img{filter:saturate(1.05) brightness(1);}
   .fc-body{padding:6px 8px 8px; display:flex; flex-direction:column; gap:2px;}
   .fc-name{font-weight:900; font-size:clamp(12px,3.2vw,15px); letter-spacing:.02em; display:flex; align-items:baseline; gap:5px;}
   .fc-name em{font-style:normal; font-family:var(--mono); font-size:9px; color:#8aa0bd; letter-spacing:.1em;}
@@ -173,7 +185,25 @@
   .vsLine{display:flex; align-items:center; justify-content:center; gap:8px; font-family:var(--mono); font-size:9px; letter-spacing:.3em; color:#7f93b0;}
 
   /* pause / result panels */
-  #scrPause,#scrResult{align-items:center; justify-content:center; background:rgba(3,5,10,.72); backdrop-filter:blur(10px); padding:18px;}
+  #scrPause{background:rgba(3,5,10,.72); backdrop-filter:blur(10px);}
+  #scrResult{background:linear-gradient(180deg, rgba(3,5,10,.60), rgba(3,5,10,.86)), url(assets/sanabi-bg.png) center 38%/cover no-repeat;}
+  #scrPause,#scrResult{align-items:center; justify-content:center; padding:18px;}
+  .resFaces{display:flex; align-items:center; justify-content:center; gap:8px; margin:2px 0 4px;}
+  .resFace{position:relative; width:86px; height:86px; flex:0 0 auto; filter:drop-shadow(0 0 12px var(--fa,#22e6ff)); transition:width .2s, height .2s;}
+  .rf-in{width:100%; height:100%; padding:2px; background:linear-gradient(155deg, var(--fa,#22e6ff), rgba(255,255,255,.72) 42%, var(--fa,#22e6ff));
+    clip-path:polygon(14% 0, 100% 0, 86% 100%, 0 100%);}
+  .resFace.sideR .rf-in{clip-path:polygon(0 0, 86% 0, 100% 100%, 14% 100%);}
+  .rf-img{width:100%; height:100%; overflow:hidden; background:#070b14;
+    clip-path:polygon(14% 0, 100% 0, 86% 100%, 0 100%);}
+  .resFace.sideR .rf-img{clip-path:polygon(0 0, 86% 0, 100% 100%, 14% 100%);}
+  .rf-img img{width:100%; height:100%; object-fit:cover; display:block;}
+  .resFace span{position:absolute; left:50%; bottom:-7px; transform:translateX(-50%); z-index:2; font-family:var(--mono); font-size:8px;
+    letter-spacing:.14em; color:#fff; background:rgba(4,8,16,.86); border:1px solid rgba(150,185,255,.28); padding:1px 5px; border-radius:4px; white-space:nowrap;}
+  .resFace.win{width:102px; height:102px;}
+  .resFace.lose img{filter:grayscale(.72) brightness(.6);}
+  .resFace.lose{filter:drop-shadow(0 0 0 transparent);}
+  .resVs{font-family:var(--mono); font-size:11px; font-weight:900; letter-spacing:.08em; color:#ffd166;
+    text-shadow:0 0 14px rgba(255,209,102,.9);}
   .panel{width:min(340px,92%); display:flex; flex-direction:column; gap:9px; padding:18px;
     border-radius:22px; border:1px solid rgba(150,185,255,.22);
     background:linear-gradient(180deg, rgba(18,27,46,.96), rgba(7,11,20,.98));
@@ -286,7 +316,7 @@
     #util .ubtn{width:30px; height:30px; font-size:13px;}
     .selSheet{max-height:86%; padding-bottom:calc(10px + var(--safe-b));}
     .cards{grid-template-columns:repeat(4,1fr);}
-    .fighterCard canvas{height:auto;}
+    .fc-art{aspect-ratio:4/3;}
   }
   @media (orientation:portrait){
     .selSheet{max-height:74%;}
@@ -294,7 +324,6 @@
   @media (min-width:820px){
     .selSheet{max-height:72%;}
     .cards{gap:12px;}
-    .fighterCard canvas{height:auto;}
     #stage{max-height:calc(100dvh - 210px); align-self:center; width:100%;}
   }
   @media (prefers-reduced-motion:reduce){
@@ -329,7 +358,7 @@
       <div class="titleBottom">
         <button class="btn primary" id="btnStart">▶ TAP TO START</button>
         <div class="recLine" id="recLine">WIN STREAK 0 · 최고 0연승 · 최대 콤보 0</div>
-        <div class="hint"><b>4 파이터</b> · 콤보 · 필살기 · 초필(MAX 1/2/3) · 가드 · 잡기<br>달리기 · 백스텝 · 스턴 · 스테이지 3종 · iPhone/PC 지원<span class="portraitOnly"> · 가로로 돌리면 더 넓게</span></div>
+        <div class="hint"><b>4 파이터</b> · 콤보 · 필살 3종 · 초필(MAX 1/2/3) · 슈퍼 캔슬 · 중단/하단 가드 · 잡기<br>달리기 · 백스텝 · 스턴 · 스테이지 3종 · iPhone/PC 지원<span class="portraitOnly"> · 가로로 돌리면 더 넓게</span></div>
       </div>
     </div>
 
@@ -381,6 +410,11 @@
     <div class="screen hidden" id="scrResult">
       <div class="panel">
         <h2>Match Result</h2>
+        <div class="resFaces" id="resFaces">
+          <div class="resFace" id="resFace1"><div class="rf-in"><div class="rf-img"><img id="resImg1" alt="" /></div></div><span id="resTag1">1P</span></div>
+          <div class="resVs">VS</div>
+          <div class="resFace sideR" id="resFace2"><div class="rf-in"><div class="rf-img"><img id="resImg2" alt="" /></div></div><span id="resTag2">CPU</span></div>
+        </div>
         <div class="resTitle" id="resTitle">YOU WIN</div>
         <div class="resSub" id="resSub"></div>
         <div class="resStats" id="resStats"></div>
@@ -785,7 +819,7 @@
       dur: o.dur != null ? o.dur : (o.s + o.a + o.r),
       phases: [], motion: o.motion || [], spawn: o.spawn || null,
       cancel: o.cancel || [], air: !!o.air, cd: o.cd || 0,
-      armor: o.armor || 0, invuln: o.invuln || 0, cine: !!o.cine,
+      armor: o.armor || 0, invuln: o.invuln || 0, cine: !!o.cine, teleport: !!o.teleport,
       superMove: !!o.superMove, sfx: o.sfx || '', landCancel: !!o.landCancel,
       pullTo: o.pullTo != null ? o.pullTo : null, meterCost: o.meterCost || 0
     };
@@ -795,7 +829,7 @@
           id: i, t0: p.t0, t1: p.t1, dmg: p.dmg || 30, hs: p.hs || .3, bs: p.bs || .14,
           stop: p.stop || 4, lvl: p.lvl || 'mid', kb: p.kb || 40, up: p.up || 0, kd: !!p.kd,
           hb: p.hb, chip: p.chip || 0, meter: p.meter || 4, spark: p.spark || 'light',
-          sfx: p.sfx || 'hitL', pull: p.pull || 0, noKnock: !!p.noKnock
+          sfx: p.sfx || 'hitL', pull: p.pull || 0, noKnock: !!p.noKnock, sym: !!(p.sym || o.sym)
         };
       });
     } else {
@@ -803,7 +837,7 @@
         id: 0, t0: o.s, t1: o.s + o.a, dmg: o.dmg, hs: o.hs || .28, bs: o.bs || .13,
         stop: o.stop || 5, lvl: o.lvl || 'mid', kb: o.kb || 70, up: o.up || 0, kd: !!o.kd,
         hb: o.hb, chip: o.chip != null ? o.chip : Math.round((o.dmg || 40) * 0.1),
-        meter: o.meter || 6, spark: o.spark || 'light', sfx: o.sfx2 || 'hitL', pull: o.pull || 0
+        meter: o.meter || 6, spark: o.spark || 'light', sfx: o.sfx2 || 'hitL', pull: o.pull || 0, sym: !!o.sym
       });
     }
     return m;
@@ -849,7 +883,7 @@
     /* ── command normals ── */
     m.fLP = atk({
       id: 'fLP', name: '전진 찌르기', anim: 'lunge', s: .11 * S, a: .07, r: .2 * S,
-      dmg: Math.round(56 * D), hs: .3, bs: .14, stop: 6, kb: 100, meter: 8,
+      dmg: Math.round(56 * D), hs: .3, bs: .14, stop: 6, kb: 100, meter: 8, lvl: 'overhead',
       hb: [18 * R, 88, 92 * R, 46], cancel: ['HP', 'SP1', 'SP2', 'SUPER'], sfx2: 'hitL',
       motion: [{ t0: .02, t1: .17, vx: 340 }]
     });
@@ -888,9 +922,10 @@
     },
     body: { s: 1, hurtH: 202, hurtW: 58, hip: 99, torso: 63, headR: 18, neck: 10, shoulderW: 30, upArm: 38, foreArm: 36, thigh: 48, shin: 48, foot: 27, wArm: 12.6, wLeg: 17, bulk: 1.06 },
     specials: [
-      { cmd: '필살', name: '파동권', en: 'HADO BALL' },
-      { cmd: '↓ + 필살', name: '승룡권', en: 'RISING DRAGON' },
-      { cmd: '초필', name: '진·파동폭', en: 'TRUE WAVE BURST' }
+      { cmd: '필살', name: '파동권', en: 'HADO BALL', desc: '전방으로 파동탄 발사' },
+      { cmd: '↓ + 필살', name: '승룡 어퍼', en: 'RISING DRAGON', desc: '대공 승룡 어퍼 · 상승 중 무적' },
+      { cmd: '초필', name: '진·파동폭', en: 'TRUE WAVE BURST', desc: '연속 파동 폭발' },
+      { cmd: '공중 필살', name: '회전 공중 킥', en: 'CYCLONE KICK', desc: '공중 2단 회전 킥' }
     ],
     quote: '수련은 배신하지 않는다.',
     intro: '정면으로 온다면, 정면으로 받아준다.'
@@ -910,9 +945,10 @@
     },
     body: { s: .955, hurtH: 194, hurtW: 52, hip: 97, torso: 57, headR: 16.2, neck: 9, shoulderW: 24, upArm: 37, foreArm: 35, thigh: 50, shin: 50, foot: 25, wArm: 10.4, wLeg: 14.2, bulk: .96 },
     specials: [
-      { cmd: '필살', name: '전광 돌진 베기', en: 'LIGHTNING RUSH' },
-      { cmd: '↓ + 필살 / 공중', name: '공중 급습', en: 'AIR AMBUSH' },
-      { cmd: '초필', name: '천화난무', en: 'THOUSAND PETALS' }
+      { cmd: '필살', name: '전광 돌진 베기', en: 'LIGHTNING RUSH', desc: '전방으로 2연 돌진 베기' },
+      { cmd: '↓ + 필살', name: '그림자 백스탭', en: 'SHADOW BACKSTAB', desc: '상대 뒤로 순간이동 후 기습 참격' },
+      { cmd: '초필', name: '천화난무', en: 'THOUSAND PETALS', desc: '연속 난무 참격' },
+      { cmd: '공중 필살', name: '공중 급강하 참격', en: 'AIR DIVE SLASH', desc: '공중 급강하참격' }
     ],
     quote: '한 번의 호흡, 한 번의 칼날.',
     intro: '어디를 봐야 할지 모르겠지?'
@@ -932,9 +968,10 @@
     },
     body: { s: 1.06, hurtH: 224, hurtW: 88, hip: 97, torso: 69, headR: 20, neck: 11, shoulderW: 46, upArm: 45, foreArm: 43, thigh: 51, shin: 51, foot: 31, wArm: 18.5, wLeg: 25, bulk: 1.55 },
     specials: [
-      { cmd: '필살', name: '강철 래리어트', en: 'STEEL LARIAT' },
-      { cmd: '↓ + 필살', name: '지진 스매시', en: 'QUAKE SMASH' },
-      { cmd: '초필', name: '기간트 브레이커', en: 'GIGANT BREAKER' }
+      { cmd: '필살', name: '강철 래리어트', en: 'STEEL LARIAT', desc: '돌진 래리어트 · 슈퍼아머 1회' },
+      { cmd: '↓ + 필살', name: '지진 스탬프', en: 'QUAKE STOMP', desc: '지면 충격파 · 하단 + 다운' },
+      { cmd: '초필', name: '기간트 브레이커', en: 'GIGANT BREAKER', desc: '대형 연타 그래플' },
+      { cmd: '공중 필살', name: '메테오 프레스', en: 'METEOR PRESS', desc: '공중 강하 지진 강타' }
     ],
     quote: '부서진 것은 다시 세우면 된다.',
     intro: '작은 놈, 뼈는 몇 개냐?'
@@ -954,9 +991,10 @@
     },
     body: { s: 1, hurtH: 198, hurtW: 56, hip: 99, torso: 60, headR: 16.8, neck: 9.5, shoulderW: 27, upArm: 37, foreArm: 35, thigh: 49, shin: 49, foot: 26, wArm: 11.4, wLeg: 15.2, bulk: 1.0 },
     specials: [
-      { cmd: '필살', name: '플라즈마 단검', en: 'PLASMA EDGE' },
-      { cmd: '↓ + 필살', name: '잔상 기습', en: 'AFTERIMAGE RAID' },
-      { cmd: '초필', name: '뇌전섬', en: 'THUNDER FLASH' }
+      { cmd: '필살', name: '플라즈마 단검', en: 'PLASMA EDGE', desc: '3연 플라즈마 베기' },
+      { cmd: '↓ + 필살', name: '중력 폭발', en: 'GRAVITY BURST', desc: '전방위 중력 폭발 · 양방향 타격' },
+      { cmd: '초필', name: '뇌전섬', en: 'THUNDER FLASH', desc: '연속 뇌전 참격' },
+      { cmd: '공중 필살', name: '공중 플라즈마 연사', en: 'AIR PLASMA BARRAGE', desc: '공중에서 3연발 플라즈마' }
     ],
     quote: '기록되지 않은 일격은 존재하지 않는다.',
     intro: '당신의 데이터를 수집하겠다.'
@@ -1003,11 +1041,14 @@
         ])
       });
       mv.AIRSP = atk({
-        id: 'AIRSP', name: '공중 파동권', anim: 'waveAir', air: true, s: .1, a: .05, r: .3, cd: .4,
-        spawn: { t: .14, type: 'waveAir' }, meter: 0, sfx: 'fire', dur: .45
+        id: 'AIRSP', name: '회전 공중 킥', anim: 'airSpinKick', air: true, s: .08, a: .24, r: .16,
+        dmg: 0, meter: 0, spark: 'heavy', sfx2: 'hitH', dur: .62,
+        multi: [
+          { t0: .08, t1: .16, dmg: 36, hs: .3, bs: .14, stop: 5, kb: 60, hb: [6, 10, 102, 112], spark: 'slash' },
+          { t0: .22, t1: .34, dmg: 64, hs: .42, bs: .18, stop: 8, kb: 240, up: 1, kd: true, hb: [2, 0, 114, 122], spark: 'heavy' }
+        ],
+        motion: [{ t0: .04, t1: .32, vx: 270 }]
       });
-      mv.AIRSP.phases = [];
-      mv.AIRSP.spawn.dmg = 82;
     }
     if (c.id === 'reina') {
       mv.SP1 = atk({
@@ -1021,14 +1062,15 @@
         ]
       });
       mv.SP2 = atk({
-        id: 'SP2', name: '공중 급습', anim: 'ambush', s: .18, a: .22, r: .3, cd: .55,
-        dmg: 112, hs: .6, bs: .2, stop: 9, kb: 120, up: 1, kd: true, lvl: 'overhead', meter: 0,
-        spark: 'slash', hb: [6, 10, 92, 120], sfx2: 'hitH',
-        motion: [{ t0: 0, t1: .22, vx: 300, vy: -620 }, { t0: .24, t1: .44, vx: 420, vy: 900 }],
-        dur: .95
+        id: 'SP2', name: '그림자 백스탭', anim: 'backstab', s: .12, a: .16, r: .3, cd: .55,
+        dmg: 0, meter: 0, spark: 'slash', sfx2: 'hitH', teleport: true, dur: .95, sfx: 'teleport',
+        multi: [
+          { t0: .16, t1: .26, dmg: 34, hs: .34, bs: .15, stop: 6, kb: 40, hb: [10, 40, 122, 152], spark: 'slash', sfx: 'hitL' },
+          { t0: .36, t1: .52, dmg: 88, hs: .5, bs: .2, stop: 10, kb: 230, up: 1, kd: true, hb: [0, 20, 134, 154], spark: 'heavy', sfx: 'hitH' }
+        ]
       });
       mv.AIRSP = atk({
-        id: 'AIRSP', name: '공중 급습', anim: 'diveSlash', air: true, s: .06, a: .3, r: .1,
+        id: 'AIRSP', name: '공중 급강하 참격', anim: 'diveSlash', air: true, s: .06, a: .3, r: .1,
         dmg: 96, hs: .5, bs: .18, stop: 8, kb: 110, up: 1, kd: true, lvl: 'overhead', meter: 0,
         spark: 'slash', hb: [4, 10, 96, 130], sfx2: 'hitH', dur: .5,
         motion: [{ t0: 0, t1: .3, vx: 260, vy: 1100 }]
@@ -1060,14 +1102,15 @@
         ]
       });
       mv.SP2 = atk({
-        id: 'SP2', name: '지진 스매시', anim: 'pound', s: .28, a: .12, r: .4, cd: .6,
-        dmg: 128, hs: .6, bs: .24, stop: 12, kb: 160, up: 1, kd: true, lvl: 'low', meter: 0,
+        id: 'SP2', name: '지진 스탬프', anim: 'pound', s: .28, a: .12, r: .4, cd: .6,
+        dmg: 118, hs: .6, bs: .24, stop: 12, kb: 160, up: 1, kd: true, lvl: 'low', meter: 0,
         spark: 'quake', hb: [-70, 0, 300, 72], sfx2: 'hitH', shake: 22, dur: .85,
+        spawn: { t: .3, type: 'quake', dmg: 46 },
         motion: [{ t0: .06, t1: .22, vx: 220 }]
       });
       mv.AIRSP = atk({
-        id: 'AIRSP', name: '공중 지진 강타', anim: 'airPound', air: true, s: .08, a: .2, r: .1,
-        dmg: 104, hs: .5, bs: .2, stop: 10, kb: 120, up: 1, kd: true, lvl: 'overhead', meter: 0,
+        id: 'AIRSP', name: '메테오 프레스', anim: 'airPound', air: true, s: .08, a: .2, r: .1,
+        dmg: 112, hs: .5, bs: .2, stop: 10, kb: 130, up: 1, kd: true, lvl: 'overhead', meter: 0,
         spark: 'quake', hb: [-40, 0, 180, 100], sfx2: 'hitH', dur: .5,
         motion: [{ t0: 0, t1: .25, vx: 200, vy: 1000 }]
       });
@@ -1097,17 +1140,21 @@
         ]
       });
       mv.SP2 = atk({
-        id: 'SP2', name: '잔상 기습', anim: 'teleport', s: .16, a: .1, r: .32, cd: .7,
-        dmg: 118, hs: .55, bs: .2, stop: 10, kb: 180, up: 1, kd: true, meter: 0, spark: 'plasma',
-        hb: [4, 40, 96, 130], sfx2: 'hitH',
-        teleport: true, dur: .8, sfx: 'teleport'
+        id: 'SP2', name: '중력 폭발', anim: 'gravityBurst', s: .16, a: .2, r: .3, cd: .7,
+        dmg: 0, hs: .4, bs: .18, stop: 8, kb: 60, meter: 0, spark: 'gravity', armor: .34,
+        hb: [0, 0, 0, 0], sfx2: 'hitH', dur: .86, sym: true,
+        multi: [
+          { t0: .16, t1: .28, dmg: 42, hs: .36, bs: .16, stop: 6, kb: 30, hb: [0, 10, 230, 200], spark: 'plasma', sym: true },
+          { t0: .42, t1: .56, dmg: 78, hs: .55, bs: .22, stop: 11, kb: 260, up: 1, kd: true, hb: [0, 0, 310, 234], spark: 'gravity', sfx: 'hitH', sym: true }
+        ]
       });
       mv.AIRSP = atk({
-        id: 'AIRSP', name: '잔상 낙하', anim: 'diveSlash', air: true, s: .06, a: .26, r: .12,
-        dmg: 92, hs: .5, bs: .18, stop: 8, kb: 150, up: 1, kd: true, lvl: 'overhead', meter: 0,
-        spark: 'plasma', hb: [4, 10, 96, 130], sfx2: 'hitH', dur: .48,
-        motion: [{ t0: 0, t1: .3, vx: 300, vy: 1050 }]
+        id: 'AIRSP', name: '공중 플라즈마 연사', anim: 'airBarrage', air: true, s: .08, a: .1, r: .2, cd: .3,
+        dmg: 0, meter: 0, spark: 'plasma', dur: .62, sfx: 'fire',
+        spawn: { t: .07, type: 'plasmaAir', count: 3, gap: .09, dmg: 32 },
+        motion: [{ t0: 0, t1: .2, vx: 120 }]
       });
+      mv.AIRSP.phases = [];
       mv.SUPER = atk({
         id: 'SUPER', name: '뇌전섬', anim: 'superThunder', cine: true, superMove: true, meterCost: 100,
         dur: 3.0, sfx: 'super',
@@ -1173,6 +1220,7 @@
     this.crouch = false; this.guard = false; this.guardLow = false;
     this.hitstunT = 0; this.blockstunT = 0; this.invuln = 0; this.armorT = 0; this.armorUsed = false;
     this.superLock = 0; this.spCd = 0; this.landT = 0;
+    this.exBuf = 0; this.specialHitOK = false; this.superCanceled = false; this.didTeleport = false;
     this.combo = 0; this.comboT = 0; this.lastHitAt = -9; this.airCombo = 0;
     this.flash = 0; this.bodyRot = 0; this.rotV = 0;
     this.hitFlashT = 0; this.dashT = 0; this.dashSpeed = 0; this.dashDir = 1;
@@ -1216,8 +1264,13 @@
   Fighter.prototype.hitboxWorld = function (ph) {
     var hb = ph.hb; if (!hb || hb[2] <= 0) return null;
     var w = hb[2], h = hb[3];
-    var x1 = this.facing > 0 ? this.x + hb[0] : this.x - hb[0] - w;
     var y2 = this.y - hb[1], y1 = y2 - h;
+    if (ph.sym) {
+      /* radial hitbox centred on the fighter (both sides) */
+      var scx = this.x + (hb[0] || 0) * this.facing;
+      return { x1: scx - w / 2, x2: scx + w / 2, y1: y1, y2: y2, cx: scx, cy: (y1 + y2) / 2 };
+    }
+    var x1 = this.facing > 0 ? this.x + hb[0] : this.x - hb[0] - w;
     return { x1: x1, x2: x1 + w, y1: y1, y2: y2, cx: (x1 + x1 + w) / 2, cy: (y1 + y2) / 2 };
   };
 
@@ -1246,30 +1299,54 @@
     this.guardLow = this.guard && !!this.in.down;
   };
 
+  Fighter.prototype.isSpecialMove = function (mv) {
+    return !!mv && (mv.id === 'SP1' || mv.id === 'SP2' || mv.id === 'AIRSP');
+  };
+
   Fighter.prototype.tryStartMove = function (id, opp) {
     var mv = this.def.moves[id];
     if (!mv) return false;
+    var superCancel = false;
     if (this.move) {
       if (this.state !== 'attack') return false;
-      if (!this.move.cancel || this.move.cancel.indexOf(id) < 0) return false;
       if (!this.cancelOK) return false;
+      var listed = this.move.cancel && this.move.cancel.indexOf(id) >= 0;
+      superCancel = (id === 'SUPER' && this.isSpecialMove(this.move) && this.specialHitOK && !this.superCanceled);
+      if (!listed && !superCancel) return false;
     }
     this.superMax = false;
+    if (id === 'SP1' || id === 'SP2' || id === 'AIRSP') {
+      if (this.spCd > 0) return false;
+    }
+    if (!mv.air && !this.onGround && !superCancel && id !== 'SP2' && id !== 'AIRSP') return false;
+    if (mv.air && this.onGround) return false;
     if (mv.superMove) {
       if (this.meter < 100) return false;
-      if (!this.onGround) return false;
+      if (!this.onGround && !superCancel) return false;
       if (GAME.phase !== 'fight') return false;
       this.superMax = this.meter >= 200;
       this.meter -= this.superMax ? 200 : 100;
     }
-    if (id === 'SP1' || id === 'SP2' || id === 'AIRSP') {
-      if (this.spCd > 0) return false;
+    if (superCancel) {
+      /* drop to the ground and burn the cancel token with a gold MAX flash */
+      if (!this.onGround) {
+        this.y = GROUND; this.vy = 0; this.vx = 0; this.onGround = true; this.air = false; this.jumps = 0;
+      }
+      GAME.text('SUPER CANCEL!', this.x, this.y - 252, '#ffd166', 24, 'super');
+      GAME.flash = Math.max(GAME.flash, .55); GAME.flashColor = '#ffd166';
+      GAME.ring(this.x, this.y - 100, '#ffd166', 170, .45);
+      GAME.shock(this.x, GROUND, '#ffd166', 240, .4);
+      GAME.speedline(.42, '#ffd166');
+      GAME.shakeIt(10);
+      Audio.sfx('meter');
     }
-    if (!mv.air && !this.onGround && id !== 'SP2' && id !== 'AIRSP') return false;
-    if (mv.air && this.onGround) return false;
-    this.move = mv; this.moveT = 0; this.moveHit = []; this.spawned = false;
+    this.move = mv; this.moveT = 0; this.moveHit = []; this.spawned = 0;
     this.motionsDone = [];
     this.cancelOK = false;
+    this.specialHitOK = false;
+    this.superCanceled = superCancel;
+    this.didTeleport = false;
+    this.exBuf = 0;
     this.throwDone = false;
     this.running = false; this.dashT = 0;
     this.setState('attack');
@@ -1277,6 +1354,7 @@
     if (mv.superMove) {
       this.spCd = mv.dur + .1;
       GAME.beginCine(this, mv);
+      if (superCancel && GAME.cine) GAME.cine.sc = true;
       GAME.dust(this.x, GROUND, 16);
       GAME.shock(this.x, GROUND, this.def.accent, 260, .55);
     } else if (id === 'SP1' || id === 'SP2' || id === 'AIRSP') {
@@ -1288,6 +1366,13 @@
         GAME.shock(this.x, GROUND, this.def.accent, 150, .34);
         GAME.ring(this.x, this.y - 30, this.def.accent, 70, .25);
       }
+      if (mv.armor) { this.armorT = Math.max(this.armorT, mv.armor); this.armorUsed = false; }
+      if (mv.invuln) { this.invuln = Math.max(this.invuln, mv.invuln); }
+      if (id === 'SP2' && this.def.id === 'zerok') {
+        GAME.ring(this.x, this.y - 100, this.def.accent2, 200, .5);
+        GAME.shock(this.x, GROUND, this.def.accent, 260, .45);
+      }
+      if (id === 'AIRSP' && this.def.id === 'jin') GAME.ring(this.x, this.y - 60, this.def.accent2, 96, .3);
     } else {
       Audio.sfx('whiff', { pitch: id === 'HP' || id === 'cHP' || id === 'fLP' ? .7 : 1.1 });
       if (id === 'HP' || id === 'cHP' || id === 'jHP' || id === 'fLP' || id === 'jDHP') {
@@ -1314,6 +1399,7 @@
     if (this.hitstunT > 0) this.hitstunT = Math.max(0, this.hitstunT - dt);
     if (this.blockstunT > 0) this.blockstunT = Math.max(0, this.blockstunT - dt);
     if (this.superLock > 0) this.superLock = Math.max(0, this.superLock - dt);
+    if (this.exBuf > 0) this.exBuf = Math.max(0, this.exBuf - dt);
     if (this.comboT > 0) { this.comboT = Math.max(0, this.comboT - dt); if (this.comboT <= 0) this.combo = 0; }
     this.st += dt;
     this.updateInput(opp);
@@ -1370,7 +1456,13 @@
       this.applyMotion(mv, dt);
       this.updateAttack(mv, opp, dt);
       this.physics(dt);
-      if (this.cancelOK) this.checkActions(opp);
+      if (this.cancelOK) {
+        if (this.exBuf > 0 && this.meter >= 100 && this.isSpecialMove(this.move) && this.tryStartMove('SUPER', opp)) {
+          this.exBuf = 0;
+        } else {
+          this.checkActions(opp);
+        }
+      }
       if (this.move && this.moveT >= mv.dur) {
         if (this.state === 'ko') return;
         if (this.onGround || mv.air) { this.move = null; this.setState('idle'); this.vx = 0; }
@@ -1520,6 +1612,7 @@
 
   Fighter.prototype.checkActions = function (opp) {
     var cur = this.move ? this.move.id : null;
+    if (this.pressed('EX') && this.state === 'attack' && this.isSpecialMove(this.move)) this.exBuf = .22;
     if (cur && !this.cancelOK) return;
     var down = !!this.in.down;
     if (this.pressed('EX')) {
@@ -1576,9 +1669,14 @@
 
   Fighter.prototype.updateAttack = function (mv, opp, dt) {
     if (mv.id === 'THROW') { this.updateThrow(mv, opp, dt); return; }
-    if (mv.spawn && !this.spawned && this.moveT >= mv.spawn.t) {
-      this.spawned = true;
-      GAME.spawnProjectile(this, mv.spawn);
+    if (mv.spawn) {
+      var spn = mv.spawn, scount = spn.count || 1, sgap = spn.gap || .08;
+      for (var si = 0; si < scount; si++) {
+        if (this.spawned <= si && this.moveT >= spn.t + si * sgap) {
+          this.spawned = si + 1;
+          GAME.spawnProjectile(this, spn, si);
+        }
+      }
     }
     if (mv.teleport && this.moveT >= .12 && !this.didTeleport) {
       this.didTeleport = true;
@@ -1590,7 +1688,7 @@
       if (this.moveT >= ph.t0 && this.moveT <= ph.t1) {
         var hb = this.hitboxWorld(ph);
         if (!hb) continue;
-        if (opp && opp.hp > 0 && boxOverlap(hb, opp.hurtbox())) {
+        if (opp && opp.hp > 0 && opp.invuln <= 0 && boxOverlap(hb, opp.hurtbox())) {
           this.moveHit[i] = true;
           this.cancelOK = true;
           GAME.landHit(this, opp, ph, mv, i === mv.phases.length - 1);
@@ -1796,6 +1894,9 @@
       p1.combo = p2.combo = 0; p1.comboT = p2.comboT = 0;
       p1.invuln = p2.invuln = 0;
       p1.spCd = p2.spCd = 0;
+      p1.exBuf = p2.exBuf = 0; p1.specialHitOK = p2.specialHitOK = false;
+      p1.superCanceled = p2.superCanceled = false; p1.didTeleport = p2.didTeleport = false;
+      p1.armorT = p2.armorT = 0; p1.armorUsed = p2.armorUsed = false; p1.spawned = p2.spawned = 0;
       p1.afterimages.length = 0; p2.afterimages.length = 0;
       p1.hitFlashT = p2.hitFlashT = 0;
       p1.dashT = p2.dashT = 0; p1.running = p2.running = false;
@@ -1846,6 +1947,9 @@
       var blocked = this.isBlocking(def, att, ph.lvl);
       var hb = att.hitboxWorld(ph) || { cx: def.x, cy: def.y - 100 };
       var pt = { x: lerp(hb.cx, def.x, .3), y: hb.cy };
+      var guardBroken = !blocked && def.guard && def.onGround && def.state !== 'attack' &&
+        sign(att.x - def.x) === def.facing &&
+        ((ph.lvl === 'overhead' && def.guardLow) || (ph.lvl === 'low' && !def.guardLow));
       if (blocked) {
         def.takeHit(ph, att, mv, true);
         att.addMeter(ph.meter * .45);
@@ -1876,7 +1980,18 @@
       att.maxCombo = Math.max(att.maxCombo || 0, att.combo);
       if (att.side === 0) this.stats.maxCombo = Math.max(this.stats.maxCombo, att.combo);
       att.lastHitAt = this.time;
+      if (att.isSpecialMove && att.isSpecialMove(mv)) att.specialHitOK = true;
       def.takeHit(ph, att, mv, false);
+      if (guardBroken) {
+        this.text(ph.lvl === 'overhead' ? '중단 가드 붕괴!' : '하단 가드 붕괴!', pt.x, pt.y - 66, '#ffe066', 15, 'pop');
+        this.ring(def.x, def.y - 100, '#ffe066', 86, .3);
+        Audio.sfx('guard', { pitch: 1.35 });
+      }
+      if (ph.spark === 'gravity') {
+        this.shock(def.x, GROUND, att.def.accent, 260, .5);
+        this.ring(def.x, def.y - 100, '#ffffff', 140, .36);
+        this.flash = Math.max(this.flash, .28); this.flashColor = att.def.accent2;
+      }
       if (isCounter) {
         def.hp = Math.max(0, def.hp - Math.round(ph.dmg * .18));
         this.text('COUNTER!', pt.x, pt.y - 44, '#ffd166', 16, 'pop');
@@ -2119,19 +2234,20 @@
     },
     shakeIt: function (m) { this.shake = Math.max(this.shake, m); this.shakeT = .28; },
 
-    spawnProjectile: function (f, sp) {
+    spawnProjectile: function (f, sp, idx) {
       var d = f.def;
-      var y = f.y - 108;
-      if (sp.type === 'waveAir') y = f.y - 40;
+      idx = idx || 0;
+      var y = f.y - 108, vx = f.facing * 430, vy = 0, w = 54, h = 54, life = 2.0;
+      if (sp.type === 'waveAir') { y = f.y - 40; vx = f.facing * 460; vy = 300; }
+      else if (sp.type === 'plasmaAir') { y = f.y - 72; vx = f.facing * 560; vy = 20 + idx * 95; w = 44; h = 44; life = 1.5; }
+      else if (sp.type === 'quake') { y = GROUND - 26; vx = f.facing * 520; vy = 0; w = 62; h = 60; life = .62; }
       var p = new Projectile({
-        owner: f, x: f.x + f.facing * 60, y: y,
-        vx: f.facing * (sp.type === 'waveAir' ? 460 : 430),
-        vy: sp.type === 'waveAir' ? 300 : 0,
-        w: 54, h: 54, type: sp.type, dmg: sp.dmg, chip: Math.round(sp.dmg * .12),
-        life: 2.0, color: d.accent, color2: d.accent2, dir: f.facing
+        owner: f, x: f.x + f.facing * (sp.type === 'quake' ? 40 : 60), y: y,
+        vx: vx, vy: vy, w: w, h: h, type: sp.type, dmg: sp.dmg, chip: Math.round(sp.dmg * .12),
+        life: life, color: d.accent, color2: d.accent2, dir: f.facing
       });
       this.projectiles.push(p);
-      this.shakeIt(3);
+      this.shakeIt(sp.type === 'quake' ? 8 : 3);
       Audio.sfx('fire');
     },
 
@@ -2272,13 +2388,18 @@
           continue;
         }
         var target = pr.owner.side === 0 ? p2 : p1;
-        if (target.hp <= 0) continue;
+        if (target.hp <= 0 || target.invuln > 0) continue;
         var hb = pr.hurt();
         if (boxOverlap(hb, target.hurtbox())) {
           var ph = {
-            dmg: pr.dmg, hs: .34, bs: .18, stop: 8, lvl: 'mid', kb: 180, chip: pr.chip,
-            hb: [0, 0, 0, 0], meter: 7, spark: 'heavy', sfx: 'hitH', up: 0
+            dmg: pr.dmg, hs: .34, bs: .18, stop: 8, lvl: pr.type === 'quake' ? 'low' : 'mid',
+            kb: pr.type === 'quake' ? 220 : 180, chip: pr.chip, kd: pr.type === 'quake',
+            hb: [0, 0, 0, 0], meter: 7, spark: pr.type === 'quake' ? 'quake' : (pr.type === 'plasmaAir' ? 'plasma' : 'heavy'),
+            sfx: 'hitH', up: 0
           };
+          if (pr.owner.move && pr.owner.isSpecialMove(pr.owner.move) && pr.owner.state === 'attack') {
+            pr.owner.cancelOK = true; pr.owner.specialHitOK = true;
+          }
           this.landHit(pr.owner, target, ph, { name: 'projectile', cine: false }, false);
           pr.dead = true;
           this.projectiles.splice(i, 1);
@@ -2373,6 +2494,12 @@
 
         if (this.dummy) { this.dummyUpdate(dt, d, dir); return; }
 
+        /* ── SUPER CANCEL from a connected special (higher levels) ── */
+        if (me.cancelOK && me.specialHitOK && me.move && me.isSpecialMove(me.move) && me.meter >= 100) {
+          if (!this.scDecided) { this.scDecided = true; this.scGo = Math.random() < this.cfg.superP * .45; }
+          if (this.scGo) { me.in.EX = true; return; }
+        } else { this.scDecided = false; this.scGo = false; }
+
         /* ── reactions ── */
         if (this.blockT > 0) {
           this.blockT -= dt;
@@ -2405,13 +2532,18 @@
         /* opponent attacking in range → guard */
         if (opp.move && opp.state === 'attack' && d < 210) {
           var phases = opp.move.phases;
-          var threat = false, lowish = false;
+          var threat = false, lowish = false, highish = false;
           for (var k = 0; k < phases.length; k++) {
             var ph = phases[k];
-            if (ph.t0 - opp.moveT > -.06 && ph.t0 - opp.moveT < .18) { threat = true; if (ph.lvl === 'low') lowish = true; }
+            if (ph.t0 - opp.moveT > -.06 && ph.t0 - opp.moveT < .18) {
+              threat = true;
+              if (ph.lvl === 'low') lowish = true;
+              if (ph.lvl === 'overhead') highish = true;
+            }
           }
           if (threat && Math.random() < this.cfg.block) {
-            this.blockT = .3; this.blockLow = lowish ? true : Math.random() < .3;
+            this.blockT = .3;
+            this.blockLow = lowish ? true : (highish ? false : Math.random() < .3);
             me.in.left = dir > 0; me.in.right = dir < 0; me.in.down = this.blockLow;
             return;
           }
@@ -2567,6 +2699,25 @@
   var NF = window.NF, GAME = NF.GAME, PI = NF.PI, TAU = NF.TAU;
   var clamp = NF.clamp, lerp = NF.lerp, rand = NF.rand, sign = NF.sign, rgba = NF.rgba, shade = NF.shade, poly = NF.poly;
   var GROUND = NF.GROUND, WORLD_W = NF.WORLD_W;
+
+  /* ══════════ SANABI-style artwork (portraits + key visual) ══════════ */
+  NF.Art = { portraits: {}, keyvis: null, ok: {} };
+  (function () {
+    ['jin', 'reina', 'titan', 'zerok'].forEach(function (id) {
+      var im = new Image();
+      im.onload = function () { NF.Art.ok[id] = true; };
+      im.onerror = function () { NF.Art.ok[id] = false; };
+      im.src = 'assets/' + id + '.png';
+      NF.Art.portraits[id] = im;
+    });
+    var kv = new Image();
+    kv.onload = function () { NF.Art.ok.keyvis = true; };
+    kv.onerror = function () { NF.Art.ok.keyvis = false; };
+    kv.src = 'assets/sanabi-bg.png';
+    NF.Art.keyvis = kv;
+  })();
+  NF.artReady = function (id) { return !!NF.Art.ok[id]; };
+  NF.artPortrait = function (id) { return NF.Art.ok[id] ? NF.Art.portraits[id] : null; };
 
   function seeded(seed) {
     var s = seed;
@@ -3173,6 +3324,38 @@
         P.fB = [-16, 26];
         P.aF = [1.2, 1.5]; P.aB = [-1.45, 1.2];
         P.headTilt = .05;
+        break;
+      case 'airSpinKick':
+        P.hipDip = -2; P.lean = .26;
+        P.fF = [lerp(26, 98, e), lerp(18, 26, e)];
+        P.fB = [lerp(-12, 62, e), lerp(16, 18, e)];
+        P.aF = [-1.15, 1.15]; P.aB = [1.5, .85];
+        P.headTilt = .06;
+        break;
+      case 'backstab':
+        P.lean = lerp(-.18, .3, e);
+        P.hipDip = lerp(4, 12, e);
+        P.aF = [lerp(.5, 2.4, e), lerp(2.4, .07, e)];
+        P.aB = [-.95, 1.3];
+        P.fF = [32, 4]; P.fB = [-32, 0];
+        P.headTilt = .07; P.wpn = 1;
+        break;
+      case 'gravityBurst':
+        var gb = strike(t, .2, .34, .8);
+        P.hipDip = 6 + gb * 14;
+        P.lean = lerp(-.12, .12, gb);
+        P.aF = [lerp(.35, 2.25, gb), lerp(2.3, .3, gb)];
+        P.aB = [lerp(.25, 2.08, gb), lerp(2.35, .34, gb)];
+        P.fF = [30, 0]; P.fB = [-32, 0];
+        P.headTilt = lerp(-.1, .1, gb);
+        P.glow = gb;
+        break;
+      case 'airBarrage':
+        P.lean = .12; P.hipDip = -2;
+        P.aF = [lerp(.9, 1.52, e), lerp(2.2, .06, e)];
+        P.aB = [lerp(.8, 1.38, e), lerp(2.2, .12, e)];
+        P.fF = [26, 28]; P.fB = [-14, 18];
+        P.glow = 1; P.headTilt = .05;
         break;
       case 'wave':
       case 'waveAir':
@@ -3816,12 +3999,66 @@
     g.restore();
   }
 
+  /* ══════════ rain overlay (SANABI neo-noir) ══════════ */
+  NF.drawRain = function (g, t, alpha, col, wW, hH) {
+    wW = wW || 1240; hH = hH || 560;
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    g.lineCap = 'round';
+    var count = 84;
+    for (var i = 0; i < count; i++) {
+      var sp = 720 + (i % 6) * 120;
+      var ln = 14 + (i % 4) * 10;
+      var seed = (i * 197.13) % wW;
+      var y = ((t * sp + i * 131.7) % (hH + 60)) - 30;
+      var x = seed - y * 0.24;
+      if (x < -40) x += wW + 80;
+      var a = alpha * (0.25 + 0.55 * ((i * 7 % 5) / 4));
+      g.strokeStyle = rgba(col || '#bfe6ff', a);
+      g.lineWidth = 1 + (i % 3) * 0.4;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x - ln * 0.24, y + ln);
+      g.stroke();
+    }
+    /* ground splashes */
+    for (var s = 0; s < 12; s++) {
+      var ph = (t * 1.9 + s * 0.37) % 1;
+      var sx = (s * 233.7) % wW;
+      var sy = 474 + ((s * 53) % 60);
+      var r = 4 + ph * 14;
+      g.strokeStyle = rgba('#cfeaff', alpha * (1 - ph) * 0.55);
+      g.lineWidth = 1.1;
+      g.beginPath(); g.ellipse(sx, sy, r, r * 0.28, 0, 0, TAU); g.stroke();
+    }
+    g.restore();
+  };
+
   /* ══════════ arena ══════════ */
   NF.drawArena = function (g, G) {
     var bg = G.bg || NF.makeBackground(WORLD_W, GROUND);
     var t = G.bgT, camX = G.camX, zoom = G.camZoom;
     var kind = bg.kind || 'rooftop';
+    var KV = NF.Art.keyvis, kvOn = NF.artReady('keyvis');
     g.drawImage(bg.sky, 0, 0);
+    /* SANABI key visual blended in as the far skyline backdrop */
+    if (kvOn) {
+      g.save();
+      if (kind === 'rooftop') {
+        g.drawImage(KV, 0, 0, 1200, 540);
+        var kg = g.createLinearGradient(0, 0, 0, 540);
+        kg.addColorStop(0, 'rgba(4,6,16,0.30)');
+        kg.addColorStop(.42, 'rgba(4,6,16,0.10)');
+        kg.addColorStop(.78, 'rgba(8,4,22,0.50)');
+        kg.addColorStop(1, 'rgba(4,2,12,0.92)');
+        g.fillStyle = kg; g.fillRect(0, 0, 1200, 540);
+      } else {
+        g.globalCompositeOperation = 'screen';
+        g.globalAlpha = kind === 'subway' ? .28 : .32;
+        g.drawImage(KV, 0, 0, 1200, 540);
+      }
+      g.restore();
+    }
     /* stars twinkle overlay */
     if (kind === 'rooftop') {
       g.save();
@@ -3843,10 +4080,12 @@
     }
 
     var farOff = -camX * .18 + 40;
-    g.drawImage(bg.far, farOff, 210);
+    if (kvOn && kind === 'rooftop') { g.save(); g.globalAlpha = .46; g.drawImage(bg.far, farOff, 210); g.restore(); }
+    else g.drawImage(bg.far, farOff, 210);
     /* animated distant glimmer */
     var midOff = -camX * .4 + 70;
-    g.drawImage(bg.mid, midOff, 190);
+    if (kvOn && kind === 'rooftop') { g.save(); g.globalAlpha = .40; g.drawImage(bg.mid, midOff, 190); g.restore(); }
+    else g.drawImage(bg.mid, midOff, 190);
     /* neon sign flicker */
     g.save();
     g.globalCompositeOperation = 'lighter';
@@ -3892,6 +4131,9 @@
       g.fillStyle = pgr; g.beginPath(); g.arc(px, GROUND, 90, 0, TAU); g.fill();
     }
     g.restore();
+    /* neon-noir rain over the whole stage */
+    NF.drawRain(g, t + G.time * .35, kind === 'rooftop' ? .34 : .24,
+      kind === 'subway' ? '#ffd6d6' : (kind === 'dome' ? '#d9c8ff' : '#cfe8ff'), WORLD_W + 40, 560);
   };
   function drawBeam(g, x1, y1, x2, y2, color, w) {
     var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy);
@@ -3976,15 +4218,37 @@
   NF.drawProjectiles = function (g, G, p) {
     for (var i = 0; i < p.length; i++) {
       var pr = p[i];
+      if (pr.type === 'quake') {
+        /* ground shockwave stamp rolling along the floor */
+        g.save();
+        g.globalCompositeOperation = 'lighter';
+        var qk = clamp(pr.life / .62, 0, 1);
+        for (var q = 0; q < 3; q++) {
+          var qx = pr.x - pr.dir * q * 20;
+          g.strokeStyle = rgba(pr.color2, (.9 - q * .26) * (.45 + .55 * qk));
+          g.lineWidth = 6 - q * 1.7;
+          g.beginPath();
+          g.ellipse(qx, pr.y, 26 + q * 12, 32 + q * 10, 0, 0, TAU);
+          g.stroke();
+        }
+        g.strokeStyle = rgba('#fff2d0', .9 * qk); g.lineWidth = 2.2; g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(pr.x - 20, pr.y + 22);
+        g.quadraticCurveTo(pr.x, pr.y - 46, pr.x + 20, pr.y + 22);
+        g.stroke();
+        g.restore();
+        continue;
+      }
       g.save();
       g.globalCompositeOperation = 'lighter';
+      var rr0 = (pr.w ? pr.w * .48 : 26);
       /* trail */
       for (var t = 0; t < pr.trail.length; t++) {
         var tr = pr.trail[t], a = tr.life / .22;
         g.fillStyle = rgba(pr.color, .12 * a);
-        g.beginPath(); g.arc(tr.x, tr.y, 26 * a, 0, TAU); g.fill();
+        g.beginPath(); g.arc(tr.x, tr.y, rr0 * a, 0, TAU); g.fill();
       }
-      var r = 26 + Math.sin(pr.spin * 2) * 2;
+      var r = rr0 + Math.sin(pr.spin * 2) * 2;
       var gr = g.createRadialGradient(pr.x, pr.y, 2, pr.x, pr.y, r * 2.1);
       gr.addColorStop(0, 'rgba(255,255,255,0.98)');
       gr.addColorStop(.28, rgba(pr.color2, .95));
@@ -4019,11 +4283,11 @@
     var legF = legChain(hip, { x: P.fF[0], y: P.fF[1] }, b.thigh, b.shin);
     var legB = legChain(hip, { x: P.fB[0], y: P.fB[1] }, b.thigh, b.shin);
     var anim = f.move ? f.move.anim : '';
-    var kick = (anim === 'sweep' || anim === 'airKick');
+    var kick = (anim === 'sweep' || anim === 'airKick' || anim === 'airSpinKick');
     var blade = (anim === 'dashSlash' || anim === 'ambush' || anim === 'diveSlash' || anim === 'blade' ||
-      anim === 'teleport' || anim === 'superSlash' || anim === 'superThunder' || anim === 'superGrab');
-    var heavy = (anim === 'heavy' || anim === 'sweep' || anim === 'airKick' || anim === 'lariat' ||
-      anim === 'pound' || anim === 'airPound' || anim === 'diveSlash' || anim === 'ambush' || anim === 'lunge');
+      anim === 'teleport' || anim === 'backstab' || anim === 'superSlash' || anim === 'superThunder' || anim === 'superGrab');
+    var heavy = (anim === 'heavy' || anim === 'sweep' || anim === 'airKick' || anim === 'airSpinKick' || anim === 'lariat' ||
+      anim === 'pound' || anim === 'airPound' || anim === 'diveSlash' || anim === 'ambush' || anim === 'lunge' || anim === 'gravityBurst');
     var sup = anim.indexOf('super') === 0;
     var center, end, joint;
     if (kick) { center = hip; end = legF.f; joint = legF.k; }
@@ -4235,9 +4499,59 @@
     g.restore();
   }
 
+  /* SANABI-style slanted portrait chip used on the HUD */
+  function drawHudPortrait(g, id, x, y, size, accent, side) {
+    var w = size, h = size, sk = size * 0.13;
+    function panelPath() {
+      g.beginPath();
+      if (side === 0) { g.moveTo(x + sk, y); g.lineTo(x + w, y); g.lineTo(x + w - sk, y + h); g.lineTo(x, y + h); }
+      else { g.moveTo(x, y); g.lineTo(x + w - sk, y); g.lineTo(x + w, y + h); g.lineTo(x + sk, y + h); }
+      g.closePath();
+    }
+    var img = NF.artPortrait(id);
+    g.save();
+    /* back shadow + accent glow */
+    g.save();
+    g.shadowColor = accent; g.shadowBlur = 14;
+    panelPath(); g.fillStyle = 'rgba(5,9,18,.94)'; g.fill();
+    g.restore();
+    /* clipped portrait */
+    g.save();
+    panelPath(); g.clip();
+    if (img) {
+      g.drawImage(img, x - 1, y - 1, w + 2, h + 2);
+      var fg = g.createLinearGradient(0, y + h * .5, 0, y + h);
+      fg.addColorStop(0, 'rgba(4,7,14,0)'); fg.addColorStop(1, 'rgba(4,7,14,.72)');
+      g.fillStyle = fg; g.fillRect(x - 2, y, w + 4, h);
+    } else {
+      var bg = g.createLinearGradient(x, y, x + w, y + h);
+      bg.addColorStop(0, rgba(accent, .5)); bg.addColorStop(1, 'rgba(8,12,22,.96)');
+      g.fillStyle = bg; g.fillRect(x, y, w, h);
+      g.font = '900 italic ' + Math.round(h * .5) + 'px ' + FONT;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = 'rgba(255,255,255,.88)';
+      g.fillText((NF.CHARS[id] ? NF.CHARS[id].name.charAt(0) : '?'), x + w / 2, y + h / 2 + 1);
+    }
+    /* scanline sheen */
+    g.globalAlpha = .10; g.fillStyle = '#cfe9ff';
+    for (var i = 0; i < h; i += 3) g.fillRect(x - 2, y + i, w + 4, 1);
+    g.restore();
+    /* accent frame */
+    g.strokeStyle = rgba(accent, .95); g.lineWidth = 1.8;
+    panelPath(); g.stroke();
+    g.fillStyle = accent;
+    if (side === 0) g.fillRect(x + sk, y - 2.5, w * .42, 3);
+    else g.fillRect(x + w - sk - w * .42, y - 2.5, w * .42, 3);
+    g.restore();
+  }
+
   function drawHP(g, f, side, accent, s, vw) {
-    var w = 372 * s, h = 21, y = 30;
-    var x = side === 0 ? 20 : vw - 20 - w;
+    var ps = 64 * s, gap = 7;
+    var w = 372 * s + 8 - ps - gap, h = 21, y = 30;
+    var x, pxx;
+    if (side === 0) { pxx = 12; x = 12 + ps + gap; }
+    else { x = vw - 20 - 372 * s; pxx = vw - 12 - ps; }
+    drawHudPortrait(g, f.def.id, pxx, 11, ps, accent, side);
     var ratio = clamp(f.hp / f.maxHp, 0, 1);
     var ghost = clamp((f.hpGhost == null ? f.hp : f.hpGhost) / f.maxHp, 0, 1);
     bar(g, x, y, w, h, ratio, ghost, side === 1, accent);
@@ -4338,6 +4652,12 @@
       full > 0 ? accent : 'rgba(190,210,240,.75)', side === 0 ? 'left' : 'right', 900, true);
     text(g, Math.round(f.meter) + '%', side === 0 ? x + w - 2 : x + 2, y - 10, 10,
       'rgba(190,210,240,.7)', side === 0 ? 'right' : 'left', 700);
+    /* SUPER CANCEL window indicator */
+    if (f.cancelOK && f.specialHitOK && f.meter >= 100 && f.move &&
+      (f.move.id === 'SP1' || f.move.id === 'SP2' || f.move.id === 'AIRSP')) {
+      var bl = .55 + .45 * Math.sin(GAME.time * 22);
+      textOut(g, 'EX CANCEL!', x + w / 2, y - 27, 12, 'rgba(255,209,102,' + bl.toFixed(2) + ')', 'center', 900, true, 'rgba(255,180,60,.85)');
+    }
   }
 
   function drawTimer(g, G, vw, s) {
@@ -4456,22 +4776,45 @@
     g.globalAlpha = 1;
   }
 
-  /* ══════════ super cinematic ══════════ */
+  /* ══════════ super cinematic (SANABI key visual + portrait cut-in) ══════════ */
   function drawCine(g, G, t, skipBg) {
     var c = G.cine;
     if (!c) return;
     var fadeIn = clamp(c.t / .12, 0, 1);
     var fadeOut = clamp((c.dur - c.t) / .22, 0, 1);
     var a = Math.min(fadeIn, fadeOut);
-    var f = c.f, accent = f.def.accent;
+    var f = c.f, accent = f.def.accent, accent2 = f.def.accent2;
+    var kvOk = NF.artReady('keyvis');
+    var face = NF.artPortrait(f.def.id);
     g.save();
-    if (!skipBg) {
+
+    /* SANABI key visual full-bleed backdrop with slow parallax drift */
+    if (kvOk) {
+      g.save();
+      g.globalAlpha = a;
+      var drift = (c.t * 22) % 48;
+      g.drawImage(NF.Art.keyvis, -56 - drift, -26, 1080, 608);
+      var dk = g.createLinearGradient(0, 0, 960, 0);
+      dk.addColorStop(0, 'rgba(3,6,14,.22)');
+      dk.addColorStop(.42, 'rgba(3,6,14,.46)');
+      dk.addColorStop(.68, 'rgba(3,6,14,.90)');
+      dk.addColorStop(1, 'rgba(3,6,14,.97)');
+      g.fillStyle = dk; g.fillRect(0, 0, 960, 540);
+      var tg = g.createLinearGradient(0, 0, 0, 540);
+      tg.addColorStop(0, rgba(accent, .18));
+      tg.addColorStop(.38, 'rgba(0,0,0,0)');
+      tg.addColorStop(1, 'rgba(0,0,0,.55)');
+      g.fillStyle = tg; g.fillRect(0, 0, 960, 540);
+      g.restore();
+      NF.drawRain(g, c.t + 3.2, .42 * a, '#d6ecff', 1000, 560);
+    } else if (!skipBg) {
       g.fillStyle = 'rgba(2,4,9,' + (.78 * a) + ')';
       g.fillRect(0, 0, 960, 540);
     }
+
     /* diagonal speed slats */
     g.save();
-    g.globalAlpha = a;
+    g.globalAlpha = a * (kvOk ? .7 : 1);
     g.translate(480, 300);
     g.rotate(-.22);
     for (var i = -9; i < 10; i++) {
@@ -4485,28 +4828,85 @@
     }
     g.restore();
 
-    /* fighter bust on the left */
-    var slide = (1 - NF.easeOut(clamp(c.t / .32, 0, 1))) * -150;
-    var px = 250 + slide;
-    var fake = { def: f.def, charId: f.charId, x: px, y: 606, facing: 1, t: t, vy: 0, state: 'win', st: 0, bodyRot: 0, flash: 0, move: null, guard: false };
-    g.save();
-    g.globalAlpha = a;
-    var halo = g.createRadialGradient(px, 330, 30, px, 330, 380);
-    halo.addColorStop(0, rgba(accent, .38));
-    halo.addColorStop(1, rgba(accent, 0));
-    g.fillStyle = halo;
-    g.fillRect(0, 0, 620, 540);
-    NF.drawFighter(g, fake, { pose: poseWinBust(t), scale: 2.42 });
-    g.restore();
+    /* angled SANABI portrait panel on the left (fallback: articulated bust) */
+    var slide = (1 - NF.easeOut(clamp(c.t / .32, 0, 1))) * -170;
+    if (face) {
+      g.save();
+      g.globalAlpha = a;
+      g.translate(slide, 0);
+      var halo = g.createRadialGradient(228, 280, 40, 228, 280, 440);
+      halo.addColorStop(0, rgba(accent, .44));
+      halo.addColorStop(1, rgba(accent, 0));
+      g.fillStyle = halo; g.fillRect(-200, 0, 660, 540);
+      function panelPath() {
+        g.beginPath();
+        g.moveTo(-12, 76);
+        g.lineTo(430, 32);
+        g.lineTo(384, 508);
+        g.lineTo(-12, 530);
+        g.closePath();
+      }
+      g.save();
+      panelPath(); g.clip();
+      var zoom = 1 + .05 * NF.easeOut(clamp(c.t / 1.4, 0, 1));
+      var dsz = 512 * zoom;
+      var dx0 = 206 - dsz / 2, dy0 = 286 - dsz / 2;
+      g.drawImage(face, dx0, dy0, dsz, dsz);
+      var wash = g.createLinearGradient(0, 300, 0, 530);
+      wash.addColorStop(0, rgba(accent, 0));
+      wash.addColorStop(.7, rgba(accent, .14));
+      wash.addColorStop(1, 'rgba(3,5,12,.82)');
+      g.fillStyle = wash; g.fillRect(-12, 0, 520, 540);
+      g.globalAlpha = a * .10;
+      g.globalCompositeOperation = 'lighter';
+      g.fillStyle = '#cfe9ff';
+      for (var sl = 0; sl < 540; sl += 4) g.fillRect(-12, sl, 520, 1);
+      g.restore();
+      /* glowing slanted border */
+      g.save();
+      g.shadowColor = accent; g.shadowBlur = 26;
+      g.strokeStyle = rgba(accent, .96); g.lineWidth = 3;
+      panelPath(); g.stroke();
+      g.restore();
+      g.strokeStyle = 'rgba(255,255,255,.82)'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(434, 32); g.lineTo(388, 508); g.stroke();
+      /* corner accent ticks */
+      g.fillStyle = accent;
+      g.fillRect(414, 24, 52, 5);
+      g.fillRect(352, 508, 52, 5);
+      g.fillRect(-12, 72, 34, 5);
+      /* nameplate */
+      g.fillStyle = 'rgba(4,8,18,.88)';
+      g.fillRect(16, 446, 196, 36);
+      g.strokeStyle = rgba(accent, .85); g.lineWidth = 1.5;
+      g.strokeRect(16, 446, 196, 36);
+      g.fillStyle = accent;
+      g.fillRect(16, 446, 4, 36);
+      text(g, f.def.name, 30, 465, 17, '#ffffff', 'left', 900, true);
+      text(g, f.def.ko, 204, 466, 12, rgba(accent2, .95), 'right', 800);
+      g.restore();
+    } else {
+      var px = 250 + slide;
+      var fake = { def: f.def, charId: f.charId, x: px, y: 606, facing: 1, t: t, vy: 0, state: 'win', st: 0, bodyRot: 0, flash: 0, move: null, guard: false };
+      g.save();
+      g.globalAlpha = a;
+      var halo2 = g.createRadialGradient(px, 330, 30, px, 330, 380);
+      halo2.addColorStop(0, rgba(accent, .38));
+      halo2.addColorStop(1, rgba(accent, 0));
+      g.fillStyle = halo2;
+      g.fillRect(0, 0, 620, 540);
+      NF.drawFighter(g, fake, { pose: poseWinBust(t), scale: 2.42 });
+      g.restore();
+    }
 
     /* fade the right side into a dark text stage */
     g.save();
     g.globalAlpha = a;
-    var side = g.createLinearGradient(340, 0, 700, 0);
+    var side = g.createLinearGradient(330, 0, 680, 0);
     side.addColorStop(0, 'rgba(4,6,14,0)');
-    side.addColorStop(.42, 'rgba(4,6,14,.62)');
-    side.addColorStop(.72, 'rgba(4,6,14,.94)');
-    side.addColorStop(1, 'rgba(4,6,14,.94)');
+    side.addColorStop(.42, 'rgba(4,6,14,.66)');
+    side.addColorStop(.72, 'rgba(4,6,14,.95)');
+    side.addColorStop(1, 'rgba(4,6,14,.95)');
     g.fillStyle = side; g.fillRect(0, 0, 960, 540);
     var top = g.createLinearGradient(0, 0, 0, 540);
     top.addColorStop(0, 'rgba(4,6,14,.5)');
@@ -4545,7 +4945,7 @@
     }
 
     /* texts */
-    var tx = 430 + (1 - NF.easeOut(clamp((c.t - .04) / .34, 0, 1))) * 90;
+    var tx = 452 + (1 - NF.easeOut(clamp((c.t - .04) / .34, 0, 1))) * 90;
     g.save();
     g.globalAlpha = a;
     text(g, 'SUPER ARTS', tx, 178, 12, rgba(accent, .95), 'left', 800);
@@ -4557,7 +4957,7 @@
     var en = (f.def.specials[2] && f.def.specials[2].en) || '';
     text(g, en, tx, 360, 17, 'rgba(215,232,255,.85)', 'left', 700);
     if (f.def.specials[2]) {
-      text(g, c.max ? '파워 스톡 2 · 강화 초필 (데미지 1.35배)' : '파워 스톡 1 · 초필살기', tx, 392, 12, rgba(accent, .85), 'left', 600);
+      text(g, (c.max ? '파워 스톡 2 · 강화 초필 (데미지 1.35배)' : '파워 스톡 1 · 초필살기') + (c.sc ? ' · SUPER CANCEL' : ''), tx, 392, 12, rgba(accent, .85), 'left', 600);
     }
     g.restore();
 
@@ -4605,7 +5005,7 @@
     if (!f) return;
     shadow(g, f);
     var running = (f.state === 'run' || f.state === 'dash' || f.state === 'backstep');
-    var slashing = f.state === 'attack' && f.move && (f.move.anim === 'dashSlash' || f.move.anim === 'superSlash' || f.move.anim === 'teleport');
+    var slashing = f.state === 'attack' && f.move && (f.move.anim === 'dashSlash' || f.move.anim === 'superSlash' || f.move.anim === 'teleport' || f.move.anim === 'backstab');
     if ((running || slashing) && f.afterimages.length < 6 && Math.random() < (running ? .92 : .3)) {
       f.afterimages.push({ x: f.x, y: f.y, facing: f.facing, life: .24, maxLife: .24, pose: NF.computePose(f), def: f.def, state: f.state, t: f.t, bodyRot: f.bodyRot, move: f.move });
     }
@@ -4973,7 +5373,7 @@
 
   function makeCards() {
     cardsEl.innerHTML = '';
-    NF.CHAR_ORDER.forEach(function (id) {
+    NF.CHAR_ORDER.forEach(function (id, idx) {
       var d = NF.CHARS[id];
       var btn = document.createElement('button');
       btn.className = 'fighterCard';
@@ -4981,14 +5381,18 @@
       btn.style.setProperty('--c1', d.accent);
       btn.style.setProperty('--c2', d.glow || d.accent2);
       btn.innerHTML =
-        '<canvas width="320" height="400"></canvas>' +
+        '<div class="fc-art">' +
+          '<canvas class="fc-fb" width="320" height="320"></canvas>' +
+          '<img class="fc-img" src="assets/' + id + '.png" alt="' + d.ko + '" draggable="false" />' +
+          '<span class="fc-num">0' + (idx + 1) + '</span>' +
+        '</div>' +
         '<span class="tagP">1P</span>' +
         '<div class="fc-body">' +
         '<div class="fc-name">' + d.name + ' <em>' + d.ko + '</em></div>' +
         '<div class="fc-role">' + d.role + ' · ' + d.tag + '</div>' +
         '<div class="stats">' +
         '<span class="stat" style="--c1:' + d.accent + ';--c2:' + d.accent2 + '"><i style="width:' + (d.stats.power / 5 * 100) + '%"></i></span>' +
-        '<span class="stat" style="--c1:' + d.accent + ';--c2:' + d.accent2 + '"><i style="width:' + (d.stats.speed / 5 * 100) + '%"></i></span>' +
+        '<span class="stat" style="--c1:' + d.accent + ';--c2:' + d.accent2 + '"><i style="width:' + (d.stats.speed / 5 * 100) + '%;"></i></span>' +
         '<span class="stat" style="--c1:' + d.accent + ';--c2:' + d.accent2 + '"><i style="width:' + (d.stats.def / 5 * 100) + '%"></i></span>' +
         '</div></div>';
       btn.addEventListener('click', function () {
@@ -5001,7 +5405,10 @@
       });
       cardsEl.appendChild(btn);
       cardMap[id] = btn;
-      try { NF.renderPortrait(btn.querySelector('canvas'), id); } catch (e) { NF.showErr('portrait: ' + e.message); }
+      var fb = btn.querySelector('.fc-fb');
+      try { NF.renderPortrait(fb, id); } catch (e) { NF.showErr('portrait: ' + e.message); }
+      var im = btn.querySelector('.fc-img');
+      im.onerror = function () { im.style.display = 'none'; };
     });
   }
 
@@ -5180,6 +5587,15 @@
     show('scrResult'); setPad(false);
     $('btnPause').classList.add('hide');
     var p1 = GAME.p1, p2 = GAME.p2;
+    /* SANABI-style result portraits */
+    var rf1 = $('resFace1'), rf2 = $('resFace2');
+    var ri1 = $('resImg1'), ri2 = $('resImg2');
+    if (ri1) { ri1.src = 'assets/' + p1.def.id + '.png'; ri1.alt = p1.def.name; }
+    if (ri2) { ri2.src = 'assets/' + p2.def.id + '.png'; ri2.alt = p2.def.name; }
+    if (rf1) { rf1.style.setProperty('--fa', p1.def.accent); rf1.classList.toggle('win', !!win); rf1.classList.toggle('lose', !win); }
+    if (rf2) { rf2.style.setProperty('--fa', p2.def.accent); rf2.classList.toggle('win', !win); rf2.classList.toggle('lose', !!win); }
+    $('resTag1').textContent = '1P';
+    $('resTag2').textContent = GAME.mode === 'training' ? 'DUMMY' : 'CPU ' + GAME.diff;
     $('resTitle').textContent = win ? 'YOU WIN' : 'YOU LOSE';
     $('resTitle').style.color = win ? '#fff' : '#ff8aa0';
     $('resTitle').style.textShadow = win
@@ -5200,22 +5616,26 @@
     $('mvTitle').textContent = d.name + ' · ' + d.ko + ' 기술표';
     $('mvSub').innerHTML = d.role + ' — ' + (d.quote || '') +
       '<br>모바일: 왼쪽 스틱 이동 / 오른쪽 버튼, PC: 방향키·WASD + <b>J</b>약 <b>K</b>강 <b>L</b>필살 <b>U</b>초필';
+    var s0 = d.specials[0], s1 = d.specials[1], s2 = d.specials[2], s3 = d.specials[3];
     var rows = [
       ['약 공격', '<b>LP</b> · 빠른 견제, 콤보 시동'],
-      ['전진 특수기', '<b>→ + LP</b> · 파고드는 돌진 찌르기'],
+      ['전진 특수기 (중단)', '<b>→ + LP</b> · 오버헤드 — 앉아 가드를 뚫는다!'],
       ['강 공격', '<b>HP</b> · 전진 스텝 + 큰 데미지'],
+      ['하단 쓸기 (다운)', '<b>↓ + HP</b> · 하단 — 서서 가드를 뚫고 다운!'],
       ['잡기 (가드 무시)', '<b>→ / ← + HP</b> · 근접 95px · THROW!'],
-      ['앉아 약 / 강', '<b>↓ + LP</b> / <b>↓ + HP</b> · 하단 견제 / 스위프'],
+      ['앉아 약', '<b>↓ + LP</b> · 빠른 하단 견제'],
       ['공중 약 / 강', '<b>공중 LP</b> / <b>공중 HP</b> · 오버헤드'],
       ['급강하 강타', '<b>공중 ↓ + HP</b> · 내려찍는 강습'],
-      ['가드', '뒤로 입력 · 상단/하단 자동 (앉으면 하단)'],
+      ['가드', '뒤로 입력 · 앉으면 하단 가드 / 서면 상단·중단 가드'],
       ['달리기', '앞으로 두 번 톡 → 유지 · 질주'],
       ['백스텝', '뒤로 두 번 톡 · 짧은 무적 후퇴'],
       ['점프', '<b>↑</b> · 레이나는 2단 점프'],
-      ['필살기 1', '<b>SP</b> · ' + d.specials[0].name],
-      ['필살기 2', '<b>↓ + SP</b> · ' + d.specials[1].name + (d.id === 'reina' ? ' (공중에서도)' : '')],
-      ['초필살기', '<b>EX</b> · 파워 스톡 1 · ' + d.specials[2].name],
+      ['필살기 1', '<b>SP</b> · ' + s0.name + ' — ' + (s0.desc || s0.en)],
+      ['필살기 2', '<b>↓ + SP</b> · ' + s1.name + ' — ' + (s1.desc || s1.en)],
+      ['공중 필살', '<b>공중 SP</b> · ' + (s3 ? s3.name + ' — ' + (s3.desc || s3.en) : '공중 필살기')],
+      ['초필살기', '<b>EX</b> · 파워 스톡 1 · ' + s2.name + ' — ' + (s2.desc || s2.en)],
       ['강화 초필 (MAX)', '<b>EX</b> · 스톡 2 이상 · 데미지 1.35배 + 추가 컷인'],
+      ['슈퍼 캔슬', '<b>필살 적중 직후 EX</b> · 스톡으로 초필 즉시 캔슬 연결!'],
       ['스턴', '짧은 시간 연속 피격 시 STUNNED! 1.4초 무방비'],
       ['스테이지', '선택 화면에서 3종 (옥상 / 지하철 / 사이버 돔)'],
       ['선택 화면', '레버 ←/→ 이동 · LP 선택(재입력=FIGHT) · HP 취소']
@@ -5458,15 +5878,17 @@
 
   function tick(dt) {
     bootT += dt;
+    var frozen = GAME.hitstop > 0;
     if (GAME.scene === 'fight') {
       sampleHuman();
       GAME.step(dt);
-      if (GAME.p1) { GAME.p1.endInput(); GAME.p2.endInput(); }
+      /* keep the input edge alive through hit-stop so SUPER CANCEL inputs land */
+      if (GAME.p1 && !frozen) { GAME.p1.endInput(); GAME.p2.endInput(); }
     } else {
       GAME.step(dt);
     }
     if (GAME.scene === 'select') selectPadTick();
-    for (var k in buf) if (buf[k] > 0) buf[k] = Math.max(0, buf[k] - dt);
+    if (!frozen) for (var k in buf) if (buf[k] > 0) buf[k] = Math.max(0, buf[k] - dt);
     if (NF.tickScripted) NF.tickScripted(dt);
     if (pendingResult) {
       pendingResult.t -= dt;
