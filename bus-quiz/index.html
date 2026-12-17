@@ -1030,6 +1030,12 @@
       return GROUPS[0];
     }
     function packLabel(id) { return groupOf(id).flag + " " + packOf(id).label; }
+    function catText(pack, cat) {
+      let c = String(cat || "");
+      const label = String((pack && pack.label) || "");
+      if (label && c.indexOf(label) === 0) c = c.slice(label.length).trim();
+      return c || String(cat || "");
+    }
     function deckSource(id, wanted) {
       const p = packOf(id);
       const ids = p.union ? p.union : [id];
@@ -1180,7 +1186,7 @@
       document.getElementById("routePlate").textContent = current.kind === "stop"
         ? (current.route || "버스")
         : (current.route || current.cat);
-      document.getElementById("qCategory").textContent = pack.label + " · " + current.cat;
+      document.getElementById("qCategory").textContent = pack.label + " · " + catText(pack, current.cat);
 
       const lbl1 = document.getElementById("annLbl1");
       const val1 = document.getElementById("annVal1");
@@ -1203,7 +1209,7 @@
       } else {
         lbl1.textContent = "노선·규칙";
         val1.className = "ann-val";
-        val1.textContent = current.cat;
+        val1.textContent = catText(pack, current.cat);
         mid.classList.add("hide");
         lbl2.textContent = "정답";
         qSub.className = "q-sub big";
@@ -1592,7 +1598,7 @@
       e.currentTarget.classList.toggle("on", pronMode);
       e.currentTarget.textContent = pronMode ? "한글발음 ON" : "한글발음";
       if (current) {
-        document.getElementById("annVal1").textContent = displayText(current.kind === "stop" ? current.stop : current.cat);
+        document.getElementById("annVal1").textContent = displayText(current.kind === "stop" ? current.stop : catText(packOf(current._pack || city), current.cat));
         document.getElementById("qSub").textContent = displayText(current.q);
         const btns = document.querySelectorAll(".choice-btn span:last-child");
         if (current._mixed) {
