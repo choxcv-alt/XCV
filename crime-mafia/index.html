@@ -1031,21 +1031,27 @@ const LOCATIONS = [
           '책상 서랍 안쪽에서 같은 이름이 열 번 넘게 적힌 메모가 나왔다. 필압이 갈수록 세진다.',
           '잉크가 번진 봉투 — 봉인은 사건이 끝난 뒤에 뜯긴 흔적이다.',
           '카펫에 구두 굽이 눌린 자국이 두 쌍. 한 쌍은 피해자의 것이다.'
-        ] },
+        ],
+        leads: ["{name} 씨의 서명이 들어간 각서가 책상 서랍에서 나왔다. 금액은 비어 있다.",
+          "책상 유리 아래 {name} 씨의 명함이 뒤집혀 끼워져 있다. 뒷면에 숫자가 눌러쓰여 있다."] },
       { id: 'fire', name: '벽난로', icon: '🔥',
         look: '재가 반쯤 식어 있고, 철망에 탄 종이 조각이 걸려 있다.',
         finds: [
           '타다 만 종이에 “인허가 취소”라는 글자가 남아 있다. 누군가 급히 태웠다.',
           '재 더미에서 녹다 만 얼음 조각. 무언가를 얼려 들고 온 사람이 있다.',
           '장작 아래에서 피해자의 안경이 나왔다. 깨지지 않았다 — 스스로 벗어둔 것이다.'
-        ] },
+        ],
+        leads: ["벽난로 재에서 {name} 씨의 옷자락에만 쓰이는 방수 천 조각이 나왔다.",
+          "{name} 씨의 라이터가 장작 더미에 끼어 있다. 불을 붙인 흔적은 없다."] },
       { id: 'hall', name: '복도 창가', icon: '❄️',
         look: '성에가 두껍게 껴 있어 밖이 보이지 않는다. 비상 전화기 선이 바닥에 늘어져 있다.',
         finds: [
           '창틀 홈에 테이프를 붙였다 뜯은 자국. 무언가를 고정했던 흔적이다.',
           '끊긴 전화선 단면이 지나치게 깔끔하다. 칼로 자른 것이다.',
           '러그가 한쪽으로 밀려 있다. 누군가 문 앞에서 버티고 섰던 자리다.'
-        ] }
+        ],
+        leads: ["창틀 테이프에서 {name} 씨의 지문이 나왔다. 붙인 방향이 안쪽이다.",
+          "끊긴 전화선 옆에 {name} 씨의 소매 단추가 떨어져 있다."] }
     ],
     ties: [
       '「{name}」 · {tag} — 피해자에게 3억을 빌렸다는 차용증이 금고에서 나왔다.',
@@ -1092,21 +1098,27 @@ const LOCATIONS = [
           '얼음통이 비어 있다. 이 시간에 얼음을 꺼낸 사람은 한 명뿐이다.',
           '칵테일 냅킨에 눌러쓴 숫자 — 선실 번호다. 지우다 만 자국이 남았다.',
           '바 아래 쓰레기통에서 깨진 잔 조각이 나왔다. 라운지 바닥과 같은 각도로 깨졌다.'
-        ] },
+        ],
+        leads: ["{name} 씨의 선실 번호가 적힌 냅킨이 바 밑에서 나왔다.",
+          "얼음통 옆 바닥에서 {name} 씨의 승선 카드가 젖은 채 나왔다."] },
       { id: 'hatch', name: '갑판 해치', icon: '⚓',
         look: '해치는 밖에서 잠겨 있다. 손잡이에 물이 묻어 있다.',
         finds: [
           '손잡이에서 소금기가 아닌 기름때가 묻어 있다. 기관실 사람이 만졌다는 뜻이다.',
           '계단에 젖은 발자국이 위로 향해 있다. 내려온 자국은 없다.',
           '비상 열쇠함이 비어 있다. 열쇠는 라운지 어딘가에 있다.'
-        ] },
+        ],
+        leads: ["해치 손잡이 기름때가 {name} 씨의 작업복과 같은 성분이다.",
+          "계단의 젖은 발자국이 {name} 씨 구두 밑창 무늬와 맞는다."] },
       { id: 'lounge', name: 'VIP 소파', icon: '🛋️',
         look: '소파는 한쪽만 꺼져 있다. 테이블 다리에 실이 걸려 있다.',
         finds: [
           '소파 밑에서 구명조끼 끈이 잘린 채 나왔다. 누군가 조끼를 뜯어냈다.',
           '테이블 다리에 걸린 실은 승무원 제복 안감과 같은 재질이다.',
           '벽 스피커 선이 반쯤 뽑혀 있다. 방송을 끊으려 한 흔적이다.'
-        ] }
+        ],
+        leads: ["소파 밑 구명조끼 끈 자국이 {name} 씨의 손목시계 줄과 닮았다.",
+          "스피커 선을 뽑은 자국에서 {name} 씨의 지문이 나왔다."] }
     ],
     ties: [
       '「{name}」 · {tag} — 화물 목록에 오른 상자 세 개의 발송인과 같은 이름이다.',
@@ -1153,21 +1165,27 @@ const LOCATIONS = [
           '잔 하나에서 립스틱이 아닌 손가락 자국이 지워져 있다. 닦은 방향이 안쪽이다.',
           '얼음통 물이 바닥까지 흘러 있다. 이 자리에 누군가 오래 서 있었다.',
           '위스키 병 라벨에 작은 메모 — “계약 후에”라고 적혀 있다.'
-        ] },
+        ],
+        leads: ["잔 하나에서 {name} 씨의 지문이 나왔다. 닦인 자리에는 남아 있다.",
+          "얼음통 물이 흘러간 자리에 {name} 씨의 구두 굽 자국이 있다."] },
       { id: 'safe', name: '안방 금고', icon: '🔐',
         look: '금고는 반쯤 열려 있다. 서류 뭉치가 눌린 자국이 남아 있다.',
         finds: [
           '계약서 사본에서 서명란만 정확히 오려져 있다. 칼자국이 곧다.',
           '파일 목록 맨 아래 이름 하나가 검은 테이프로 가려져 있다.',
           '금고 안쪽 지문 센서 — 마지막 기록이 01시 03분이다.'
-        ] },
+        ],
+        leads: ["금고 지문 기록의 마지막이 {name} 씨다. 시각은 01시 03분.",
+          "오려진 서명란 조각이 {name} 씨의 가방 안감에서 나왔다."] },
       { id: 'balcony', name: '발코니 창', icon: '🌃',
         look: '발코니 문은 잠겨 있는데 커튼 아래쪽만 젖어 있다.',
         finds: [
           '문 손잡이에 비 오지 않은 날의 물기. 누군가 젖은 손으로 만졌다.',
           '난간에 천이 스친 자국이 있다. 42층 아래로는 아무것도 보이지 않는다.',
           '배수구에 젖은 종이 조각 — 계약서 마지막 장이다.'
-        ] }
+        ],
+        leads: ["젖은 커튼에서 {name} 씨의 코트 향 성분이 검출됐다.",
+          "배수구 종이 조각에 {name} 씨의 필체로 보이는 메모가 있다."] }
     ],
     ties: [
       '「{name}」 · {tag} — 계약서에 서명하면 회사 지분 절반을 넘기게 되는 사람이다.',
@@ -1214,21 +1232,27 @@ const LOCATIONS = [
           '받침대 모서리에 석고 가루가 묻은 장갑 자국. 누군가 작품을 옮기려 했다.',
           '조각상 밑면에 다른 번호가 새겨져 있다. 전시 목록과 다르다.',
           '받침대 뒤쪽에 감정서 한 장이 접힌 채 끼어 있다.'
-        ] },
+        ],
+        leads: ["받침대 장갑 자국이 {name} 씨의 장갑 크기와 일치한다.",
+          "작품 밑면 번호가 {name} 씨의 감정 메모와 다르다."] },
       { id: 'security', name: '보안 기록', icon: '📋',
         look: '보안실 출입 기록은 종이로만 남아 있다. 03시 20분 칸이 비어 있다.',
         finds: [
           '기록지 03시 20분 칸에 볼펜 눌린 자국만 있다. 나중에 지운 흔적이다.',
           '모니터 하나가 꺼져 있다. 전원이 아니라 케이블이 뽑혀 있다.',
           '서랍에서 셔터 수동 개방 키가 사라졌다.'
-        ] },
+        ],
+        leads: ["지워진 기록지 아래 {name} 씨의 서명이 눌려 있다.",
+          "뽑힌 케이블 끝에서 {name} 씨의 지문이 나왔다."] },
       { id: 'locker', name: '직원 탈의실', icon: '🚪',
         look: '탈의실 사물함 하나가 닫히지 않았다.',
         finds: [
           '열린 사물함에 젖은 수건이 뭉쳐 있다. 비에 젖은 것과 같은 냄새가 난다.',
           '사물함 안쪽에 “감정서 원본”이라고 적힌 테이프 자국이 있다.',
           '탈의실 바닥에 구두 굽 자국 두 걸음. 전시장 자국과 같은 무늬다.'
-        ] }
+        ],
+        leads: ["사물함 수건에서 {name} 씨의 머리카락이 나왔다.",
+          "테이프 자국 아래 메모 — {name} 씨의 필체로 “원본은 내가”라고 적혀 있다."] }
     ],
     ties: [
       '「{name}」 · {tag} — 이번 전시 작품을 감정한 사람이다.',
@@ -1275,21 +1299,27 @@ const LOCATIONS = [
           '빈 앰풀 두 개. 라벨이 뜯겨 있다.',
           '재고 장부의 마지막 줄이 다른 필체로 지워져 있다.',
           '보관함 뒤에서 부러진 주사기. 내용물은 비어 있다.'
-        ] },
+        ],
+        leads: ["빈 앰풀 라벨에 {name} 씨의 지문이 남아 있다.",
+          "재고 장부 지운 줄 옆에 {name} 씨의 사인 흔적이 있다."] },
       { id: 'hall2', name: '병실 복도', icon: '🩺',
         look: '비상등이 한 칸씩 깜빡인다. 젖은 발자국이 문 앞에서 끊긴다.',
         finds: [
           '복도 끝 창문이 안쪽에서 잠겨 있다. 대신 창틀에 물이 고여 있다.',
           '벽에 휠체어 바퀴 자국이 새로 나 있다. 이 층엔 휠체어가 없다.',
           '병실 문 하나의 손잡이가 미지근하다. 최근에 누가 오래 잡고 있었다.'
-        ] },
+        ],
+        leads: ["병실 문 손잡이에서 {name} 씨의 지문이 나왔다.",
+          "휠체어 바퀴 자국과 {name} 씨의 구두 자국이 겹쳐 있다."] },
       { id: 'power', name: '비상 발전실', icon: '⚡',
         look: '배전반 커버가 열려 있다.',
         finds: [
           '차단기 하나가 손으로 내려가 있다. 자동 정지가 아니다.',
           '배전반에 장갑 자국. 손바닥 모양이 남아 있다.',
           '바닥에 떨어진 명찰 하나. 이름 부분이 긁혀 있다.'
-        ] }
+        ],
+        leads: ["배전반 장갑 자국이 {name} 씨의 장갑과 일치한다.",
+          "발전실 바닥 명찰 — 이름이 긁힌 자국 아래 {name} 씨의 이름이 보인다."] }
     ],
     ties: [
       '「{name}」 · {tag} — 감축 명단에 이름이 올라 있다.',
@@ -2547,22 +2577,21 @@ function searchZone(zid) {
   const detail = freshFrom(z.finds) || pick(z.finds);
   claimLine(detail);
   noteChat(`🔍 ${z.name} — ${detail}`);
-  /* 숨은 단서: 아직 공개되지 않은 단서를 끌어오고, 없으면 현장에 맞는 증거를 새로 만든다 */
+  /* 숨은 단서: 조사한 구역에 맞는 단서를 만들어 낸다 (구역 전용 → 장소 공통 순) */
   let found = null;
-  const hidden = G.clues.filter(c => !c.round);
-  if (hidden.length && chance(0.66)) {
-    const c = pick(hidden);
-    c.round = G.round; c.foundBy = 'search'; G.stats.clues++;
-    found = c;
-  } else {
-    const mafs = alivePlayers().filter(p => p.role === 'mafia');
-    const pool = alivePlayers().filter(p => p.role !== 'mafia');
-    const who = (mafs.length && chance(0.55)) ? pick(mafs) : (pool.length ? pick(pool) : null);
-    if (who && (sc.leads || []).length) {
-      const text = fillLine(pick(sc.leads), { name: who.name, seat: who.seat, alibi: alibiOf(who) });
-      found = { id: G.clues.length + 1, text: text, kind: who.role === 'mafia' ? 'real' : 'false', sub: who.id, round: G.round, foundBy: 'search' };
-      G.clues.push(found); G.stats.clues++;
+  const mafs = alivePlayers().filter(p => p.role === 'mafia');
+  const pool = alivePlayers().filter(p => p.role !== 'mafia');
+  const who = (mafs.length && chance(0.55)) ? pick(mafs) : (pool.length ? pick(pool) : null);
+  const tpls = (z.leads || []).concat(sc.leads || []);
+  if (who && tpls.length) {
+    let text = null;
+    for (const tpl of tpls) {
+      const tx = fillLine(tpl, { name: who.name, seat: who.seat, alibi: alibiOf(who) });
+      if (tx && !isSaid(tx)) { text = tx; break; }
     }
+    if (!text) text = fillLine(tpls[0], { name: who.name, seat: who.seat, alibi: alibiOf(who) });
+    found = { id: G.clues.length + 1, text: text, kind: who.role === 'mafia' ? 'real' : 'false', sub: who.id, round: G.round, foundBy: 'search' };
+    G.clues.push(found); G.stats.clues++;
   }
   if (found) {
     claimLine(found.text);
