@@ -5801,7 +5801,6 @@
       var c = this.card(id);
       if (!run || !c) return;
       run.buffs[id] = (run.buffs[id] || 0) + 1;
-      run.nextStage = null;
       if (NF.Buffs.onPicked) NF.Buffs.onPicked(c);
     }
   };
