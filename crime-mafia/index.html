@@ -2275,12 +2275,13 @@ function silentGesture() {
    순차 발화 큐 — 한 번에 한 명만 '입력 중…' → 타자
    앞 발언의 타자가 끝나고 0.8~1.3초 뒤에 다음 차례가 열린다.
    ========================================================= */
-const SQ = { q: [], busy: false, gen: 0, nextAt: 0 };
+const SQ = { q: [], pri: [], busy: false, gen: 0, nextAt: 0 };
 function phaseSpeakable() {
   return !!G && (G.phase === 'day' || G.phase === 'defense' || G.phase === 'opening');
 }
 function resetSpeakQueue() {
   SQ.q.length = 0;
+  SQ.pri.length = 0;
   SQ.busy = false;
   SQ.gen++;
   SQ.nextAt = 0;
@@ -2291,17 +2292,26 @@ function enqueue(job, delay) {
   SQ.q.push({ job: job, at: Date.now() + Math.max(0, +delay || 0) });
   pumpSpeakQueue();
 }
+/* 플레이어가 직접 건 추궁은 잡담을 제치고 바로 다음 차례에 들어간다 */
+function enqueueFront(jobs) {
+  if (!G || !jobs || !jobs.length) return;
+  const now = Date.now();
+  jobs.forEach(j => SQ.pri.push({ job: j.job, at: now + Math.max(0, +j.delay || 0) }));
+  pumpSpeakQueue();
+}
 function pumpSpeakQueue() {
-  if (SQ.busy || !SQ.q.length || !G) return;
+  if (SQ.busy || !G) return;
   while (SQ.q.length && !phaseSpeakable()) SQ.q.shift();
-  if (!SQ.q.length) return;
-  const it = SQ.q[0];
+  while (SQ.pri.length && !phaseSpeakable()) SQ.pri.shift();
+  const arr = SQ.pri.length ? SQ.pri : SQ.q;
+  if (!arr.length) return;
+  const it = arr[0];
   const wait = Math.max(0, (it.at || 0) - Date.now(), SQ.nextAt - Date.now());
   const gen = SQ.gen;
   SQ.busy = true;
   after(wait, () => {
     if (gen !== SQ.gen) return;
-    SQ.q.shift();
+    arr.shift();
     runSpeakJob(it.job, gen, () => {
       if (gen !== SQ.gen) return;
       SQ.busy = false;
@@ -2654,13 +2664,16 @@ function interrogate(pid) {
   const me = mePid ? byId(mePid) : null;
   if (!t || !t.alive || !me) return;
   if (t.id === me.id) { toast('자기 자신은 추궁할 수 없습니다'); return; }
-  if (SQ.q.length > 5 || SQ.busy && SQ.q.length > 3) { toast('아직 대화가 이어지는 중입니다 — 잠시만요'); return; }
+  if (SQ.q.length > 16) { toast('대화가 너무 몰렸습니다 — 잠시 기다려 주세요'); return; }
   iqState();
   G.stats.asks = (G.stats.asks || 0) + 1;
-  queueMe(me.id, questionFor(t), 0);
-  enqueue({ type: 'inter', pid: t.id }, 600);
+  const chain = [
+    { job: { type: 'me', pid: me.id, text: questionFor(t) }, delay: 0 },
+    { job: { type: 'inter', pid: t.id }, delay: 550 }
+  ];
   const others = aliveBots().filter(b => b.id !== t.id);
-  if (others.length && chance(0.9)) enqueue({ type: 'say', pid: pick(others).id, kind: 'interReact' }, 0);
+  if (others.length && chance(0.9)) chain.push({ job: { type: 'say', pid: pick(others).id, kind: 'interReact' }, delay: 0 });
+  enqueueFront(chain);
   playSfx('objection'); haptic(18);
   save(); render();
 }
