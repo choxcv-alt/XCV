@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#060810" />
+<meta name="description" content="크라임씬 : 제로 미스터리 — 밀실 추리 × AI 심리전 × 30초 최후의 재판. 매 판 새로 조합되는 밀실 사건을 해결하라." />
+<title>크라임씬 : 제로 미스터리</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   크라임씬 : 제로 미스터리 — Neo-Noir UI
+   ========================================================= */
+:root{
+  --bg:#060810;
+  --bg2:#0a0e1a;
+  --panel:rgba(13,19,33,.88);
+  --panel2:#111827;
+  --panel3:#161f33;
+  --line:rgba(255,255,255,.085);
+  --line2:rgba(255,255,255,.17);
+  --ink:#eef2fb;
+  --dim:#98a5bd;
+  --dimmer:#5f6c85;
+  --red:#ef4444;
+  --red-d:#7f1d1d;
+  --cyan:#22d3ee;
+  --cyan-d:#0e7490;
+  --amber:#f59e0b;
+  --gold:#fbbf24;
+  --ok:#34d399;
+  --violet:#a78bfa;
+  --pink:#f472b6;
+  --font:"Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --display:"Black Han Sans","Pretendard",-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:18px;
+  --r-sm:12px;
+  --shadow:0 24px 60px -28px rgba(0,0,0,.9);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+html{background:#04060b}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(120% 80% at 50% -10%, #13203a 0%, #080b14 46%, #04060b 100%) fixed;
+  color:var(--ink);
+  font-family:var(--font);
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100dvh;
+}
+body::before{
+  content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:80;
+  background:repeating-linear-gradient(45deg,var(--gold) 0 9px,#0b0d14 9px 18px);
+  opacity:.55;pointer-events:none;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(88% 64% at 50% 36%, rgba(0,0,0,0) 0%, rgba(0,0,0,.58) 100%);
+}
+#rainbg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:repeating-linear-gradient(103deg, transparent 0 9px, rgba(170,215,255,.055) 9px 10px);
+  animation:rainShift .46s linear infinite;
+}
+@keyframes rainShift{from{background-position:0 0}to{background-position:-34px 120px}}
+#hud{position:sticky;top:0;z-index:60;display:none}
+#hud.on{display:block}
+#app{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 16px calc(110px + env(safe-area-inset-bottom))}
+#app.wide{max-width:1180px}
+main{display:block}
+h1,h2,h3,h4,p{margin:0}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font-family:inherit;font-size:inherit;color:inherit}
+::selection{background:rgba(239,68,68,.36)}
+.narrow{max-width:800px;margin:0 auto}
+.mono{font-family:var(--mono)}
+.muted{color:var(--dim);font-size:13.5px;line-height:1.55}
+.tiny{font-size:12.5px;color:var(--dim);line-height:1.6}
+.tiny b{color:var(--gold);font-weight:700}
+.hidden{display:none !important}
+
+/* ---------- HUD ---------- */
+#hud .hud-inner{
+  max-width:1180px;margin:0 auto;padding:9px 16px 8px;
+  background:linear-gradient(180deg,rgba(6,8,16,.97) 58%,rgba(6,8,16,.82));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.hud-top{display:flex;align-items:center;gap:8px;min-width:0}
+.hud-case{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--dimmer);
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;
+}
+.hud-case b{color:var(--gold);font-weight:700}
+.hud-stamp{
+  flex-shrink:0;font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  padding:3px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--dim);
+}
+.hud-stamp.inv{color:#04131a;background:var(--cyan);border-color:var(--cyan);font-weight:700}
+.hud-stamp.deb{color:#1a1204;background:var(--gold);border-color:var(--gold);font-weight:700}
+.hud-stamp.court{color:#fff;background:var(--red);border-color:var(--red);font-weight:700;animation:pulseRed 1.6s infinite}
+.hud-stamp.end{color:#04131a;background:var(--ok);border-color:var(--ok);font-weight:700}
+@keyframes pulseRed{0%,100%{opacity:1}50%{opacity:.6}}
+.tools{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.tool-btn{
+  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-size:14px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);
+  font-family:var(--mono);font-weight:700;transition:transform .12s,border-color .12s,background .12s;
+}
+.tool-btn:active{transform:scale(.92)}
+.tool-btn.on{border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.14);color:var(--cyan)}
+.tool-btn.sm{font-size:10.5px}
+.hud-main{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.steps{display:flex;align-items:center;gap:4px;flex:1;min-width:200px}
+.step{
+  display:flex;align-items:center;gap:5px;flex:1;min-width:0;
+  font-size:11px;color:var(--dimmer);font-weight:600;letter-spacing:.02em;
+  padding:5px 8px;border-radius:8px;border:1px solid transparent;white-space:nowrap;
+}
+.step .sn{font-family:var(--mono);font-size:9.5px;opacity:.75}
+.step.on{color:#fff;border-color:var(--line2);background:rgba(255,255,255,.055)}
+.step.on .sn{color:var(--cyan)}
+.step.done{color:var(--ok);opacity:.9}
+.step.done .sn{color:var(--ok)}
+.step + .step::before{content:"";width:6px;height:1px;background:var(--line2);margin-right:3px;opacity:.5}
+.hud-stats{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.hstat{
+  display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:8px;
+  background:rgba(255,255,255,.035);border:1px solid var(--line);
+  font-size:11px;color:var(--dim);white-space:nowrap;
+}
+.hstat b{font-family:var(--mono);font-size:11.5px;color:var(--ink);font-weight:700}
+.hstat .mini-bar{width:46px;height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.hstat .mini-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ok),var(--gold),var(--red));transition:width .4s ease}
+.hstat.warn b{color:var(--red)}
+.hstat.good b{color:var(--cyan)}
+@media(max-width:640px){
+  #hud .hud-inner{padding:7px 12px 7px}
+  .hud-case{font-size:9.5px;letter-spacing:.08em}
+  .steps{order:2;flex-basis:100%;min-width:0;margin-top:2px}
+  .step{padding:4px 5px;font-size:10px;justify-content:center}
+  .step .sl{overflow:hidden;text-overflow:ellipsis}
+  .hud-stats{order:3;flex-basis:100%;justify-content:space-between;gap:4px;margin-top:2px}
+  .hstat{padding:3px 6px;font-size:10px;gap:3px}
+  .hstat b{font-size:10.5px}
+  .hstat .mini-bar{width:32px}
+  .tool-btn{width:29px;height:29px;font-size:13px}
+}
+
+/* ---------- buttons & panels ---------- */
+.panel{
+  background:linear-gradient(180deg,rgba(19,27,46,.9),rgba(10,15,27,.9));
+  border:1px solid var(--line);border-radius:var(--r);
+  padding:15px;margin-bottom:13px;position:relative;overflow:hidden;
+  box-shadow:0 14px 36px -26px rgba(0,0,0,.9);
+}
+.panel.tight{padding:12px}
+.panel::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);pointer-events:none;
+}
+.h-sec{
+  display:flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;color:var(--dimmer);
+  text-transform:uppercase;margin-bottom:10px;
+}
+.h-sec .n{color:var(--gold);font-weight:700}
+.h-sec::after{content:"";flex:1;height:1px;background:var(--line);order:2}
+.h-sec .hx{order:3;color:var(--dim);letter-spacing:.06em;font-size:10px;text-transform:none}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:13px 16px;border-radius:13px;font-weight:800;font-size:15px;
+  border:1px solid var(--line2);color:var(--ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  transition:transform .12s ease,filter .12s ease,opacity .12s;
+  width:100%;text-align:center;
+}
+.btn:active{transform:scale(.972) translateY(1px);filter:brightness(.96)}
+.btn:disabled{opacity:.38;filter:grayscale(.4);cursor:not-allowed}
+.btn.sm{padding:9px 12px;font-size:13px;border-radius:10px;width:auto}
+.btn.big{padding:16px 18px;font-size:16.5px;letter-spacing:.01em}
+.btn.pri{
+  border-color:transparent;color:#fff;
+  background:linear-gradient(180deg,#f25a5a,#b91c1c 70%);
+  box-shadow:0 14px 30px -14px rgba(239,68,68,.95),inset 0 1px 0 rgba(255,255,255,.25);
+}
+.btn.cyan{background:linear-gradient(180deg,#22d3ee,#0e7490);color:#03151b;border-color:transparent;
+  box-shadow:0 12px 26px -14px rgba(34,211,238,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.amb{background:linear-gradient(180deg,#fbbf24,#d97706);color:#1a1204;border-color:transparent;
+  box-shadow:0 12px 26px -14px rgba(245,158,11,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.ghost{background:rgba(255,255,255,.035)}
+.btn.obj{
+  background:linear-gradient(180deg,#ffd24d,#f59e0b 55%,#b45309);color:#1a1004;border-color:rgba(255,255,255,.28);
+  box-shadow:0 10px 22px -12px rgba(245,158,11,.9),inset 0 1px 0 rgba(255,255,255,.5);
+  font-family:var(--display);letter-spacing:.04em;font-size:17px;padding:11px 14px;font-weight:400;
+}
+.btn.obj:active{transform:scale(.95) rotate(-1deg)}
+.row2{display:flex;gap:8px}
+.row2 > *{flex:1}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{
+  flex:1;min-width:80px;padding:10px 8px;border-radius:11px;
+  border:1px solid var(--line);background:rgba(255,255,255,.028);
+  font-weight:700;font-size:13px;color:var(--dim);transition:.14s;
+}
+.seg button.on{
+  color:#fff;border-color:rgba(239,68,68,.6);
+  background:linear-gradient(180deg,rgba(239,68,68,.85),rgba(185,28,28,.8));
+  box-shadow:0 8px 20px -12px rgba(239,68,68,1);
+}
+.seg button small{display:block;font-weight:500;font-size:10.5px;opacity:.72;margin-top:2px}
+.hint{font-size:12.5px;color:var(--dim);margin-top:8px;line-height:1.55}
+.hint b{color:var(--gold);font-weight:700}
+.pill{
+  display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:10px;
+  padding:3px 7px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);letter-spacing:.04em;
+}
+.pill.cy{color:var(--cyan);border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.08)}
+.pill.am{color:var(--gold);border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.08)}
+.pill.rd{color:#fca5a5;border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.1)}
+.pill.ok{color:var(--ok);border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
+.foot{text-align:center;font-family:var(--mono);font-size:9.5px;color:var(--dimmer);letter-spacing:.14em;padding:18px 0 4px;text-transform:uppercase}
+.kicker{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;color:var(--cyan);text-transform:uppercase}
+h2.sec-title{font-family:var(--display);font-weight:400;font-size:clamp(24px,5vw,34px);line-height:1.08;margin:6px 0 4px}
+h2.sec-title em{font-style:normal;color:var(--red)}
+h2.sec-title span{color:var(--dim);font-family:var(--font);font-weight:600;font-size:.52em;letter-spacing:0}
+.phase-head{margin:18px 0 14px}
+
+/* ---------- hero (title / setup / brief) ---------- */
+.hero{
+  position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);
+  min-height:340px;display:flex;align-items:flex-end;
+  box-shadow:var(--shadow),0 0 0 1px rgba(0,0,0,.4);
+  background:#070a12;
+}
+.hero.small{min-height:230px}
+.hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.04)}
+.hero .hero-shade{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(4,6,12,.15) 0%,rgba(4,6,12,.36) 42%,rgba(4,6,12,.94) 100%),
+    radial-gradient(75% 60% at 50% 30%, transparent 0%, rgba(0,0,0,.55) 100%);
+}
+.hero .hero-rain{
+  position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background-image:repeating-linear-gradient(103deg, transparent 0 11px, rgba(180,220,255,.13) 11px 12px);
+  animation:rainShift .5s linear infinite;
+}
+.hero .hero-grid{
+  position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(180deg,transparent,#000 60%);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);
+}
+.hero .hero-txt{position:relative;z-index:2;padding:26px 22px 22px;width:100%}
+.hero .hk{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.hero h1.logo,.hero h2.ht{
+  font-family:var(--display);font-weight:400;color:#fff;line-height:1.02;
+  font-size:clamp(34px,8.6vw,58px);letter-spacing:-.01em;
+  text-shadow:0 0 40px rgba(239,68,68,.5),0 3px 0 rgba(127,29,29,.6),0 2px 20px rgba(0,0,0,.9);
+  cursor:default;user-select:none;
+}
+.hero h1.logo em{font-style:normal;color:#ff5a5a;text-shadow:0 0 30px rgba(239,68,68,.8),0 3px 0 rgba(127,29,29,.6)}
+.hero .hsub{margin-top:9px;font-size:13.5px;color:#cfd8ea;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.hero .hsub b{color:var(--gold)}
+.hero .tape{
+  margin-top:13px;display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  color:#111;background:repeating-linear-gradient(45deg,#fbbf24 0 10px,#f59e0b 10px 20px);
+  padding:4px 10px;border-radius:4px;transform:rotate(-1.2deg);
+  box-shadow:0 6px 16px -8px rgba(0,0,0,.9);font-weight:700;
+}
+.title-screen .hero{min-height:390px}
+.title-tools{display:flex;justify-content:flex-end;gap:6px;padding:12px 2px 8px}
+
+/* ---------- title ---------- */
+.stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:13px 0}
+.stat{
+  background:linear-gradient(180deg,rgba(20,29,50,.9),rgba(10,15,27,.9));
+  border:1px solid var(--line);border-radius:15px;padding:12px 11px;min-width:0;
+  position:relative;overflow:hidden;
+}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--cyan);opacity:.65}
+.stat:nth-child(2)::before{background:var(--gold)}
+.stat:nth-child(3)::before{background:var(--red)}
+.stat:nth-child(4)::before{background:var(--violet)}
+.stat span{display:block;font-size:10.5px;color:var(--dimmer);letter-spacing:.08em;font-weight:600;white-space:nowrap}
+.stat b{display:block;font-family:var(--mono);font-size:clamp(17px,4.6vw,24px);line-height:1.25;margin-top:2px;color:#fff;white-space:nowrap}
+.stat i{display:block;font-style:normal;font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-S{color:var(--gold) !important;text-shadow:0 0 22px rgba(251,191,36,.65)}
+.rank-A{color:var(--cyan) !important}
+.rank-B{color:var(--ok) !important}
+.rank-C{color:#fca5a5 !important}
+.cta-stack{display:flex;flex-direction:column;gap:9px;margin:12px 0 14px}
+.caststrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:11px 6px;padding:4px 2px 8px}
+.castc{min-width:0;text-align:center}
+.castc .cav{
+  width:64px;height:64px;margin:0 auto 5px;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line2);box-shadow:0 8px 18px -12px #000;
+  background:#0b0f19;
+}
+.castc .cav img{width:100%;height:100%;object-fit:cover;display:block}
+.castc .cn{font-size:12px;font-weight:700;line-height:1.25}
+.castc .ct{font-size:10px;color:var(--dimmer);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+a{color:inherit}
+
+/* ---------- setup ---------- */
+.casegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.cg-item{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:11px;padding:9px 11px;min-width:0}
+.cg-item span{display:block;font-size:10.5px;color:var(--dimmer);letter-spacing:.06em}
+.cg-item b{display:block;font-size:13.5px;line-height:1.35;word-break:keep-all}
+.brief-lines p{font-size:13.5px;color:#cfd8ea;line-height:1.65;margin-bottom:6px}
+.brief-lines p.mot{color:var(--gold)}
+.suspects{display:grid;gap:9px;grid-template-columns:1fr}
+@media(min-width:560px){.suspects{grid-template-columns:1fr 1fr}}
+.suspects.lineup{grid-template-columns:1fr 1fr}
+@media(min-width:760px){.suspects.lineup{grid-template-columns:repeat(5,1fr)}}
+.sus{
+  position:relative;display:flex;gap:10px;align-items:flex-start;
+  padding:11px;border-radius:14px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  min-width:0;transition:border-color .16s,background .16s,transform .16s;
+}
+.sus .pav{
+  width:54px;height:54px;flex-shrink:0;border-radius:13px;overflow:hidden;border:1px solid var(--line2);
+  background:#0b0f19;position:relative;
+}
+.sus .pav img{width:100%;height:100%;object-fit:cover;display:block}
+.sus .pav::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 18px rgba(0,0,0,.55)}
+.sus .body{flex:1;min-width:0}
+.sus .nm{font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:5px;flex-wrap:wrap;line-height:1.25}
+.sus .nm i{font-style:normal;font-size:10.5px;font-weight:600;color:var(--dim);background:rgba(255,255,255,.06);border:1px solid var(--line);padding:1px 6px;border-radius:99px}
+.sus .persona{font-size:11.5px;color:var(--dim);line-height:1.4;margin-top:2px}
+.sus .alibi{
+  font-size:12.5px;color:#d9e2f2;line-height:1.5;margin-top:5px;
+  padding:6px 8px;border-radius:9px;background:rgba(34,211,238,.06);border-left:2px solid rgba(34,211,238,.55);
+}
+.sus .alibi::before{content:"알리바이 · ";font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--cyan);font-weight:700}
+.sus .alibi.tampered{border-left-color:var(--red);background:rgba(239,68,68,.08)}
+.sus .alibi.tampered::before{color:#fca5a5}
+.sus .srow{display:flex;align-items:center;gap:6px;margin-top:7px}
+.sus .sbar{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.sus .sbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#f59e0b,#ef4444);transition:width .45s ease}
+.sus .sbar-l{font-family:var(--mono);font-size:10px;color:var(--dim);flex-shrink:0}
+.sus .obtn{
+  margin-top:8px;width:100%;padding:8px 8px;border-radius:10px;border:1px solid rgba(245,158,11,.45);
+  background:linear-gradient(180deg,rgba(251,191,36,.22),rgba(180,83,9,.25));
+  color:#ffe2a3;font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center;gap:5px;
+  transition:transform .12s,background .12s;
+}
+.sus .obtn:active{transform:scale(.96)}
+.sus .obtn:disabled{opacity:.4}
+.sus.cleared{border-color:rgba(52,211,153,.35)}
+.sus.broken{border-color:rgba(239,68,68,.65);background:linear-gradient(180deg,rgba(239,68,68,.13),rgba(239,68,68,.03))}
+.sus .flag{font-family:var(--mono);font-size:9px;letter-spacing:.08em;padding:2px 5px;border-radius:5px;border:1px solid var(--line2);color:var(--dim)}
+.sus .flag.ok{color:var(--ok);border-color:rgba(52,211,153,.4)}
+.sus .flag.rd{color:#fca5a5;border-color:rgba(239,68,68,.45)}
+
+/* ---------- investigate: scene / zones / clues ---------- */
+.scene{
+  position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);
+  height:clamp(220px,34vw,420px);margin-bottom:13px;background:#070a12;box-shadow:var(--shadow);
+}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.scene .sc-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,6,12,.1),rgba(4,6,12,.2) 45%,rgba(4,6,12,.92))}
+.scene .sc-rain{position:absolute;inset:0;background-image:repeating-linear-gradient(103deg,transparent 0 12px,rgba(180,220,255,.09) 12px 13px);animation:rainShift .5s linear infinite;opacity:.5}
+.scene .sc-txt{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:16px 16px 13px}
+.scene .sc-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.scene .sc-t{font-family:var(--display);font-weight:400;font-size:clamp(22px,5.2vw,30px);line-height:1.1;margin-top:3px;text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.scene .sc-s{font-size:11.5px;color:#cbd5e8;margin-top:3px}
+.scene .sc-code{
+  position:absolute;top:10px;right:10px;z-index:3;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+  padding:4px 8px;border-radius:7px;background:rgba(4,7,14,.72);border:1px solid var(--line2);color:var(--dim);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);user-select:none;
+}
+.zones{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.zone{
+  position:relative;text-align:left;padding:11px 11px 10px;border-radius:13px;
+  border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  transition:transform .12s,border-color .15s,background .15s;min-height:92px;display:block;width:100%;
+}
+.zone:active{transform:scale(.975)}
+.zone .zi{font-size:19px;line-height:1;display:inline-block;margin-bottom:5px;filter:drop-shadow(0 0 8px rgba(34,211,238,.4))}
+.zone .zn{font-size:13.5px;font-weight:800;line-height:1.3}
+.zone .zd{font-size:11px;color:var(--dimmer);line-height:1.4;margin-top:2px}
+.zone .zs{
+  position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;
+  padding:2px 5px;border-radius:5px;border:1px solid var(--line);color:var(--dimmer);
+}
+.zone:not(.done):not(.sealed){border-color:rgba(34,211,238,.28);box-shadow:0 10px 26px -22px rgba(34,211,238,.9)}
+.zone.done{border-color:rgba(52,211,153,.3);background:linear-gradient(180deg,rgba(52,211,153,.08),rgba(52,211,153,.015))}
+.zone.done .zs{color:var(--ok);border-color:rgba(52,211,153,.35)}
+.zone.done .zi{filter:none;opacity:.8}
+.zone.sealed{border-color:rgba(239,68,68,.38);background:rgba(239,68,68,.07);opacity:.82}
+.zone.sealed .zs{color:#fca5a5;border-color:rgba(239,68,68,.4)}
+.zone.sealed .zd{color:#e8a2a2}
+.zone:disabled{cursor:not-allowed}
+.clue-list{display:flex;flex-direction:column;gap:8px}
+.clue{
+  text-align:left;width:100%;padding:10px 12px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(255,255,255,.028);
+  transition:border-color .15s,background .15s,transform .12s;position:relative;
+}
+.clue:active{transform:scale(.99)}
+.clue .cl-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.clue .cl-kind{font-family:var(--mono);font-size:9px;letter-spacing:.1em;padding:2px 6px;border-radius:5px;border:1px solid var(--line2);color:var(--dim)}
+.clue .cl-label{font-size:12.5px;font-weight:800;color:#f3f7ff}
+.clue .cl-text{font-size:12.5px;color:#c3cee2;line-height:1.52}
+.clue .cl-zone{font-family:var(--mono);font-size:9px;color:var(--dimmer);margin-top:5px;letter-spacing:.05em}
+.clue.sel{border-color:rgba(34,211,238,.7);background:rgba(34,211,238,.1);box-shadow:0 0 0 1px rgba(34,211,238,.25),0 12px 26px -20px var(--cyan)}
+.clue.sel::after{content:"✓ 선택됨";position:absolute;top:8px;right:9px;font-family:var(--mono);font-size:9px;color:var(--cyan);letter-spacing:.05em}
+.clue.critical{border-color:rgba(251,191,36,.65);background:linear-gradient(100deg,rgba(251,191,36,.16),rgba(251,191,36,.03));box-shadow:0 0 26px -12px rgba(251,191,36,.55)}
+.clue.critical .cl-kind{color:#1a1204;background:var(--gold);border-color:var(--gold);font-weight:700}
+.clue.critical .cl-label{color:#ffe7a8}
+.clue .cl-text b{color:#ffe7a8}
+.clue.locked{opacity:.6;border-style:dashed}
+.clue.fresh{animation:clueIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes clueIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.emptybox{border:1px dashed var(--line2);border-radius:12px;padding:16px;text-align:center;color:var(--dimmer);font-size:12.5px}
+.trick-meter{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.trick-meter .tm-bar{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.trick-meter .tm-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#a78bfa,#fbbf24);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.trick-meter b{font-family:var(--mono);font-size:11.5px;color:var(--cyan);min-width:38px;text-align:right}
+
+/* ---------- chat / debate ---------- */
+.chatpanel{display:flex;flex-direction:column;min-height:0}
+.chatbox{
+  height:clamp(240px,42vh,380px);overflow-y:auto;display:flex;flex-direction:column;gap:9px;
+  padding:4px 3px 6px;scrollbar-width:thin;scroll-behavior:smooth;
+}
+.chatbox::-webkit-scrollbar{width:4px}
+.chatbox::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+.msg{display:flex;gap:8px;align-items:flex-start;animation:msgIn .24s ease both}
+@keyframes msgIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.msg .av{width:30px;height:30px;flex-shrink:0;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid var(--line);display:grid;place-items:center;font-size:12px}
+.msg .av img{width:100%;height:100%;object-fit:cover}
+.msg .body{min-width:0;flex:1}
+.msg .who{font-size:11.5px;font-weight:800;color:var(--dim);margin-bottom:2px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.msg .who i{font-style:normal;color:var(--dimmer);font-weight:500;font-family:var(--mono);font-size:9.5px}
+.msg .tx{
+  font-size:13.5px;line-height:1.55;color:#e2e9f5;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);
+  padding:8px 11px;border-radius:4px 13px 13px 13px;display:inline-block;max-width:100%;
+  word-break:break-word;white-space:pre-wrap;
+}
+.msg.me{flex-direction:row-reverse}
+.msg.me .body{display:flex;flex-direction:column;align-items:flex-end}
+.msg.me .who{color:var(--cyan)}
+.msg.me .tx{background:linear-gradient(180deg,rgba(34,211,238,.2),rgba(14,116,144,.22));color:#d6f6fd;border-color:rgba(34,211,238,.3);border-radius:13px 4px 13px 13px}
+.msg.sys{justify-content:center}
+.msg.sys .tx{
+  background:rgba(245,158,11,.1);color:#f6d79c;font-size:12px;border-radius:99px;
+  padding:5px 13px;border:1px solid rgba(245,158,11,.24);text-align:center;
+}
+.msg.sys.obj .tx{background:rgba(239,68,68,.14);color:#ffc9c9;border-color:rgba(239,68,68,.35);font-weight:700}
+.msg.sys.good .tx{background:rgba(52,211,153,.12);color:#b6f5dc;border-color:rgba(52,211,153,.3)}
+.msg .miniobj{
+  margin-top:5px;display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);
+  font-size:9.5px;letter-spacing:.05em;color:#ffe2a3;border:1px solid rgba(245,158,11,.42);
+  background:rgba(245,158,11,.13);padding:3px 8px;border-radius:99px;transition:transform .12s,background .12s;
+}
+.msg .miniobj:active{transform:scale(.94)}
+.typingrow{min-height:20px;font-size:11.5px;color:var(--cyan);display:flex;align-items:center;gap:6px;padding:2px 3px 5px;font-family:var(--mono)}
+.typingrow .tdots i{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--cyan);margin-right:2px;animation:tdot 1s infinite}
+.typingrow .tdots i:nth-child(2){animation-delay:.15s}
+.typingrow .tdots i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+.quickchips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.quickchips button{
+  font-size:11.5px;padding:6px 10px;border-radius:99px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.035);color:var(--dim);font-weight:600;transition:.12s;
+}
+.quickchips button:active{transform:scale(.95);background:rgba(255,255,255,.08)}
+.chatinput{display:flex;gap:6px}
+.chatinput input{
+  flex:1;min-width:0;padding:11px 12px;border-radius:11px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.045);outline:none;font-size:14px;transition:.15s;
+}
+.chatinput input:focus{border-color:rgba(34,211,238,.65);background:rgba(34,211,238,.07)}
+.chatinput input::placeholder{color:var(--dimmer)}
+.chatinput button{
+  flex-shrink:0;padding:0 14px;border-radius:11px;font-weight:800;font-size:13px;
+  background:linear-gradient(180deg,#22d3ee,#0e7490);color:#03151b;
+}
+.chatinput button:active{transform:scale(.95)}
+.debmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px}
+.debmeta .pill{font-size:9.5px}
+.debnote{font-size:11.5px;color:var(--dim);margin-top:8px;line-height:1.5}
+.sticky-side{position:sticky;top:116px}
+@media(max-width:919px){.sticky-side{position:static}}
+
+/* ---------- night ---------- */
+.night-hero{
+  position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(239,68,68,.35);
+  padding:34px 22px 30px;margin:18px 0 14px;text-align:center;
+  background:
+    radial-gradient(80% 70% at 50% 30%, rgba(239,68,68,.22), transparent 68%),
+    linear-gradient(180deg,#0a0c15,#04050a);
+  box-shadow:0 0 50px -24px rgba(239,68,68,.8) inset,var(--shadow);
+}
+.night-hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px);
+  animation:scanShift 6s linear infinite;
+}
+@keyframes scanShift{to{background-position:0 40px}}
+.night-hero .hk{font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:#fca5a5;text-transform:uppercase}
+.night-hero h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,8vw,52px);line-height:1.05;margin:8px 0 8px;color:#fff;text-shadow:0 0 36px rgba(239,68,68,.65)}
+.night-hero h2 em{font-style:normal;color:#ff4d4d}
+.night-hero p{font-size:13px;color:#cbd5e8;max-width:520px;margin:0 auto;line-height:1.65}
+.night-event h3{font-family:var(--display);font-weight:400;font-size:23px;color:#ffd0a3;margin-bottom:6px}
+.night-event p{font-size:13.5px;color:#d4dcec;line-height:1.62}
+.night-delta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+
+/* ---------- court ---------- */
+.court-timer{position:sticky;top:96px;z-index:30;margin:0 0 13px}
+.court-timer .ct-box{
+  background:linear-gradient(180deg,rgba(20,10,14,.95),rgba(8,6,10,.92));
+  border:1px solid rgba(239,68,68,.4);border-radius:16px;padding:11px 14px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 18px 40px -22px rgba(239,68,68,.9);
+}
+.court-timer .ct-top{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.court-timer .ct-l{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#fca5a5;text-transform:uppercase;flex:1}
+.court-timer .ct-num{font-family:var(--mono);font-weight:700;font-size:26px;color:#fff;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.court-timer .ct-num.warn{color:#ff4d4d;animation:pulseRed .5s infinite}
+.court-timer .ct-bar{height:9px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.court-timer .ct-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#fbbf24,#ef4444);transition:width .1s linear}
+.evidence-pick{display:flex;flex-direction:column;gap:7px}
+.evidence-pick .evp{
+  display:flex;gap:9px;align-items:flex-start;text-align:left;width:100%;
+  padding:9px 11px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.028);
+  transition:border-color .14s,background .14s;
+}
+.evidence-pick .evp .ev-radio{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line2);flex-shrink:0;margin-top:2px;display:grid;place-items:center}
+.evidence-pick .evp.sel{border-color:rgba(251,191,36,.65);background:rgba(251,191,36,.1)}
+.evidence-pick .evp.sel .ev-radio{border-color:var(--gold)}
+.evidence-pick .evp.sel .ev-radio::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.evidence-pick .evp b{display:block;font-size:12.5px;line-height:1.35}
+.evidence-pick .evp span{display:block;font-size:11px;color:var(--dim);line-height:1.42;margin-top:1px}
+.vote-grid{display:grid;gap:9px;grid-template-columns:1fr 1fr}
+@media(min-width:720px){.vote-grid{grid-template-columns:repeat(5,1fr)}}
+.vote-card{
+  position:relative;border-radius:14px;border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  padding:10px;display:flex;flex-direction:column;gap:6px;text-align:center;align-items:center;min-width:0;
+}
+.vote-card .vp{width:100%;aspect-ratio:1/1;max-width:120px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);position:relative;background:#0b0f19}
+.vote-card .vp img{width:100%;height:100%;object-fit:cover;display:block}
+.vote-card .vn{font-size:13.5px;font-weight:800;line-height:1.2}
+.vote-card .vt{font-size:10.5px;color:var(--dimmer)}
+.vote-card .vbtn{
+  width:100%;padding:9px 6px;border-radius:10px;font-weight:800;font-size:13px;
+  background:linear-gradient(180deg,#f25a5a,#b91c1c);color:#fff;border:1px solid transparent;
+  box-shadow:0 8px 18px -12px rgba(239,68,68,.9);transition:transform .12s;
+}
+.vote-card .vbtn:active{transform:scale(.95)}
+.vote-card .vbtn:disabled{opacity:.4;filter:grayscale(.5)}
+.vote-card.voted{border-color:rgba(251,191,36,.7);background:rgba(251,191,36,.1)}
+.vote-card .bot-vote{position:absolute;top:6px;left:6px;font-family:var(--mono);font-size:8.5px;padding:2px 5px;border-radius:5px;background:rgba(4,7,14,.8);border:1px solid var(--line2);color:var(--dim);max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.verdict-box{
+  border-radius:20px;border:1px solid var(--line2);overflow:hidden;position:relative;
+  background:radial-gradient(90% 80% at 50% 0%,rgba(251,191,36,.14),transparent 60%),linear-gradient(180deg,#101725,#070a12);
+  padding:26px 18px 22px;text-align:center;margin-bottom:13px;
+}
+.verdict-box .vstamp{
+  display:inline-block;font-family:var(--display);font-weight:400;font-size:clamp(26px,6.5vw,40px);
+  padding:5px 20px;border:3px solid currentColor;border-radius:10px;letter-spacing:.04em;
+  transform:rotate(-3deg);animation:stampIn .36s cubic-bezier(.2,1.3,.3,1) both;
+}
+@keyframes stampIn{from{opacity:0;transform:rotate(-12deg) scale(1.7)}to{opacity:1;transform:rotate(-3deg) scale(1)}}
+.verdict-box .vs-ok{color:var(--gold);text-shadow:0 0 26px rgba(251,191,36,.55)}
+.verdict-box .vs-bad{color:#ff5a5a;text-shadow:0 0 26px rgba(239,68,68,.55)}
+.verdict-box .vport{width:104px;height:104px;border-radius:20px;overflow:hidden;margin:14px auto 10px;border:1px solid var(--line2);box-shadow:0 0 34px -12px rgba(251,191,36,.55)}
+.verdict-box .vport img{width:100%;height:100%;object-fit:cover;display:block}
+.verdict-box h3{font-family:var(--display);font-weight:400;font-size:clamp(24px,5.5vw,34px);line-height:1.1;margin-bottom:6px}
+.verdict-box p{font-size:13.5px;color:#cfd8ea;line-height:1.65;max-width:540px;margin:0 auto 6px}
+
+/* ---------- end / report ---------- */
+.report-head{
+  position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2);
+  padding:24px 18px 20px;margin:18px 0 13px;text-align:center;
+  background:
+    radial-gradient(80% 90% at 50% 0%, rgba(251,191,36,.16), transparent 62%),
+    linear-gradient(180deg,#111a2c,#070a12);
+  box-shadow:var(--shadow);
+}
+.report-head .rk-k{font-family:var(--mono);font-size:10px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase}
+.report-head .rank{
+  font-family:var(--display);font-weight:400;font-size:clamp(84px,22vw,140px);line-height:.95;
+  margin:4px 0 2px;letter-spacing:-.02em;animation:stampIn .45s cubic-bezier(.2,1.3,.3,1) both;
+}
+.report-head h2{font-family:var(--display);font-weight:400;font-size:clamp(22px,5vw,30px);line-height:1.15}
+.report-head p{font-size:13px;color:var(--dim);margin-top:5px;line-height:1.6}
+.report-head .rh-tags{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:11px}
+.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.rg-item{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:12px;padding:10px 11px;min-width:0}
+.rg-item span{display:block;font-size:10.5px;color:var(--dimmer);letter-spacing:.05em}
+.rg-item b{display:block;font-size:14px;line-height:1.4;word-break:break-word}
+.rg-item b.ok{color:var(--ok)}
+.rg-item b.bad{color:#fca5a5}
+.rg-item b.gold{color:var(--gold)}
+.acc-row{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.acc-bar{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.acc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#fbbf24);transition:width .8s ease}
+.acc-num{font-family:var(--mono);font-weight:700;font-size:19px;color:#fff;min-width:58px;text-align:right}
+.report-sec{margin-bottom:12px}
+.report-sec h4{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--cyan);text-transform:uppercase;margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.report-sec h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.report-sec p{font-size:13.5px;color:#d5deee;line-height:1.68}
+.report-sec p b{color:#fff}
+.report-sec .culprit-row{display:flex;gap:11px;align-items:center;margin-bottom:9px}
+.report-sec .culprit-row .cp{width:66px;height:66px;border-radius:15px;overflow:hidden;border:1px solid rgba(239,68,68,.5);flex-shrink:0;box-shadow:0 0 26px -12px rgba(239,68,68,.8)}
+.report-sec .culprit-row .cp img{width:100%;height:100%;object-fit:cover}
+.report-sec .culprit-row .cn{font-size:16px;font-weight:800;line-height:1.25}
+.report-sec .culprit-row .ct{font-size:12px;color:var(--dim)}
+.score-table{display:flex;flex-direction:column;gap:5px}
+.score-row{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#cfd8ea;padding:6px 9px;border-radius:9px;background:rgba(255,255,255,.028);border:1px solid var(--line)}
+.score-row .sr-l{flex:1;min-width:0}
+.score-row .sr-p{font-family:var(--mono);font-size:12px;color:var(--gold);font-weight:700}
+.score-row.zero{opacity:.42}
+.score-total{display:flex;align-items:baseline;justify-content:space-between;padding:10px 11px;margin-top:7px;border-radius:11px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3)}
+.score-total span{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--gold)}
+.score-total b{font-family:var(--mono);font-size:24px;color:#fff}
+.history-list{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow-y:auto;padding-right:2px}
+.hist-row{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:12px}
+.hist-row .hr-r{font-family:var(--display);font-size:22px;line-height:1;width:26px;text-align:center}
+.hist-row .hr-m{flex:1;min-width:0}
+.hist-row .hr-m b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-row .hr-m span{display:block;font-size:10.5px;color:var(--dimmer);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-row .hr-s{font-family:var(--mono);font-size:11px;color:var(--gold);flex-shrink:0}
+
+/* ---------- manual modal ---------- */
+.manual-step{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+.manual-step:last-child{border-bottom:0}
+.manual-step .ms-n{
+  flex-shrink:0;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  font-family:var(--mono);font-weight:700;font-size:12px;color:#04131a;background:linear-gradient(180deg,#22d3ee,#0e7490);
+}
+.manual-step:nth-child(2) .ms-n{background:linear-gradient(180deg,#fbbf24,#d97706);color:#1a1204}
+.manual-step:nth-child(3) .ms-n{background:linear-gradient(180deg,#f25a5a,#b91c1c);color:#fff}
+.manual-step:nth-child(4) .ms-n{background:linear-gradient(180deg,#a78bfa,#6d28d9);color:#fff}
+.manual-step h4{font-size:14px;font-weight:800;margin-bottom:2px}
+.manual-step p{font-size:12.5px;color:var(--dim);line-height:1.6}
+.manual-step p b{color:var(--gold)}
+.egg-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.egg-item{display:flex;gap:7px;align-items:flex-start;padding:8px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.028);font-size:11.5px;line-height:1.45}
+.egg-item.got{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.egg-item .ee-ic{font-size:15px;line-height:1.1;flex-shrink:0}
+.egg-item b{display:block;font-size:12px;color:#fff}
+.egg-item span{color:var(--dim);font-size:10.5px}
+
+/* ---------- modal ---------- */
+#modal{
+  position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;
+  background:rgba(3,5,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  padding:0;
+}
+#modal.on{display:flex;animation:fadeIn .18s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#modalBox{
+  width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;
+  background:linear-gradient(180deg,#121a2c,#0a0f1b);
+  border:1px solid var(--line2);border-bottom:0;border-radius:22px 22px 0 0;
+  padding:18px 17px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -24px 60px -20px rgba(0,0,0,.9);
+  animation:slideUp .26s cubic-bezier(.2,.9,.2,1) both;
+}
+@keyframes slideUp{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+@media(min-width:640px){
+  #modal{align-items:center;padding:20px}
+  #modalBox{border-radius:22px;border-bottom:1px solid var(--line2);padding-bottom:18px;max-height:86dvh}
+}
+.modal-head{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.modal-head h3{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.15;flex:1}
+.modal-head .mx{
+  width:32px;height:32px;border-radius:9px;border:1px solid var(--line2);background:rgba(255,255,255,.05);
+  display:grid;place-items:center;font-size:14px;flex-shrink:0;
+}
+.modal-body{font-size:13px;color:#cfd8ea;line-height:1.62}
+.obj-list{display:flex;flex-direction:column;gap:7px;margin:10px 0 12px}
+.obj-item{
+  text-align:left;width:100%;padding:10px 11px;border-radius:11px;border:1px solid var(--line);
+  background:rgba(255,255,255,.028);transition:.14s;
+}
+.obj-item b{display:block;font-size:12.5px;color:#fff;margin-bottom:2px}
+.obj-item span{display:block;font-size:11.5px;color:var(--dim);line-height:1.45}
+.obj-item.sel{border-color:rgba(251,191,36,.7);background:rgba(251,191,36,.12);box-shadow:0 0 0 1px rgba(251,191,36,.25)}
+.obj-item:active{transform:scale(.985)}
+.modal-actions{display:flex;gap:8px;margin-top:10px}
+.modal-actions .btn{flex:1}
+
+/* ---------- fx overlay / cut-in ---------- */
+#fx{position:fixed;inset:0;z-index:100;pointer-events:none;display:none;place-items:center;overflow:hidden}
+#fx.on{display:grid;pointer-events:auto;cursor:pointer}
+#fx .fx-bg{position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 50%, rgba(0,0,0,.78), rgba(0,0,0,.94));animation:fadeIn .16s both}
+#fx .fx-beam{
+  position:absolute;left:-30%;right:-30%;top:42%;height:38vh;transform:rotate(-8deg);
+  background:linear-gradient(90deg,transparent,cg,transparent);
+  background:linear-gradient(90deg,transparent,var(--fxc,#ef4444),transparent);
+  opacity:.28;filter:blur(22px);animation:beamSweep .8s ease both;
+}
+@keyframes beamSweep{from{transform:rotate(-8deg) translateX(-30%) scaleY(.2);opacity:0}to{transform:rotate(-8deg) translateX(0) scaleY(1);opacity:.3}}
+#fx .fx-in{position:relative;z-index:2;text-align:center;padding:20px;transform:rotate(-3deg);animation:fxIn .32s cubic-bezier(.15,1.4,.3,1) both}
+@keyframes fxIn{from{transform:rotate(-3deg) scale(1.7);opacity:0}to{transform:rotate(-3deg) scale(1);opacity:1}}
+#fx .fx-k{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:#fff;opacity:.8;text-transform:uppercase;margin-bottom:4px}
+#fx .fx-t{
+  font-family:var(--display);font-weight:400;font-size:clamp(46px,13vw,104px);line-height:.98;letter-spacing:-.01em;
+  color:#fff;text-shadow:0 0 40px var(--fxc,#ef4444),0 4px 0 rgba(0,0,0,.55),4px 4px 0 var(--fxc,#ef4444);
+  white-space:nowrap;
+}
+#fx .fx-s{margin-top:10px;font-size:13px;color:#e4ebf7;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.55;text-shadow:0 2px 10px #000}
+#fx .fx-skip{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:rgba(255,255,255,.55);text-transform:uppercase}
+#fx.cyan{--fxc:#22d3ee}
+#fx.gold{--fxc:#fbbf24}
+#fx.red{--fxc:#ef4444}
+#fx.violet{--fxc:#a78bfa}
+#fx.night .fx-t{font-size:clamp(52px,15vw,120px);letter-spacing:.02em}
+#fx.verdict .fx-t{font-size:clamp(44px,12vw,96px)}
+#fx .fx-stripes{position:absolute;inset:0;opacity:.1;background:repeating-linear-gradient(45deg,var(--fxc,#ef4444) 0 16px,transparent 16px 32px);animation:stripesMove 2.4s linear infinite}
+@keyframes stripesMove{to{background-position:64px 0}}
+
+/* ---------- toast & shake ---------- */
+#toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+  z-index:120;pointer-events:none;opacity:0;transition:opacity .2s,transform .22s;
+  background:rgba(9,14,25,.95);border:1px solid var(--line2);border-radius:99px;
+  padding:9px 16px;font-size:12.5px;font-weight:700;color:#fff;max-width:calc(100vw - 32px);
+  text-align:center;box-shadow:0 16px 40px -16px rgba(0,0,0,.9);backdrop-filter:blur(10px);
+}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast.good{border-color:rgba(52,211,153,.55);color:#b9f7e0}
+#toast.warn{border-color:rgba(245,158,11,.55);color:#ffe1a3}
+#toast.bad{border-color:rgba(239,68,68,.6);color:#ffc2c2}
+.shake-soft{animation:shakeSoft .34s ease}
+.shake-hard{animation:shakeHard .44s ease}
+@keyframes shakeSoft{0%,100%{transform:translate(0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,0)}}
+@keyframes shakeHard{0%,100%{transform:translate(0)}15%{transform:translate(-9px,3px)}30%{transform:translate(8px,-3px)}45%{transform:translate(-7px,2px)}60%{transform:translate(6px,-2px)}80%{transform:translate(-3px,1px)}}
+.flash-red{animation:flashRed .5s ease}
+@keyframes flashRed{0%{box-shadow:inset 0 0 0 0 rgba(239,68,68,0)}35%{box-shadow:inset 0 0 0 120px rgba(239,68,68,.22)}100%{box-shadow:inset 0 0 0 0 rgba(239,68,68,0)}}
+
+/* ---------- responsive & motion ---------- */
+@media(max-width:640px){.court-timer{top:126px}.sticky-side{top:auto}}
+@media(max-width:560px){
+  #app{padding:0 12px calc(100px + env(safe-area-inset-bottom))}
+  .panel{padding:13px;border-radius:16px}
+  .stats-strip{grid-template-columns:1fr 1fr}
+  .stats-strip .stat{padding:10px}
+  .casegrid{grid-template-columns:1fr 1fr}
+  .suspects.lineup{grid-template-columns:1fr 1fr}
+  .title-screen .hero{min-height:330px}
+  .hero .hero-txt{padding:20px 15px 17px}
+  .zones{gap:8px}
+  .zone{padding:9px;min-height:86px}
+  .zone .zn{font-size:12.5px}
+  .vote-grid{grid-template-columns:1fr 1fr}
+  .report-grid{grid-template-columns:1fr 1fr}
+  .egg-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+
+/* ---------- wide desktop game grid & lineup cards ---------- */
+.widebox{max-width:1088px;margin:0 auto}
+.game-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:920px){
+  .widebox .game-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start}
+}
+.suspects.lineup .sus{flex-direction:column;align-items:center;text-align:center;padding:13px 8px 11px;gap:8px}
+.suspects.lineup .pav{width:76px;height:76px;border-radius:18px}
+.suspects.lineup .body{width:100%}
+.suspects.lineup .nm{justify-content:center;font-size:14px;gap:4px}
+.suspects.lineup .nm i{font-size:9.5px;padding:1px 5px}
+.suspects.lineup .persona{font-size:11px;margin-top:4px;line-height:1.42;word-break:keep-all}
+@media(max-width:560px){.suspects.lineup{grid-template-columns:1fr 1fr}}
+
+</style>
+</head>
+<body>
+<div id="rainbg" aria-hidden="true"></div>
+<header id="hud"></header>
+<div id="app"><main id="main"></main></div>
+<div id="fx" aria-hidden="true"></div>
+<div id="modal" aria-hidden="true"><div id="modalBox"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* =========================================================
+   DATA — CAST · LOCATIONS · TRICKS · MOTIVES · WEATHERS
+   ========================================================= */
+const CAST = [
+  { name: '민수', fem: false, tag: '대기업 과장', persona: '야근 끝에 막차를 탄 엘리트 직장인', alibi: '{zone} 구석에서 계속 졸고 있었다', accent: '#22d3ee' },
+  { name: '서연', fem: true, tag: '브랜드 기획자', persona: '프로젝트를 끝내고 돌아오는 엘리트 기획자', alibi: '{zone}에서 노트북을 정리하고 있었다', accent: '#f472b6' },
+  { name: '도윤', fem: false, tag: '신문기자', persona: '단독 특종을 쫓는 사회부 기자', alibi: '취재 통화를 하느라 {zone} 끝에 서 있었다', accent: '#f59e0b' },
+  { name: '지연', fem: true, tag: '추리소설가', persona: '원고 마감에 쫓기는 추리소설 작가', alibi: '화장실에 다녀왔다', accent: '#fb923c' },
+  { name: '현우', fem: false, tag: '관제사', persona: '야간 근무를 마친 관제사', alibi: '관제실 모니터를 계속 보고 있었다', accent: '#a78bfa' },
+  { name: '유진', fem: true, tag: '역무원', persona: '막차 시간만 남은 역의 야간 역무원', alibi: '카운터에서 계속 근무 중이었다', accent: '#38bdf8' },
+  { name: '준호', fem: false, tag: '배달 라이더', persona: '막차 시간에만 도는 야간 라이더', alibi: '짐을 옮기고 있었다', accent: '#a3e635' },
+  { name: '수진', fem: true, tag: '승무원', persona: '새벽 비행을 앞두고 막차를 탄 승무원', alibi: '{zone}에서 짐을 정리하고 있었다', accent: '#f472b6' },
+  { name: '태호', fem: false, tag: '보안 엔지니어', persona: '전직 경비원, 지금은 보안 엔지니어', alibi: '비상벨 근처에 서 있었다', accent: '#fbbf24' },
+  { name: '하은', fem: true, tag: '설비 엔지니어', persona: '설비 점검을 마치고 돌아오는 엔지니어', alibi: '배전반 앞에서 점검표를 쓰고 있었다', accent: '#34d399' },
+  { name: '시우', fem: false, tag: '정체 불명', persona: '아무 말 없이 창밖만 보는 미스터리 승객', alibi: '이어폰 끼고 창밖만 보고 있었다', accent: '#8b9bff' },
+  { name: '채원', fem: true, tag: '설치미술가', persona: '전시를 끝내고 돌아오는 설치미술가', alibi: '{zone}에서 작품 사진을 정리하고 있었다', accent: '#fbbf24' }
+];
+
+const LOCATIONS = [
+  {
+    id: 'lasttrain', short: '막차 밀실', name: '서울 1호선 막차 1호차', zone: '1호차 객실',
+    kicker: 'CASE 00:12 — THE LAST TRAIN', victimRole: '야간 역무장', scene: 'assets/scene-lasttrain.webp',
+    accent: '#22d3ee',
+    brief: ['자정을 넘긴 막차가 터널 한복판에서 멈췄다. 불이 돌아왔을 때 1호차 안쪽 문은 잠겨 있었고, 야간 역무장이 숨진 채 발견됐다.'],
+    flavor: ['창밖은 끝없는 터널이다. 아무도 이 열차에서 내릴 수 없다.', '객실 안내등이 꺼진 뒤에도 비상 방송의 잔음이 귓가에 맴돈다.'],
+    zones: [
+      { name: '1호차 객실', icon: '🚇', desc: '멈춰 선 객실 의자와 흩어진 소지품' },
+      { name: '연결 통로', icon: '🚪', desc: '2호차로 이어지는 잠긴 문과 손잡이' },
+      { name: '운전실 앞', icon: '🎛️', desc: '계기판 불빛이 깜빡이는 통로 끝' },
+      { name: '승강장', icon: '🌃', desc: '비상등만 켜진 지하 승강장' }
+    ]
+  },
+  {
+    id: 'villa', short: '폭설 산장', name: '폭설 고립 산장 별장', zone: '서재',
+    kicker: 'CASE 00:12 — THE SNOWBOUND MANOR', victimRole: '별장 주인', scene: 'assets/scene-villa.webp',
+    accent: '#60a5fa',
+    brief: ['폭설로 산길이 끊겨 고립된 산장 별장. 자정이 지나자 서재 안에서 별장 주인이 숨진 채 발견됐다.'],
+    flavor: ['눈 쌓인 창밖에는 발자국이 하나도 없다. 범인은 이 별장 안에 있다.', '벽난로 불은 꺼졌는데 잿더미만 아직 따뜻하다.'],
+    zones: [
+      { name: '서재', icon: '📚', desc: '책장과 붉은 가죽 소파가 있는 방' },
+      { name: '응접실', icon: '🍷', desc: '식다 만 와인잔이 놓인 손님방' },
+      { name: '벽난로 홀', icon: '🔥', desc: '불이 꺼진 대형 벽난로 앞' },
+      { name: '지하 창고', icon: '📦', desc: '눈물이 새는 낡은 보관실' }
+    ]
+  },
+  {
+    id: 'cruise', short: '자정 크루즈', name: '자정의 호화 크루즈', zone: 'VIP 라운지',
+    kicker: 'CASE 01:40 — MIDNIGHT CRUISE', victimRole: '선박 수석 항해사', scene: 'assets/scene-cruise.webp',
+    accent: '#f472b6',
+    brief: ['공해상을 항해하던 호화 유람선이 갑자기 정전됐다. 불이 돌아왔을 때 VIP 라운지 문은 안쪽에서 잠긴 채였다.'],
+    flavor: ['갑판으로 나가는 해치는 폭풍우 때문에 밖에서 잠겨 있었다.', '라운지 바닥에 깨진 샴페인 잔 조각이 흩어져 있다.'],
+    zones: [
+      { name: 'VIP 라운지', icon: '🥂', desc: '샹들리에 아래 젖은 대리석 바닥' },
+      { name: '갑판', icon: '🌊', desc: '폭풍우가 몰아치는 선외 통로' },
+      { name: '선주실', icon: '🛳️', desc: '항해 일지가 펼쳐진 집무실' },
+      { name: '바 카운터', icon: '🍸', desc: '깨진 잔 조각이 남은 바' }
+    ]
+  },
+  {
+    id: 'penthouse', short: '42층 펜트하우스', name: '42층 밀실 펜트하우스', zone: '거실',
+    kicker: 'CASE 02:14 — LOCKED PENTHOUSE', victimRole: 'IT 기업 대표', scene: 'assets/titlekey.webp',
+    accent: '#a78bfa',
+    brief: ['초고층 펜트하우스 비밀 파티 직후 엘리베이터가 멈췄다. 안쪽에서 잠긴 안방에서 대표가 숨진 채 발견됐다.'],
+    flavor: ['지문 인식 엘리베이터 로그가 자정 이후 전부 삭제됐다.', '화려한 샹들리에 아래, 비상등만 희미하게 켜져 있다.'],
+    zones: [
+      { name: '안방', icon: '🛏️', desc: '안쪽에서 잠긴 채 발견된 방' },
+      { name: '거실', icon: '🛋️', desc: '파티의 흔적이 남은 넓은 공간' },
+      { name: '홈바', icon: '🥃', desc: '얼음이 녹다 만 위스키 잔' },
+      { name: '현관 복도', icon: '🛗', desc: '멈춰 버린 엘리베이터 앞' }
+    ]
+  },
+  {
+    id: 'museum', short: '폐관 미술관', name: '폐관 후 프라이빗 미술관', zone: '특별전시실',
+    kicker: 'CASE 03:20 — GALLERY AFTER HOURS', victimRole: '수석 큐레이터', scene: 'assets/scene-museum.webp',
+    accent: '#f59e0b',
+    brief: ['VIP 프리뷰가 끝난 심야 미술관. 방화 셔터가 내려진 특별전시실에서 큐레이터가 쓰러진 채 발견됐다.'],
+    flavor: ['셔터가 내려진 뒤 보안실 기록에는 출입자가 없었다.', '비상 유도등 하나만 꺼져 있어 구석이 어둡다.'],
+    zones: [
+      { name: '특별전시실', icon: '🖼️', desc: '조각상 받침대가 놓인 중앙 홀' },
+      { name: '수장고', icon: '🗄️', desc: '바코드가 붙은 미공개 작품 보관실' },
+      { name: '보안실', icon: '📹', desc: '모니터가 꺼진 통제 데스크' },
+      { name: '중정', icon: '⛲', desc: '비에 젖은 유리 지붕 아래 정원' }
+    ]
+  },
+  {
+    id: 'ward', short: '격리병동', name: '정전된 구관 격리병동', zone: '간호사실',
+    kicker: 'CASE 04:44 — BLACKOUT WARD', victimRole: '당직 과장', scene: 'assets/scene-ward.webp',
+    accent: '#ef4444',
+    brief: ['폭우로 비상 발전기가 멈추며 병원 구관 4층이 암전됐다. 불이 돌아왔을 때 당직 과장이 숨져 있었다.'],
+    flavor: ['비상등은 3분만 버틴다. 그 어둠 속에서 모든 일이 끝났다.', '약품 보관함 자물쇠가 부서져 있다. 누군가 무언가를 꺼냈다.'],
+    zones: [
+      { name: '간호사실', icon: '💉', desc: '벽시계가 멈춘 당직 데스크' },
+      { name: '병실 404', icon: '🛏️', desc: '비어 있어야 할 격리 병실' },
+      { name: '약품실', icon: '💊', desc: '자물쇠가 부서진 보관함' },
+      { name: '비상 계단', icon: '🚨', desc: '빗물 냄새가 나는 철제 계단' }
+    ]
+  }
+];
+
+const TRICKS = [
+  {
+    id: 'fishing', name: '낚싯줄 문잠금',
+    brief: '문은 안쪽에서 잠겨 있었다. 하지만 경첩에는 낚싯줄 자국과 접착제 잔여물이 남아 있다.',
+    labelA: '경첩의 낚싯줄 자국', labelB: '모노필라멘트 섬유',
+    keyA: '사건 현장 문 안쪽 경첩에 가느다란 낚싯줄 자국과 테이프 접착제 잔여물이 남아 있다.',
+    keyB: '{name} 씨의 코트 자락과 소매에서 나일론 모노필라멘트(낚싯줄) 성분이 검출됐다.',
+    combo: '낚싯줄을 문 경첩에 걸어 밖에서 당겨 잠근 뒤 줄을 회수한 수법이다. 줄 성분이 {name} 씨의 옷에서 나왔다.',
+    critical: '결정적 증거 — 잠긴 문은 밖에서 낚싯줄로 잠겼고, 그 줄은 {name} 씨의 옷에서 검출됐다.',
+    culpritAlibi: '문이 안에서 잠겨 있었으니 나는 손도 못 댔어요',
+    flavor: '밀실은 완벽하지 않았다. 누군가 밖에서 문을 잠갔다.'
+  },
+  {
+    id: 'ice', name: '얼음 쐐기 지연',
+    brief: '바닥엔 마른 물웅덩이. 얼음이 녹으면서 빗장이 떨어지는 시간차 트릭이다.',
+    labelA: '마른 물웅덩이', labelB: '소매의 결로',
+    keyA: '바닥에 마른 물웅덩이가 있다. 얼음으로 문틈 빗장을 고정한 흔적이다.',
+    keyB: '{name} 씨의 소매와 가방 속 보온병 겉면에 결로가 맺혀 있다. 얼음을 만진 사람만 남는 자국.',
+    combo: '얼음 쐐기로 빗장을 고정해 두면 얼음이 녹으며 빗장이 저절로 떨어진다. 시간차로 밀실을 만든 것이다.',
+    critical: '결정적 증거 — 얼음 쐐기로 문이 늦게 잠기도록 조작했고, 얼음을 다룬 {name} 씨의 소매에서 결로가 발견됐다.',
+    culpritAlibi: '문은 내가 본 순간부터 잠겨 있었어요',
+    flavor: '얼음은 사라지고 물만 남았다. 시간은 범인의 편이었다.'
+  },
+  {
+    id: 'cctv', name: 'CCTV 7분 시차',
+    brief: '피해자의 손목시계와 CCTV 타임스탬프가 7분 어긋난다. 누가 시간을 만들었나.',
+    labelA: '멈춘 시계와 타임스탬프', labelB: '빠른 시계와 겹친 녹화',
+    keyA: '피해자의 손목시계는 00:12에 멈췄지만 CCTV 타임스탬프와 7분 차이가 난다.',
+    keyB: '{name} 씨의 손목시계는 5분 빠르게 맞춰져 있고, 녹화 파일 두 개의 앞뒤가 7분 겹친다.',
+    combo: '누군가 시간을 조작해 7분의 공백을 만들었다. 그 공백 동안 {name} 씨가 현장에 있었다.',
+    critical: '결정적 증거 — CCTV의 7분 공백은 {name} 씨가 맞춘 시간 조작이며, 그 사이 알리바이가 통째로 비어 있다.',
+    culpritAlibi: 'CCTV를 보세요. 그 시간에 나는 화면에 없었어요',
+    flavor: '시계를 믿을 수 없다면 알리바이도 믿을 수 없다.'
+  },
+  {
+    id: 'pa', name: '녹음 안내방송',
+    brief: '자동 방송이 나가지 않는 정전 시간에 안내방송이 흘렀다. 목소리는 살아 있었다.',
+    labelA: '수동 조작된 방송 기록', labelB: '마이크의 지문',
+    keyA: '폐쇄 방송 기록 — 정전 중에 나간 안내방송은 수동 조작이다. 스피커가 꺼진 뒤에도 잔음이 남아 있다.',
+    keyB: '방송 부스 마이크에서 {name} 씨의 지문이 나왔다. 휴대폰에는 방송 원본과 같은 파일이 남아 있다.',
+    combo: '정전 중 흘러나온 안내방송은 녹음 파일이었다. 방송 부스에 들어간 사람은 {name} 씨뿐이다.',
+    critical: '결정적 증거 — 정전 중 안내방송은 {name} 씨가 방송 부스에서 틀어 놓은 녹음이었다.',
+    culpritAlibi: '그 방송은 자동으로 나가는 거예요. 나는 방송실 근처에도 안 갔어요',
+    flavor: '목소리는 방송실에 없던 사람의 것이었다.'
+  },
+  {
+    id: 'mirror', name: '거울 · 열쇠 교체',
+    brief: '거울이 벽에서 3cm 떨어져 있다. 각도가 바뀌면 복도가 그대로 비친다.',
+    labelA: '3cm 떨어진 거울과 열쇠', labelB: '열쇠의 지문과 24초',
+    keyA: '거울이 벽에서 3cm 떨어져 있어 복도가 비친다. 사라진 열쇠가 배수구에서 나왔다.',
+    keyB: '열쇠의 손때 묻은 쪽은 {name} 씨의 지문이고, 비상문이 24초간 열린 기록이 있다.',
+    combo: '거울로 문 너머를 확인하고, 비상문이 열린 24초 동안 열쇠를 버리고 돌아왔다. 지문이 {name} 씨와 일치한다.',
+    critical: '결정적 증거 — 거울과 비상문 24초 기록이 {name} 씨의 지문과 맞물려 열쇠 바꿔치기 수법이 드러났다.',
+    culpritAlibi: '열쇠는 원래 제가 갖고 있지 않았어요',
+    flavor: '거울 속 복도가 실제 복도와 3도쯤 어긋나 있다.'
+  },
+  {
+    id: 'black5', name: '정전 5초',
+    brief: '정전은 딱 5초. 그 동안 잠금장치는 스스로 풀린다.',
+    labelA: '수동 차단된 비상 전원', labelB: '손바닥의 철가루',
+    keyA: '잠금장치는 정전 시 자동으로 풀린다. 비상 전원 로그에 00:02 수동 차단 기록이 남아 있다.',
+    keyB: '{name} 씨의 손바닥에서 미세한 철가루가 나왔고, 교통카드 마지막 태그 시각이 00:04다.',
+    combo: '5초의 정전을 만든 사람이 배선을 차단했다. 철가루와 태그 시각 모두 {name} 씨를 가리킨다.',
+    critical: '결정적 증거 — 5초 정전은 {name} 씨가 수동 차단한 것이며, 그 틈에 잠금장치가 풀렸다.',
+    culpritAlibi: '정전은 갑자기 일어난 사고였어요. 아무도 예상 못 했죠',
+    flavor: '5초의 어둠. 그 안에 누군가는 움직였다.'
+  },
+  {
+    id: 'vent', name: '환기구 잠입',
+    brief: '문은 잠겨 있었지만 천장 환기구 나사가 새로 조여져 있다. 사람은 그쪽으로 다녔다.',
+    labelA: '새 나사와 멈춘 환기 팬', labelB: '어깨의 석고 가루',
+    keyA: '천장 환기구 나사 네 개 중 두 개가 새것이고, 먼지가 한 방향으로만 지워져 있다. 팬이 멈춰 있다.',
+    keyB: '{name} 씨의 어깨에 천장 석고 가루가 묻어 있고, 신발 밑창에서 환기구 덮개 도료 조각이 나왔다.',
+    combo: '사람이 환기구로 드나들 수 있는 구간이 있다. 석고 가루와 도료 조각이 {name} 씨에게서 나왔다.',
+    critical: '결정적 증거 — 잠긴 문 대신 환기구로 드나든 사람은 {name} 씨다. 어깨의 석고 가루가 결정적이다.',
+    culpritAlibi: '문이 잠겨 있었으니 아무도 못 들어갔죠. 나는 복도에 있었어요',
+    flavor: '사람이 지나갈 높이는 아니라고? 천장이 낮은 구간이 있다.'
+  },
+  {
+    id: 'seal', name: '경첩 핀 해체',
+    brief: '문은 잠겨 있었지만 경첩 핀이 위에서 뽑혀 있다. 문을 통째로 들어낸 흔적이다.',
+    labelA: '뽑힌 경첩 핀', labelB: '손등의 경첩 기름',
+    keyA: '문 경첩 핀 세 개가 위로 뽑힌 채 다시 끼워져 있다. 문틀 아래에 문이 끌린 자국이 있다.',
+    keyB: '{name} 씨의 손에 경첩 기름이 묻어 있고, 공구 주머니에서 같은 규격의 드라이버가 나왔다.',
+    combo: '잠긴 문을 통째로 들어내고 다시 끼웠다. 경첩 기름과 드라이버가 {name} 씨의 것이다.',
+    critical: '결정적 증거 — 문은 경첩을 뽑아 통째로 들어냈다. {name} 씨의 손에 남은 경첩 기름이 그것을 증명한다.',
+    culpritAlibi: '잠긴 문을 어떻게 통과해요. 문은 처음부터 잠겨 있었어요',
+    flavor: '잠긴 문은 안전하지 않다. 경첩은 바깥에 있으니까.'
+  },
+  {
+    id: 'voice', name: '목격자 위증',
+    brief: '목격자들의 증언이 한 글자도 다르지 않다. 사람의 기억은 그렇게 똑같지 않다.',
+    labelA: '똑같은 목격담 세 개', labelB: '숨소리 없는 녹음',
+    keyA: '목격담 세 개가 한 글자도 다르지 않다. 누군가 미리 말을 맞춰 준 것 같다.',
+    keyB: '{name} 씨의 휴대폰 녹음에 사건 시각의 목소리가 남아 있는데 숨소리가 없다. 목격담을 처음 꺼낸 시각이 사건보다 12분 빠르다.',
+    combo: '목격자들이 미리 짜 맞춘 위증을 했다. 녹음의 부재와 12분의 시차가 {name} 씨의 조작을 드러낸다.',
+    critical: '결정적 증거 — 목격담은 {name} 씨가 짜 놓은 위증이며, 녹음 파일과 12분 시차가 그 증거다.',
+    culpritAlibi: '목격자들이 다 같은 얘기를 하잖아요. 내가 거기 없었다고요',
+    flavor: '증언이 너무 깔끔하면 오히려 의심해야 한다.'
+  }
+];
+
+const MOTIVES = [
+  { id: 'debt', name: '빚과 협박', line: '피해자는 최근 누군가에게 돈을 요구받고 있었다.', clue: '{name} 씨의 가방에서 피해자 명의의 차용증 사본이 나왔다. 이자율이 사람을 망칠 수준이다.' },
+  { id: 'past', name: '덮으려는 과거', line: '피해자는 10년 전 사건의 유일한 목격자였다.', clue: '{name} 씨의 수첩에 10년 전 사건 날짜가 붉게 동그라미 쳐져 있다. “그때 그 사람”이라는 메모도 함께다.' },
+  { id: 'jealous', name: '감춰진 관계', line: '피해자의 수첩에는 같은 이름이 반복해서 적혀 있었다.', clue: '피해자의 수첩 마지막 장에 “{name}” 이름이 세 번 반복해 적혀 있다. 마지막 글씨가 떨려 있다.' },
+  { id: 'inherit', name: '유산 다툼', line: '피해자의 유산 문제로 다툰 사람이 있다.', clue: '{name} 씨의 휴대폰에 유산 분배 초안이 떠 있다. 피해자 몫이 통째로 지워져 있다.' },
+  { id: 'wrong', name: '과거의 오심', line: '피해자는 누군가의 인생을 망친 결정을 내렸다.', clue: '{name} 씨의 옛 사원증 뒤편에 “{name} 씨의 인생을 망친 자”라는 낙서가 새겨져 있다.' },
+  { id: 'threat', name: '입막음', line: '피해자는 오늘 밤 무언가를 폭로하려 했다.', clue: '피해자의 휴대폰 메모에 “오늘 밤 {name} 씨 폭로”라고 적혀 있다. 작성 시각은 사건 1시간 전.' }
+];
+
+const WEATHERS = [
+  { id: 'blizzard', name: '폭설', line: '폭설이 내려 선로가 막혔다. 구조대는 새벽까지 오지 않는다.' },
+  { id: 'fogw', name: '짙은 안개', line: '안개가 3m 앞을 가린다. 목격자도, CCTV도 믿기 어렵다.' },
+  { id: 'cold', name: '한파', line: '영하 12도. 문을 열면 체온이 먼저 빠져나간다.' },
+  { id: 'rain', name: '폭우', line: '폭우로 배수구가 넘쳤다. 물이 모든 흔적을 지운다.' },
+  { id: 'blackout', name: '정전', line: '예고 없는 정전. 비상등만 남은 공간에서 사건은 벌어졌다.' }
+];
+
+const VICTIM_NAMES = ['김태식', '박정호', '오세훈', '한기주', '문상철', '배정민', '서도현', '임창수', '고영복', '차민석'];
+
+const EGGS = [
+  { id: 'zero_signal', name: 'ZERO 신호', hint: '타이틀 로고를 세 번 두드려라.' },
+  { id: 'detective_eye', name: '탐정의 눈', hint: '현장 조사 화면의 사건 코드를 다섯 번 눌러라.' },
+  { id: 'pickle_whisper', name: '피클의 속삭임', hint: '공방전 채팅에 “피클”이라고 적어 보라.' },
+  { id: 'midnight_confession', name: '자정의 자백', hint: '공방전에서 결정적 증거로 진범을 찌르라.' },
+  { id: 'perfect_case', name: '완벽한 사건', hint: 'S 랭크로 사건을 해결하라.' }
+];
+
+const BANKS = {
+  opening: [
+    '저는 {alibi}. 그런데 {other} 씨는 아까부터 표정이 너무 굳어 있어요.',
+    '{alibi}. 그 시간에 {other} 씨랑 마주쳤다면 기억났을 텐데…',
+    '제가 아는 건 그것뿐이에요. {alibi}. …{other} 씨는 어디 있었죠?',
+    '괜히 {other} 씨를 의심하는 건 아니고요. 전 {alibi}.',
+    '{alibi}. 이상한 소리를 들은 것 같은데… {other} 씨였나?'
+  ],
+  accuse: [
+    '{other} 씨, {zone}에서 뭘 하고 있었는지 다시 말해 보세요.',
+    '저는 {other} 씨가 걸려요. {trick} — 그걸 알 만한 사람이 몇 없거든요.',
+    '{other} 씨는 아까부터 말이 자꾸 바뀌어요. 그게 제일 수상해요.',
+    '피해자는 {other} 씨 얘기를 자주 했어요. 조심하라고요.',
+    '{other} 씨, {motive} 때문이었다는 얘기, 들어보셨어요?',
+    '지금 단서를 다 합치면 {other} 씨 쪽으로 기울어요.',
+    '왜 다들 {other} 씨를 피하죠? 저는 {other} 씨부터 들어보자고요.',
+    '{other} 씨가 {trick} 수법을 아는 사람이라면, 지금쯤 표정이 나왔어야죠.',
+    '피해자의 마지막 행적을 아는 사람은 {other} 씨뿐이에요.'
+  ],
+  defend: [
+    '저요? 아니에요. {alibi}. 한 번 더 말해도 똑같아요.',
+    '제가 왜 {zone}에서 그런 짓을 하겠어요. 말이 안 되죠.',
+    '저를 의심하기 전에 그 단서가 누구 걸지부터 따져 보세요.',
+    '억울해요… 정말로. 제 알리바이는 무너지지 않아요.',
+    '그 시간에 저는 {zone}에 있었어요. 다른 사람한테 물어보세요.'
+  ],
+  clue: [
+    '{clue}… 그 단서, {zone}에서 나온 거 맞죠? 그 구역에 있던 사람이 답해야 해요.',
+    '단서가 두 개나 나왔는데 서로 다른 사람을 가리켜요. 하나는 누가 심었을지도 몰라요.',
+    '{trick}이라… 밀실을 만든 사람은 이 공간을 아주 잘 아는 사람이에요.',
+    '저는 그 증거가 조작이라고 봐요. 너무 깔끔하게 나왔잖아요.',
+    '단서를 조합하면 {trick}의 실체가 보일 거예요. 아직 안 해봤어요?'
+  ],
+  trick: [
+    '{trick} 그 수법, 아무나 떠올릴 수 없어요. {zone} 구조를 아는 사람이죠.',
+    '문이 잠겨 있었다고? 그럼 그 전에 열려 있던 순간이 있었단 뜻이에요.',
+    '{trick}… 그걸 해독하면 범인이 바로 나와요.',
+    '밀실은 거짓말을 해요. 진짜를 가르는 건 현장에 남은 파편들이죠.'
+  ],
+  nervous: [
+    '불이 꺼졌을 때 저는 숨도 못 쉬었어요. 제발 빨리 끝내요.',
+    '정전 때 누군가 움직였어요. 발소리가 났어요. 확실해요.',
+    '여기 계속 있으면 또 누가 다칠 것 같아요.',
+    '심장이 미쳐 날뛰어요… 진짜 범인은 우리 안에 있어요.',
+    '아까 그 어둠 속에서 뭔가 부서지는 소리를 들었어요.'
+  ],
+  crisis: [
+    '크윽… 그, 그건…!',
+    '…말도 안 돼. 어떻게 그걸…',
+    '잠깐, 그건 내 것이 아니야…! (숨이 가빠진다)',
+    '…어떻게 알았지. 그 문을 잠근 걸…!'
+  ],
+  witnessBreak: [
+    '…사실이에요. 제가 거짓말했어요. 그 시각 전에 {culprit} 씨가 현장에서 나오는 걸 봤어요.',
+    '…미안해요. 무서워서 숨겼어요. {culprit} 씨였어요. 제가 직접 봤어요.',
+    '…제 알리바이는 거짓이었어요. 그 대신 {culprit} 씨를 봤어요. 그이가 범인이에요.'
+  ],
+  wrongObj: [
+    '그건 제 증거가 아니에요. 엉뚱한 걸 들이대지 말아 주세요.',
+    '…그걸로 저를 몰아세우려고요? 웃기지 마세요.',
+    '이의 있음? 근거가 부실한데요.',
+    '그 증거는 제 진술이랑 아무 관계도 없어요.'
+  ],
+  partial: [
+    '그, 그건… 트릭의 절반일 뿐이에요. 그걸로 날 몰아세울 순 없어요.',
+    '…읽고 있군요. 하지만 결정적인 건 아직 없잖아요?',
+    '그 단서 하나로는 부족해요. 다른 파편을 찾아보시죠.'
+  ],
+  chatAlibi: [
+    '몇 번을 물어도 똑같아요. {alibi}.',
+    '{alibi} 라니까요. 그 이상도 그 이하도 없어요.',
+    '다시 말하죠. {alibi}. 이상 끝.'
+  ],
+  chatTrick: [
+    '{trick}… {zone}의 구조를 생각해 보세요. 문만 잠긴 게 아니에요.',
+    '현장에 남은 두 개의 파편을 맞춰 보세요. {trick}의 답이 거기 있어요.',
+    '밀실이 완벽했다면 범인도 없었겠죠. {zone}을 다시 보세요.'
+  ],
+  chatEvidence: [
+    '증거는 이미 나와 있잖아요. 조합해서 밀실 트릭을 깨야죠.',
+    '단서는 많아요. 하지만 제대로 맞물린 건 아직 없어 보여요.',
+    '증거를 제시할 땐 상대를 정확히 찔러야 해요.'
+  ],
+  chatWho: [
+    '글쎄요… 지금 분위기로는 {other} 씨 아닐까요?',
+    '제 눈엔 {other} 씨가 제일 불안해 보여요.',
+    '말을 아끼는 사람이요. 저는 {other} 씨가 걸려요.'
+  ],
+  chatGeneric: [
+    '그건 제가 대답할 수 없어요. 근거를 대주세요.',
+    '흥… 질문이 날카롭네요. 하지만 대답할 의무는 없죠.',
+    '그건 저보다 다른 사람한테 물어보세요.',
+    '당신의 추리가 맞는지 어디 두고 보죠.'
+  ],
+  pickle: [
+    '피클? …왜 그 이름이 나오지. {other} 씨 쪽에서 들은 적 있나?',
+    '…피클이라. 그 이름을 말하는 사람은 처음 봐요.'
+  ],
+  reactGood: [
+    '…정말이었어요? 그 말이라면 다시 봐야겠네요.',
+    '그럼 {culprit} 씨 쪽을 다시 추궁해야겠어요.',
+    '소름 돋네요. {cleared} 씨가 거짓말을 한 거였다니.'
+  ]
+};
+
+'use strict';
+/* =========================================================
+   크라임씬 : 제로 미스터리 — client-side engine
+   밀실 추리 × AI 심리전 × 30초 타임어택 재판
+   ========================================================= */
+
+/* ---------------- utils ---------------- */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const ri = n => Math.floor(Math.random() * n);
+const pick = a => a[ri(a.length)];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const chance = p => Math.random() < p;
+const pad2 = n => (n < 10 ? '0' : '') + n;
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function randCode(n) { const cs = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < (n || 4); i++) s += cs[ri(cs.length)]; return s; }
+function fmt(tpl, ctx) { return String(tpl == null ? '' : tpl).replace(/\{(\w+)\}/g, (m, k) => (ctx && ctx[k] != null ? String(ctx[k]) : m)); }
+
+/* ---------------- storage ---------------- */
+const LS = {
+  profile: 'crimeSceneZero.profile.v1',
+  run: 'crimeSceneZero.run.v1',
+  settings: 'crimeSceneZero.settings.v1'
+};
+function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+function newProfile() { return { v: 1, plays: 0, solved: 0, perfect: 0, bestRank: '-', bestScore: 0, eggs: {}, history: [] }; }
+let PROFILE = lsGet(LS.profile, null) || newProfile();
+if (typeof PROFILE !== 'object' || !PROFILE) PROFILE = newProfile();
+if (!PROFILE.eggs || typeof PROFILE.eggs !== 'object') PROFILE.eggs = {};
+if (!Array.isArray(PROFILE.history)) PROFILE.history = [];
+['plays', 'solved', 'perfect', 'bestScore'].forEach(k => { if (typeof PROFILE[k] !== 'number') PROFILE[k] = 0; });
+if (!PROFILE.bestRank) PROFILE.bestRank = '-';
+function saveProfile() { lsSet(LS.profile, PROFILE); }
+
+let SETTINGS = lsGet(LS.settings, null) || { mute: false, tts: false, lang: 'ko', voice: 'auto' };
+if (typeof SETTINGS !== 'object' || !SETTINGS) SETTINGS = { mute: false, tts: false, lang: 'ko', voice: 'auto' };
+if (['ko', 'en', 'ja'].indexOf(SETTINGS.lang) < 0) SETTINGS.lang = 'ko';
+if (['auto', 'fem', 'men'].indexOf(SETTINGS.voice) < 0) SETTINGS.voice = 'auto';
+function saveSettings() { lsSet(LS.settings, SETTINGS); }
+
+const RANK_ORDER = { '-': 0, C: 1, B: 2, A: 3, S: 4 };
+
+/* ---------------- state ---------------- */
+let VIEW = 'title';
+let G = null;
+let UI = {
+  pendingCase: null, selClues: [], modal: null, typing: null,
+  lock: false, debTimer: null, courtTimer: null, courtLastSec: -1,
+  toastT: null, fxT: null, eggTap: { logo: 0, code: 0 }, freshClueId: null, freshZone: -1,
+  onQueueEmpty: null, lastResume: null
+};
+const timers = new Set();
+function after(ms, fn) {
+  const t = setTimeout(() => { timers.delete(t); try { fn(); } catch (e) { console.error(e); } }, ms);
+  timers.add(t); return t;
+}
+function clearTimers() {
+  timers.forEach(clearTimeout); timers.clear();
+  if (UI.debTimer) { clearTimeout(UI.debTimer); UI.debTimer = null; }
+  stopCourtTimer();
+  TQ.clear();
+}
+function stopCourtTimer() { if (UI.courtTimer) { clearInterval(UI.courtTimer); UI.courtTimer = null; } }
+
+/* ---------------- lookups ---------------- */
+const getLoc = id => LOCATIONS.find(x => x.id === id) || LOCATIONS[0];
+const getTrick = id => TRICKS.find(x => x.id === id) || TRICKS[0];
+const getMotive = id => MOTIVES.find(x => x.id === id) || MOTIVES[0];
+const getWeather = id => WEATHERS.find(x => x.id === id) || WEATHERS[0];
+const susById = id => (G && G.suspects ? G.suspects.find(s => s.id === id) : null);
+const clueById = id => (G ? G.clues.find(c => c.id === id) : null);
+const foundClues = () => (G ? G.clues.filter(c => c.found) : []);
+const clueCount = () => foundClues().length;
+const culprit = () => (G ? G.suspects[G.culpritIdx] : null);
+function trickPct() {
+  if (!G) return 0;
+  const a = clueById('trickA'), b = clueById('trickB'), c = clueById('critical');
+  let p = 0;
+  if (a && a.found) p += 30;
+  if (b && b.found) p += 30;
+  if (a && b && a.found && b.found) p += 10;
+  if (c && c.found) p = 100;
+  return Math.min(100, p);
+}
+
+/* ---------------- TTS ---------------- */
+const TTS = { ok: (typeof window !== 'undefined' && 'speechSynthesis' in window) };
+const TTS_LANG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP' };
+const TTS_LABEL = { ko: '한', en: 'EN', ja: '日' };
+const VOICE_ICON = { auto: '🎭', fem: '👩', men: '👨' };
+const TTS_ANNOUNCE = {
+  ko: { open: '사건이 발생했습니다.', night: '정전. 불이 꺼집니다.', day: '아침이 밝았습니다. 공방전을 시작하세요.', court: '최후의 재판. 삼십 초 안에 범인을 지목하세요.', objection: '이의 있음!' },
+  en: { open: 'A case has opened.', night: 'Blackout. The lights go out.', day: 'Morning. The cross-examination begins.', court: 'Final trial. Name the culprit within thirty seconds.', objection: 'Objection!' },
+  ja: { open: '事件が発生しました。', night: '停電。明かりが消えます。', day: '朝が来ました。議論を始めましょう。', court: '最終裁判。三十秒以内に犯人を指名してください。', objection: '異議あり！' }
+};
+function ttsPickVoice(lang, fem) {
+  let list = [];
+  try { list = window.speechSynthesis.getVoices() || []; } catch (e) { list = []; }
+  if (!list.length) return null;
+  const base = (TTS_LANG[lang] || 'ko-KR').split('-')[0];
+  const pool = list.filter(v => String(v.lang || '').replace('_', '-').toLowerCase().indexOf(base) === 0);
+  const use = pool.length ? pool : list;
+  const F = /(female|woman|yuna|sora|kyoko|samantha|karen|moira|tessa|nara|heami|지유|유나|여성)/i;
+  const M = /(male|man|gyeong|inho|otoya|daniel|alex|fred|남성)/i;
+  const want = SETTINGS.voice === 'auto' ? (fem ? F : M) : (SETTINGS.voice === 'fem' ? F : M);
+  return use.find(v => want.test(v.name)) || use[0] || null;
+}
+function cleanSpeech(text) {
+  return String(text || '')
+    .replace(/[(（][^)）]*[)）]/g, ' ')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, ' ')
+    .replace(/[“”"'`]/g, '')
+    .replace(/[……\.]{2,}/g, ' ')
+    .replace(/[\*\|<>\[\]{}]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+function speak(text, emo, fem) {
+  if (!TTS.ok || !SETTINGS.tts || SETTINGS.mute) return;
+  const clean = cleanSpeech(text);
+  if (clean.length < 2 || !/[가-힣a-zA-Z0-9]/.test(clean)) return;
+  try {
+    const u = new SpeechSynthesisUtterance(clean.slice(0, 160));
+    const v = ttsPickVoice(SETTINGS.lang, fem);
+    if (v) { u.voice = v; u.lang = String(v.lang || TTS_LANG[SETTINGS.lang]).replace('_', '-'); } else u.lang = TTS_LANG[SETTINGS.lang] || 'ko-KR';
+    let pitch = 1, rate = 1;
+    if (emo === 'night') { pitch = 0.8; rate = 0.86; }
+    else if (emo === 'sharp') { pitch = 1.1; rate = 1.1; }
+    else if (emo === 'nervous') { pitch = 1.08; rate = 1.12; }
+    if (fem === true) pitch += 0.12; else if (fem === false) pitch -= 0.1;
+    u.pitch = Math.max(0.4, Math.min(1.8, pitch));
+    u.rate = Math.max(0.6, Math.min(1.5, rate));
+    u.volume = 0.95;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function speakEvent(kind) {
+  if (!TTS.ok || !SETTINGS.tts || SETTINGS.mute) return;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  const line = (TTS_ANNOUNCE[SETTINGS.lang] || TTS_ANNOUNCE.ko)[kind];
+  if (!line) return;
+  try {
+    const u = new SpeechSynthesisUtterance(line);
+    const v = ttsPickVoice(SETTINGS.lang, false);
+    if (v) { u.voice = v; u.lang = String(v.lang || TTS_LANG[SETTINGS.lang]).replace('_', '-'); } else u.lang = TTS_LANG[SETTINGS.lang] || 'ko-KR';
+    u.pitch = kind === 'night' ? 0.8 : 0.98; u.rate = kind === 'night' ? 0.86 : 1; u.volume = 1;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ---------------- audio (iOS Safari unlock) ---------------- */
+let AC = null, AC_UNLOCKED = false;
+function unlockAudio() {
+  if (AC_UNLOCKED && AC && AC.state !== 'suspended') return;
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!AC) AC = new Ctx();
+    if (AC.state === 'suspended') { try { AC.resume(); } catch (e) {} }
+    if (!AC_UNLOCKED) {
+      const b = AC.createBuffer(1, 1, 22050);
+      const s = AC.createBufferSource(); s.buffer = b; s.connect(AC.destination);
+      try { s.start(0); } catch (e) {}
+      AC_UNLOCKED = true;
+    }
+  } catch (e) {}
+}
+['touchstart', 'touchend', 'pointerdown', 'pointerup', 'click', 'keydown'].forEach(ev => {
+  document.addEventListener(ev, unlockAudio, { passive: true });
+});
+function haptic(pattern) { try { if (navigator && navigator.vibrate) navigator.vibrate(pattern); } catch (e) {} }
+function playSfx(kind) {
+  if (SETTINGS.mute) return;
+  try {
+    unlockAudio();
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!AC) AC = new Ctx();
+    if (AC.state === 'suspended') { try { AC.resume(); } catch (e) {} }
+    const now = AC.currentTime;
+    const note = (f, t0, dur, type, vol, slideTo) => {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = type || 'sine'; o.frequency.setValueAtTime(f, now + t0);
+      if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, now + t0 + dur);
+      g.gain.setValueAtTime(0.0001, now + t0);
+      g.gain.exponentialRampToValueAtTime(vol || 0.12, now + t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + t0 + dur);
+      o.connect(g); g.connect(AC.destination);
+      o.start(now + t0); o.stop(now + t0 + dur + 0.05);
+    };
+    const noise = (t0, dur, vol, freq) => {
+      const n = Math.floor(AC.sampleRate * dur);
+      const buf = AC.createBuffer(1, n, AC.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.2);
+      const src = AC.createBufferSource(); src.buffer = buf;
+      const f = AC.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = freq || 1200;
+      const g = AC.createGain(); g.gain.value = vol || 0.1;
+      src.connect(f); f.connect(g); g.connect(AC.destination); src.start(now + t0);
+    };
+    switch (kind) {
+      case 'tap': note(540, 0, 0.07, 'triangle', 0.14); break;
+      case 'page': noise(0, 0.14, 0.07, 2400); note(220, 0.02, 0.2, 'sine', 0.1, 180); break;
+      case 'clue': note(720, 0, 0.1, 'triangle', 0.16); note(960, 0.09, 0.22, 'sine', 0.16); break;
+      case 'combo': [523, 659, 784, 1046].forEach((f, i) => note(f, i * 0.07, 0.3, 'triangle', 0.16)); noise(0, 0.22, 0.08, 3200); break;
+      case 'objection':
+        [659, 784, 988].forEach((f, i) => note(f, i * 0.05, 0.24, 'sawtooth', 0.16));
+        noise(0, 0.1, 0.15, 2600); break;
+      case 'shatter': noise(0, 0.45, 0.14, 6200); noise(0.02, 0.28, 0.08, 9000); note(2100, 0, 0.2, 'triangle', 0.04, 700); break;
+      case 'reject': note(200, 0, 0.14, 'square', 0.12, 120); note(140, 0.1, 0.22, 'sawtooth', 0.1, 90); break;
+      case 'gavel': noise(0, 0.12, 0.24, 900); note(92, 0, 0.22, 'square', 0.22, 58); noise(0.26, 0.12, 0.22, 900); note(86, 0.26, 0.26, 'square', 0.2, 52); break;
+      case 'night': note(160, 0, 0.9, 'sawtooth', 0.18, 70); noise(0, 0.8, 0.14, 500); note(60, 0.2, 0.8, 'sine', 0.2, 42); break;
+      case 'win': [523, 659, 784, 1046].forEach((f, i) => note(f, i * 0.13, 0.36, 'triangle', 0.2)); break;
+      case 'lose': [392, 330, 262, 196].forEach((f, i) => note(f, i * 0.16, 0.45, 'sawtooth', 0.16)); break;
+      case 'tick': note(1240, 0, 0.04, 'sine', 0.1); break;
+      case 'stamp': noise(0, 0.1, 0.16, 700); note(120, 0, 0.18, 'square', 0.16, 70); break;
+      case 'chime': [880, 1174, 1568].forEach((f, i) => note(f, i * 0.08, 0.45, 'sine', 0.13)); break;
+      case 'chat': note(880, 0, 0.045, 'sine', 0.06); break;
+      case 'heartbeat':
+        for (let i = 0; i < 2; i++) { note(58, i * 0.5, 0.16, 'sine', 0.26, 40); note(52, i * 0.5 + 0.18, 0.13, 'sine', 0.18, 36); }
+        break;
+    }
+  } catch (e) {}
+}
+
+/* ---------------- toast / fx / shake ---------------- */
+function showToast(text, tone) {
+  const el = $('#toast'); if (!el) return;
+  el.textContent = text;
+  el.className = 'on ' + (tone || '');
+  clearTimeout(UI.toastT);
+  UI.toastT = setTimeout(() => { el.className = ''; }, 2500);
+}
+function showFx(tone, kicker, title, sub, ms) {
+  const el = $('#fx'); if (!el) return;
+  clearTimeout(UI.fxT);
+  el.className = 'on ' + (tone || '');
+  el.innerHTML = `<div class="fx-bg"></div><div class="fx-stripes"></div><div class="fx-beam"></div>
+    <div class="fx-in"><div class="fx-k">${esc(kicker || '')}</div><div class="fx-t">${esc(title || '')}</div>${sub ? `<div class="fx-s">${esc(sub)}</div>` : ''}</div>
+    <div class="fx-skip">tap to dismiss</div>`;
+  UI.fxT = setTimeout(dismissFx, ms || 1600);
+}
+function dismissFx() {
+  clearTimeout(UI.fxT); UI.fxT = null;
+  const el = $('#fx'); if (el) { el.className = ''; el.innerHTML = ''; }
+}
+function shake(kind) {
+  const b = $('#app'); if (!b) return;
+  b.classList.remove('shake-soft', 'shake-hard');
+  void b.offsetWidth;
+  b.classList.add(kind === 'hard' ? 'shake-hard' : 'shake-soft');
+  setTimeout(() => b.classList.remove('shake-soft', 'shake-hard'), 480);
+}
+
+/* ---------------- modal ---------------- */
+function openModal(m) { UI.modal = m; renderModal(); }
+function closeModal() {
+  UI.modal = null;
+  const md = $('#modal'); if (md) md.classList.remove('on');
+  const box = $('#modalBox'); if (box) box.innerHTML = '';
+}
+function renderModal() {
+  const md = $('#modal'), box = $('#modalBox');
+  if (!md || !box) return;
+  const m = UI.modal;
+  if (!m) { closeModal(); return; }
+  md.classList.add('on');
+  if (m.type === 'manual') {
+    const got = EGGS.filter(e => PROFILE.eggs[e.id]).length;
+    box.innerHTML = `<div class="modal-head"><h3>📖 수사 매뉴얼</h3><button class="mx" data-act="modal-close" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <div class="manual-step"><div class="ms-n">01</div><div><h4>사건 배정 &amp; 현장 조사</h4><p>매 판 장소·밀실 트릭·동기·용의자 5인·범인이 새로 배정됩니다. <b>현장 4개 구역</b>을 조사해 단서를 모으세요. 조사 턴은 ${G ? G.turns : 6}턴 안팎, 밤이 오면 못 찾은 증거는 인멸될 수 있습니다.</p></div></div>
+        <div class="manual-step"><div class="ms-n">02</div><div><h4>단서 조합 → 밀실 트릭 해독</h4><p>모은 단서 중 <b>2개를 선택해 조합</b>하세요. 밀실 트릭의 두 파편이 맞물리면 <b>CRITICAL EVIDENCE · 결정적 증거</b>를 얻습니다. 틀린 조합은 긴장도가 오릅니다.</p></div></div>
+        <div class="manual-step"><div class="ms-n">03</div><div><h4>AI 공방전 &amp; ⚖️ 이의 있음!</h4><p>용의자 5인이 한 명씩 순서대로 진술합니다. 모순을 발견하면 <b>⚖️ 이의 있음!</b>을 눌러 증거를 제시하세요. 진범에게 결정적 증거를 제시하면 <b>결정타</b>, 위증자에게 모순 증거를 제시하면 <b>위증 반박</b>이 터집니다. 채팅으로 직접 추궁도 가능합니다.</p></div></div>
+        <div class="manual-step"><div class="ms-n">04</div><div><h4>정전의 밤 → 30초 타임어택 최후의 재판</h4><p>밤에는 범인의 방해가 벌어집니다. 아침 공방전이 끝나면 <b>제한 시간(보통 30초·하드 20초)</b> 안에 범인을 지목하세요. 긴장도가 100이면 재판 시간이 5초 줄어듭니다.</p></div></div>
+        <div class="h-sec" style="margin-top:14px"><span class="n">EGG</span> 이스터에그 <span class="hx">${got}/${EGGS.length}</span></div>
+        <div class="egg-grid">${EGGS.map(e => `<div class="egg-item ${PROFILE.eggs[e.id] ? 'got' : ''}"><span class="ee-ic">${PROFILE.eggs[e.id] ? '🥚' : '❓'}</span><div><b>${esc(e.name)}</b><span>${PROFILE.eggs[e.id] ? '수집 완료' : esc(e.hint)}</span></div></div>`).join('')}</div>
+        <div class="h-sec" style="margin-top:14px"><span class="n">RANK</span> 최종 랭크 기준</div>
+        <p class="tiny"><b>S</b> — 진범 검거 + 결정적 증거 제시 + 결정타(이의 있음 / 위증 반박)<br><b>A</b> — 진범 검거 + 결정적 증거 제시<br><b>B</b> — 진범 검거 (결정적 증거 미제시)<br><b>C</b> — 오판 · 시간 초과</p>
+        <div class="modal-actions"><button class="btn pri" data-act="modal-close">확인했습니다</button></div>
+      </div>`;
+  } else if (m.type === 'records') {
+    const rate = PROFILE.plays ? Math.round(PROFILE.solved / PROFILE.plays * 100) : 0;
+    const eggGot = EGGS.filter(e => PROFILE.eggs[e.id]).length;
+    box.innerHTML = `<div class="modal-head"><h3>📊 수사 기록</h3><button class="mx" data-act="modal-close" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <div class="report-grid">
+          <div class="rg-item"><span>총 수사</span><b>${PROFILE.plays}건</b></div>
+          <div class="rg-item"><span>해결률</span><b class="ok">${rate}%</b></div>
+          <div class="rg-item"><span>최고 랭크</span><b class="gold">${esc(PROFILE.bestRank)}</b></div>
+          <div class="rg-item"><span>이스터에그</span><b>${eggGot}/${EGGS.length}</b></div>
+        </div>
+        <div class="h-sec"><span class="n">LOG</span> 최근 수사 이력</div>
+        <div class="history-list">${PROFILE.history.length
+          ? PROFILE.history.map(h => `<div class="hist-row"><div class="hr-r rank-${esc(h.rank)}">${esc(h.rank)}</div><div class="hr-m"><b>${esc(h.loc || '')} · ${esc(h.code || '')} — ${esc(h.culprit || '')} 씨</b><span>${esc(String(h.date || '').slice(0, 10))} · 정확도 ${h.accuracy}% · ${h.difficulty === 'hard' ? '하드' : '보통'}</span></div><div class="hr-s">${h.score || 0}</div></div>`).join('')
+          : '<div class="emptybox">아직 수사 기록이 없습니다.<br>첫 사건을 해결해 기록을 남겨 보세요.</div>'}</div>
+        <div class="modal-actions"><button class="btn pri" data-act="modal-close">닫기</button></div>
+      </div>`;
+  } else if (m.type === 'objection') {
+    const target = susById(m.sid);
+    const list = foundClues();
+    box.innerHTML = `<div class="modal-head"><h3>⚖️ 이의 있음! — 증거 제시</h3><button class="mx" data-act="modal-close" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <p><b>${esc(target ? target.name : '')} ${esc(target ? target.tag : '')}</b>의 진술에 반박할 증거를 하나 고르세요.</p>
+        <div class="obj-list">${list.length ? list.map(c => `<button class="obj-item ${m.cid === c.id ? 'sel' : ''}" data-act="obj-pick" data-cid="${c.id}"><b>${esc(c.label)}</b><span>${esc(c.text)}</span></button>`).join('') : '<div class="emptybox">가진 증거가 없습니다.</div>'}</div>
+        <div class="modal-actions">
+          <button class="btn ghost" data-act="modal-close">취소</button>
+          <button class="btn obj" data-act="obj-confirm" ${m.cid ? '' : 'disabled'}>⚖️ 제시한다!</button>
+        </div>
+      </div>`;
+  } else if (m.type === 'confirm') {
+    box.innerHTML = `<div class="modal-head"><h3>${esc(m.title || '확인')}</h3><button class="mx" data-act="modal-close" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <p>${esc(m.body || '')}</p>
+        <div class="modal-actions">
+          <button class="btn ghost" data-act="modal-close">${esc(m.cancelLabel || '돌아가기')}</button>
+          <button class="btn pri" data-act="${esc(m.confirmAct)}">${esc(m.confirmLabel || '계속')}</button>
+        </div>
+      </div>`;
+  }
+}
+
+/* ---------------- eggs ---------------- */
+function awardEgg(id) {
+  if (PROFILE.eggs[id]) return false;
+  PROFILE.eggs[id] = Date.now();
+  saveProfile();
+  const e = EGGS.find(x => x.id === id);
+  showToast('🥚 이스터에그 발견 — ' + (e ? e.name : id), 'good');
+  playSfx('chime');
+  return true;
+}
+
+/* ---------------- tools ---------------- */
+function toolButtonsHTML() {
+  const mute = `<button class="tool-btn ${SETTINGS.mute ? '' : 'on'}" data-tool="mute" title="소리" aria-label="소리 ${SETTINGS.mute ? '켜기' : '끄기'}">${SETTINGS.mute ? '🔇' : '🔈'}</button>`;
+  if (!TTS.ok) return mute;
+  return mute
+    + `<button class="tool-btn ${SETTINGS.tts ? 'on' : ''}" data-tool="tts" title="음성 읽기" aria-label="음성 읽기">🗣</button>`
+    + `<button class="tool-btn sm ${SETTINGS.tts ? '' : 'hidden'}" data-tool="ttslang" data-tts-only title="읽기 언어">${TTS_LABEL[SETTINGS.lang]}</button>`
+    + `<button class="tool-btn sm ${SETTINGS.tts ? '' : 'hidden'}" data-tool="ttsvoice" data-tts-only title="목소리">${VOICE_ICON[SETTINGS.voice]}</button>`;
+}
+function syncTools() {
+  $$('[data-tool="mute"]').forEach(b => { b.textContent = SETTINGS.mute ? '🔇' : '🔈'; b.classList.toggle('on', !SETTINGS.mute); });
+  $$('[data-tool="tts"]').forEach(b => b.classList.toggle('on', SETTINGS.tts));
+  $$('[data-tool="ttslang"]').forEach(b => b.textContent = TTS_LABEL[SETTINGS.lang]);
+  $$('[data-tool="ttsvoice"]').forEach(b => b.textContent = VOICE_ICON[SETTINGS.voice]);
+  $$('[data-tts-only]').forEach(b => b.classList.toggle('hidden', !SETTINGS.tts));
+}
+function handleTool(tool) {
+  if (tool === 'mute') {
+    SETTINGS.mute = !SETTINGS.mute; saveSettings();
+    if (!SETTINGS.mute) { unlockAudio(); playSfx('tap'); showToast('소리 켬', 'good'); }
+    else showToast('소리 끔', '');
+    syncTools();
+  } else if (tool === 'tts') {
+    if (!TTS.ok) return;
+    SETTINGS.tts = !SETTINGS.tts; saveSettings(); syncTools();
+    if (SETTINGS.tts) { unlockAudio(); speakEvent('open'); showToast('음성 읽기 켬', 'good'); }
+    else { try { window.speechSynthesis.cancel(); } catch (e) {} showToast('음성 읽기 끔', ''); }
+  } else if (tool === 'ttslang') {
+    const arr = ['ko', 'en', 'ja']; SETTINGS.lang = arr[(arr.indexOf(SETTINGS.lang) + 1) % arr.length];
+    saveSettings(); syncTools(); if (SETTINGS.tts) speakEvent('open');
+  } else if (tool === 'ttsvoice') {
+    const arr = ['auto', 'fem', 'men']; SETTINGS.voice = arr[(arr.indexOf(SETTINGS.voice) + 1) % arr.length];
+    saveSettings(); syncTools();
+  }
+}
+
+/* =========================================================
+   CASE ROLL & BUILD
+   ========================================================= */
+function rollCase() {
+  const castIds = shuffle([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]).slice(0, 5);
+  const culpritIdx = ri(5);
+  let witnessIdx = ri(4); if (witnessIdx >= culpritIdx) witnessIdx++;
+  return {
+    locId: pick(LOCATIONS).id, trickId: pick(TRICKS).id, motiveId: pick(MOTIVES).id, weatherId: pick(WEATHERS).id,
+    vname: pick(VICTIM_NAMES), vage: 31 + ri(26), code: 'ZM-' + randCode(4),
+    castIds, culprit: culpritIdx, witness: witnessIdx, difficulty: 'normal'
+  };
+}
+function buildGame(cfg) {
+  const loc = getLoc(cfg.locId), tr = getTrick(cfg.trickId), mo = getMotive(cfg.motiveId), we = getWeather(cfg.weatherId);
+  const castSel = cfg.castIds.map(i => CAST[i]);
+  const culpritName = castSel[cfg.culprit].name;
+  const witnessName = castSel[cfg.witness].name;
+  const suspects = castSel.map((c, i) => ({
+    id: 's' + i, idx: i, castIdx: cfg.castIds[i], name: c.name, fem: !!c.fem, tag: c.tag, persona: c.persona, accent: c.accent,
+    isCulprit: i === cfg.culprit,
+    alibi: i === cfg.culprit ? tr.culpritAlibi : c.alibi.replace('{zone}', loc.zone),
+    suspicion: 18 + ri(16), stress: 0, cleared: false, broken: false, spoke: false, tampered: false
+  }));
+  const witness = suspects[cfg.witness];
+  let cl = [
+    { id: 'trickA', kind: 'trickA', label: tr.labelA, text: tr.keyA, found: false },
+    { id: 'trickB', kind: 'trickB', label: tr.labelB, text: tr.keyB.replace(/\{name\}/g, culpritName), found: false },
+    { id: 'witness', kind: 'witness', label: '진술 모순 증거', text: `${witness.name} 씨는 “${witness.alibi}”라고 진술했다. 그러나 사건 시각, ${witness.name} 씨의 사원증이 반대편 출입구에서 찍혔다.`, found: false },
+    { id: 'motive', kind: 'motive', label: '동기 증거 — ' + mo.name, text: mo.clue.replace(/\{name\}/g, culpritName), found: false }
+  ];
+  cl = shuffle(cl);
+  const zones = loc.zones.map((z, i) => Object.assign({}, z, { idx: i, clueId: cl[i].id, searched: false, sealed: false }));
+  zones.forEach(z => { const c = cl.find(x => x.id === z.clueId); c.zoneIdx = z.idx; c.zoneName = z.name; });
+  const critical = { id: 'critical', kind: 'critical', label: '결정적 증거 — ' + tr.name + ' 해독', text: tr.critical.replace(/\{name\}/g, culpritName), found: false, zoneIdx: -1, zoneName: '' };
+  const clues = zones.map(z => cl.find(c => c.id === z.clueId)).concat([critical]);
+  return {
+    v: 1, view: 'brief',
+    cfg: Object.assign({}, cfg),
+    code: cfg.code, difficulty: cfg.difficulty || 'normal',
+    locId: loc.id, trickId: tr.id, motiveId: mo.id, weatherId: we.id,
+    victim: { name: cfg.vname, age: cfg.vage, role: loc.victimRole },
+    suspects, culpritIdx: cfg.culprit, witnessIdx: cfg.witness,
+    clues, zones,
+    turns: cfg.difficulty === 'hard' ? 5 : 6, turnsUsed: 0,
+    tension: cfg.difficulty === 'hard' ? 22 : 12,
+    combineFails: 0,
+    nightEvent: null,
+    msgSeq: 0, chat: [],
+    debate: {
+      opened: false, botLines: 0, maxLines: 11, perfect: false, witnessHit: false,
+      objections: 0, fails: 0, used: [], order: shuffle(suspects.map(s => s.id)), full: false
+    },
+    court: { started: false, timeTotal: cfg.difficulty === 'hard' ? 20 : 30, timeLeft: 0, voted: null, evidence: null, done: false, timeout: false, botVotes: [], botStep: 0, deadline: 0 },
+    recorded: false, startedAt: Date.now()
+  };
+}
+
+/* =========================================================
+   SAVE / RESUME
+   ========================================================= */
+function saveRun() {
+  if (!G || ['brief', 'investigate', 'night', 'debate', 'court'].indexOf(VIEW) < 0) return;
+  try {
+    const copy = JSON.parse(JSON.stringify(G));
+    copy.view = VIEW;
+    if (VIEW === 'court' && !G.court.done) {
+      copy.court.started = false; copy.court.deadline = 0;
+      copy.court.timeLeft = copy.court.timeTotal; copy.court.botVotes = []; copy.court.botStep = 0;
+    }
+    lsSet(LS.run, copy);
+  } catch (e) {}
+}
+function clearRun() { lsDel(LS.run); }
+function resumeInfo() {
+  const s = lsGet(LS.run, null);
+  if (!s || !s.suspects || !s.clues || !s.view || s.view === 'end' || (s.court && s.court.done)) return null;
+  const loc = getLoc(s.locId);
+  const vl = { brief: '사건 브리핑', investigate: '현장 조사', night: '정전의 밤', debate: '공방전', court: '최후의 재판' }[s.view] || '수사 중';
+  return { label: `${loc.short} · ${s.code} — ${vl}`, raw: s };
+}
+function resumeRun() {
+  const info = resumeInfo(); if (!info) { showToast('이어할 사건이 없습니다.', 'bad'); return; }
+  G = info.raw;
+  UI.selClues = []; UI.modal = null; UI.eggTap = { logo: 0, code: 0 }; UI.freshClueId = null;
+  VIEW = G.view || 'investigate';
+  if (VIEW === 'night' && !G.nightEvent) { VIEW = 'investigate'; G.view = 'investigate'; }
+  if (VIEW === 'court') {
+    G.court.started = false; G.court.done = false; G.court.timeout = false; G.court.voted = null;
+    G.court.timeLeft = G.court.timeTotal; G.court.botVotes = []; G.court.botStep = 0;
+  }
+  if (!G.debate) G.debate = { opened: false, botLines: 0, maxLines: 11, perfect: false, witnessHit: false, objections: 0, fails: 0, used: [], order: shuffle(G.suspects.map(s => s.id)), full: false };
+  if (!G.court) G.court = { started: false, timeTotal: G.difficulty === 'hard' ? 20 : 30, timeLeft: 0, voted: null, evidence: null, done: false, timeout: false, botVotes: [], botStep: 0, deadline: 0 };
+  clearTimers(); closeModal(); render(); playSfx('page');
+  showToast('이어하기 — ' + info.label, 'good');
+}
+
+/* =========================================================
+   TYPEWRITER QUEUE & CHAT
+   ========================================================= */
+const TQ = {
+  q: [], busy: false, t: null,
+  clear() {
+    this.q = []; if (this.t) clearTimeout(this.t); this.t = null;
+    this.busy = false; UI.typing = null; refreshTyping();
+  },
+  push(job) { this.q.push(job); if (!this.busy) this._next(); },
+  _next() {
+    if (!this.q.length) {
+      this.busy = false; UI.typing = null; refreshTyping();
+      if (UI.onQueueEmpty) { const f = UI.onQueueEmpty; UI.onQueueEmpty = null; try { f(); } catch (e) { console.error(e); } }
+      return;
+    }
+    this.busy = true;
+    const job = this.q.shift();
+    if (VIEW !== 'debate' || !G) { this.q = []; this.busy = false; return; }
+    const m = { id: ++G.msgSeq, who: job.who, text: job.text, cls: job.cls || '' };
+    G.chat.push(m);
+    if (G.chat.length > 80) G.chat.splice(0, G.chat.length - 80);
+    const el = appendMsg(m);
+    const tx = el ? el.querySelector('.tx') : null;
+    UI.typing = (job.who !== 'sys' && job.who !== 'me') ? job.who : null;
+    refreshTyping();
+    playSfx('chat');
+    if (!tx) {
+      if (job.onDone) { try { job.onDone(); } catch (e) { console.error(e); } }
+      this.t = setTimeout(() => this._next(), 180);
+      return;
+    }
+    tx.textContent = '';
+    const text = String(job.text || '');
+    const speed = job.speed || 22;
+    let i = 0;
+    const done = () => {
+      tx.textContent = text;
+      this.busy = false; UI.typing = null; refreshTyping(); scrollChat();
+      if (job.onDone) { try { job.onDone(); } catch (e) { console.error(e); } }
+      this.t = setTimeout(() => this._next(), job.gap || 280);
+    };
+    const step = () => {
+      if (!document.body.contains(tx)) { done(); return; }
+      i++;
+      tx.textContent = text.slice(0, i);
+      scrollChat();
+      if (i >= text.length) done();
+      else this.t = setTimeout(step, speed + (job.who === 'me' ? 0 : Math.random() * 12));
+    };
+    this.t = setTimeout(step, job.delay != null ? job.delay : 160);
+  }
+};
+function scrollChat() {
+  const log = $('#chatlog'); if (!log) return;
+  log.scrollTop = log.scrollHeight;
+}
+function portraitSrc(castIdx) { return 'assets/p' + ((castIdx % 12) + 1) + '.webp'; }
+function chatMsgHTML(m) {
+  if (m.who === 'sys') return `<div class="msg sys ${esc(m.cls || '')}" data-mid="${m.id}"><div class="tx">${esc(m.text)}</div></div>`;
+  if (m.who === 'me') return `<div class="msg me" data-mid="${m.id}"><div class="av">🕵️</div><div class="body"><div class="who">탐정 · 나</div><div class="tx">${esc(m.text)}</div></div></div>`;
+  const s = susById(m.who);
+  if (!s) return `<div class="msg sys" data-mid="${m.id}"><div class="tx">${esc(m.text)}</div></div>`;
+  const obj = (VIEW === 'debate' && !s.broken) ? `<div><button class="miniobj" data-act="obj-open" data-sid="${s.id}">⚖️ 이의 있음!</button></div>` : '';
+  return `<div class="msg" data-mid="${m.id}">
+    <div class="av"><img src="${portraitSrc(s.castIdx)}" alt="" decoding="sync"></div>
+    <div class="body">
+      <div class="who">${esc(s.name)} <i>${esc(s.tag)}</i></div>
+      <div class="tx">${esc(m.text)}</div>${obj}
+    </div></div>`;
+}
+function appendMsg(m) {
+  const log = $('#chatlog'); if (!log) return null;
+  log.insertAdjacentHTML('beforeend', chatMsgHTML(m));
+  scrollChat();
+  return log.lastElementChild;
+}
+function pushSys(text, cls) {
+  if (!G) return;
+  const m = { id: ++G.msgSeq, who: 'sys', text, cls: cls || '' };
+  G.chat.push(m);
+  if (VIEW === 'debate') appendMsg(m);
+}
+function pushMe(text) {
+  if (!G) return;
+  const m = { id: ++G.msgSeq, who: 'me', text };
+  G.chat.push(m);
+  if (VIEW === 'debate') appendMsg(m);
+}
+function refreshTyping() {
+  const row = $('#typingRow'); if (!row) return;
+  if (UI.typing && VIEW === 'debate') {
+    const s = susById(UI.typing);
+    row.innerHTML = s ? `<span class="tdots"><i></i><i></i><i></i></span>${esc(s.name)} 님이 진술 중…` : '';
+  } else row.innerHTML = '';
+}
+
+/* =========================================================
+   RENDER
+   ========================================================= */
+function render() {
+  const inGame = !!(G && ['brief', 'investigate', 'night', 'debate', 'court', 'end'].indexOf(VIEW) >= 0);
+  const hud = $('#hud');
+  if (hud) { hud.className = inGame ? 'on' : ''; if (inGame) renderHud(); else hud.innerHTML = ''; }
+  const main = $('#main'); if (!main) return;
+  const app = $('#app');
+  if (app) app.className = ['investigate', 'debate', 'court'].indexOf(VIEW) >= 0 ? 'wide' : '';
+  switch (VIEW) {
+    case 'title': main.innerHTML = screenTitle(); break;
+    case 'setup': main.innerHTML = screenSetup(); break;
+    case 'brief': main.innerHTML = screenBrief(); break;
+    case 'investigate': main.innerHTML = screenInvestigate(); break;
+    case 'night': main.innerHTML = screenNight(); break;
+    case 'debate': main.innerHTML = screenDebate(); mountDebate(); break;
+    case 'court': main.innerHTML = screenCourt(); mountCourt(); break;
+    case 'end': main.innerHTML = screenEnd(); break;
+    default: main.innerHTML = '';
+  }
+}
+
+function renderHud() {
+  const hud = $('#hud'); if (!hud || !G) return;
+  const loc = getLoc(G.locId);
+  const stepIdx = (VIEW === 'brief' || VIEW === 'investigate') ? 0 : VIEW === 'night' || VIEW === 'debate' ? 1 : VIEW === 'court' ? 2 : 3;
+  const stepNames = [['01', '현장 조사'], ['02', '공방전'], ['03', '최후의 재판']];
+  let stamp = 'BRIEF', scls = '';
+  if (VIEW === 'investigate') { stamp = 'DAY 1'; scls = 'inv'; }
+  else if (VIEW === 'night') { stamp = 'NIGHT'; scls = 'court'; }
+  else if (VIEW === 'debate') { stamp = 'DAY 2'; scls = 'deb'; }
+  else if (VIEW === 'court') { stamp = 'FINAL'; scls = 'court'; }
+  else if (VIEW === 'end') { stamp = 'CLOSED'; scls = 'end'; }
+  const found = clueCount(), pct = trickPct(), ten = Math.max(0, Math.min(100, Math.round(G.tension)));
+  let fourth = '';
+  if (VIEW === 'investigate' || VIEW === 'brief' || VIEW === 'night') fourth = `<div class="hstat"><span>남은 턴</span><b>${G.turns}</b></div>`;
+  else if (VIEW === 'debate') fourth = `<div class="hstat"><span>발언</span><b>${G.debate.botLines}/${G.debate.maxLines}</b></div>`;
+  else if (VIEW === 'court') fourth = `<div class="hstat"><span>시간</span><b>${G.court.done ? 0 : (G.court.started ? Math.ceil(Math.max(0, (G.court.deadline - Date.now()) / 1000)) : G.court.timeTotal)}초</b></div>`;
+  else if (VIEW === 'end' && G.result) fourth = `<div class="hstat"><span>랭크</span><b class="rank-${esc(G.result.rank)}">${esc(G.result.rank)}</b></div>`;
+  hud.innerHTML = `<div class="hud-inner">
+    <div class="hud-top">
+      <div class="hud-case">CASE <b>${esc(G.code)}</b> · ${esc(loc.short)} · ${clueById('critical').found ? esc(getTrick(G.trickId).name) : 'TRICK ???'}</div>
+      <div class="tools">${toolButtonsHTML()}</div>
+      <div class="hud-stamp ${scls}">${stamp}</div>
+    </div>
+    <div class="hud-main">
+      <div class="steps">${stepNames.map((s, i) => `<div class="step ${i === stepIdx ? 'on' : i < stepIdx ? 'done' : ''}"><span class="sn">${s[0]}</span><span class="sl">${s[1]}</span></div>`).join('')}</div>
+      <div class="hud-stats">
+        <div class="hstat"><span>단서</span><b>${found}/5</b></div>
+        <div class="hstat ${pct >= 100 ? 'good' : ''}"><span>해독</span><b>${pct}%</b></div>
+        <div class="hstat ${ten >= 75 ? 'warn' : ''}" title="긴장도"><span>긴장</span><div class="mini-bar"><i style="width:${ten}%"></i></div><b>${ten}</b></div>
+        ${fourth}
+      </div>
+    </div>
+  </div>`;
+}
+function refreshHud() { if (G && ['brief', 'investigate', 'night', 'debate', 'court', 'end'].indexOf(VIEW) >= 0) renderHud(); }
+
+/* =========================================================
+   SCREENS: TITLE / SETUP / BRIEF
+   ========================================================= */
+function screenTitle() {
+  const rate = PROFILE.plays ? Math.round(PROFILE.solved / PROFILE.plays * 100) : 0;
+  const eggGot = EGGS.filter(e => PROFILE.eggs[e.id]).length;
+  const eggPct = Math.round(eggGot / EGGS.length * 100);
+  const best = PROFILE.bestRank || '-';
+  const info = resumeInfo();
+  const cast = CAST.map((c, i) => `<div class="castc"><div class="cav"><img src="assets/p${i + 1}.webp" alt="${esc(c.name)}" decoding="sync"></div><div class="cn">${esc(c.name)}</div><div class="ct">${esc(c.tag)}</div></div>`).join('');
+  return `<div class="narrow title-screen">
+    <div class="title-tools">${toolButtonsHTML()}</div>
+    <div class="hero">
+      <img class="hero-bg" src="assets/titlekey.webp" alt="" fetchpriority="high" decoding="sync" draggable="false" />
+      <div class="hero-shade"></div><div class="hero-rain"></div><div class="hero-grid"></div>
+      <div class="hero-txt">
+        <div class="hk">CRIME SCENE : ZERO MYSTERY</div>
+        <h1 class="logo" data-act="egg-logo" id="titleLogo" title="…">크라임씬 <em>제로 미스터리</em></h1>
+        <p class="hsub">밀실 추리 × AI 심리전 × <b>30초 최후의 재판</b></p>
+        <div class="tape">⛔ CRIME SCENE · DO NOT CROSS ⛔</div>
+      </div>
+    </div>
+    <div class="stats-strip">
+      <div class="stat"><span>해결률</span><b>${rate}%</b><i>${PROFILE.solved}/${PROFILE.plays}건 해결</i></div>
+      <div class="stat"><span>최고 랭크</span><b class="${best !== '-' ? 'rank-' + esc(best) : ''}">${esc(best)}</b><i>최고 점수 ${PROFILE.bestScore || 0}</i></div>
+      <div class="stat"><span>이스터에그</span><b>${eggGot}/${EGGS.length}</b><i>수집률 ${eggPct}%</i></div>
+      <div class="stat"><span>총 수사</span><b>${PROFILE.plays}</b><i>누적 사건</i></div>
+    </div>
+    <div class="cta-stack">
+      <button class="btn pri big" data-act="new-case">▶ 새 사건 수사 시작</button>
+      ${info ? `<button class="btn amb" data-act="resume">⏯ 진행 중인 사건 이어하기 — ${esc(info.label)}</button>` : ''}
+      <div class="row2">
+        <button class="btn ghost" data-act="manual">📖 수사 매뉴얼</button>
+        <button class="btn ghost" data-act="records">📊 수사 기록</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="h-sec"><span class="n">CAST</span> 12인 용의자 명단 <span class="hx">매 판 5인 무작위 출연</span></div>
+      <div class="caststrip">${cast}</div>
+    </div>
+    <div class="foot">PROTOTYPE v1.0 · 6 SCENARIOS × 9 TRICKS × 6 MOTIVES · PROCEDURAL CASE ENGINE</div>
+  </div>`;
+}
+
+function screenSetup() {
+  if (!UI.pendingCase) UI.pendingCase = rollCase();
+  const c = UI.pendingCase;
+  const loc = getLoc(c.locId), we = getWeather(c.weatherId), mo = getMotive(c.motiveId), tr = getTrick(c.trickId);
+  const castSel = c.castIds.map(i => CAST[i]);
+  const diff = c.difficulty || 'normal';
+  const sus = c.castIds.map((ci, i) => {
+    const k = CAST[ci];
+    return `<div class="sus">
+      <div class="pav"><img src="assets/p${ci + 1}.webp" alt="${esc(k.name)}" decoding="sync"></div>
+      <div class="body"><div class="nm">${esc(k.name)} <i>${esc(k.tag)}</i></div><div class="persona">${esc(k.persona)}</div></div>
+    </div>`;
+  }).join('');
+  return `<div class="narrow">
+    <div class="phase-head"><span class="kicker">CASE ASSIGNMENT</span><h2 class="sec-title">새 사건 배정 <em>— 수사 파일</em></h2></div>
+    <div class="hero small">
+      <img class="hero-bg" src="${esc(loc.scene)}" alt="" decoding="sync" />
+      <div class="hero-shade"></div><div class="hero-rain"></div><div class="hero-grid"></div>
+      <div class="hero-txt">
+        <div class="hk">${esc(loc.kicker)}</div>
+        <h2 class="ht" style="font-size:clamp(26px,6.4vw,40px)">${esc(loc.name)}</h2>
+        <div class="hsub">CASE CODE <b>${esc(c.code)}</b> · ${esc(we.name)} · 피해자 ${esc(c.vname)} (${c.vage}세)</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="h-sec"><span class="n">01</span> CASE FILE <span class="hx">${esc(c.code)}</span></div>
+      <div class="casegrid">
+        <div class="cg-item"><span>장소</span><b>${esc(loc.name)}</b></div>
+        <div class="cg-item"><span>기상</span><b>${esc(we.name)}</b></div>
+        <div class="cg-item"><span>밀실 트릭</span><b>??? — 현장 단서 2개 조합으로 해독</b></div>
+        <div class="cg-item"><span>피해자</span><b>${esc(c.vname)} · ${esc(loc.victimRole)}</b></div>
+      </div>
+      <div class="brief-lines">
+        <p>${esc(loc.brief[0])}</p>
+        <p>현장에는 범인이 밀실을 만들었다는 흔적만 남아 있다. 어떤 수법인지 밝혀내려면 서로 다른 구역의 단서 두 개를 맞물려야 한다.</p>
+        <p class="mot">수사 본부 추정 동기 — ${esc(mo.line)}</p>
+      </div>
+      <div class="hint"><b>${esc(loc.name)}</b>의 구역 4곳을 조사해 단서를 모으고, 2개를 조합해 밀실 트릭을 깨뜨리세요.</div>
+    </div>
+    <div class="panel">
+      <div class="h-sec"><span class="n">02</span> 수사 난이도</div>
+      <div class="seg">
+        <button data-act="diff" data-v="normal" class="${diff === 'normal' ? 'on' : ''}">보통<small>재판 30초 · 조사 6턴 · 긴장도 기본</small></button>
+        <button data-act="diff" data-v="hard" class="${diff === 'hard' ? 'on' : ''}">하드<small>재판 20초 · 조사 5턴 · 긴장도 상승</small></button>
+      </div>
+      <div class="hint">${diff === 'hard' ? '<b>하드</b> — 밤의 증거 인멸과 압박이 거세집니다. 상급 탐정에게 권장.' : '<b>보통</b> — 처음 수사하는 분께 권장. 30초 타임어택 재판이 기다립니다.'}</div>
+    </div>
+    <div class="panel">
+      <div class="h-sec"><span class="n">03</span> 용의자 5인 <span class="hx">그중 1명이 범인</span></div>
+      <div class="suspects lineup">${sus}</div>
+    </div>
+    <div class="cta-stack">
+      <button class="btn pri big" data-act="start-case">🎬 수사 착수 — CASE FILE OPEN</button>
+      <button class="btn ghost" data-act="reroll">🎲 다른 사건 무작위 생성</button>
+    </div>
+    <div class="foot">사건은 매 판 장소 · 트릭 · 동기 · 용의자 · 범인이 새로 조합됩니다</div>
+  </div>`;
+}
+
+function screenBrief() {
+  if (!G) return '';
+  const loc = getLoc(G.locId), tr = getTrick(G.trickId), we = getWeather(G.weatherId), mo = getMotive(G.motiveId);
+  return `<div class="narrow">
+    <div class="hero small">
+      <img class="hero-bg" src="${esc(loc.scene)}" alt="" decoding="sync" />
+      <div class="hero-shade"></div><div class="hero-rain"></div><div class="hero-grid"></div>
+      <div class="hero-txt">
+        <div class="hk">${esc(loc.kicker)}</div>
+        <h2 class="ht" style="font-size:clamp(26px,6.4vw,40px)">CASE FILE <span style="color:var(--gold)">${esc(G.code)}</span></h2>
+        <div class="hsub">${esc(G.victim.name)} · ${G.victim.age}세 · ${esc(loc.victimRole)}</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="h-sec"><span class="n">OPENED</span> 사건 파일 <span class="hx">${esc(G.difficulty === 'hard' ? 'HARD' : 'STANDARD')}</span></div>
+      <div class="casegrid">
+        <div class="cg-item"><span>장소</span><b>${esc(loc.name)}</b></div>
+        <div class="cg-item"><span>기상</span><b>${esc(we.name)}</b></div>
+        <div class="cg-item"><span>피해자</span><b>${esc(G.victim.name)} · ${esc(loc.victimRole)}</b></div>
+        <div class="cg-item"><span>추정 동기</span><b>${esc(mo.name)}</b></div>
+      </div>
+      <div class="brief-lines">
+        <p>${esc(loc.brief[0])}</p>
+        <p>${esc(we.line)}</p>
+        <p>밀실 트릭은 아직 베일에 싸여 있다. 현장 단서를 조사하고 <b>두 개를 조합</b>해 트릭의 실체를 밝혀라.</p>
+      </div>
+      <div class="hint"><b>용의자 5인</b> 중 한 명이 범인입니다. 밀실 트릭의 이름은 아직 비밀 — 현장 단서로 직접 해독하세요.</div>
+    </div>
+    <div class="panel">
+      <div class="h-sec"><span class="n">HOW</span> 수사 4단계</div>
+      <div class="manual-step"><div class="ms-n">01</div><div><h4>현장 조사 — 구역 4곳</h4><p>구역을 조사해 <b>단서 4개</b>를 수집합니다. 남은 조사 턴은 <b>${G.turns}턴</b>.</p></div></div>
+      <div class="manual-step"><div class="ms-n">02</div><div><h4>단서 조합 — 밀실 트릭 해독</h4><p>단서 2개를 골라 조합하면 <b>결정적 증거(CRITICAL EVIDENCE)</b>를 얻습니다.</p></div></div>
+      <div class="manual-step"><div class="ms-n">03</div><div><h4>정전의 밤 → AI 공방전</h4><p>밤의 방해를 넘기고, 용의자들의 순차 진술에 <b>⚖️ 이의 있음!</b>으로 맞서세요.</p></div></div>
+      <div class="manual-step"><div class="ms-n">04</div><div><h4>최후의 재판 — ${G.court.timeTotal}초 타임어택</h4><p>제한 시간 안에 증거를 제시하고 <b>범인을 지목</b>하세요.</p></div></div>
+    </div>
+    <div class="cta-stack">
+      <button class="btn pri big" data-act="to-investigate">🔎 현장 조사 시작</button>
+      <button class="btn ghost" data-act="to-title">← 타이틀로 (진행 상황 저장됨)</button>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   SCREEN: INVESTIGATE
+   ========================================================= */
+function susAlibiCard(s, mode) {
+  const isDeb = mode === 'debate';
+  let flags = '';
+  if (s.cleared) flags += '<span class="flag ok">위증 반박됨</span>';
+  if (s.broken) flags += '<span class="flag rd">알리바이 붕괴</span>';
+  return `<div class="sus ${s.cleared ? 'cleared' : ''} ${s.broken ? 'broken' : ''}" data-sid="${s.id}">
+    <div class="pav"><img src="${portraitSrc(s.castIdx)}" alt="${esc(s.name)}" decoding="sync"></div>
+    <div class="body">
+      <div class="nm">${esc(s.name)} <i>${esc(s.tag)}</i>${flags}</div>
+      ${mode === 'lineup' ? `<div class="persona">${esc(s.persona)}</div>` : `<div class="${s.tampered ? 'alibi tampered' : 'alibi'}">${esc(s.alibi)}</div>`}
+      ${isDeb ? `<div class="srow"><div class="sbar"><i style="width:${Math.min(100, s.suspicion)}%"></i></div><span class="sbar-l">의심 ${s.suspicion}</span></div>
+      <button class="obtn" data-act="obj-open" data-sid="${s.id}" ${s.broken ? 'disabled' : ''}>⚖️ 이의 있음!</button>` : ''}
+    </div>
+  </div>`;
+}
+
+function clueKindLabel(kind) {
+  return { trickA: '트릭 파편 A', trickB: '트릭 파편 B', witness: '진술 모순', motive: '동기', critical: 'CRITICAL' }[kind] || '단서';
+}
+
+function screenInvestigate() {
+  if (!G) return '';
+  const loc = getLoc(G.locId), tr = getTrick(G.trickId), we = getWeather(G.weatherId);
+  const pct = trickPct();
+  const critFound = clueById('critical').found;
+  const found = foundClues();
+  const selectable = found.filter(c => c.kind !== 'critical');
+  const zonesHTML = G.zones.map((z, i) => {
+    const c = clueById(z.clueId);
+    let state = '미조사', zcls = '', zd = z.desc, dis = '';
+    if (z.searched) { state = '조사 완료'; zcls = 'done'; zd = '발견 — ' + (c ? c.label : ''); }
+    else if (z.sealed) { state = '봉쇄됨'; zcls = 'sealed'; zd = '정전 중 증거가 인멸되었다.'; dis = 'disabled'; }
+    else if (G.turns <= 0) { state = '턴 소진'; dis = 'disabled'; }
+    return `<button class="zone ${zcls}" data-act="zone" data-i="${i}" ${dis}>
+      <span class="zi">${z.icon}</span><span class="zs">${state}</span>
+      <div class="zn">${esc(z.name)}</div><div class="zd">${esc(zd)}</div>
+    </button>`;
+  }).join('');
+  const clueListHTML = found.length
+    ? found.map(c => {
+        const sel = UI.selClues.indexOf(c.id) >= 0;
+        const fresh = UI.freshClueId === c.id ? ' fresh' : '';
+        const canSel = c.kind !== 'critical';
+        const zoneTxt = c.zoneName ? `발견 위치 · ${c.zoneName}` : '단서 조합으로 해독';
+        return `<button class="clue ${sel ? 'sel' : ''} ${c.kind === 'critical' ? 'critical' : ''}${fresh}" data-act="clue" data-cid="${c.id}" ${canSel ? '' : 'disabled'}>
+          <div class="cl-top"><span class="cl-kind">${eviKindLabel(c.kind)}</span><span class="cl-label">${esc(c.label)}</span></div>
+          <div class="cl-text">${esc(c.text)}</div>
+          <div class="cl-zone">${esc(zoneTxt)}</div>
+        </button>`;
+      }).join('')
+    : '<div class="emptybox">아직 수집한 단서가 없습니다.<br>현장 구역을 조사해 단서를 찾으세요.</div>';
+  const zoneAllDone = G.zones.every(z => z.searched || z.sealed);
+  return `<div class="widebox">
+    <div class="phase-head"><span class="kicker">DAY 01 · CRIME SCENE INVESTIGATION</span>
+      <h2 class="sec-title">현장 조사 <em>— 밀실의 파편을 모아라</em></h2>
+    </div>
+    <div class="scene">
+      <img src="${esc(loc.scene)}" alt="${esc(loc.name)}" decoding="sync" />
+      <div class="sc-shade"></div><div class="sc-rain"></div>
+      <div class="sc-code" data-act="egg-code" title="…">CASE ${esc(G.code)}</div>
+      <div class="sc-txt">
+        <div class="sc-k">${esc(loc.kicker)} · ${esc(we.name)}</div>
+        <div class="sc-t">${esc(loc.name)}</div>
+        <div class="sc-s">피해자 ${esc(G.victim.name)} (${G.victim.age}세, ${esc(G.victim.role)}) · ${esc(G.tension > 0 ? `긴장도 ${Math.round(G.tension)}` : '')}</div>
+      </div>
+    </div>
+    <div class="game-grid">
+      <div>
+        <div class="panel">
+          <div class="h-sec"><span class="n">01</span> 현장 구역 <span class="hx">남은 조사 턴 ${G.turns}</span></div>
+          <div class="zones">${zonesHTML}</div>
+          <div class="hint">${zoneAllDone ? '모든 구역을 조사했다. 이제 단서를 조합하자.' : '구역 하나를 조사할 때마다 조사 턴 1이 소모됩니다. 턴이 남았을 때 모두 조사하면 밤의 증거 인멸을 막을 수 있습니다.'}</div>
+        </div>
+        <div class="panel">
+          <div class="h-sec"><span class="n">02</span> 밀실 트릭 해독실 <span class="hx">${critFound ? 'TRICK BROKEN · 100%' : pct + '%'}</span></div>
+          <div class="trick-meter"><div class="tm-bar"><i style="width:${pct}%"></i></div><b>${pct}%</b></div>
+          <p class="tiny">${critFound ? '밀실 트릭 <b>' + esc(tr.name) + '</b> 해독 완료 — ' + esc(tr.brief) + ' <b>결정적 증거</b>를 공방전에서 진범에게 제시하라.' : '수집한 단서 <b>2개</b>를 선택해 조합하세요. 트릭의 두 파편이 맞물리면 <b>결정적 증거</b>를 얻습니다.'}</p>
+          <div class="clue-list" style="margin-top:10px">${clueListHTML}</div>
+          <div class="row2" style="margin-top:10px">
+            <button class="btn pri" data-act="combine" ${(!critFound && UI.selClues.length === 2 && selectable.length >= 2) ? '' : 'disabled'}>🔗 두 단서 조합 — 트릭 해독</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="h-sec"><span class="n">SUS</span> 용의자 5인 · 알리바이 <span class="hx">그중 1명이 범인</span></div>
+          <div class="suspects">${G.suspects.map(s => susAlibiCard(s, 'investigate')).join('')}</div>
+        </div>
+        <div class="panel">
+          <div class="h-sec"><span class="n">NEXT</span> 정전의 밤</div>
+          <p class="tiny">조사를 마치면 <b>정전의 밤</b>이 찾아옵니다. 밤 동안 범인이 증거를 인멸하거나 누명을 씌웁니다. 아침에는 <b>AI 공방전</b>이 이어집니다.</p>
+          <div class="row2" style="margin-top:10px">
+            <button class="btn amb" data-act="to-night">🌙 조사 종료 — 정전의 밤으로</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function eviKindLabel(kind) { return clueKindLabel(kind); }
+
+/* =========================================================
+   INVESTIGATE ACTIONS
+   ========================================================= */
+function startNewGame() {
+  if (!UI.pendingCase) UI.pendingCase = rollCase();
+  G = buildGame(UI.pendingCase);
+  UI.selClues = []; UI.eggTap = { logo: 0, code: 0 }; UI.freshClueId = null;
+  VIEW = 'brief'; G.view = 'brief';
+  clearTimers(); closeModal();
+  render(); saveRun(); playSfx('stamp');
+  if (TTS.ok && SETTINGS.tts) speakEvent('open');
+}
+function searchZone(i) {
+  if (VIEW !== 'investigate' || !G) return;
+  const z = G.zones[i]; if (!z || z.searched || z.sealed) return;
+  if (G.turns <= 0) { showToast('남은 조사 턴이 없습니다. 정전의 밤으로 넘어가세요.', 'bad'); return; }
+  G.turns--; G.turnsUsed++; z.searched = true;
+  const c = clueById(z.clueId); if (c) c.found = true;
+  UI.freshClueId = c ? c.id : null; UI.freshZone = i;
+  G.tension = Math.max(0, G.tension - 2);
+  playSfx('clue'); haptic(22);
+  if (c && (c.kind === 'trickA' || c.kind === 'trickB')) showToast('단서 획득 — ' + c.label + ' · 밀실 트릭의 파편!', 'good');
+  else if (c) showToast('단서 획득 — ' + c.label, 'good');
+  render(); saveRun();
+  window.scrollTo({ top: Math.min(window.scrollY, 220), behavior: 'smooth' });
+}
+function toggleClue(cid) {
+  if (VIEW !== 'investigate' || !G) return;
+  const c = clueById(cid); if (!c || !c.found || c.kind === 'critical') return;
+  const idx = UI.selClues.indexOf(cid);
+  if (idx >= 0) UI.selClues.splice(idx, 1);
+  else { if (UI.selClues.length >= 2) UI.selClues.shift(); UI.selClues.push(cid); }
+  playSfx('tap'); haptic(10);
+  render();
+}
+function combineClues() {
+  if (VIEW !== 'investigate' || !G) return;
+  if (clueById('critical').found) { showToast('이미 밀실 트릭을 해독했습니다.', ''); return; }
+  if (UI.selClues.length !== 2) { showToast('단서 2개를 선택하세요.', 'warn'); return; }
+  const a = clueById(UI.selClues[0]), b = clueById(UI.selClues[1]);
+  if (!a || !b) return;
+  const kinds = [a.kind, b.kind].sort().join('+');
+  const tr = getTrick(G.trickId);
+  const cn = culprit().name;
+  if (kinds === 'trickA+trickB') {
+    const crit = clueById('critical'); crit.found = true;
+    UI.selClues = []; UI.freshClueId = 'critical';
+    G.tension = Math.max(0, G.tension - 15);
+    playSfx('combo'); haptic([30, 40, 90]); shake('soft');
+    showFx('cyan', 'TRICK BROKEN', '밀실 해독!', fmt(tr.combo, { name: cn }), 2300);
+    pushSys('밀실 트릭 해독 — 결정적 증거를 확보했다.', 'good');
+    showToast('CRITICAL EVIDENCE 획득 — ' + crit.label, 'good');
+    render(); saveRun();
+  } else {
+    G.combineFails++; G.tension = Math.min(100, G.tension + 7);
+    playSfx('reject'); haptic(28); shake('soft');
+    const oneRight = (a.kind === 'trickA' || a.kind === 'trickB') || (b.kind === 'trickA' || b.kind === 'trickB');
+    const msg = oneRight ? '한쪽 단서는 트릭의 핵심에 가깝다. 다른 파편을 찾아 조합하자.' : '두 단서가 서로 맞물리지 않는다. 긴장도 +7';
+    showToast(msg, 'warn');
+    render(); saveRun();
+  }
+}
+function askNight() {
+  if (VIEW !== 'investigate' || !G) return;
+  const left = G.zones.filter(z => !z.searched && !z.sealed).length;
+  if (left <= 0 || G.turns <= 0) { beginNight(); return; }
+  openModal({
+    type: 'confirm', title: '조사를 종료할까?',
+    body: `아직 조사하지 않은 구역이 ${left}곳 남아 있다. 정전이 시작되면 남은 증거가 인멸될 수 있다. 그래도 밤으로 넘어갈까?`,
+    confirmAct: 'night-confirm', confirmLabel: '정전의 밤으로', cancelLabel: '계속 조사'
+  });
+}
+function makeNightEvent() {
+  const un = G.zones.filter(z => !z.searched && !z.sealed);
+  if (un.length) {
+    const z = pick(un); z.sealed = true;
+    G.tension = Math.min(100, G.tension + (G.difficulty === 'hard' ? 14 : 10));
+    return { type: 'erase', title: '증거 인멸 — ' + z.name, text: `정전 중 누군가 ${z.name}에 들어가 증거를 태워 버렸다. 그 구역의 단서는 영영 사라졌다. [${z.name}] 구역이 봉쇄되었다.` };
+  }
+  if (chance(0.5)) {
+    const innocents = G.suspects.filter(s => !s.isCulprit && !s.cleared);
+    const pool = innocents.length ? innocents : G.suspects.filter(s => !s.isCulprit);
+    const t = pick(pool.length ? pool : G.suspects);
+    t.suspicion = Math.min(99, t.suspicion + 16); t.tampered = true;
+    G.tension = Math.min(100, G.tension + 8);
+    return { type: 'frame', title: '누명 — ' + t.name + ' 씨의 진술이 흔들렸다', text: `정전 틈에 누군가 ${t.name} 씨의 소지품을 현장에 심었다. ${t.name} 씨를 향한 의심이 커지고, ${t.name} 씨의 진술이 조작됐다.` };
+  }
+  G.tension = Math.min(100, G.tension + 12);
+  return { type: 'tamper', title: '증거실 침입', text: '정전 중 누군가 증거 보관함을 뒤졌다. 봉인 테이프가 뜯겨 있다. 단서의 신빙성이 흔들리고 수사 본부의 압박이 커졌다.' };
+}
+function beginNight() {
+  if (!G) return;
+  if (!G.nightEvent) G.nightEvent = makeNightEvent();
+  VIEW = 'night'; G.view = 'night';
+  clearTimers(); closeModal();
+  render(); saveRun(); playSfx('night'); haptic([40]);
+  showFx('red night', 'NIGHT 01 · BLACKOUT', '정전', '비상등은 3분만 버틴다. 그 어둠 속에서 무언가 움직였다.', 1800);
+  if (TTS.ok && SETTINGS.tts) speakEvent('night');
+}
+function screenNight() {
+  if (!G) return '';
+  const loc = getLoc(G.locId);
+  const ev = G.nightEvent || { title: '', text: '' };
+  const delta = [];
+  if (ev.type === 'erase') delta.push('<span class="pill rd">구역 봉쇄</span>');
+  if (ev.type === 'frame') delta.push('<span class="pill rd">의심 +16</span>');
+  if (ev.type === 'tamper') delta.push('<span class="pill rd">긴장도 +12</span>');
+  delta.push(`<span class="pill am">긴장도 ${Math.round(G.tension)}</span>`);
+  delta.push(`<span class="pill">단서 ${clueCount()}/5</span>`);
+  return `<div class="narrow">
+    <div class="night-hero">
+      <div class="hk">NIGHT 01 · BLACKOUT · ${esc(loc.short)}</div>
+      <h2>정전 — <em>어둠이 찾아왔다</em></h2>
+      <p>비상등이 깜빡인다. 발소리, 유리 부딪히는 소리, 그리고 침묵.<br>${esc(loc.name)}의 ${esc(loc.zone)}에서 누군가 움직였다.</p>
+    </div>
+    <div class="panel night-event">
+      <div class="h-sec"><span class="n">!</span> 밤 사이 벌어진 일</div>
+      <h3>${esc(ev.title)}</h3>
+      <p>${esc(ev.text)}</p>
+      <div class="night-delta">${delta.join('')}</div>
+    </div>
+    <div class="cta-stack">
+      <button class="btn pri big" data-act="to-debate">☀️ 아침이 밝았다 — 공방전 시작</button>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   SCREEN: DEBATE (AI 공방전)
+   ========================================================= */
+function screenDebate() {
+  if (!G) return '';
+  const loc = getLoc(G.locId), tr = getTrick(G.trickId);
+  const critFound = clueById('critical').found;
+  let lastSid = G.suspects[0] ? G.suspects[0].id : '';
+  for (let i = G.chat.length - 1; i >= 0; i--) { if (G.chat[i].who && G.chat[i].who[0] === 's' && susById(G.chat[i].who)) { lastSid = G.chat[i].who; break; } }
+  const objTarget = susById(lastSid);
+  return `<div class="widebox">
+    <div class="phase-head"><span class="kicker">DAY 02 · CROSS-EXAMINATION</span>
+      <h2 class="sec-title">AI 공방전 <em>— 진술의 모순을 찢어라</em></h2>
+      <p class="muted">용의자들이 한 명씩 순서대로 진술합니다. 모순을 찾으면 <b style="color:var(--gold)">⚖️ 이의 있음!</b>으로 증거를 제시하거나, 아래 채팅으로 직접 추궁하세요.</p>
+    </div>
+    <div class="game-grid">
+      <div>
+        <div class="panel tight">
+          <div class="debmeta" id="debMeta"></div>
+          <div class="h-sec" style="margin-bottom:8px"><span class="n">SUS</span> 용의자 5인 <span class="hx">${esc(loc.name)} · ${esc(tr.name)}</span></div>
+          <div class="suspects" id="suspectWrap">${G.suspects.map(s => susAlibiCard(s, 'debate')).join('')}</div>
+          <div class="debnote">💡 <b>결정타</b>: 진범에게 <b>결정적 증거</b>를 제시 &nbsp;·&nbsp; <b>위증 반박</b>: 거짓 진술을 한 용의자에게 <b>모순 증거</b>를 제시<br>⚡ 결정타를 터뜨리면 의심도가 최고조에 달하고, 최종 재판에서 유리해집니다.</div>
+        </div>
+      </div>
+      <div class="sticky-side">
+        <div class="panel chatpanel">
+          <div class="h-sec"><span class="n">LIVE</span> 공방전 기록 <span class="hx" id="debCount">${G.chat.length ? 'INTERROGATION' : 'STANDBY'}</span></div>
+          <div class="chatbox" id="chatlog"></div>
+          <div class="typingrow" id="typingRow"></div>
+          <div class="quickchips">
+            <button data-act="quick" data-kind="alibi">🔍 알리바이 추궁</button>
+            <button data-act="quick" data-kind="trick">🧩 밀실 트릭은?</button>
+            <button data-act="quick" data-kind="who">👀 누가 수상해?</button>
+            <button data-act="quick" data-kind="evidence">📎 증거에 대해</button>
+          </div>
+          <div class="chatinput">
+            <input id="chatInput" type="text" maxlength="80" placeholder="용의자에게 추궁할 말을 입력하세요…" autocomplete="off" />
+            <button data-act="chat-send">보내기</button>
+          </div>
+          <div class="row2" style="margin-top:10px">
+            <button class="btn ghost" data-act="debate-end">⚖️ 최종 재판으로</button>
+            <button class="btn obj" data-act="obj-open" data-sid="${objTarget && !objTarget.broken ? objTarget.id : (G.suspects.find(s => !s.broken) || G.suspects[0] || {}).id || ''}">⚖️ 이의 있음!</button>
+          </div>
+          ${critFound ? '<div class="debnote" style="color:#ffe2a3">✅ 결정적 증거 확보 — 진범에게 제시하라.</div>' : '<div class="debnote">⚠️ 아직 밀실 트릭을 해독하지 못했다. 그래도 이의 있음은 가능하다.</div>'}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function refreshDebateSuspects() {
+  const w = $('#suspectWrap'); if (!w || !G) return;
+  w.innerHTML = G.suspects.map(s => susAlibiCard(s, 'debate')).join('');
+}
+function refreshDebateMeta() {
+  const el = $('#debMeta'); if (!el || !G) return;
+  const d = G.debate;
+  let h = `<span class="pill cy">발언 ${Math.min(d.botLines, d.maxLines)}/${d.maxLines}</span>`;
+  if (d.perfect) h += '<span class="pill rd">결정타 적중</span>';
+  if (d.witnessHit) h += '<span class="pill ok">위증 반증</span>';
+  if (d.botLines >= d.maxLines || d.full) h += '<span class="pill am">심문 종료 — 최종 재판으로</span>';
+  el.innerHTML = h;
+  const dc = $('#debCount'); if (dc) dc.textContent = d.perfect ? 'BREAKTHROUGH' : (d.botLines >= d.maxLines ? 'CLOSING' : 'INTERROGATION');
+}
+function mountDebate() {
+  if (!G) return;
+  const log = $('#chatlog'); if (log) log.innerHTML = G.chat.map(chatMsgHTML).join('');
+  scrollChat(); refreshTyping(); refreshDebateMeta();
+  const needOpen = G.suspects.some(s => !s.spoke && !s.cleared);
+  if (needOpen) { G.debate.opened = true; after(600, openingQueue); }
+  else if (G.debate.botLines < G.debate.maxLines && !UI.debTimer) debSchedule(2400);
+}
+
+function pickLine(bank) {
+  const arr = BANKS[bank] || [];
+  if (!arr.length) return '';
+  const used = G.debate.used;
+  const keyOf = t => bank + '|' + t;
+  let pool = arr.filter(t => used.indexOf(keyOf(t)) < 0);
+  if (!pool.length) {
+    for (let i = used.length - 1; i >= 0; i--) if (used[i].indexOf(bank + '|') === 0) used.splice(i, 1);
+    pool = arr.slice();
+  }
+  const t = pick(pool);
+  used.push(keyOf(t));
+  if (used.length > 80) used.splice(0, used.length - 80);
+  return t;
+}
+function pickOther(s) {
+  const pool = G.suspects.filter(x => x.id !== s.id);
+  if (!pool.length) return null;
+  const sorted = pool.slice().sort((a, b) => b.suspicion - a.suspicion);
+  return chance(0.55) ? sorted[0] : pick(pool);
+}
+function ctxFor(s, other, extra) {
+  const loc = getLoc(G.locId), tr = getTrick(G.trickId), mo = getMotive(G.motiveId);
+  let clue = pick(foundClues().filter(c => c.kind !== 'critical')) || G.clues[0];
+  return Object.assign({
+    me: s.name, alibi: s.alibi, zone: loc.zone, trick: tr.name, motive: mo.name,
+    victim: G.victim.name, loc: loc.name, clue: clue ? clue.label : '단서',
+    other: other ? other.name : '…', culprit: culprit().name,
+    cleared: G.suspects[G.witnessIdx].name
+  }, extra || {});
+}
+function openingQueue() {
+  if (VIEW !== 'debate' || !G) return;
+  const unspoken = G.debate.order.map(id => susById(id)).filter(s => s && !s.spoke && !s.cleared);
+  const list = unspoken.length ? unspoken : G.suspects.filter(s => !s.spoke);
+  if (!list.length) { debSchedule(1200); return; }
+  list.forEach(s => {
+    const other = pickOther(s);
+    const tpl = pickLine('opening');
+    const text = fmt(tpl, ctxFor(s, other));
+    TQ.push({
+      who: s.id, text, speed: 20, gap: 230, delay: 160,
+      onDone: () => {
+        s.spoke = true; G.debate.botLines++;
+        refreshDebateMeta(); refreshDebateSuspects(); refreshHud();
+        saveRun(); speak(text, 'normal', s.fem);
+      }
+    });
+  });
+  debSchedule(5200);
+}
+function debSchedule(delay) {
+  if (VIEW !== 'debate' || !G) return;
+  if (UI.debTimer) clearTimeout(UI.debTimer);
+  UI.debTimer = setTimeout(() => {
+    UI.debTimer = null;
+    if (VIEW !== 'debate' || !G) return;
+    if (TQ.busy || TQ.q.length) { debSchedule(900); return; }
+    if (G.debate.botLines >= G.debate.maxLines) {
+      if (!G.debate.full) { G.debate.full = true; refreshDebateMeta(); showToast('심문 종료 — 이제 최종 재판으로 넘어가세요.', 'warn'); }
+      return;
+    }
+    botTurn();
+    debSchedule(rnd(4200, 5800));
+  }, delay);
+}
+function botTurn() {
+  if (VIEW !== 'debate' || !G) return;
+  if (TQ.busy || TQ.q.length) return;
+  const pool = G.suspects.filter(s => !s.broken);
+  const speaker = pick(pool.length ? pool : G.suspects);
+  const target = pickOther(speaker);
+  const kind = pick(['accuse', 'accuse', 'accuse', 'clue', 'trick', 'defend', 'nervous']);
+  const tpl = kind === 'defend' ? pickLine('defend') : pickLine(kind);
+  const text = fmt(tpl, ctxFor(speaker, target));
+  if (kind === 'accuse' && target) target.suspicion = Math.min(99, target.suspicion + 3 + ri(5));
+  speaker.stress = Math.min(100, speaker.stress + 3);
+  TQ.push({
+    who: speaker.id, text, speed: 20, gap: 260,
+    onDone: () => {
+      G.debate.botLines++;
+      refreshDebateSuspects(); refreshDebateMeta(); refreshHud(); saveRun();
+      speak(text, kind === 'nervous' ? 'nervous' : 'normal', speaker.fem);
+    }
+  });
+  refreshDebateSuspects(); refreshHud();
+}
+
+function sendChat(raw) {
+  const t = String(raw == null ? '' : raw).trim().slice(0, 90);
+  if (!t || VIEW !== 'debate' || !G) return;
+  const input = $('#chatInput'); if (input) input.value = '';
+  pushMe(t); playSfx('tap'); haptic(8);
+  if (/피클/.test(t)) { awardEgg('pickle_whisper'); pushSys('…누군가 그 이름에 반응했다.', ''); }
+  const mentioned = G.suspects.find(s => !s.broken && t.indexOf(s.name) >= 0);
+  let responder = mentioned;
+  if (!responder) {
+    const pool = G.suspects.filter(s => !s.broken);
+    const sorted = (pool.length ? pool : G.suspects).slice().sort((a, b) => b.suspicion - a.suspicion);
+    responder = pick(sorted.slice(0, Math.min(2, sorted.length)));
+  }
+  if (!responder) return;
+  const other = pickOther(responder);
+  let intent = 'generic';
+  if (/피클/.test(t)) intent = 'pickle';
+  else if (mentioned && /(너|네가|당신|범인|의심|수상|거짓말)/.test(t)) intent = 'accuse';
+  else if (/알리바이|어디|뭐 ?했|뭐하고|무슨 ?짓|있었/.test(t)) intent = 'alibi';
+  else if (/트릭|밀실|잠긴|수법|어떻게 (들어|나갔|나왔|빠져)/.test(t)) intent = 'trick';
+  else if (/증거|단서/.test(t)) intent = 'evidence';
+  else if (/누가|누구|범인|의심/.test(t)) intent = 'who';
+
+  let bank = 'chatGeneric';
+  if (intent === 'pickle') bank = 'pickle';
+  else if (intent === 'accuse') bank = chance(0.5) ? 'defend' : 'chatAlibi';
+  else if (intent === 'alibi') bank = 'chatAlibi';
+  else if (intent === 'trick') bank = 'chatTrick';
+  else if (intent === 'evidence') bank = 'chatEvidence';
+  else if (intent === 'who') bank = 'chatWho';
+  let ctx = ctxFor(responder, other);
+  if (intent === 'who') ctx.other = other ? other.name : '…';
+  const text = fmt(pickLine(bank), ctx);
+  if (intent === 'accuse' && mentioned) mentioned.suspicion = Math.min(99, mentioned.suspicion + 6);
+  if (intent === 'who' && other) other.suspicion = Math.min(99, other.suspicion + 2);
+  responder.stress = Math.min(100, responder.stress + 4);
+  TQ.push({
+    who: responder.id, text, speed: 20, gap: 260, delay: 420,
+    onDone: () => { refreshDebateSuspects(); refreshHud(); saveRun(); speak(text, intent === 'accuse' ? 'sharp' : 'normal', responder.fem); }
+  });
+  refreshDebateSuspects(); refreshHud();
+  if (VIEW === 'debate' && !UI.debTimer && G.debate.botLines < G.debate.maxLines) debSchedule(3600);
+}
+function quick(kind) {
+  const map = {
+    alibi: '알리바이를 다시 말해 봐',
+    trick: '밀실 트릭은 뭐야?',
+    who: '누가 가장 수상해?',
+    evidence: '증거에 대해 설명해 봐'
+  };
+  sendChat(map[kind] || map.alibi);
+}
+
+function openObjection(sid) {
+  if (VIEW !== 'debate' || !G) return;
+  const s = susById(sid); if (!s) return;
+  if (!foundClues().length) { showToast('제시할 증거가 없습니다. 먼저 현장을 조사하세요.', 'warn'); return; }
+  playSfx('tap');
+  openModal({ type: 'objection', sid, cid: null });
+}
+function resolveObjection(sid, cid) {
+  if (VIEW !== 'debate' || !G) return;
+  const target = susById(sid); const clue = clueById(cid);
+  if (!target || !clue || !clue.found) return;
+  const tr = getTrick(G.trickId);
+  const cName = culprit().name;
+  const witness = G.suspects[G.witnessIdx];
+  G.debate.objections++;
+  let outcome = 'fail';
+  if (target.isCulprit && cid === 'critical') outcome = target.broken ? 'already' : 'perfect';
+  else if (target.isCulprit && (cid === 'trickA' || cid === 'trickB')) outcome = 'partial';
+  else if (target.isCulprit && cid === 'motive') outcome = 'motive';
+  else if (!target.isCulprit && target.idx === G.witnessIdx && cid === 'witness' && !G.debate.witnessHit) outcome = 'witness';
+
+  if (outcome === 'perfect') {
+    G.debate.perfect = true;
+    target.broken = true; target.suspicion = 99; target.stress = 100;
+    G.tension = Math.max(0, G.tension - 20);
+    awardEgg('midnight_confession');
+    playSfx('objection'); after(150, () => playSfx('shatter'));
+    haptic([30, 40, 120]); shake('hard');
+    showFx('red', 'OBJECTION', '⚖️ 이의 있음!', '결정적 모순 — ' + target.name + ' 씨의 밀실 트릭이 무너졌다.', 2100);
+    pushSys('결정적 모순! ' + target.name + ' 씨의 알리바이가 무너졌다. — 진범 확정', 'obj');
+    const crisis = pickLine('crisis');
+    TQ.push({ who: target.id, text: crisis, speed: 40, gap: 600, delay: 500, onDone: () => { refreshDebateSuspects(); refreshDebateMeta(); refreshHud(); saveRun(); speak(crisis, 'sharp', target.fem); } });
+    after(1500, () => { if (VIEW === 'debate') { TQ.push({ who: 'sys', text: '진범의 자백이 임박했다. 최종 재판에서 결정적 증거를 제시하라.', cls: 'good', speed: 16, gap: 200 }); } });
+  } else if (outcome === 'witness') {
+    G.debate.witnessHit = true;
+    target.cleared = true; target.suspicion = Math.max(0, target.suspicion - 30);
+    culprit().suspicion = Math.min(99, culprit().suspicion + 18);
+    G.tension = Math.max(0, G.tension - 10);
+    playSfx('objection'); haptic([25, 30, 60]);
+    showFx('gold', 'OBJECTION', '⚖️ 이의 있음!', '진술의 모순을 찔렀다 — ' + target.name + ' 씨가 입을 열었다.', 1800);
+    pushSys('위증이 깨졌다! ' + target.name + ' 씨가 진범을 지목했다. — ' + cName + ' 씨 의심 +18', 'good');
+    const line = fmt(pickLine('witnessBreak'), { culprit: cName });
+    TQ.push({ who: target.id, text: line, speed: 30, gap: 500, delay: 450, onDone: () => { refreshDebateSuspects(); refreshDebateMeta(); refreshHud(); saveRun(); speak(line, 'normal', target.fem); } });
+  } else if (outcome === 'partial') {
+    target.suspicion = Math.min(99, target.suspicion + 10); target.stress = Math.min(100, target.stress + 25);
+    G.tension = Math.min(100, G.tension + 2);
+    playSfx('objection'); haptic(18);
+    pushSys('트릭의 절반은 맞다. 그러나 결정타가 아니다. — ' + target.name + ' 씨 의심 +10', '');
+    const line = fmt(pickLine('partial'), ctxFor(target, pickOther(target)));
+    TQ.push({ who: target.id, text: line, speed: 24, gap: 350, delay: 380, onDone: () => { refreshDebateSuspects(); refreshHud(); saveRun(); } });
+  } else if (outcome === 'motive') {
+    target.suspicion = Math.min(99, target.suspicion + 6);
+    playSfx('reject'); haptic(14);
+    pushSys('동기만으로는 부족하다. 밀실 트릭을 먼저 깨야 한다.', 'warn');
+    const line = pickLine('wrongObj');
+    TQ.push({ who: target.id, text: '동기? …그걸로 사람을 몰아세우나요. ' + line, speed: 24, gap: 320, delay: 350, onDone: () => { refreshDebateSuspects(); refreshHud(); saveRun(); } });
+  } else if (outcome === 'already') {
+    showToast('이미 무너진 알리바이입니다.', '');
+  } else {
+    G.debate.fails++;
+    G.tension = Math.min(100, G.tension + 9);
+    target.suspicion = Math.min(99, target.suspicion + 4);
+    playSfx('reject'); shake('soft'); haptic(28);
+    pushSys('이의 기각 — 제시한 증거가 진술과 맞물리지 않는다. 긴장도 +9', 'warn');
+    const line = pickLine('wrongObj');
+    TQ.push({ who: target.id, text: line, speed: 24, gap: 320, delay: 350, onDone: () => { refreshDebateSuspects(); refreshHud(); saveRun(); } });
+  }
+  refreshDebateSuspects(); refreshDebateMeta(); refreshHud(); saveRun();
+}
+
+/* =========================================================
+   SCREEN: COURT (30초 타임어택)
+   ========================================================= */
+function toCourt() {
+  if (!G) return;
+  const crit = clueById('critical');
+  if (crit && crit.found) G.court.evidence = 'critical';
+  else if (!G.court.evidence) { const fc = foundClues().filter(c => c.id !== 'critical'); G.court.evidence = fc.length ? fc[0].id : null; }
+  if (G.tension >= 100 && !G.court._penalized) {
+    G.court.timeTotal = Math.max(10, G.court.timeTotal - 5);
+    G.court._penalized = true;
+    showToast('긴장도 100 — 수사 본부의 압박으로 재판 시간이 5초 줄었다.', 'bad');
+  }
+  VIEW = 'court'; G.view = 'court';
+  G.court.started = false; G.court.done = false; G.court.timeout = false; G.court.voted = null;
+  G.court.timeLeft = G.court.timeTotal; G.court.botVotes = []; G.court.botStep = 0; G.court.deadline = 0;
+  clearTimers(); closeModal();
+  render(); saveRun(); playSfx('gavel');
+  showFx('red', 'FINAL TRIAL', '최후의 재판', `${G.court.timeTotal}초 안에 범인을 지목하라.`, 1700);
+  if (TTS.ok && SETTINGS.tts) speakEvent('court');
+}
+function screenCourt() {
+  if (!G) return '';
+  if (G.court.done) return screenVerdict();
+  const tr = getTrick(G.trickId), loc = getLoc(G.locId);
+  const found = foundClues();
+  const ev = G.court.evidence;
+  const started = G.court.started;
+  return `<div class="narrow">
+    <div class="phase-head"><span class="kicker">FINAL TRIAL · ${G.court.timeTotal}-SECOND TIME ATTACK</span>
+      <h2 class="sec-title">최후의 재판 <em>— 범인을 지목하라</em></h2>
+      <p class="muted">${started ? '시간이 흐르고 있다! 증거를 확인하고 범인을 지목하라.' : `제한 시간은 <b>${G.court.timeTotal}초</b>. 시작 버튼을 누르면 카운트다운이 시작됩니다. 먼저 제시할 증거를 고르고, 마음의 준비가 되면 시작하세요.`}</p>
+    </div>
+    <div class="court-timer">
+      <div class="ct-box">
+        <div class="ct-top"><span class="ct-l">TIME ATTACK · ${started ? 'COUNTDOWN' : 'READY'}</span><span class="ct-num ${started && (G.court.timeLeft || G.court.timeTotal) <= 8 ? 'warn' : ''}" id="courtNum">${started ? Math.ceil(G.court.timeLeft || G.court.timeTotal) : G.court.timeTotal}</span></div>
+        <div class="ct-bar"><i id="courtFill" style="width:${started ? (Math.max(0, G.court.timeLeft || 0) / G.court.timeTotal * 100) : 100}%"></i></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="h-sec"><span class="n">01</span> 제시할 증거 선택 <span class="hx">${esc(tr.name)}</span></div>
+      <div class="evidence-pick">
+        ${found.length ? found.map(c => `<button class="evp ${ev === c.id ? 'sel' : ''}" data-act="pick-ev" data-cid="${c.id}" ${G.court.done ? 'disabled' : ''}>
+          <span class="ev-radio"></span><div><b>${esc(c.label)}</b><span>${esc(c.text)}</span></div>
+        </button>`).join('') : '<div class="emptybox">수집한 증거가 없습니다. 증거 없이 지목할 수는 있지만 유죄 입증은 어렵습니다.</div>'}
+      </div>
+    </div>
+    <div class="panel">
+      <div class="h-sec"><span class="n">02</span> 용의자 5인 <span class="hx">한 명을 지목하라</span></div>
+      <div class="vote-grid" id="voteGrid">
+        ${G.suspects.map(s => `<div class="vote-card ${s.broken ? 'voted' : ''}" data-card="${s.id}">
+          <span class="bot-vote hidden" data-bv="${s.id}"></span>
+          <div class="vp"><img src="${portraitSrc(s.castIdx)}" alt="${esc(s.name)}" decoding="sync"></div>
+          <div class="vn">${esc(s.name)}</div><div class="vt">${esc(s.tag)} · 의심 ${s.suspicion}</div>
+          <button class="vbtn" data-act="vote" data-sid="${s.id}" ${started ? '' : 'disabled'}>⚖️ 지목</button>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="cta-stack">
+      ${started ? '<div class="hint" style="text-align:center"><b>범인을 지목하면 즉시 판결이 내려집니다.</b> 시간 초과는 미제 사건(C 랭크) 처리!</div>'
+        : `<button class="btn pri big" data-act="court-start">⏱️ ${G.court.timeTotal}초 타임어택 재판 시작</button>`}
+    </div>
+  </div>`;
+}
+function paintBotVotes() {
+  if (!G) return;
+  $$('.bot-vote').forEach(el => { el.classList.add('hidden'); el.textContent = ''; });
+  (G.court.botVotes || []).forEach(bv => {
+    const who = susById(bv.who), target = susById(bv.target);
+    const el = $(`[data-bv="${bv.target}"]`);
+    if (el && who) {
+      el.classList.remove('hidden');
+      const prev = el.textContent ? el.textContent + ' · ' : '';
+      el.textContent = prev + who.name + ' → 지목';
+    }
+  });
+}
+function mountCourt() {
+  if (!G) return;
+  if (G.court.done) return;
+  paintBotVotes();
+  if (G.court.started) {
+    stopCourtTimer();
+    UI.courtTimer = setInterval(courtTick, 100);
+    courtTick();
+  }
+}
+function startCourtTimer() {
+  if (VIEW !== 'court' || !G || G.court.started || G.court.done) return;
+  G.court.started = true;
+  G.court.deadline = Date.now() + G.court.timeTotal * 1000;
+  G.court.timeLeft = G.court.timeTotal;
+  G.court.botVotes = []; G.court.botStep = 0;
+  UI.courtLastSec = -1;
+  playSfx('gavel'); haptic([30, 30, 70]);
+  render(); saveRun();
+}
+function maybeBotVote(left) {
+  const fracs = [0.82, 0.64, 0.46, 0.28, 0.12];
+  while (G.court.botStep < fracs.length && left <= G.court.timeTotal * fracs[G.court.botStep]) {
+    const idx = G.court.botStep++;
+    const candidates = G.suspects.filter(s => s.id !== 's' + idx);
+    let voter = G.suspects[idx % G.suspects.length];
+    let target;
+    if (voter.isCulprit) {
+      const innocents = candidates.filter(s => !s.isCulprit);
+      target = innocents.length ? innocents.slice().sort((a, b) => b.suspicion - a.suspicion)[0] : pick(candidates);
+    } else {
+      target = candidates.slice().sort((a, b) => b.suspicion - a.suspicion)[0];
+    }
+    if (target) { G.court.botVotes.push({ who: voter.id, target: target.id }); paintBotVotes(); }
+  }
+}
+function courtTick() {
+  if (!G || VIEW !== 'court' || !G.court.started || G.court.done) { stopCourtTimer(); return; }
+  const left = Math.max(0, (G.court.deadline - Date.now()) / 1000);
+  G.court.timeLeft = left;
+  const num = $('#courtNum'), fill = $('#courtFill');
+  if (num) { num.textContent = String(Math.ceil(left)); num.classList.toggle('warn', left <= 8); }
+  if (fill) fill.style.width = (left / G.court.timeTotal * 100) + '%';
+  const sec = Math.ceil(left);
+  if (sec !== UI.courtLastSec) {
+    UI.courtLastSec = sec;
+    if (sec <= 5 && sec > 0) playSfx('tick');
+    if (sec === 10) playSfx('heartbeat');
+    const hudTime = $('#hud .hud-stats .hstat:last-child b'); if (hudTime) hudTime.textContent = sec + '초';
+  }
+  maybeBotVote(left);
+  if (left <= 0) {
+    stopCourtTimer();
+    G.court.timeLeft = 0; G.court.timeout = true; G.court.done = true; G.court.voted = null;
+    playSfx('gavel'); haptic([50, 60, 120]);
+    clearRun(); render();
+  }
+}
+function pickEvidence(cid) {
+  if (VIEW !== 'court' || !G || G.court.done) return;
+  const c = clueById(cid); if (!c || !c.found) return;
+  G.court.evidence = cid;
+  playSfx('tap'); render();
+}
+function castVote(sid) {
+  if (VIEW !== 'court' || !G || !G.court.started || G.court.done) return;
+  const s = susById(sid); if (!s) return;
+  stopCourtTimer();
+  G.court.voted = sid;
+  G.court.timeLeft = Math.max(0, (G.court.deadline - Date.now()) / 1000);
+  G.court.done = true; G.court.timeout = false;
+  clearRun();
+  playSfx('gavel'); haptic([40, 50, 120]);
+  if (s.isCulprit) {
+    playSfx('win');
+    showFx('gold', 'CASE CLOSED', '검거 성공!', '진범 ' + s.name + ' 씨를 법정에 세웠다.', 1900);
+  } else {
+    playSfx('lose');
+    showFx('red', 'WRONG VERDICT', '오판', '무고한 ' + s.name + ' 씨가 법정에 섰다.', 1900);
+  }
+  render();
+}
+function screenVerdict() {
+  if (!G) return '';
+  const voted = G.court.voted ? susById(G.court.voted) : null;
+  const timeout = !!G.court.timeout;
+  const correct = !timeout && voted && voted.idx === G.culpritIdx;
+  const cName = culprit().name;
+  const ev = G.court.evidence ? clueById(G.court.evidence) : null;
+  const critUsed = correct && ev && ev.id === 'critical';
+  if (timeout) {
+    return `<div class="narrow">
+      <div class="verdict-box">
+        <div class="vstamp vs-bad">TIME OUT</div>
+        <h3 style="margin-top:14px">시간 초과 — 재판은 미제로 남았다</h3>
+        <p>제한 시간 ${G.court.timeTotal}초가 모두 흘렀다. 법정은 결론을 내리지 못했고, 사건은 미제로 남았다.</p>
+      </div>
+      <div class="cta-stack"><button class="btn pri big" data-act="go-end">📋 최종 수사 보고서 확인</button></div>
+    </div>`;
+  }
+  if (correct) {
+    return `<div class="narrow">
+      <div class="verdict-box">
+        <div class="vstamp vs-ok">검거 성공</div>
+        <div class="vport"><img src="${portraitSrc(voted.castIdx)}" alt="${esc(voted.name)}"></div>
+        <h3>${esc(voted.name)} — 진범</h3>
+        <p>법정이 진범 <b>${esc(voted.name)}</b> 씨의 유죄를 선고했다. 밀실 트릭은 「${esc(getTrick(G.trickId).name)}」.</p>
+        <p>${critUsed ? '결정적 증거가 법정에 제출되어 완벽한 유죄 입증에 성공했다.' : '결정적 증거 없이 지목했다 — 유죄 입증에는 약할 수 있다.'}</p>
+      </div>
+      <div class="cta-stack"><button class="btn pri big" data-act="go-end">📋 최종 수사 보고서 확인</button></div>
+    </div>`;
+  }
+  return `<div class="narrow">
+    <div class="verdict-box">
+      <div class="vstamp vs-bad">오판</div>
+      <div class="vport" style="box-shadow:0 0 34px -12px rgba(239,68,68,.6)"><img src="${portraitSrc(voted.castIdx)}" alt="${esc(voted.name)}"></div>
+      <h3>${esc(voted.name)} — 무고한 자가 법정에 섰다</h3>
+      <p>그 시각, 진짜 범인은 어둠 속으로 사라졌다. 법정은 잘못된 답을 받아들였고 사건은 미제로 남았다.</p>
+    </div>
+    <div class="cta-stack"><button class="btn pri big" data-act="go-end">📋 최종 수사 보고서 확인</button></div>
+  </div>`;
+}
+
+/* =========================================================
+   RESULT / REPORT
+   ========================================================= */
+function computeResult() {
+  const voted = G.court.voted ? susById(G.court.voted) : null;
+  const timeout = !!G.court.timeout;
+  const correct = !timeout && !!voted && voted.idx === G.culpritIdx;
+  const critFound = clueById('critical').found;
+  const criticalUsed = correct && G.court.evidence === 'critical';
+  const perfectObj = !!G.debate.perfect;
+  const witnessHit = !!G.debate.witnessHit;
+  const nClues = clueCount();
+  let accuracy = 0;
+  if (correct) {
+    accuracy += 55;
+    if (criticalUsed) accuracy += 20;
+    if (perfectObj) accuracy += 15;
+    if (witnessHit) accuracy += 10;
+    accuracy += Math.round(nClues / 5 * 10);
+    accuracy = Math.min(100, accuracy);
+  } else {
+    accuracy = Math.round(nClues / 5 * 10) + (witnessHit ? 5 : 0);
+  }
+  let rank = 'C';
+  if (correct && criticalUsed && (perfectObj || witnessHit)) rank = 'S';
+  else if (correct && criticalUsed) rank = 'A';
+  else if (correct) rank = 'B';
+  const rows = [
+    { label: '진범 검거', pts: correct ? 1000 : 0 },
+    { label: '결정적 증거 제시', pts: criticalUsed ? 500 : (correct && critFound ? 150 : 0) },
+    { label: '결정타 이의 있음', pts: perfectObj ? 250 : 0 },
+    { label: '위증 반박', pts: witnessHit ? 200 : 0 },
+    { label: '단서 수집 ' + nClues + '/5', pts: nClues * 80 },
+    { label: '남은 조사 턴 ' + Math.max(0, G.turns) + '턴', pts: Math.max(0, G.turns) * 40 },
+    { label: '남은 재판 시간 ' + Math.round(Math.max(0, G.court.timeLeft || 0)) + '초', pts: Math.round(Math.max(0, G.court.timeLeft || 0)) * 8 },
+    { label: '침착도 (긴장도 ' + Math.round(G.tension) + ')', pts: Math.max(0, 100 - Math.round(G.tension)) * 2 }
+  ];
+  const score = rows.reduce((a, r) => a + r.pts, 0);
+  return { outcome: correct ? 'solved' : timeout ? 'timeout' : 'wrong', correct, timeout, criticalUsed, critFound, perfectObj, witnessHit, nClues, accuracy, rank, rows, score };
+}
+function finishGame() {
+  if (!G || G.recorded) {
+    if (G && G.recorded && VIEW !== 'end') { VIEW = 'end'; G.view = 'end'; render(); }
+    return;
+  }
+  const R = computeResult();
+  G.result = R;
+  G.recorded = true;
+  const prevBest = PROFILE.bestScore || 0;
+  PROFILE.plays++;
+  if (R.correct) PROFILE.solved++;
+  if (R.rank === 'S') PROFILE.perfect++;
+  if ((RANK_ORDER[R.rank] || 0) > (RANK_ORDER[PROFILE.bestRank] || 0)) PROFILE.bestRank = R.rank;
+  if (R.score > PROFILE.bestScore) PROFILE.bestScore = R.score;
+  R.newRecord = R.score > prevBest && prevBest > 0 ? true : (prevBest === 0 && R.score > 0);
+  R.prevBest = prevBest;
+  PROFILE.history.unshift({
+    date: new Date().toISOString(), code: G.code, loc: getLoc(G.locId).short,
+    culprit: culprit().name, rank: R.rank, accuracy: R.accuracy, score: R.score,
+    solved: R.correct, critical: R.criticalUsed, timeLeft: Math.round(G.court.timeLeft || 0), difficulty: G.difficulty
+  });
+  if (PROFILE.history.length > 24) PROFILE.history.length = 24;
+  saveProfile();
+  if (R.rank === 'S') awardEgg('perfect_case');
+  if (R.criticalUsed) awardEgg('midnight_confession');
+  saveProfile();
+  VIEW = 'end'; G.view = 'end';
+  clearTimers(); closeModal(); clearRun();
+  render();
+  playSfx(R.correct ? 'win' : 'lose');
+}
+function screenEnd() {
+  if (!G || !G.result) return '';
+  const R = G.result;
+  const loc = getLoc(G.locId), tr = getTrick(G.trickId), mo = getMotive(G.motiveId), we = getWeather(G.weatherId);
+  const c = culprit(), w = G.suspects[G.witnessIdx];
+  const voted = G.court.voted ? susById(G.court.voted) : null;
+  const cn = c.name, wn = w.name;
+  const heads = {
+    S: ['완벽 해결', 'CASE CLOSED · PERFECT'],
+    A: ['검거 성공', 'CASE CLOSED · GUILTY VERDICT'],
+    B: ['검거 성공', 'CASE CLOSED · CIRCUMSTANTIAL'],
+    C: [R.outcome === 'timeout' ? '시간 초과' : '오판', R.outcome === 'timeout' ? 'TIME OUT · UNSOLVED' : 'WRONG VERDICT · UNSOLVED']
+  };
+  const hd = heads[R.rank] || heads.C;
+  const rankCls = 'rank-' + R.rank;
+  const verdictText = R.outcome === 'solved'
+    ? (R.criticalUsed ? '결정적 증거를 제시해 검거에 성공했다.' : '결정적 증거 없이 지목했지만 운 좋게 진범을 맞혔다.')
+    : R.outcome === 'timeout' ? '제한 시간 안에 지목하지 못했다. 사건은 미제로 남았다.'
+    : `무고한 ${voted ? voted.name : '?'} 씨를 지목했다. 진범 ${cn} 씨는 어둠 속으로 사라졌다.`;
+  const evLabel = G.court.evidence ? (clueById(G.court.evidence) ? clueById(G.court.evidence).label : '') : '제시 없음';
+  const combo = fmt(tr.combo, { name: cn });
+  const critLine = fmt(tr.critical, { name: cn });
+  const timeline = `${loc.name}의 ${loc.zone}에서 ${G.victim.name} (${G.victim.age}세, ${loc.victimRole})이(가) 숨진 채 발견됐다. 범인 ${cn} 씨는 「${tr.name}」 수법으로 밀실을 만들었다. 동기는 「${mo.name}」 — ${mo.line} ${R.correct ? `법정에서 ${evLabel}을(를) 제시해 유죄가 확정됐다.` : (R.outcome === 'timeout' ? '법정은 결론을 내리지 못했다.' : '그러나 법정은 잘못된 사람을 지목했고, 진범은 미제로 남았다.')}`;
+  return `<div class="narrow">
+    <div class="report-head">
+      <div class="rk-k">FINAL CASE REPORT · ${esc(G.code)}</div>
+      <div class="rank ${rankCls}">${R.rank}</div>
+      <h2>${esc(hd[0])}</h2>
+      <p>${esc(hd[1])}<br>${esc(verdictText)}</p>
+      <div class="rh-tags">
+        <span class="pill ${R.rank === 'S' ? 'am' : R.correct ? 'ok' : 'rd'}">정확도 ${R.accuracy}%</span>
+        <span class="pill cy">점수 ${R.score}</span>
+        <span class="pill">${G.difficulty === 'hard' ? '하드' : '보통'}</span>
+        ${R.newRecord ? '<span class="pill am">NEW RECORD</span>' : ''}
+      </div>
+    </div>
+    <div class="panel">
+      <div class="h-sec"><span class="n">01</span> 수사 성적 <span class="hx">${esc(loc.short)} · ${esc(we.name)}</span></div>
+      <div class="acc-row"><div class="acc-bar"><i style="width:${R.accuracy}%"></i></div><div class="acc-num">${R.accuracy}%</div></div>
+      <div class="report-grid">
+        <div class="rg-item"><span>판결</span><b class="${R.correct ? 'ok' : 'bad'}">${R.outcome === 'solved' ? '검거 성공' : R.outcome === 'timeout' ? '시간 초과 (미제)' : '오판'}</b></div>
+        <div class="rg-item"><span>제시한 증거</span><b class="${R.criticalUsed ? 'gold' : R.correct ? '' : 'bad'}">${R.criticalUsed ? '결정적 증거 적중' : R.correct ? '비결정적 증거' : '무효'}</b></div>
+        <div class="rg-item"><span>결정타 이의 있음</span><b class="${R.perfectObj ? 'ok' : ''}">${R.perfectObj ? '적중' : '실패'}</b></div>
+        <div class="rg-item"><span>위증 반박</span><b class="${R.witnessHit ? 'ok' : ''}">${R.witnessHit ? '성공' : '미달'}</b></div>
+        <div class="rg-item"><span>수집 단서</span><b>${R.nClues}/5</b></div>
+        <div class="rg-item"><span>남은 재판 시간</span><b>${Math.round(Math.max(0, G.court.timeLeft || 0))}초 / ${G.court.timeTotal}초</b></div>
+        <div class="rg-item"><span>남은 조사 턴</span><b>${Math.max(0, G.turns)}턴</b></div>
+        <div class="rg-item"><span>최종 긴장도</span><b class="${G.tension >= 75 ? 'bad' : ''}">${Math.round(G.tension)}</b></div>
+      </div>
+    </div>
+    <div class="panel report-sec">
+      <h4>TRUE CULPRIT · 진범</h4>
+      <div class="culprit-row">
+        <div class="cp"><img src="${portraitSrc(c.castIdx)}" alt="${esc(cn)}"></div>
+        <div><div class="cn">${esc(cn)} <span class="mono" style="font-size:11px;color:var(--dim)">${esc(c.tag)}</span></div><div class="ct">${esc(c.persona)}</div></div>
+      </div>
+      <p>${esc(timeline)}</p>
+    </div>
+    <div class="panel report-sec">
+      <h4>LOCKED-ROOM TRICK · 밀실 트릭 해설</h4>
+      <p><b>${esc(tr.name)}</b> — ${esc(combo)}</p>
+      <p style="margin-top:6px;color:#ffe2a3">${esc(critLine)}</p>
+      <p style="margin-top:6px" class="tiny">${R.critFound ? (R.criticalUsed ? '✓ 결정적 증거를 확보해 법정에 제출했다.' : '△ 결정적 증거를 확보했지만 법정에는 제시하지 않았다.') : '✗ 결정적 증거를 끝내 확보하지 못했다.'}</p>
+    </div>
+    <div class="panel report-sec">
+      <h4>MOTIVE · 동기</h4>
+      <p><b>${esc(mo.name)}</b> — ${esc(mo.line)}<br>${esc(mo.clue.replace(/\{name\}/g, cn))}</p>
+      <p style="margin-top:6px" class="tiny">위증자 — ${esc(wn)} (${esc(w.tag)}) · ${R.witnessHit ? '위증 반박 성공' : '위증 반박 실패'}</p>
+    </div>
+    <div class="panel report-sec">
+      <h4>SCORE BREAKDOWN · 점수 산출</h4>
+      <div class="score-table">
+        ${R.rows.map(r => `<div class="score-row ${r.pts ? '' : 'zero'}"><span class="sr-l">${esc(r.label)}</span><span class="sr-p">+${r.pts}</span></div>`).join('')}
+      </div>
+      <div class="score-total"><span>TOTAL SCORE</span><b>${R.score}</b></div>
+      ${R.newRecord ? `<p class="tiny" style="margin-top:7px;color:var(--gold)">🏆 신기록! 이전 최고 점수 ${R.prevBest}점을 넘어섰다.</p>` : ''}
+    </div>
+    <div class="cta-stack">
+      <button class="btn pri big" data-act="new-case">🎲 새 사건 수사하기</button>
+      <div class="row2">
+        <button class="btn ghost" data-act="replay-same">🔄 이 사건 재수사</button>
+        <button class="btn ghost" data-act="to-title">🏠 타이틀</button>
+      </div>
+    </div>
+    <div class="foot">저장됨 — 수사 기록 ${PROFILE.plays}건 · 해결률 ${PROFILE.plays ? Math.round(PROFILE.solved / PROFILE.plays * 100) : 0}%</div>
+  </div>`;
+}
+function replaySame() {
+  if (!G) return;
+  const cfg = Object.assign({}, G.cfg);
+  G = buildGame(cfg);
+  UI.selClues = []; UI.eggTap = { logo: 0, code: 0 }; UI.freshClueId = null;
+  VIEW = 'brief'; G.view = 'brief';
+  clearTimers(); closeModal(); render(); saveRun(); playSfx('stamp');
+}
+
+/* =========================================================
+   ACTION DISPATCH
+   ========================================================= */
+function tapEgg(kind) {
+  if (kind === 'logo') {
+    if (PROFILE.eggs.zero_signal) return;
+    UI.eggTap.logo++;
+    if (UI.eggTap.logo >= 3) { UI.eggTap.logo = 0; awardEgg('zero_signal'); }
+  } else if (kind === 'code') {
+    if (!G || PROFILE.eggs.detective_eye) return;
+    UI.eggTap.code++;
+    if (UI.eggTap.code >= 5) { UI.eggTap.code = 0; awardEgg('detective_eye'); }
+  }
+}
+
+const ACTIONS = {
+  'new-case': () => { UI.pendingCase = rollCase(); VIEW = 'setup'; clearTimers(); closeModal(); render(); playSfx('page'); window.scrollTo(0, 0); },
+  'manual': () => { playSfx('tap'); openModal({ type: 'manual' }); },
+  'records': () => { playSfx('tap'); openModal({ type: 'records' }); },
+  'modal-close': () => { playSfx('tap'); closeModal(); },
+  'resume': () => { resumeRun(); window.scrollTo(0, 0); },
+  'egg-logo': () => { tapEgg('logo'); },
+  'egg-code': () => { tapEgg('code'); },
+  'reroll': () => { UI.pendingCase = rollCase(); render(); playSfx('page'); },
+  'diff': el => { if (!UI.pendingCase) return; UI.pendingCase.difficulty = el.dataset.v === 'hard' ? 'hard' : 'normal'; playSfx('tap'); render(); },
+  'start-case': () => { startNewGame(); window.scrollTo(0, 0); },
+  'to-investigate': () => { if (VIEW !== 'brief' || !G) return; VIEW = 'investigate'; G.view = 'investigate'; clearTimers(); render(); saveRun(); playSfx('page'); window.scrollTo(0, 0); },
+  'zone': el => { searchZone(+el.dataset.i); },
+  'clue': el => { toggleClue(el.dataset.cid); },
+  'combine': () => { combineClues(); },
+  'to-night': () => { askNight(); },
+  'night-confirm': () => { closeModal(); beginNight(); window.scrollTo(0, 0); },
+  'to-debate': () => {
+    if (!G) return;
+    VIEW = 'debate'; G.view = 'debate'; clearTimers(); closeModal(); render(); saveRun(); playSfx('page');
+    showFx('gold', 'DAY 02', '공방전 시작', '용의자들이 서로를 의심하기 시작했다.', 1500);
+    if (TTS.ok && SETTINGS.tts) speakEvent('day');
+    window.scrollTo(0, 0);
+  },
+  'to-title': () => { clearTimers(); closeModal(); VIEW = 'title'; render(); playSfx('page'); },
+  'obj-open': el => { openObjection(el.dataset.sid); },
+  'obj-pick': el => { if (UI.modal && UI.modal.type === 'objection') { UI.modal.cid = el.dataset.cid; playSfx('tap'); renderModal(); } },
+  'obj-confirm': () => {
+    const m = UI.modal;
+    if (!m || m.type !== 'objection' || !m.cid) return;
+    closeModal();
+    resolveObjection(m.sid, m.cid);
+  },
+  'quick': el => { quick(el.dataset.kind); },
+  'chat-send': () => { const inp = $('#chatInput'); const v = inp ? inp.value : ''; if (inp) inp.value = ''; sendChat(v); },
+  'debate-end': () => {
+    if (!G) return;
+    if (G.debate.botLines >= G.debate.maxLines) { toCourt(); window.scrollTo(0, 0); return; }
+    openModal({
+      type: 'confirm', title: '최후의 재판으로 넘어갈까?',
+      body: '아직 공방전이 끝나지 않았다. 지금 넘어가면 남은 추궁 기회를 잃는다. 그래도 최후의 재판으로 향할까?',
+      confirmAct: 'debate-end-confirm', confirmLabel: '재판으로', cancelLabel: '계속 공방전'
+    });
+  },
+  'debate-end-confirm': () => { closeModal(); toCourt(); window.scrollTo(0, 0); },
+  'pick-ev': el => { pickEvidence(el.dataset.cid); },
+  'court-start': () => { startCourtTimer(); },
+  'vote': el => { castVote(el.dataset.sid); },
+  'go-end': () => { finishGame(); window.scrollTo(0, 0); },
+  'replay-same': () => { replaySame(); window.scrollTo(0, 0); }
+};
+
+function action(act, el) {
+  if (UI.lock) return;
+  const h = ACTIONS[act];
+  if (!h) { console.warn('[CSZ] unknown act:', act); return; }
+  UI.lock = true;
+  setTimeout(() => { UI.lock = false; }, 70);
+  try { h(el); } catch (e) { console.error('[CSZ] action error:', act, e); }
+}
+
+/* =========================================================
+   EVENT BINDING & INIT
+   ========================================================= */
+function onClick(e) {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const toolEl = t.closest('[data-tool]');
+  if (toolEl) {
+    handleTool(toolEl.dataset.tool);
+    return;
+  }
+  const actEl = t.closest('[data-act]');
+  if (!actEl) return;
+  if (actEl.disabled) return;
+  if (actEl.id === 'titleLogo') { tapEgg('logo'); return; }
+  action(actEl.dataset.act, actEl);
+}
+function onKeyDown(e) {
+  if (e.key === 'Enter') {
+    const t = e.target;
+    if (t && t.id === 'chatInput') {
+      e.preventDefault();
+      const v = t.value; t.value = '';
+      sendChat(v);
+    }
+  } else if (e.key === 'Escape') {
+    if (UI.modal) closeModal();
+    else dismissFx();
+  }
+}
+function init() {
+  document.addEventListener('click', onClick);
+  document.addEventListener('keydown', onKeyDown);
+  const fx = $('#fx'); if (fx) fx.addEventListener('click', dismissFx);
+  const md = $('#modal'); if (md) md.addEventListener('click', e => { if (e.target === md) closeModal(); });
+  // keep HUD court time label fresh is handled in courtTick
+  render();
+  // re-check speechSynthesis voices (some browsers load async)
+  if (TTS.ok) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
+  window.addEventListener('pageshow', () => { /* no-op: keep state */ });
+}
+init();
+
+</script>
+</body>
+</html>
