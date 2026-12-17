@@ -428,6 +428,82 @@
   @media (orientation:portrait){ .portraitOnly{display:inline;} }
   #err{position:absolute; left:8px; right:8px; bottom:8px; z-index:99; display:none; padding:10px; border-radius:10px;
     background:rgba(120,0,20,.92); color:#fff; font-family:var(--mono); font-size:10px; white-space:pre-wrap; max-height:40%; overflow:auto;}
+
+  /* ── title : combo trial entry ───────────────── */
+  .titleBtns{display:flex; flex-direction:column; align-items:center; gap:9px;}
+  .btn.trial{
+    color:#2a1a00; font-size:13.5px; padding:12px 24px;
+    background:linear-gradient(180deg,#fff8dd 0%,#ffe08a 34%,#ffb52e 100%);
+    box-shadow:0 4px 0 #8a5400, 0 14px 30px -12px rgba(255,181,46,.85), inset 0 1px 0 #fff;
+  }
+  .trialRec{font-family:var(--mono); font-size:9.5px; letter-spacing:.14em; color:#ffd166; text-align:center; margin-top:-4px;}
+  .trialRec b{color:#fff3c4;}
+  .chip .clr{color:#5bf58c; font-weight:900;}
+  /* fighter-card trial badge */
+  .trialBadge{position:absolute; right:5px; top:5px; z-index:3; font-family:var(--mono); font-size:8px; letter-spacing:.04em;
+    color:#ffe9a8; background:rgba(6,10,20,.82); border:1px solid rgba(255,209,102,.5); border-radius:5px; padding:1px 4px;}
+  .optLabel{display:none; font-family:var(--mono); font-size:8.5px; letter-spacing:.2em; color:#8fa6c9; text-align:center; margin-top:2px;}
+  .optLabel.show{display:block;}
+
+  /* ── win streak roguelite : buff draft ─────────── */
+  #scrBuff{align-items:center; justify-content:center; padding:14px 12px;
+    background:radial-gradient(90% 70% at 50% 34%, rgba(34,22,60,.62) 0%, rgba(4,6,12,.90) 62%, rgba(3,5,10,.96) 100%),
+      url(assets/sanabi-bg.png) center 42%/cover no-repeat;}
+  .buffWrap{width:min(880px,100%); display:flex; flex-direction:column; gap:8px;}
+  .buffHead{text-align:center; font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:#cfe0f7;}
+  .buffHead b{color:#ffd166;}
+  .bhSep{opacity:.38; margin:0 7px;}
+  .buffTitle{text-align:center; font-weight:900; font-style:italic; font-size:clamp(20px,5.6vw,30px); letter-spacing:.03em;
+    line-height:1; color:#fff; text-shadow:0 0 24px rgba(255,181,46,.7), 0 3px 0 rgba(0,0,0,.55);}
+  .buffTitle span{display:block; font-family:var(--mono); font-style:normal; font-size:9px; letter-spacing:.4em; color:#ffd166; margin-bottom:5px; opacity:.9;}
+  .buffSub{text-align:center; font-size:10px; color:#9fb0cc; letter-spacing:.01em; line-height:1.5;}
+  .buffSub b{color:#ffd166;}
+  .buffCards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:2px;}
+  .buffCard{
+    position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; cursor:pointer;
+    padding:13px 7px 9px; border-radius:16px; color:inherit; overflow:hidden;
+    border:1px solid rgba(150,185,255,.22); background:linear-gradient(175deg, rgba(26,34,58,.96), rgba(6,10,20,.99));
+    box-shadow:inset 0 0 34px -18px var(--bt), 0 14px 34px -20px #000;
+    transition:transform .14s ease, border-color .2s ease, box-shadow .2s ease;
+    animation:buffIn .34s cubic-bezier(.2,.9,.2,1) both;
+  }
+  .buffCard:nth-child(2){animation-delay:.06s}
+  .buffCard:nth-child(3){animation-delay:.12s}
+  .buffCard::before{content:""; position:absolute; left:0; right:0; top:0; height:2px; background:var(--bt); opacity:.85;}
+  .buffCard:active{transform:translateY(2px) scale(.985);}
+  .buffCard:hover{border-color:var(--bt);}
+  .buffCard.rare{border-color:rgba(255,90,90,.55); box-shadow:inset 0 0 36px -14px var(--bt), 0 0 34px -14px rgba(255,60,60,.7);}
+  .bc-icon{font-size:clamp(25px,6.6vw,36px); line-height:1.05; filter:drop-shadow(0 0 12px var(--bt)); margin-top:2px;}
+  .bc-en{font-family:var(--mono); font-size:7px; letter-spacing:.14em; color:var(--bt); opacity:.92;}
+  .bc-name{font-weight:900; font-size:clamp(12px,3.3vw,15px); color:#fff; letter-spacing:.01em; line-height:1.15;}
+  .bc-desc{font-size:9px; color:#a9bcd8; line-height:1.5; margin-top:1px;}
+  .bc-desc b{color:#fff;}
+  .bc-lv{width:100%; margin-top:4px; padding-top:4px; border-top:1px solid rgba(150,185,255,.14);
+    font-family:var(--mono); font-size:8px; letter-spacing:.1em; color:#8fa6c9;}
+  .bc-lv b{color:#ffd166;}
+  .bc-now{font-family:var(--mono); font-size:8px; color:var(--bt); letter-spacing:.02em;}
+  .bc-key{position:absolute; top:5px; left:6px; font-family:var(--mono); font-size:7.5px; color:#7f93b0;
+    border:1px solid rgba(150,185,255,.25); border-radius:4px; padding:0 3px;}
+  @keyframes buffIn{from{opacity:0; transform:translateY(16px) scale(.95)} to{opacity:1; transform:none}}
+
+  /* ── combo trial clear ─────────────────────────── */
+  #scrTrialClear{align-items:center; justify-content:center; padding:16px;
+    background:radial-gradient(75% 60% at 50% 42%, rgba(70,48,4,.55) 0%, rgba(4,6,12,.90) 68%, rgba(3,5,10,.96) 100%);}
+  .tcPanel{width:min(370px,94%); display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 16px;
+    border-radius:22px; border:1px solid rgba(255,209,102,.5);
+    background:linear-gradient(180deg, rgba(34,27,10,.96), rgba(8,10,18,.99));
+    box-shadow:0 0 70px -24px rgba(255,181,46,.9), inset 0 1px 0 rgba(255,255,255,.1);}
+  .tcBadge{font-family:var(--mono); font-size:8.5px; letter-spacing:.34em; color:#ffd166;}
+  .tcTitle{font-weight:900; font-style:italic; font-size:clamp(26px,8vw,38px); line-height:1; color:#fff;
+    text-shadow:0 0 26px rgba(255,181,46,.95), 0 4px 0 rgba(0,0,0,.5);}
+  .tcSub{font-size:11.5px; color:#d8e4f6; text-align:center; line-height:1.6;}
+  .tcStars{font-size:17px; letter-spacing:.28em; color:#ffd166; text-shadow:0 0 14px rgba(255,181,46,.9);}
+  .tcRow{display:flex; gap:7px; flex-wrap:wrap; justify-content:center; margin-top:4px;}
+  .tcRow .btn{padding:11px 18px; font-size:12.5px;}
+  @media (max-width:420px){
+    .buffCards{gap:6px;}
+    .bc-desc{font-size:8.5px;}
+  }
 </style>
 </head>
 <body>
@@ -450,9 +526,13 @@
         <div class="logoko">네온 피스트</div>
       </div>
       <div class="titleBottom">
-        <button class="btn primary" id="btnStart">▶ TAP TO START</button>
+        <div class="titleBtns">
+          <button class="btn primary" id="btnStart">▶ TAP TO START</button>
+          <button class="btn trial" id="btnTrial">🎯 콤보 챌린지 · 트라이얼</button>
+        </div>
         <div class="recLine" id="recLine">WIN STREAK 0 · 최고 0연승 · 최대 콤보 0</div>
-        <div class="hint"><b>4 파이터</b> · 콤보 · 필살 3종 · 초필(MAX 1/2/3) · 슈퍼 캔슬 · 중단/하단 가드 · 잡기<br>달리기 · 백스텝 · 스턴 · 스테이지 3종 · iPhone/PC 지원<span class="portraitOnly"> · 가로로 돌리면 더 넓게</span></div>
+        <div class="trialRec" id="trialRec">🎯 COMBO TRIAL 0/12 클리어</div>
+        <div class="hint"><b>4 파이터</b> · 콤보 · 필살 3종 · 초필(MAX 1/2/3) · 슈퍼 캔슬 · 중단/하단 가드 · 잡기<br>달리기 · 백스텝 · 스턴 · 콤보 트라이얼 12미션 · 연승 로그라이트 버프 · 스테이지 3종<span class="portraitOnly"> · 가로로 돌리면 더 넓게</span></div>
       </div>
     </div>
 
@@ -475,6 +555,10 @@
           <div class="lbl">모드</div>
           <div class="chips" id="modeChips"></div>
         </div>
+        <div class="selRow" id="trialRow" style="display:none">
+          <div class="lbl">트라이얼</div>
+          <div class="chips" id="trialChips"></div>
+        </div>
         <div class="selRow">
           <div class="lbl">스테이지</div>
           <div class="chips" id="stageChips"></div>
@@ -492,6 +576,8 @@
         <button class="btn" id="btnResume">계속하기</button>
         <button class="btn ghost" id="btnRestart">라운드 다시 시작</button>
         <button class="btn ghost" id="btnToSelect">캐릭터 선택으로</button>
+        <div class="optLabel" id="trainLab"></div>
+        <div class="opts" id="trainOpts"></div>
         <div class="opts">
           <button class="chip" id="btnMute2">🔊 사운드</button>
           <button class="chip" id="btnVoice2">🗣️ 아나운서</button>
@@ -524,6 +610,29 @@
         <div class="msub" id="mvSub"></div>
         <div class="mtable" id="mvTable"></div>
         <button class="btn ghost" id="btnMovesClose" style="width:100%;margin-top:12px;">닫기</button>
+      </div>
+    </div>
+
+    <div class="screen hidden" id="scrBuff">
+      <div class="buffWrap">
+        <div class="buffHead" id="buffHead"></div>
+        <div class="buffTitle"><span>WIN STREAK ROGUELITE</span>SELECT BUFF</div>
+        <div class="buffSub" id="buffSub"></div>
+        <div class="buffCards" id="buffCards"></div>
+      </div>
+    </div>
+
+    <div class="screen hidden" id="scrTrialClear">
+      <div class="tcPanel">
+        <div class="tcBadge">COMBO TRIAL</div>
+        <div class="tcTitle">TRIAL CLEAR!</div>
+        <div class="tcSub" id="tcSub"></div>
+        <div class="tcStars" id="tcStars">☆☆☆</div>
+        <div class="tcRow">
+          <button class="btn primary" id="btnNextTrial">다음 트라이얼 ▶</button>
+          <button class="btn ghost" id="btnRetryTrial">다시 도전</button>
+          <button class="btn ghost" id="btnTrialSelect">캐릭터 선택</button>
+        </div>
       </div>
     </div>
 
@@ -1327,6 +1436,7 @@
     this.running = false; this.tapDir = 0; this.tapT = -9; this.superMax = false;
     this.stun = 0; this.stunT = 0; this.grabT = 0; this.throwDone = false;
     this.jumps = 0; this.maxJumps = def.maxJumps;
+    this.spdMul = 1; this.buffs = null;
     this.afterimages = []; this.dmgTaken = 0; this.hitsTaken = 0; this.maxCombo = 0;
     this.in = {}; this.prev = {};
     var keys = ['left', 'right', 'up', 'down', 'LP', 'HP', 'SP', 'EX'];
@@ -1480,6 +1590,7 @@
         if (this.onGround) GAME.dust(this.x, GROUND, 6);
       }
     }
+    if (NF.Trial && NF.Trial.active) NF.Trial.onMoveStart(this, mv);
     return true;
   };
 
@@ -1601,7 +1712,7 @@
       var fk2 = this.facing > 0 ? 'right' : 'left';
       if (!this.onGround || !this.in[fk2]) { this.running = false; }
       else {
-        this.vx = this.facing * this.def.walk * 1.82;
+        this.vx = this.facing * this.def.walk * 1.82 * (this.spdMul || 1);
         this.setState('run');
         if (Math.random() < .4) GAME.dust(this.x, GROUND, 1);
         this.checkActions(opp);
@@ -1637,7 +1748,7 @@
     var ax = (this.in.ax != null && this.in.ax !== 0) ? this.in.ax : (this.in.left ? -1 : this.in.right ? 1 : 0);
     if (this.in.up && !this.in.down) {
       this.vy = -this.def.jumpV;
-      this.vx = ax * this.def.walk * 1.05;
+      this.vx = ax * this.def.walk * 1.05 * (this.spdMul || 1);
       this.onGround = false; this.air = true; this.jumps = 1;
       this.crouch = false;
       Audio.sfx('jump');
@@ -1659,7 +1770,7 @@
 
     if (holdingBack) {
       var backMag = Math.max(.45, Math.min(1, Math.abs(ax) || 1));
-      this.vx = -this.facing * this.def.back * .88 * backMag;
+      this.vx = -this.facing * this.def.back * .88 * backMag * (this.spdMul || 1);
       this.setState('walkBack');
       this.physics(dt);
       this.checkActions(opp);
@@ -1668,7 +1779,7 @@
     if (this.in.left || this.in.right) {
       var dir = this.in.right ? 1 : -1;
       var fwdMag = Math.max(.45, Math.min(1, Math.abs(ax) || 1));
-      this.vx = dir * this.def.walk * (dir === this.facing ? 1 : .84) * fwdMag;
+      this.vx = dir * this.def.walk * (dir === this.facing ? 1 : .84) * fwdMag * (this.spdMul || 1);
       this.setState('walk');
       this.physics(dt);
       this.checkActions(opp);
@@ -1692,14 +1803,14 @@
         this.tapDir = 0; this.tapT = -9;
         if (d === this.facing) {
           /* forward double tap → dash burst, then run while held */
-          this.dashT = .17; this.dashSpeed = this.def.walk * 3.1; this.dashDir = this.facing;
+          this.dashT = .17; this.dashSpeed = this.def.walk * 3.1 * (this.spdMul || 1); this.dashDir = this.facing;
           this.setState('dash');
           GAME.dust(this.x, GROUND, 10);
           GAME.ring(this.x, GROUND - 16, this.def.accent, 56, .24);
           Audio.sfx('whiff', { pitch: 1.5 });
         } else {
           /* back double tap → backstep: short hop with brief invulnerability */
-          this.dashT = .2; this.dashSpeed = this.def.back * 2.5; this.dashDir = -this.facing;
+          this.dashT = .2; this.dashSpeed = this.def.back * 2.5 * (this.spdMul || 1); this.dashDir = -this.facing;
           this.invuln = Math.max(this.invuln, .18);
           this.vy = -250; this.onGround = false; this.air = true;
           this.setState('backstep');
@@ -1857,12 +1968,21 @@
     if (!isBlock) {
       var scale = GAME.comboScale(from);
       var boost = (from && from.superMax) ? 1.35 : 1;
-      var dmg = Math.round(ph.dmg * scale * boost * (100 / (100 + (this.def.stats.def - 3) * 5)));
+      var atkMul = NF.Buffs ? NF.Buffs.mul(from, 'dmg') : 1;
+      var dmg = Math.round(ph.dmg * scale * boost * atkMul * (100 / (100 + (this.def.stats.def - 3) * 5)));
+      var critC = NF.Buffs ? NF.Buffs.mul(from, 'crit') : 0;
+      var isCrit = false;
+      if (critC > 0 && this.hp > 0 && Math.random() < critC) { dmg = Math.round(dmg * 1.6); isCrit = true; }
       this.hp = Math.max(0, this.hp - dmg);
       this.dmgTaken += dmg;
       this.hitsTaken++;
       this.running = false; this.dashT = 0;
-      this.stun = Math.min(140, this.stun + dmg * .62 + 3);
+      var stunMul = NF.Buffs ? NF.Buffs.mul(from, 'stun') : 1;
+      this.stun = Math.min(140, this.stun + (dmg * .62 + 3) * stunMul);
+      if (isCrit) {
+        GAME.text('CRITICAL!', this.x, this.y - 244, '#ff5a5a', 21, 'super');
+        GAME.shakeIt(14);
+      }
       if (this.stun >= 100 && this.stunT <= 0 && this.hp > 0) {
         this.stun = 0; this.stunT = 1.4;
         GAME.text('STUNNED!', this.x, this.y - 226, '#ffe066', 20, 'pop');
@@ -1895,7 +2015,7 @@
       var chip = (mv && (mv.superMove || mv.id === 'SP1' || mv.id === 'SP2' || mv.id === 'AIRSP'))
         ? Math.max(1, Math.round(ph.chip || 2))
         : 0;
-      if (chip > 0) this.hp = Math.max(1, this.hp - chip);
+      if (chip > 0 && !(NF.Buffs && NF.Buffs.has(this, 'guard'))) this.hp = Math.max(1, this.hp - chip);
       this.blockstunT = Math.max(this.blockstunT, ph.bs || .12);
       var bdir = sign(this.x - from.x) || 1;
       this.vx = bdir * (ph.kb || 40) * .55;
@@ -1975,6 +2095,7 @@
       this.p1.wins = 0; this.p2.wins = 0;
       this.round = 1;
       this.stats = { maxCombo: 0, dmg: 0, hits: 0 };
+      if (NF.Buffs) NF.Buffs.applyMatch(this);
       this.scene = 'fight';
       this.startRound();
     },
@@ -2013,8 +2134,12 @@
       this.projectiles.length = 0;
       this.hitstop = 0; this.timeScale = 1; this.slowT = 0;
       this.p1.ai = null;
-      this.p2.ai = NF.makeAI(this.p2, this.p1, this.mode === 'training' ? 1 : this.diff, this.mode === 'training');
-      this.p2.isDummy = (this.mode === 'training');
+      var isLab = (this.mode === 'training' || this.mode === 'trial');
+      if (isLab && NF.makeDummyAI) this.p2.ai = NF.makeDummyAI(this.p2, this.p1);
+      else this.p2.ai = NF.makeAI(this.p2, this.p1, isLab ? 1 : this.diff, isLab);
+      this.p2.isDummy = isLab;
+      if (this.mode === 'trial') { p1.x = 470; p2.x = 648; }
+      if (NF.Buffs) NF.Buffs.applyRound(this);
       p1.hpGhost = p1.maxHp; p2.hpGhost = p2.maxHp;
       Voice.say('round', this.round);
       Audio.sfx('bell');
@@ -2062,6 +2187,8 @@
         if (att.combo > 1) att.combo = 0;
         return;
       }
+      /* combo trial : this attack connected for the player */
+      if (NF.Trial && NF.Trial.active && att === this.p1) NF.Trial.onLandHit(att, def, ph, mv);
       /* armor: titan can eat one hit during lariat */
       if (def.armorT > 0 && !def.armorUsed && !ph.kd) {
         def.armorUsed = true;
@@ -2131,6 +2258,7 @@
 
     onKO: function (def, att) {
       if (this.phase !== 'fight') return;
+      if (this.mode === 'trial') { this.reviveDummy(def, att); return; }
       this.phase = 'ko'; this.phaseT = 0;
       this.winnerSide = att.side;
       this.slowT = 1.15; this.slowTo = .25;
@@ -2148,6 +2276,20 @@
       def.state = 'ko'; def.st = 0; def.move = null;
       def.vy = -300; def.vx = (sign(def.x - att.x) || 1) * 200; def.onGround = false;
       att.combo = 0;
+    },
+
+    /* training/trial: the dummy never dies — it gets back up */
+    reviveDummy: function (def, att) {
+      def.hp = def.maxHp; def.hpGhost = def.maxHp;
+      def.state = 'idle'; def.st = 0;
+      def.hitstunT = 0; def.blockstunT = 0; def.stun = 0; def.stunT = 0;
+      def.bodyRot = 0; def.vy = 0; def.vx = 0; def.y = GROUND; def.onGround = true; def.air = false;
+      def.move = null; def.flash = .9; def.hitFlashT = .18; def.invuln = .55;
+      if (att) att.combo = 0;
+      this.text('DUMMY RESET', def.x, def.y - 224, '#ffd166', 17, 'pop');
+      this.ring(def.x, def.y - 100, '#ffd166', 150, .45);
+      this.shock(def.x, GROUND, '#ffd166', 200, .4);
+      Audio.sfx('bell', { pitch: 1.25 });
     },
 
     /* ══════════ command throw ══════════ */
@@ -2410,11 +2552,11 @@
         this.faceEachOther(p1, p2);
         this.updateProjectiles(step);
         this.timer -= dt;
-        if (this.mode === 'training') {
+        if (this.mode === 'training' || this.mode === 'trial') {
           p1.hp = Math.min(p1.maxHp, p1.hp + 55 * dt);
           p2.hp = Math.min(p2.maxHp, p2.hp + 55 * dt);
           p1.addMeter(8 * dt); p2.addMeter(8 * dt);
-          if (this.timer < 20) this.timer = 99;
+          this.timer = this.maxTimer;
         }
         if (this.timer <= 0) { this.timer = 0; this.timeover(); }
         this.endPhaseCheck(dt);
@@ -4841,6 +4983,8 @@
     drawMeter(g, G.p2, 1, G.p2.def.accent, s, vw);
     comboHud(g, G.p1, 0, vw);
     comboHud(g, G.p2, 1, vw);
+    if (G.mode === 'trial' && NF.drawTrialHud) NF.drawTrialHud(g, G, vw);
+    if (NF.drawBuffIcons) NF.drawBuffIcons(g, G, vw);
   }
   function comboHud(g, f, side, vw) {
     if (f.combo < 2) return;
@@ -5457,6 +5601,637 @@
   };
 })();
 /* ══════════════════════════════════════════════════════════════════
+   NEON FIST — WIN STREAK ROGUELITE : neon buff cards
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var NF = window.NF, GAME = NF.GAME;
+  var clamp = NF.clamp, rgba = NF.rgba, roundRect = NF.roundRect;
+  var FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  var MONO = '"JetBrains Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace';
+
+  /* ── card pool ─────────────────────────────────── */
+  var CARDS = [
+    {
+      id: 'dmg', icon: '⚡', ko: '오버드라이브', en: 'OVERDRIVE', tint: '#ffd166', max: 3,
+      desc: '모든 공격 데미지가 단계마다 <b>+18%</b>',
+      line: function (l) { return '공격력 +' + Math.round((Math.pow(1.18, l) - 1) * 100) + '%'; }
+    },
+    {
+      id: 'meter', icon: '🔥', ko: '미터 차지', en: 'METER CHARGE', tint: '#ff8a3d', max: 2,
+      desc: '라운드 시작 시 <b>파워 스톡 +1</b>',
+      line: function (l) { return '시작 EX +' + l + '스톡'; }
+    },
+    {
+      id: 'guard', icon: '🛡️', ko: '아이언 가드', en: 'IRON GUARD', tint: '#5ce1ff', max: 2,
+      desc: '가드 칩 데미지 <b>무효</b> · 상대 스턴 <b>+35%</b>',
+      line: function (l) { return '칩 0 · 스턴 +' + (35 * l) + '%'; }
+    },
+    {
+      id: 'speed', icon: '💨', ko: '고스트 스텝', en: 'GHOST STEP', tint: '#5bf58c', max: 3,
+      desc: '이동 · 대시 · 달리기 속도 <b>+15%</b>',
+      line: function (l) { return '속도 +' + (15 * l) + '%'; }
+    },
+    {
+      id: 'vamp', icon: '🩸', ko: '뱀파이어', en: 'VAMPIRE', tint: '#ff2f6e', max: 3,
+      desc: '최대 체력 <b>+8%</b> — 연승이 길어질수록 단단해진다',
+      line: function (l) { return '최대 체력 +' + (8 * l) + '%'; }
+    },
+    {
+      id: 'stun', icon: '❄️', ko: '프로스트 피스트', en: 'FROST FIST', tint: '#9ab8ff', max: 2,
+      desc: '타격 시 상대 스턴 게이지 <b>+30%</b>',
+      line: function (l) { return '스턴 압박 +' + (30 * l) + '%'; }
+    },
+    {
+      id: 'crit', icon: '💥', ko: '크리티컬 에지', en: 'CRITICAL EDGE', tint: '#ff5a5a', max: 2, rare: true,
+      desc: '타격 시 <b>12%</b> 확률로 <b>1.6배</b> 크리티컬',
+      line: function (l) { return '크리티컬 ' + (12 * l) + '%'; }
+    }
+  ];
+
+  var Buffs = {
+    CARDS: CARDS,
+
+    card: function (id) {
+      for (var i = 0; i < CARDS.length; i++) if (CARDS[i].id === id) return CARDS[i];
+      return null;
+    },
+    lvl: function (f, id) { return (f && f.buffs && f.buffs[id]) || 0; },
+    has: function (f, id) { return !!(f && f.buffs && f.buffs[id]); },
+    /* effect accessor used by the fight code */
+    mul: function (f, k) {
+      if (!f || !f.buffs) return 1;
+      var b = f.buffs;
+      if (k === 'dmg') return 1 + .18 * (b.dmg || 0);
+      if (k === 'stun') return 1 + .35 * (b.guard || 0) + .30 * (b.stun || 0);
+      if (k === 'speed') return 1 + .15 * (b.speed || 0);
+      if (k === 'crit') return .12 * (b.crit || 0);
+      return 1;
+    },
+
+    /* ── run state ─────────────────────────────── */
+    run: function () { return GAME.run || null; },
+
+    startRun: function () {
+      GAME.run = { active: true, buffs: {}, streak: 0, nextOpp: null, nextStage: null };
+      return GAME.run;
+    },
+    clearRun: function () {
+      if (!GAME.run) this.startRun();
+      GAME.run.buffs = {};
+      GAME.run.streak = 0;
+    },
+
+    /* roll 3 cards for the draft */
+    draft: function (run, n) {
+      var pool = CARDS.filter(function (c) {
+        if ((run.buffs[c.id] || 0) >= c.max) return false;
+        if (c.rare && (run.streak || 0) < 1) return false;
+        return true;
+      });
+      var out = [];
+      n = n || 3;
+      while (out.length < n && pool.length) {
+        var i = Math.floor(Math.random() * pool.length);
+        out.push(pool.splice(i, 1)[0]);
+      }
+      return out;
+    },
+
+    pickOpponent: function () {
+      var cur = GAME.p1 ? GAME.p1.charId : null;
+      var pool = (NF.CHAR_ORDER || []).filter(function (id) { return id !== cur; });
+      if (!pool.length) pool = (NF.CHAR_ORDER || []).slice();
+      return pool[Math.floor(Math.random() * pool.length)];
+    },
+    pickStage: function () {
+      var stages = NF.STAGES || [];
+      if (!stages.length) return null;
+      return stages[Math.floor(Math.random() * stages.length)].id;
+    },
+
+    /* ── apply to a match ──────────────────────── */
+    applyMatch: function (G) {
+      var p1 = G && G.p1;
+      var run = G && G.run;
+      if (!p1) return;
+      p1.buffs = (run && run.active && G.mode === 'ai') ? run.buffs : null;
+      if (!p1.buffs) { p1.spdMul = 1; return; }
+      var vamp = (p1.buffs.vamp || 0);
+      p1.maxHp = Math.round(p1.def.maxHp * (1 + .08 * vamp));
+      p1.hp = p1.maxHp; p1.hpGhost = p1.maxHp;
+      p1.spdMul = this.mul(p1, 'speed');
+      p1.meter = Math.min(300, Math.max(p1.meter, 100 * Math.min(2, p1.buffs.meter || 0)));
+    },
+    applyRound: function (G) {
+      var p1 = G && G.p1;
+      if (!p1 || !p1.buffs) return;
+      p1.spdMul = this.mul(p1, 'speed');
+      var st = Math.min(2, p1.buffs.meter || 0);
+      if (st > 0) p1.meter = Math.max(p1.meter, 100 * st);
+      p1.maxHp = Math.round(p1.def.maxHp * (1 + .08 * (p1.buffs.vamp || 0)));
+      p1.hp = p1.maxHp; p1.hpGhost = p1.maxHp;
+    },
+
+    /* ── draft screen ──────────────────────────── */
+    openDraft: function () {
+      var run = this.run();
+      if (!run) return;
+      run.nextOpp = run.nextOpp || this.pickOpponent();
+      run.nextStage = run.nextStage || this.pickStage();
+      var cards = this.draft(run, 3);
+      var host = document.getElementById('buffCards');
+      if (!host) return;
+      host.innerHTML = '';
+      var self = this;
+      cards.forEach(function (c, i) {
+        var cur = run.buffs[c.id] || 0;
+        var next = cur + 1;
+        var el = document.createElement('button');
+        el.className = 'buffCard' + (c.rare ? ' rare' : '');
+        el.style.setProperty('--bt', c.tint);
+        el.innerHTML =
+          '<span class="bc-key">' + (i + 1) + '</span>' +
+          '<span class="bc-icon">' + c.icon + '</span>' +
+          '<span class="bc-en">' + c.en + (c.rare ? ' · RARE' : '') + '</span>' +
+          '<span class="bc-name">' + c.ko + '</span>' +
+          '<span class="bc-desc">' + c.desc + '</span>' +
+          '<span class="bc-lv">' + (cur > 0 ? 'LV ' + cur + ' → <b>' + next + '</b>' : '<b>NEW</b>') + '</span>' +
+          '<span class="bc-now">' + c.line(next) + '</span>';
+        el.addEventListener('click', function () {
+          NF.Audio.unlock(); NF.Audio.sfx('ui');
+          self.pick(c.id);
+        });
+        host.appendChild(el);
+      });
+      var head = document.getElementById('buffHead');
+      if (head) {
+        var opp = run.nextOpp ? NF.CHARS[run.nextOpp] : null;
+        var stageName = '';
+        (NF.STAGES || []).forEach(function (s) { if (s.id === run.nextStage) stageName = s.ko; });
+        head.innerHTML = 'WIN STREAK <b>' + (run.streak || 0) + '</b>' +
+          '<span class="bhSep">│</span>NEXT <b>' + (opp ? opp.name : '???') + '</b>' +
+          (stageName ? '<span class="bhSep">·</span>' + stageName : '');
+      }
+      var sub = document.getElementById('buffSub');
+      if (sub) {
+        var owned = this.owned(run);
+        sub.innerHTML = owned.length
+          ? '보유 버프 · ' + owned.join(' <span class="bhSep">/</span> ')
+          : '아직 버프 없음 — 첫 승리의 카드를 골라 진화를 시작한다';
+      }
+      var scr = document.getElementById('scrBuff');
+      if (scr) scr.classList.remove('hidden');
+    },
+
+    owned: function (run) {
+      var out = [];
+      if (!run) return out;
+      for (var i = 0; i < CARDS.length; i++) {
+        var lv = run.buffs[CARDS[i].id] || 0;
+        if (lv > 0) out.push(CARDS[i].icon + ' ' + CARDS[i].ko + (lv > 1 ? ' <b>×' + lv + '</b>' : ''));
+      }
+      return out;
+    },
+
+    pick: function (id) {
+      var run = this.run();
+      var c = this.card(id);
+      if (!run || !c) return;
+      run.buffs[id] = (run.buffs[id] || 0) + 1;
+      run.nextStage = null;
+      if (NF.Buffs.onPicked) NF.Buffs.onPicked(c);
+    }
+  };
+
+  /* ── HUD: owned buff chips under the 1P health bar ── */
+  NF.drawBuffIcons = function (g, G, vw) {
+    var run = G && G.run;
+    if (!run || !run.active || !run.buffs) return;
+    var s = clamp(vw / 960, .58, 1);
+    var ids = [];
+    for (var i = 0; i < CARDS.length; i++) if ((run.buffs[CARDS[i].id] || 0) > 0) ids.push(CARDS[i]);
+    var streak = run.streak || 0;
+    if (!ids.length && !streak) return;
+    var x = 12 + 64 * s + 7;
+    var y = 72, sz = 20;
+    g.save();
+    for (var k = 0; k < ids.length; k++) {
+      var c = ids[k], lv = run.buffs[c.id] || 0;
+      roundRect(g, x, y, sz, sz, 6);
+      g.fillStyle = 'rgba(6,11,22,.86)'; g.fill();
+      g.strokeStyle = rgba(c.tint, .85); g.lineWidth = 1.3; g.stroke();
+      g.font = '700 ' + Math.round(sz * .62) + 'px ' + FONT;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#fff';
+      g.fillText(c.icon, x + sz / 2, y + sz / 2 + .5);
+      for (var p = 0; p < lv; p++) {
+        g.fillStyle = c.tint;
+        g.fillRect(x + 3 + p * 5.5, y + sz - 3.8, 3.4, 2.4);
+      }
+      x += sz + 4;
+    }
+    if (streak > 0) {
+      var txt = '🔥 ' + streak;
+      g.font = '800 11px ' + MONO;
+      var tw = g.measureText(txt).width + 14;
+      roundRect(g, x + 2, y + 2, tw, sz - 4, 8);
+      g.fillStyle = 'rgba(255,90,40,.16)'; g.fill();
+      g.strokeStyle = 'rgba(255,140,70,.8)'; g.lineWidth = 1.2; g.stroke();
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#ffe2c8';
+      g.fillText(txt, x + 2 + tw / 2, y + sz / 2 + 1);
+    }
+    g.restore();
+  };
+
+  NF.Buffs = Buffs;
+})();
+/* ══════════════════════════════════════════════════════════════════
+   NEON FIST — COMBO TRIAL / TRAINING
+   combo missions per fighter, live input-sequence checklist, badges
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var NF = window.NF, GAME = NF.GAME;
+  var clamp = NF.clamp, rand = NF.rand, rgba = NF.rgba, roundRect = NF.roundRect;
+  var FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  var MONO = '"JetBrains Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace';
+  var KEY = 'neonfist.trials.v1';
+
+  var LABELS = {
+    LP: 'LP', HP: 'HP', cLP: '↓LP', cHP: '↓HP', fLP: '→LP',
+    jLP: '공중 LP', jHP: '공중 HP', jDHP: '공중 ↓HP',
+    SP1: '필살', SP2: '↓필살', AIRSP: '공중 필살', SUPER: 'EX 초필', THROW: '잡기'
+  };
+
+  /* three graded missions for every fighter */
+  var TRIALS = [
+    {
+      tier: 0, tag: '입문', ko: '기본 연계', en: 'BASIC CHAIN',
+      steps: ['LP', 'HP', 'SP1'],
+      tip: 'LP → HP → 필살. 약에서 강으로, 강에서 필살로 캔슬!'
+    },
+    {
+      tier: 1, tag: '응용', ko: '공중 강습', en: 'AIR RAID',
+      steps: ['jHP', 'LP', 'cHP'],
+      tip: '점프 강타 → 착지 약 → 하단 쓸기. 위와 아래를 섞어라!'
+    },
+    {
+      tier: 2, tag: '마스터', ko: '슈퍼 캔슬', en: 'SUPER CANCEL',
+      steps: ['SP1', 'SUPER'],
+      tip: '필살이 적중한 순간 EX! 스톡 1을 태워 초필로 캔슬한다.'
+    }
+  ];
+
+  function loadBadges() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+      return o;
+    } catch (e) { return {}; }
+  }
+  function saveBadges(o) {
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { }
+  }
+
+  var T = {
+    active: false,
+    charId: 'jin',
+    tier: 0,
+    steps: [],
+    idx: 0,
+    time: 0,
+    sinceStep: 0,
+    pending: 0,
+    failT: 0,
+    nudgeTxt: '',
+    nudgeT: 0,
+    lastNudge: -9,
+    cleared: false,
+    dummyMode: 'stand',   /* stand | guard | random */
+    autoMeter: true,
+    TRIALS: TRIALS,
+    LABELS: LABELS,
+
+    badges: function () { return loadBadges(); },
+
+    charCleared: function (charId) {
+      var b = loadBadges()[charId];
+      if (!b) return 0;
+      var n = 0;
+      for (var i = 0; i < 3; i++) if (b[i]) n++;
+      return n;
+    },
+    totalCleared: function () {
+      var b = loadBadges(), n = 0;
+      for (var id in b) {
+        if (!b.hasOwnProperty(id)) continue;
+        for (var i = 0; i < 3; i++) if (b[id][i]) n++;
+      }
+      return n;
+    },
+    isCleared: function (charId, tier) {
+      var b = loadBadges()[charId];
+      return !!(b && b[tier]);
+    },
+
+    setDummy: function (mode) {
+      this.dummyMode = mode;
+    },
+
+    /* ── start / stop ─────────────────────────── */
+    start: function (charId, tier) {
+      tier = clamp(tier | 0, 0, TRIALS.length - 1);
+      this.charId = charId;
+      this.tier = tier;
+      var def = TRIALS[tier];
+      this.steps = def.steps.map(function (id, i) {
+        return {
+          id: id, label: LABELS[id] || id, done: false, hit: false, t: -9,
+          needCancel: !!(def.requireCancel && id === 'SUPER' && i === def.steps.length - 1)
+        };
+      });
+      this.idx = 0; this.time = 0; this.sinceStep = 0; this.pending = 0;
+      this.failT = 0; this.nudgeTxt = ''; this.nudgeT = 0; this.lastNudge = -9;
+      this.cleared = false;
+      var pool = (NF.CHAR_ORDER || ['jin']).filter(function (id) { return id !== charId; });
+      var opp = pool[Math.floor(Math.random() * pool.length)] || 'reina';
+      GAME.init(GAME.stage || 'rooftop');
+      GAME.diff = 1;
+      GAME.newMatch(charId, opp, { mode: 'trial', diff: 1 });
+      this.active = true;
+      GAME.say('COMBO TRIAL', def.tag + ' · ' + def.ko, 2.0);
+      NF.Audio.sfx('bell', { pitch: 1.1 });
+    },
+
+    stop: function () {
+      this.active = false;
+      this.clearPanel = false;
+    },
+
+    reset: function () {
+      for (var i = 0; i < this.steps.length; i++) { this.steps[i].done = false; this.steps[i].hit = false; }
+      this.idx = 0; this.pending = 0; this.failT = 0; this.sinceStep = 0;
+    },
+
+    /* ── hooks from the fight code ────────────── */
+    onMoveStart: function (f, mv) {
+      if (!this.active || this.cleared || !mv || !GAME.p1 || f !== GAME.p1) return;
+      var want = this.steps[this.idx];
+      if (!want) return;
+      if (mv.id !== want.id) {
+        this.nudge('다음은 ' + want.label + ' — ' + (TRIALS[this.tier].tip));
+        return;
+      }
+      if (want.needCancel && !f.superCanceled) {
+        this.nudge('필살이 맞은 순간 EX! (슈퍼 캔슬)');
+        this.reset();
+        return;
+      }
+      want.done = true;
+      want.t = this.time;
+      this.sinceStep = 0;
+      this.idx++;
+      NF.Audio.sfx('ui', { pitch: 1.32 });
+      GAME.ring(GAME.p1.x, GAME.p1.y - 120, '#ffd166', 56, .22);
+      if (this.idx >= this.steps.length) this.pending = (want.id === 'SUPER' ? 3.0 : 1.7);
+    },
+
+    onLandHit: function (att, def, ph, mv) {
+      if (!this.active || this.cleared) return;
+      if (!GAME.p1 || att !== GAME.p1) return;
+      var id = (mv && mv.id) || (att.move && att.move.id) || null;
+      if (!id) {
+        /* projectile whose move already ended (wave / quake / plasma) */
+        for (var k = this.idx - 1; k >= 0; k--) {
+          var s2 = this.steps[k];
+          if (s2.hit || !s2.done) continue;
+          if (this.time - s2.t > 2.8) continue;
+          s2.hit = true; return;
+        }
+        return;
+      }
+      for (var i = this.steps.length - 1; i >= 0; i--) {
+        var st = this.steps[i];
+        if (st.hit || st.id !== id) continue;
+        if (this.time - st.t > 3.0) continue;
+        st.hit = true;
+        break;
+      }
+    },
+
+    nudge: function (txt) {
+      if (this.time - this.lastNudge < 1.1) return;
+      this.lastNudge = this.time;
+      this.nudgeTxt = txt;
+      this.nudgeT = 2.4;
+      NF.Audio.sfx('guard', { pitch: .55 });
+    },
+
+    /* ── per-frame ────────────────────────────── */
+    tick: function (dt) {
+      if (!this.active) return;
+      this.time += dt;
+      this.sinceStep += dt;
+      if (this.nudgeT > 0) this.nudgeT -= dt;
+      if (this.pending > 0) {
+        this.pending -= dt;
+        if (this.pending <= 0) this.resolve();
+      }
+      if (this.failT > 0) {
+        this.failT -= dt;
+        if (this.failT <= 0) this.reset();
+      }
+      /* auto power gauge for retries */
+      if (this.autoMeter && !this.cleared && GAME.p1 && GAME.phase === 'fight' && !GAME.paused) {
+        GAME.p1.addMeter(11 * dt);
+      }
+    },
+
+    resolve: function () {
+      if (this.cleared) return;
+      var hits = 0;
+      for (var i = 0; i < this.steps.length; i++) if (this.steps[i].hit) hits++;
+      if (hits === this.steps.length) this.clear();
+      else this.fail(hits);
+    },
+
+    fail: function (hits) {
+      var need = this.steps.length;
+      GAME.text('MISS ' + hits + '/' + need + ' — 다시!', GAME.p1.x, GAME.p1.y - 232, '#ff8aa0', 17, 'pop');
+      NF.Audio.sfx('guard', { pitch: .5 });
+      this.failT = 1.2;
+      this.nudgeTxt = '콤보가 끊겼다 — 처음부터 다시';
+      this.nudgeT = 2.2;
+    },
+
+    clear: function () {
+      this.cleared = true;
+      this.pending = 0;
+      var b = loadBadges();
+      var arr = b[this.charId] || [0, 0, 0];
+      var first = !arr[this.tier];
+      arr[this.tier] = 1;
+      b[this.charId] = arr;
+      saveBadges(b);
+      var combo = (GAME.p1 && GAME.p1.maxCombo) || 0;
+      var perfect = combo >= this.steps.length;
+      GAME.say('TRIAL CLEAR!', TRIALS[this.tier].tag + ' · ' + TRIALS[this.tier].ko + (perfect ? ' · PERFECT!' : ''), 2.6);
+      GAME.flash = .85; GAME.flashColor = '#ffd166';
+      GAME.speedline(.85, '#ffd166');
+      GAME.shakeIt(14);
+      GAME.ring(GAME.p1.x, GAME.p1.y - 110, '#ffd166', 240, .6);
+      GAME.shock(GAME.p1.x, NF.GROUND, '#ffd166', 300, .6);
+      GAME.text('COMBO ' + Math.max(combo, this.steps.length) + ' HIT!', GAME.p1.x, GAME.p1.y - 250, '#fff3d0', 22, 'super');
+      NF.Audio.sfx('win');
+      if (NF.Trial.onClear) NF.Trial.onClear(first, perfect, combo);
+    }
+  };
+
+  /* ── training / trial dummy controller ───────── */
+  NF.makeDummyAI = function (me, opp) {
+    return {
+      me: me, opp: opp, mode: 'stand', t: 0,
+      update: function (dt) {
+        for (var k in me.in) if (me.in.hasOwnProperty(k)) me.in[k] = false;
+        if (!me || me.hp <= 0) return;
+        if (GAME.phase !== 'fight' || GAME.paused) return;
+        var m = T.dummyMode || 'stand';
+        var dir = opp.x >= me.x ? 1 : -1;
+        var dist = Math.abs(opp.x - me.x);
+        if (m === 'guard') {
+          if (opp.state === 'attack' && dist < 240) {
+            me.in.left = dir > 0; me.in.right = dir < 0; me.in.down = true;
+          }
+          return;
+        }
+        if (m === 'random') {
+          this.t -= dt;
+          if (this.t <= 0) {
+            this.t = rand(.35, 1.1);
+            this.mode = NF.pick(['stand', 'guard', 'guard', 'jump', 'walk']);
+          }
+          if (this.mode === 'guard') {
+            me.in.left = dir > 0; me.in.right = dir < 0; me.in.down = Math.random() < .4;
+          } else if (this.mode === 'walk') {
+            me.in.left = dir < 0; me.in.right = dir > 0;
+          } else if (this.mode === 'jump') {
+            me.in.up = true;
+          }
+          return;
+        }
+        /* stand : pure dummy */
+      }
+    };
+  };
+
+  /* ── in-fight HUD : live command checklist ───── */
+  function txt(g, str, x, y, size, color, align, weight, italic) {
+    g.font = (italic ? 'italic ' : '') + (weight || 800) + ' ' + size + 'px ' + FONT;
+    g.textAlign = align || 'center';
+    g.textBaseline = 'middle';
+    g.fillStyle = color;
+    g.fillText(str, x, y);
+  }
+
+  NF.drawTrialHud = function (g, G, vw) {
+    if (!T.active) return;
+    var def = TRIALS[T.tier] || TRIALS[0];
+    var w = Math.min(vw - 26, 486);
+    var x = (vw - w) / 2, y = 70, h = 76;
+    var acc = '#ffd166';
+    g.save();
+    /* panel */
+    g.beginPath();
+    g.moveTo(x + 9, y); g.lineTo(x + w, y); g.lineTo(x + w - 9, y + h); g.lineTo(x, y + h);
+    g.closePath();
+    g.fillStyle = 'rgba(4,8,18,.80)'; g.fill();
+    g.strokeStyle = 'rgba(255,209,102,.42)'; g.lineWidth = 1.2; g.stroke();
+    /* accent ticks */
+    g.fillStyle = rgba(acc, .9);
+    g.fillRect(x + 9, y, 42, 2.4);
+    g.fillRect(x + w - 52, y + h - 2.4, 42, 2.4);
+    /* header */
+    g.font = '800 9px ' + MONO;
+    g.textAlign = 'left'; g.textBaseline = 'middle';
+    g.fillStyle = 'rgba(255,209,102,.95)';
+    g.fillText('🎯 COMBO TRIAL', x + 12, y + 12);
+    g.font = '900 11px ' + FONT;
+    g.fillStyle = 'rgba(255,244,214,.95)';
+    g.fillText('T' + (T.tier + 1) + ' ' + def.tag + ' · ' + def.ko, x + 104, y + 12);
+    g.font = '800 9.5px ' + MONO;
+    g.textAlign = 'right';
+    g.fillStyle = 'rgba(190,215,245,.8)';
+    var doneN = 0;
+    for (var d = 0; d < T.steps.length; d++) if (T.steps[d].done) doneN++;
+    g.fillText('STEP ' + doneN + '/' + T.steps.length, x + w - 12, y + 12);
+    /* chips */
+    var cy = y + 34, ch = 22, pad = 11, gap = 13;
+    var cx = x + 12;
+    var pulse = .55 + .45 * Math.sin(GAME.time * 9);
+    for (var i = 0; i < T.steps.length; i++) {
+      var st = T.steps[i];
+      var label = st.label;
+      g.font = '900 11px ' + FONT;
+      var tw = g.measureText(label).width;
+      var cw = tw + pad * 2 + (st.done ? 12 : 0);
+      var isCur = (!st.done && i === T.idx);
+      g.save();
+      roundRect(g, cx, cy, cw, ch, 7);
+      if (st.done) {
+        g.fillStyle = st.hit ? 'rgba(91,245,140,.22)' : 'rgba(255,209,102,.20)';
+        g.fill();
+        g.strokeStyle = st.hit ? 'rgba(91,245,140,.95)' : 'rgba(255,209,102,.95)';
+        g.lineWidth = 1.5; g.stroke();
+      } else if (isCur) {
+        g.fillStyle = 'rgba(255,209,102,' + (.10 + .10 * pulse) + ')'; g.fill();
+        g.strokeStyle = 'rgba(255,209,102,' + (.65 + .35 * pulse) + ')';
+        g.lineWidth = 2; g.stroke();
+      } else {
+        g.fillStyle = 'rgba(255,255,255,.045)'; g.fill();
+        g.strokeStyle = 'rgba(150,185,255,.22)'; g.lineWidth = 1; g.stroke();
+      }
+      g.restore();
+      var tx = cx + pad;
+      if (st.done) {
+        g.font = '900 12px ' + FONT;
+        g.textAlign = 'left'; g.textBaseline = 'middle';
+        g.fillStyle = st.hit ? '#9dffc0' : '#ffe9a8';
+        g.fillText('✓', cx + 7, cy + ch / 2 + .5);
+        tx = cx + pad + 10;
+      }
+      g.font = '900 11px ' + FONT;
+      g.textAlign = 'left'; g.textBaseline = 'middle';
+      g.fillStyle = st.done ? (st.hit ? '#eafff2' : '#fff6dc') : (isCur ? '#ffffff' : 'rgba(196,214,238,.62)');
+      g.fillText(label, tx, cy + ch / 2 + .5);
+      /* miss mark */
+      if (st.done && !st.hit) {
+        g.font = '900 9px ' + MONO;
+        g.textAlign = 'right';
+        g.fillStyle = 'rgba(255,140,160,.85)';
+        g.fillText('·', cx + cw - 5, cy + ch / 2 + 1);
+      }
+      cx += cw + gap;
+      if (i < T.steps.length - 1) {
+        g.font = '700 12px ' + MONO;
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillStyle = i < T.idx ? 'rgba(255,209,102,.75)' : 'rgba(150,185,255,.35)';
+        g.fillText('›', cx - gap / 2 - 1, cy + ch / 2);
+      }
+    }
+    /* tip / nudge */
+    var line2 = (T.nudgeT > 0 && T.nudgeTxt) ? T.nudgeTxt : def.tip;
+    var a2 = (T.nudgeT > 0) ? Math.min(1, T.nudgeT) : .62;
+    g.font = '700 9.5px ' + FONT;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = (T.nudgeT > 0) ? 'rgba(255,170,190,' + a2 + ')' : 'rgba(175,198,226,.62)';
+    g.fillText(line2, x + w / 2, y + h - 12);
+    g.restore();
+  };
+
+  NF.Trial = T;
+})();
+/* ══════════════════════════════════════════════════════════════════
    NEON FIST — app: input, UI wiring, main loop
    ══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -5467,7 +6242,7 @@
   var g = cv.getContext('2d', { alpha: false });
 
   var DEBUG = NF.DEBUG;
-  var sel = { p1: 'jin', p2: 'reina', diff: 3, mode: 'ai', stage: 'rooftop' };
+  var sel = { p1: 'jin', p2: 'reina', diff: 3, mode: 'ai', stage: 'rooftop', trial: 0 };
   /* ── win streak / records (localStorage) ───────── */
   var REC_KEY = 'neonfist.records.v1';
   var records = { streak: 0, best: 0, maxCombo: 0 };
@@ -5487,6 +6262,18 @@
     var a = $('recLine'), b = $('resRec');
     if (a) a.textContent = txt;
     if (b) b.textContent = txt;
+    var tr = $('trialRec');
+    if (tr && NF.Trial) tr.innerHTML = '🎯 COMBO TRIAL <b>' + NF.Trial.totalCleared() + '</b>/12 클리어 · 연승 로그라이트 버프';
+  }
+  function syncBadges() {
+    if (!NF.Trial) return;
+    var els = document.querySelectorAll('.trialBadge');
+    for (var i = 0; i < els.length; i++) {
+      var id = els[i].getAttribute('data-tb');
+      var n = NF.Trial.charCleared(id);
+      els[i].textContent = '🎯 ' + n + '/3';
+      els[i].style.color = n >= 3 ? '#5bf58c' : (n > 0 ? '#ffe9a8' : 'rgba(200,215,240,.6)');
+    }
   }
   var human = { left: false, right: false, up: false, down: false, ax: 0, ay: 0, LP: false, HP: false, SP: false, EX: false };
   var buf = { LP: 0, HP: 0, SP: 0, EX: 0, up: 0 };
@@ -5542,6 +6329,7 @@
           '<canvas class="fc-fb" width="320" height="320"></canvas>' +
           '<img class="fc-img" src="assets/' + id + '.png" alt="' + d.ko + '" draggable="false" />' +
           '<span class="fc-num">0' + (idx + 1) + '</span>' +
+          '<span class="trialBadge" data-tb="' + id + '">🎯 0/3</span>' +
         '</div>' +
         '<span class="tagP">1P</span>' +
         '<div class="fc-body">' +
@@ -5596,13 +6384,23 @@
     });
 
     modeEl.innerHTML = '';
-    [['ai', 'AI 대전'], ['training', '연습 모드']].forEach(function (m) {
+    [['ai', '🔥 아케이드'], ['training', '🕹️ 연습'], ['trial', '🎯 콤보 챌린지']].forEach(function (m) {
       var c = document.createElement('button');
       c.className = 'chip';
       c.textContent = m[1];
       c.setAttribute('data-mode', m[0]);
       c.addEventListener('click', function () { Audio.sfx('ui'); sel.mode = m[0]; syncSelect(); });
       modeEl.appendChild(c);
+    });
+
+    var trEl = $('trialChips');
+    trEl.innerHTML = '';
+    NF.Trial.TRIALS.forEach(function (t, i) {
+      var c = document.createElement('button');
+      c.className = 'chip';
+      c.setAttribute('data-trial', String(i));
+      c.addEventListener('click', function () { Audio.sfx('ui'); sel.trial = i; sel.mode = 'trial'; syncSelect(); });
+      trEl.appendChild(c);
     });
 
     var stageEl = $('stageChips');
@@ -5641,6 +6439,8 @@
     Array.prototype.forEach.call(modeEl.children, function (c) {
       c.classList.toggle('on', c.getAttribute('data-mode') === sel.mode);
     });
+    syncTrialChips();
+    syncBadges();
     var stageEl = $('stageChips');
     if (stageEl) Array.prototype.forEach.call(stageEl.children, function (c) {
       c.classList.toggle('on', c.getAttribute('data-stage') === sel.stage);
@@ -5648,6 +6448,20 @@
     var p2 = sel.p2 === 'random' ? null : sel.p2;
     GAME.previewChars = [sel.p1, p2 || (NF.CHAR_ORDER.filter(function (i) { return i !== sel.p1; })[0])];
     $('btnFight').disabled = false;
+    $('btnFight').textContent = sel.mode === 'trial' ? '▶ START TRIAL' : '▶ FIGHT';
+  }
+
+  function syncTrialChips() {
+    var trEl = $('trialChips');
+    if (!trEl) return;
+    Array.prototype.forEach.call(trEl.children, function (c, i) {
+      var t = NF.Trial.TRIALS[i];
+      var done = NF.Trial.isCleared(sel.p1, i);
+      c.innerHTML = 'T' + (i + 1) + ' ' + t.tag + (done ? ' <span class="clr">✓</span>' : '');
+      c.classList.toggle('on', i === sel.trial && sel.mode === 'trial');
+    });
+    var row = $('trialRow');
+    if (row) row.style.display = sel.mode === 'trial' ? '' : 'none';
   }
 
   /* ── select screen: lever ←/→ cursor, LP pick / FIGHT, HP back ── */
@@ -5686,7 +6500,7 @@
   }
 
   /* ── screens ───────────────────────────────────── */
-  var screens = ['scrTitle', 'scrSelect', 'scrPause', 'scrResult', 'scrMoves'];
+  var screens = ['scrTitle', 'scrSelect', 'scrPause', 'scrResult', 'scrMoves', 'scrBuff', 'scrTrialClear'];
   function show(id) {
     screens.forEach(function (s) { $(s).classList.toggle('hidden', s !== id); });
   }
@@ -5698,6 +6512,7 @@
   }
 
   function toTitle() {
+    if (NF.Trial) NF.Trial.stop();
     GAME.scene = 'title'; GAME.phase = 'idle'; GAME.paused = false;
     GAME.p1 = null; GAME.p2 = null;
     show('scrTitle'); setPad(false);
@@ -5706,6 +6521,7 @@
   }
   function toSelect() {
     Audio.unlock();
+    if (NF.Trial) NF.Trial.stop();
     GAME.scene = 'select'; GAME.phase = 'idle'; GAME.paused = false;
     GAME.p1 = null; GAME.p2 = null;
     show('scrSelect'); setPad(true);
@@ -5717,26 +6533,42 @@
   }
   function startFight() {
     Audio.unlock();
+    if (sel.mode === 'trial') {
+      NF.Trial.start(sel.p1, sel.trial);
+      hideAllMenus();
+      setPad(true);
+      $('btnPause').classList.remove('hide');
+      toast('콤보 트라이얼 · T' + (sel.trial + 1) + ' ' + NF.Trial.TRIALS[sel.trial].tag + ' — ' + NF.Trial.TRIALS[sel.trial].ko);
+      return;
+    }
     var p2id = resolveP2();
     GAME.mode = sel.mode;
     GAME.diff = sel.diff;
     GAME.init(sel.stage);
     GAME.previewChars = [sel.p1, p2id];
+    if (sel.mode === 'ai' && NF.Buffs) NF.Buffs.startRun();
     GAME.newMatch(sel.p1, p2id, { mode: sel.mode, diff: sel.diff });
     hideAllMenus();
     setPad(true);
     $('btnPause').classList.remove('hide');
-    toast(sel.mode === 'training' ? '연습 모드 — 체력 자동 회복' : '난이도 ' + sel.diff + ' · ' + NF.DIFFS[sel.diff - 1].name);
+    toast(sel.mode === 'training' ? '연습 모드 — 체력·파워 자동 회복' : '난이도 ' + sel.diff + ' · ' + NF.DIFFS[sel.diff - 1].name + ' — 1승마다 버프 카드!');
   }
 
   /* result */
+  var lastWin = false;
   NF.onMatchEnd = function (win) {
+    lastWin = win;
     if (win) {
       records.streak++;
       if (records.streak > records.best) records.best = records.streak;
     } else records.streak = 0;
     records.maxCombo = Math.max(records.maxCombo, GAME.stats.maxCombo || 0);
     saveRecords(); syncRecords();
+    var run = GAME.run;
+    if (run && run.active && GAME.mode === 'ai') {
+      if (win) run.streak = (run.streak || 0) + 1;
+      else { run.buffs = {}; run.streak = 0; }
+    }
     pendingResult = { win: win, t: 1.0 };
   };
   function showResult(win) {
@@ -5765,6 +6597,19 @@
       '<div>최대 콤보<b>' + (GAME.stats.maxCombo || 0) + '</b></div>' +
       '<div>명중<b>' + (GAME.stats.hits || 0) + '</b></div>' +
       '<div>남은 체력<b>' + Math.max(0, Math.round(p1.hp / p1.maxHp * 100)) + '%</b></div>';
+    /* roguelite run : next opponent or reset */
+    var run = GAME.run;
+    var isRun = GAME.mode === 'ai' && run && run.active;
+    var btnR = $('btnRematch');
+    if (isRun && win) {
+      btnR.textContent = '▶ 다음 상대 · 버프 선택';
+      $('resSub').innerHTML += '<br><span style="color:#ffd166">🔥 연승 ' + (run.streak || 0) + ' — 승리 버프를 골라 강해진다</span>';
+    } else if (isRun) {
+      btnR.textContent = '↻ 다시 도전';
+      $('resSub').innerHTML += '<br><span style="color:#ff8aa0">버프 리셋 — 연승이 끊겼다</span>';
+    } else {
+      btnR.textContent = '다시 도전';
+    }
   }
 
   /* ── moves sheet ───────────────────────────────── */
@@ -5794,6 +6639,9 @@
       ['강화 초필 (MAX)', '<b>EX</b> · 스톡 2 이상 · 데미지 1.35배 + 추가 컷인'],
       ['슈퍼 캔슬', '<b>필살 적중 직후 EX</b> · 스톡으로 초필 즉시 캔슬 연결!'],
       ['스턴', '짧은 시간 연속 피격 시 STUNNED! 1.4초 무방비'],
+      ['🎯 콤보 트라이얼', '타이틀 → 콤보 챌린지 · 캐릭터별 T1~T3 미션 · 상단 시퀀스가 실시간 체크'],
+      ['🔥 연승 버프', '아케이드에서 1승마다 3장 중 1장 선택 · 패배하면 리셋'],
+      ['트레이닝 옵션', '일시정지(❚❚) → 상대 AI 더미/가드/무작위 · 파워 자동 회복 · 콤보 리셋'],
       ['스테이지', '선택 화면에서 3종 (옥상 / 지하철 / 사이버 돔)'],
       ['선택 화면', '레버 ←/→ 이동 · LP 선택(재입력=FIGHT) · HP 취소']
     ];
@@ -5842,14 +6690,135 @@
     $('scrMoves').classList.add('hidden');
   });
 
+  /* ── training / trial options (pause panel) ────── */
+  function buildTrainOpts() {
+    var host = $('trainOpts');
+    if (!host) return;
+    host.innerHTML = '';
+    [['stand', '더미'], ['guard', '가드'], ['random', '무작위']].forEach(function (p) {
+      var b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = '◉ ' + p[1];
+      b.setAttribute('data-dummy', p[0]);
+      b.addEventListener('click', function () {
+        NF.Trial.setDummy(p[0]); Audio.sfx('ui'); syncTrainOpts();
+        toast('상대 AI · ' + p[1]);
+      });
+      host.appendChild(b);
+    });
+    var m = document.createElement('button');
+    m.className = 'chip';
+    m.setAttribute('data-auto', '1');
+    m.addEventListener('click', function () {
+      NF.Trial.autoMeter = !NF.Trial.autoMeter; Audio.sfx('ui'); syncTrainOpts();
+      toast('파워 자동 회복 ' + (NF.Trial.autoMeter ? 'ON' : 'OFF'));
+    });
+    host.appendChild(m);
+    var r = document.createElement('button');
+    r.className = 'chip';
+    r.textContent = '↻ 콤보 리셋';
+    r.addEventListener('click', function () {
+      NF.Trial.reset(); Audio.sfx('ui');
+      toast('콤보 시퀀스 리셋');
+    });
+    host.appendChild(r);
+    syncTrainOpts();
+  }
+  function syncTrainOpts() {
+    var host = $('trainOpts');
+    if (!host) return;
+    Array.prototype.forEach.call(host.children, function (c) {
+      var d = c.getAttribute('data-dummy');
+      if (d) c.classList.toggle('on', NF.Trial.dummyMode === d);
+      if (c.getAttribute('data-auto')) {
+        c.textContent = '⚡ 파워 자동 ' + (NF.Trial.autoMeter ? 'ON' : 'OFF');
+        c.classList.toggle('on', NF.Trial.autoMeter);
+      }
+    });
+    var lab = $('trainLab');
+    if (lab) {
+      var names = { stand: '더미', guard: '가드', random: '무작위' };
+      lab.textContent = (GAME.mode === 'trial' ? 'COMBO TRIAL' : 'TRAINING') + ' · 상대 ' + (names[NF.Trial.dummyMode] || '더미');
+    }
+  }
+
   $('btnStart').addEventListener('click', function () { Audio.unlock(); Audio.sfx('bell'); toSelect(); });
   $('btnSelBack').addEventListener('click', function () { Audio.sfx('ui'); toTitle(); });
+  $('btnTrial').addEventListener('click', function () {
+    Audio.unlock(); Audio.sfx('bell');
+    sel.mode = 'trial';
+    toSelect();
+  });
   $('btnFight').addEventListener('click', function () { startFight(); });
+
+  /* ── roguelite run : next opponent ─────────────── */
+  NF.runNext = function () {
+    var run = GAME.run;
+    if (!run) return;
+    var opp = run.nextOpp || NF.Buffs.pickOpponent();
+    if (run.nextStage) { sel.stage = run.nextStage; GAME.init(sel.stage); }
+    GAME.mode = 'ai';
+    GAME.diff = sel.diff;
+    GAME.previewChars = [sel.p1, opp];
+    GAME.newMatch(sel.p1, opp, { mode: 'ai', diff: sel.diff });
+    run.nextOpp = null; run.nextStage = null;
+    hideAllMenus(); setPad(true);
+    $('btnPause').classList.remove('hide');
+    toast('🔥 ' + run.streak + '연승 · 다음 상대 ' + NF.CHARS[opp].name);
+  };
+
+  if (NF.Buffs) {
+    NF.Buffs.onPicked = function (card) {
+      Audio.sfx('meter');
+      toast('버프 획득 · ' + card.icon + ' ' + card.ko);
+      NF.runNext();
+    };
+  }
+
+  /* ── combo trial clear ──────────────────────── */
+  NF.Trial.onClear = function (first, perfect, combo) {
+    var tr = NF.Trial;
+    var t = tr.TRIALS[tr.tier];
+    var hits = Math.max(combo, tr.steps.length);
+    var sub = NF.CHARS[tr.charId].name + ' · T' + (tr.tier + 1) + ' ' + t.tag + ' ' + t.ko +
+      '<br>' + (perfect ? '<b style="color:#ffd166">PERFECT — ' + hits + ' HIT 콤보</b>' : '콤보 ' + hits + ' HIT') +
+      (first ? '<br><span style="color:#5bf58c">새 뱃지 획득!</span>' : '<br><span style="color:#9fb0cc">이미 클리어한 트라이얼</span>');
+    $('tcSub').innerHTML = sub;
+    var stars = '';
+    for (var i = 0; i < 3; i++) stars += NF.Trial.isCleared(tr.charId, i) ? '★' : '☆';
+    $('tcStars').textContent = stars;
+    $('btnNextTrial').style.display = tr.tier < 2 ? '' : 'none';
+    syncRecords(); syncBadges();
+    window.setTimeout(function () {
+      if (!NF.Trial.active) return;
+      GAME.scene = 'result'; GAME.phase = 'idle';
+      show('scrTrialClear'); setPad(false);
+      $('btnPause').classList.add('hide');
+    }, 2000);
+  };
+  $('btnNextTrial').addEventListener('click', function () {
+    Audio.sfx('ui');
+    sel.mode = 'trial';
+    sel.trial = Math.min(2, NF.Trial.tier + 1);
+    startFight();
+  });
+  $('btnRetryTrial').addEventListener('click', function () {
+    Audio.sfx('ui');
+    sel.mode = 'trial';
+    sel.trial = NF.Trial.tier;
+    startFight();
+  });
+  $('btnTrialSelect').addEventListener('click', function () { Audio.sfx('ui'); toSelect(); });
 
   $('btnPause').addEventListener('click', function () {
     if (GAME.scene !== 'fight') return;
     GAME.paused = true;
     $('btnResume').textContent = '계속하기';
+    var lab = (GAME.mode === 'training' || GAME.mode === 'trial');
+    $('trainOpts').style.display = lab ? '' : 'none';
+    var tl = $('trainLab');
+    if (tl) tl.classList.toggle('show', lab);
+    if (lab) syncTrainOpts();
     show('scrPause');
     Audio.sfx('ui');
   });
@@ -5861,7 +6830,9 @@
   $('btnRestart').addEventListener('click', function () {
     GAME.paused = false;
     hideAllMenus();
-    GAME.newMatch(sel.p1, resolveP2(), { mode: sel.mode, diff: sel.diff });
+    if (GAME.mode === 'trial') { NF.Trial.start(sel.p1, sel.trial); }
+    else if (GAME.mode === 'training') GAME.newMatch(sel.p1, resolveP2(), { mode: 'training', diff: sel.diff });
+    else GAME.newMatch(sel.p1, resolveP2(), { mode: sel.mode, diff: sel.diff });
     setPad(true);
     $('btnPause').classList.remove('hide');
   });
@@ -5871,6 +6842,15 @@
   });
   $('btnRematch').addEventListener('click', function () {
     Audio.sfx('ui');
+    var run = GAME.run;
+    if (GAME.mode === 'ai' && run && run.active && lastWin) {
+      run.nextOpp = run.nextOpp || NF.Buffs.pickOpponent();
+      run.nextStage = run.nextStage || NF.Buffs.pickStage();
+      NF.Buffs.openDraft();
+      show('scrBuff'); setPad(false);
+      $('btnPause').classList.add('hide');
+      return;
+    }
     startFight();
   });
   $('btnResSelect').addEventListener('click', function () { Audio.sfx('ui'); toSelect(); });
@@ -6064,6 +7044,7 @@
     }
     if (GAME.scene === 'select') selectPadTick();
     if (!frozen) for (var k in buf) if (buf[k] > 0) buf[k] = Math.max(0, buf[k] - dt);
+    if (NF.Trial) NF.Trial.tick(dt);
     if (NF.tickScripted) NF.tickScripted(dt);
     if (pendingResult) {
       pendingResult.t -= dt;
@@ -6123,9 +7104,11 @@
       GAME.init(sel.stage);
       makeCards();
       makeChips();
+      buildTrainOpts();
       syncSelect();
       syncCursor();
       syncRecords();
+      syncBadges();
       syncMute();
       if (!Voice.supported) { Voice.lang = 'off'; $('btnVoice').classList.add('hide'); }
       syncVoice();
