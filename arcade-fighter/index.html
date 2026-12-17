@@ -1667,6 +1667,8 @@
       this.applyMotion(mv, dt);
       this.updateAttack(mv, opp, dt);
       this.physics(dt);
+      /* buffer a slightly early EX press so the super cancel still lands when the special connects */
+      if (!this.cancelOK && this.meter >= 100 && this.isSpecialMove(mv) && this.pressed('EX')) this.exBuf = .34;
       if (this.cancelOK) {
         if (this.exBuf > 0 && this.meter >= 100 && this.isSpecialMove(this.move) && this.tryStartMove('SUPER', opp)) {
           this.exBuf = 0;
