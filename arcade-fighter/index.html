@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="description" content="NEON FIST — 진·레이나·타이탄·제로-K가 맞붙는 1:1 아케이드 격투. 60fps 캔버스, 콤보·필살기·초필살기·가드, 5단계 AI." />
+<meta name="description" content="NEON FIST — 카이·린·볼트·노바가 맞붙는 1:1 아케이드 격투. 3D 파이터, 콤보·필살기·초필살기·가드, 5단계 AI." />
 <title>NEON FIST · 1:1 아케이드 격투</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1020'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle'%3E%F0%9F%A5%8A%3C/text%3E%3C/svg%3E" />
 <style>
@@ -41,7 +41,7 @@
   #stage{position:relative; flex:1 1 auto; min-height:0; overflow:hidden; background:#04060a; touch-action:none;}
   canvas#cv{position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none;}
   .vignette{position:absolute; inset:0; pointer-events:none; z-index:2;
-    background:radial-gradient(120% 88% at 50% 46%, transparent 52%, rgba(2,4,9,.62) 100%);}
+    background:radial-gradient(120% 92% at 50% 48%, transparent 58%, rgba(2,4,9,.46) 100%);}
   .scanlines{position:absolute; inset:0; pointer-events:none; z-index:2; opacity:.10;
     background:repeating-linear-gradient(180deg, rgba(190,220,255,.07) 0 1px, transparent 1px 3px);}
   @media (max-width:480px){ .scanlines{opacity:.06;} }
@@ -189,7 +189,7 @@
 
   /* pause / result panels */
   #scrPause{background:rgba(3,5,10,.72); backdrop-filter:blur(10px);}
-  #scrResult{background:linear-gradient(180deg, rgba(3,5,10,.60), rgba(3,5,10,.86)), url(assets/sanabi-bg.png) center 38%/cover no-repeat;}
+  #scrResult{background:linear-gradient(180deg, rgba(3,5,10,.60), rgba(3,5,10,.86)), url(assets/arena.jpg) center 38%/cover no-repeat;}
   #scrPause,#scrResult{align-items:center; justify-content:center; padding:18px;}
   .resFaces{display:flex; align-items:center; justify-content:center; gap:8px; margin:2px 0 4px;}
   .resFace{position:relative; width:86px; height:86px; flex:0 0 auto; filter:drop-shadow(0 0 12px var(--fa,#22e6ff)); transition:width .2s, height .2s;}
@@ -237,15 +237,58 @@
   .mrow span:last-child{color:#fff; font-weight:700; text-align:right;}
   .mrow b{color:var(--cyan); font-family:var(--mono);}
 
-  /* ── pad : SANABI neon fightstick ───────────── */
+  /* ── pad : arcade fightstick deck ───────────── */
   #pad{
     flex:0 0 auto; position:relative; height:clamp(150px,25vh,206px);
     display:flex; align-items:flex-end; justify-content:space-between;
     padding:0 14px calc(10px + var(--safe-b)); touch-action:none;
-    background:linear-gradient(180deg, rgba(5,8,14,.0) 0%, rgba(5,8,14,.62) 26%, #05080e 100%);
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.020) 0 1px, rgba(0,0,0,0) 1px 4px),
+      repeating-linear-gradient(180deg, rgba(120,170,230,.026) 0 1px, rgba(0,0,0,0) 1px 5px),
+      linear-gradient(180deg, rgba(9,14,24,0) 0%, rgba(9,14,24,.72) 30%, #060a12 70%, #04070d 100%);
     -webkit-user-select:none; user-select:none;
   }
+  /* cabinet top rail: hairline metal + neon edge */
+  #pad::before{
+    content:""; position:absolute; left:0; right:0; top:0; height:2px; pointer-events:none;
+    background:linear-gradient(90deg, rgba(34,230,255,0) 0%, rgba(34,230,255,.95) 18%,
+      rgba(190,235,255,.95) 50%, rgba(255,47,110,.95) 82%, rgba(255,47,110,0) 100%);
+    box-shadow:0 0 14px rgba(34,230,255,.45), 0 0 26px rgba(255,47,110,.22);
+  }
+  /* deck screws in the four corners of the plate */
+  #pad::after{
+    content:""; position:absolute; inset:6px 0 0 0; pointer-events:none; opacity:.85;
+    background-image:
+      radial-gradient(circle at 11px 10px, rgba(206,226,248,.42) 0 1.5px, rgba(0,0,0,0) 2.1px),
+      radial-gradient(circle at calc(100% - 11px) 10px, rgba(206,226,248,.42) 0 1.5px, rgba(0,0,0,0) 2.1px),
+      radial-gradient(circle at 11px calc(100% - 10px), rgba(206,226,248,.34) 0 1.5px, rgba(0,0,0,0) 2.1px),
+      radial-gradient(circle at calc(100% - 11px) calc(100% - 10px), rgba(206,226,248,.34) 0 1.5px, rgba(0,0,0,0) 2.1px);
+    background-repeat:no-repeat;
+  }
   #pad.dim{opacity:.32; pointer-events:none;}
+  /* brushed plate that sits under the lever + buttons */
+  .deckplate{
+    position:absolute; left:0; right:0; bottom:0; height:100%; pointer-events:none; z-index:0;
+    background:
+      linear-gradient(180deg, rgba(180,215,255,.055) 0 1px, rgba(0,0,0,0) 1px),
+      radial-gradient(120% 90% at 22% 100%, rgba(34,230,255,.10) 0%, rgba(0,0,0,0) 62%),
+      radial-gradient(120% 90% at 88% 100%, rgba(255,47,110,.10) 0%, rgba(0,0,0,0) 60%);
+  }
+  .deck-tag{
+    position:absolute; left:50%; transform:translateX(-50%); top:9px;
+    font-family:var(--mono); font-size:8.5px; letter-spacing:.30em; color:rgba(150,185,225,.62);
+    white-space:nowrap;
+  }
+  .deck-brand{
+    position:absolute; right:12px; bottom:7px;
+    font-family:var(--mono); font-size:8px; letter-spacing:.26em; color:rgba(140,175,215,.35);
+    white-space:nowrap;
+  }
+  .deck-led{
+    position:absolute; left:12px; bottom:9px; width:6px; height:6px; border-radius:50%;
+    background:radial-gradient(circle at 35% 32%, #d8fff8 0 22%, #22e6ff 55%, #0a6b80 100%);
+    box-shadow:0 0 8px rgba(34,230,255,.85), 0 0 18px rgba(34,230,255,.35);
+  }
 
   /* joystick: octagonal metallic gate + 8-way tick ring + ball-top */
   .stick{
@@ -418,7 +461,13 @@
   @media (min-width:820px){
     .selSheet{max-height:88%;}
     .cards{gap:12px;}
-    #stage{max-height:calc(100dvh - 210px); align-self:center; width:100%;}
+    #stage{max-height:calc(100dvh - 210px); height:calc(100dvh - 210px); align-self:center; width:100%;}
+  }
+  /* landscape phones/tablets: the cabinet fills the height and the deck floats over it */
+  @media (orientation:landscape) and (max-height:620px){
+    #stage{max-height:none; height:100%; align-self:stretch;}
+    #pad{background:none;}
+    #pad::before{opacity:.55;}
   }
   @media (prefers-reduced-motion:reduce){
     .btn.primary,.abtn.ex.ready::after{animation:none!important;}
@@ -448,7 +497,7 @@
   /* ── win streak roguelite : buff draft ─────────── */
   #scrBuff{align-items:center; justify-content:center; padding:14px 12px;
     background:radial-gradient(90% 70% at 50% 34%, rgba(34,22,60,.62) 0%, rgba(4,6,12,.90) 62%, rgba(3,5,10,.96) 100%),
-      url(assets/sanabi-bg.png) center 42%/cover no-repeat;}
+      url(assets/arena.jpg) center 44%/cover no-repeat;}
   .buffWrap{width:min(880px,100%); display:flex; flex-direction:column; gap:8px;}
   .buffHead{text-align:center; font-family:var(--mono); font-size:10px; letter-spacing:.16em; color:#cfe0f7;}
   .buffHead b{color:#ffd166;}
@@ -658,6 +707,11 @@
   </div>
 
   <div id="pad">
+    <div class="deckplate" aria-hidden="true">
+      <span class="deck-tag">1P · CONTROL DECK</span>
+      <span class="deck-brand">NEON FIST</span>
+      <span class="deck-led"></span>
+    </div>
     <div class="stick" id="stick" aria-label="이동 레버">
       <div class="stick-gate"></div>
       <div class="stick-flare" id="stickFlare"></div>
@@ -1136,127 +1190,127 @@
   /* ── characters ─────────────────────────────────── */
   var CHARS = {};
 
-  CHARS.jin = {
-    id: 'jin', name: 'JIN', ko: '진', role: '균형형 무도가', en: 'The Balanced Martial Artist',
+  CHARS.kai = {
+    id: 'kai', name: 'KAI-07', ko: '카이', role: '스트리트 복서', en: 'The Techwear Street Boxer',
     tag: 'BALANCED', stats: { power: 3, speed: 3, def: 3 },
     maxHp: 1000, walk: 196, back: 158, jumpV: 660, gravity: 1900, dmgMul: 1, spdMul: 1, reachMul: 1, maxJumps: 1,
-    accent: '#45d8ff', accent2: '#a9f2ff', glow: '#2a8cff',
+    accent: '#3fe8ff', accent2: '#b8f6ff', glow: '#0aa8ff',
     colors: {
-      skin: '#f1c39b', skinShade: '#cf9d72', gi: '#f8f6ee', giShade: '#ded9c9', giDark: '#a8a292',
-      belt: '#1b1d26', hair: '#181d2b', hairLit: '#2e3548', band: '#e8362d', glove: '#ded9cb',
-      boot: '#2b2d38', eye: '#1a2030', aura: '#45d8ff', metal: '#d9dde6',
-      armUp: '#f8f6ee', armLow: '#f1c39b', pants: '#eeeade'
+      skin: '#e8bda0', skinShade: '#b98f74', gi: '#1c2330', giShade: '#2b3446', giDark: '#0f1420',
+      belt: '#0b0f18', hair: '#12151d', hairLit: '#2a3346', band: '#3fe8ff', glove: '#1b2434',
+      boot: '#161b27', eye: '#141c28', aura: '#3fe8ff', metal: '#c9d6e6',
+      armUp: '#1c2330', armLow: '#22303f', pants: '#1a2130'
     },
     body: { s: 1, hurtH: 202, hurtW: 58, hip: 99, torso: 63, headR: 18, neck: 10, shoulderW: 30, upArm: 38, foreArm: 36, thigh: 48, shin: 48, foot: 27, wArm: 12.6, wLeg: 17, bulk: 1.06 },
     specials: [
-      { cmd: '필살', name: '파동권', en: 'HADO BALL', desc: '전방으로 파동탄 발사' },
-      { cmd: '↓ + 필살', name: '승룡 어퍼', en: 'RISING DRAGON', desc: '대공 승룡 어퍼 · 상승 중 무적' },
-      { cmd: '초필', name: '진·파동폭', en: 'TRUE WAVE BURST', desc: '연속 파동 폭발' },
-      { cmd: '공중 필살', name: '회전 공중 킥', en: 'CYCLONE KICK', desc: '공중 2단 회전 킥' }
+      { cmd: '필살', name: '임펄스 너클', en: 'IMPULSE KNUCKLE', desc: '글로우 너클에서 충격파를 쏘아낸다' },
+      { cmd: '↓ + 필살', name: '라이징 훅', en: 'RISING HOOK', desc: '대공 어퍼 훅 · 상승 중 무적' },
+      { cmd: '초필', name: '오버드라이브 러시', en: 'OVERDRIVE RUSH', desc: '연속 충격파 폭격' },
+      { cmd: '공중 필살', name: '에어 스파이럴', en: 'AIR SPIRAL', desc: '공중 2단 회전 킥' }
     ],
-    quote: '수련은 배신하지 않는다.',
-    intro: '정면으로 온다면, 정면으로 받아준다.'
+    quote: '길은 내가 뚫는다.',
+    intro: '포인트는 하나. 네 턱이다.'
   };
 
-  CHARS.reina = {
-    id: 'reina', name: 'REINA', ko: '레이나', role: '스피드 암살자', en: 'The Speed Assassin',
+  CHARS.lynn = {
+    id: 'lynn', name: 'LYNN', ko: '린', role: '네온 킥복서', en: 'The Neon Kickboxer',
     tag: 'SPEED', stats: { power: 2, speed: 5, def: 2 },
     maxHp: 940, walk: 246, back: 206, jumpV: 700, gravity: 1950, dmgMul: .85, spdMul: .84, reachMul: .95, maxJumps: 2,
-    accent: '#ff2fa0', accent2: '#ffb3e6', glow: '#8b2fff',
+    accent: '#b45cff', accent2: '#e9c9ff', glow: '#7a2bff',
     colors: {
-      skin: '#f7cdb2', skinShade: '#d5a184', suit: '#2a1546', suitLit: '#5b2a96', suit2: '#3a1a6e',
-      trim: '#ff2fa0', hair: '#a45cff', hairLit: '#c89bff', blade: '#7ef4ff', eye: '#2a0b3a',
-      boot: '#1c0f2e', aura: '#ff2fa0', metal: '#e6d8ff',
-      gi: '#2a1546', giShade: '#3d1d68', giDark: '#150a26', belt: '#ff2fa0',
-      armUp: '#3a1a6e', armLow: '#4b2384', glove: '#f7cdb2', pants: '#2a1546'
+      skin: '#f2c6ab', skinShade: '#c9987c', suit: '#1a1226', suitLit: '#39205c', suit2: '#241634',
+      trim: '#b45cff', hair: '#8e2fd0', hairLit: '#c07bff', blade: '#e9b6ff', eye: '#241033',
+      boot: '#1b1327', aura: '#b45cff', metal: '#e6d8ff',
+      gi: '#5a2f8c', giShade: '#3d2064', giDark: '#1a1226', belt: '#b45cff',
+      armUp: '#5a2f8c', armLow: '#4a2478', glove: '#241033', pants: '#141019'
     },
     body: { s: .955, hurtH: 194, hurtW: 52, hip: 97, torso: 57, headR: 16.2, neck: 9, shoulderW: 24, upArm: 37, foreArm: 35, thigh: 50, shin: 50, foot: 25, wArm: 10.4, wLeg: 14.2, bulk: .96 },
     specials: [
-      { cmd: '필살', name: '전광 돌진 베기', en: 'LIGHTNING RUSH', desc: '전방으로 2연 돌진 베기' },
-      { cmd: '↓ + 필살', name: '그림자 백스탭', en: 'SHADOW BACKSTAB', desc: '상대 뒤로 순간이동 후 기습 참격' },
-      { cmd: '초필', name: '천화난무', en: 'THOUSAND PETALS', desc: '연속 난무 참격' },
-      { cmd: '공중 필살', name: '공중 급강하 참격', en: 'AIR DIVE SLASH', desc: '공중 급강하참격' }
+      { cmd: '필살', name: '플래시 래시', en: 'FLASH LASH', desc: '전방으로 2연 돌진 킥' },
+      { cmd: '↓ + 필살', name: '섀도 스텝', en: 'SHADOW STEP', desc: '상대 뒤로 순간이동 후 일격' },
+      { cmd: '초필', name: '바이올렛 스톰', en: 'VIOLET STORM', desc: '연속 난무 킥' },
+      { cmd: '공중 필살', name: '에어 다이브 킥', en: 'AIR DIVE KICK', desc: '공중 급강하 킥' }
     ],
-    quote: '한 번의 호흡, 한 번의 칼날.',
-    intro: '어디를 봐야 할지 모르겠지?'
+    quote: '한 발이면 충분해.',
+    intro: '리듬 따라와. 맞춰줄게.'
   };
 
-  CHARS.titan = {
-    id: 'titan', name: 'TITAN', ko: '타이탄', role: '파워 그래플러', en: 'The Power Grappler',
+  CHARS.volt = {
+    id: 'volt', name: 'VOLT', ko: '볼트', role: '유압 그래플러', en: 'The Hydraulic Grappler',
     tag: 'POWER', stats: { power: 5, speed: 2, def: 5 },
     maxHp: 1100, walk: 164, back: 128, jumpV: 600, gravity: 2050, dmgMul: 1.28, spdMul: 1.2, reachMul: 1.12, maxJumps: 1,
-    accent: '#ff9b3d', accent2: '#ffd9a1', glow: '#ff5a1f',
+    accent: '#ffa832', accent2: '#ffdca8', glow: '#ff6a00',
     colors: {
-      skin: '#c98a5b', skinShade: '#a06a42', armor: '#7a3f14', armorLit: '#f0912f', metal: '#cfd4de',
-      trim: '#ffc46b', hair: '#241a13', beard: '#2f231b', eye: '#1c1109', belt: '#3b2a1c',
-      cloth: '#4a2d18', boot: '#2a1a0f', aura: '#ff9b3d',
-      gi: '#4a2d18', giShade: '#6b4326', giDark: '#2a1a0f', glove: '#cfd4de',
-      armUp: '#c98a5b', armLow: '#c98a5b', pants: '#3b2416'
+      skin: '#b98a63', skinShade: '#8f6544', armor: '#3a3f47', armorLit: '#6d7683', metal: '#aab4c2',
+      trim: '#ffa832', hair: '#1a1613', beard: '#241d18', eye: '#1c1109', belt: '#2a2119',
+      cloth: '#2b2a26', boot: '#22242a', aura: '#ffa832',
+      gi: '#3a3f47', giShade: '#4c525c', giDark: '#1e2128', glove: '#8d97a5',
+      armUp: '#b98a63', armLow: '#b98a63', pants: '#2b2f36'
     },
     body: { s: 1.06, hurtH: 224, hurtW: 88, hip: 97, torso: 69, headR: 20, neck: 11, shoulderW: 46, upArm: 45, foreArm: 43, thigh: 51, shin: 51, foot: 31, wArm: 18.5, wLeg: 25, bulk: 1.55 },
     specials: [
-      { cmd: '필살', name: '강철 래리어트', en: 'STEEL LARIAT', desc: '돌진 래리어트 · 슈퍼아머 1회' },
-      { cmd: '↓ + 필살', name: '지진 스탬프', en: 'QUAKE STOMP', desc: '지면 충격파 · 하단 + 다운' },
-      { cmd: '초필', name: '기간트 브레이커', en: 'GIGANT BREAKER', desc: '대형 연타 그래플' },
-      { cmd: '공중 필살', name: '메테오 프레스', en: 'METEOR PRESS', desc: '공중 강하 지진 강타' }
+      { cmd: '필살', name: '하이드로 래리어트', en: 'HYDRAULIC LARIAT', desc: '돌진 래리어트 · 슈퍼아머 1회' },
+      { cmd: '↓ + 필살', name: '퀘이크 스톰프', en: 'QUAKE STOMP', desc: '지면 충격파 · 하단 + 다운' },
+      { cmd: '초필', name: '프레셔 브레이커', en: 'PRESSURE BREAKER', desc: '대형 연타 그래플' },
+      { cmd: '공중 필살', name: '그라운드 제로', en: 'GROUND ZERO', desc: '공중 강하 지진 강타' }
     ],
-    quote: '부서진 것은 다시 세우면 된다.',
-    intro: '작은 놈, 뼈는 몇 개냐?'
+    quote: '압력은 내가 정한다.',
+    intro: '작은 놈. 뼈는 몇 개냐?'
   };
 
-  CHARS.zerok = {
-    id: 'zerok', name: 'ZERO-K', ko: '제로-K', role: '사이버 닌자', en: 'The Cyber Ninja',
+  CHARS.nova = {
+    id: 'nova', name: 'NOVA', ko: '노바', role: '사이버 아크로밧', en: 'The Cyber Acrobat',
     tag: 'TECHNICAL', stats: { power: 3, speed: 4, def: 3 },
     maxHp: 980, walk: 210, back: 176, jumpV: 680, gravity: 1920, dmgMul: .95, spdMul: .9, reachMul: .98, maxJumps: 1,
-    accent: '#5affe6', accent2: '#c6fff8', glow: '#1effc8',
+    accent: '#2fe8a4', accent2: '#a8ffe0', glow: '#00d98a',
     colors: {
-      skin: '#e8bf9c', skinShade: '#c69a76', suit: '#0e1622', suitLit: '#1d3049', suit2: '#17263a',
-      trim: '#5affe6', trim2: '#ff2f6e', hair: '#0d1320', eye: '#5affe6', scarf: '#e8234c',
-      boot: '#0b1119', aura: '#5affe6', metal: '#b9cddd',
-      gi: '#0e1622', giShade: '#1a2a3e', giDark: '#070d15', belt: '#ff2f6e',
-      armUp: '#17263a', armLow: '#1d3049', glove: '#0b1119', pants: '#12202f'
+      skin: '#d9b49c', skinShade: '#b08b74', suit: '#0c1512', suitLit: '#1b3a30', suit2: '#142a24',
+      trim: '#2fe8a4', trim2: '#e8fff4', hair: '#e8f2ee', eye: '#2fe8a4', scarf: '#2fe8a4',
+      boot: '#0a1210', aura: '#2fe8a4', metal: '#bcd8cc',
+      gi: '#0c1512', giShade: '#16261f', giDark: '#060c0a', belt: '#2fe8a4',
+      armUp: '#16261f', armLow: '#1b3a30', glove: '#0a1210', pants: '#0e1a16'
     },
     body: { s: 1, hurtH: 198, hurtW: 56, hip: 99, torso: 60, headR: 16.8, neck: 9.5, shoulderW: 27, upArm: 37, foreArm: 35, thigh: 49, shin: 49, foot: 26, wArm: 11.4, wLeg: 15.2, bulk: 1.0 },
     specials: [
-      { cmd: '필살', name: '플라즈마 단검', en: 'PLASMA EDGE', desc: '3연 플라즈마 베기' },
-      { cmd: '↓ + 필살', name: '중력 폭발', en: 'GRAVITY BURST', desc: '전방위 중력 폭발 · 양방향 타격' },
-      { cmd: '초필', name: '뇌전섬', en: 'THUNDER FLASH', desc: '연속 뇌전 참격' },
-      { cmd: '공중 필살', name: '공중 플라즈마 연사', en: 'AIR PLASMA BARRAGE', desc: '공중에서 3연발 플라즈마' }
+      { cmd: '필살', name: '링 블레이드', en: 'RING BLADE', desc: '3연 플라즈마 링 참격' },
+      { cmd: '↓ + 필살', name: '버스트 필드', en: 'BURST FIELD', desc: '전방위 폭발 · 양방향 타격' },
+      { cmd: '초필', name: '오비탈 스톰', en: 'ORBITAL STORM', desc: '연속 링 참격' },
+      { cmd: '공중 필살', name: '에어 링 배러지', en: 'AIR RING BARRAGE', desc: '공중에서 3연발 링' }
     ],
-    quote: '기록되지 않은 일격은 존재하지 않는다.',
-    intro: '당신의 데이터를 수집하겠다.'
+    quote: '무게를 지워볼까.',
+    intro: '어디까지 따라올 수 있어?'
   };
 
   /* ── moves ──────────────────────────────────────── */
   function movesFor(c) {
     var mv = normals(c);
     /* per-character flavour for the command normals */
-    if (c.id === 'reina') {
+    if (c.id === 'lynn') {
       mv.fLP.anim = 'dashSlash'; mv.fLP.phases[0].spark = 'slash';
       mv.jDHP.anim = 'diveSlash'; mv.jDHP.phases[0].spark = 'slash';
-    } else if (c.id === 'titan') {
+    } else if (c.id === 'volt') {
       mv.fLP.anim = 'lariat'; mv.fLP.phases[0].spark = 'heavy';
       mv.jDHP.anim = 'airPound'; mv.jDHP.phases[0].spark = 'quake';
-    } else if (c.id === 'zerok') {
+    } else if (c.id === 'nova') {
       mv.fLP.anim = 'blade'; mv.fLP.phases[0].spark = 'plasma';
       mv.jDHP.anim = 'diveSlash'; mv.jDHP.phases[0].spark = 'plasma';
     }
-    if (c.id === 'jin') {
+    if (c.id === 'kai') {
       mv.SP1 = atk({
-        id: 'SP1', name: '파동권', anim: 'wave', s: .16, a: .06, r: .34, cd: .45,
+        id: 'SP1', name: '임펄스 너클', anim: 'wave', s: .16, a: .06, r: .34, cd: .45,
         spawn: { t: .2, type: 'wave' }, meter: 0, sfx: 'fire',
         hb: [0, 0, 0, 0], dmg: 0,
         motion: [{ t0: .02, t1: .18, vx: 140 }]
       });
       mv.SP1.spawn.dmg = 96; mv.SP1.phases = [];
       mv.SP2 = atk({
-        id: 'SP2', name: '승룡권', anim: 'uppercut', s: .07, a: .26, r: .34, invuln: .22, cd: .5,
+        id: 'SP2', name: '라이징 훅', anim: 'uppercut', s: .07, a: .26, r: .34, invuln: .22, cd: .5,
         dmg: 132, hs: .5, bs: .2, stop: 10, kb: 110, up: 1, kd: true, meter: 0, spark: 'heavy',
         hb: [8, 70, 86, 150], sfx2: 'hitH',
         motion: [{ t0: .05, t1: .3, vx: 150, vy: -720 }]
       });
       mv.SUPER = atk({
-        id: 'SUPER', name: '진·파동폭', anim: 'superWave', cine: true, superMove: true, meterCost: 100,
+        id: 'SUPER', name: '오버드라이브 러시', anim: 'superWave', cine: true, superMove: true, meterCost: 100,
         dur: 2.9, sfx: 'super',
         multi: superPhases([
           [.62, .74, 34, 0, false, [20, 40, 500, 240], 'super', 'hitH', 1],
@@ -1268,7 +1322,7 @@
         ])
       });
       mv.AIRSP = atk({
-        id: 'AIRSP', name: '회전 공중 킥', anim: 'airSpinKick', air: true, s: .08, a: .24, r: .16,
+        id: 'AIRSP', name: '에어 스파이럴', anim: 'airSpinKick', air: true, s: .08, a: .24, r: .16,
         dmg: 0, meter: 0, spark: 'heavy', sfx2: 'hitH', dur: .62,
         multi: [
           { t0: .08, t1: .16, dmg: 36, hs: .3, bs: .14, stop: 5, kb: 60, hb: [6, 10, 102, 112], spark: 'slash' },
@@ -1277,9 +1331,9 @@
         motion: [{ t0: .04, t1: .32, vx: 270 }]
       });
     }
-    if (c.id === 'reina') {
+    if (c.id === 'lynn') {
       mv.SP1 = atk({
-        id: 'SP1', name: '전광 돌진 베기', anim: 'dashSlash', s: .07, a: .16, r: .28, cd: .42,
+        id: 'SP1', name: '플래시 래시', anim: 'dashSlash', s: .07, a: .16, r: .28, cd: .42,
         dmg: 44, hs: .3, bs: .13, stop: 6, kb: 60, meter: 0, spark: 'slash',
         hb: [10, 60, 104, 96], sfx2: 'hitL',
         motion: [{ t0: .05, t1: .24, vx: 780 }],
@@ -1289,7 +1343,7 @@
         ]
       });
       mv.SP2 = atk({
-        id: 'SP2', name: '그림자 백스탭', anim: 'backstab', s: .12, a: .16, r: .3, cd: .55,
+        id: 'SP2', name: '섀도 스텝', anim: 'backstab', s: .12, a: .16, r: .3, cd: .55,
         dmg: 0, meter: 0, spark: 'slash', sfx2: 'hitH', teleport: true, dur: .95, sfx: 'teleport',
         multi: [
           { t0: .16, t1: .26, dmg: 34, hs: .34, bs: .15, stop: 6, kb: 40, hb: [10, 40, 122, 152], spark: 'slash', sfx: 'hitL' },
@@ -1297,13 +1351,13 @@
         ]
       });
       mv.AIRSP = atk({
-        id: 'AIRSP', name: '공중 급강하 참격', anim: 'diveSlash', air: true, s: .06, a: .3, r: .1,
+        id: 'AIRSP', name: '에어 다이브 킥', anim: 'diveSlash', air: true, s: .06, a: .3, r: .1,
         dmg: 96, hs: .5, bs: .18, stop: 8, kb: 110, up: 1, kd: true, lvl: 'overhead', meter: 0,
         spark: 'slash', hb: [4, 10, 96, 130], sfx2: 'hitH', dur: .5,
         motion: [{ t0: 0, t1: .3, vx: 260, vy: 1100 }]
       });
       mv.SUPER = atk({
-        id: 'SUPER', name: '천화난무', anim: 'superSlash', cine: true, superMove: true, meterCost: 100,
+        id: 'SUPER', name: '바이올렛 스톰', anim: 'superSlash', cine: true, superMove: true, meterCost: 100,
         dur: 2.9, sfx: 'super',
         multi: superPhases([
           [.55, .62, 26, 0, false, [0, 30, 420, 240], 'slash', 'hitL', 1],
@@ -1317,9 +1371,9 @@
         ])
       });
     }
-    if (c.id === 'titan') {
+    if (c.id === 'volt') {
       mv.SP1 = atk({
-        id: 'SP1', name: '강철 래리어트', anim: 'lariat', s: .16, a: .2, r: .34, cd: .5, armor: .34,
+        id: 'SP1', name: '하이드로 래리어트', anim: 'lariat', s: .16, a: .2, r: .34, cd: .5, armor: .34,
         dmg: 78, hs: .36, bs: .16, stop: 9, kb: 240, meter: 0, spark: 'heavy',
         hb: [4, 70, 112, 80], sfx2: 'hitH',
         motion: [{ t0: .1, t1: .34, vx: 330 }],
@@ -1329,20 +1383,20 @@
         ]
       });
       mv.SP2 = atk({
-        id: 'SP2', name: '지진 스탬프', anim: 'pound', s: .28, a: .12, r: .4, cd: .6,
+        id: 'SP2', name: '퀘이크 스톰프', anim: 'pound', s: .28, a: .12, r: .4, cd: .6,
         dmg: 118, hs: .6, bs: .24, stop: 12, kb: 160, up: 1, kd: true, lvl: 'low', meter: 0,
         spark: 'quake', hb: [-70, 0, 300, 72], sfx2: 'hitH', shake: 22, dur: .85,
         spawn: { t: .3, type: 'quake', dmg: 46 },
         motion: [{ t0: .06, t1: .22, vx: 220 }]
       });
       mv.AIRSP = atk({
-        id: 'AIRSP', name: '메테오 프레스', anim: 'airPound', air: true, s: .08, a: .2, r: .1,
+        id: 'AIRSP', name: '그라운드 제로', anim: 'airPound', air: true, s: .08, a: .2, r: .1,
         dmg: 112, hs: .5, bs: .2, stop: 10, kb: 130, up: 1, kd: true, lvl: 'overhead', meter: 0,
         spark: 'quake', hb: [-40, 0, 180, 100], sfx2: 'hitH', dur: .5,
         motion: [{ t0: 0, t1: .25, vx: 200, vy: 1000 }]
       });
       mv.SUPER = atk({
-        id: 'SUPER', name: '기간트 브레이커', anim: 'superGrab', cine: true, superMove: true, meterCost: 100,
+        id: 'SUPER', name: '프레셔 브레이커', anim: 'superGrab', cine: true, superMove: true, meterCost: 100,
         dur: 3.0, sfx: 'super',
         multi: superPhases([
           [.6, .7, 30, 0, false, [0, 20, 380, 240], 'heavy', 'hitH', 1],
@@ -1354,9 +1408,9 @@
         ])
       });
     }
-    if (c.id === 'zerok') {
+    if (c.id === 'nova') {
       mv.SP1 = atk({
-        id: 'SP1', name: '플라즈마 단검', anim: 'blade', s: .08, a: .1, r: .24, cd: .38,
+        id: 'SP1', name: '링 블레이드', anim: 'blade', s: .08, a: .1, r: .24, cd: .38,
         dmg: 38, hs: .3, bs: .13, stop: 6, kb: 50, meter: 0, spark: 'plasma',
         hb: [12, 66, 98, 88], sfx2: 'hitL',
         motion: [{ t0: .06, t1: .3, vx: 340 }],
@@ -1367,7 +1421,7 @@
         ]
       });
       mv.SP2 = atk({
-        id: 'SP2', name: '중력 폭발', anim: 'gravityBurst', s: .16, a: .2, r: .3, cd: .7,
+        id: 'SP2', name: '버스트 필드', anim: 'gravityBurst', s: .16, a: .2, r: .3, cd: .7,
         dmg: 0, hs: .4, bs: .18, stop: 8, kb: 60, meter: 0, spark: 'gravity', armor: .34,
         hb: [0, 0, 0, 0], sfx2: 'hitH', dur: .86, sym: true,
         multi: [
@@ -1376,14 +1430,14 @@
         ]
       });
       mv.AIRSP = atk({
-        id: 'AIRSP', name: '공중 플라즈마 연사', anim: 'airBarrage', air: true, s: .08, a: .1, r: .2, cd: .3,
+        id: 'AIRSP', name: '에어 링 배러지', anim: 'airBarrage', air: true, s: .08, a: .1, r: .2, cd: .3,
         dmg: 0, meter: 0, spark: 'plasma', dur: .62, sfx: 'fire',
         spawn: { t: .07, type: 'plasmaAir', count: 3, gap: .09, dmg: 32 },
         motion: [{ t0: 0, t1: .2, vx: 120 }]
       });
       mv.AIRSP.phases = [];
       mv.SUPER = atk({
-        id: 'SUPER', name: '뇌전섬', anim: 'superThunder', cine: true, superMove: true, meterCost: 100,
+        id: 'SUPER', name: '오비탈 스톰', anim: 'superThunder', cine: true, superMove: true, meterCost: 100,
         dur: 3.0, sfx: 'super',
         multi: superPhases([
           [.58, .64, 26, 0, false, [0, 40, 440, 240], 'plasma', 'thunder', 1],
@@ -1400,11 +1454,16 @@
     return mv;
   }
 
-  var ORDER = ['jin', 'reina', 'titan', 'zerok'];
+  var ORDER = ['kai', 'lynn', 'volt', 'nova'];
   ORDER.forEach(function (id) { CHARS[id].moves = movesFor(CHARS[id]); });
 
   window.NF.CHARS = CHARS;
   window.NF.CHAR_ORDER = ORDER;
+})();
+/* generated by tools/make_sprites.py - do not edit by hand */
+(function(){
+  var NF = window.NF;
+  NF.SPR_META = {"kai":{"idle":{"w":213,"h":460,"gx":94.4,"gy":458.1},"walk":{"w":167,"h":453,"gx":73.7,"gy":455.7},"punch":{"w":272,"h":458,"gx":104.0,"gy":452.9},"kick":{"w":302,"h":373,"gx":116.0,"gy":397.7},"guard":{"w":212,"h":442,"gx":87.8,"gy":440.3},"hurt":{"w":281,"h":456,"gx":159.8,"gy":456.9}},"lynn":{"idle":{"w":190,"h":470,"gx":109.9,"gy":475.2},"walk":{"w":154,"h":476,"gx":76.8,"gy":477.8},"punch":{"w":287,"h":463,"gx":124.7,"gy":472.3},"kick":{"w":310,"h":438,"gx":134.5,"gy":436.4},"guard":{"w":168,"h":480,"gx":85.3,"gy":476.5},"hurt":{"w":304,"h":459,"gx":186.2,"gy":455.5}},"volt":{"idle":{"w":340,"h":500,"gx":179.3,"gy":499.6},"walk":{"w":344,"h":507,"gx":173.7,"gy":496.4},"punch":{"w":371,"h":475,"gx":163.8,"gy":490.2},"kick":{"w":371,"h":501,"gx":165.6,"gy":499.6},"guard":{"w":356,"h":472,"gx":173.2,"gy":470.3},"hurt":{"w":353,"h":486,"gx":148.1,"gy":474.6}},"nova":{"idle":{"w":386,"h":465,"gx":188.9,"gy":465.0},"walk":{"w":234,"h":478,"gx":109.6,"gy":469.3},"punch":{"w":387,"h":445,"gx":188.4,"gy":456.5},"kick":{"w":376,"h":473,"gx":202.5,"gy":470.7},"guard":{"w":349,"h":461,"gx":212.6,"gy":456.8},"hurt":{"w":358,"h":466,"gx":148.5,"gy":465.7}}};
 })();
 /* ══════════════════════════════════════════════════════════════════
    NEON FIST — fighter physics, combat, rounds
@@ -1596,11 +1655,11 @@
       }
       if (mv.armor) { this.armorT = Math.max(this.armorT, mv.armor); this.armorUsed = false; }
       if (mv.invuln) { this.invuln = Math.max(this.invuln, mv.invuln); }
-      if (id === 'SP2' && this.def.id === 'zerok') {
+      if (id === 'SP2' && this.def.id === 'nova') {
         GAME.ring(this.x, this.y - 100, this.def.accent2, 200, .5);
         GAME.shock(this.x, GROUND, this.def.accent, 260, .45);
       }
-      if (id === 'AIRSP' && this.def.id === 'jin') GAME.ring(this.x, this.y - 60, this.def.accent2, 96, .3);
+      if (id === 'AIRSP' && this.def.id === 'kai') GAME.ring(this.x, this.y - 60, this.def.accent2, 96, .3);
     } else {
       Audio.sfx('whiff', { pitch: id === 'HP' || id === 'cHP' || id === 'fLP' ? .7 : 1.1 });
       if (id === 'HP' || id === 'cHP' || id === 'jHP' || id === 'fLP' || id === 'jDHP') {
@@ -2209,7 +2268,7 @@
       }
       /* combo trial : this attack connected for the player */
       if (NF.Trial && NF.Trial.active && att === this.p1) NF.Trial.onLandHit(att, def, ph, mv);
-      /* armor: titan can eat one hit during lariat */
+      /* armor: volt can eat one hit during lariat */
       if (def.armorT > 0 && !def.armorUsed && !ph.kd) {
         def.armorUsed = true;
         def.hp = Math.max(1, def.hp - Math.round(ph.dmg * .35));
@@ -2962,10 +3021,10 @@
   var clamp = NF.clamp, lerp = NF.lerp, rand = NF.rand, sign = NF.sign, rgba = NF.rgba, shade = NF.shade, poly = NF.poly;
   var GROUND = NF.GROUND, WORLD_W = NF.WORLD_W;
 
-  /* ══════════ SANABI-style artwork (portraits + key visual) ══════════ */
+  /* ══════════ 3D portraits + arena key visual ══════════ */
   NF.Art = { portraits: {}, thumb: {}, keyvis: null, ok: {} };
   (function () {
-    ['jin', 'reina', 'titan', 'zerok'].forEach(function (id) {
+    ['kai', 'lynn', 'volt', 'nova'].forEach(function (id) {
       var im = new Image();
       im.onload = function () {
         NF.Art.ok[id] = true;
@@ -2977,13 +3036,13 @@
         } catch (e) { }
       };
       im.onerror = function () { NF.Art.ok[id] = false; };
-      im.src = 'assets/' + id + '.png';
+      im.src = 'assets/' + id + '.jpg';
       NF.Art.portraits[id] = im;
     });
     var kv = new Image();
     kv.onload = function () { NF.Art.ok.keyvis = true; };
     kv.onerror = function () { NF.Art.ok.keyvis = false; };
-    kv.src = 'assets/sanabi-bg.png';
+    kv.src = 'assets/arena.jpg';
     NF.Art.keyvis = kv;
   })();
   NF.artReady = function (id) { return !!NF.Art.ok[id]; };
@@ -3800,477 +3859,137 @@
     g.beginPath(); g.ellipse(x, y, Math.abs(rx), Math.abs(ry), rot || 0, 0, TAU); g.fillStyle = fill; g.fill();
   }
 
-  /* ══════════ fighter ══════════ */
-  function blobCircle(g, x, y, r, color, outline, extra) {
-    if (outline) { g.beginPath(); g.arc(x, y, Math.max(.4, r + (extra || 2.2)), 0, TAU); g.fillStyle = outline; g.fill(); }
-    g.beginPath(); g.arc(x, y, Math.max(.4, r), 0, TAU); g.fillStyle = color; g.fill();
+  /* ══════════ 3D fighter sprites ══════════
+     Fighters are pre-rendered 3D art drawn as transparent PNGs with
+     squash/stretch, dash lean, impact flash and neon afterimage ghosts.   */
+  NF.SPR = {};
+  NF.SPR_READY = {};
+  var SPR_POSES = ['idle', 'walk', 'punch', 'kick', 'guard', 'hurt'];
+  (function () {
+    ['kai', 'lynn', 'volt', 'nova'].forEach(function (id) {
+      var set = NF.SPR[id] = {};
+      NF.SPR_READY[id] = false;
+      SPR_POSES.forEach(function (p) {
+        var im = new Image();
+        im.onload = function () { set[p] = im; if (p === 'idle') NF.SPR_READY[id] = true; };
+        im.src = 'assets/spr/' + id + '_' + p + '.png';
+      });
+    });
+  })();
+
+  /* per-pose nudges keeping every frame's feet on the floor */
+  var SPR_FIX = {
+    kai: { kick: { s: 1.2, dy: -8 } }
+  };
+
+  var tintCache = {};
+  function tinted(img, color) {
+    var key = (img.src || '') + '|' + color;
+    var hit = tintCache[key];
+    if (hit) return hit;
+    var cv = mkCanvas(img.width, img.height), c = cv.getContext('2d');
+    c.drawImage(img, 0, 0);
+    c.globalCompositeOperation = 'source-in';
+    c.fillStyle = color;
+    c.fillRect(0, 0, cv.width, cv.height);
+    tintCache[key] = cv;
+    return cv;
   }
-  function taper(g, a, b, w1, w2, color, outline, extra) {
-    var ang = Math.atan2(b.y - a.y, b.x - a.x);
-    var nx = Math.cos(ang + PI / 2), ny = Math.sin(ang + PI / 2);
-    function path(off) {
-      g.beginPath();
-      g.moveTo(a.x + nx * (w1 + off), a.y + ny * (w1 + off));
-      g.lineTo(b.x + nx * (w2 + off), b.y + ny * (w2 + off));
-      g.lineTo(b.x - nx * (w2 + off), b.y - ny * (w2 + off));
-      g.lineTo(a.x - nx * (w1 + off), a.y - ny * (w1 + off));
-      g.closePath();
-      g.moveTo(a.x + w1 + off, a.y); g.arc(a.x, a.y, Math.max(.4, w1 + off), 0, TAU);
-      g.moveTo(b.x + w2 + off, b.y); g.arc(b.x, b.y, Math.max(.4, w2 + off), 0, TAU);
-    }
-    if (outline && extra) { path(extra); g.fillStyle = outline; g.fill(); }
-    path(0); g.fillStyle = color; g.fill();
-  }
-  function rimLine(g, a, b, w1, w2, color) {
-    var ang = Math.atan2(b.y - a.y, b.x - a.x);
-    var nx = Math.cos(ang + PI / 2), ny = Math.sin(ang + PI / 2);
-    g.strokeStyle = color; g.lineWidth = Math.max(.9, w1 * .16); g.lineCap = 'round';
-    g.beginPath();
-    g.moveTo(a.x + nx * w1 * .5 + w1 * .7, a.y + ny * w1 * .5);
-    g.lineTo(b.x + nx * w2 * .5 + w2 * .7, b.y + ny * w2 * .5);
-    g.stroke();
+
+  var KICK_ANIMS = { sweep: 1, airKick: 1, airPound: 1, diveSlash: 1, airSpinKick: 1, pound: 1, superGrab: 1 };
+  function spriteFrame(f) {
+    var st = f.state || 'idle';
+    if (st === 'attack' && f.move) return KICK_ANIMS[f.move.anim] ? 'kick' : 'punch';
+    if (st === 'walk' || st === 'walkBack' || st === 'run' || st === 'dash' || st === 'backstep') return 'walk';
+    if (st === 'jump') return 'kick';
+    if (st === 'crouch' || st === 'blockLow' || st === 'blockstun') return 'guard';
+    if (st === 'hitstun' || st === 'hitAir' || st === 'grabbed' || st === 'stunned' ||
+      st === 'knockdown' || st === 'ko') return 'hurt';
+    if (st === 'win') return 'punch';
+    return 'idle';
   }
 
   NF.drawFighter = function (g, f, o) {
     o = o || {};
-    var b = f.def.body, cols = f.def.colors, id = f.def.id;
-    var P = o.pose || NF.computePose(f);
-    var flash = o.flash || 0;
-    var A = o.alpha == null ? 1 : o.alpha;
-    var tintCol = o.tint || null;
-    var OUT = 'rgba(9,11,20,0.96)';
-    var white = flash > 0;
+    var def = f.def;
+    if (!def) return;
+    var id = def.id, set = NF.SPR[id], meta = NF.SPR_META && NF.SPR_META[id];
+    if (!set || !meta) return;
+    var key = spriteFrame(f);
+    var img = set[key] || set.idle;
+    var m = meta[key] || meta.idle, mi = meta.idle;
+    if (!img || !m || !mi) return;            /* frame still decoding */
 
-    var hip = { x: P.hipX, y: b.hip - P.hipDip };
-    var lean = P.lean;
-    var chest = { x: hip.x + Math.sin(lean) * b.torso * .66, y: hip.y + Math.cos(lean) * b.torso };
-    var sxv = Math.cos(lean) * b.shoulderW * .5, syv = -Math.sin(lean) * b.shoulderW * .5;
-    var shF = { x: chest.x + sxv, y: chest.y + syv };
-    var shB = { x: chest.x - sxv, y: chest.y - syv };
-    var neck = { x: chest.x + Math.sin(lean) * b.neck, y: chest.y + Math.cos(lean) * b.neck };
-    var headAng = lean + (P.headTilt || 0);
-    var head = { x: neck.x + Math.sin(headAng) * b.headR * 1.02, y: neck.y + Math.cos(headAng) * b.headR * 1.02 };
-    var armF = armChain(shF, P.aF[0], P.aF[1], b.upArm, b.foreArm);
-    var armB = armChain(shB, P.aB[0], P.aB[1], b.upArm, b.foreArm);
-    var footF = { x: P.fF[0], y: P.fF[1] };
-    var footB = { x: P.fB[0], y: P.fB[1] };
-    var legF = legChain(hip, footF, b.thigh, b.shin);
-    var legB = legChain(hip, footB, b.thigh, b.shin);
+    var b = def.body;
+    var sc = b.hurtH / mi.h;                  /* one height for every pose */
+    var fix = SPR_FIX[id] && SPR_FIX[id][key];
+    if (fix && fix.s) sc *= fix.s;
+    if (o.scale) sc *= o.scale;
+
+    var st = f.state || ('win' === f.state ? 'win' : 'idle'), t = f.t || 0;
+    var sq = 1, sx = 1, bob = 0, tilt = 0, rot = 0;
+    if (st === 'idle') {
+      var br = Math.sin(t * 3.05);
+      bob = br * 1.1; sq = 1 + br * .006;
+    } else if (st === 'walk' || st === 'walkBack') {
+      var sw = Math.sin(t * 9.5);
+      bob = -Math.abs(sw) * 2.4; tilt = .028 + sw * .012;
+    } else if (st === 'run') {
+      bob = -Math.abs(Math.sin(t * 17.5)) * 3.2; tilt = .1; sx = 1.02;
+    } else if (st === 'dash') {
+      tilt = .16; sx = 1.06; bob = -1;
+    } else if (st === 'backstep') {
+      tilt = -.12;
+    } else if (st === 'jump') {
+      tilt = f.vy > 60 ? .06 : -.05;
+      sq = f.vy > 60 ? 1.03 : .97;
+    } else if (st === 'attack' && f.move) {
+      var pp = clamp((f.moveT || 0) / (f.move.dur || .3), 0, 1);
+      var drive = clamp(pp / .35, 0, 1);
+      tilt = -.05 + drive * .11 - clamp((pp - .75) / .25, 0, 1) * .06;
+      sq = 1 + Math.sin(clamp(pp / .3, 0, 1) * PI) * .03;
+      bob = -1.5 - drive * 1.5;
+    } else if (st === 'hitstun') {
+      tilt = -.14 - Math.sin(t * 30) * .02; bob = -1.5;
+    } else if (st === 'hitAir') {
+      tilt = -.3; rot = -.18;
+    } else if (st === 'blockstun') {
+      tilt = -.06; bob = -1;
+    } else if (st === 'crouch' || st === 'blockLow') {
+      sq = .84;
+    } else if (st === 'knockdown' || st === 'ko') {
+      rot = -(f.bodyRot || 1.1);
+    } else if (st === 'grabbed') {
+      tilt = -.12;
+    } else if (st === 'win') {
+      bob = Math.sin(t * 5.2) * 1.2 - 1;
+    }
+
     var flip = o.flipY ? -1 : 1;
-    var hipW = 15.5 * b.bulk, chestW = b.shoulderW * .7, waistW = hipW * .88;
+    var gx = m.gx + ((fix && fix.dx) || 0);
+    var gy = m.gy + ((fix && fix.dy) || 0) - bob;
+    var A = o.alpha == null ? 1 : o.alpha;
 
     g.save();
-    g.translate(f.x + (o.ox || 0), f.y + (o.oy || 0));
-    g.scale(f.facing * (o.scale || 1), -(o.scale || 1) * flip);
     g.globalAlpha = A;
-    if (P.rot) g.rotate(P.rot);
-    if (o.ySquash) g.scale(1, o.ySquash);
-
-    function col(k, sil) {
-      if (sil) return OUT;
-      if (white) return 'rgba(255,255,255,' + (0.35 + flash * 0.65) + ')';
-      if (tintCol) return tintCol;
-      return cols[k] || '#888';
+    g.translate(f.x + (o.ox || 0), f.y + (o.oy || 0));
+    g.scale(f.facing * sc * sx, flip * sc * sq * (o.ySquash || 1));
+    if (rot) {
+      var piv = mi.h * .46;
+      g.translate(0, -piv); g.rotate(rot); g.translate(0, piv);
     }
-
-    function torsoPath(lw) {
-      g.beginPath();
-      g.moveTo(hip.x - hipW - lw, hip.y + 4);
-      g.bezierCurveTo(hip.x - waistW - lw, hip.y + b.torso * .5, chest.x - chestW * .92 - lw, chest.y - b.torso * .3, chest.x - chestW - lw, chest.y + 2);
-      g.quadraticCurveTo(chest.x - chestW * .35, chest.y + b.headR * .7 + lw, chest.x + chestW * .1, chest.y + b.headR * .62 + lw);
-      g.bezierCurveTo(chest.x + chestW * .95 + lw, chest.y - b.torso * .3, hip.x + waistW + lw, hip.y + b.torso * .5, hip.x + hipW + lw, hip.y + 4);
-      g.closePath();
-    }
-
-    function body(sil) {
-      var E = sil ? 2.2 : 0;
-      var oc = sil ? null : OUT;
-      /* back leg */
-      taper(g, { x: hip.x - 3, y: hip.y }, legB.k, b.wLeg * .92 + E, b.wLeg * .72 + E, col('pants', sil), null);
-      taper(g, legB.k, { x: legB.f.x - 2, y: legB.f.y + 6 }, b.wLeg * .7 + E, b.wLeg * .52 + E, col('pants', sil), null);
-      if (!sil) {
-        taper(g, { x: hip.x - 3, y: hip.y }, legB.k, b.wLeg * .92, b.wLeg * .72, shade(cols.pants, -.34), null);
-        taper(g, legB.k, { x: legB.f.x - 2, y: legB.f.y + 6 }, b.wLeg * .7, b.wLeg * .52, shade(cols.pants, -.44), null);
-      }
-      drawShoe(g, legB.f, b, sil ? OUT : shade(cols.boot, -.3), null, b.foot, E);
-      /* back arm */
-      taper(g, shB, armB.e, b.wArm * .9 + E, b.wArm * .76 + E, col('armUp', sil), null);
-      taper(g, armB.e, armB.h, b.wArm * .76 + E, b.wArm * .58 + E, col('armLow', sil), null);
-      if (!sil) {
-        taper(g, shB, armB.e, b.wArm * .9, b.wArm * .76, shade(cols.armUp, -.36), null);
-        taper(g, armB.e, armB.h, b.wArm * .76, b.wArm * .58, shade(cols.armLow, -.32), null);
-        drawHand(g, f, P, armB.h, armB.ang, col, { dim: true, sil: false });
-      } else {
-        blobCircle(g, armB.h.x, armB.h.y, b.wArm * .6 + E, OUT, null);
-      }
-      /* shoulders + pelvis (behind torso) */
-      blobCircle(g, shB.x, shB.y, b.wArm * .8 + E, col('armUp', sil), null);
-      blobCircle(g, shF.x, shF.y, b.wArm * .84 + E, col('armUp', sil), null);
-      blobCircle(g, hip.x, hip.y + 2, hipW * .94 + E, col('giDark', sil), null);
-      /* torso */
-      torsoPath(E); g.fillStyle = col('gi', sil); g.fill();
-      if (!sil) {
-        var tg = g.createLinearGradient(chest.x + chestW, chest.y, chest.x - chestW, chest.y - 6);
-        tg.addColorStop(0, col('gi'));
-        tg.addColorStop(.42, col('giShade'));
-        tg.addColorStop(1, col('giDark'));
-        torsoPath(0); g.fillStyle = tg; g.fill();
-        g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 2;
-        g.beginPath();
-        g.moveTo(neck.x - b.headR * .3, neck.y - 4);
-        g.quadraticCurveTo(chest.x - chestW * .3, chest.y + 2, shB.x, shB.y);
-        g.stroke();
-      }
-      /* front leg */
-      taper(g, { x: hip.x + 4, y: hip.y }, legF.k, b.wLeg * .98 + E, b.wLeg * .78 + E, col('pants', sil), null);
-      taper(g, legF.k, { x: legF.f.x, y: legF.f.y + 6 }, b.wLeg * .74 + E, b.wLeg * .56 + E, col('pants', sil), null);
-      if (!sil) {
-        taper(g, { x: hip.x + 4, y: hip.y }, legF.k, b.wLeg * .98, b.wLeg * .78, col('pants'), null);
-        taper(g, legF.k, { x: legF.f.x, y: legF.f.y + 6 }, b.wLeg * .74, b.wLeg * .56, shade(cols.pants, -.06), null);
-      }
-      drawShoe(g, legF.f, b, sil ? OUT : col('boot'), null, b.foot, E);
-      /* clothing details sit under the head */
-      if (!sil) drawTorsoDecor(g, f, P, { hip: hip, chest: chest, shF: shF, shB: shB, hw: hipW, sw: chestW }, col, o.noOutline ? null : OUT);
-      /* neck + head */
-      taper(g, { x: neck.x, y: neck.y - b.headR * .2 }, head, b.neck * .6 + E, b.neck * .52 + E, col('skinShade', sil), null);
-      drawHead(g, f, P, head, headAng, col, sil ? null : OUT, o, sil, E);
-      /* front arm */
-      taper(g, shF, armF.e, b.wArm + E, b.wArm * .82 + E, col('armUp', sil), null);
-      taper(g, armF.e, armF.h, b.wArm * .8 + E, b.wArm * .58 + E, col('armLow', sil), null);
-      if (!sil) {
-        taper(g, shF, armF.e, b.wArm, b.wArm * .82, col('armUp'), null);
-        taper(g, armF.e, armF.h, b.wArm * .8, b.wArm * .58, col('armLow'), null);
-        if (!o.noOutline) {
-          rimLine(g, shF, armF.e, b.wArm, b.wArm * .82, rgba(f.def.accent, white ? .06 : .26));
-          rimLine(g, armF.e, armF.h, b.wArm * .8, b.wArm * .58, rgba(f.def.accent, white ? .06 : .26));
-        }
-        drawHand(g, f, P, armF.h, armF.ang, col, o);
-      } else {
-        blobCircle(g, armF.h.x, armF.h.y, b.wArm * .62 + E, OUT, null);
-      }
-      if (!sil) {
-        if (P.wpn > .05 && id !== 'titan') drawWeapon(g, f, P, armF, col, o);
-      }
-    }
-
-    var simple = o.noOutline || tintCol || white;
-    if (!simple) body(true);
-    body(false);
-    if (!o.noOutline && !white && !tintCol) {
-      /* outer ink pass already applied; add soft contact shading */
+    if (tilt) g.rotate(tilt);
+    g.drawImage(o.tint ? tinted(img, o.tint) : img, -gx, -gy, m.w, m.h);
+    if (o.flash > .02 && !o.tint) {
+      g.globalCompositeOperation = 'lighter';
+      g.globalAlpha = A * clamp(o.flash, 0, 1) * .5;
+      g.drawImage(tinted(img, '#ffffff'), -gx, -gy, m.w, m.h);
     }
     g.restore();
     g.globalAlpha = 1;
   };
 
-  function drawShoe(g, foot, b, color, outline, size, E) {
-    g.save();
-    g.translate(foot.x, foot.y);
-    var rx = size * .74 + (E || 0), ry = Math.max(4.6, b.wLeg * .48) + (E || 0);
-    if (outline) {
-      g.beginPath(); g.ellipse(size * .2, size * .28, rx + 2, ry + 2, 0, 0, TAU); g.fillStyle = outline; g.fill();
-    }
-    g.beginPath(); g.ellipse(size * .2, size * .28, rx, ry, 0, 0, TAU);
-    g.fillStyle = color; g.fill();
-    if (!E) {
-      g.beginPath(); g.ellipse(size * .62, size * .22, rx * .4, ry * .6, 0, 0, TAU);
-      g.fillStyle = shade(color, .16); g.fill();
-    }
-    g.restore();
-  }
-
-  function drawHand(g, f, P, h, ang, col, o) {
-    var b = f.def.body;
-    if (f.def.id === 'titan') {
-      blobCircle(g, h.x, h.y, b.wArm * .9, col('metal'), null);
-      if (!o || !o.dim) blobCircle(g, h.x + b.wArm * .16, h.y - b.wArm * .12, b.wArm * .52, shade(f.def.colors.metal, -.24), null);
-    } else {
-      blobCircle(g, h.x, h.y, b.wArm * .56, col('glove') || col('skin'), null);
-      if (!o || !o.dim) {
-        g.beginPath(); g.arc(h.x + b.wArm * .1, h.y - b.wArm * .08, b.wArm * .3, 0, TAU);
-        g.fillStyle = shade(col('glove') || col('skin'), .18); g.fill();
-        g.strokeStyle = 'rgba(9,11,20,0.5)'; g.lineWidth = 1.4;
-        g.beginPath(); g.moveTo(h.x - b.wArm * .3, h.y + b.wArm * .1); g.lineTo(h.x + b.wArm * .35, h.y + b.wArm * .06); g.stroke();
-      }
-    }
-    if (o && o.dim) return;
-    if (P.glow > .1) {
-      g.save();
-      g.globalCompositeOperation = 'lighter';
-      var gr = g.createRadialGradient(h.x, h.y, 1, h.x, h.y, 34 * P.glow);
-      gr.addColorStop(0, rgba(f.def.accent, .8 * P.glow));
-      gr.addColorStop(1, rgba(f.def.accent, 0));
-      g.fillStyle = gr; g.beginPath(); g.arc(h.x, h.y, 34 * P.glow, 0, TAU); g.fill();
-      g.restore();
-    }
-  }
-
-  function drawWeapon(g, f, P, arm, col, o) {
-    var id = f.def.id;
-    var h = arm.h, ang = arm.ang;
-    var len = id === 'zerok' ? 74 : (id === 'reina' ? 34 : 30);
-    var w = id === 'zerok' ? 6.5 : 8;
-    var ex = h.x + Math.sin(ang + .12) * len * P.wpn, ey = h.y - Math.cos(ang + .12) * len * P.wpn;
-    g.save();
-    g.globalCompositeOperation = 'lighter';
-    g.lineCap = 'round';
-    g.strokeStyle = rgba(f.def.accent, .32); g.lineWidth = w + 11;
-    g.beginPath(); g.moveTo(h.x, h.y); g.lineTo(ex, ey); g.stroke();
-    g.strokeStyle = rgba(f.def.accent, .9); g.lineWidth = w + 2;
-    g.beginPath(); g.moveTo(h.x, h.y); g.lineTo(ex, ey); g.stroke();
-    g.strokeStyle = '#ffffff'; g.lineWidth = Math.max(1.5, w * .36);
-    g.beginPath(); g.moveTo(h.x, h.y); g.lineTo(ex, ey); g.stroke();
-    g.restore();
-    g.strokeStyle = '#1c2433'; g.lineWidth = 5.5; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(h.x - Math.sin(ang) * 7, h.y + Math.cos(ang) * 7); g.lineTo(h.x, h.y); g.stroke();
-    g.strokeStyle = rgba(f.def.accent, .9); g.lineWidth = 2;
-    g.beginPath(); g.moveTo(h.x - Math.sin(ang) * 6, h.y + Math.cos(ang) * 6); g.lineTo(h.x, h.y); g.stroke();
-  }
-
-  function drawTorsoDecor(g, f, P, S, col, outline) {
-    var id = f.def.id, b = f.def.body;
-    var hip = S.hip, chest = S.chest, sw = S.sw, hw = S.hw;
-    if (id === 'jin') {
-      /* V-neck opening */
-      g.beginPath();
-      g.moveTo(chest.x + sw * .18, chest.y + b.headR * .5);
-      g.lineTo(chest.x + sw * .46, chest.y + 2);
-      g.lineTo(chest.x + sw * .2, chest.y - b.torso * .18);
-      g.closePath();
-      g.fillStyle = col('skin'); g.fill();
-      /* lapel lines */
-      g.strokeStyle = 'rgba(120,108,92,0.55)'; g.lineWidth = 1.8; g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(chest.x + sw * .36, chest.y + b.headR * .5);
-      g.quadraticCurveTo(chest.x + sw * .1, chest.y - b.torso * .2, hip.x - hw * .2, hip.y + 8);
-      g.stroke();
-      g.beginPath();
-      g.moveTo(chest.x + sw * .62, chest.y + b.headR * .3);
-      g.quadraticCurveTo(chest.x + sw * .4, chest.y - b.torso * .25, hip.x + hw * .1, hip.y + 8);
-      g.stroke();
-      g.save();
-      g.translate(hip.x, hip.y + 5); g.rotate(-P.lean * .6);
-      g.fillStyle = col('belt'); g.fillRect(-hw - 4, -3.6, (hw + 4) * 2, 7.2);
-      g.fillStyle = shade(f.def.colors.belt, .34); g.fillRect(-hw - 4, 1.8, (hw + 4) * 2, 1.5);
-      g.fillStyle = shade(f.def.colors.belt, .12); g.fillRect(-4.5, -4.4, 9, 9);
-      g.restore();
-      g.strokeStyle = col('band'); g.lineWidth = 5.5; g.lineCap = 'round';
-      var wob = Math.sin(f.t * 6) * 4;
-      g.beginPath(); g.moveTo(chest.x - b.headR * .5, chest.y + b.headR * 1.5);
-      g.quadraticCurveTo(chest.x - b.headR * 1.9, chest.y + b.headR * 1.2 + wob, chest.x - b.headR * 2.5, chest.y + b.headR * 1.7 - wob);
-      g.stroke();
-    } else if (id === 'reina') {
-      g.strokeStyle = rgba(f.def.colors.trim, .95); g.lineWidth = 2.8; g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(chest.x + sw * .78, chest.y + 2);
-      g.quadraticCurveTo(chest.x + sw * .1, chest.y - b.torso * .32, hip.x + hw * .55, hip.y + 10);
-      g.stroke();
-      g.strokeStyle = rgba(f.def.colors.trim, .45); g.lineWidth = 1.6;
-      g.beginPath();
-      g.moveTo(chest.x - sw * .6, chest.y + 2);
-      g.quadraticCurveTo(chest.x - sw * .14, chest.y - b.torso * .24, hip.x - hw * .4, hip.y + 8);
-      g.stroke();
-      g.fillStyle = col('trim'); g.fillRect(hip.x - hw - 2, hip.y + 4, hw * 2 + 4, 3.6);
-      blobCircle(g, S.shF.x + 4, S.shF.y + 2, b.wArm * 1.06, shade(f.def.colors.suit2, .02), outline, 1.8);
-      g.fillStyle = col('trim');
-      g.fillRect(hip.x + 3, hip.y - b.thigh * .36, 14, 3.2);
-    } else if (id === 'titan') {
-      g.beginPath();
-      g.moveTo(chest.x - sw * .9, chest.y - 2);
-      g.quadraticCurveTo(chest.x, chest.y - b.torso * .38, chest.x + sw * .84, chest.y);
-      g.lineTo(chest.x + sw * .52, chest.y + b.torso * .32);
-      g.lineTo(chest.x - sw * .52, chest.y + b.torso * .3);
-      g.closePath();
-      g.fillStyle = shade(f.def.colors.armor, -.04); g.fill();
-      g.strokeStyle = rgba(f.def.colors.metal, .55); g.lineWidth = 2; g.stroke();
-      g.strokeStyle = col('belt'); g.lineWidth = 9; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(chest.x - sw * .9, chest.y + b.torso * .18); g.lineTo(hip.x + hw * .7, hip.y + 6); g.stroke();
-      blobCircle(g, S.shF.x + 7, S.shF.y + 2, b.wArm * .86, shade(f.def.colors.armorLit, -.04), outline, 2.2);
-      blobCircle(g, S.shB.x - 7, S.shB.y + 2, b.wArm * .8, shade(f.def.colors.armor, .1), outline, 2.2);
-      g.fillStyle = col('metal');
-      NF.roundRect(g, hip.x - 15, hip.y, 30, 14, 4); g.fill();
-      g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1.4; g.stroke();
-    } else if (id === 'zerok') {
-      g.save();
-      g.globalCompositeOperation = 'lighter';
-      g.strokeStyle = rgba(f.def.colors.trim, .8); g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(chest.x + sw * .62, chest.y - b.torso * .32);
-      g.lineTo(chest.x + sw * .22, chest.y - b.torso * .05);
-      g.lineTo(chest.x + sw * .4, hip.y + 16);
-      g.stroke();
-      g.beginPath();
-      g.moveTo(chest.x - sw * .45, chest.y - b.torso * .24);
-      g.lineTo(chest.x - sw * .18, hip.y + 12);
-      g.stroke();
-      g.restore();
-      blobCircle(g, chest.x + 2, chest.y - b.torso * .12, 5.4, '#0d1622', outline, 1.4);
-      g.beginPath(); g.arc(chest.x + 2, chest.y - b.torso * .12, 3.4, 0, TAU); g.fillStyle = f.def.colors.trim; g.fill();
-      g.fillStyle = col('belt'); g.fillRect(hip.x - hw, hip.y + 3, hw * 2, 5);
-    }
-  }
-  function roundRectSafe(g, x, y, w, h, r) { NF.roundRect(g, x, y, w, h, r); }
-
-  function drawHead(g, f, P, head, headAng, col, outline, o, sil, E) {
-    var b = f.def.body, r = b.headR, id = f.def.id;
-    var R = r + (E || 0);
-    g.save();
-    g.translate(head.x, head.y);
-    g.rotate(-headAng * .45);
-    if (sil) {
-      g.beginPath(); g.ellipse(0, 0, R * .94, R * 1.04, 0, 0, TAU);
-      g.fillStyle = 'rgba(9,11,20,0.96)'; g.fill();
-      g.restore();
-      return;
-    }
-
-    /* ear */
-    ell(g, -R * .66, -R * .06, R * .2, R * .27, 0, col('skinShade'));
-    /* skull */
-    ell(g, 0, 0, R * .9, R * 1.0, 0, col('skin'));
-    /* back-of-head shade */
-    g.save();
-    g.beginPath(); g.ellipse(0, 0, R * .9, R * 1.0, 0, 0, TAU); g.clip();
-    var sg = g.createLinearGradient(-R * .9, 0, R * .2, 0);
-    sg.addColorStop(0, rgba(f.def.colors.skinShade, .85));
-    sg.addColorStop(1, rgba(f.def.colors.skinShade, 0));
-    g.fillStyle = sg; g.fillRect(-R, -R, R * 2, R * 2);
-    g.restore();
-    /* jaw / chin */
-    g.beginPath();
-    g.moveTo(R * .18, -R * .92);
-    g.quadraticCurveTo(R * .86, -R * .5, R * .78, R * .05);
-    g.quadraticCurveTo(R * .7, R * .5, R * .34, R * .66);
-    g.lineTo(R * .1, R * .3);
-    g.closePath();
-    g.fillStyle = col('skin'); g.fill();
-    if (outline) { g.strokeStyle = outline; g.lineWidth = 1.8; g.stroke(); }
-
-    if (id === 'zerok') {
-      /* cyber mask + visor */
-      g.beginPath();
-      g.moveTo(-R * .95, R * .5);
-      g.quadraticCurveTo(0, R * 1.05, R * .9, R * .52);
-      g.lineTo(R * .86, -R * .12);
-      g.quadraticCurveTo(0, R * .12, -R * .95, R * .02);
-      g.closePath();
-      g.fillStyle = col('suit'); g.fill();
-      if (outline) { g.strokeStyle = outline; g.lineWidth = 2; g.stroke(); }
-      g.beginPath();
-      g.moveTo(R * .06, R * .3);
-      g.lineTo(R * .84, R * .16);
-      g.lineTo(R * .8, -R * .12);
-      g.lineTo(R * .04, R * .02);
-      g.closePath();
-      g.fillStyle = '#08131c'; g.fill();
-      g.save();
-      g.fillStyle = rgba(f.def.colors.trim, .30);
-      g.fillRect(R * .04, R * .0, R * .8, R * .22);
-      g.fillStyle = f.def.colors.trim;
-      g.fillRect(R * .1, R * .04, R * .66, R * .1);
-      g.restore();
-      /* scarf around neck */
-      var wob2 = Math.sin(f.t * 7) * R * .3;
-      g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = R * .3 + 4.5; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(-R * .6, -R * .85);
-      g.quadraticCurveTo(-R * 1.8, -R * .7 + wob2, -R * 2.5, -R * .1 + wob2 * 1.3); g.stroke();
-      g.strokeStyle = col('scarf'); g.lineWidth = R * .3;
-      g.beginPath(); g.moveTo(-R * .6, -R * .85);
-      g.quadraticCurveTo(-R * 1.8, -R * .7 + wob2, -R * 2.5, -R * .1 + wob2 * 1.3); g.stroke();
-      g.fillStyle = col('suit');
-      poly(g, [[-R * 1.0, R * .62], [-R * .5, R * 1.02], [R * .2, R * .95], [-R * .1, R * .55]]);
-      g.fill();
-      g.restore();
-      return;
-    }
-
-    /* eyes */
-    var ex = R * .38, ey = R * .12;
-    g.beginPath();
-    g.ellipse(ex, ey, R * .26, R * .17, -.12, 0, TAU);
-    g.fillStyle = '#f7fbff'; g.fill();
-    if (outline) { g.strokeStyle = 'rgba(20,18,26,0.65)'; g.lineWidth = 1.1; g.stroke(); }
-    ell(g, ex + R * .06, ey - R * .01, R * .11, R * .14, 0, col('eye'));
-    ell(g, ex + R * .1, ey + R * .05, R * .04, R * .05, 0, 'rgba(255,255,255,0.8)');
-    /* brow */
-    g.strokeStyle = id === 'titan' ? shade(f.def.colors.skinShade, -.45) : shade(f.def.colors.hair, .1);
-    g.lineWidth = R * .16; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(R * .14, R * .44); g.lineTo(R * .64, R * .34); g.stroke();
-    /* nose */
-    g.strokeStyle = rgba(f.def.colors.skinShade, .9); g.lineWidth = R * .1;
-    g.beginPath(); g.moveTo(R * .78, R * .06); g.lineTo(R * .8, -R * .12); g.stroke();
-    /* mouth */
-    g.strokeStyle = shade(f.def.colors.skinShade, -.35); g.lineWidth = R * .1;
-    g.beginPath(); g.moveTo(R * .36, -R * .46); g.lineTo(R * .64, -R * .48); g.stroke();
-
-    /* hair */
-    if (id === 'jin') {
-      g.beginPath();
-      var pts = [[-R * .95, R * .3], [-R * 1.02, R * .82], [-R * .58, R * .66], [-R * .72, R * 1.2],
-        [-R * .22, R * .82], [-R * .02, R * 1.32], [R * .36, R * .86], [R * .52, R * 1.12],
-        [R * .62, R * .72], [R * .96, R * .8], [R * .88, R * .3], [R * .3, R * .52], [-R * .3, R * .5]];
-      poly(g, pts); g.fillStyle = col('hair'); g.fill();
-      g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = 3; g.stroke();
-      g.fillStyle = col('hairLit');
-      poly(g, [[-R * .5, R * .98], [-R * .1, R * .78], [R * .2, R * .92], [-R * .1, R * 1.16]]);
-      g.fill();
-      /* headband */
-      g.strokeStyle = col('band'); g.lineWidth = R * .2; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(-R * .94, R * .32); g.quadraticCurveTo(0, R * .52, R * .92, R * .28); g.stroke();
-      g.strokeStyle = rgba('#000000', .25); g.lineWidth = R * .05;
-      g.beginPath(); g.moveTo(-R * .9, R * .24); g.quadraticCurveTo(0, R * .44, R * .9, R * .2); g.stroke();
-    } else if (id === 'reina') {
-      /* bangs + side lock + ponytail */
-      g.beginPath();
-      poly(g, [[-R * .96, R * .3], [-R * 1.04, R * .86], [-R * .6, R * .7], [-R * .74, R * 1.22],
-        [-R * .28, R * .84], [-R * .08, R * 1.3], [R * .3, R * .88], [R * .5, R * 1.12],
-        [R * .74, R * .74], [R * .98, R * .8], [R * .92, R * .34], [R * .5, R * .56],
-        [R * .22, R * .4], [-R * .2, R * .46]]);
-      g.fillStyle = col('hair'); g.fill();
-      g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = 3; g.stroke();
-      /* long side lock */
-      g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = R * .3 + 3.5; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(-R * .82, R * .2); g.quadraticCurveTo(-R * 1.15, -R * .7, -R * .8, -R * 1.25); g.stroke();
-      g.strokeStyle = col('hair'); g.lineWidth = R * .3;
-      g.beginPath(); g.moveTo(-R * .82, R * .2); g.quadraticCurveTo(-R * 1.15, -R * .7, -R * .8, -R * 1.25); g.stroke();
-      /* ponytail */
-      var swy = Math.sin(f.t * 4.2) * R * .35;
-      g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = R * .42 + 4.5; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(-R * .8, R * .3);
-      g.quadraticCurveTo(-R * 2.1, R * .3 + swy, -R * 2.7, -R * .8 + swy); g.stroke();
-      g.strokeStyle = col('hair'); g.lineWidth = R * .42;
-      g.beginPath(); g.moveTo(-R * .8, R * .3);
-      g.quadraticCurveTo(-R * 2.1, R * .3 + swy, -R * 2.7, -R * .8 + swy); g.stroke();
-      g.strokeStyle = col('hairLit'); g.lineWidth = R * .12;
-      g.beginPath(); g.moveTo(-R * .95, R * .26);
-      g.quadraticCurveTo(-R * 2.0, R * .28 + swy, -R * 2.55, -R * .7 + swy); g.stroke();
-    } else if (id === 'titan') {
-      /* beard + brow ridge + scars */
-      g.beginPath();
-      g.moveTo(-R * .9, R * .05);
-      g.quadraticCurveTo(-R * .95, -R * .75, -R * .3, -R * 1.05);
-      g.quadraticCurveTo(R * .3, -R * 1.2, R * .72, -R * .72);
-      g.quadraticCurveTo(R * .86, -R * .3, R * .66, -R * .18);
-      g.quadraticCurveTo(R * .3, -R * .62, -R * .2, -R * .58);
-      g.quadraticCurveTo(-R * .6, -R * .5, -R * .9, R * .05);
-      g.closePath();
-      g.fillStyle = col('beard'); g.fill();
-      g.strokeStyle = 'rgba(9,11,20,0.95)'; g.lineWidth = 3; g.stroke();
-      g.strokeStyle = rgba(f.def.colors.skinShade, .9); g.lineWidth = R * .08;
-      g.beginPath(); g.moveTo(-R * .1, R * .3); g.lineTo(R * .02, -R * .2); g.stroke();
-      /* topknot shadow */
-      g.beginPath(); g.ellipse(-R * .1, R * .95, R * .34, R * .16, 0, 0, TAU);
-      g.fillStyle = rgba(f.def.colors.skinShade, .5); g.fill();
-    }
-    /* rim light */
-    if (outline) {
-      g.strokeStyle = rgba(f.def.accent, .45); g.lineWidth = 2.2;
-      g.beginPath(); g.ellipse(R * .06, R * .02, R * .88, R * .98, 0, -PI * .85, -PI * .2); g.stroke();
-    }
-    g.restore();
-  }
-
-  /* ══════════ rain overlay (SANABI neo-noir) ══════════ */
+  /* ══════════ rain overlay (neon-noir) ══════════ */
   NF.drawRain = function (g, t, alpha, col, wW, hH) {
     wW = wW || 1240; hH = hH || 560;
     g.save();
@@ -4807,7 +4526,7 @@
     g.restore();
   }
 
-  /* SANABI-style slanted portrait chip used on the HUD */
+  /* slanted portrait chip used on the HUD */
   function drawHudPortrait(g, id, x, y, size, accent, side) {
     var w = size, h = size, sk = size * 0.13;
     function panelPath() {
@@ -5087,7 +4806,7 @@
     g.globalAlpha = 1;
   }
 
-  /* ══════════ super cinematic (SANABI key visual + portrait cut-in) ══════════ */
+  /* ══════════ super cinematic (key visual + portrait cut-in) ══════════ */
   function drawCine(g, G, t, skipBg) {
     var c = G.cine;
     if (!c) return;
@@ -5099,7 +4818,7 @@
     var face = NF.artPortrait(f.def.id);
     g.save();
 
-    /* SANABI key visual full-bleed backdrop with slow parallax drift */
+    /* key visual full-bleed backdrop with slow parallax drift */
     if (kvOk) {
       g.save();
       g.globalAlpha = a;
@@ -5139,7 +4858,7 @@
     }
     g.restore();
 
-    /* angled SANABI portrait panel on the left (fallback: articulated bust) */
+    /* angled portrait panel on the left (fallback: victory sprite) */
     var slide = (1 - NF.easeOut(clamp(c.t / .32, 0, 1))) * -170;
     if (face) {
       g.save();
@@ -5448,12 +5167,169 @@
     g.restore();
   }
 
+  /* ══════════ arcade cabinet bezel ══════════
+     The space around the 16:9 screen is the cabinet itself: a brushed-metal
+     deck, a marquee band above the screen and a lit bezel around it.        */
+  function drawCabinet(g, cw, ch, r, dpr, t, scene) {
+    g.save();
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var bg = g.createLinearGradient(0, 0, 0, ch);
+    bg.addColorStop(0, '#0a0f1a');
+    bg.addColorStop(.5, '#070b13');
+    bg.addColorStop(1, '#04070d');
+    g.fillStyle = bg; g.fillRect(0, 0, cw, ch);
+    /* brushed metal streaks */
+    for (var i = 0; i < 30; i++) {
+      var sx2 = (i * 41 + 13) % cw;
+      g.fillStyle = (i % 3) ? 'rgba(120,170,230,.028)' : 'rgba(0,0,0,.26)';
+      g.fillRect(sx2, 0, 1 + (i % 2), ch);
+    }
+    /* soft top glow */
+    var tg = g.createRadialGradient(cw * .5, 0, 10, cw * .5, 0, ch * .55);
+    tg.addColorStop(0, 'rgba(34,230,255,.10)');
+    tg.addColorStop(.5, 'rgba(120,60,220,.05)');
+    tg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = tg; g.fillRect(0, 0, cw, ch);
+
+    /* poster behind the cabinet: the key visual continues above the screen */
+    var topH = r.y;
+    if (topH > 24) {
+      var kv = NF.Art.keyvis;
+      if (NF.artReady('keyvis') && kv && kv.width) {
+        var pk = Math.max(cw / kv.width, topH / kv.height);
+        var pw = kv.width * pk, ph = kv.height * pk;
+        g.save();
+        var kx = (cw - pw) * .5, ky = Math.min(0, topH - ph);
+        g.drawImage(kv, kx, ky, pw, ph);
+        /* lift the neon a touch so the poster still reads through the bezel vignette */
+        g.globalCompositeOperation = 'lighter';
+        g.globalAlpha = .22;
+        g.drawImage(kv, kx, ky, pw, ph);
+        g.restore();
+        var shade2 = g.createLinearGradient(0, 0, 0, topH);
+        shade2.addColorStop(0, 'rgba(4,7,14,.10)');
+        shade2.addColorStop(.55, 'rgba(5,9,18,.24)');
+        shade2.addColorStop(.86, 'rgba(4,7,13,.76)');
+        shade2.addColorStop(1, 'rgba(4,7,13,.96)');
+        g.fillStyle = shade2; g.fillRect(0, 0, cw, topH);
+        /* scan sheen */
+        g.globalAlpha = .07; g.fillStyle = '#cfe9ff';
+        for (var sy2 = 0; sy2 < topH; sy2 += 3) g.fillRect(0, sy2, cw, 1);
+        g.globalAlpha = 1;
+      }
+    }
+
+    /* marquee above the screen (in the fight, where the screen owns the title) */
+    if (scene === 'fight' && topH > 104) {
+      var mh = Math.max(92, Math.min(topH - 44, 172));
+      var my = Math.max(10, (topH - mh) * .5);
+      var mx = 13, mw = cw - 26;
+      NF.roundRect(g, mx, my, mw, mh, 10);
+      var mg = g.createLinearGradient(0, my, 0, my + mh);
+      mg.addColorStop(0, 'rgba(24,34,58,.94)');
+      mg.addColorStop(.52, 'rgba(10,15,27,.96)');
+      mg.addColorStop(1, 'rgba(4,7,13,.97)');
+      g.fillStyle = mg; g.fill();
+      g.strokeStyle = 'rgba(130,185,255,.18)'; g.lineWidth = 1; g.stroke();
+      /* neon rails top + bottom */
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      var rg1 = g.createLinearGradient(mx, 0, mx + mw, 0);
+      rg1.addColorStop(0, 'rgba(34,230,255,0)');
+      rg1.addColorStop(.28, 'rgba(34,230,255,.75)');
+      rg1.addColorStop(.62, 'rgba(255,47,110,.75)');
+      rg1.addColorStop(1, 'rgba(255,47,110,0)');
+      g.fillStyle = rg1;
+      g.fillRect(mx + 8, my + 3, mw - 16, 2);
+      g.fillRect(mx + 8, my + mh - 5, mw - 16, 2);
+      g.restore();
+      /* wordmark */
+      var ff = Math.round(mh * .36);
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '900 italic ' + ff + 'px ' + FONT;
+      var wg = g.createLinearGradient(mx, my, mx + mw, my);
+      wg.addColorStop(0, '#bff2ff'); wg.addColorStop(.45, '#ffffff'); wg.addColorStop(.62, '#ffd0e0'); wg.addColorStop(1, '#ff5c8f');
+      g.fillStyle = wg;
+      g.globalAlpha = .95;
+      g.fillText('NEON FIST', cw / 2, my + mh * .46);
+      g.globalAlpha = 1;
+      g.font = '700 ' + Math.max(7, Math.round(mh * .084)) + 'px ' + FONT;
+      g.fillStyle = 'rgba(150,180,220,.72)';
+      var sub = 'P I C K L E   A R C A D E   S T U D I O';
+      g.fillText(sub, cw / 2, my + mh * .83);
+      /* corner plates: 1P / credits */
+      g.font = '800 ' + Math.max(6.5, Math.round(mh * .066)) + 'px ' + FONT;
+      g.textAlign = 'left';
+      g.fillStyle = 'rgba(140,200,240,.60)';
+      g.fillText('1P VS CPU', mx + 14, my + 14);
+      g.textAlign = 'right';
+      g.fillStyle = 'rgba(255,150,190,.55)';
+      g.fillText('CREDIT 01', mx + mw - 14, my + 14);
+      g.textAlign = 'center';
+      /* marquee bulbs */
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      for (var b = 0; b < 9; b++) {
+        var bx = mx + 18 + b * ((mw - 36) / 8);
+        var bl = .35 + .45 * Math.abs(Math.sin(t * 2.4 + b * .8));
+        g.fillStyle = 'rgba(255,214,120,' + bl.toFixed(3) + ')';
+        g.beginPath(); g.arc(bx, my + mh - 12, 1.9, 0, TAU); g.fill();
+      }
+      g.restore();
+    }
+
+    /* bezel around the screen */
+    var pad = 7;
+    var bxp = r.x - pad, byp = r.y - pad, bw = r.w + pad * 2, bh = r.h + pad * 2;
+    NF.roundRect(g, bxp, byp, bw, bh, 12);
+    var bez = g.createLinearGradient(bxp, byp, bxp, byp + bh);
+    bez.addColorStop(0, 'rgba(150,175,205,.30)');
+    bez.addColorStop(.06, 'rgba(30,40,58,.9)');
+    bez.addColorStop(.5, 'rgba(12,17,27,.98)');
+    bez.addColorStop(.94, 'rgba(30,40,58,.9)');
+    bez.addColorStop(1, 'rgba(150,175,205,.24)');
+    g.fillStyle = bez; g.fill();
+    g.strokeStyle = 'rgba(150,200,255,.22)'; g.lineWidth = 1; g.stroke();
+    /* lit inner edge */
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    g.strokeStyle = 'rgba(34,230,255,.30)';
+    g.lineWidth = 1.4;
+    NF.roundRect(g, bxp + 3, byp + 3, bw - 6, bh - 6, 9); g.stroke();
+    g.restore();
+    /* corner brackets */
+    g.strokeStyle = 'rgba(190,225,255,.5)';
+    g.lineWidth = 2;
+    var cl = 16;
+    [[bxp + 6, byp + 6, 1, 1], [bxp + bw - 6, byp + 6, -1, 1],
+    [bxp + 6, byp + bh - 6, 1, -1], [bxp + bw - 6, byp + bh - 6, -1, -1]].forEach(function (c) {
+      g.beginPath();
+      g.moveTo(c[0] + c[2] * cl, c[1]);
+      g.lineTo(c[0], c[1]);
+      g.lineTo(c[0], c[1] + c[3] * cl);
+      g.stroke();
+    });
+    /* deck screws on the bezel corners */
+    [[bxp + 13, byp + 13], [bxp + bw - 13, byp + 13], [bxp + 13, byp + bh - 13], [bxp + bw - 13, byp + bh - 13]].forEach(function (p, i) {
+      g.fillStyle = 'rgba(9,13,20,.96)';
+      g.beginPath(); g.arc(p[0], p[1], 3.6, 0, TAU); g.fill();
+      g.strokeStyle = 'rgba(180,205,235,.35)'; g.lineWidth = 1;
+      g.beginPath(); g.arc(p[0], p[1], 3.2, 0, TAU); g.stroke();
+      g.strokeStyle = 'rgba(180,205,235,.45)';
+      var sa = .7 + i * .8;
+      g.beginPath();
+      g.moveTo(p[0] - Math.cos(sa) * 2.2, p[1] - Math.sin(sa) * 2.2);
+      g.lineTo(p[0] + Math.cos(sa) * 2.2, p[1] + Math.sin(sa) * 2.2);
+      g.stroke();
+    });
+    g.restore();
+  }
+
   /* ══════════ scene ══════════ */
   NF.drawScene = function (g, canvas, t, dt) {
     var V = NF.View;
     g.setTransform(1, 0, 0, 1, 0, 0);
-    g.fillStyle = '#04060a';
-    g.fillRect(0, 0, canvas.width, canvas.height);
+    drawCabinet(g, V.w, V.h, V.rect, V.dpr, t, GAME.scene);
     var r = V.rect, dpr = V.dpr;
     var VWID = V.vw || 960;
     var sx = 0, sy = 0;
@@ -5476,9 +5352,9 @@
 
     /* preview / fight fighters */
     if (GAME.scene === 'title') {
-      drawPreview(g, t, ['jin', 'reina']);
+      drawPreview(g, t, ['kai', 'lynn']);
     } else if (GAME.scene === 'select') {
-      drawPreview(g, t, GAME.previewChars || ['jin', 'titan']);
+      drawPreview(g, t, GAME.previewChars || ['kai', 'volt']);
     } else {
       if (GAME.p1) {
         reflection(g, GAME.p1, t);
@@ -5917,7 +5793,7 @@
 
   var T = {
     active: false,
-    charId: 'jin',
+    charId: 'kai',
     tier: 0,
     steps: [],
     idx: 0,
@@ -5975,8 +5851,8 @@
       this.idx = 0; this.time = 0; this.sinceStep = 0; this.pending = 0;
       this.failT = 0; this.nudgeTxt = ''; this.nudgeT = 0; this.lastNudge = -9;
       this.cleared = false;
-      var pool = (NF.CHAR_ORDER || ['jin']).filter(function (id) { return id !== charId; });
-      var opp = pool[Math.floor(Math.random() * pool.length)] || 'reina';
+      var pool = (NF.CHAR_ORDER || ['kai']).filter(function (id) { return id !== charId; });
+      var opp = pool[Math.floor(Math.random() * pool.length)] || 'lynn';
       GAME.init(GAME.stage || 'rooftop');
       GAME.diff = 1;
       GAME.newMatch(charId, opp, { mode: 'trial', diff: 1 });
@@ -6263,7 +6139,7 @@
   var g = cv.getContext('2d', { alpha: false });
 
   var DEBUG = NF.DEBUG;
-  var sel = { p1: 'jin', p2: 'reina', diff: 3, mode: 'ai', stage: 'rooftop', trial: 0 };
+  var sel = { p1: 'kai', p2: 'lynn', diff: 3, mode: 'ai', stage: 'rooftop', trial: 0 };
   /* ── win streak / records (localStorage) ───────── */
   var REC_KEY = 'neonfist.records.v1';
   var records = { streak: 0, best: 0, maxCombo: 0 };
@@ -6348,7 +6224,7 @@
       btn.innerHTML =
         '<div class="fc-art">' +
           '<canvas class="fc-fb" width="320" height="320"></canvas>' +
-          '<img class="fc-img" src="assets/' + id + '.png" alt="' + d.ko + '" draggable="false" />' +
+          '<img class="fc-img" src="assets/' + id + '.jpg" alt="' + d.ko + '" draggable="false" />' +
           '<span class="fc-num">0' + (idx + 1) + '</span>' +
           '<span class="trialBadge" data-tb="' + id + '">🎯 0/3</span>' +
         '</div>' +
@@ -6538,7 +6414,7 @@
     GAME.p1 = null; GAME.p2 = null;
     show('scrTitle'); setPad(false);
     $('btnPause').classList.add('hide');
-    GAME.previewChars = ['jin', 'reina'];
+    GAME.previewChars = ['kai', 'lynn'];
   }
   function toSelect() {
     Audio.unlock();
@@ -6597,11 +6473,11 @@
     show('scrResult'); setPad(false);
     $('btnPause').classList.add('hide');
     var p1 = GAME.p1, p2 = GAME.p2;
-    /* SANABI-style result portraits */
+    /* result portraits */
     var rf1 = $('resFace1'), rf2 = $('resFace2');
     var ri1 = $('resImg1'), ri2 = $('resImg2');
-    if (ri1) { ri1.src = 'assets/' + p1.def.id + '.png'; ri1.alt = p1.def.name; }
-    if (ri2) { ri2.src = 'assets/' + p2.def.id + '.png'; ri2.alt = p2.def.name; }
+    if (ri1) { ri1.src = 'assets/' + p1.def.id + '.jpg'; ri1.alt = p1.def.name; }
+    if (ri2) { ri2.src = 'assets/' + p2.def.id + '.jpg'; ri2.alt = p2.def.name; }
     if (rf1) { rf1.style.setProperty('--fa', p1.def.accent); rf1.classList.toggle('win', !!win); rf1.classList.toggle('lose', !win); }
     if (rf2) { rf2.style.setProperty('--fa', p2.def.accent); rf2.classList.toggle('win', !win); rf2.classList.toggle('lose', !!win); }
     $('resTag1').textContent = '1P';
@@ -6652,7 +6528,7 @@
       ['가드', '뒤로 입력 · 앉으면 하단 가드 / 서면 상단·중단 가드'],
       ['달리기', '앞으로 두 번 톡 → 유지 · 질주'],
       ['백스텝', '뒤로 두 번 톡 · 짧은 무적 후퇴'],
-      ['점프', '<b>↑</b> · 레이나는 2단 점프'],
+      ['점프', '<b>↑</b> · ' + (d.maxJumps > 1 ? '2단 점프 — 한 번 더 ↑' : '단일 점프')],
       ['필살기 1', '<b>SP</b> · ' + s0.name + ' — ' + (s0.desc || s0.en)],
       ['필살기 2', '<b>↓ + SP</b> · ' + s1.name + ' — ' + (s1.desc || s1.en)],
       ['공중 필살', '<b>공중 SP</b> · ' + (s3 ? s3.name + ' — ' + (s3.desc || s3.en) : '공중 필살기')],
