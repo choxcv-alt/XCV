@@ -174,11 +174,24 @@
       white-space: nowrap;
     }
 
-    /* 나라/도시 팩 선택 */
+    /* 권역(팩) 선택 */
     .city-strip {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      display: flex;
+      flex-direction: column;
       gap: 5px;
+    }
+
+    .city-row {
+      display: grid;
+      gap: 5px;
+    }
+
+    .city-row.kr-row {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .city-row.world-row {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .city-btn {
@@ -194,13 +207,40 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
+      white-space: nowrap;
       transition: all 0.14s ease;
     }
 
     .city-btn.active {
-      border-color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+      border-color: var(--pack-color, var(--accent));
+      background: color-mix(in srgb, var(--pack-color, var(--accent)) 15%, var(--surface));
       color: var(--text);
+      box-shadow: inset 0 -2px 0 var(--pack-color, var(--accent));
+    }
+
+    .pack-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+      font-size: 11px;
+      color: var(--text-sub);
+      line-height: 1.3;
+    }
+
+    .pack-note .pn-desc {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pack-note .pn-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--pack-color, var(--accent));
+      white-space: nowrap;
     }
 
     .mode-tabs {
@@ -281,7 +321,7 @@
 
     .sign-bar {
       height: 9px;
-      background: linear-gradient(90deg, #0052a4 0%, #00a84d 20%, #ef7c1c 40%, #00a5de 60%, #996cac 80%, #e6186c 100%);
+      background: var(--sign-bar, linear-gradient(90deg, #0052a4 0%, #00a84d 20%, #ef7c1c 40%, #00a5de 60%, #996cac 80%, #e6186c 100%));
     }
 
     .sign-body {
@@ -435,10 +475,22 @@
       gap: 8px;
     }
 
-    @media (min-width: 560px) {
-      .line-grid.wide-pool {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
+    .line-grid.wide-pool {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .line-grid.wide-pool .line-btn {
+      font-size: 11.5px;
+      padding: 9px 4px;
+      gap: 4px;
+      border-radius: 12px;
+      line-height: 1.12;
+    }
+
+    .line-grid.wide-pool .line-btn .dot {
+      width: 10px;
+      height: 10px;
     }
 
     .line-btn {
@@ -834,12 +886,25 @@
       </div>
     </header>
 
-    <div class="city-strip" role="tablist">
-      <button class="city-btn active" data-city="seoul">🇰🇷 서울</button>
-      <button class="city-btn" data-city="tokyo">🇯🇵 도쿄</button>
-      <button class="city-btn" data-city="london">🇬🇧 런던</button>
-      <button class="city-btn" data-city="nyc">🇺🇸 뉴욕</button>
-      <button class="city-btn" data-city="world">🌍 전세계</button>
+    <div class="city-strip" role="tablist" id="cityStrip" data-city="korea">
+      <div class="city-row kr-row">
+        <button class="city-btn active" data-city="korea" title="전국 4개 권역 통합">🇰🇷 전국</button>
+        <button class="city-btn" data-city="seoul" title="서울·경기·인천 수도권">서울·경기</button>
+        <button class="city-btn" data-city="busan" title="부산 도시철도">부산</button>
+        <button class="city-btn" data-city="daegu" title="대구 도시철도">대구</button>
+        <button class="city-btn" data-city="daejeon" title="대전 도시철도">대전</button>
+      </div>
+      <div class="city-row world-row">
+        <button class="city-btn" data-city="tokyo">🇯🇵 도쿄</button>
+        <button class="city-btn" data-city="london">🇬🇧 런던</button>
+        <button class="city-btn" data-city="nyc">🇺🇸 뉴욕</button>
+        <button class="city-btn" data-city="world">🌍 전세계</button>
+      </div>
+    </div>
+
+    <div class="pack-note">
+      <span class="pn-desc" id="packDesc">전국 4개 권역 통합</span>
+      <span class="pn-count" id="packCount"></span>
     </div>
 
     <div class="mode-tabs" role="tablist" id="modeTabs">
@@ -956,7 +1021,8 @@
   <script>
     const PACKS = {
       seoul: {
-        label: "서울",
+        label: "서울·경기",
+        blurb: "수도권 1~9호선 + 광역 10개 노선",
         lines: {
           "1": { name: "1호선", color: "#0052A4", aliases: ["1호선", "일호선", "1"] },
           "2": { name: "2호선", color: "#00A84D", aliases: ["2호선", "이호선", "2"] },
@@ -970,10 +1036,16 @@
           "신분당": { name: "신분당선", color: "#D4003B", aliases: ["신분당", "신분당선"] },
           "수인분당": { name: "수인분당선", color: "#F5A200", aliases: ["수인분당", "분당선"] },
           "경의중앙": { name: "경의중앙선", color: "#77C4A3", aliases: ["경의중앙", "경의선", "중앙선"] },
-          "공항": { name: "공항철도", color: "#0090D2", aliases: ["공항철도", "공항선", "공항"] }
+          "공항": { name: "공항철도", color: "#0090D2", aliases: ["공항철도", "공항선", "공항", "airport railroad", "arex"] },
+          "김포골드": { name: "김포골드", color: "#A17800", aliases: ["김포골드라인", "김포골드", "김포골드선", "gimpo goldline"] },
+          "GTX-A": { name: "GTX-A", color: "#9A6292", aliases: ["gtx-a", "gtxa", "gtx a", "지티엑스에이", "지티엑스"] },
+          "경강": { name: "경강선", color: "#003DA5", aliases: ["경강선", "경강", "gyeonggang"] },
+          "인천1": { name: "인천1", color: "#7CA8D5", aliases: ["인천1호선", "인천1", "인천 1호선", "incheon line 1", "incheon1"] },
+          "인천2": { name: "인천2", color: "#ED8B00", aliases: ["인천2호선", "인천2", "인천 2호선", "incheon line 2", "incheon2"] },
+          "서해": { name: "서해선", color: "#81A914", aliases: ["서해선", "서해", "seohae"] }
         },
         corePool: ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
-        masterPool: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "신분당", "수인분당", "경의중앙", "공항"],
+        masterPool: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "신분당", "수인분당", "경의중앙", "공항", "김포골드", "GTX-A", "경강", "인천1", "인천2", "서해"],
         coreStations: [
           { name: "종각", lines: ["1"], note: "종로1가 중심, 1호선 단독역이에요." },
           { name: "시청", lines: ["1", "2"], note: "1호선과 2호선이 만나는 도심 환승역이에요." },
@@ -1021,27 +1093,102 @@
           { name: "가락시장", lines: ["3", "8"], note: "3호선과 8호선이 만나는 송파 환승역이에요." },
           { name: "오금", lines: ["3", "5"], note: "3호선과 5호선이 만나는 송파구 환승역이에요." },
           { name: "동작", lines: ["4", "9"], note: "4호선과 9호선이 만나는 동작대교 앞 환승역이에요." },
-          { name: "신설동", lines: ["1", "2"], note: "1호선과 2호선 성수지선이 만나는 환승역이에요." }
+          { name: "신설동", lines: ["1", "2"], note: "1호선과 2호선 성수지선이 만나는 환승역이에요." },
+          { name: "부천", lines: ["1"], note: "1호선 부천역, 부천의 옛 중심이에요." },
+          { name: "송내", lines: ["1"], note: "1호선 송내역, 부천 남부 생활권이에요." },
+          { name: "안양", lines: ["1"], note: "1호선 안양역, 평촌·안양의 관문이에요." },
+          { name: "의정부", lines: ["1"], note: "1호선 의정부역, 의정부시의 중심이에요." },
+          { name: "동인천", lines: ["1"], note: "1호선 동인천역, 인천항 쪽 관문이에요." },
+          { name: "병점", lines: ["1"], note: "1호선 병점역, 서동탄 지선이 갈라지는 역이에요." },
+          { name: "오산", lines: ["1"], note: "1호선 오산역, 오산시의 중심이에요." },
+          { name: "평택", lines: ["1"], note: "1호선 평택역, 평택의 관문이에요." },
+          { name: "천안", lines: ["1"], note: "1호선 천안역, 장항선과 만나는 충남 관문이에요." },
+          { name: "광명", lines: ["1"], note: "1호선 광명역, KTX 광명역과 이어져요." },
+          { name: "하남시청", lines: ["5"], note: "5호선 하남시청역, 미사·하남의 중심이에요." },
+          { name: "미사", lines: ["5"], note: "5호선 미사역, 미사강변도시예요." },
+          { name: "부천시청", lines: ["7"], note: "7호선 부천시청역이에요." },
+          { name: "상동", lines: ["7"], note: "7호선 상동역, 부천 상동 신도시예요." },
+          { name: "신중동", lines: ["7"], note: "7호선 신중동역이에요." },
+          { name: "삼산체육관", lines: ["7"], note: "7호선 삼산체육관역이에요." },
+          { name: "굴포천", lines: ["7"], note: "7호선 굴포천역이에요." },
+          { name: "철산", lines: ["7"], note: "7호선 철산역, 광명 철산동이에요." },
+          { name: "광명사거리", lines: ["7"], note: "7호선 광명사거리역이에요." },
+          { name: "장암", lines: ["7"], note: "7호선 장암역, 7호선의 북쪽 종점이에요." },
+          { name: "대화", lines: ["3"], note: "3호선 대화역, 일산 동구 종점이에요." },
+          { name: "주엽", lines: ["3"], note: "3호선 주엽역이에요." },
+          { name: "마두", lines: ["3"], note: "3호선 마두역, 일산의 중심 상권이에요." },
+          { name: "화정", lines: ["3"], note: "3호선 화정역이에요." },
+          { name: "원당", lines: ["3"], note: "3호선 원당역, 고양시청 쪽이에요." },
+          { name: "삼송", lines: ["3"], note: "3호선 삼송역이에요." },
+          { name: "지축", lines: ["3"], note: "3호선 지축역, 서울과 고양의 경계예요." },
+          { name: "과천", lines: ["4"], note: "4호선 과천역이에요." },
+          { name: "정부과천청사", lines: ["4"], note: "4호선 정부과천청사역이에요." },
+          { name: "인덕원", lines: ["4"], note: "4호선 인덕원역, 안양의 환승 거점이에요." },
+          { name: "평촌", lines: ["4"], note: "4호선 평촌역, 평촌신도시예요." },
+          { name: "범계", lines: ["4"], note: "4호선 범계역이에요." },
+          { name: "산본", lines: ["4"], note: "4호선 산본역, 군포의 중심이에요." },
+          { name: "남한산성입구", lines: ["8"], note: "8호선 남한산성입구역이에요." },
+          { name: "단대오거리", lines: ["8"], note: "8호선 단대오거리역이에요." },
+          { name: "신흥", lines: ["8"], note: "8호선 신흥역, 성남 수정구예요." },
+          { name: "수진", lines: ["8"], note: "8호선 수진역이에요." },
+          { name: "산성", lines: ["8"], note: "8호선 산성역이에요." },
+          { name: "응암", lines: ["6"], note: "6호선 응암역, 응암순환 구간의 중심이에요." }
         ],
         masterStations: [
+          { name: "김포공항", lines: ["5", "9", "공항", "서해", "김포골드"], note: "5·9호선·공항철도·서해선·김포골드, 5개 노선이 모이는 국내 최다 환승역!" },
+          { name: "서울역", lines: ["1", "4", "공항", "경의중앙", "GTX-A"], note: "1·4호선·공항철도·경의중앙선·GTX-A가 모이는 서울의 관문!" },
+          { name: "대곡", lines: ["3", "경의중앙", "서해", "GTX-A"], note: "3호선·경의중앙선·서해선·GTX-A가 만나는 경기 서북권 허브!" },
+          { name: "공덕", lines: ["5", "6", "공항", "경의중앙"], note: "5·6호선·공항철도·경의중앙선 4개 노선이 모이는 역!" },
+          { name: "왕십리", lines: ["2", "5", "수인분당", "경의중앙"], note: "2·5호선·수인분당선·경의중앙선 쿼드러플 환승역!" },
+          { name: "홍대입구", lines: ["2", "공항", "경의중앙"], note: "2호선·공항철도·경의중앙선이 만나는 홍대 앞 역이에요." },
+          { name: "청량리", lines: ["1", "경의중앙", "수인분당"], note: "1호선·경의중앙선·수인분당선이 모이는 동북권 관문(경춘선도 있어요)!" },
+          { name: "연신내", lines: ["3", "6", "GTX-A"], note: "3·6호선과 GTX-A가 만나는 은평구 환승역!" },
+          { name: "수서", lines: ["3", "수인분당", "GTX-A"], note: "3호선·수인분당선·GTX-A가 모이는 수서역!" },
+          { name: "부평", lines: ["1", "인천1"], note: "1호선과 인천1호선이 만나는 부평, 인천 북부의 중심이에요." },
+          { name: "부평구청", lines: ["7", "인천1"], note: "7호선과 인천1호선이 만나는 환승역이에요." },
+          { name: "원인재", lines: ["수인분당", "인천1"], note: "수인분당선과 인천1호선이 만나는 연수구 환승역이에요." },
+          { name: "인천시청", lines: ["인천1", "인천2"], note: "인천1·2호선이 만나는 인천 행정의 중심!" },
+          { name: "검암", lines: ["공항", "인천2"], note: "공항철도와 인천2호선이 만나는 서구 환승역이에요." },
+          { name: "주안", lines: ["1", "인천2"], note: "1호선과 인천2호선이 만나는 주안역이에요." },
+          { name: "석남", lines: ["7", "인천2"], note: "7호선과 인천2호선이 만나는 서구 환승역이에요." },
+          { name: "인천", lines: ["1", "수인분당"], note: "1호선과 수인분당선의 종점, 인천역이에요." },
+          { name: "초지", lines: ["4", "수인분당", "서해"], note: "4호선·수인분당선·서해선이 모이는 안산 환승역!" },
+          { name: "안산", lines: ["4", "수인분당"], note: "4호선과 수인분당선이 함께 서는 안산역이에요." },
+          { name: "오이도", lines: ["4", "수인분당"], note: "4호선과 수인분당선의 종점, 오이도역이에요." },
+          { name: "한대앞", lines: ["4", "수인분당"], note: "4호선과 수인분당선이 만나는 한대앞역이에요." },
+          { name: "수원", lines: ["1", "수인분당"], note: "1호선과 수인분당선이 만나는 수원역!" },
+          { name: "소사", lines: ["1", "서해"], note: "1호선과 서해선이 만나는 부천 소사역이에요." },
+          { name: "부천종합운동장", lines: ["7", "서해"], note: "7호선과 서해선이 만나는 환승역이에요." },
+          { name: "모란", lines: ["8", "수인분당"], note: "8호선과 수인분당선이 만나는 성남 모란역!" },
+          { name: "복정", lines: ["8", "수인분당"], note: "8호선과 수인분당선이 만나는 복정역이에요." },
+          { name: "구리", lines: ["8", "경의중앙"], note: "8호선 별내선과 경의중앙선이 만나는 구리역!" },
+          { name: "정자", lines: ["수인분당", "신분당"], note: "수인분당선과 신분당선이 만나는 분당 환승역이에요." },
+          { name: "미금", lines: ["수인분당", "신분당"], note: "수인분당선과 신분당선이 만나는 미금역이에요." },
+          { name: "판교", lines: ["신분당", "경강"], note: "신분당선과 경강선이 만나는 판교역!" },
+          { name: "성남", lines: ["GTX-A", "경강"], note: "GTX-A와 경강선이 만나는 성남역이에요." },
+          { name: "이매", lines: ["수인분당", "경강"], note: "수인분당선과 경강선이 만나는 이매역이에요." },
+          { name: "구성", lines: ["수인분당", "GTX-A"], note: "수인분당선과 GTX-A가 만나는 용인 구성역!" },
           { name: "강남", lines: ["2", "신분당"], note: "2호선과 신분당선이 만나는 핵심 환승역!" },
-          { name: "신사", lines: ["3", "신분당"], note: "3호선과 신분당선이 만나요." },
+          { name: "신사", lines: ["3", "신분당"], note: "3호선과 신분당선이 만나는 신사역이에요." },
           { name: "신논현", lines: ["9", "신분당"], note: "9호선과 신분당선이 만나는 역이에요." },
+          { name: "양재", lines: ["3", "신분당"], note: "3호선과 신분당선이 만나는 강남 환승역이에요." },
           { name: "선릉", lines: ["2", "수인분당"], note: "2호선과 수인분당선 환승역이에요." },
-          { name: "왕십리", lines: ["2", "5", "수인분당", "경의중앙"], note: "4개 노선이 모이는 쿼드러플 환승역!" },
-          { name: "홍대입구", lines: ["2", "공항", "경의중앙"], note: "2호선·공항철도·경의중앙선 3개 노선이 만나요." },
-          { name: "공덕", lines: ["5", "6", "공항", "경의중앙"], note: "5·6·공항철도·경의중앙 4개 노선이 모이는 역!" },
-          { name: "용산", lines: ["1", "경의중앙"], note: "1호선과 경의중앙선이 만나는 역이에요." },
-          { name: "이촌", lines: ["4", "경의중앙"], note: "국립중앙박물관 앞 4·경의중앙 환승역이에요." },
           { name: "마곡나루", lines: ["9", "공항"], note: "9호선과 공항철도가 만나는 강서 환승역이에요." },
+          { name: "디지털미디어시티", lines: ["6", "공항", "경의중앙"], note: "6호선·공항철도·경의중앙선이 만나는 상암 DMC 역이에요." },
+          { name: "용산", lines: ["1", "경의중앙"], note: "1호선과 경의중앙선이 만나는 용산역이에요." },
+          { name: "이촌", lines: ["4", "경의중앙"], note: "국립중앙박물관 앞 4호선·경의중앙선 환승역이에요." },
           { name: "고속터미널", lines: ["3", "7", "9"], note: "3·7·9호선 트리플 환승역!" },
           { name: "종로3가", lines: ["1", "3", "5"], note: "1·3·5호선 트리플 환승역!" },
-          { name: "서울역", lines: ["1", "4", "공항", "경의중앙"], note: "1·4호선·공항철도·경의중앙선이 모이는 서울의 관문!" },
-          { name: "김포공항", lines: ["5", "9", "공항"], note: "5호선·9호선·공항철도가 만나는 공항 환승역!" },
-          { name: "디지털미디어시티", lines: ["6", "공항", "경의중앙"], note: "6호선·공항철도·경의중앙선이 만나는 상암 DMC 역이에요." },
-          { name: "청량리", lines: ["1", "경의중앙", "수인분당"], note: "1호선·경의중앙선·수인분당선이 모이는 동북권 관문!" },
-          { name: "양재", lines: ["3", "신분당"], note: "3호선과 신분당선이 만나는 강남 환승역이에요." },
-          { name: "정자", lines: ["수인분당", "신분당"], note: "수인분당선과 신분당선이 만나는 분당 환승역이에요." }
+          { name: "동탄", lines: ["GTX-A"], note: "GTX-A 동탄역, SRT 동탄역과 이어져요." },
+          { name: "광교중앙", lines: ["신분당"], note: "신분당선 광교중앙역, 광교중앙공원 앞이에요." },
+          { name: "사우", lines: ["김포골드"], note: "김포골드라인 사우역, 김포시청 앞이에요." },
+          { name: "구래", lines: ["김포골드"], note: "김포골드라인 구래역이에요." },
+          { name: "양촌", lines: ["김포골드"], note: "김포골드라인 양촌역, 노선의 종점이에요." },
+          { name: "운정", lines: ["경의중앙"], note: "경의중앙선 운정역, 파주 운정신도시예요." },
+          { name: "일산", lines: ["경의중앙"], note: "경의중앙선 일산역이에요." },
+          { name: "문산", lines: ["경의중앙"], note: "경의중앙선 문산역, 경의중앙선의 북쪽 종점이에요." },
+          { name: "기흥", lines: ["수인분당"], note: "수인분당선 기흥역, 용인 에버라인과 이어져요." },
+          { name: "별내", lines: ["8"], note: "8호선 별내선 종점, 경춘선 별내역과 이어져요." }
         ]
       },
       tokyo: {
@@ -1163,10 +1310,221 @@
           { name: "Wall St", sub: "월 스트리트", lines: ["1", "4"], note: "2·3과 4·5가 만나는 월스트리트 환승역!" }
         ],
         masterStations: null
+      },
+      busan: {
+        label: "부산",
+        blurb: "부산 1~4호선 + 김해경전철·동해선",
+        lines: {
+          "1": { name: "1호선", color: "#F06A00", aliases: ["1호선", "일호선", "부산1호선", "busan line 1", "line 1"] },
+          "2": { name: "2호선", color: "#81BF48", aliases: ["2호선", "이호선", "부산2호선", "busan line 2", "line 2"] },
+          "3": { name: "3호선", color: "#BB8C00", aliases: ["3호선", "삼호선", "부산3호선", "busan line 3", "line 3"] },
+          "4": { name: "4호선", color: "#217DCB", aliases: ["4호선", "사호선", "부산4호선", "busan line 4", "line 4"] },
+          "김해": { name: "김해경전철", color: "#8451A0", aliases: ["김해경전철", "부산김해경전철", "김해선", "경전철", "busan-gimhae", "gimhae"] },
+          "동해": { name: "동해선", color: "#0066B3", aliases: ["동해선", "동해남부선", "donghae"] }
+        },
+        corePool: ["1", "2", "3", "4", "김해", "동해"],
+        masterPool: ["1", "2", "3", "4", "김해", "동해"],
+        coreStations: [
+          { name: "서면", lines: ["1", "2"], note: "부산 1·2호선이 십자로 만나는 부산 최대 환승역! 지하상가가 사방으로 이어져요." },
+          { name: "연산", lines: ["1", "3"], note: "1호선과 3호선이 만나는 연산동 환승역이에요." },
+          { name: "동래", lines: ["1", "4", "동해"], note: "1·4호선과 동해선까지 3개 노선이 모이는 동래의 관문!" },
+          { name: "교대", lines: ["1", "동해"], note: "1호선과 동해선 광역전철이 만나는 역이에요." },
+          { name: "부전", lines: ["1", "동해"], note: "1호선과 동해선 부전역이 통로로 이어져 있어요." },
+          { name: "벡스코", lines: ["2", "동해"], note: "2호선과 동해선이 만나는 벡스코(부산 엑스포) 앞 역!" },
+          { name: "수영", lines: ["2", "3"], note: "2호선과 3호선이 만나는 수영 교차로 환승역이에요." },
+          { name: "사상", lines: ["2", "김해"], note: "2호선과 부산김해경전철이 만나는 서부산 교통의 중심!" },
+          { name: "덕천", lines: ["2", "3"], note: "2호선과 3호선이 만나는 덕천 교차로 역이에요." },
+          { name: "미남", lines: ["3", "4"], note: "3호선과 4호선이 만나는 부산 유일의 3·4호선 환승역!" },
+          { name: "대저", lines: ["3", "김해"], note: "3호선과 김해경전철이 만나는 대저역, 김해공항 가는 길목이에요." },
+          { name: "남포", lines: ["1"], note: "자갈치·국제시장 앞 1호선 역이에요." },
+          { name: "중앙", lines: ["1"], note: "부산 중앙동, 1호선 역이에요." },
+          { name: "부산역", lines: ["1"], note: "KTX 부산역과 바로 이어진 1호선 역이에요." },
+          { name: "자갈치", lines: ["1"], note: "자갈치시장 앞 1호선 역이에요." },
+          { name: "토성", lines: ["1"], note: "1호선 토성역, 감천문화마을 가는 길목이에요." },
+          { name: "하단", lines: ["1"], note: "1호선 하단역, 을숙도 쪽으로 이어져요." },
+          { name: "신평", lines: ["1"], note: "1호선 신평역, 사하구의 중심이에요." },
+          { name: "괴정", lines: ["1"], note: "1호선 괴정역이에요." },
+          { name: "초량", lines: ["1"], note: "1호선 초량역, 부산역 옆 중국인 거리 쪽이에요." },
+          { name: "좌천", lines: ["1"], note: "1호선 좌천역이에요. 기장의 동해선 좌천역과는 다른 역!" },
+          { name: "범내골", lines: ["1"], note: "1호선 범내골역, 서면 옆 역이에요." },
+          { name: "양정", lines: ["1"], note: "1호선 양정역이에요." },
+          { name: "시청", lines: ["1"], note: "부산광역시청 앞 1호선 역이에요." },
+          { name: "부산대", lines: ["1"], note: "부산대학교 앞 1호선 역이에요." },
+          { name: "장전", lines: ["1"], note: "1호선 장전역, 부산대 인근이에요." },
+          { name: "온천장", lines: ["1"], note: "1호선 온천장역, 동래온천 입구예요." },
+          { name: "명륜", lines: ["1"], note: "1호선 명륜역이에요." },
+          { name: "범어사", lines: ["1"], note: "범어사 입구 1호선 역이에요." },
+          { name: "노포", lines: ["1"], note: "1호선 노포역, 부산 1호선의 종점이에요." },
+          { name: "해운대", lines: ["2"], note: "해운대해수욕장 앞 2호선 역! 동해선 신해운대역은 다른 역이에요." },
+          { name: "광안", lines: ["2"], note: "광안리해수욕장 앞 2호선 역이에요." },
+          { name: "센텀시티", lines: ["2"], note: "2호선 센텀시티역, 동해선 센텀역은 다른 역이에요." },
+          { name: "국제금융센터·부산은행", lines: ["2"], note: "문현금융단지 2호선 역이에요." },
+          { name: "경성대·부경대", lines: ["2"], note: "경성대·부경대 앞 2호선 역이에요." },
+          { name: "대연", lines: ["2"], note: "2호선 대연역이에요." },
+          { name: "장산", lines: ["2"], note: "2호선 장산역, 해운대구 동쪽 종점 쪽이에요." },
+          { name: "양산", lines: ["2"], note: "2호선 양산역, 경남 양산까지 이어져요." },
+          { name: "화명", lines: ["2"], note: "2호선 화명역이에요." },
+          { name: "사직", lines: ["3"], note: "사직야구장 앞 3호선 역이에요." },
+          { name: "종합운동장", lines: ["3"], note: "3호선 종합운동장역이에요." },
+          { name: "망미", lines: ["3"], note: "3호선 망미역이에요." },
+          { name: "배산", lines: ["3"], note: "3호선 배산역이에요." },
+          { name: "구포", lines: ["3"], note: "3호선 구포역! 경부선 구포역은 다른 역이에요." },
+          { name: "강서구청", lines: ["3"], note: "3호선 강서구청역이에요." },
+          { name: "만덕", lines: ["3"], note: "3호선 만덕역, 만덕고개 쪽이에요." },
+          { name: "안평", lines: ["4"], note: "4호선 안평역, 4호선의 종점이에요." },
+          { name: "충렬사", lines: ["4"], note: "4호선 충렬사역이에요." },
+          { name: "영산대", lines: ["4"], note: "4호선 영산대역이에요." },
+          { name: "석대", lines: ["4"], note: "4호선 석대역이에요." },
+          { name: "윗반송", lines: ["4"], note: "4호선 윗반송역이에요." },
+          { name: "신해운대", lines: ["동해"], note: "동해선 신해운대역, 2호선 해운대역과는 다른 역이에요." },
+          { name: "송정", lines: ["동해"], note: "동해선 송정역, 해수욕장과 서핑으로 유명해요." },
+          { name: "오시리아", lines: ["동해"], note: "동해선 오시리아역, 롯데월드 어드벤처 부산 쪽이에요." },
+          { name: "기장", lines: ["동해"], note: "동해선 기장역이에요." },
+          { name: "공항", lines: ["김해"], note: "김해경전철 공항역, 김해국제공항과 바로 이어져요." },
+          { name: "김해시청", lines: ["김해"], note: "김해경전철 김해시청역이에요." },
+          { name: "박물관", lines: ["김해"], note: "김해경전철 박물관역, 국립김해박물관 앞이에요." },
+          { name: "연지공원", lines: ["김해"], note: "김해경전철 연지공원역이에요." },
+          { name: "가야대", lines: ["김해"], note: "김해경전철 가야대역, 김해 쪽 종점이에요." }
+        ],
+        masterStations: [
+          { name: "서면", lines: ["1", "2"], note: "부산 1·2호선이 십자로 만나는 부산 최대 환승역!" },
+          { name: "연산", lines: ["1", "3"], note: "1호선과 3호선이 만나는 연산동 환승역이에요." },
+          { name: "동래", lines: ["1", "4", "동해"], note: "1·4호선과 동해선까지 3개 노선이 모이는 동래의 관문!" },
+          { name: "교대", lines: ["1", "동해"], note: "1호선과 동해선 광역전철이 만나는 역이에요." },
+          { name: "부전", lines: ["1", "동해"], note: "1호선과 동해선 부전역이 통로로 이어져 있어요." },
+          { name: "벡스코", lines: ["2", "동해"], note: "2호선과 동해선이 만나는 벡스코 앞 역!" },
+          { name: "수영", lines: ["2", "3"], note: "2호선과 3호선이 만나는 수영 교차로 환승역이에요." },
+          { name: "사상", lines: ["2", "김해"], note: "2호선과 부산김해경전철이 만나는 서부산 교통의 중심!" },
+          { name: "덕천", lines: ["2", "3"], note: "2호선과 3호선이 만나는 덕천 교차로 역이에요." },
+          { name: "미남", lines: ["3", "4"], note: "3호선과 4호선이 만나는 부산 유일의 3·4호선 환승역!" },
+          { name: "대저", lines: ["3", "김해"], note: "3호선과 김해경전철이 만나는 대저역이에요." }
+        ]
+      },
+      daegu: {
+        label: "대구",
+        blurb: "대구 1~3호선 + 대경선 광역철도",
+        lines: {
+          "1": { name: "1호선", color: "#D93F5C", aliases: ["1호선", "일호선", "대구1호선", "daegu line 1", "line 1"] },
+          "2": { name: "2호선", color: "#00AA80", aliases: ["2호선", "이호선", "대구2호선", "daegu line 2", "line 2"] },
+          "3": { name: "3호선", color: "#FFB100", aliases: ["3호선", "삼호선", "대구3호선", "모노레일", "monorail", "daegu line 3", "line 3"] },
+          "대경": { name: "대경선", color: "#003DA5", aliases: ["대경선", "대구권광역철도", "광역철도", "daegyeong"] }
+        },
+        corePool: ["1", "2", "3", "대경"],
+        masterPool: ["1", "2", "3", "대경"],
+        coreStations: [
+          { name: "반월당", lines: ["1", "2"], note: "1·2호선이 만나는 대구 최대 환승역! 지하상가가 사방으로 이어져요." },
+          { name: "청라언덕", lines: ["2", "3"], note: "2호선과 3호선(모노레일)이 만나는 청라언덕역, 옛 이름은 신남역이에요." },
+          { name: "명덕", lines: ["1", "3"], note: "1호선과 3호선이 만나는 명덕역이에요." },
+          { name: "대구역", lines: ["1", "대경"], note: "1호선과 대경선이 만나는 대구역! 경부선 철도역과도 이어져요." },
+          { name: "동대구역", lines: ["1", "대경"], note: "1호선·대경선·KTX가 모이는 대구의 관문!" },
+          { name: "서대구", lines: ["대경"], note: "대경선 서대구역, KTX 서대구역과 같은 곳이에요." },
+          { name: "중앙로", lines: ["1"], note: "1호선 중앙로역, 대구의 중심 번화가예요." },
+          { name: "칠성시장", lines: ["1"], note: "1호선 칠성시장역이에요." },
+          { name: "신천", lines: ["1"], note: "1호선 신천역, 경북대 인근이에요." },
+          { name: "동구청", lines: ["1"], note: "1호선 동구청(큰고개)역이에요." },
+          { name: "아양교", lines: ["1"], note: "1호선 아양교역, 대구국제공항 입구예요." },
+          { name: "동촌", lines: ["1"], note: "1호선 동촌역, 동촌유원지 쪽이에요." },
+          { name: "반야월", lines: ["1"], note: "1호선 반야월역이에요." },
+          { name: "안심", lines: ["1"], note: "1호선 안심역, 혁신도시 쪽이에요." },
+          { name: "하양", lines: ["1"], note: "1호선 하양역, 2024년 연장된 경산 구간 종점이에요." },
+          { name: "영대병원", lines: ["1"], note: "1호선 영대병원역이에요." },
+          { name: "교대", lines: ["1"], note: "1호선 대구교대역이에요." },
+          { name: "상인", lines: ["1"], note: "1호선 상인역, 상인네거리예요." },
+          { name: "월배", lines: ["1"], note: "1호선 월배역이에요." },
+          { name: "두류", lines: ["2"], note: "2호선 두류역, 두류공원 쪽이에요." },
+          { name: "성서산업단지", lines: ["2"], note: "2호선 성서산업단지역이에요." },
+          { name: "계명대", lines: ["2"], note: "2호선 계명대역이에요." },
+          { name: "수성구청", lines: ["2"], note: "2호선 수성구청역이에요." },
+          { name: "사월", lines: ["2"], note: "2호선 사월역, 경산으로 이어지는 길목이에요." },
+          { name: "영남대", lines: ["2"], note: "2호선 영남대역, 경산 쪽 종점이에요." },
+          { name: "서문시장", lines: ["3"], note: "3호선 서문시장역! 모노레일이 시장 위를 지나요." },
+          { name: "수성못", lines: ["3"], note: "3호선 수성못역, 수성못 호수 앞이에요." },
+          { name: "칠곡운암", lines: ["3"], note: "3호선 칠곡운암역이에요." },
+          { name: "칠곡경대병원", lines: ["3"], note: "3호선 칠곡경대병원역, 모노레일의 북쪽 종점이에요." },
+          { name: "북구청", lines: ["3"], note: "3호선 북구청역, DGB대구은행파크 옆이에요." },
+          { name: "달성공원", lines: ["3"], note: "3호선 달성공원역이에요." },
+          { name: "만평", lines: ["3"], note: "3호선 만평역이에요." },
+          { name: "구미", lines: ["대경"], note: "대경선 구미역, 경북 구미의 관문이에요." },
+          { name: "왜관", lines: ["대경"], note: "대경선 왜관역이에요." },
+          { name: "경산", lines: ["대경"], note: "대경선 경산역, 대경선의 종점이에요." }
+        ],
+        masterStations: [
+          { name: "반월당", lines: ["1", "2"], note: "1·2호선이 만나는 대구 최대 환승역!" },
+          { name: "청라언덕", lines: ["2", "3"], note: "2호선과 3호선 모노레일이 만나는 역이에요." },
+          { name: "명덕", lines: ["1", "3"], note: "1호선과 3호선이 만나는 명덕역이에요." },
+          { name: "대구역", lines: ["1", "대경"], note: "1호선과 대경선이 만나는 대구역!" },
+          { name: "동대구역", lines: ["1", "대경"], note: "1호선·대경선·KTX가 모이는 대구의 관문!" },
+          { name: "서대구", lines: ["대경"], note: "대경선 서대구역, KTX 서대구역과 같은 곳이에요." }
+        ]
+      },
+      daejeon: {
+        label: "대전",
+        blurb: "대전 1호선 + 대전역 경부선·경부고속선",
+        lines: {
+          "1": { name: "1호선", color: "#007448", aliases: ["1호선", "일호선", "대전1호선", "daejeon line 1", "line 1"] },
+          "경부": { name: "경부선", color: "#0052A4", aliases: ["경부선", "일반철도", "gyeongbu"] },
+          "경부고속": { name: "경부고속선", color: "#204080", aliases: ["경부고속선", "ktx", "경부고속철도"] }
+        },
+        corePool: ["1", "경부", "경부고속"],
+        masterPool: ["1", "경부", "경부고속"],
+        coreStations: [
+          { name: "대전역", lines: ["1", "경부", "경부고속"], note: "1호선·경부선·경부고속선(KTX)이 모두 모이는 대전의 관문!" },
+          { name: "중앙로", lines: ["1"], note: "1호선 중앙로역, 대전의 중심 번화가(으능정이 문화의거리)예요." },
+          { name: "중구청", lines: ["1"], note: "1호선 중구청역이에요." },
+          { name: "서대전네거리", lines: ["1"], note: "1호선 서대전네거리역! 서대전역(호남선)과는 다른 역이에요." },
+          { name: "오룡", lines: ["1"], note: "1호선 오룡역이에요." },
+          { name: "용문", lines: ["1"], note: "1호선 용문역이에요." },
+          { name: "탄방", lines: ["1"], note: "1호선 탄방역이에요." },
+          { name: "시청", lines: ["1"], note: "대전광역시청 앞 1호선 역이에요." },
+          { name: "정부청사", lines: ["1"], note: "정부대전청사 앞 1호선 역이에요." },
+          { name: "갈마", lines: ["1"], note: "1호선 갈마역이에요." },
+          { name: "월평", lines: ["1"], note: "1호선 월평역이에요." },
+          { name: "갑천", lines: ["1"], note: "1호선 갑천역이에요." },
+          { name: "유성온천", lines: ["1"], note: "1호선 유성온천역, 유성온천 거리 입구예요." },
+          { name: "구암", lines: ["1"], note: "1호선 구암역이에요." },
+          { name: "현충원", lines: ["1"], note: "1호선 현충원역, 국립대전현충원 쪽이에요." },
+          { name: "월드컵경기장", lines: ["1"], note: "1호선 월드컵경기장역이에요." },
+          { name: "노은", lines: ["1"], note: "1호선 노은역이에요." },
+          { name: "지족", lines: ["1"], note: "1호선 지족역이에요." },
+          { name: "반석", lines: ["1"], note: "1호선 반석역, 대전 1호선의 종점이에요." },
+          { name: "판암", lines: ["1"], note: "1호선 판암역, 동구 쪽 종점이에요." },
+          { name: "신흥", lines: ["1"], note: "1호선 신흥역이에요." },
+          { name: "대동", lines: ["1"], note: "1호선 대동역, 대전 2호선(트램)이 지날 예정이에요." },
+          { name: "신탄진", lines: ["경부"], note: "경부선 신탄진역, 일반열차가 서는 대전 북쪽 관문이에요." },
+          { name: "조치원", lines: ["경부"], note: "경부선 조치원역, 세종시의 철도 관문이에요." }
+        ],
+        masterStations: [
+          { name: "대전역", lines: ["1", "경부", "경부고속"], note: "1호선·경부선·경부고속선(KTX)이 모두 모이는 대전의 관문!" },
+          { name: "서대전네거리", lines: ["1"], note: "1호선 단독역! 서대전역(호남선)과는 다른 역이에요." },
+          { name: "시청", lines: ["1"], note: "대전광역시청 앞 1호선 역이에요." },
+          { name: "정부청사", lines: ["1"], note: "정부대전청사 앞 1호선 역이에요." },
+          { name: "유성온천", lines: ["1"], note: "1호선 유성온천역이에요." },
+          { name: "신탄진", lines: ["경부"], note: "경부선 신탄진역이에요." }
+        ]
       }
     };
 
-    let city = "seoul";
+    const META_CITIES = ["world", "korea"];
+    const KOREA_PACKS = ["seoul", "busan", "daegu", "daejeon"];
+    const WORLD_PACKS = ["seoul", "tokyo", "london", "nyc"];
+    const CITY_LABELS = { korea: "🇰🇷 전국", world: "🌍 전세계" };
+    const PACK_THEME = {
+      seoul: { accent: "#0052A4", bar: "linear-gradient(90deg,#0052A4 0%,#00A84D 18%,#EF7C1C 36%,#00A5DE 54%,#996CAC 72%,#E6186C 90%)" },
+      busan: { accent: "#F06A00", bar: "linear-gradient(90deg,#F06A00 0%,#81BF48 22%,#BB8C00 45%,#217DCB 68%,#8451A0 88%)" },
+      daegu: { accent: "#D93F5C", bar: "linear-gradient(90deg,#D93F5C 0%,#00AA80 30%,#FFB100 62%,#003DA5 92%)" },
+      daejeon: { accent: "#007448", bar: "linear-gradient(90deg,#007448 0%,#0052A4 55%,#204080 100%)" },
+      korea: { accent: "#00A84D", bar: "linear-gradient(90deg,#0052A4 0%,#F06A00 22%,#D93F5C 44%,#007448 66%,#81BF48 84%,#FFB100 100%)" },
+      tokyo: { accent: "#9ACD32", bar: "linear-gradient(90deg,#9ACD32 0%,#FF9500 20%,#F62E36 40%,#00BB85 60%,#8F76D6 80%,#B6007A 100%)" },
+      london: { accent: "#E32017", bar: "linear-gradient(90deg,#E32017 0%,#003688 22%,#A0A5A9 42%,#0098D4 60%,#FFD300 80%,#00782A 100%)" },
+      nyc: { accent: "#0039A6", bar: "linear-gradient(90deg,#0039A6 0%,#EE352E 20%,#00933C 40%,#FCCC0A 60%,#FF6319 78%,#B933AD 100%)" },
+      world: { accent: "#7C3AED", bar: "linear-gradient(90deg,#0052A4 0%,#9ACD32 18%,#E32017 36%,#0039A6 54%,#F06A00 72%,#00AA80 90%)" }
+    };
+
+    let city = "korea";
+    try {
+      const savedCity = localStorage.getItem("subway_pack");
+      if (savedCity === "korea" || savedCity === "world" || PACKS[savedCity]) city = savedCity;
+    } catch (_) {}
     let mode = "core";
     let deck = [];
     let current = null;
@@ -1202,6 +1560,10 @@
     ];
     const CITY_DEFAULT_LANG = {
       seoul: "ko-KR",
+      busan: "ko-KR",
+      daegu: "ko-KR",
+      daejeon: "ko-KR",
+      korea: "ko-KR",
       tokyo: "ja-JP",
       london: "en-GB",
       nyc: "en-US"
@@ -1252,7 +1614,11 @@
       }
     };
     const TTS_PACK_LABELS = {
-      seoul: { ko: "서울", en: "Seoul", ja: "ソウル" },
+      seoul: { ko: "수도권", en: "Seoul", ja: "ソウル" },
+      busan: { ko: "부산", en: "Busan", ja: "釜山" },
+      daegu: { ko: "대구", en: "Daegu", ja: "大邱" },
+      daejeon: { ko: "대전", en: "Daejeon", ja: "大田" },
+      korea: { ko: "전국", en: "Korea", ja: "韓国" },
       tokyo: { ko: "도쿄", en: "Tokyo", ja: "東京" },
       london: { ko: "런던", en: "London", ja: "ロンドン" },
       nyc: { ko: "뉴욕", en: "New York", ja: "ニューヨーク" }
@@ -1418,12 +1784,12 @@
           if (paren && hasJaScript(paren[1])) return paren[1];
           return hangulToKana(noParen);
         }
-        if (ac === "seoul") return hangulToKana(noParen);
+        if (KOREA_PACKS.includes(ac)) return hangulToKana(noParen);
         return raw;
       }
       if (base === "en") {
         if (ac === "tokyo") return current.sub || noParen;
-        if (ac === "seoul") return capWords(hangulToRoman(noParen));
+        if (KOREA_PACKS.includes(ac)) return capWords(hangulToRoman(noParen));
         return raw;
       }
       if (ac === "tokyo") return noParen;
@@ -1463,6 +1829,41 @@
       } catch (_) {}
     }
 
+    // 입력된 텍스트(음성·타자)에서 노선을 찾는다. 긴 별칭이 이기고,
+    // 이미 찾은 구간과 겹치는 짧은 별칭은 버린다 (예: "인천1호선" ⊃ "1호선").
+    function findLineMatches(text) {
+      const pack = getPack();
+      const pool = getPool();
+      const norm = (s) => String(s || "").toLowerCase().replace(/\s+/g, "");
+      const hay = norm(text);
+      if (!hay) return [];
+      const hits = [];
+      pool.forEach((id) => {
+        const info = pack.lines[id];
+        const aliases = (info.aliases && info.aliases.length ? info.aliases : [info.name, info.koName]).filter(Boolean);
+        let best = null;
+        aliases.forEach((raw) => {
+          const a = norm(raw).replace(/선$/, "");
+          if (!a) return;
+          let idx = hay.indexOf(a);
+          while (idx !== -1) {
+            if (!best || a.length > best.len) best = { id, len: a.length, start: idx, end: idx + a.length };
+            idx = hay.indexOf(a, idx + 1);
+          }
+        });
+        if (best) hits.push(best);
+      });
+      hits.sort((x, y) => y.len - x.len);
+      const taken = [];
+      const out = [];
+      hits.forEach((h) => {
+        if (taken.some((t) => h.start < t.end && t.start < h.end)) return;
+        taken.push(h);
+        out.push(h.id);
+      });
+      return out;
+    }
+
     function shuffle(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1472,8 +1873,41 @@
       return copy;
     }
 
+    function cityLabel(c) {
+      return CITY_LABELS[c] || (PACKS[c] ? PACKS[c].label : c);
+    }
+
+    function applyPackTheme() {
+      const t = PACK_THEME[city] || PACK_THEME.seoul;
+      document.documentElement.style.setProperty("--pack-color", t.accent);
+      document.documentElement.style.setProperty("--sign-bar", t.bar);
+      const strip = document.getElementById("cityStrip");
+      if (strip) strip.dataset.city = city;
+    }
+
+    function renderPackNote() {
+      const desc = document.getElementById("packDesc");
+      const count = document.getElementById("packCount");
+      if (!desc || !count) return;
+      const p = getPack();
+      const pool = getPool();
+      const stations = getStations().length;
+      const mt = mode === "master" ? " · 환승 마스터" : "";
+      if (city === "korea") {
+        desc.textContent = "전국 4개 권역 통합" + mt;
+        count.textContent = `${stations}개 역 · 4권역`;
+      } else if (city === "world") {
+        desc.textContent = "서울·도쿄·런던·뉴욕" + mt;
+        count.textContent = `${stations}개 역 · 4도시`;
+      } else {
+        desc.textContent = (p.blurb || p.label) + mt;
+        count.textContent = `노선 ${pool.length} · 역 ${stations}`;
+      }
+    }
+
     function getActiveCity() {
-      return city === "world" && current && current._city ? current._city : (city === "world" ? "seoul" : city);
+      if (META_CITIES.includes(city)) return current && current._city ? current._city : "seoul";
+      return city;
     }
 
     function getPack() {
@@ -1486,9 +1920,10 @@
     }
 
     function getStations() {
-      if (city === "world") {
+      if (META_CITIES.includes(city)) {
+        const packs = city === "korea" ? KOREA_PACKS : WORLD_PACKS;
         const all = [];
-        ["seoul", "tokyo", "london", "nyc"].forEach((c) => {
+        packs.forEach((c) => {
           const p = PACKS[c];
           const list = mode === "master" && p.masterStations ? p.masterStations : p.coreStations;
           list.forEach((st) => all.push({ ...st, _city: c }));
@@ -1662,13 +2097,14 @@
       locked = false;
 
       const pack = getPack();
-      if (city === "world") {
+      if (META_CITIES.includes(city)) {
         renderGrid();
         voiceLang = CITY_DEFAULT_LANG[getActiveCity()] || "ko-KR";
         updateVoiceLangLabel();
       }
+      const regionTag = city === "korea" ? `🇰🇷 전국 · ${pack.label}` : city === "world" ? `🌍 ${pack.label}` : pack.label;
       document.getElementById("qMeta").textContent =
-        `${qNumber}번째 역 · ${city === "world" ? "🌍 " : ""}${pack.label}${mode === "time" ? " · ⏱️ 타임어택" : ""}`;
+        `${qNumber}번째 역 · ${regionTag}${mode === "time" ? " · ⏱️ 타임어택" : ""}`;
       renderStationDisplay();
       document.getElementById("selectedPreview").innerHTML = "";
       document.getElementById("feedbackBox").className = "feedback";
@@ -1805,7 +2241,7 @@
       }
       document.getElementById("resultEmoji").textContent = score >= 1000 ? "🏆" : score >= 500 ? "🚆" : "🚇";
       document.getElementById("resultTitle").textContent =
-        score >= 1000 ? `${city === "world" ? "🌍 전세계" : getPack().label} 지하철 마스터!` : score >= 500 ? "꽤 잘 아시는데요?" : "운행 종료!";
+        score >= 1000 ? `${cityLabel(city)} 지하철 마스터!` : score >= 500 ? "꽤 잘 아시는데요?" : "운행 종료!";
       const nickInput = document.getElementById("nickInput");
       if (nickInput && !nickInput.value) {
         nickInput.value = localStorage.getItem("player_nick") || "";
@@ -1824,7 +2260,7 @@
       }
       box.innerHTML = rows.slice(0, 10).map((r, i) => {
         const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`;
-        const cLabel = r.city === "world" ? "🌍전세계" : (PACKS[r.city]?.label || r.city);
+        const cLabel = r.city === "world" ? "🌍전세계" : r.city === "korea" ? "🇰🇷전국" : (PACKS[r.city]?.label || r.city);
         return `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 10px; border-radius:10px; background:var(--surface-muted);">
           <span><strong>${medal} ${r.name}</strong> <span style="color:var(--text-sub); font-size:11.5px;">(${cLabel})</span></span>
           <strong style="font-family:'JetBrains Mono', monospace;">${r.score}점</strong>
@@ -1891,7 +2327,7 @@
       deck = shuffle(getStations());
 
       const masterBtn = document.getElementById("modeMaster");
-      const hasMaster = city === "world" || Boolean(getPack().masterStations);
+      const hasMaster = META_CITIES.includes(city) || Boolean(getPack().masterStations);
       masterBtn.classList.toggle("hidden", !hasMaster);
       if (mode === "master" && !hasMaster) {
         mode = "core";
@@ -1903,7 +2339,9 @@
       document.getElementById("playArea").classList.remove("hidden");
       updateHud();
       nextQuestion();
-      if (city !== "world") renderGrid();
+      if (!META_CITIES.includes(city)) renderGrid();
+      applyPackTheme();
+      renderPackNote();
       if (mode === "time") startTimer();
     }
 
@@ -1971,21 +2409,14 @@
         const alts = Array.from(e.results[0]).map((r) => r.transcript || "");
         const primary = alts[0] || "";
         status.textContent = `인식: "${primary}"`;
-        const pack = getPack();
-        const pool = getPool();
+        const ids = new Set();
+        alts.forEach((alt) => findLineMatches(alt).forEach((id) => ids.add(id)));
         let matched = 0;
-        pool.forEach((id) => {
-          const aliases = pack.lines[id].aliases || [pack.lines[id].name.toLowerCase()];
-          const hit = alts.some((alt) => {
-            const norm = alt.toLowerCase().replace(/\s+/g, "");
-            return aliases.some((a) => norm.includes(a.toLowerCase().replace(/\s+/g, "")));
-          });
-          if (hit) {
-            selected.add(id);
-            const btn = document.querySelector(`.line-btn[data-line="${id}"]`);
-            if (btn) btn.classList.add("selected");
-            matched += 1;
-          }
+        ids.forEach((id) => {
+          selected.add(id);
+          const btn = document.querySelector(`.line-btn[data-line="${id}"]`);
+          if (btn) btn.classList.add("selected");
+          matched += 1;
         });
         renderSelectedPreview();
         document.getElementById("submitBtn").disabled = selected.size === 0;
@@ -2049,18 +2480,13 @@
       const input = document.getElementById("textInput");
       const raw = (input.value || "").trim();
       if (!raw) return;
-      const norm = raw.toLowerCase().replace(/\s+/g, "");
-      const pack = getPack();
-      const pool = getPool();
+      const ids = findLineMatches(raw);
       let matched = 0;
-      pool.forEach((id) => {
-        const aliases = pack.lines[id].aliases || [pack.lines[id].name.toLowerCase()];
-        if (aliases.some((a) => norm.includes(a.toLowerCase().replace(/\s+/g, "")))) {
-          selected.add(id);
-          const btn = document.querySelector(`.line-btn[data-line="${id}"]`);
-          if (btn) btn.classList.add("selected");
-          matched += 1;
-        }
+      ids.forEach((id) => {
+        selected.add(id);
+        const btn = document.querySelector(`.line-btn[data-line="${id}"]`);
+        if (btn) btn.classList.add("selected");
+        matched += 1;
       });
       renderSelectedPreview();
       document.getElementById("submitBtn").disabled = selected.size === 0;
@@ -2131,8 +2557,10 @@
         document.querySelectorAll(".city-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         city = btn.dataset.city;
+        try { localStorage.setItem("subway_pack", city); } catch (_) {}
         voiceLang = CITY_DEFAULT_LANG[city] || "ko-KR";
         updateVoiceLangLabel();
+        applyPackTheme();
         startGame(mode);
       });
     });
@@ -2158,7 +2586,7 @@
       const opening = panel.classList.contains("hidden");
       panel.classList.toggle("hidden", !opening);
       if (opening) {
-        document.getElementById("rankCityLabel").textContent = city === "world" ? "🌍 전세계" : getPack().label;
+        document.getElementById("rankCityLabel").textContent = cityLabel(city);
         loadLeaderboard("rankList", city);
       }
     });
@@ -2193,6 +2621,12 @@
     }
     updateVoiceLangLabel();
     updateVoiceGenderLabel();
+    document.querySelectorAll(".city-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.city === city);
+    });
+    voiceLang = CITY_DEFAULT_LANG[city] || "ko-KR";
+    updateVoiceLangLabel();
+    applyPackTheme();
 
     startGame("core");
     if ("serviceWorker" in navigator) {
