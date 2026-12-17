@@ -301,6 +301,10 @@
       cursor: pointer;
     }
 
+    .mode-tabs.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .mode-btn.active {
       background: var(--surface);
       color: var(--text);
@@ -3247,6 +3251,8 @@
       const masterBtn = document.getElementById("modeMaster");
       const hasMaster = META_CITIES.includes(city) || Boolean(getPack().masterStations);
       masterBtn.classList.toggle("hidden", !hasMaster);
+      const tabsEl = document.getElementById("modeTabs");
+      if (tabsEl) tabsEl.classList.toggle("two", !hasMaster);
       if (mode === "master" && !hasMaster) {
         mode = "core";
         document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
