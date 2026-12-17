@@ -678,6 +678,55 @@
       box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75), 0 0 38px rgba(250, 204, 21, 0.5);
     }
 
+    body[data-fever="1"] .sign-bar,
+    body[data-fever="2"] .sign-bar,
+    body[data-fever="3"] .sign-bar {
+      background-size: 300% 100%;
+      animation: neonFlow 2.4s linear infinite;
+    }
+
+    body[data-fever="1"] .sign-bar {
+      background-image: linear-gradient(90deg, #22d3ee, #38bdf8 40%, #22d3ee 70%, #67e8f9 100%);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.7);
+    }
+
+    body[data-fever="2"] .sign-bar {
+      background-image: linear-gradient(90deg, #22d3ee, #e879f9 30%, #f0abfc 50%, #e879f9 70%, #22d3ee 100%);
+      box-shadow: 0 0 16px rgba(232, 121, 249, 0.85);
+    }
+
+    body[data-fever="3"] .sign-bar {
+      background-image: linear-gradient(90deg, #facc15, #e879f9 28%, #22d3ee 52%, #e879f9 76%, #facc15 100%);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.9);
+      animation-duration: 1.5s;
+    }
+
+    @keyframes neonFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    body[data-fever="1"] .station-pill {
+      border-color: #22d3ee;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
+    }
+
+    body[data-fever="2"] .station-pill {
+      border-color: #e879f9;
+      box-shadow: 0 0 18px rgba(232, 121, 249, 0.6), inset 0 0 14px rgba(232, 121, 249, 0.16);
+    }
+
+    body[data-fever="3"] .station-pill {
+      border-color: #facc15;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.75), inset 0 0 16px rgba(250, 204, 21, 0.2);
+      animation: pillPulse 0.9s ease-in-out infinite;
+    }
+
+    @keyframes pillPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.025); }
+    }
+
     body[data-fever="2"] .hud-box,
     body[data-fever="3"] .hud-box {
       border-color: rgba(232, 121, 249, 0.5);
@@ -726,8 +775,8 @@
         linear-gradient(90deg, rgba(250, 204, 21, 0.14), transparent 18%, transparent 82%, rgba(250, 204, 21, 0.14));
     }
 
-    body[data-fever="1"]::after { opacity: 0.45; }
-    body[data-fever="2"]::after { opacity: 0.78; }
+    body[data-fever="1"]::after { opacity: 0.55; }
+    body[data-fever="2"]::after { opacity: 0.9; }
     body[data-fever="3"]::after { opacity: 1; }
 
     .fever-burst {
