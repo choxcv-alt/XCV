@@ -394,7 +394,16 @@
       display: block;
       transform: scale(1.05);
       animation: viewDrift 30s ease-in-out infinite alternate;
-      transition: opacity 0.4s ease;
+    }
+
+    /* 새 풍경은 위에 겹쳐 부드럽게 갈아끼운다 */
+    .vw-hole img.vw-swap {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      animation: none;
+      transform: scale(1.05);
+      transition: opacity 0.45s ease;
     }
 
     @keyframes viewDrift {
@@ -447,9 +456,9 @@
       margin-top: -4px;
       padding: 12px 9px 50px;
       border-radius: 0 0 26px 26px;
-      background-color: #f0e7d8;
+      background-color: #fdf8f0;
       background-image: url("assets/train-wall.jpg");
-      background-size: 100% 100%;
+      background-size: auto 100%;
       background-position: center top;
       background-blend-mode: multiply;
       box-shadow:
@@ -488,7 +497,7 @@
 
     @media (prefers-color-scheme: dark) {
       .car-cabin {
-        background-color: #6d6156;
+        background-color: #8d7d69;
         box-shadow:
           inset 0 22px 28px -18px rgba(0, 0, 0, 0.7),
           inset 0 -16px 24px -18px rgba(0, 0, 0, 0.6),
@@ -1213,6 +1222,7 @@
       <section class="view-window" id="viewWindow">
         <div class="vw-hole" id="vwHole">
           <img id="viewImg" src="assets/kr-han-river.jpg" alt="열차 창밖 풍경" />
+          <img id="viewImgSwap" class="vw-swap" alt="" aria-hidden="true" />
           <div class="vw-glass"></div>
           <div class="view-caption">
             <span id="viewCaption">한강 · 남산</span>
@@ -2982,23 +2992,36 @@
 
     function paintView(active, v) {
       const img = document.getElementById("viewImg");
+      const swap = document.getElementById("viewImgSwap");
       const cap = document.getElementById("viewCaption");
       const tag = document.getElementById("viewCityTag");
       if (!img) return;
       const cur = img.getAttribute("src") || "";
       if (cur.indexOf(v.img) === -1) {
-        img.style.opacity = "0";
-        img.src = v.img;
-        const show = () => { img.style.opacity = "1"; };
-        if (img.complete && img.naturalWidth) requestAnimationFrame(() => setTimeout(show, 30));
-        else img.addEventListener("load", show, { once: true });
-      } else {
-        img.style.opacity = "1";
+        if (!swap) {
+          img.src = v.img;
+        } else {
+          swap.src = v.img;
+          const reveal = () => {
+            swap.style.opacity = "1";
+            setTimeout(() => {
+              img.src = v.img;
+              swap.style.transition = "none";
+              swap.style.opacity = "0";
+              requestAnimationFrame(() => {
+                swap.removeAttribute("src");
+                swap.style.transition = "";
+              });
+            }, 460);
+          };
+          if (swap.complete && swap.naturalWidth) requestAnimationFrame(reveal);
+          else swap.addEventListener("load", reveal, { once: true });
+        }
       }
       if (cap) cap.textContent = v.caption;
       if (tag) {
         const lab = NATIONS.find((n) => n.id === nationOfCity(active));
-        tag.textContent = `${lab ? lab.flag : "🚆"} ${v.caption.split(" · ")[0]} 창밖`;
+        tag.textContent = `${lab ? lab.flag : "🚆"} ${cityLabel(active)} 창밖`;
       }
     }
 
