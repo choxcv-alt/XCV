@@ -279,7 +279,7 @@ input{font-family:inherit;font-size:inherit;color:inherit}
 .chat::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
 .msg{display:flex;gap:8px;align-items:flex-start}
 .msg .av{
-  width:26px;height:26px;flex-shrink:0;border-radius:8px;display:grid;place-items:center;
+  width:26px;height:26px;flex-shrink:0;border-radius:8px;display:grid;place-items:center;overflow:hidden;
   font-size:12px;font-weight:700;background:rgba(255,255,255,.08);color:var(--dim);
 }
 .msg .body{min-width:0;flex:1}
@@ -468,11 +468,12 @@ input{font-family:inherit;font-size:inherit;color:inherit}
 .hero.poster.compact{height:186px}
 .hero.poster .hero-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;z-index:0;
   will-change:transform;animation:coverDrift 32s ease-in-out infinite alternate}
+.hero.poster.compact .hero-cover{object-position:50% 66%}
 @keyframes coverDrift{from{transform:scale(1.02) translateX(-.5%)}to{transform:scale(1.075) translateX(.6%)}}
 .hero.poster .hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(4,6,10,.18) 0%,rgba(4,6,10,.08) 32%,rgba(4,6,10,.78) 74%,rgba(4,6,10,.97) 100%),
-    radial-gradient(70% 60% at 14% 18%,rgba(239,68,68,.24),transparent 62%),
-    radial-gradient(70% 60% at 88% 26%,rgba(34,211,238,.2),transparent 62%)}
+  background:linear-gradient(180deg,rgba(4,6,10,.16) 0%,rgba(4,6,10,.06) 34%,rgba(4,6,10,.68) 74%,rgba(4,6,10,.94) 100%),
+    radial-gradient(70% 60% at 14% 18%,rgba(239,68,68,.2),transparent 62%),
+    radial-gradient(70% 60% at 88% 26%,rgba(34,211,238,.17),transparent 62%)}
 .hero.poster .hero-txt{z-index:4}
 .hero.poster .hero-grid{z-index:3;opacity:.18}
 .hero.dawn::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
@@ -520,7 +521,7 @@ input{font-family:inherit;font-size:inherit;color:inherit}
 .port{width:100%;height:100%;display:block}
 img.port{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 16%;-webkit-user-drag:none}
 .cav img,.pav img,.ci-port img,.exec-port img,.rvpav img,.susp .spav img,.pcard-port img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 14%}
-.msg .av img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 12%;border-radius:8px}
+.msg .av img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 12%;border-radius:8px;transform:scale(1.5);transform-origin:50% 18%}
 .exec-port img{filter:saturate(.92) contrast(1.04)}
 .breath{transform-origin:50px 110px;animation:breath 6.2s ease-in-out infinite}
 @keyframes breath{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.012) translateY(-.4px)}}
