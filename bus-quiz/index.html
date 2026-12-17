@@ -126,15 +126,15 @@
 
     /* 노선 바 + 주행하는 버스 */
     .route-bar {
-      position: absolute; left: 14%; right: 14%; bottom: 10px; height: 34px;
+      position: absolute; left: 14%; right: 14%; bottom: 10px; height: 38px;
       background: rgba(255,255,255,0.9); border-radius: 999px; box-shadow: 0 4px 14px rgba(10,40,70,0.18);
       backdrop-filter: blur(6px);
     }
     .rb-track {
-      position: absolute; left: 7%; right: 7%; top: 12px; height: 3px; border-radius: 999px;
+      position: absolute; left: 7%; right: 7%; top: 16px; height: 3px; border-radius: 999px;
       background: repeating-linear-gradient(90deg, rgba(11,116,209,0.35) 0 8px, rgba(11,116,209,0.12) 8px 14px);
     }
-    .rb-node { position: absolute; top: 3px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 1px; }
+    .rb-node { position: absolute; top: 12px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 1px; }
     .rb-node i {
       width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 2px solid #b9d4ea; display: block;
     }
@@ -145,7 +145,7 @@
     .rb-node.arrived i { border-style: solid; border-color: var(--accent2); background: var(--accent2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent2) 22%, transparent); }
     .rb-node.arrived em { color: #0b8f68; }
     .rb-bus {
-      position: absolute; top: 0; transform: translateX(-50%); font-size: 16px; line-height: 1;
+      position: absolute; top: 0; transform: translateX(-50%); font-size: 14px; line-height: 1;
       transition: left 0.95s cubic-bezier(0.34, 1.36, 0.5, 1);
       filter: drop-shadow(0 2px 3px rgba(10,40,70,0.35));
     }
@@ -438,18 +438,18 @@
       seoul: ["assets/bg-seoul.jpg", "assets/bg-seoul-2.jpg"],
       gyeonggi: ["assets/bg-seoul.jpg", "assets/bg-seoul-2.jpg"],
       busan: ["assets/bg-busan.jpg", "assets/bg-busan-2.jpg"],
-      daegu: ["assets/bg-daegu.jpg"],
-      daejeon: ["assets/bg-daejeon.jpg"],
-      airport: ["assets/bg-airport.jpg"],
+      daegu: ["assets/bg-daegu.jpg", "assets/bg-daegu-2.jpg"],
+      daejeon: ["assets/bg-daejeon.jpg", "assets/bg-daejeon-2.jpg"],
+      airport: ["assets/bg-airport.jpg", "assets/bg-airport-2.jpg"],
       tokyo: ["assets/bg-tokyo.jpg", "assets/bg-tokyo-2.jpg"],
       kyoto: ["assets/bg-kyoto.jpg", "assets/bg-kyoto-2.jpg"],
-      osaka: ["assets/bg-osaka.jpg"],
+      osaka: ["assets/bg-osaka.jpg", "assets/bg-osaka-2.jpg"],
       fukuoka: ["assets/bg-tokyo.jpg", "assets/bg-tokyo-2.jpg"],
       sapporo: ["assets/bg-tokyo.jpg", "assets/bg-tokyo-2.jpg"],
       nagoya: ["assets/bg-tokyo.jpg", "assets/bg-tokyo-2.jpg"],
       nyc: ["assets/bg-nyc.jpg", "assets/bg-nyc-2.jpg"],
       la: ["assets/bg-la.jpg", "assets/bg-la-2.jpg"],
-      sf: ["assets/bg-sf.jpg"],
+      sf: ["assets/bg-sf.jpg", "assets/bg-sf-2.jpg"],
       chicago: ["assets/bg-nyc.jpg", "assets/bg-nyc-2.jpg"],
       dc: ["assets/bg-nyc.jpg", "assets/bg-nyc-2.jpg"],
       boston: ["assets/bg-nyc.jpg", "assets/bg-nyc-2.jpg"],
@@ -464,14 +464,14 @@
       munich: ["assets/bg-munich.jpg", "assets/bg-munich-2.jpg"],
       frankfurt: ["assets/bg-berlin.jpg", "assets/bg-berlin-2.jpg"],
       hamburg: ["assets/bg-berlin.jpg", "assets/bg-berlin-2.jpg"],
-      heidelberg: ["assets/bg-heidelberg.jpg"]
+      heidelberg: ["assets/bg-heidelberg.jpg", "assets/bg-heidelberg-2.jpg"]
     };
     const COUNTRY_POOL = {
-      kr: ["assets/bg-seoul.jpg", "assets/bg-seoul-2.jpg", "assets/bg-busan.jpg", "assets/bg-busan-2.jpg", "assets/bg-daegu.jpg", "assets/bg-daejeon.jpg", "assets/bg-airport.jpg"],
-      jp: ["assets/bg-tokyo.jpg", "assets/bg-tokyo-2.jpg", "assets/bg-kyoto.jpg", "assets/bg-kyoto-2.jpg", "assets/bg-osaka.jpg"],
-      us: ["assets/bg-nyc.jpg", "assets/bg-nyc-2.jpg", "assets/bg-la.jpg", "assets/bg-la-2.jpg", "assets/bg-sf.jpg"],
+      kr: ["assets/bg-seoul.jpg", "assets/bg-seoul-2.jpg", "assets/bg-busan.jpg", "assets/bg-busan-2.jpg", "assets/bg-daegu.jpg", "assets/bg-daegu-2.jpg", "assets/bg-daejeon.jpg", "assets/bg-daejeon-2.jpg", "assets/bg-airport.jpg", "assets/bg-airport-2.jpg"],
+      jp: ["assets/bg-tokyo.jpg", "assets/bg-tokyo-2.jpg", "assets/bg-kyoto.jpg", "assets/bg-kyoto-2.jpg", "assets/bg-osaka.jpg", "assets/bg-osaka-2.jpg"],
+      us: ["assets/bg-nyc.jpg", "assets/bg-nyc-2.jpg", "assets/bg-la.jpg", "assets/bg-la-2.jpg", "assets/bg-sf.jpg", "assets/bg-sf-2.jpg"],
       uk: ["assets/bg-london.jpg", "assets/bg-london-2.jpg"],
-      de: ["assets/bg-berlin.jpg", "assets/bg-berlin-2.jpg", "assets/bg-munich.jpg", "assets/bg-munich-2.jpg", "assets/bg-heidelberg.jpg"]
+      de: ["assets/bg-berlin.jpg", "assets/bg-berlin-2.jpg", "assets/bg-munich.jpg", "assets/bg-munich-2.jpg", "assets/bg-heidelberg.jpg", "assets/bg-heidelberg-2.jpg"]
     };
     const ALL_SCENERY = [].concat(COUNTRY_POOL.kr, COUNTRY_POOL.jp, COUNTRY_POOL.us, COUNTRY_POOL.uk, COUNTRY_POOL.de);
 
