@@ -2963,7 +2963,7 @@ function portraitHTML(p, opts) {
   const nm = (p && p.cast && p.cast.name) || (p && p.name) || '';
   const src = PORTRAIT_SRC[nm] || 'assets/p1.webp';
   const cls = 'port' + (o.cls ? ' ' + o.cls : '');
-  return `<img class="${cls}" src="${src}" alt="" loading="lazy" decoding="async" draggable="false" />`;
+  return `<img class="${cls}" src="${src}" alt="" loading="eager" decoding="async" draggable="false" />`;
 }
 
 /* ---------- portrait ---------- */
