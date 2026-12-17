@@ -504,6 +504,24 @@
     .buffCards{gap:6px;}
     .bc-desc{font-size:8.5px;}
   }
+  /* phones: buff cards become full-width rows */
+  @media (max-width:560px){
+    .buffWrap{gap:6px;}
+    .buffCards{grid-template-columns:1fr; gap:6px;}
+    .buffCard{display:grid; grid-template-columns:38px minmax(0,1fr) auto; align-items:center;
+      text-align:left; padding:8px 10px 8px 12px; gap:1px 8px;
+      grid-template-areas:"icon name lv" "icon desc desc" "icon now now";}
+    .buffCard::before{width:2px; height:auto; right:auto; bottom:0; top:0;}
+    .bc-icon{grid-area:icon; font-size:23px; margin:0;}
+    .bc-name{grid-area:name; font-size:13px;}
+    .bc-en{display:none;}
+    .bc-desc{grid-area:desc; font-size:9px; line-height:1.4;}
+    .bc-lv{grid-area:lv; width:auto; margin:0; padding:0; border:0; font-size:8px; text-align:right;}
+    .bc-now{grid-area:now; font-size:8.5px;}
+    .bc-key{display:none;}
+    .buffTitle{font-size:clamp(18px,5vw,26px);}
+    .buffHead{font-size:9px;}
+  }
 </style>
 </head>
 <body>
