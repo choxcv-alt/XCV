@@ -417,6 +417,60 @@
 
 /* ================= SPOTLIGHT CUT-IN ================= */
 #cutinLayer { position: fixed; left: 0; right: 0; top: 21%; z-index: 70; pointer-events: none; display: flex; justify-content: center; padding: 0 10px; }
+
+/* ── 키 비주얼 (일러스트 개막 연출) ── */
+#keyVisual {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: flex-end;
+  background: #04060a;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.55s ease;
+}
+#keyVisual.on { opacity: 1; pointer-events: auto; }
+#keyVisual img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 32%;
+  animation: kvBreath 9s ease-in-out infinite alternate;
+}
+@keyframes kvBreath {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+#keyVisual .kv-shade {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(4, 6, 10, 0.55) 0%, rgba(4, 6, 10, 0) 26%, rgba(4, 6, 10, 0.72) 74%, #04060a 100%),
+    radial-gradient(circle at 52% 34%, rgba(34, 211, 238, 0.12), transparent 58%);
+}
+#keyVisual .kv-tx {
+  position: relative; width: 100%;
+  padding: 0 22px calc(30px + env(safe-area-inset-bottom));
+}
+#keyVisual .kv-k {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px; letter-spacing: 0.26em; color: #22d3ee;
+  text-shadow: 0 0 12px rgba(34, 211, 238, 0.8);
+}
+#keyVisual h2 {
+  margin: 4px 0 6px;
+  font-family: "Do Hyeon", "Pretendard", sans-serif; font-weight: 400;
+  font-size: 30px; line-height: 1.1; color: #f8fafc; letter-spacing: 0.01em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9), 0 0 32px rgba(232, 121, 249, 0.45);
+}
+#keyVisual .kv-s {
+  font-size: 12.5px; line-height: 1.5; color: #cbd5e1;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
+}
+#keyVisual .kv-tap {
+  margin-top: 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px; letter-spacing: 0.2em; color: #94a3b8;
+  animation: kvTap 1.8s ease-in-out infinite;
+}
+@keyframes kvTap {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
 .cutin {
   position: relative; width: 100%; max-width: 720px; display: flex; align-items: center; gap: 12px;
   padding: 12px 14px; overflow: hidden; border-radius: 4px;
@@ -474,6 +528,7 @@
       <div class="head-btns">
         <button class="pill-btn" id="rankBtn" data-i18n="rank">🏆 랭킹</button>
         <button class="pill-btn" id="ttsBtn">🔊 읽기</button>
+        <button class="pill-btn" id="artBtn" type="button" title="키 비주얼">🖼️</button>
       </div>
       <div class="voice-bar">
         <button class="pill-btn" id="langBtn" type="button" title="Language">🌐 한국어</button>
@@ -536,6 +591,17 @@
       <input class="cmd-input" id="cmdInput" type="text" placeholder="✍️ 명령어 (예: 조사, 심문 1, 지목 2, 피클)" data-i18n-ph="cmdPh" />
       <button class="cmd-btn" id="micBtn" type="button">🎙️</button>
       <button class="cmd-btn" id="sendCmdBtn" type="button" data-i18n="send">실행</button>
+    </div>
+  </div>
+
+  <div id="keyVisual" aria-hidden="true">
+    <img src="keyvisual.jpg" alt="크라임씬 : 막차 밀실 추리 키 비주얼" />
+    <div class="kv-shade"></div>
+    <div class="kv-tx">
+      <div class="kv-k">CRIME SCENE · LAST TRAIN · TERMINAL ZERO</div>
+      <h2>크라임씬 : 막차 밀실 추리</h2>
+      <div class="kv-s">자정의 막차, 닫힌 문, 세 명의 알리바이. 진범은 이 안에 있다.</div>
+      <div class="kv-tap">화면을 누르면 사건 현장으로</div>
     </div>
   </div>
 
@@ -2055,6 +2121,30 @@ function showCutin(o) {
 
     document.documentElement.lang = uiLang;
     applyUiLang();
+
+    /* ── 키 비주얼 개막 연출 ── */
+    function showKeyVisual(force) {
+      const kv = document.getElementById("keyVisual");
+      if (!kv) return;
+      kv.classList.add("on");
+      kv.setAttribute("aria-hidden", "false");
+      const close = () => {
+        kv.classList.remove("on");
+        kv.setAttribute("aria-hidden", "true");
+        kv.onclick = null;
+      };
+      kv.onclick = close;
+      if (!force) setTimeout(close, 6200);
+    }
+    const artBtnEl = document.getElementById("artBtn");
+    if (artBtnEl) artBtnEl.onclick = () => showKeyVisual(true);
+    let kvOpened = false;
+    try { kvOpened = localStorage.getItem("mud_keyvisual") === "1"; } catch (_) {}
+    if (!kvOpened) {
+      try { localStorage.setItem("mud_keyvisual", "1"); } catch (_) {}
+      setTimeout(() => showKeyVisual(false), 560);
+    }
+
     NoirScene.mount();
     startCase(0);
   </script>

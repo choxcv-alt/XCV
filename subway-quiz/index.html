@@ -580,6 +580,191 @@
       border-radius: 999px;
     }
 
+    /* ══════ 콤보 피버 (네온 배율 시스템) ══════ */
+    .fever-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: -2px;
+    }
+
+    .fever-bar {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .fever-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22d3ee, #e879f9 55%, #facc15);
+      box-shadow: 0 0 10px rgba(232, 121, 249, 0.6);
+      transition: width 0.2s ease;
+    }
+
+    .fever-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 25%);
+      pointer-events: none;
+    }
+
+    .fever-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fever-chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sub);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .fever-chip[data-tier="1"] {
+      color: #0e7490;
+      border-color: #22d3ee;
+      background: color-mix(in srgb, #22d3ee 16%, var(--surface));
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
+    }
+
+    .fever-chip[data-tier="2"] {
+      color: #a21caf;
+      border-color: #e879f9;
+      background: color-mix(in srgb, #e879f9 18%, var(--surface));
+      box-shadow: 0 0 14px rgba(232, 121, 249, 0.55);
+    }
+
+    .fever-chip[data-tier="3"] {
+      color: #a16207;
+      border-color: #facc15;
+      background: color-mix(in srgb, #facc15 24%, var(--surface));
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.7);
+    }
+
+    .fever-hint {
+      font-size: 10.5px;
+      color: var(--text-sub);
+      font-weight: 600;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body[data-fever="1"] .signboard {
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.5), 0 0 22px rgba(34, 211, 238, 0.28);
+    }
+
+    body[data-fever="2"] .signboard {
+      box-shadow: 0 0 0 1px rgba(232, 121, 249, 0.6), 0 0 30px rgba(232, 121, 249, 0.4);
+    }
+
+    body[data-fever="3"] .signboard {
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.75), 0 0 38px rgba(250, 204, 21, 0.5);
+    }
+
+    body[data-fever="2"] .hud-box,
+    body[data-fever="3"] .hud-box {
+      border-color: rgba(232, 121, 249, 0.5);
+    }
+
+    body[data-fever="2"] .line-btn,
+    body[data-fever="3"] .line-btn {
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--line-color) 55%, transparent), 0 0 14px color-mix(in srgb, var(--line-color) 45%, transparent);
+      animation: feverPulse 1.4s ease-in-out infinite;
+    }
+
+    body[data-fever="3"] .line-btn {
+      animation-duration: 0.85s;
+    }
+
+    @keyframes feverPulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.18); }
+    }
+
+    #comboVal.fever-on {
+      text-shadow: 0 0 10px currentColor;
+    }
+
+    .hud-val.pop {
+      animation: hudPop 0.36s ease-out;
+    }
+
+    @keyframes hudPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.28); }
+      100% { transform: scale(1); }
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(232, 121, 249, 0.2), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(34, 211, 238, 0.2), transparent 55%),
+        linear-gradient(90deg, rgba(250, 204, 21, 0.14), transparent 18%, transparent 82%, rgba(250, 204, 21, 0.14));
+    }
+
+    body[data-fever="1"]::after { opacity: 0.45; }
+    body[data-fever="2"]::after { opacity: 0.78; }
+    body[data-fever="3"]::after { opacity: 1; }
+
+    .fever-burst {
+      position: fixed;
+      left: 50%;
+      top: 34%;
+      transform: translate(-50%, -50%) scale(0.6);
+      z-index: 60;
+      pointer-events: none;
+      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      font-size: 34px;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .fever-burst .sub {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+
+    .fever-burst.go {
+      animation: feverBurst 1.05s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+    }
+
+    @keyframes feverBurst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.55) rotate(-4deg); }
+      18% { opacity: 1; transform: translate(-50%, -50%) scale(1.12) rotate(1deg); }
+      72% { opacity: 1; transform: translate(-50%, -58%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -80%) scale(0.95); }
+    }
+
     .hidden {
       display: none !important;
     }
@@ -611,7 +796,7 @@
     <div class="mode-tabs" role="tablist" id="modeTabs">
       <button class="mode-btn active" data-mode="core" id="modeCore">⚡ 기본 노선</button>
       <button class="mode-btn" data-mode="master" id="modeMaster">🔥 환승 마스터</button>
-      <button class="mode-btn" data-mode="time" id="modeTime">⏱️ <span class="only-wide">60초 </span>타임어택</button>
+      <button class="mode-btn" data-mode="time" id="modeTime">⏱️ <span class="only-wide">60초 </span>블리츠</button>
     </div>
 
     <div class="hud">
@@ -628,6 +813,16 @@
         <span class="hud-val hearts" id="thirdVal">❤️❤️❤️</span>
       </div>
     </div>
+
+    <div class="fever-wrap">
+      <div class="fever-bar"><div class="fever-fill" id="feverFill"></div></div>
+      <div class="fever-labels">
+        <span class="fever-chip" id="feverChip" data-tier="0">COMBO ×1</span>
+        <span class="fever-hint" id="feverHint">3콤보부터 배율 상승</span>
+      </div>
+    </div>
+
+    <div class="fever-burst" id="feverBurst"></div>
 
     <section class="result-card hidden" id="rankPanel" style="display:flex; padding:16px; gap:10px; text-align:left;">
       <div style="display:flex; align-items:center; justify-content:space-between;">
@@ -752,7 +947,32 @@
           { name: "천호", lines: ["5", "8"], note: "5호선과 8호선 환승역이에요." },
           { name: "혜화", lines: ["4"], note: "대학로 4호선 역이에요." },
           { name: "이태원", lines: ["6"], note: "6호선 대표 역이에요." },
-          { name: "총신대입구(이수)", lines: ["4", "7"], note: "4호선과 7호선이 만나는 역이에요." }
+          { name: "총신대입구(이수)", lines: ["4", "7"], note: "4호선과 7호선이 만나는 역이에요." },
+          { name: "충무로", lines: ["3", "4"], note: "명동 옆, 3호선과 4호선이 만나는 환승역이에요." },
+          { name: "신당", lines: ["2", "6"], note: "2호선과 6호선이 만나는 중구 환승역이에요." },
+          { name: "약수", lines: ["3", "6"], note: "3호선과 6호선이 만나는 금호동 환승역이에요." },
+          { name: "청구", lines: ["5", "6"], note: "5호선과 6호선이 만나는 신당동 환승역이에요." },
+          { name: "불광", lines: ["3", "6"], note: "3호선과 6호선이 만나는 은평구 환승역이에요." },
+          { name: "연신내", lines: ["3", "6"], note: "3호선과 6호선이 만나는 은평구 관문 역이에요." },
+          { name: "삼각지", lines: ["4", "6"], note: "4호선과 6호선이 만나는 용산 환승역이에요." },
+          { name: "동묘앞", lines: ["1", "6"], note: "1호선과 6호선이 만나는 동대문 인근 환승역이에요." },
+          { name: "석계", lines: ["1", "6"], note: "1호선과 6호선이 만나는 노원구 환승역이에요." },
+          { name: "태릉입구", lines: ["6", "7"], note: "6호선과 7호선이 만나는 중랑구 환승역이에요." },
+          { name: "도봉산", lines: ["1", "7"], note: "1호선과 7호선이 만나는 도봉구 환승역이에요." },
+          { name: "노원", lines: ["4", "7"], note: "4호선과 7호선이 만나는 노원구 중심 환승역이에요." },
+          { name: "창동", lines: ["1", "4"], note: "1호선과 4호선이 만나는 도봉구 환승역이에요." },
+          { name: "대림", lines: ["2", "7"], note: "2호선과 7호선이 만나는 구로 환승역이에요." },
+          { name: "온수", lines: ["1", "7"], note: "1호선과 7호선이 만나는 시종착 환승역이에요." },
+          { name: "영등포구청", lines: ["2", "5"], note: "2호선과 5호선이 만나는 영등포 환승역이에요." },
+          { name: "충정로", lines: ["2", "5"], note: "2호선과 5호선이 만나는 서대문 환승역이에요." },
+          { name: "을지로4가", lines: ["2", "5"], note: "2호선과 5호선이 만나는 을지로 환승역이에요." },
+          { name: "당산", lines: ["2", "9"], note: "2호선과 9호선이 만나는 영등포 환승역이에요." },
+          { name: "종합운동장", lines: ["2", "9"], note: "2호선과 9호선이 만나는 잠실 인근 환승역이에요." },
+          { name: "군자", lines: ["5", "7"], note: "5호선과 7호선이 만나는 광진구 환승역이에요." },
+          { name: "가락시장", lines: ["3", "8"], note: "3호선과 8호선이 만나는 송파 환승역이에요." },
+          { name: "오금", lines: ["3", "5"], note: "3호선과 5호선이 만나는 송파구 환승역이에요." },
+          { name: "동작", lines: ["4", "9"], note: "4호선과 9호선이 만나는 동작대교 앞 환승역이에요." },
+          { name: "신설동", lines: ["1", "2"], note: "1호선과 2호선 성수지선이 만나는 환승역이에요." }
         ],
         masterStations: [
           { name: "강남", lines: ["2", "신분당"], note: "2호선과 신분당선이 만나는 핵심 환승역!" },
@@ -766,7 +986,13 @@
           { name: "이촌", lines: ["4", "경의중앙"], note: "국립중앙박물관 앞 4·경의중앙 환승역이에요." },
           { name: "마곡나루", lines: ["9", "공항"], note: "9호선과 공항철도가 만나는 강서 환승역이에요." },
           { name: "고속터미널", lines: ["3", "7", "9"], note: "3·7·9호선 트리플 환승역!" },
-          { name: "종로3가", lines: ["1", "3", "5"], note: "1·3·5호선 트리플 환승역!" }
+          { name: "종로3가", lines: ["1", "3", "5"], note: "1·3·5호선 트리플 환승역!" },
+          { name: "서울역", lines: ["1", "4", "공항", "경의중앙"], note: "1·4호선·공항철도·경의중앙선이 모이는 서울의 관문!" },
+          { name: "김포공항", lines: ["5", "9", "공항"], note: "5호선·9호선·공항철도가 만나는 공항 환승역!" },
+          { name: "디지털미디어시티", lines: ["6", "공항", "경의중앙"], note: "6호선·공항철도·경의중앙선이 만나는 상암 DMC 역이에요." },
+          { name: "청량리", lines: ["1", "경의중앙", "수인분당"], note: "1호선·경의중앙선·수인분당선이 모이는 동북권 관문!" },
+          { name: "양재", lines: ["3", "신분당"], note: "3호선과 신분당선이 만나는 강남 환승역이에요." },
+          { name: "정자", lines: ["수인분당", "신분당"], note: "수인분당선과 신분당선이 만나는 분당 환승역이에요." }
         ]
       },
       tokyo: {
@@ -796,7 +1022,17 @@
           { name: "오테마치 (大手町)", sub: "Otemachi", lines: ["마루노우치", "도자이", "치요다", "한조몬"], note: "도쿄 최대급 환승역 중 하나로 메트로 4개 노선이 모여요." },
           { name: "아사쿠사 (浅草)", sub: "Asakusa", lines: ["긴자"], note: "도쿄 메트로 긴자선의 시종착역이에요." },
           { name: "신바시 (新橋)", sub: "Shimbashi", lines: ["야마노테", "긴자"], note: "유리카모메 환승 거점이자 야마노테·긴자선이 지나요." },
-          { name: "다카다노바바 (高田馬場)", sub: "Takadanobaba", lines: ["야마노테", "도자이"], note: "야마노테선과 도자이선이 만나는 역이에요." }
+          { name: "다카다노바바 (高田馬場)", sub: "Takadanobaba", lines: ["야마노테", "도자이"], note: "야마노테선과 도자이선이 만나는 역이에요." },
+          { name: "아카사카미쓰케 (赤坂見附)", sub: "Akasaka-mitsuke", lines: ["긴자", "마루노우치"], note: "긴자선과 마루노우치선이 만나는 아카사카 환승역이에요." },
+          { name: "가스미가세키 (霞ケ関)", sub: "Kasumigaseki", lines: ["마루노우치", "히비야", "치요다"], note: "관청가 한복판! 마루노우치·히비야·치요다 3개 노선이 모여요." },
+          { name: "아오야마1초메 (青山一丁目)", sub: "Aoyama-itchome", lines: ["긴자", "한조몬", "오에도"], note: "긴자·한조몬·오에도선 3개 노선이 만나는 역!" },
+          { name: "니주바시 (日本橋)", sub: "Nihombashi", lines: ["긴자", "도자이"], note: "긴자선과 도자이선이 만나는 니혼바시 역이에요." },
+          { name: "미쓰코시마에 (三越前)", sub: "Mitsukoshimae", lines: ["긴자", "한조몬"], note: "긴자선과 한조몬선이 만나는 미쓰코시 앞 역이에요." },
+          { name: "구단시타 (九段下)", sub: "Kudanshita", lines: ["도자이", "한조몬"], note: "도자이선과 한조몬선이 만나는 구단시타 역이에요." },
+          { name: "기요스미시라카와 (清澄白河)", sub: "Kiyosumi-shirakawa", lines: ["한조몬", "오에도"], note: "한조몬선과 오에도선이 만나는 역이에요." },
+          { name: "오차노미즈 (御茶ノ水)", sub: "Ochanomizu", lines: ["마루노우치", "치요다"], note: "마루노우치선과 치요다선이 만나는 오차노미즈 역이에요." },
+          { name: "신주쿠3초메 (新宿三丁目)", sub: "Shinjuku-sanchome", lines: ["마루노우치", "후쿠토신"], note: "마루노우치선과 후쿠토신선이 만나는 신주쿠3초메 역이에요." },
+          { name: "니시신주쿠 (西新宿)", sub: "Nishi-shinjuku", lines: ["마루노우치"], note: "도청 앞, 마루노우치선 단독역이에요." }
         ],
         masterStations: null
       },
@@ -824,7 +1060,21 @@
           { name: "Bond Street", sub: "본드 스트리트", lines: ["Central", "Jubilee"], note: "Central선과 Jubilee선이 만나요(Elizabeth선 포함)." },
           { name: "Green Park", sub: "그린 파크", lines: ["Piccadilly", "Jubilee", "Victoria"], note: "히드로 공항 가는 Piccadilly선과 Jubilee·Victoria선이 만나요." },
           { name: "London Bridge", sub: "런던 브리지", lines: ["Jubilee", "Northern"], note: "버로우 마켓·더 샤드 앞 Jubilee·Northern선 환승역!" },
-          { name: "Leicester Square", sub: "레스터 스퀘어", lines: ["Piccadilly", "Northern"], note: "웨스트엔드 극장가 중심, Piccadilly·Northern선이 만나요." }
+          { name: "Leicester Square", sub: "레스터 스퀘어", lines: ["Piccadilly", "Northern"], note: "웨스트엔드 극장가 중심, Piccadilly·Northern선이 만나요." },
+          { name: "Liverpool Street", sub: "리버풀 스트리트", lines: ["Central", "Circle", "District"], note: "Central·Circle·District선이 지나는 시티 동쪽 관문이에요." },
+          { name: "Notting Hill Gate", sub: "노팅힐 게이트", lines: ["Central", "Circle", "District"], note: "노팅힐 게이트, Central·Circle·District선 환승역!" },
+          { name: "Embankment", sub: "임뱅크먼트", lines: ["Bakerloo", "Circle", "District", "Northern"], note: "템스 강변, 4개 노선이 모이는 임뱅크먼트 역!" },
+          { name: "Charing Cross", sub: "채링 크로스", lines: ["Bakerloo", "Northern"], note: "트라팔가 광장 앞, Bakerloo·Northern선이 지나요." },
+          { name: "Euston", sub: "유스턴", lines: ["Northern", "Victoria"], note: "유스턴역, Northern·Victoria선 환승역이에요." },
+          { name: "Bank", sub: "뱅크", lines: ["Central", "Northern", "Circle", "District"], note: "런던 금융가 한복판, 4개 노선이 모이는 Bank 역!" },
+          { name: "Paddington", sub: "패딩턴", lines: ["Bakerloo", "Circle", "District"], note: "패딩턴, Bakerloo·Circle·District선 환승역(Elizabeth선 포함)이에요." },
+          { name: "Earl's Court", sub: "얼스 코트", lines: ["District", "Piccadilly"], note: "얼스 코트, District·Piccadilly선 환승역이에요." },
+          { name: "South Kensington", sub: "사우스 켄싱턴", lines: ["Circle", "District", "Piccadilly"], note: "자연사박물관 앞, Circle·District·Piccadilly 환승역!" },
+          { name: "Gloucester Road", sub: "글로스터 로드", lines: ["Circle", "District", "Piccadilly"], note: "글로스터 로드, Circle·District·Piccadilly선이 만나요." },
+          { name: "Tottenham Court Road", sub: "토트넘 코트 로드", lines: ["Central", "Northern"], note: "Central·Northern선 환승역(Elizabeth선 포함)이에요." },
+          { name: "Holborn", sub: "홀본", lines: ["Central", "Piccadilly"], note: "홀본, Central·Piccadilly선 환승역이에요." },
+          { name: "Baker Street", sub: "베이커 스트리트", lines: ["Bakerloo", "Circle", "Jubilee"], note: "셜록 홈즈의 베이커 스트리트! Bakerloo·Circle·Jubilee선 환승역이에요." },
+          { name: "Stratford", sub: "스트랫퍼드", lines: ["Central", "Jubilee"], note: "스트랫퍼드, Central·Jubilee선 환승역(Elizabeth선 포함)이에요." }
         ],
         masterStations: null
       },
@@ -851,7 +1101,17 @@
           { name: "59 St–Columbus Circle", sub: "콜럼버스 서클", lines: ["A", "1", "B"], note: "센트럴파크 남서쪽 입구, A·C(E는 53가)·1·B·D가 만나요." },
           { name: "Fulton St", sub: "풀턴 스트리트", lines: ["A", "1", "4"], note: "월스트리트 근처 대형 환승역! A·C, 2·3, 4·5(및 J·Z)가 모여요." },
           { name: "Bedford Av", sub: "베드포드 애비뉴", lines: ["L"], note: "브루클린 윌리엄스버그 중심, L선 단독역이에요." },
-          { name: "Court Sq", sub: "코트 스퀘어", lines: ["7", "G", "A", "B"], note: "퀸즈 롱아일랜드시티, 7·G·E·M이 만나는 환승역!" }
+          { name: "Court Sq", sub: "코트 스퀘어", lines: ["7", "G", "A", "B"], note: "퀸즈 롱아일랜드시티, 7·G·E·M이 만나는 환승역!" },
+          { name: "Atlantic Av–Barclays Ctr", sub: "애틀랜틱 애비뉴", lines: ["1", "4", "N", "B"], note: "브루클린 최대 환승역! 1·2·3, 4·5, N·Q·R·W, B·D가 모여요." },
+          { name: "42 St–Bryant Park", sub: "브라이언트 파크", lines: ["B", "7"], note: "B·D·F·M과 7호선이 만나는 브라이언트 파크역!" },
+          { name: "W 4 St–Washington Sq", sub: "워싱턴 스퀘어", lines: ["A", "B"], note: "A·C·E와 B·D·F·M이 만나는 웨스트4가 역!" },
+          { name: "14 St (8 Av)", sub: "14가–8번가", lines: ["A", "L"], note: "A·C·E와 L선이 만나는 14가 8번가 역이에요." },
+          { name: "Queensboro Plaza", sub: "퀸즈보로 플라자", lines: ["7", "N"], note: "7호선과 N·Q·R·W가 만나는 퀸즈 환승역!" },
+          { name: "Jackson Hts–Roosevelt Av", sub: "루스벨트 애비뉴", lines: ["7", "B", "N"], note: "7·E·F·M·R이 만나는 퀸즈 대표 환승역!" },
+          { name: "Broadway Junction", sub: "브로드웨이 정션", lines: ["A", "L"], note: "A·C와 L선이 만나는 브루클린 환승역이에요." },
+          { name: "Hoyt–Schermerhorn", sub: "호이트 스켈머혼", lines: ["A", "G"], note: "A·C와 G선이 만나는 브루클린 역이에요." },
+          { name: "59 St–Lexington Av", sub: "59가–렉싱턴", lines: ["4", "N"], note: "4·5·6과 N·Q·R·W가 통로로 이어진 환승역!" },
+          { name: "Wall St", sub: "월 스트리트", lines: ["1", "4"], note: "2·3과 4·5가 만나는 월스트리트 환승역!" }
         ],
         masterStations: null
       }
@@ -914,6 +1174,7 @@
       ko: {
         correct: "정답입니다!",
         combo: (c) => `${c}연속 정답! 대단해요!`,
+        fever: (m) => `${m}배 콤보 피버!`,
         double: "더블 배팅 성공!",
         wrong: "아쉬워요!",
         urgent: (s) => `${s}초 남았어요! 서둘러요!`,
@@ -923,6 +1184,7 @@
       en: {
         correct: "That's correct!",
         combo: (c) => `${c} in a row! Amazing!`,
+        fever: (m) => `${m} times combo fever!`,
         double: "Double bet success!",
         wrong: "So close!",
         urgent: (s) => `${s} seconds left! Hurry up!`,
@@ -932,6 +1194,7 @@
       ja: {
         correct: "正解です！",
         combo: (c) => `${c}連続正解！すごい！`,
+        fever: (m) => `${m}倍コンボフィーバー！`,
         double: "ダブルベット成功！",
         wrong: "残念！",
         urgent: (s) => `残り${s}秒！急いで！`,
@@ -1233,8 +1496,69 @@
       });
     }
 
+    /* ---------- 콤보 피버: 3콤보마다 배율 상승, 네온 연출 ---------- */
+    const FEVER_TIERS = [
+      { at: 0, mult: 1, label: "COMBO ×1", hint: "3콤보부터 배율 상승" },
+      { at: 3, mult: 2, label: "TURBO ×2", hint: "6콤보 → FEVER ×3" },
+      { at: 6, mult: 3, label: "FEVER ×3", hint: "10콤보 → ZERO HOUR ×4" },
+      { at: 10, mult: 4, label: "ZERO HOUR ×4", hint: "최고 배율! 이대로 달려요" }
+    ];
+    function feverIndex(c) {
+      let idx = 0;
+      for (let i = 0; i < FEVER_TIERS.length; i++) if (c >= FEVER_TIERS[i].at) idx = i;
+      return idx;
+    }
+    function feverNextNeed(c) {
+      const idx = feverIndex(c);
+      if (idx >= FEVER_TIERS.length - 1) return null;
+      return FEVER_TIERS[idx + 1].at;
+    }
+    function renderFever() {
+      const idx = feverIndex(combo);
+      const tier = FEVER_TIERS[idx];
+      document.body.dataset.fever = String(idx);
+      const fill = document.getElementById("feverFill");
+      const chip = document.getElementById("feverChip");
+      const hint = document.getElementById("feverHint");
+      if (chip) { chip.textContent = tier.label; chip.dataset.tier = String(idx); }
+      if (hint) hint.textContent = tier.hint;
+      const need = feverNextNeed(combo);
+      if (fill) {
+        let pct = 100;
+        if (need !== null) {
+          const from = FEVER_TIERS[idx].at;
+          pct = Math.max(0, Math.min(100, ((combo - from) / (need - from)) * 100));
+        }
+        fill.style.width = pct + "%";
+      }
+      const cv = document.getElementById("comboVal");
+      if (cv) {
+        cv.classList.toggle("fever-on", idx > 0);
+        cv.style.color = idx === 0 ? "" : idx === 1 ? "#22d3ee" : idx === 2 ? "#e879f9" : "#facc15";
+      }
+    }
+    function burstFever(idx) {
+      const el = document.getElementById("feverBurst");
+      if (!el) return;
+      const tier = FEVER_TIERS[idx];
+      const col = idx === 1 ? "#22d3ee" : idx === 2 ? "#e879f9" : "#facc15";
+      const head = idx === 3 ? "🔥 ZERO HOUR" : idx === 2 ? "💥 FEVER" : "⚡ TURBO";
+      el.style.color = col;
+      el.style.textShadow = `0 0 18px ${col}, 0 0 44px ${col}`;
+      el.innerHTML = `${head}<span class="sub">${tier.label}</span>`;
+      el.classList.remove("go");
+      void el.offsetWidth;
+      el.classList.add("go");
+    }
+
     function updateHud() {
-      document.getElementById("scoreVal").textContent = score;
+      const scoreEl = document.getElementById("scoreVal");
+      if (scoreEl && scoreEl.textContent !== String(score)) {
+        scoreEl.textContent = score;
+        scoreEl.classList.remove("pop");
+        void scoreEl.offsetWidth;
+        scoreEl.classList.add("pop");
+      }
       document.getElementById("comboVal").textContent = combo;
       if (mode === "time") {
         document.getElementById("thirdHudLabel").textContent = "남은 시간";
@@ -1250,6 +1574,7 @@
         el.textContent = "❤️".repeat(hearts) + "🤍".repeat(Math.max(0, 3 - hearts));
       }
       document.getElementById("bestPill").textContent = `BEST ${getBest()}`;
+      renderFever();
     }
 
     function stopTimer() {
@@ -1348,16 +1673,20 @@
       fbNote.textContent = current.note;
 
       if (isCorrect) {
+        const prevFever = feverIndex(combo);
         combo += 1;
         maxCombo = Math.max(maxCombo, combo);
         correctCount += 1;
+        const fever = feverIndex(combo);
+        const feverMult = FEVER_TIERS[fever].mult;
         const elapsedSec = (Date.now() - qStartMs) / 1000;
         const speedBonus = elapsedSec < 3.5 ? 40 : elapsedSec < 7 ? 20 : 0;
         let gained = 100 + Math.min(100, (combo - 1) * 20) + speedBonus;
         if (doubleActive) gained *= 2;
+        gained = Math.round(gained * feverMult);
         score += gained;
         fb.className = "feedback show ok anim-pop";
-        fbHead.textContent = `정답! +${gained}점${doubleActive ? " (🔥×2)" : ""}${speedBonus ? ` ⚡스피드+${speedBonus}` : ""}${combo >= 2 ? ` (${combo}콤보)` : ""}`;
+        fbHead.textContent = `정답! +${gained}점${feverMult > 1 ? ` 🔥×${feverMult}피버` : ""}${doubleActive ? " (×2배팅)" : ""}${speedBonus ? ` ⚡스피드+${speedBonus}` : ""}${combo >= 2 ? ` (${combo}콤보)` : ""}`;
         playTone(true);
         const ph = ttsPhrase();
         const isDouble = doubleActive;
@@ -1366,7 +1695,11 @@
         if (isDouble && hotCombo) line = `${ph.double} ${ph.combo(combo)}`;
         else if (isDouble) line = ph.double;
         else if (hotCombo) line = ph.combo(combo);
-        speak(line, (isDouble || hotCombo) ? "excited" : "correct");
+        if (fever > prevFever && typeof ph.fever === "function") {
+          line = ph.fever(feverMult);
+          burstFever(fever);
+        }
+        speak(line, (isDouble || hotCombo || fever > 0) ? "excited" : "correct");
       } else {
         combo = 0;
         const board = document.querySelector(".signboard");
