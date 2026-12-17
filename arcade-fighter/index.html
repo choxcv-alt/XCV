@@ -2138,7 +2138,7 @@
       if (isLab && NF.makeDummyAI) this.p2.ai = NF.makeDummyAI(this.p2, this.p1);
       else this.p2.ai = NF.makeAI(this.p2, this.p1, isLab ? 1 : this.diff, isLab);
       this.p2.isDummy = isLab;
-      if (this.mode === 'trial') { p1.x = 470; p2.x = 648; }
+      if (this.mode === 'trial') { p1.x = 470; p2.x = 548; }
       if (NF.Buffs) NF.Buffs.applyRound(this);
       p1.hpGhost = p1.maxHp; p2.hpGhost = p2.maxHp;
       Voice.say('round', this.round);
@@ -4865,7 +4865,7 @@
     text(g, f.def.name, nx, y - 12, 17, '#fff', side === 0 ? 'left' : 'right', 900, true);
     g.font = '900 italic 17px ' + FONT;
     var nw = g.measureText(f.def.name).width + 8;
-    text(g, side === 0 ? '1P' : (GAME.mode === 'training' ? 'DUMMY' : 'CPU ' + GAME.diff),
+    text(g, side === 0 ? '1P' : ((GAME.mode === 'training' || GAME.mode === 'trial') ? 'DUMMY' : 'CPU ' + GAME.diff),
       nx + (side === 0 ? nw : -nw), y - 12, 10, rgba(accent, .95), side === 0 ? 'left' : 'right', 700);
     for (var i = 0; i < 2; i++) {
       var px = side === 0 ? x + 10 + i * 15 : x + w - 10 - i * 15;
@@ -6149,8 +6149,8 @@
     g.strokeStyle = 'rgba(255,209,102,.42)'; g.lineWidth = 1.2; g.stroke();
     /* accent ticks */
     g.fillStyle = rgba(acc, .9);
-    g.fillRect(x + 9, y, 42, 2.4);
-    g.fillRect(x + w - 52, y + h - 2.4, 42, 2.4);
+    g.fillRect(x + 9, y + 1, 42, 2.4);
+    g.fillRect(x + w - 58, y + h - 4, 40, 2.4);
     /* header */
     g.font = '800 9px ' + MONO;
     g.textAlign = 'left'; g.textBaseline = 'middle';
