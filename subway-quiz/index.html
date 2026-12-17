@@ -9,34 +9,40 @@
   <title>지하철 노선 맞추기</title>
   <style>
     :root {
-      --bg: #f4f5f7;
+      --sky-top: #cfeaff;
+      --sky-mid: #e8f7ff;
+      --bg: #f3fbff;
       --surface: #ffffff;
-      --surface-muted: #eef0f4;
-      --text: #14171c;
-      --text-sub: #5c6473;
-      --border: #dfe3ea;
-      --accent: #0052a4;
+      --surface-muted: #eaf5fc;
+      --text: #0f2740;
+      --text-sub: #5a7a96;
+      --border: #d3e6f4;
+      --accent: #0077c8;
       --ok: #0d9448;
-      --ok-bg: #e7f7ee;
-      --bad: #d92d20;
-      --bad-bg: #fdeceb;
-      --shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+      --ok-bg: #e8faef;
+      --bad: #e23a2e;
+      --bad-bg: #fdeeec;
+      --shadow: 0 14px 34px rgba(14, 74, 122, 0.13);
+      --glass: rgba(255, 255, 255, 0.74);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #0f1217;
-        --surface: #181c24;
-        --surface-muted: #222834;
-        --text: #f3f5f8;
-        --text-sub: #9aa3b2;
-        --border: #2c3340;
-        --accent: #3b82f6;
-        --ok: #22c55e;
-        --ok-bg: rgba(34, 197, 94, 0.14);
-        --bad: #f87171;
-        --bad-bg: rgba(248, 113, 113, 0.14);
-        --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        --sky-top: #123c5c;
+        --sky-mid: #0d2a41;
+        --bg: #0b2030;
+        --surface: #10293c;
+        --surface-muted: #16374e;
+        --text: #eef7ff;
+        --text-sub: #9dbcd4;
+        --border: #1f4461;
+        --accent: #37b0ff;
+        --ok: #34d17d;
+        --ok-bg: rgba(52, 209, 125, 0.14);
+        --bad: #ff8577;
+        --bad-bg: rgba(255, 133, 119, 0.14);
+        --shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+        --glass: rgba(16, 41, 60, 0.74);
       }
     }
 
@@ -48,10 +54,24 @@
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
       color: var(--text);
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       min-height: 100dvh;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, var(--bg) 100%);
+      background-attachment: fixed;
+      background-color: var(--bg);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(760px 420px at 82% -6%, rgba(255, 226, 140, 0.75), transparent 62%),
+        radial-gradient(620px 340px at 6% 2%, rgba(255, 255, 255, 0.85), transparent 60%),
+        radial-gradient(900px 520px at 50% 108%, rgba(126, 214, 255, 0.35), transparent 70%);
     }
 
     .wrap {
@@ -186,12 +206,28 @@
       gap: 5px;
     }
 
-    .city-row.kr-row {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+    .city-row.nation-row {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
     }
 
-    .city-row.world-row {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    .city-row.pack-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 1px;
+    }
+
+    .city-row.pack-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .city-row.pack-row .city-btn {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      background: var(--glass);
+      backdrop-filter: blur(8px);
     }
 
     .city-btn {
@@ -319,13 +355,154 @@
       overflow: hidden;
     }
 
+    /* ── 열차 창밖 여행 뷰 ── */
+    .view-window {
+      position: relative;
+      height: 126px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 16px 34px rgba(11, 74, 120, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+      background: #bfe6ff;
+      isolation: isolate;
+    }
+
+    .view-window img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.02);
+      animation: viewDrift 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes viewDrift {
+      0% { transform: scale(1.02) translateX(0); }
+      100% { transform: scale(1.08) translateX(-2.2%); }
+    }
+
+    .view-glass {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.28) 0%, transparent 22%, transparent 76%, rgba(255, 255, 255, 0.22) 100%),
+        radial-gradient(120% 90% at 50% -20%, rgba(255, 255, 255, 0.35), transparent 60%);
+      mix-blend-mode: screen;
+    }
+
+    .view-window::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 20px;
+      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.55), inset 0 0 26px rgba(10, 60, 100, 0.22);
+    }
+
+    .view-caption {
+      position: absolute;
+      left: 12px;
+      bottom: 10px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(6, 40, 70, 0.65);
+      letter-spacing: 0.01em;
+    }
+
+    .view-caption .vc-move {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+
+    /* ── 노선 트래커 (열차가 한 칸씩 이동) ── */
+    .route-tracker {
+      position: relative;
+      height: 40px;
+      margin: 2px 2px 0;
+    }
+
+    .rt-rail {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 20px;
+      height: 6px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--pack-color, var(--accent)) 16%, var(--surface-muted));
+      overflow: hidden;
+    }
+
+    .rt-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--pack-color, var(--accent)) 65%, #ffffff), var(--pack-color, var(--accent)));
+      transition: width 0.45s cubic-bezier(0.3, 1.2, 0.4, 1);
+    }
+
+    .rt-stops {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 20px;
+      height: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .rt-stop {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--pack-color, var(--accent)) 40%, transparent);
+      transition: all 0.3s ease;
+    }
+
+    .rt-stop.passed {
+      background: var(--pack-color, var(--accent));
+      box-shadow: 0 0 0 1.5px var(--surface);
+    }
+
+    .rt-stop.current {
+      background: #fff;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--pack-color, var(--accent)) 55%, transparent), 0 0 12px color-mix(in srgb, var(--pack-color, var(--accent)) 60%, transparent);
+    }
+
+    .rt-train {
+      position: absolute;
+      top: 3px;
+      left: 10px;
+      font-size: 17px;
+      line-height: 1;
+      transform: translateX(-50%);
+      transition: left 0.45s cubic-bezier(0.3, 1.2, 0.4, 1);
+      filter: drop-shadow(0 3px 6px rgba(10, 60, 100, 0.35));
+    }
+
     .sign-bar {
       height: 9px;
       background: var(--sign-bar, linear-gradient(90deg, #0052a4 0%, #00a84d 20%, #ef7c1c 40%, #00a5de 60%, #996cac 80%, #e6186c 100%));
     }
 
     .sign-body {
-      padding: 20px 16px 18px;
+      padding: 16px 14px 16px;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -887,19 +1064,8 @@
     </header>
 
     <div class="city-strip" role="tablist" id="cityStrip" data-city="korea">
-      <div class="city-row kr-row">
-        <button class="city-btn active" data-city="korea" title="전국 4개 권역 통합">🇰🇷 전국</button>
-        <button class="city-btn" data-city="seoul" title="서울·경기·인천 수도권">서울·경기</button>
-        <button class="city-btn" data-city="busan" title="부산 도시철도">부산</button>
-        <button class="city-btn" data-city="daegu" title="대구 도시철도">대구</button>
-        <button class="city-btn" data-city="daejeon" title="대전 도시철도">대전</button>
-      </div>
-      <div class="city-row world-row">
-        <button class="city-btn" data-city="tokyo">🇯🇵 도쿄</button>
-        <button class="city-btn" data-city="london">🇬🇧 런던</button>
-        <button class="city-btn" data-city="nyc">🇺🇸 뉴욕</button>
-        <button class="city-btn" data-city="world">🌍 전세계</button>
-      </div>
+      <div class="city-row nation-row" id="nationRow"></div>
+      <div class="city-row pack-row" id="packRow"></div>
     </div>
 
     <div class="pack-note">
@@ -947,7 +1113,21 @@
     </section>
 
     <main id="playArea" style="display:flex; flex-direction:column; gap:12px; flex:1;">
-      <img src="banner.png" alt="지하철 노선 맞추기" style="width:100%; height:84px; object-fit:cover; border-radius:14px; border:1px solid var(--border); display:block;" />
+      <section class="view-window" id="viewWindow">
+        <img id="viewImg" src="assets/kr-han-river.jpg" alt="열차 창밖 풍경" />
+        <div class="view-glass"></div>
+        <div class="view-caption">
+          <span id="viewCaption">한강 · 남산</span>
+          <span class="vc-move">🚆 창밖 풍경</span>
+        </div>
+      </section>
+
+      <div class="route-tracker" id="routeTracker">
+        <div class="rt-rail"><div class="rt-fill" id="rtFill"></div></div>
+        <div class="rt-stops" id="rtStops"></div>
+        <div class="rt-train" id="rtTrain">🚆</div>
+      </div>
+
       <section class="signboard">
         <div class="sign-bar"></div>
         <div class="sign-body">
@@ -1504,10 +1684,604 @@
       }
     };
 
-    const META_CITIES = ["world", "korea"];
+    // ── 일본 전국 팩 (도시철도 + JR) ──
+    Object.assign(PACKS, {
+      osaka: {
+        label: "오사카",
+        blurb: "오사카 메트로 6개 노선 + JR 오사카환상선",
+        lines: {
+          "M": { name: "미도스지선", color: "#E5171F", aliases: ["미도스지", "미도스지선", "御堂筋", "御堂筋線", "みどうすじ", "midosuji"] },
+          "T": { name: "다니마치선", color: "#522886", aliases: ["다니마치", "다니마치선", "谷町線", "谷町", "たにまち", "tanimachi"] },
+          "Y": { name: "요쓰바시선", color: "#0078BE", aliases: ["요쓰바시", "요쓰바시선", "四つ橋線", "四つ橋", "よつばし", "yotsubashi"] },
+          "C": { name: "주오선", color: "#019A66", aliases: ["주오", "주오선", "中央線", "中央", "ちゅうおう", "chuo"] },
+          "S": { name: "센니치마에선", color: "#E44D93", aliases: ["센니치마에", "센니치마에선", "千日前線", "千日前", "せんにちまえ", "sennichimae"] },
+          "K": { name: "사카이스지선", color: "#814721", aliases: ["사카이스지", "사카이스지선", "堺筋線", "堺筋", "さかいすじ", "sakaisuji"] },
+          "JR": { name: "오사카환상선", color: "#E80000", aliases: ["오사카환상선", "환상선", "大阪環状線", "おおさかかんじょう", "osaka loop", "loop"] }
+        },
+        corePool: ["M", "T", "Y", "C", "S", "K", "JR"],
+        masterPool: ["M", "T", "Y", "C", "S", "K", "JR"],
+        coreStations: [
+          { name: "우메다 (梅田)", sub: "Umeda", lines: ["M"], note: "미도스지선 우메다역. 한큐·한신과 JR 오사카역이 이어진 오사카 최대 번화가!" },
+          { name: "오사카 (大阪)", sub: "Osaka", lines: ["JR"], note: "JR 오사카환상선의 중심역. 우메다 상권과 통로로 이어져요." },
+          { name: "난바 (難波)", sub: "Namba", lines: ["M", "Y", "S"], note: "미도스지·요쓰바시·센니치마에 3개 노선이 모이는 미나미의 중심!" },
+          { name: "혼마치 (本町)", sub: "Hommachi", lines: ["M", "C", "Y"], note: "미도스지·주오·요쓰바시 3개 노선이 모이는 업무가 환승역!" },
+          { name: "신사이바시 (心斎橋)", sub: "Shinsaibashi", lines: ["M", "Y"], note: "미도스지선과 요쓰바시선이 만나는 신사이바시 상점가 역이에요." },
+          { name: "도부쓰엔마에 (動物園前)", sub: "Dobutsuen-mae", lines: ["M", "K"], note: "미도스지선과 사카이스지선이 만나는 신세카이 입구 역!" },
+          { name: "덴노지 (天王寺)", sub: "Tennoji", lines: ["M", "T", "K", "JR"], note: "미도스지·다니마치·사카이스지에 JR 환상선까지 4개 노선이 모이는 남쪽 관문!" },
+          { name: "다니마치욘초메 (谷町四丁目)", sub: "Tanimachi 4-chome", lines: ["T", "C"], note: "다니마치선과 주오선이 만나는 오사카성공원 입구 역이에요." },
+          { name: "니시우메다 (西梅田)", sub: "Nishi-Umeda", lines: ["Y"], note: "요쓰바시선의 기점. 오사카역·우메다와 지하로 이어져요." },
+          { name: "니혼바시 (日本橋)", sub: "Nippombashi", lines: ["S", "K"], note: "센니치마에선과 사카이스지선이 만나는 구로몬시장 앞 역이에요." },
+          { name: "다니마치9초메 (谷町九丁目)", sub: "Tanimachi 9-chome", lines: ["T", "S"], note: "다니마치선과 센니치마에선이 만나는 환승역이에요." },
+          { name: "교바시 (京橋)", sub: "Kyobashi", lines: ["JR", "K"], note: "JR 환상선과 사카이스지선이 만나는 교바시역! 게이한도 지나요." },
+          { name: "신오사카 (新大阪)", sub: "Shin-Osaka", lines: ["M"], note: "미도스지선 신오사카역, 신칸센과 JR이 모이는 관문이에요." },
+          { name: "쓰루하시 (鶴橋)", sub: "Tsuruhashi", lines: ["JR"], note: "JR 환상선 쓰루하시역, 긴테츠와 나가호리쓰루미료쿠치선도 지나요." },
+          { name: "신이마미야 (新今宮)", sub: "Shin-Imamiya", lines: ["JR", "S"], note: "JR 환상선과 센니치마에선이 만나는 신이마미야역이에요." },
+          { name: "미나미모리마치 (南森町)", sub: "Minami-morimachi", lines: ["T", "S"], note: "다니마치선과 사카이스지선이 만나는 덴진바시스지 상점가 역이에요." }
+        ],
+        masterStations: null
+      },
+      kyoto: {
+        label: "교토",
+        blurb: "교토 지하철 2개 노선 + JR 교토선",
+        lines: {
+          "K": { name: "가라스마선", color: "#3CB371", aliases: ["가라스마", "가라스마선", "烏丸線", "烏丸", "からすま", "karasuma"] },
+          "T": { name: "도자이선", color: "#FF4500", aliases: ["도자이", "도자이선", "東西線", "東西", "とうざい", "tozai"] },
+          "JR": { name: "JR 교토선", color: "#0072BC", aliases: ["jr 교토선", "교토선", "JR京都線", "京都線", "japan railway", "jr"] }
+        },
+        corePool: ["K", "T", "JR"],
+        masterPool: ["K", "T", "JR"],
+        coreStations: [
+          { name: "교토 (京都)", sub: "Kyoto", lines: ["K", "JR"], note: "가라스마선과 JR 교토선이 만나는 교토역! 신칸센·긴테츠도 있어요." },
+          { name: "가라스마오이케 (烏丸御池)", sub: "Karasuma Oike", lines: ["K", "T"], note: "가라스마선과 도자이선이 만나는 교토 유일의 지하철 환승역!" },
+          { name: "시조 (四条)", sub: "Shijo", lines: ["K"], note: "가라스마선 시조역, 니시키시장 남쪽 입구예요." },
+          { name: "고조 (五条)", sub: "Gojo", lines: ["K"], note: "가라스마선 고조역이에요." },
+          { name: "이마데가와 (今出川)", sub: "Imadegawa", lines: ["K"], note: "가라스마선 이마데가와역이에요." },
+          { name: "마루타마치 (丸太町)", sub: "Marutamachi", lines: ["K"], note: "가라스마선 마루타마치역이에요." },
+          { name: "기타오지 (北大路)", sub: "Kitaoji", lines: ["K"], note: "가라스마선 기타오지역, 대덕사 쪽이에요." },
+          { name: "고쿠사이카이칸 (国際会館)", sub: "Kokusai-kaikan", lines: ["K"], note: "가라스마션의 북쪽 종점, 국제회관역이에요." },
+          { name: "니조 (二条)", sub: "Nijo", lines: ["T"], note: "도자이선 니조역, 니조성 앞이에요." },
+          { name: "산조케이한 (三条京阪)", sub: "Sanjo Keihan", lines: ["T"], note: "도자이선 산조케이한역, 게이한선과 이어져요." },
+          { name: "히가시야마 (東山)", sub: "Higashiyama", lines: ["T"], note: "도자이선 히가시야마역, 헤이안신궁 쪽이에요." },
+          { name: "우즈마사텐진가와 (太秦天神川)", sub: "Uzumasa Tenjingawa", lines: ["T"], note: "도자이선의 서쪽 종점이에요." },
+          { name: "이나리 (稲荷)", sub: "Inari", lines: ["JR"], note: "JR 나라선 이나리역, 후시미이나리 신사 앞이에요." },
+          { name: "로쿠지조 (六地蔵)", sub: "Rokujizo", lines: ["T", "JR"], note: "도자이선 로쿠지조역, JR 나라선과 이어져요." }
+        ],
+        masterStations: null
+      },
+      nagoya: {
+        label: "나고야",
+        blurb: "나고야 시영지하철 4개 노선 + JR 도카이도선",
+        lines: {
+          "H": { name: "히가시야마선", color: "#FAB123", aliases: ["히가시야마", "히가시야마선", "東山線", "東山", "ひがしやま", "higashiyama"] },
+          "M": { name: "메이조선", color: "#B074D6", aliases: ["메이조", "메이조선", "名城線", "名城", "めいじょう", "meijo"] },
+          "T": { name: "쓰루마이선", color: "#009BBF", aliases: ["쓰루마이", "쓰루마이선", "鶴舞線", "鶴舞", "つるまい", "tsurumai"] },
+          "S": { name: "사쿠라도리선", color: "#C92F44", aliases: ["사쿠라도리", "사쿠라도리선", "桜通線", "桜通", "さくらどおり", "sakura-dori"] },
+          "JR": { name: "JR 도카이도선", color: "#F68B1E", aliases: ["jr 도카이도선", "도카이도선", "東海道線", "とうかいどう", "tokaido"] }
+        },
+        corePool: ["H", "M", "T", "S", "JR"],
+        masterPool: ["H", "M", "T", "S", "JR"],
+        coreStations: [
+          { name: "나고야 (名古屋)", sub: "Nagoya", lines: ["H", "JR"], note: "히가시야마선과 JR 도카이도선이 만나는 나고야역! 신칸센도 정차해요." },
+          { name: "사카에 (栄)", sub: "Sakae", lines: ["H", "M"], note: "히가시야마선과 메이조선이 만나는 사카에 환승역!" },
+          { name: "가나야마 (金山)", sub: "Kanayama", lines: ["M", "T"], note: "메이조선과 쓰루마이선이 만나는 가나야마역(JR도 지나요)." },
+          { name: "오스칸논 (大須観音)", sub: "Osu Kannon", lines: ["M"], note: "메이조선 오스칸논역, 오스 상점가 앞이에요." },
+          { name: "이마이케 (今池)", sub: "Imaike", lines: ["H"], note: "히가시야마선 이마이케역이에요." },
+          { name: "히가시야마코엔 (東山公園)", sub: "Higashiyama Koen", lines: ["H"], note: "히가시야마선 히가시야마 공원역이에요." },
+          { name: "호시가오카 (星ヶ丘)", sub: "Hoshigaoka", lines: ["H"], note: "히가시야마선 호시가오카역이에요." },
+          { name: "후지가오카 (藤が丘)", sub: "Fujigaoka", lines: ["H"], note: "히가시야마선의 동쪽 종점이에요." },
+          { name: "모토야마 (本山)", sub: "Motoyama", lines: ["M"], note: "메이조선 모토야마역이에요." },
+          { name: "나고야다이가쿠 (名古屋大学)", sub: "Nagoya Daigaku", lines: ["M"], note: "메이조선 나고야대학역이에요." },
+          { name: "후시미 (伏見)", sub: "Fushimi", lines: ["T"], note: "쓰루마이선 후시미역이에요." },
+          { name: "쓰루마이 (鶴舞)", sub: "Tsurumai", lines: ["T"], note: "쓰루마이선 쓰루마이역이에요." },
+          { name: "마루노우치 (丸の内)", sub: "Marunouchi", lines: ["T", "S"], note: "쓰루마이선과 사쿠라도리선이 만나는 마루노우치역!" },
+          { name: "히사야오도리 (久屋大通)", sub: "Hisaya-odori", lines: ["S"], note: "사쿠라도리선 히사야오도리역이에요." }
+        ],
+        masterStations: null
+      },
+      fukuoka: {
+        label: "후쿠오카",
+        blurb: "후쿠오카 시영지하철 3개 노선 + JR 가고시마본선",
+        lines: {
+          "K": { name: "공항선", color: "#EE5511", aliases: ["공항선", "후쿠오카공항선", "空港線", "くうこう", "airport line", "kuko"] },
+          "H": { name: "하코자키선", color: "#0077CC", aliases: ["하코자키", "하코자키선", "箱崎線", "はこざき", "hakozaki"] },
+          "N": { name: "나나쿠마선", color: "#00936B", aliases: ["나나쿠마", "나나쿠마선", "七隈線", "ななくま", "nanakuma"] },
+          "JR": { name: "JR 가고시마본선", color: "#E8000D", aliases: ["jr 가고시마본선", "가고시마본선", "鹿児島本線", "かごしま", "kagoshima"] }
+        },
+        corePool: ["K", "H", "N", "JR"],
+        masterPool: ["K", "H", "N", "JR"],
+        coreStations: [
+          { name: "하카타 (博多)", sub: "Hakata", lines: ["K", "JR"], note: "공항선과 JR 가고시마 본선이 만나는 하카타역! 신칸센도 정차해요." },
+          { name: "후쿠오카공항 (福岡空港)", sub: "Fukuoka Airport", lines: ["K"], note: "공항선의 종점, 후쿠오카 공항역이에요." },
+          { name: "텐진 (天神)", sub: "Tenjin", lines: ["K"], note: "공항선 텐진역, 후쿠오카 최대 번화가예요." },
+          { name: "나카스카와바타 (中洲川端)", sub: "Nakasu-kawabata", lines: ["K", "H"], note: "공항선과 하코자키선이 만나는 나카스카와바타역! 야타이 거리 입구예요." },
+          { name: "기온 (祇園)", sub: "Gion", lines: ["K"], note: "공항선 기온역, 하카타 옛 거리 쪽이에요." },
+          { name: "하카타미나미 (博多南)", sub: "Hakata-minami", lines: ["K"], note: "공항선 하카타미나미역이에요." },
+          { name: "오호리코엔 (大濠公園)", sub: "Ohorikoen", lines: ["K"], note: "공항선 오호리 공원역이에요." },
+          { name: "아카사카 (赤坂)", sub: "Akasaka", lines: ["K"], note: "공항선 아카사카역이에요." },
+          { name: "메이노하마 (姪浜)", sub: "Meinohama", lines: ["K", "JR"], note: "공항선과 JR 지쿠히선이 만나는 메이노하마역이에요." },
+          { name: "하코자키미야마에 (箱崎宮前)", sub: "Hakozaki-miyamae", lines: ["H"], note: "하코자키선 하코자키미야마에역, 하코자키 신사 앞이에요." },
+          { name: "와타나베도리 (渡辺通)", sub: "Watanabe-dori", lines: ["N"], note: "나나쿠마선 와타나베도리역이에요." },
+          { name: "텐진미나미 (天神南)", sub: "Tenjin-minami", lines: ["N"], note: "나나쿠마선 텐진미나미역이에요." }
+        ],
+        masterStations: null
+      },
+      sapporo: {
+        label: "삿포로",
+        blurb: "삿포로 지하철 3개 노선 + JR 하코다테본선",
+        lines: {
+          "N": { name: "난보쿠선", color: "#00947F", aliases: ["난보쿠", "난보쿠선", "南北線", "なんぼく", "namboku"] },
+          "T": { name: "도자이선", color: "#FF9100", aliases: ["도자이", "도자이선", "東西線", "とうざい", "tozai"] },
+          "H": { name: "도호선", color: "#0077DD", aliases: ["도호", "도호선", "東豊線", "とうほう", "toho"] },
+          "JR": { name: "JR 하코다테본선", color: "#00A650", aliases: ["jr 하코다테본선", "하코다테본선", "函館本線", "はこだて", "hakodate"] }
+        },
+        corePool: ["N", "T", "H", "JR"],
+        masterPool: ["N", "T", "H", "JR"],
+        coreStations: [
+          { name: "삿포로 (札幌)", sub: "Sapporo", lines: ["N", "JR"], note: "난보쿠선과 JR 하코다테 본선이 만나는 삿포로역이에요." },
+          { name: "오도리 (大通)", sub: "Odori", lines: ["N", "T", "H"], note: "난보쿠·도자이·도호 3개 노선이 모이는 삿포로의 중심!" },
+          { name: "스스키노 (すすきの)", sub: "Susukino", lines: ["N"], note: "난보쿠선 스스키노역, 스스키노 번화가예요." },
+          { name: "나카지마코엔 (中島公園)", sub: "Nakajima Koen", lines: ["N"], note: "난보쿠선 나카지마 공원역이에요." },
+          { name: "호스이스스키노 (豊水すすきの)", sub: "Hosui-Susukino", lines: ["N"], note: "난보쿠선 호스이스스키노역이에요." },
+          { name: "마코마나이 (真駒内)", sub: "Makomanai", lines: ["N"], note: "난보쿠선의 남쪽 종점이에요." },
+          { name: "니시11초메 (西11丁目)", sub: "Nishi 11-chome", lines: ["T"], note: "도자이선 니시11초메역이에요." },
+          { name: "마루야마코엔 (円山公園)", sub: "Maruyama Koen", lines: ["T"], note: "도자이선 마루야마 공원역이에요." },
+          { name: "기쿠스이 (菊水)", sub: "Kikusui", lines: ["H"], note: "도호선 기쿠스이역이에요." },
+          { name: "후쿠즈미 (福住)", sub: "Fukuzumi", lines: ["H"], note: "도호선의 종점, 후쿠즈미역이에요." }
+        ],
+        masterStations: null
+      }
+    });
+
+    // ── 미국 전국 팩 ──
+    Object.assign(PACKS, {
+      chicago: {
+        label: "시카고",
+        blurb: "CTA L 8개 노선(레드·블루·브라운·그린·오렌지·퍼플·핑크·옐로)",
+        lines: {
+          "Red": { name: "Red Line", koName: "레드선", color: "#C60C30", aliases: ["red", "레드", "red line"] },
+          "Blue": { name: "Blue Line", koName: "블루선", color: "#00A1DE", aliases: ["blue", "블루", "blue line"] },
+          "Brown": { name: "Brown Line", koName: "브라운선", color: "#62361B", aliases: ["brown", "브라운", "brown line"] },
+          "Green": { name: "Green Line", koName: "그린선", color: "#009B3A", aliases: ["green", "그린", "green line"] },
+          "Orange": { name: "Orange Line", koName: "오렌지선", color: "#F9461C", aliases: ["orange", "오렌지", "orange line"] },
+          "Purple": { name: "Purple Line", koName: "퍼플선", color: "#522398", aliases: ["purple", "퍼플", "purple line"] },
+          "Pink": { name: "Pink Line", koName: "핑크선", color: "#E27EA6", aliases: ["pink", "핑크", "pink line"] },
+          "Yellow": { name: "Yellow Line", koName: "옐로선", color: "#F9E300", aliases: ["yellow", "옐로", "yellow line"] }
+        },
+        corePool: ["Red", "Blue", "Brown", "Green", "Orange", "Purple", "Pink", "Yellow"],
+        masterPool: ["Red", "Blue", "Brown", "Green", "Orange", "Purple", "Pink", "Yellow"],
+        coreStations: [
+          { name: "Clark/Lake", sub: "클라크·레이크", lines: ["Blue", "Brown", "Green", "Orange", "Purple", "Pink"], note: "6개 노선이 모이는 시카고 L 최대 환승역!" },
+          { name: "Jackson", sub: "잭슨", lines: ["Red", "Blue"], note: "레드·블루 두 노선이 통로로 이어지는 다운타운 환승역!" },
+          { name: "State/Lake", sub: "스테이트·레이크", lines: ["Brown", "Green", "Orange", "Purple", "Pink"], note: "루프 북쪽을 지나는 5개 노선이 모두 서는 역이에요." },
+          { name: "Adams/Wabash", sub: "아담스·와바시", lines: ["Brown", "Green", "Orange", "Purple", "Pink"], note: "루프 남쪽, 5개 노선이 서는 역이에요." },
+          { name: "Roosevelt", sub: "루즈벨트", lines: ["Red", "Green", "Orange"], note: "레드·그린·오렌지선이 만나는 뮤지엄 캠퍼스 앞 역!" },
+          { name: "Belmont", sub: "벨몬트", lines: ["Red", "Brown", "Purple"], note: "레드·브라운·퍼플선이 만나는 레이크뷰 환승역이에요." },
+          { name: "Fullerton", sub: "풀러턴", lines: ["Red", "Brown", "Purple"], note: "레드·브라운·퍼플선이 만나는 링컨파크 앞 역이에요." },
+          { name: "Howard", sub: "하워드", lines: ["Red", "Purple", "Yellow"], note: "레드·퍼플·옐로선이 모이는 북쪽 종점 역!" },
+          { name: "O'Hare", sub: "오헤어", lines: ["Blue"], note: "블루선 서쪽 종점, 오헤어 국제공항역이에요." },
+          { name: "Midway", sub: "미드웨이", lines: ["Orange"], note: "오렌지선 종점, 미드웨이 공항역이에요." },
+          { name: "95th/Dan Ryan", sub: "95가·댄 라이언", lines: ["Red"], note: "레드선 남쪽 종점이에요." },
+          { name: "Harlem/Lake", sub: "할렘·레이크", lines: ["Green"], note: "그린선 서쪽 종점이에요." },
+          { name: "Kimball", sub: "킴볼", lines: ["Brown"], note: "브라운선 종점이에요." }
+        ],
+        masterStations: null
+      },
+      washingtondc: {
+        label: "워싱턴DC",
+        blurb: "WMATA 메트로 6개 노선",
+        lines: {
+          "Red": { name: "Red", koName: "레드", color: "#BF0D3E", aliases: ["red", "레드", "red line"] },
+          "Blue": { name: "Blue", koName: "블루", color: "#009CDE", aliases: ["blue", "블루", "blue line"] },
+          "Orange": { name: "Orange", koName: "오렌지", color: "#ED8B00", aliases: ["orange", "오렌지", "orange line"] },
+          "Silver": { name: "Silver", koName: "실버", color: "#919D9D", aliases: ["silver", "실버", "silver line"] },
+          "Yellow": { name: "Yellow", koName: "옐로", color: "#FFD100", aliases: ["yellow", "옐로", "yellow line"] },
+          "Green": { name: "Green", koName: "그린", color: "#00B140", aliases: ["green", "그린", "green line"] }
+        },
+        corePool: ["Red", "Blue", "Orange", "Silver", "Yellow", "Green"],
+        masterPool: ["Red", "Blue", "Orange", "Silver", "Yellow", "Green"],
+        coreStations: [
+          { name: "Metro Center", sub: "메트로 센터", lines: ["Red", "Blue", "Orange", "Silver"], note: "레드·블루·오렌지·실버 4개 노선이 만나는 DC의 중심 환승역!" },
+          { name: "Gallery Place", sub: "갤러리 플레이스", lines: ["Red", "Green", "Yellow"], note: "레드·그린·옐로선이 만나는 차이나타운 환승역이에요." },
+          { name: "L'Enfant Plaza", sub: "랑팡 플라자", lines: ["Blue", "Orange", "Silver", "Green", "Yellow"], note: "5개 노선이 모이는 DC 최대 환승역!" },
+          { name: "Union Station", sub: "유니언 스테이션", lines: ["Red"], note: "레드선 유니언역, 암트랙·MARC와 이어져요." },
+          { name: "Foggy Bottom", sub: "포기 보텀", lines: ["Blue", "Orange", "Silver"], note: "블루·오렌지·실버선이 서는 조지워싱턴대 앞 역이에요." },
+          { name: "Rosslyn", sub: "로슬린", lines: ["Blue", "Orange", "Silver"], note: "블루·오렌지·실버선이 만나는 포토맥강 건너 환승역!" },
+          { name: "Pentagon", sub: "펜타곤", lines: ["Blue", "Yellow"], note: "블루·옐로선이 만나는 국방부 앞 역이에요." },
+          { name: "Navy Yard", sub: "네이비 야드", lines: ["Green"], note: "그린선 네이비야드역, 내셔널스 파크 앞이에요." },
+          { name: "Columbia Heights", sub: "컬럼비아 하이츠", lines: ["Green", "Yellow"], note: "그린·옐로선이 서는 컬럼비아 하이츠역이에요." },
+          { name: "Dupont Circle", sub: "뒤퐁 서클", lines: ["Red"], note: "레드선 뒤퐁 서클역이에요." },
+          { name: "Farragut West", sub: "패러것 웨스트", lines: ["Blue", "Orange", "Silver"], note: "블루·오렌지·실버선이 서는 백악관 북쪽 역이에요." },
+          { name: "Anacostia", sub: "아나코스티아", lines: ["Green"], note: "그린션 남쪽 종점, 아나코스티아역이에요." }
+        ],
+        masterStations: null
+      },
+      boston: {
+        label: "보스턴",
+        blurb: "MBTA 지하철 4개 노선 + 실버라인",
+        lines: {
+          "Red": { name: "Red", koName: "레드", color: "#DA291C", aliases: ["red", "레드", "red line"] },
+          "Orange": { name: "Orange", koName: "오렌지", color: "#ED8B00", aliases: ["orange", "오렌지", "orange line"] },
+          "Blue": { name: "Blue", koName: "블루", color: "#003DA5", aliases: ["blue", "블루", "blue line"] },
+          "Green": { name: "Green", koName: "그린", color: "#00843D", aliases: ["green", "그린", "green line"] },
+          "Silver": { name: "Silver", koName: "실버", color: "#7C878E", aliases: ["silver", "실버", "silver line"] }
+        },
+        corePool: ["Red", "Orange", "Blue", "Green", "Silver"],
+        masterPool: ["Red", "Orange", "Blue", "Green", "Silver"],
+        coreStations: [
+          { name: "Park Street", sub: "파크 스트리트", lines: ["Red", "Green"], note: "레드·그린선이 만나는 보스턴 공원 앞 역!" },
+          { name: "Downtown Crossing", sub: "다운타운 크로싱", lines: ["Red", "Orange"], note: "레드·오렌지선이 통로로 이어지는 다운타운 환승역!" },
+          { name: "Government Center", sub: "가번먼트 센터", lines: ["Blue", "Green"], note: "블루·그린선이 만나는 시청 앞 역이에요." },
+          { name: "North Station", sub: "노스 스테이션", lines: ["Orange", "Green"], note: "오렌지·그린선과 통근열차가 모이는 노스역!" },
+          { name: "South Station", sub: "사우스 스테이션", lines: ["Red", "Silver"], note: "레드선과 실버라인이 만나는 사우스역, 암트랙도 있어요." },
+          { name: "Back Bay", sub: "백 베이", lines: ["Orange"], note: "오렌지선 백베이역, 암트랙과 통근열차도 서요." },
+          { name: "Harvard", sub: "하버드", lines: ["Red"], note: "레드선 하버드역, 하버드대 앞이에요." },
+          { name: "Alewife", sub: "앨와이프", lines: ["Red"], note: "레드선 북쪽 종점이에요." },
+          { name: "Braintree", sub: "브레인트리", lines: ["Red"], note: "레드선 남쪽 종점 중 하나예요." },
+          { name: "Forest Hills", sub: "포레스트 힐스", lines: ["Orange"], note: "오렌지선 남쪽 종점이에요." },
+          { name: "Wonderland", sub: "원덜랜드", lines: ["Blue"], note: "블루선 북쪽 종점이에요." },
+          { name: "Kenmore", sub: "켄모어", lines: ["Green"], note: "그린선 켄모어역, 펜웨이 파크 앞이에요." }
+        ],
+        masterStations: null
+      },
+      sf: {
+        label: "샌프란시스코",
+        blurb: "BART 5개 노선(옐로·레드·오렌지·그린·블루)",
+        lines: {
+          "Yellow": { name: "Yellow", koName: "옐로", color: "#FFE800", aliases: ["yellow", "옐로", "yellow line"] },
+          "Red": { name: "Red", koName: "레드", color: "#ED1C24", aliases: ["red", "레드", "red line"] },
+          "Orange": { name: "Orange", koName: "오렌지", color: "#FAA61A", aliases: ["orange", "오렌지", "orange line"] },
+          "Green": { name: "Green", koName: "그린", color: "#4DB848", aliases: ["green", "그린", "green line"] },
+          "Blue": { name: "Blue", koName: "블루", color: "#00AEEF", aliases: ["blue", "블루", "blue line"] }
+        },
+        corePool: ["Yellow", "Red", "Orange", "Green", "Blue"],
+        masterPool: ["Yellow", "Red", "Orange", "Green", "Blue"],
+        coreStations: [
+          { name: "Embarcadero", sub: "엠바카데로", lines: ["Yellow", "Red", "Blue", "Green"], note: "BART 4개 노선이 모이는 샌프란시스코 북쪽 관문!" },
+          { name: "Powell St", sub: "파웰 스트리트", lines: ["Yellow", "Red", "Blue", "Green"], note: "파웰 스트리트역, 케이블카 환승 거점이에요." },
+          { name: "16th St Mission", sub: "16가·미션", lines: ["Yellow", "Red", "Blue", "Green"], note: "미션 지구의 BART 역이에요." },
+          { name: "Daly City", sub: "데일리 시티", lines: ["Yellow", "Red", "Blue", "Green"], note: "샌프란시스코와 반도가 만나는 BART 환승 거점이에요." },
+          { name: "SFO", sub: "샌프란시스코 공항", lines: ["Yellow", "Red"], note: "옐로·레드선이 서는 샌프란시스코 국제공항역!" },
+          { name: "Millbrae", sub: "밀브레", lines: ["Yellow", "Red"], note: "옐로·레드선과 캘트레인이 만나는 밀브레역이에요." },
+          { name: "Richmond", sub: "리치먼드", lines: ["Red", "Orange"], note: "레드·오렌지선이 만나는 동부 종점이에요." },
+          { name: "El Cerrito del Norte", sub: "엘 세리토 델 노르테", lines: ["Red", "Orange"], note: "레드·오렌지선이 서는 역이에요." },
+          { name: "MacArthur", sub: "맥아더", lines: ["Yellow", "Red", "Orange"], note: "옐로·레드·오렌지선이 모이는 오클랜드 환승역!" },
+          { name: "Dublin/Pleasanton", sub: "더블린·플레전턴", lines: ["Blue"], note: "블루선 동쪽 종점이에요." },
+          { name: "Berryessa", sub: "베리에사", lines: ["Green", "Orange"], note: "그린·오렌지선이 만나는 산호세 방면 종점이에요." },
+          { name: "Antioch", sub: "안티오크", lines: ["Yellow"], note: "옐로선 동쪽 종점(eBART)이에요." }
+        ],
+        masterStations: null
+      },
+      la: {
+        label: "LA",
+        blurb: "LA 메트로 6개 노선(A·B·C·D·E·K)",
+        lines: {
+          "A": { name: "A Line", koName: "A선", color: "#0072BC", aliases: ["a", "에이", "a line", "블루선", "blue line"] },
+          "B": { name: "B Line", koName: "B선", color: "#EB131B", aliases: ["b", "비", "b line", "레드선", "red line"] },
+          "C": { name: "C Line", koName: "C선", color: "#58A738", aliases: ["c", "씨", "c line", "그린선", "green line"] },
+          "D": { name: "D Line", koName: "D선", color: "#A05DA5", aliases: ["d", "디", "d line", "퍼플선", "purple line"] },
+          "E": { name: "E Line", koName: "E선", color: "#FDB913", aliases: ["e", "이", "e line", "엑스포", "expo line"] },
+          "K": { name: "K Line", koName: "K선", color: "#E56DB1", aliases: ["k", "케이", "k line", "크렌쇼", "crenshaw"] }
+        },
+        corePool: ["A", "B", "C", "D", "E", "K"],
+        masterPool: ["A", "B", "C", "D", "E", "K"],
+        coreStations: [
+          { name: "Union Station", sub: "유니언 스테이션", lines: ["A", "B", "D"], note: "A·B·D선이 모이는 LA 유니언역! 암트랙과도 이어져요." },
+          { name: "7th St/Metro Center", sub: "7가·메트로 센터", lines: ["A", "B", "D", "E"], note: "4개 노선이 만나는 LA 지하철 최대 환승역!" },
+          { name: "Pershing Square", sub: "퍼싱 스퀘어", lines: ["B", "D"], note: "B·D선이 서는 다운타운 한복판 역이에요." },
+          { name: "Wilshire/Vermont", sub: "윌셔·버몬트", lines: ["B", "D"], note: "B·D선이 갈라지는 코리아타운 환승역이에요." },
+          { name: "Hollywood/Vine", sub: "할리우드·바인", lines: ["B"], note: "B선 할리우드·바인역, 명예의 거리 앞이에요." },
+          { name: "Universal City/Studio City", sub: "유니버설 시티", lines: ["B"], note: "B선 유니버설 스튜디오 앞 역이에요." },
+          { name: "North Hollywood", sub: "노스 할리우드", lines: ["B"], note: "B선 북쪽 종점이에요." },
+          { name: "Downtown Santa Monica", sub: "다운타운 산타모니카", lines: ["E"], note: "E선 서쪽 종점, 산타모니카 해변역이에요." },
+          { name: "Long Beach", sub: "롱비치", lines: ["A"], note: "A선 남쪽 종점, 롱비치역이에요." },
+          { name: "Willowbrook/Rosa Parks", sub: "윌로우브룩", lines: ["A", "C"], note: "A·C선이 만나는 환승역이에요." },
+          { name: "Norwalk", sub: "노워크", lines: ["C"], note: "C선 동쪽 종점이에요." },
+          { name: "Redondo Beach", sub: "레돈도 비치", lines: ["C"], note: "C선 남쪽 종점이에요." },
+          { name: "Expo Park/USC", sub: "엑스포 파크·USC", lines: ["E"], note: "E선 엑스포파크역, USC와 박물관 지구예요." },
+          { name: "Crenshaw", sub: "크렌쇼", lines: ["K"], note: "K선 크렌쇼역이에요." }
+        ],
+        masterStations: null
+      }
+    });
+
+    // ── 영국 전국 팩 ──
+    Object.assign(PACKS, {
+      manchester: {
+        label: "맨체스터",
+        blurb: "맨체스터 메트로링크 6개 노선 색",
+        lines: {
+          "pink": { name: "Pink", koName: "핑크", color: "#EF80B1", aliases: ["pink", "핑크", "rochdale", "east didsbury"] },
+          "navy": { name: "Navy", koName: "네이비", color: "#1769B4", aliases: ["navy", "네이비", "airport", "공항"] },
+          "yellow": { name: "Yellow", koName: "엘로", color: "#EDB600", aliases: ["yellow", "엘로", "bury"] },
+          "purple": { name: "Purple", koName: "퍼플", color: "#711279", aliases: ["purple", "퍼플", "altrincham"] },
+          "blue": { name: "Blue", koName: "블루", color: "#5FC9F3", aliases: ["blue", "블루", "eccles", "ashton"] },
+          "red": { name: "Red", koName: "레드", color: "#E20006", aliases: ["red", "레드", "trafford"] }
+        },
+        corePool: ["pink", "navy", "yellow", "purple", "blue", "red"],
+        masterPool: ["pink", "navy", "yellow", "purple", "blue", "red"],
+        coreStations: [
+          { name: "Altrincham", sub: "올트린첨", lines: ["purple"], note: "퍼플선 서쪽 종점, 메트로링크와 내셔널레일이 이어져요." },
+          { name: "Sale", sub: "세일", lines: ["purple"], note: "퍼플선 세일역이에요." },
+          { name: "Stretford", sub: "스트레트퍼드", lines: ["purple"], note: "퍼플선 스트레트퍼드역, 올드 트래퍼드 쪽이에요." },
+          { name: "Bury", sub: "베리", lines: ["yellow"], note: "엘로선 북쪽 종점이에요." },
+          { name: "Whitefield", sub: "화이트필드", lines: ["yellow"], note: "엘로선 화이트필드역이에요." },
+          { name: "East Didsbury", sub: "이스트 디즈베리", lines: ["pink"], note: "핑크선 남쪽 종점이에요." },
+          { name: "Didsbury Village", sub: "디즈베리 빌리지", lines: ["pink"], note: "핑크선 디즈베리 빌리지역이에요." },
+          { name: "Manchester Airport", sub: "맨체스터 공항", lines: ["navy"], note: "네이비선 종점, 맨체스터 공항역이에요." },
+          { name: "Eccles", sub: "에클스", lines: ["blue"], note: "블루선 서쪽 종점이에요." },
+          { name: "Ashton-under-Lyne", sub: "애쉬튼 언더 라인", lines: ["blue"], note: "블루선 동쪽 종점이에요." },
+          { name: "The Trafford Centre", sub: "트래퍼드 센터", lines: ["red"], note: "레드선 종점, 트래퍼드 센터 쇼핑몰역이에요." },
+          { name: "Cornbrook", sub: "콘브룩", lines: ["pink", "navy", "purple", "blue", "red"], note: "메트로링크 5개 노선이 모이는 맨체스터 남부 환승역!" }
+        ],
+        masterStations: null
+      },
+      glasgow: {
+        label: "글래스고",
+        blurb: "글래스고 지하철 순환선 + 스코틀랜드 철도",
+        lines: {
+          "subway": { name: "Glasgow Subway", koName: "글래스고 지하철", color: "#F57C14", aliases: ["글래스고 지하철", "지하철", "subway", "clockwork orange"] },
+          "rail": { name: "ScotRail", koName: "스코틀랜드 철도", color: "#005EB8", aliases: ["스코틀랜드 철도", "scotrail", "national rail"] }
+        },
+        corePool: ["subway", "rail"],
+        masterPool: ["subway", "rail"],
+        coreStations: [
+          { name: "Buchanan Street", sub: "뷰캐넌 스트리트", lines: ["subway"], note: "글래스고 지하철 순환선의 중심, 퀸스트리트 역과 이어져요." },
+          { name: "St Enoch", sub: "세인트 이녹", lines: ["subway"], note: "글래스고 지하철 세인트 이녹역이에요." },
+          { name: "Kelvinhall", sub: "켈빈홀", lines: ["subway"], note: "글래스고 지하철 켈빈홀역, 대학가 쪽이에요." },
+          { name: "Hillhead", sub: "힐헤드", lines: ["subway"], note: "글래스고 지하철 서쪽 순환역이에요." },
+          { name: "Kelvinbridge", sub: "켈빈브릿지", lines: ["subway"], note: "글래스고 지하철 켈빈브릿지역이에요." },
+          { name: "Partick", sub: "파틱", lines: ["subway", "rail"], note: "지하철과 스코틀랜드 철도가 만나는 환승역!" },
+          { name: "Ibrox", sub: "아이브록스", lines: ["subway"], note: "글래스고 지하철 아이브록스역, 축구장 앞이에요." },
+          { name: "Glasgow Central", sub: "글래스고 센트럴", lines: ["rail"], note: "스코틀랜드 최대 철도역, 지하철 세인트 이녹역과 이어져요." },
+          { name: "Queen Street", sub: "퀸 스트리트", lines: ["rail"], note: "스코틀랜드 철도 퀸스트리트역이에요." }
+        ],
+        masterStations: null
+      },
+      newcastle: {
+        label: "뉴캐슬",
+        blurb: "타인 앤드 위어 메트로 엘로·그린",
+        lines: {
+          "yellow": { name: "Yellow", koName: "엘로", color: "#FEB300", aliases: ["yellow", "엘로", "yellow line"] },
+          "green": { name: "Green", koName: "그린", color: "#1B873B", aliases: ["green", "그린", "green line"] }
+        },
+        corePool: ["yellow", "green"],
+        masterPool: ["yellow", "green"],
+        coreStations: [
+          { name: "Monument", sub: "모뉴먼트", lines: ["yellow", "green"], note: "엘로·그린선이 만나는 뉴캐슬 중심 환승역!" },
+          { name: "Central", sub: "센트럴", lines: ["yellow", "green"], note: "엘로·그린선과 철도역이 이어지는 센트럴역이에요." },
+          { name: "Gateshead", sub: "게이츠헤드", lines: ["yellow", "green"], note: "엘로·그린선이 만나는 게이츠헤드역이에요." },
+          { name: "Heworth", sub: "휴워스", lines: ["yellow", "green"], note: "엘로·그린선이 만나는 휴워스 환승역이에요." },
+          { name: "Pelaw", sub: "펼로", lines: ["yellow", "green"], note: "두 노선이 갈라지는 펼로역이에요." },
+          { name: "Newcastle Airport", sub: "뉴캐슬 공항", lines: ["green"], note: "그린선 종점, 뉴캐슬 공항역이에요." },
+          { name: "Regent Centre", sub: "리젠트 센터", lines: ["green"], note: "그린선 리젠트 센터역이에요." },
+          { name: "Sunderland", sub: "선더랜드", lines: ["green"], note: "그린선 선더랜드역이에요." },
+          { name: "Whitley Bay", sub: "휘틀리 베이", lines: ["yellow"], note: "엘로선 해변 휴양지 역이에요." },
+          { name: "Tynemouth", sub: "타인머스", lines: ["yellow"], note: "엘로선 타인머스역이에요." },
+          { name: "South Shields", sub: "사우스 실즈", lines: ["yellow"], note: "엘로선 남쪽 종점이에요." },
+          { name: "St James", sub: "세인트 제임스", lines: ["yellow"], note: "엘로선 세인트 제임스 역, 축구장 앞이에요." }
+        ],
+        masterStations: null
+      },
+      birminghammersey: {
+        label: "버밍엄·리버풀",
+        blurb: "웨스트미들랜즈 메트로 + 머지레일 2개 노선",
+        lines: {
+          "wmm": { name: "West Midlands Metro", koName: "웨스트미들랜즈 메트로", color: "#0075C9", aliases: ["웨스트미들랜즈 메트로", "메트로", "west midlands metro", "tram"] },
+          "northern": { name: "Merseyrail Northern", koName: "머지레일 노던", color: "#0266B2", aliases: ["northern", "노던", "merseyrail northern"] },
+          "wirral": { name: "Merseyrail Wirral", koName: "머지레일 위럴", color: "#00A94F", aliases: ["wirral", "위럴", "merseyrail wirral"] }
+        },
+        corePool: ["wmm", "northern", "wirral"],
+        masterPool: ["wmm", "northern", "wirral"],
+        coreStations: [
+          { name: "Grand Central", sub: "그랜드 센트럴", lines: ["wmm"], note: "버밍엄 뉴스트리트 역 앞 메트로 정류장이에요." },
+          { name: "Bull Street", sub: "불 스트리트", lines: ["wmm"], note: "메트로 불 스트리트 정류장이에요." },
+          { name: "Jewellery Quarter", sub: "질러리 쿼터", lines: ["wmm"], note: "메트로 주얼리 쿼터 정류장이에요." },
+          { name: "Edgbaston Village", sub: "에지버스턴 빌리지", lines: ["wmm"], note: "웨스트미들랜즈 메트로 종점이에요." },
+          { name: "Wednesbury Great Western Street", sub: "웨든즈버리", lines: ["wmm"], note: "메트로 웨든즈버리 정류장이에요." },
+          { name: "Wolverhampton St George's", sub: "울버햄프턴", lines: ["wmm"], note: "웨스트미들랜즈 메트로 북쪽 종점이에요." },
+          { name: "Liverpool Central", sub: "리버풀 센트럴", lines: ["northern", "wirral"], note: "머지레일 두 노선이 만나는 리버풀 지하 환승역!" },
+          { name: "Moorfields", sub: "무어필즈", lines: ["northern", "wirral"], note: "노던·위럴선이 만나는 머지사이드 환승역이에요." },
+          { name: "James Street", sub: "제임스 스트리트", lines: ["wirral"], note: "위럴선 제임스 스트리트역, 페리와 이어져요." },
+          { name: "Lime Street", sub: "라임 스트리트", lines: ["wirral"], note: "위럴선 라임스트리트역, 국철 메인역과 이어져요." },
+          { name: "Birkenhead Hamilton Square", sub: "버컨헤드 해밀턴", lines: ["wirral"], note: "위럴선 버컨헤드 환승역이에요." },
+          { name: "Southport", sub: "사우스포트", lines: ["northern"], note: "노던선 북쪽 종점이에요." },
+          { name: "Hunts Cross", sub: "헌츠 크로스", lines: ["northern"], note: "노던선 남쪽 종점이에요." },
+          { name: "Chester", sub: "체스터", lines: ["wirral"], note: "위럴선 남쪽 종점, 체스터역이에요." }
+        ],
+        masterStations: null
+      }
+    });
+
+    // ── 독일 전국 팩 ──
+    Object.assign(PACKS, {
+      berlin: {
+        label: "베를린",
+        blurb: "베를린 U반 U1~U9 + S반",
+        lines: {
+          "U1": { name: "U1", koName: "U1", color: "#7DAD4C", aliases: ["u1", "u 1"] },
+          "U2": { name: "U2", koName: "U2", color: "#DA421E", aliases: ["u2", "u 2"] },
+          "U3": { name: "U3", koName: "U3", color: "#16683D", aliases: ["u3", "u 3"] },
+          "U4": { name: "U4", koName: "U4", color: "#F0D722", aliases: ["u4", "u 4"] },
+          "U5": { name: "U5", koName: "U5", color: "#7E5330", aliases: ["u5", "u 5"] },
+          "U6": { name: "U6", koName: "U6", color: "#8C6DAB", aliases: ["u6", "u 6"] },
+          "U7": { name: "U7", koName: "U7", color: "#009BD5", aliases: ["u7", "u 7"] },
+          "U8": { name: "U8", koName: "U8", color: "#224F86", aliases: ["u8", "u 8"] },
+          "U9": { name: "U9", koName: "U9", color: "#F3791D", aliases: ["u9", "u 9"] },
+          "S": { name: "S-Bahn", koName: "S반", color: "#008D4F", aliases: ["s-bahn", "s반", "s bahn", "sbahn"] }
+        },
+        corePool: ["U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "S"],
+        masterPool: ["U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9", "S"],
+        coreStations: [
+          { name: "Alexanderplatz", sub: "알렉산더플라츠", lines: ["U2", "U5", "U8", "S"], note: "U2·U5·U8과 S반이 모이는 베를린 동쪽 중심 환승역!" },
+          { name: "Friedrichstraße", sub: "프리드리히슈트라세", lines: ["U6", "S"], note: "U6와 S반이 만나는 프리드리히슈트라세역!" },
+          { name: "Hauptbahnhof", sub: "중앙역", lines: ["U5", "S"], note: "U5와 S반이 서는 베를린 중앙역이에요." },
+          { name: "Kottbusser Tor", sub: "코트부서 토어", lines: ["U1", "U3", "U8"], note: "U1·U3·U8이 만나는 크로이츠베르크 환승역!" },
+          { name: "Nollendorfplatz", sub: "놀렌도르프플라츠", lines: ["U1", "U2", "U3", "U4"], note: "U1~U4 4개 노선이 모이는 쇠네베르크 환승역!" },
+          { name: "Hermannplatz", sub: "헤르만플라츠", lines: ["U7", "U8"], note: "U7·U8이 만나는 노이퀄른 환승역이에요." },
+          { name: "Warschauer Straße", sub: "바르샤우어 슈트라세", lines: ["U1", "U3", "S"], note: "U1·U3과 S반이 만나는 프리드리히스하인 관문!" },
+          { name: "Stadtmitte", sub: "슈타트미테", lines: ["U2", "U6"], note: "U2·U6이 만나는 미테 중심역이에요." },
+          { name: "Bismarckstraße", sub: "비스마르크슈트라세", lines: ["U2", "U7"], note: "U2·U7이 만나는 샤를로텐부르크 환승역이에요." },
+          { name: "Zoologischer Garten", sub: "동물원역", lines: ["U2", "U9", "S"], note: "U2·U9와 S반이 모이는 서베를린 관문이에요." },
+          { name: "Wittenbergplatz", sub: "비텐베르크플라츠", lines: ["U1", "U2", "U3"], note: "U1·U2·U3이 만나는 카데베 앞 역이에요." },
+          { name: "Mehringdamm", sub: "메링담", lines: ["U6", "U7"], note: "U6·U7이 만나는 크로이츠베르크 환승역이에요." },
+          { name: "Hallesches Tor", sub: "할레셰스 토어", lines: ["U1", "U3", "U6"], note: "U1·U3·U6이 만나는 란트베어운하 앞 역이에요." },
+          { name: "Leopoldplatz", sub: "레오폴트플라츠", lines: ["U6", "U9"], note: "U6·U9이 만나는 베딩 환승역이에요." }
+        ],
+        masterStations: null
+      },
+      munich: {
+        label: "뮌헨",
+        blurb: "뮌헨 U반 U1~U6",
+        lines: {
+          "U1": { name: "U1", koName: "U1", color: "#52822F", aliases: ["u1", "u 1"] },
+          "U2": { name: "U2", koName: "U2", color: "#C20831", aliases: ["u2", "u 2"] },
+          "U3": { name: "U3", koName: "U3", color: "#EC6725", aliases: ["u3", "u 3"] },
+          "U4": { name: "U4", koName: "U4", color: "#00A984", aliases: ["u4", "u 4"] },
+          "U5": { name: "U5", koName: "U5", color: "#BC7A00", aliases: ["u5", "u 5"] },
+          "U6": { name: "U6", koName: "U6", color: "#0065AE", aliases: ["u6", "u 6"] }
+        },
+        corePool: ["U1", "U2", "U3", "U4", "U5", "U6"],
+        masterPool: ["U1", "U2", "U3", "U4", "U5", "U6"],
+        coreStations: [
+          { name: "Marienplatz", sub: "마리엔플라츠", lines: ["U3", "U6"], note: "U3·U6이 만나는 뮌헨 시청 앞 광장역!" },
+          { name: "Hauptbahnhof", sub: "중앙역", lines: ["U1", "U2", "U4", "U5"], note: "U1·U2·U4·U5가 모이는 뮌헨 중앙역!" },
+          { name: "Sendlinger Tor", sub: "젠틀링어 토어", lines: ["U1", "U2", "U3", "U6"], note: "U1·U2·U3·U6이 만나는 남쪽 성문 앞 환승역!" },
+          { name: "Odeonsplatz", sub: "오데온스플라츠", lines: ["U3", "U4", "U5", "U6"], note: "U3·U4·U5·U6이 모이는 오데온광장 역!" },
+          { name: "Karlsplatz (Stachus)", sub: "칼스플라츠", lines: ["U4", "U5"], note: "U4·U5가 만나는 슈타후스 역이에요." },
+          { name: "Münchner Freiheit", sub: "뮌헨 프라이하이트", lines: ["U3", "U6"], note: "U3·U6이 만나는 슈바빙 환승역이에요." },
+          { name: "Olympiazentrum", sub: "올림피아첸트룸", lines: ["U3"], note: "U3 올림픽공원역이에요." },
+          { name: "Scheidplatz", sub: "샤이트플라츠", lines: ["U2", "U3"], note: "U2·U3이 만나는 환승역이에요." },
+          { name: "Theresienwiese", sub: "테레지엔비제", lines: ["U4", "U5"], note: "U4·U5가 서는 옥토버페스트 광장역!" },
+          { name: "Ostbahnhof", sub: "동역", lines: ["U5"], note: "U5 뮌헨 동역이에요." },
+          { name: "Rotkreuzplatz", sub: "로트크로이츠플라츠", lines: ["U1"], note: "U1 로트크로이츠광장역이에요." },
+          { name: "Klinikum Großhadern", sub: "그로스하데른병원", lines: ["U6"], note: "U6 남쪽 종점, 그로스하데른 병원역이에요." }
+        ],
+        masterStations: null
+      },
+      frankfurt: {
+        label: "프랑크푸르트",
+        blurb: "프랑크푸르트 U반 U1~U9",
+        lines: {
+          "U1": { name: "U1", koName: "U1", color: "#943439", aliases: ["u1", "u 1"] },
+          "U2": { name: "U2", koName: "U2", color: "#5AAA52", aliases: ["u2", "u 2"] },
+          "U3": { name: "U3", koName: "U3", color: "#635DA5", aliases: ["u3", "u 3"] },
+          "U4": { name: "U4", koName: "U4", color: "#D669A5", aliases: ["u4", "u 4"] },
+          "U5": { name: "U5", koName: "U5", color: "#4A794A", aliases: ["u5", "u 5"] },
+          "U6": { name: "U6", koName: "U6", color: "#5286C6", aliases: ["u6", "u 6"] },
+          "U7": { name: "U7", koName: "U7", color: "#D69A39", aliases: ["u7", "u 7"] },
+          "U8": { name: "U8", koName: "U8", color: "#C77EB6", aliases: ["u8", "u 8"] },
+          "U9": { name: "U9", koName: "U9", color: "#FFDD00", aliases: ["u9", "u 9"] }
+        },
+        corePool: ["U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9"],
+        masterPool: ["U1", "U2", "U3", "U4", "U5", "U6", "U7", "U8", "U9"],
+        coreStations: [
+          { name: "Hauptwache", sub: "하우프트바헤", lines: ["U1", "U2", "U3", "U8"], note: "U1·U2·U3·U8이 만나는 프랑크푸르트 중심 환승역!" },
+          { name: "Konstablerwache", sub: "콘스타블러바헤", lines: ["U4", "U5", "U6", "U7"], note: "U4·U5·U6·U7이 만나는 쇼핑가 환승역!" },
+          { name: "Willy-Brandt-Platz", sub: "빌리브란트 광장", lines: ["U1", "U2", "U3", "U4", "U5", "U8"], note: "무려 6개 U반 노선이 모이는 프랑크푸르트 최대 환승역!" },
+          { name: "Hauptbahnhof", sub: "중앙역", lines: ["U4", "U5"], note: "U4·U5가 서는 프랑크푸르트 중앙역이에요." },
+          { name: "Südbahnhof", sub: "남역", lines: ["U1", "U2", "U3", "U8"], note: "U1·U2·U3·U8이 모이는 남역이에요." },
+          { name: "Dom/Römer", sub: "대성당·뢰머", lines: ["U4", "U5"], note: "U4·U5가 서는 대성당·뢰머 광장역이에요." },
+          { name: "Bockenheimer Warte", sub: "보켄하이머 바르테", lines: ["U4", "U6", "U7"], note: "U4·U6·U7이 만나는 대학가 환승역이에요." },
+          { name: "Eschenheimer Tor", sub: "에셴하이머 토어", lines: ["U1", "U2", "U3", "U8"], note: "U1·U2·U3·U8이 서는 도심 성문 역이에요." },
+          { name: "Heddernheim", sub: "헤더른하임", lines: ["U1", "U2", "U3", "U8", "U9"], note: "5개 노선이 갈라지는 북부 환승 거점!" },
+          { name: "Nordwestzentrum", sub: "북서센터", lines: ["U1", "U9"], note: "U1·U9이 만나는 북서부 쇼핑센터역이에요." },
+          { name: "Riedberg", sub: "리트베르크", lines: ["U9"], note: "U9 리트베르크역이에요." },
+          { name: "Bornheim Mitte", sub: "보른하임 미테", lines: ["U4"], note: "U4 보른하임 중심역이에요." }
+        ],
+        masterStations: null
+      },
+      hamburg: {
+        label: "함부르크",
+        blurb: "함부르크 U반 U1~U4",
+        lines: {
+          "U1": { name: "U1", koName: "U1", color: "#0072BC", aliases: ["u1", "u 1"] },
+          "U2": { name: "U2", koName: "U2", color: "#ED1C24", aliases: ["u2", "u 2"] },
+          "U3": { name: "U3", koName: "U3", color: "#FFDE00", aliases: ["u3", "u 3"] },
+          "U4": { name: "U4", koName: "U4", color: "#00AAAD", aliases: ["u4", "u 4"] }
+        },
+        corePool: ["U1", "U2", "U3", "U4"],
+        masterPool: ["U1", "U2", "U3", "U4"],
+        coreStations: [
+          { name: "Hauptbahnhof", sub: "중앙역", lines: ["U1", "U2", "U3"], note: "U1·U2·U3이 모이는 함부르크 중앙역!" },
+          { name: "Jungfernstieg", sub: "융페른슈티히", lines: ["U1", "U2", "U4"], note: "U1·U2·U4가 만나는 알스터 호수 앞 역!" },
+          { name: "Rathaus", sub: "시청", lines: ["U3"], note: "U3 함부르크 시청역이에요." },
+          { name: "Landungsbrücken", sub: "란둥스브뤼켄", lines: ["U3"], note: "U3 선착장역, 엘베강 전망이 유명해요." },
+          { name: "St. Pauli", sub: "장파울리", lines: ["U3"], note: "U3 장파울리역이에요." },
+          { name: "Schlump", sub: "슐룸프", lines: ["U2", "U3"], note: "U2·U3이 만나는 환승역이에요." },
+          { name: "Kellinghusenstraße", sub: "켈링후젠슈트라세", lines: ["U1", "U3"], note: "U1·U3이 만나는 북쪽 환승역이에요." },
+          { name: "Barmbek", sub: "바름베크", lines: ["U3"], note: "U3 바름베크역이에요." },
+          { name: "Berliner Tor", sub: "베를리너 토어", lines: ["U2", "U3"], note: "U2·U3이 만나는 함부르크 남부 관문!" },
+          { name: "Wandsbek Markt", sub: "반츠베크 마르크트", lines: ["U1"], note: "U1 반츠베크 시장역이에요." },
+          { name: "HafenCity Universität", sub: "하펜시티 대학", lines: ["U4"], note: "U4 하펜시티 대학역이에요." },
+          { name: "Elbbrücken", sub: "엘베 다리", lines: ["U4"], note: "U4 엘베교역, 남쪽 종점이에요." }
+        ],
+        masterStations: null
+      },
+      cologne: {
+        label: "쾰른",
+        blurb: "쾰른 슈타트반 1·3·4·5·7·9·12·13·15·16·17·18",
+        lines: {
+          "1": { name: "1", koName: "1", color: "#ED1C24", aliases: ["1", "1호선", "line 1"] },
+          "3": { name: "3", koName: "3", color: "#F49AC1", aliases: ["3", "3호선", "line 3"] },
+          "4": { name: "4", koName: "4", color: "#F172AC", aliases: ["4", "4호선", "line 4"] },
+          "5": { name: "5", koName: "5", color: "#9B95C9", aliases: ["5", "5호선", "line 5"] },
+          "7": { name: "7", koName: "7", color: "#F68C59", aliases: ["7", "7호선", "line 7"] },
+          "9": { name: "9", koName: "9", color: "#F58E84", aliases: ["9", "9호선", "line 9"] },
+          "12": { name: "12", koName: "12", color: "#8DC63F", aliases: ["12", "12호선", "line 12"] },
+          "13": { name: "13", koName: "13", color: "#A58470", aliases: ["13", "13호선", "line 13"] },
+          "15": { name: "15", koName: "15", color: "#4DB848", aliases: ["15", "15호선", "line 15"] },
+          "16": { name: "16", koName: "16", color: "#00B6AD", aliases: ["16", "16호선", "line 16"] },
+          "17": { name: "17", koName: "17", color: "#6ECFF6", aliases: ["17", "17호선", "line 17"] },
+          "18": { name: "18", koName: "18", color: "#00A1E4", aliases: ["18", "18호선", "line 18"] }
+        },
+        corePool: ["1", "3", "4", "5", "7", "9", "12", "13", "15", "16", "17", "18"],
+        masterPool: ["1", "3", "4", "5", "7", "9", "12", "13", "15", "16", "17", "18"],
+        coreStations: [
+          { name: "Dom/Hauptbahnhof", sub: "대성당·중앙역", lines: ["5", "16", "18"], note: "5·16·18호선이 서는 쾰른 대성당·중앙역! S반도 있어요." },
+          { name: "Appellhofplatz", sub: "아펠호프플라츠", lines: ["3", "4", "5", "16", "18"], note: "5개 노선이 모이는 쾰른 중심 환승역!" },
+          { name: "Friesenplatz", sub: "프리젠플라츠", lines: ["3", "4", "5", "12", "15"], note: "5개 노선이 모이는 프리젠광장 역!" },
+          { name: "Ebertplatz", sub: "에베르트플라츠", lines: ["12", "15", "16", "18"], note: "12·15·16·18호선이 만나는 환승역이에요." },
+          { name: "Barbarossaplatz", sub: "바르바로사플라츠", lines: ["12", "15", "16", "18"], note: "12·15·16·18호선이 만나는 남쪽 관문!" },
+          { name: "Heumarkt", sub: "호이마르크트", lines: ["1", "5", "7", "9"], note: "1·5·7·9호선이 모이는 라인강변 광장역!" },
+          { name: "Chlodwigplatz", sub: "클로드비히플라츠", lines: ["15", "16", "17"], note: "15·16·17호선이 만나는 환승역이에요." },
+          { name: "Bf Deutz/Messe", sub: "도이츠·메세역", lines: ["1", "3", "4", "9"], note: "1·3·4·9호선이 서는 쾰른 전시아파크역!" },
+          { name: "Deutzer Freiheit", sub: "도이처 프라이하이트", lines: ["1", "7", "9"], note: "1·7·9호선이 만나는 도이츠 환승역이에요." },
+          { name: "Bf Mülheim", sub: "뮐하임역", lines: ["13", "18"], note: "13·18호선이 만나는 뮐하임역이에요." },
+          { name: "Christophstraße/Mediapark", sub: "미디어파크", lines: ["12", "15"], note: "12·15호선이 만나는 미디어파크역이에요." },
+          { name: "Aachener Straße/Gürtel", sub: "아헨거리", lines: ["1", "7", "13"], note: "1·7·13호선이 만나는 서쪽 환승역이에요." },
+          { name: "Hansaring", sub: "한자링", lines: ["12", "15"], note: "12·15호선이 서는 한자링역이에요." }
+        ],
+        masterStations: null
+      }
+    });
+
+    const JAPAN_PACKS = ["tokyo", "osaka", "kyoto", "nagoya", "fukuoka", "sapporo"];
+    const USA_PACKS = ["nyc", "chicago", "washingtondc", "boston", "sf", "la"];
+    const UK_PACKS = ["london", "manchester", "glasgow", "newcastle", "birminghammersey"];
+    const GERMANY_PACKS = ["berlin", "munich", "frankfurt", "hamburg", "cologne"];
     const KOREA_PACKS = ["seoul", "busan", "daegu", "daejeon"];
-    const WORLD_PACKS = ["seoul", "tokyo", "london", "nyc"];
-    const CITY_LABELS = { korea: "🇰🇷 전국", world: "🌍 전세계" };
+    // 이름이 라틴 문자이고 sub에 한글 독음이 있는 팩
+    const LATIN_PACKS = ["london", "nyc", "chicago", "washingtondc", "boston", "sf", "la", "manchester", "glasgow", "newcastle", "birminghammersey", "berlin", "munich", "frankfurt", "hamburg", "cologne"];
+    const META_PACKS = {
+      korea: KOREA_PACKS,
+      japan: JAPAN_PACKS,
+      usa: USA_PACKS,
+      uk: UK_PACKS,
+      germany: GERMANY_PACKS,
+      world: KOREA_PACKS.concat(JAPAN_PACKS, USA_PACKS, UK_PACKS, GERMANY_PACKS)
+    };
+    const META_CITIES = Object.keys(META_PACKS);
+    const CITY_LABELS = {
+      korea: "🇰🇷 전국", japan: "🇯🇵 전국", usa: "🇺🇸 전국", uk: "🇬🇧 전국", germany: "🇩🇪 전국", world: "🌍 전세계"
+    };
+    const NATIONS = [
+      { id: "kr", flag: "🇰🇷", label: "한국", meta: "korea", packs: [["korea", "전국"], ["seoul", "서울·경기"], ["busan", "부산"], ["daegu", "대구"], ["daejeon", "대전"]] },
+      { id: "jp", flag: "🇯🇵", label: "일본", meta: "japan", packs: [["japan", "전국"], ["tokyo", "도쿄"], ["osaka", "오사카"], ["kyoto", "교토"], ["nagoya", "나고야"], ["fukuoka", "후쿠오카"], ["sapporo", "삿포로"]] },
+      { id: "us", flag: "🇺🇸", label: "미국", meta: "usa", packs: [["usa", "전국"], ["nyc", "뉴욕"], ["chicago", "시카고"], ["washingtondc", "워싱턴"], ["boston", "보스턴"], ["sf", "샌프란"], ["la", "LA"]] },
+      { id: "uk", flag: "🇬🇧", label: "영국", meta: "uk", packs: [["uk", "전국"], ["london", "런던"], ["manchester", "맨체스터"], ["glasgow", "글래스고"], ["newcastle", "뉴캐슬"], ["birminghammersey", "버밍엄·리버풀"]] },
+      { id: "de", flag: "🇩🇪", label: "독일", meta: "germany", packs: [["germany", "전국"], ["berlin", "베를린"], ["munich", "뮌헨"], ["frankfurt", "프랑크푸르트"], ["hamburg", "함부르크"], ["cologne", "쾰른"]] },
+      { id: "world", flag: "🌍", label: "전세계", meta: "world", packs: [["world", "전세계"]] }
+    ];
     const PACK_THEME = {
       seoul: { accent: "#0052A4", bar: "linear-gradient(90deg,#0052A4 0%,#00A84D 18%,#EF7C1C 36%,#00A5DE 54%,#996CAC 72%,#E6186C 90%)" },
       busan: { accent: "#F06A00", bar: "linear-gradient(90deg,#F06A00 0%,#81BF48 22%,#BB8C00 45%,#217DCB 68%,#8451A0 88%)" },
@@ -1523,8 +2297,13 @@
     let city = "korea";
     try {
       const savedCity = localStorage.getItem("subway_pack");
-      if (savedCity === "korea" || savedCity === "world" || PACKS[savedCity]) city = savedCity;
+      if (savedCity === "korea" || savedCity === "world" || PACKS[savedCity] || META_PACKS[savedCity]) city = savedCity;
     } catch (_) {}
+    function nationOfCity(key) {
+      const hit = NATIONS.find((n) => n.packs.some((p) => p[0] === key));
+      return hit ? hit.id : "kr";
+    }
+    let nation = nationOfCity(city);
     let mode = "core";
     let deck = [];
     let current = null;
@@ -1556,7 +2335,8 @@
     const VOICE_LANG_CYCLE = [
       { code: "ko-KR", label: "🇰🇷 한국어" },
       { code: "en-US", label: "🇺🇸 English" },
-      { code: "ja-JP", label: "🇯🇵 日本語" }
+      { code: "ja-JP", label: "🇯🇵 日本語" },
+      { code: "de-DE", label: "🇩🇪 Deutsch" }
     ];
     const CITY_DEFAULT_LANG = {
       seoul: "ko-KR",
@@ -1565,8 +2345,31 @@
       daejeon: "ko-KR",
       korea: "ko-KR",
       tokyo: "ja-JP",
+      osaka: "ja-JP",
+      kyoto: "ja-JP",
+      nagoya: "ja-JP",
+      fukuoka: "ja-JP",
+      sapporo: "ja-JP",
+      japan: "ja-JP",
       london: "en-GB",
-      nyc: "en-US"
+      manchester: "en-GB",
+      glasgow: "en-GB",
+      newcastle: "en-GB",
+      birminghammersey: "en-GB",
+      uk: "en-GB",
+      nyc: "en-US",
+      chicago: "en-US",
+      washingtondc: "en-US",
+      boston: "en-US",
+      sf: "en-US",
+      la: "en-US",
+      usa: "en-US",
+      berlin: "de-DE",
+      munich: "de-DE",
+      frankfurt: "de-DE",
+      hamburg: "de-DE",
+      cologne: "de-DE",
+      germany: "de-DE"
     };
     const TTS_GENDER_CYCLE = [
       { id: "auto", label: "🎭 자동" },
@@ -1581,6 +2384,7 @@
       win: { pitch: 1.3, rate: 1.08 },
       sad: { pitch: 0.86, rate: 0.95 }
     };
+
     const TTS_PHRASES = {
       ko: {
         correct: "정답입니다!",
@@ -1611,17 +2415,51 @@
         urgent: (s) => `残り${s}秒！急いで！`,
         win: "新記録達成！おめでとう！",
         end: "お疲れさまでした！"
+      },
+      de: {
+        correct: "Richtig!",
+        combo: (c) => `${c} richtige Antworten in Folge! Fantastisch!`,
+        fever: (m) => `${m}-fach Combo-Fieber!`,
+        double: "Doppelwette gewonnen!",
+        wrong: "Schade!",
+        urgent: (s) => `Noch ${s} Sekunden! Beeil dich!`,
+        win: "Neuer Rekord! Glückwunsch!",
+        end: "Gut gespielt!"
       }
     };
     const TTS_PACK_LABELS = {
-      seoul: { ko: "수도권", en: "Seoul", ja: "ソウル" },
-      busan: { ko: "부산", en: "Busan", ja: "釜山" },
-      daegu: { ko: "대구", en: "Daegu", ja: "大邱" },
-      daejeon: { ko: "대전", en: "Daejeon", ja: "大田" },
-      korea: { ko: "전국", en: "Korea", ja: "韓国" },
-      tokyo: { ko: "도쿄", en: "Tokyo", ja: "東京" },
-      london: { ko: "런던", en: "London", ja: "ロンドン" },
-      nyc: { ko: "뉴욕", en: "New York", ja: "ニューヨーク" }
+      seoul: { ko: "수도권", en: "Seoul", ja: "ソウル", de: "Seoul" },
+      busan: { ko: "부산", en: "Busan", ja: "釜山", de: "Busan" },
+      daegu: { ko: "대구", en: "Daegu", ja: "大邱", de: "Daegu" },
+      daejeon: { ko: "대전", en: "Daejeon", ja: "大田", de: "Daejeon" },
+      korea: { ko: "전국", en: "Korea", ja: "韓国", de: "Korea" },
+      tokyo: { ko: "도쿄", en: "Tokyo", ja: "東京", de: "Tokio" },
+      osaka: { ko: "오사카", en: "Osaka", ja: "大阪", de: "Osaka" },
+      kyoto: { ko: "교토", en: "Kyoto", ja: "京都", de: "Kyoto" },
+      nagoya: { ko: "나고야", en: "Nagoya", ja: "名古屋", de: "Nagoya" },
+      fukuoka: { ko: "후쿠오카", en: "Fukuoka", ja: "福岡", de: "Fukuoka" },
+      sapporo: { ko: "삿포로", en: "Sapporo", ja: "札幌", de: "Sapporo" },
+      japan: { ko: "일본", en: "Japan", ja: "日本", de: "Japan" },
+      london: { ko: "런던", en: "London", ja: "ロンドン", de: "London" },
+      manchester: { ko: "맨체스터", en: "Manchester", ja: "マンチェスター", de: "Manchester" },
+      glasgow: { ko: "글래스고", en: "Glasgow", ja: "グラスゴー", de: "Glasgow" },
+      newcastle: { ko: "뉴캐슬", en: "Newcastle", ja: "ニューカッスル", de: "Newcastle" },
+      birminghammersey: { ko: "버밍엄·리버풀", en: "Birmingham and Liverpool", ja: "バーミンガム・リバプール", de: "Birmingham und Liverpool" },
+      uk: { ko: "영국", en: "Britain", ja: "イギリス", de: "Großbritannien" },
+      nyc: { ko: "뉴욕", en: "New York", ja: "ニューヨーク", de: "New York" },
+      chicago: { ko: "시카고", en: "Chicago", ja: "シカゴ", de: "Chicago" },
+      washingtondc: { ko: "워싱턴", en: "Washington", ja: "ワシントン", de: "Washington" },
+      boston: { ko: "보스턴", en: "Boston", ja: "ボストン", de: "Boston" },
+      sf: { ko: "샌프란시스코", en: "San Francisco", ja: "サンフランシスコ", de: "San Francisco" },
+      la: { ko: "LA", en: "Los Angeles", ja: "ロサンゼルス", de: "Los Angeles" },
+      usa: { ko: "미국", en: "United States", ja: "アメリカ", de: "USA" },
+      berlin: { ko: "베를린", en: "Berlin", ja: "ベルリン", de: "Berlin" },
+      munich: { ko: "뮌헨", en: "Munich", ja: "ミュンヘン", de: "München" },
+      frankfurt: { ko: "프랑크푸르트", en: "Frankfurt", ja: "フランクフルト", de: "Frankfurt" },
+      hamburg: { ko: "함부르크", en: "Hamburg", ja: "ハンブルク", de: "Hamburg" },
+      cologne: { ko: "쾰른", en: "Cologne", ja: "ケルン", de: "Köln" },
+      germany: { ko: "독일", en: "Germany", ja: "ドイツ", de: "Deutschland" },
+      world: { ko: "전세계", en: "the world", ja: "世界", de: "die Welt" }
     };
     const VOICE_FEMALE_HINTS = ["female", "woman", "여성", "女性", "yuna", "유나", "heami", "sunhi", "지영", "jiyoung", "samantha", "victoria", "karen", "moira", "tessa", "fiona", "serena", "allison", "ava", "susan", "zoe", "kyoko", "nanami", "haruka", "sayaka", "o-ren", "oren", "zira", "jenny", "aria", "michelle", "google 한국의", "google 日本語"];
     const VOICE_MALE_HINTS = ["남성", "男性", "alex", "daniel", "fred", "tom", "aaron", "otoya", "hattori", "keita", "daichi", "naoki", "guy", "davis", "david", "mark", "george", "james", "ryan", "injoon", "인준"];
@@ -1629,11 +2467,15 @@
     function ttsBaseLang() {
       if (voiceLang.startsWith("ja")) return "ja";
       if (voiceLang.startsWith("en")) return "en";
+      if (voiceLang.startsWith("de")) return "de";
       return "ko";
     }
     function ttsLangCode() {
       const b = ttsBaseLang();
-      return b === "ja" ? "ja-JP" : b === "en" ? "en-US" : "ko-KR";
+      if (b === "ja") return "ja-JP";
+      if (b === "en") return voiceLang; /* en-GB for UK packs, en-US otherwise */
+      if (b === "de") return "de-DE";
+      return "ko-KR";
     }
     function ttsPhrase() {
       return TTS_PHRASES[ttsBaseLang()];
@@ -1675,6 +2517,7 @@
       if (!btn) return;
       if (voiceLang.startsWith("en")) btn.textContent = "🇺🇸 English";
       else if (voiceLang.startsWith("ja")) btn.textContent = "🇯🇵 日本語";
+      else if (voiceLang.startsWith("de")) btn.textContent = "🇩🇪 Deutsch";
       else btn.textContent = "🇰🇷 한국어";
     }
     function updateVoiceGenderLabel() {
@@ -1780,7 +2623,7 @@
       const noParen = raw.replace(/\s*\(.*?\)\s*/g, "").trim();
       const hasJaScript = (s) => /[\u3040-\u30ff\u3400-\u9fff]/.test(s || "");
       if (base === "ja") {
-        if (ac === "tokyo") {
+        if (JAPAN_PACKS.includes(ac)) {
           if (paren && hasJaScript(paren[1])) return paren[1];
           return hangulToKana(noParen);
         }
@@ -1788,20 +2631,25 @@
         return raw;
       }
       if (base === "en") {
-        if (ac === "tokyo") return current.sub || noParen;
+        if (JAPAN_PACKS.includes(ac)) return current.sub || noParen;
         if (KOREA_PACKS.includes(ac)) return capWords(hangulToRoman(noParen));
+        return noParen;
+      }
+      if (base === "de") {
+        if (GERMANY_PACKS.includes(ac)) return noParen;
         return raw;
       }
-      if (ac === "tokyo") return noParen;
-      if (ac === "london" || ac === "nyc") return pronMode && current.sub ? current.sub.replace(/\s*\(.*?\)\s*/g, "").trim() : raw;
+      if (JAPAN_PACKS.includes(ac)) return noParen;
+      if (LATIN_PACKS.includes(ac)) return current.sub ? current.sub.replace(/\s*\(.*?\)\s*/g, "").trim() : raw;
       return noParen;
     }
     function buildQuestionSpeech() {
       const ac = getActiveCity();
       const base = ttsBaseLang();
       const name = spokenStationName(ttsLangCode());
-      const pl = (TTS_PACK_LABELS[ac] || TTS_PACK_LABELS.seoul)[base];
+      const pl = (TTS_PACK_LABELS[ac] || TTS_PACK_LABELS.seoul)[base] || (TTS_PACK_LABELS[ac] || TTS_PACK_LABELS.seoul).en;
       if (base === "en") return `${/\bstation$/i.test(name) ? name : name + " station"}. Which lines pass through?`;
+      if (base === "de") return `Nächster Halt: ${name}. Welche Linien fahren hier?`;
       if (base === "ja") return `${name}駅。どの路線が通っていますか？`;
       if (name === pl) return `${name}역, 어느 노선이 지날까요?`;
       return `${pl} ${name}역, 어느 노선이 지날까요?`;
@@ -1877,8 +2725,18 @@
       return CITY_LABELS[c] || (PACKS[c] ? PACKS[c].label : c);
     }
 
+    function packThemeFor(packKey) {
+      if (PACK_THEME[packKey]) return PACK_THEME[packKey];
+      const p = PACKS[packKey];
+      if (!p) return PACK_THEME.seoul;
+      const cols = p.corePool.map((id) => p.lines[id].color);
+      const steps = cols.map((c, i) => `${c} ${Math.round((i / Math.max(1, cols.length - 1)) * 100)}%`);
+      return { accent: cols[0], bar: `linear-gradient(90deg,${steps.join(",")})` };
+    }
+
     function applyPackTheme() {
-      const t = PACK_THEME[city] || PACK_THEME.seoul;
+      const key = META_CITIES.includes(city) ? (current && current._city ? current._city : city) : city;
+      const t = packThemeFor(key);
       document.documentElement.style.setProperty("--pack-color", t.accent);
       document.documentElement.style.setProperty("--sign-bar", t.bar);
       const strip = document.getElementById("cityStrip");
@@ -1893,15 +2751,72 @@
       const pool = getPool();
       const stations = getStations().length;
       const mt = mode === "master" ? " · 환승 마스터" : "";
-      if (city === "korea") {
-        desc.textContent = "전국 4개 권역 통합" + mt;
-        count.textContent = `${stations}개 역 · 4권역`;
-      } else if (city === "world") {
-        desc.textContent = "서울·도쿄·런던·뉴욕" + mt;
-        count.textContent = `${stations}개 역 · 4도시`;
+      if (META_PACKS[city]) {
+        const packs = META_PACKS[city];
+        const nation = NATIONS.find((n) => n.meta === city);
+        desc.textContent = city === "world"
+          ? `전세계 ${packs.length}개 도시 통합` + mt
+          : `${nation ? nation.label : ""} ${packs.length}개 도시 통합` + mt;
+        count.textContent = `${stations}개 역 · ${packs.length}도시`;
       } else {
         desc.textContent = (p.blurb || p.label) + mt;
         count.textContent = `노선 ${pool.length} · 역 ${stations}`;
+      }
+    }
+
+    /* ── 창밖 풍경·노선 트래커 ── */
+    const NATION_VIEWS = {
+      kr: { img: "assets/kr-han-river.jpg", caption: "한강 · 남산" },
+      jp: { img: "assets/jp-fuji.jpg", caption: "도쿄 · 후지산" },
+      us: { img: "assets/us-manhattan.jpg", caption: "맨해튼 · 골든게이트" },
+      uk: { img: "assets/uk-london.jpg", caption: "템스강 · 빅벤" },
+      de: { img: "assets/de-berlin.jpg", caption: "베를린 · 브란덴부르크문" }
+    };
+    const RT_STOPS = 8;
+
+    function updateViewWindow() {
+      const img = document.getElementById("viewImg");
+      const cap = document.getElementById("viewCaption");
+      if (!img) return;
+      const active = META_PACKS[city] ? (current && current._city ? current._city : "seoul") : city;
+      const nat = active === "world" ? "kr" : nationOfCity(active);
+      const v = NATION_VIEWS[nat] || NATION_VIEWS.kr;
+      const cur = img.getAttribute("src") || "";
+      if (cur.indexOf(v.img) === -1) {
+        img.style.opacity = "0.35";
+        img.src = v.img;
+        const show = () => { img.style.opacity = "1"; };
+        if (img.complete) setTimeout(show, 40);
+        else img.addEventListener("load", show, { once: true });
+      }
+      if (cap) cap.textContent = v.caption;
+    }
+
+    function renderTrackerStops() {
+      const box = document.getElementById("rtStops");
+      if (!box || box.children.length) return;
+      for (let i = 0; i < RT_STOPS; i++) {
+        const d = document.createElement("span");
+        d.className = "rt-stop";
+        box.appendChild(d);
+      }
+    }
+
+    function updateTracker() {
+      renderTrackerStops();
+      const pos = Math.max(0, Math.min(RT_STOPS - 1, (qNumber - 1) % RT_STOPS));
+      const pct = pos / (RT_STOPS - 1);
+      const fill = document.getElementById("rtFill");
+      const train = document.getElementById("rtTrain");
+      const stops = document.getElementById("rtStops");
+      if (fill) fill.style.width = (pct * 100) + "%";
+      if (train) train.style.left = `calc(10px + (100% - 20px) * ${pct})`;
+      if (stops) {
+        const kids = stops.children;
+        for (let i = 0; i < kids.length; i++) {
+          kids[i].classList.toggle("passed", i < pos);
+          kids[i].classList.toggle("current", i === pos);
+        }
       }
     }
 
@@ -1920,10 +2835,9 @@
     }
 
     function getStations() {
-      if (META_CITIES.includes(city)) {
-        const packs = city === "korea" ? KOREA_PACKS : WORLD_PACKS;
+      if (META_PACKS[city]) {
         const all = [];
-        packs.forEach((c) => {
+        META_PACKS[city].forEach((c) => {
           const p = PACKS[c];
           const list = mode === "master" && p.masterStations ? p.masterStations : p.coreStations;
           list.forEach((st) => all.push({ ...st, _city: c }));
@@ -2109,6 +3023,8 @@
       document.getElementById("selectedPreview").innerHTML = "";
       document.getElementById("feedbackBox").className = "feedback";
       document.getElementById("voiceStatus").textContent = "";
+      updateViewWindow();
+      updateTracker();
 
       document.querySelectorAll(".line-btn").forEach((b) => {
         b.classList.remove("selected", "correct-reveal");
@@ -2342,6 +3258,8 @@
       if (!META_CITIES.includes(city)) renderGrid();
       applyPackTheme();
       renderPackNote();
+      updateViewWindow();
+      updateTracker();
       if (mode === "time") startTimer();
     }
 
@@ -2552,18 +3470,56 @@
       if (ttsEnabled && current) speakQuestion();
     });
 
-    document.querySelectorAll(".city-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".city-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        city = btn.dataset.city;
-        try { localStorage.setItem("subway_pack", city); } catch (_) {}
-        voiceLang = CITY_DEFAULT_LANG[city] || "ko-KR";
-        updateVoiceLangLabel();
-        applyPackTheme();
-        startGame(mode);
+    function renderNationRow() {
+      const row = document.getElementById("nationRow");
+      if (!row) return;
+      row.innerHTML = "";
+      NATIONS.forEach((n) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "city-btn" + (n.id === nation ? " active" : "");
+        b.dataset.nation = n.id;
+        b.textContent = n.flag + " " + n.label;
+        b.addEventListener("click", () => {
+          if (nation === n.id) return;
+          nation = n.id;
+          renderNationRow();
+          setCity(n.meta);
+        });
+        row.appendChild(b);
       });
-    });
+    }
+
+    function renderPackRow() {
+      const row = document.getElementById("packRow");
+      if (!row) return;
+      row.innerHTML = "";
+      const n = NATIONS.find((x) => x.id === nation) || NATIONS[0];
+      n.packs.forEach((pair) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "city-btn" + (pair[0] === city ? " active" : "");
+        b.dataset.city = pair[0];
+        b.textContent = pair[1];
+        b.addEventListener("click", () => {
+          if (city === pair[0]) return;
+          setCity(pair[0]);
+        });
+        row.appendChild(b);
+      });
+    }
+
+    function setCity(key) {
+      city = key;
+      try { localStorage.setItem("subway_pack", city); } catch (_) {}
+      nation = nationOfCity(city);
+      voiceLang = CITY_DEFAULT_LANG[city] || "ko-KR";
+      updateVoiceLangLabel();
+      renderNationRow();
+      renderPackRow();
+      applyPackTheme();
+      startGame(mode);
+    }
 
     document.querySelectorAll(".mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -2621,11 +3577,10 @@
     }
     updateVoiceLangLabel();
     updateVoiceGenderLabel();
-    document.querySelectorAll(".city-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.city === city);
-    });
     voiceLang = CITY_DEFAULT_LANG[city] || "ko-KR";
     updateVoiceLangLabel();
+    renderNationRow();
+    renderPackRow();
     applyPackTheme();
 
     startGame("core");

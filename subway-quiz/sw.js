@@ -1,5 +1,5 @@
-const CACHE = "subway-quiz-v13";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./banner.png"];
+const CACHE = "subway-quiz-v14";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./assets/kr-han-river.jpg", "./assets/jp-fuji.jpg", "./assets/us-manhattan.jpg", "./assets/uk-london.jpg", "./assets/de-berlin.jpg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
