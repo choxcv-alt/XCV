@@ -2662,7 +2662,7 @@ function interrogate(pid) {
   const t = byId(pid);
   const mePid = viewerPid();
   const me = mePid ? byId(mePid) : null;
-  if (!t || !t.alive || !me) return;
+  if (!t || !t.alive || !me || !me.alive) return;
   if (t.id === me.id) { toast('자기 자신은 추궁할 수 없습니다'); return; }
   if (SQ.q.length > 16) { toast('대화가 너무 몰렸습니다 — 잠시 기다려 주세요'); return; }
   iqState();
@@ -4393,6 +4393,9 @@ function tensionHTML() {
 /* ---- 능동적 현장 조사 ---- */
 function invPanel() {
   if (!G || (G.phase !== 'day' && G.phase !== 'opening')) return '';
+  const mePid = viewerPid();
+  const me = mePid ? byId(mePid) : null;
+  if (!me || !me.alive) return '';
   const sc = SC();
   const st = invState();
   const zones = sc.zones || [];
@@ -4420,7 +4423,7 @@ function iqPanel() {
   const mePid = viewerPid();
   const me = mePid ? byId(mePid) : null;
   const others = alivePlayers().filter(p => !me || p.id !== me.id);
-  if (!me || !others.length) return '';
+  if (!me || !me.alive || !others.length) return '';
   const st = iqState();
   const asked = {};
   st.log.forEach(r => { asked[r.pid] = (asked[r.pid] || 0) + 1; });
