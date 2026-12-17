@@ -790,14 +790,22 @@
     }
     function toJapaneseName(text) {
       const s = String(text || "").trim();
-      if (JP_KO[s] || /[\u3040-\u30ff\u3400-\u9fff]/.test(s)) return s;
+      if (JP_KO[s] || /[\u3040-\u30ff\u3400-\u9fff]/.test(s) && !hasHangul(s)) return s;
+      const par = s.match(/^(.+?)\s*\((.+)\)$/);
+      if (par && /[\u3040-\u30ff\u3400-\u9fff]/.test(par[2])) return par[2].trim();
       if (!hasHangul(s)) return s;
       return hangulToKana(s);
+    }
+    function toGermanName(text) {
+      const s = String(text || "").trim();
+      if (!hasHangul(s)) return s;
+      return capWords(hangulToRoman(s));
     }
     function localizeName(text, base) {
       if (base === "ko") return koReading(text);
       if (base === "ja") return toJapaneseName(text);
       if (base === "en") return toEnglishName(text);
+      if (base === "de") return toGermanName(text);
       return String(text || "");
     }
     function displayText(text) { return pronMode ? koReading(text) : String(text || ""); }
