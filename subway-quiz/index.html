@@ -281,6 +281,526 @@
       white-space: nowrap;
     }
 
+    /* ══════════ 전국 노선 지도 · 5개국 실제 표지판 허브 ══════════ */
+    .map-hub {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 9px;
+      border-radius: 18px;
+      border: 1px solid #16405d;
+      background:
+        radial-gradient(130% 78% at 12% -18%, color-mix(in srgb, var(--map-accent, #37b0ff) 34%, transparent), transparent 62%),
+        linear-gradient(180deg, #0c2436 0%, #081a28 52%, #06131f 100%);
+      box-shadow: 0 16px 34px rgba(6, 26, 44, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      color: #e9f6ff;
+      transition: box-shadow 0.2s ease;
+    }
+
+    .map-hub::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(126, 200, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(126, 200, 255, 0.055) 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-mask-image: radial-gradient(130% 100% at 50% -10%, #000 40%, transparent 100%);
+      mask-image: radial-gradient(130% 100% at 50% -10%, #000 40%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .mh-head {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mh-title { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+    .mh-ico { font-size: 12px; line-height: 1; }
+    .mh-txt {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #f0f9ff;
+      white-space: nowrap;
+    }
+    .mh-global {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: color-mix(in srgb, var(--map-accent, #37b0ff) 82%, #ffffff);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mh-toggle {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(146, 205, 245, 0.34);
+      background: rgba(255, 255, 255, 0.08);
+      color: #d3ebfd;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .mh-toggle:active { background: rgba(255, 255, 255, 0.2); }
+    .mh-toggle .mt-arrow { font-size: 8px; line-height: 1; transition: transform 0.2s ease; }
+    .map-hub.collapsed .mh-toggle .mt-arrow { transform: rotate(180deg); }
+    .map-hub.collapsed .mh-body { display: none; }
+
+    .mh-body { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 7px; }
+
+    .nation-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+    .nation-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      min-width: 0;
+      padding: 5px 2px 4px;
+      border-radius: 9px;
+      border: 1px solid rgba(150, 205, 245, 0.16);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+      color: #a6c5db;
+      font-family: inherit;
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nation-btn .nb-flag { font-size: 13px; line-height: 1; }
+    .nation-btn .nb-lab {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      letter-spacing: -0.03em;
+    }
+    .nation-btn.active {
+      color: #fff;
+      border-color: var(--nb-color, #37b0ff);
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--nb-color, #37b0ff) 60%, #0e2a3f),
+        color-mix(in srgb, var(--nb-color, #37b0ff) 18%, #0a1c2b)
+      );
+      box-shadow: inset 0 -2px 0 var(--nb-color, #37b0ff), 0 4px 14px -6px var(--nb-color, #37b0ff);
+    }
+
+    .map-stage {
+      position: relative;
+      height: 266px;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid rgba(120, 190, 235, 0.16);
+      background: radial-gradient(140% 110% at 50% 0%, #103049 0%, #0a2033 48%, #061523 100%);
+      box-shadow: inset 0 2px 30px rgba(2, 12, 22, 0.85);
+    }
+    .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .map-svg path,
+    .map-svg line,
+    .map-svg ellipse { vector-effect: non-scaling-stroke; }
+    .map-badges { position: absolute; inset: 0; pointer-events: none; }
+
+    .map-ghost {
+      position: absolute;
+      right: 11px;
+      top: 9px;
+      z-index: 1;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      line-height: 1;
+      color: color-mix(in srgb, var(--map-accent, #37b0ff) 55%, #ffffff);
+      opacity: 0.13;
+      pointer-events: none;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 600px) { .map-stage { height: 392px; } }
+    @media (max-width: 360px) { .map-stage { height: 240px; } }
+
+    @keyframes mapTies { to { stroke-dashoffset: -34; } }
+    .map-ties { animation: mapTies 2.4s linear infinite; }
+    @keyframes mapPing {
+      0% { transform: scale(0.55); opacity: 0.85; }
+      70% { transform: scale(2.5); opacity: 0; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+    .map-ping {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: mapPing 2.2s ease-out infinite;
+    }
+
+    /* ── 표지판 배지 (버튼) ── */
+    .map-badge {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      white-space: nowrap;
+      font-family: inherit;
+      cursor: pointer;
+      transition: left 0.36s cubic-bezier(0.22, 0.9, 0.24, 1), top 0.36s cubic-bezier(0.22, 0.9, 0.24, 1),
+        box-shadow 0.2s ease, transform 0.18s ease, filter 0.18s ease;
+    }
+
+    /* 🇰🇷 한국 : 역명판 (상단 노선 컬러 바 + 둥근 역명 + 로마자 부기) */
+    .map-badge.badge-kr {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.3);
+      background: #f5fbff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+    .badge-kr .b-bar { height: 4px; background: var(--c, #0052a4); }
+    .badge-kr .b-body { display: flex; flex-direction: column; align-items: center; padding: 1px 5px 2px; line-height: 1.06; }
+    .badge-kr .b-name { font-size: 10px; font-weight: 900; color: #10314a; letter-spacing: -0.04em; }
+    .badge-kr .b-sub {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 6.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #7c93a6;
+    }
+
+    /* 🇯🇵 일본 : 역번호 사각 배지 + 하단 컬러 라인 */
+    .map-badge.badge-jp {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      overflow: hidden;
+      padding: 0 4px 0 0;
+      border-radius: 4px;
+      border: 1px solid rgba(0, 0, 0, 0.3);
+      background: #fbfdff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+    .badge-jp .b-no {
+      display: grid;
+      place-items: center;
+      align-self: stretch;
+      width: 16px;
+      padding: 2px 0 3px;
+      background: var(--c, #9acd32);
+      color: #fff;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .badge-jp .b-body { display: flex; flex-direction: column; padding: 1px 0 2px; line-height: 1.06; }
+    .badge-jp .b-name { font-size: 10px; font-weight: 900; color: #101b2a; letter-spacing: -0.04em; }
+    .badge-jp .b-sub {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 6px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #8b9bab;
+    }
+    .badge-jp::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: var(--c, #9acd32);
+    }
+
+    /* 🇩🇪 독일 : U-Bahn 블루 사인 */
+    .map-badge.badge-de {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 5px 2px 2px;
+      border-radius: 3px;
+      border: 1px solid #2f79c9;
+      background: linear-gradient(180deg, #0f57a8, #093e7c);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+    .badge-de .b-u {
+      display: grid;
+      place-items: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 2px;
+      background: #fff;
+      color: #0b4a94;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .badge-de .b-name { font-size: 9.5px; font-weight: 800; color: #fff; letter-spacing: -0.03em; }
+
+    /* 🇺🇸 미국 : 검정 사인보드 + 원형 컬러 불릿 */
+    .map-badge.badge-us {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px 5px;
+      border-radius: 2px;
+      border: 1px solid #343b42;
+      background: linear-gradient(180deg, #1a1e23, #0c0f12);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+    }
+    .badge-us .b-bullets { display: flex; gap: 2px; }
+    .badge-us .b-bullets i {
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .badge-us .b-name {
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.01em;
+    }
+
+    /* 🇬🇧 영국 : 라운델 + 명판 */
+    .map-badge.badge-uk {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 5px 2px 2px;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.32);
+      background: #fbfcfe;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+    .badge-uk .b-roundel {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 3px solid #dc241f;
+      background: #fff;
+    }
+    .badge-uk .b-roundel::after {
+      content: "";
+      position: absolute;
+      width: 17px;
+      height: 3px;
+      border-radius: 1px;
+      background: #0019a8;
+    }
+    .badge-uk .b-name { font-size: 9.5px; font-weight: 800; color: #0b1a5c; letter-spacing: -0.03em; }
+
+    /* 🌍 전세계 : 국가 허브 허브 배지 */
+    .map-badge.badge-hub {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 3px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--c, #a855f7);
+      background: linear-gradient(180deg, rgba(22, 52, 78, 0.96), rgba(8, 24, 38, 0.96));
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+    }
+    .badge-hub .b-flag { font-size: 11px; line-height: 1; }
+    .badge-hub .b-name { font-size: 9px; font-weight: 900; color: #f2fbff; letter-spacing: -0.03em; }
+    .badge-hub .b-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 6px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: color-mix(in srgb, var(--c, #a855f7) 78%, #ffffff);
+    }
+
+    .map-badge.active {
+      z-index: 6;
+      transform: translate(-50%, -50%) scale(1.07);
+      box-shadow: 0 0 0 2px var(--c, #37b0ff), 0 0 16px -1px color-mix(in srgb, var(--c, #37b0ff) 72%, transparent),
+        0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+
+    .map-all {
+      position: absolute;
+      left: 7px;
+      top: 7px;
+      z-index: 7;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(150, 205, 245, 0.32);
+      background: rgba(7, 24, 38, 0.85);
+      color: #cfe8fb;
+      font-family: inherit;
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .map-all .ma-cnt { font-family: "JetBrains Mono", monospace; font-size: 8px; font-weight: 700; color: #8fbedd; }
+    .map-all.active {
+      color: #fff;
+      border-color: var(--map-accent, #37b0ff);
+      background: color-mix(in srgb, var(--map-accent, #37b0ff) 32%, rgba(7, 24, 38, 0.9));
+      box-shadow: 0 0 14px -3px var(--map-accent, #37b0ff);
+    }
+    .map-all.active .ma-cnt { color: #eaf6ff; }
+
+    .map-hud {
+      position: absolute;
+      right: 7px;
+      bottom: 6px;
+      z-index: 7;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 200, 240, 0.2);
+      background: rgba(6, 20, 32, 0.82);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: #a9cde6;
+    }
+    .map-hud b { font-weight: 800; color: var(--map-accent, #37b0ff); }
+
+    /* ── 선택 팩 표지판 플레이트 ── */
+    .pack-plate { position: relative; z-index: 2; }
+    .pp-board {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 9px 8px 9px;
+      border-radius: 11px;
+      overflow: hidden;
+      border: 1px solid #cfe1f1;
+      background: #f7fbff;
+    }
+    .pp-bar { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--pp-bar, #0052a4); }
+    .pp-mark {
+      position: relative;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 27px;
+      height: 27px;
+      border-radius: 6px;
+      background: var(--pp-color, #0052a4);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .pp-main { display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto; min-width: 0; }
+    .pp-name {
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #123049;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pp-desc {
+      font-size: 9px;
+      font-weight: 600;
+      color: #6c8398;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pp-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex: 0 0 auto; }
+    .pp-count {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: #0f4a72;
+      white-space: nowrap;
+    }
+    .pp-swatch { display: block; width: 30px; height: 5px; border-radius: 999px; background: var(--pp-bar, #0052a4); }
+
+    .pack-plate[data-style="kr"] .pp-mark { border-radius: 50%; }
+    .pack-plate[data-style="jp"] .pp-bar { top: auto; bottom: 0; height: 3px; }
+    .pack-plate[data-style="jp"] .pp-mark { border-radius: 3px; }
+    .pack-plate[data-style="de"] .pp-board { border-color: #2f79c9; background: linear-gradient(180deg, #0f57a8, #093e7c); }
+    .pack-plate[data-style="de"] .pp-bar { height: 3px; background: #f5c000; }
+    .pack-plate[data-style="de"] .pp-mark {
+      border-radius: 2px;
+      background: #fff;
+      color: #0b4a94;
+      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+      font-size: 16px;
+    }
+    .pack-plate[data-style="de"] .pp-name { color: #ffffff; }
+    .pack-plate[data-style="de"] .pp-desc { color: rgba(226, 240, 255, 0.76); }
+    .pack-plate[data-style="de"] .pp-count { color: #cbe6ff; }
+    .pack-plate[data-style="us"] .pp-board { border-color: #2c3239; background: linear-gradient(180deg, #1a1e23, #0b0e11); }
+    .pack-plate[data-style="us"] .pp-bar { height: 2px; }
+    .pack-plate[data-style="us"] .pp-mark {
+      display: flex;
+      gap: 2px;
+      border-radius: 50%;
+      background: #0c0f12;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .pack-plate[data-style="us"] .pp-mark i { display: block; width: 8px; height: 8px; border-radius: 50%; }
+    .pack-plate[data-style="us"] .pp-name { color: #ffffff; letter-spacing: 0.01em; }
+    .pack-plate[data-style="us"] .pp-desc { color: rgba(201, 217, 229, 0.68); }
+    .pack-plate[data-style="us"] .pp-count { color: #ffd166; }
+    .pack-plate[data-style="uk"] .pp-mark { border-radius: 50%; border: 3px solid #dc241f; background: #fff; }
+    .pack-plate[data-style="uk"] .pp-mark::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 4px;
+      border-radius: 1px;
+      background: #0019a8;
+    }
+    .pack-plate[data-style="uk"] .pp-name { color: #0b1a5c; }
+    .pack-plate[data-style="world"] .pp-board { border-color: #4b2e86; background: linear-gradient(180deg, #2a1358, #120a28); }
+    .pack-plate[data-style="world"] .pp-bar { background: linear-gradient(90deg, #0052a4, #9acd32, #e32017, #0039a6, #f06a00); }
+    .pack-plate[data-style="world"] .pp-name { color: #ffffff; }
+    .pack-plate[data-style="world"] .pp-desc { color: rgba(214, 200, 255, 0.74); }
+    .pack-plate[data-style="world"] .pp-count { color: #d9c2ff; }
+
+    @media (max-width: 400px) {
+      .mh-txt { font-size: 11px; }
+      .mh-global { font-size: 8px; }
+      .pp-name { font-size: 12px; }
+      .pp-desc { font-size: 8.5px; }
+      .pp-count { font-size: 8px; }
+    }
+
     .mode-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -659,21 +1179,26 @@
     .pid-ticker {
       position: relative;
       overflow: hidden;
-      height: 16px;
+      display: flex;
+      align-items: center;
+      height: 26px;
+      min-height: 26px;
       border-radius: 6px;
       background: rgba(0, 0, 0, 0.5);
       border: 1px solid rgba(120, 170, 220, 0.12);
     }
 
     .pid-ticker span {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
       white-space: nowrap;
-      padding-left: 100%;
       will-change: transform;
       font-family: "JetBrains Mono", "Pretendard", monospace;
-      font-size: 9.5px;
+      font-size: 10px;
       font-weight: 800;
-      line-height: 14px;
+      line-height: 22px;
+      height: 22px;
+      padding-top: 2px;
       color: var(--pid-led);
       text-shadow: 0 0 7px rgba(255, 176, 32, 0.85);
       animation: pidTickerMove 17s linear infinite;
@@ -681,7 +1206,7 @@
 
     @keyframes pidTickerMove {
       from { transform: translateX(0); }
-      to { transform: translateX(-100%); }
+      to { transform: translateX(-50%); }
     }
 
     /* 콤보 피버 → PID 전광판 네온 발광 */
@@ -1530,15 +2055,40 @@
       </div>
     </header>
 
-    <div class="city-strip" role="tablist" id="cityStrip" data-city="korea">
-      <div class="city-row nation-row" id="nationRow"></div>
-      <div class="city-row pack-row" id="packRow"></div>
-    </div>
-
-    <div class="pack-note">
-      <span class="pn-desc" id="packDesc">전국 4개 권역 통합</span>
-      <span class="pn-count" id="packCount"></span>
-    </div>
+    <section class="map-hub" id="mapHub" data-nation="kr" data-city="korea">
+      <div class="mh-head">
+        <div class="mh-title">
+          <span class="mh-ico">🗺️</span>
+          <span class="mh-txt">전국 노선 지도</span>
+          <span class="mh-global" id="mhGlobal">38도시 · 719역 · 212노선</span>
+        </div>
+        <button class="mh-toggle" id="mapToggle" type="button" aria-expanded="true"><span id="mapToggleTxt">접기</span><span class="mt-arrow">▴</span></button>
+      </div>
+      <div class="mh-body" id="mapHubBody">
+        <div class="nation-row" role="tablist" id="nationRow"></div>
+        <div class="map-stage" id="mapStage">
+          <svg class="map-svg" id="mapSvg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="map-badges" id="mapBadges"></div>
+          <button class="map-all" id="mapAllBtn" type="button">🇰🇷 한국 전국 <span class="ma-cnt">0역</span></button>
+          <div class="map-ghost" id="mapGhost">KOREA</div>
+          <div class="map-hud" id="mapHud"></div>
+        </div>
+      </div>
+      <div class="pack-plate" id="packPlate" data-style="kr">
+        <div class="pp-board" id="ppBoard">
+          <span class="pp-bar" id="ppBar"></span>
+          <span class="pp-mark" id="ppMark">역</span>
+          <div class="pp-main">
+            <span class="pp-name" id="ppName">한국 전국</span>
+            <span class="pp-desc" id="packDesc">전국 4개 도시 통합</span>
+          </div>
+          <div class="pp-meta">
+            <span class="pp-swatch" id="ppSwatch"></span>
+            <span class="pp-count" id="packCount"></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <div class="mode-tabs" role="tablist" id="modeTabs">
       <button class="mode-btn active" data-mode="core" id="modeCore">⚡ 기본 노선</button>
@@ -3184,6 +3734,10 @@
       tokyo: { accent: "#9ACD32", bar: "linear-gradient(90deg,#9ACD32 0%,#FF9500 20%,#F62E36 40%,#00BB85 60%,#8F76D6 80%,#B6007A 100%)" },
       london: { accent: "#E32017", bar: "linear-gradient(90deg,#E32017 0%,#003688 22%,#A0A5A9 42%,#0098D4 60%,#FFD300 80%,#00782A 100%)" },
       nyc: { accent: "#0039A6", bar: "linear-gradient(90deg,#0039A6 0%,#EE352E 20%,#00933C 40%,#FCCC0A 60%,#FF6319 78%,#B933AD 100%)" },
+      japan: { accent: "#F62E36", bar: "linear-gradient(90deg,#9ACD32 0%,#FF9500 18%,#F62E36 36%,#00BB85 54%,#8F76D6 72%,#B6007A 90%)" },
+      usa: { accent: "#0039A6", bar: "linear-gradient(90deg,#0039A6 0%,#EE352E 18%,#00933C 36%,#FCCC0A 54%,#FF6319 72%,#B933AD 90%)" },
+      uk: { accent: "#E32017", bar: "linear-gradient(90deg,#E32017 0%,#003688 22%,#A0A5A9 42%,#0098D4 60%,#FFD300 80%,#00782A 100%)" },
+      germany: { accent: "#0D55A6", bar: "linear-gradient(90deg,#0D55A6 0%,#F5C000 22%,#00A88F 44%,#E2001A 66%,#7A6FBF 84%,#3F8F3F 100%)" },
       world: { accent: "#7C3AED", bar: "linear-gradient(90deg,#0052A4 0%,#9ACD32 18%,#E32017 36%,#0039A6 54%,#F06A00 72%,#00AA80 90%)" }
     };
 
@@ -3656,7 +4210,7 @@
       const t = packThemeFor(key);
       document.documentElement.style.setProperty("--pack-color", t.accent);
       document.documentElement.style.setProperty("--sign-bar", t.bar);
-      const strip = document.getElementById("cityStrip");
+      const strip = document.getElementById("mapHub") || document.getElementById("cityStrip");
       if (strip) strip.dataset.city = city;
     }
 
@@ -3668,16 +4222,38 @@
       const pool = getPool();
       const stations = getStations().length;
       const mt = mode === "master" ? " · 환승 마스터" : "";
-      if (META_PACKS[city]) {
-        const packs = META_PACKS[city];
-        const nation = NATIONS.find((n) => n.meta === city);
+      const metaPacks = META_PACKS[city];
+      const nId = nationOfCity(city);
+      const theme = packThemeFor(city);
+      const plate = document.getElementById("packPlate");
+      const nameEl = document.getElementById("ppName");
+      const markEl = document.getElementById("ppMark");
+      if (plate) {
+        plate.dataset.style = nId === "world" ? "world" : (NATION_META[nId] || NATION_META.kr).style;
+        plate.style.setProperty("--pp-color", theme.accent);
+        plate.style.setProperty("--pp-bar", theme.bar);
+      }
+      if (metaPacks) {
+        const n = NATIONS.find((x) => x.meta === city);
         desc.textContent = city === "world"
-          ? `전세계 ${packs.length}개 도시 통합` + mt
-          : `${nation ? nation.label : ""} ${packs.length}개 도시 통합` + mt;
-        count.textContent = `${stations}개 역 · ${packs.length}도시`;
+          ? `전세계 ${metaPacks.length}개 도시 통합` + mt
+          : `${n ? n.label : ""} ${metaPacks.length}개 도시 통합` + mt;
+        count.textContent = `${stations}개 역 · ${metaPacks.length}도시`;
+        if (nameEl) nameEl.textContent = city === "world" ? "전세계 통합" : `${n ? n.label : ""} 전국`;
       } else {
         desc.textContent = (p.blurb || p.label) + mt;
-        count.textContent = `노선 ${pool.length} · 역 ${stations}`;
+        count.textContent = `노선 ${Object.keys(p.lines).length} · 역 ${p.coreStations.length}`;
+        if (nameEl) nameEl.textContent = packLabelOf(city);
+      }
+      if (markEl) {
+        const c1 = p.corePool[0] && p.lines[p.corePool[0]] ? p.lines[p.corePool[0]].color : theme.accent;
+        const c2 = p.corePool[1] && p.lines[p.corePool[1]] ? p.lines[p.corePool[1]].color : c1;
+        if (nId === "world") markEl.textContent = "🌍";
+        else if (nId === "kr") markEl.textContent = "역";
+        else if (nId === "jp") markEl.textContent = "駅";
+        else if (nId === "de") markEl.textContent = "U";
+        else if (nId === "us") markEl.innerHTML = `<i style="background:${c1}"></i><i style="background:${c2}"></i>`;
+        else markEl.textContent = "";
       }
     }
 
@@ -4029,10 +4605,15 @@
     function updatePidTicker(text) {
       const el = document.getElementById("pidTicker");
       if (!el) return;
-      el.textContent = text;
+      const line = String(text || "");
+      const unit = line + "   ◆   ";
+      // 같은 문구를 두 번 이어 붙여 끊김·빈칸 없이 계속 순환시킨다
+      el.textContent = unit + unit;
+      const secs = Math.max(9, Math.min(26, 6 + line.length * 0.2));
       el.style.animation = "none";
       void el.offsetWidth;
       el.style.animation = "";
+      el.style.animationDuration = secs.toFixed(1) + "s";
     }
 
     function applyPidHeader() {
@@ -4094,6 +4675,7 @@
 
     function toggleLine(id, btn) {
       if (locked) return;
+      maybeFoldMap();
       if (selected.has(id)) {
         selected.delete(id);
         btn.classList.remove("selected");
@@ -4193,7 +4775,7 @@
         const el = document.getElementById("thirdVal");
         el.className = "hud-val hearts";
         el.style.color = "";
-        el.textContent = "❤️".repeat(hearts) + "🤍".repeat(Math.max(0, 3 - hearts));
+        el.textContent = "❤️".repeat(Math.max(0, hearts)) + "🤍".repeat(Math.max(0, 3 - hearts));
       }
       document.getElementById("bestPill").textContent = `BEST ${getBest()}`;
       renderFever();
@@ -4520,6 +5102,7 @@
     // 음성 입력 (Web Speech API)
     function startVoiceAnswer() {
       if (locked) return;
+      maybeFoldMap();
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const status = document.getElementById("voiceStatus");
       const micBtn = document.getElementById("micBtn");
@@ -4636,6 +5219,7 @@
 
     function submitTypedAnswer() {
       if (locked) return;
+      maybeFoldMap();
       const input = document.getElementById("textInput");
       const raw = (input.value || "").trim();
       if (!raw) return;
@@ -4711,6 +5295,595 @@
       if (ttsEnabled && current) speakQuestion();
     });
 
+    /* ══════════ 5개국 전국 노선 지도 · 실제 표지판 ══════════ */
+    const CITY_GEO = {
+      seoul: [126.98, 37.57, "SEOUL"],
+      busan: [129.08, 35.18, "BUSAN"],
+      daegu: [128.6, 35.87, "DAEGU"],
+      daejeon: [127.38, 36.35, "DAEJEON"],
+      tokyo: [139.69, 35.69, "TOKYO"],
+      osaka: [135.5, 34.69, "OSAKA"],
+      kyoto: [135.77, 35.01, "KYOTO"],
+      nagoya: [136.91, 35.18, "NAGOYA"],
+      fukuoka: [130.4, 33.59, "FUKUOKA"],
+      sapporo: [141.35, 43.06, "SAPPORO"],
+      yokohama: [139.64, 35.44, "YOKOHAMA"],
+      kobe: [135.2, 34.69, "KOBE"],
+      sendai: [140.88, 38.27, "SENDAI"],
+      nyc: [-74.01, 40.71, "NEW YORK"],
+      chicago: [-87.63, 41.88, "CHICAGO"],
+      washingtondc: [-77.04, 38.91, "WASHINGTON"],
+      boston: [-71.06, 42.36, "BOSTON"],
+      sf: [-122.42, 37.77, "SAN FRANCISCO"],
+      la: [-118.24, 34.05, "LOS ANGELES"],
+      philadelphia: [-75.17, 39.95, "PHILADELPHIA"],
+      atlanta: [-84.39, 33.75, "ATLANTA"],
+      miami: [-80.19, 25.76, "MIAMI"],
+      london: [-0.13, 51.51, "LONDON"],
+      manchester: [-2.24, 53.48, "MANCHESTER"],
+      glasgow: [-4.25, 55.86, "GLASGOW"],
+      newcastle: [-1.61, 54.98, "NEWCASTLE"],
+      birminghammersey: [-1.9, 52.48, "BIRMINGHAM"],
+      sheffield: [-1.47, 53.38, "SHEFFIELD"],
+      edinburgh: [-3.19, 55.95, "EDINBURGH"],
+      berlin: [13.4, 52.52, "BERLIN"],
+      munich: [11.58, 48.14, "MÜNCHEN"],
+      frankfurt: [8.68, 50.11, "FRANKFURT"],
+      hamburg: [9.99, 53.55, "HAMBURG"],
+      cologne: [6.96, 50.94, "KÖLN"],
+      nuremberg: [11.08, 49.45, "NÜRNBERG"],
+      stuttgart: [9.18, 48.78, "STUTTGART"],
+      dusseldorf: [6.77, 51.23, "DÜSSELDORF"],
+      hannover: [9.73, 52.37, "HANNOVER"]
+    };
+    /* 지도 배지에서만 쓰는 짧은 표기 */
+    const BADGE_LABEL = { birminghammersey: "버밍엄", philadelphia: "필라", washingtondc: "워싱턴" };
+    const NATION_META = {
+      kr: { style: "kr", accent: "#22C55E", accent2: "#7DD3FC", latin: "KOREA" },
+      jp: { style: "jp", accent: "#FF3D7F", accent2: "#FFD166", latin: "JAPAN" },
+      us: { style: "us", accent: "#3B82F6", accent2: "#FF8A5B", latin: "USA" },
+      uk: { style: "uk", accent: "#E32017", accent2: "#8FB8FF", latin: "UK" },
+      de: { style: "de", accent: "#F5C000", accent2: "#8FD3FF", latin: "GERMANY" },
+      world: { style: "hub", accent: "#A855F7", accent2: "#22C55E", latin: "WORLD" }
+    };
+    const MAP_GEO = {
+      kr: {
+        cities: ["seoul", "busan", "daegu", "daejeon"],
+        outlines: [
+          [126.35, 37.75, 126.6, 37.95, 127.0, 38.3, 127.4, 38.6, 127.8, 38.65, 128.1, 38.6, 128.35, 38.45, 128.6, 38.3,
+            128.9, 38.0, 129.1, 37.45, 129.35, 36.9, 129.4, 36.3, 129.45, 35.95, 129.35, 35.5, 129.15, 35.15, 128.9, 34.95,
+            128.5, 34.9, 128.1, 34.85, 127.8, 34.75, 127.5, 34.6, 127.2, 34.5, 126.9, 34.45, 126.6, 34.3, 126.35, 34.4,
+            126.3, 34.9, 126.5, 35.2, 126.4, 35.7, 126.55, 36.1, 126.5, 36.5, 126.6, 36.8, 126.45, 37.0, 126.4, 37.3,
+            126.2, 37.5],
+          [126.25, 33.35, 126.55, 33.5, 126.95, 33.5, 126.9, 33.3, 126.6, 33.2, 126.3, 33.2]
+        ]
+      },
+      jp: {
+        cities: ["tokyo", "osaka", "kyoto", "nagoya", "fukuoka", "sapporo", "yokohama", "kobe", "sendai"],
+        outlines: [
+          [130.95, 33.95, 131.6, 34.2, 132.5, 34.35, 133.3, 34.35, 134.2, 34.55, 135.0, 34.6, 135.45, 34.65, 135.9, 34.65,
+            136.5, 34.75, 136.9, 34.6, 137.3, 34.6, 138.0, 34.6, 138.5, 34.7, 139.0, 34.85, 139.6, 35.0, 139.9, 35.3,
+            140.3, 35.5, 140.7, 35.8, 140.9, 36.3, 140.95, 36.9, 141.0, 37.6, 141.05, 38.3, 141.5, 38.9, 141.9, 39.5,
+            141.95, 40.2, 141.6, 40.7, 141.2, 41.2, 140.9, 41.4, 140.4, 41.2, 140.0, 40.6, 139.8, 39.9, 139.6, 39.2,
+            139.2, 38.4, 138.8, 37.8, 138.3, 37.3, 137.6, 37.0, 137.0, 37.2, 136.7, 36.7, 136.3, 36.3, 135.8, 35.7,
+            135.2, 35.5, 134.5, 35.4, 133.8, 35.5, 133.2, 35.4, 132.5, 35.2, 131.9, 34.9, 131.4, 34.7, 130.95, 34.35],
+          [140.0, 42.3, 140.5, 41.8, 141.2, 41.6, 141.9, 42.2, 142.6, 42.3, 143.3, 42.2, 143.9, 42.6, 144.4, 42.9,
+            145.3, 43.3, 145.4, 44.0, 144.7, 44.4, 144.3, 45.0, 143.4, 45.4, 142.4, 45.5, 141.6, 45.3, 141.2, 44.6,
+            140.8, 43.9, 140.3, 43.4, 139.9, 42.9],
+          [129.6, 33.3, 130.2, 33.6, 130.9, 33.7, 131.6, 33.6, 131.9, 33.2, 131.7, 32.6, 131.4, 31.9, 131.0, 31.4,
+            130.7, 31.0, 130.2, 31.3, 130.2, 32.0, 129.9, 32.6, 129.6, 33.0],
+          [132.0, 33.5, 132.7, 33.8, 133.3, 34.25, 134.0, 34.3, 134.6, 34.15, 134.3, 33.8, 133.7, 33.5, 133.2, 33.3,
+            132.6, 32.9, 132.1, 33.1]
+        ]
+      },
+      de: {
+        cities: ["berlin", "munich", "frankfurt", "hamburg", "cologne", "nuremberg", "stuttgart", "dusseldorf", "hannover"],
+        outlines: [
+          [6.0, 51.85, 6.7, 53.4, 8.0, 53.7, 8.6, 54.9, 9.4, 54.85, 10.0, 54.5, 10.9, 54.5, 11.6, 54.4, 12.5, 54.5,
+            13.5, 54.2, 14.2, 53.6, 14.4, 52.9, 14.6, 52.0, 14.7, 51.2, 14.4, 50.9, 13.5, 50.7, 12.8, 50.9, 12.3, 50.0,
+            12.5, 49.3, 13.8, 48.8, 13.0, 47.6, 11.5, 47.5, 10.5, 47.4, 9.6, 47.6, 8.5, 47.6, 7.6, 47.7, 8.2, 49.1,
+            6.4, 49.6, 6.0, 50.2]
+        ]
+      },
+      us: {
+        cities: ["nyc", "chicago", "washingtondc", "boston", "sf", "la", "philadelphia", "atlanta", "miami"],
+        outlines: [
+          [-124.7, 48.4, -124.1, 46.3, -124.2, 42.0, -122.0, 37.0, -118.5, 34.0, -117.1, 32.5, -114.7, 32.7, -111.0, 31.3,
+            -108.2, 31.3, -106.5, 31.8, -103.0, 29.0, -97.5, 25.9, -97.1, 27.8, -93.5, 29.7, -89.0, 29.2, -84.0, 30.0,
+            -81.0, 25.0, -80.0, 26.8, -81.1, 32.1, -76.0, 35.0, -75.5, 37.9, -74.0, 40.5, -70.6, 41.5, -67.0, 44.8,
+            -69.0, 47.4, -71.5, 45.0, -76.5, 44.0, -79.0, 43.3, -82.5, 41.7, -83.1, 46.0, -88.0, 48.3, -95.0, 49.0,
+            -117.0, 49.0, -123.0, 49.0]
+        ]
+      },
+      uk: {
+        cities: ["london", "manchester", "glasgow", "newcastle", "birminghammersey", "sheffield", "edinburgh"],
+        outlines: [
+          [-5.72, 50.06, -5.20, 50.10, -4.75, 50.20, -4.20, 50.35, -3.60, 50.45, -3.10, 50.60, -2.60, 50.62,
+            -2.20, 50.62, -1.90, 50.60, -1.40, 50.75, -0.80, 50.80, -0.15, 50.82, 0.60, 50.85, 1.10, 51.05,
+            1.40, 51.15, 1.42, 51.38, 1.20, 51.55, 1.72, 51.75, 1.72, 52.10, 1.70, 52.50, 1.75, 52.65,
+            1.30, 52.80, 0.90, 52.95, 0.30, 53.50, -0.10, 53.60, -0.30, 53.75, -0.10, 54.10, -0.40, 54.30,
+            -0.60, 54.50, -0.90, 54.65, -1.20, 54.95, -1.40, 55.20, -1.60, 55.55, -1.85, 55.80, -2.10, 56.00,
+            -2.60, 56.03, -2.90, 56.20, -3.10, 56.30, -3.10, 56.60, -3.05, 56.90, -3.00, 57.15, -3.10, 57.45,
+            -3.35, 57.70, -3.80, 57.95, -4.05, 58.25, -4.20, 58.55, -4.85, 58.62, -5.10, 58.45, -5.20, 58.20,
+            -5.35, 57.95, -5.55, 57.60, -5.60, 57.30, -5.65, 57.00, -5.80, 56.70, -5.70, 56.30, -5.55, 56.05,
+            -5.45, 55.75, -5.00, 55.00, -4.70, 54.85, -3.60, 54.85, -3.55, 54.50, -3.30, 54.20, -3.00, 54.10,
+            -3.05, 53.60, -3.00, 53.45, -3.40, 53.30, -3.80, 53.30, -4.30, 53.30, -4.75, 53.30, -4.60, 52.95,
+            -4.45, 52.60, -4.15, 52.35, -4.60, 52.20, -5.05, 52.05, -5.30, 51.85, -4.70, 51.72, -4.20, 51.60,
+            -3.90, 51.55, -3.20, 51.48, -2.90, 51.40, -3.05, 51.25, -3.60, 51.15, -4.20, 51.15, -4.60, 50.90,
+            -5.00, 50.75, -5.40, 50.40, -5.60, 50.20],
+          [-6.10, 55.20, -5.50, 54.60, -5.70, 54.30, -6.30, 54.00, -7.30, 54.10, -7.80, 54.60, -8.00, 55.00,
+            -7.20, 55.20, -6.60, 55.30]
+        ]
+      },
+      world: {
+        hubs: [["kr", 127.5, 36.3], ["jp", 138.0, 37.2], ["de", 10.4, 51.2], ["us", -98.0, 39.0], ["uk", -2.0, 54.0]],
+        outlines: [
+          [-168, 65, -150, 70, -130, 70, -110, 68, -95, 70, -80, 70, -60, 58, -55, 48, -65, 45, -70, 42, -75, 35,
+            -81, 25, -90, 29, -97, 26, -105, 23, -115, 30, -124, 35, -124, 48, -135, 58, -150, 60, -165, 60],
+          [-80, 10, -70, 11, -60, 10, -50, 0, -35, -5, -38, -15, -48, -25, -58, -35, -62, -40, -65, -45, -70, -52,
+            -75, -50, -72, -40, -70, -30, -71, -18, -78, -5, -80, 0],
+          [-9.5, 37, -9, 43, -1.8, 43.4, -4.5, 48.5, -1.5, 49.5, 2, 51, 4.5, 53, 8, 54, 8, 57, 11, 58,
+            12, 55.5, 19, 54.5, 21, 56, 24, 60, 22, 65, 25, 70, 31, 70, 41, 68, 55, 69, 70, 73, 85, 76,
+            100, 77, 115, 74, 130, 71, 145, 70, 160, 70, 170, 66, 180, 65, 180, 58, 160, 58, 145, 55,
+            142, 47, 135, 43, 130, 35, 122, 31, 120, 25, 110, 20, 105, 10, 100, 5, 97, 16, 92, 22, 88, 22,
+            80, 15, 77, 8, 72, 20, 68, 24, 62, 25, 57, 25, 52, 29, 48, 30, 44, 38, 36, 36, 28, 40, 26, 40,
+            19, 40, 13, 38, 15, 44, 12, 45, 3, 43, -3, 43.5],
+          [-17, 15, -5, 5, 5, 4, 10, 0, 12, -5, 13, -17, 18, -30, 25, -34, 33, -26, 40, -16, 42, -2, 51, 12, 43, 12,
+            35, 20, 32, 31, 20, 32, 10, 37, 0, 35, -10, 30, -17, 21],
+          [114, -22, 122, -18, 130, -12, 137, -12, 142, -11, 146, -19, 153, -25, 150, -37, 140, -38, 130, -32,
+            115, -34, 113, -26]
+        ]
+      }
+    };
+
+    let mapCollapsed = false;
+    let mapManualOpen = false;
+    try { mapCollapsed = sessionStorage.getItem("subway_map_fold") === "1"; } catch (_) {}
+
+    function hexA(hex, a) {
+      const h = String(hex || "#37b0ff").replace("#", "");
+      const full = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+      const n = parseInt(full, 16);
+      if (!isFinite(n)) return `rgba(55,176,255,${a})`;
+      return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+    }
+
+    function packLabelOf(key) {
+      for (let i = 0; i < NATIONS.length; i += 1) {
+        const ps = NATIONS[i].packs;
+        for (let j = 0; j < ps.length; j += 1) if (ps[j][0] === key) return ps[j][1];
+      }
+      return (PACKS[key] && PACKS[key].label) || key;
+    }
+
+    function nationTotals(id) {
+      let stations = 0;
+      let lines = 0;
+      let cities = 0;
+      let list = [];
+      if (id === "world") {
+        list = Object.keys(PACKS);
+      } else {
+        const n = NATIONS.find((x) => x.id === id);
+        if (n) list = n.packs.filter((p) => p[0] !== n.meta).map((p) => p[0]);
+      }
+      list.forEach((k) => {
+        const p = PACKS[k];
+        if (!p) return;
+        stations += p.coreStations.length;
+        lines += Object.keys(p.lines).length;
+        cities += 1;
+      });
+      return { stations, lines, cities };
+    }
+
+    let GLOBAL_TOTALS = null;
+    function globalTotals() {
+      if (GLOBAL_TOTALS) return GLOBAL_TOTALS;
+      let stations = 0;
+      let lines = 0;
+      let cities = 0;
+      Object.keys(PACKS).forEach((k) => {
+        const p = PACKS[k];
+        if (!p) return;
+        stations += p.coreStations.length;
+        lines += Object.keys(p.lines).length;
+        cities += 1;
+      });
+      GLOBAL_TOTALS = { stations, lines, cities };
+      return GLOBAL_TOTALS;
+    }
+
+    function mapProjection(id, w, hgt) {
+      const geo = MAP_GEO[id] || MAP_GEO.kr;
+      const pad = 0.06;
+      let lonMin = 999;
+      let lonMax = -999;
+      let latMin = 999;
+      let latMax = -999;
+      const put = (lon, lat) => {
+        if (!isFinite(lon) || !isFinite(lat)) return;
+        lonMin = Math.min(lonMin, lon);
+        lonMax = Math.max(lonMax, lon);
+        latMin = Math.min(latMin, lat);
+        latMax = Math.max(latMax, lat);
+      };
+      geo.outlines.forEach((flat) => {
+        for (let i = 0; i + 1 < flat.length; i += 2) put(flat[i], flat[i + 1]);
+      });
+      (geo.cities || []).forEach((k) => {
+        const g = CITY_GEO[k];
+        if (g) put(g[0], g[1]);
+      });
+      (geo.hubs || []).forEach((hb) => put(hb[1], hb[2]));
+      if (!isFinite(lonMin) || lonMax <= lonMin || latMax <= latMin) {
+        lonMin = 0; lonMax = 1; latMin = 0; latMax = 1;
+      }
+      const latMid = ((latMin + latMax) / 2) * Math.PI / 180;
+      const kx = Math.max(0.2, Math.cos(latMid));
+      const sxAsp = w / hgt;
+      const spanX = Math.max(0.001, (lonMax - lonMin) * kx);
+      const spanY = Math.max(0.001, latMax - latMin);
+      const scale = Math.min(((1 - 2 * pad) * sxAsp) / spanX, (1 - 2 * pad) / spanY);
+      return {
+        toN(lon, lat) {
+          const X = (lon - lonMin) * kx;
+          const Y = latMax - lat;
+          return [0.5 + ((X - spanX / 2) * scale) / sxAsp, 0.5 + (Y - spanY / 2) * scale];
+        }
+      };
+    }
+
+    /* 표지판 배지끼리 겹치지 않게 밀어내고, 실제 좌표와 리더선으로 잇는다 */
+    function layoutBadges(items, w, hgt) {
+      const GAP = 3.5;
+      items.forEach((it) => {
+        it.w = it.el.offsetWidth || 62;
+        it.h = it.el.offsetHeight || 26;
+        it.ax = it.nx * w;
+        it.ay = it.ny * hgt;
+        it.tx = it.ax + (it.side ? it.side * (it.w / 2 + 11) : (it.ox || 0));
+        it.ty = it.ay + (it.oy || 0);
+        it.px = it.tx;
+        it.py = it.ty;
+      });
+      for (let iter = 0; iter < 180; iter += 1) {
+        for (let i = 0; i < items.length; i += 1) {
+          const a = items[i];
+          for (let j = i + 1; j < items.length; j += 1) {
+            const b = items[j];
+            const dx = b.px - a.px;
+            const dy = b.py - a.py;
+            const ox = (a.w + b.w) / 2 + GAP - Math.abs(dx);
+            const oy = (a.h + b.h) / 2 + GAP - Math.abs(dy);
+            if (ox <= 0 || oy <= 0) continue;
+            if (ox < oy) {
+              const dir = dx === 0 ? (i < j ? 1 : -1) : Math.sign(dx);
+              const push = (ox / 2 + 0.6) * dir;
+              a.px -= push;
+              b.px += push;
+            } else {
+              const dir = dy === 0 ? (i < j ? 1 : -1) : Math.sign(dy);
+              const push = (oy / 2 + 0.6) * dir;
+              a.py -= push;
+              b.py += push;
+            }
+          }
+        }
+        items.forEach((it) => {
+          it.px += (it.tx - it.px) * 0.04;
+          it.py += (it.ty - it.py) * 0.04;
+          it.px = Math.min(w - it.w / 2 - 3, Math.max(it.w / 2 + 3, it.px));
+          it.py = Math.min(hgt - it.h / 2 - 3, Math.max(it.h / 2 + 3, it.py));
+        });
+      }
+      items.forEach((it) => {
+        it.el.style.left = ((it.px / w) * 100).toFixed(2) + "%";
+        it.el.style.top = ((it.py / hgt) * 100).toFixed(2) + "%";
+      });
+    }
+
+    function renderMap() {
+      const hub = document.getElementById("mapHub");
+      const stage = document.getElementById("mapStage");
+      const svg = document.getElementById("mapSvg");
+      const layer = document.getElementById("mapBadges");
+      if (!hub || !stage || !svg || !layer) return;
+      const id = MAP_GEO[nation] ? nation : "kr";
+      const geo = MAP_GEO[id];
+      const meta = NATION_META[id] || NATION_META.kr;
+      hub.style.setProperty("--map-accent", meta.accent);
+      hub.dataset.nation = id;
+      const ghost = document.getElementById("mapGhost");
+      if (ghost) ghost.textContent = meta.latin || "";
+      if (mapCollapsed) return;
+
+      const rect = stage.getBoundingClientRect();
+      const w = Math.max(200, Math.round(rect.width) || 340);
+      const hgt = Math.max(150, Math.round(rect.height) || 246);
+      const proj = mapProjection(id, w, hgt);
+      svg.setAttribute("viewBox", `0 0 ${w} ${hgt}`);
+      const VP = (lon, lat) => {
+        const p = proj.toN(lon, lat);
+        return [p[0] * w, p[1] * hgt];
+      };
+      const accent = meta.accent;
+      const accent2 = meta.accent2 || accent;
+
+      const nodes = [];
+      if (geo.cities && geo.cities.length) {
+        geo.cities.forEach((k) => {
+          const g = CITY_GEO[k];
+          if (g) nodes.push({ key: k, kind: "city", p: proj.toN(g[0], g[1]) });
+        });
+      } else {
+        (geo.hubs || []).forEach((hb) => {
+          nodes.push({ key: hb[0], kind: "nation", p: proj.toN(hb[1], hb[2]) });
+        });
+      }
+
+      const segPath = (a, b, bow) => {
+        const ax = a.p[0] * w;
+        const ay = a.p[1] * hgt;
+        const bx = b.p[0] * w;
+        const by = b.p[1] * hgt;
+        const dx = bx - ax;
+        const dy = by - ay;
+        const len = Math.hypot(dx, dy) || 1;
+        const cx = (ax + bx) / 2 + (-dy / len) * bow;
+        const cy = (ay + by) / 2 + (dx / len) * bow;
+        return `M${ax.toFixed(1)} ${ay.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+      };
+      const chainBy = (axis) => {
+        const list = nodes.slice();
+        list.sort((a, b) => {
+          const ga = a.kind === "city" ? CITY_GEO[a.key] : null;
+          const gb = b.kind === "city" ? CITY_GEO[b.key] : null;
+          if (ga && gb) return axis === "lat" ? gb[1] - ga[1] : ga[0] - gb[0];
+          return a.p[1] - b.p[1];
+        });
+        return list;
+      };
+
+      const lines = [];
+      const mstEdges = (list) => {
+        const edges = [];
+        const inSet = new Set([0]);
+        while (inSet.size < list.length) {
+          let best = null;
+          inSet.forEach((i) => {
+            for (let j = 0; j < list.length; j += 1) {
+              if (inSet.has(j)) continue;
+              const d = Math.hypot((list[i].p[0] - list[j].p[0]) * w, (list[i].p[1] - list[j].p[1]) * hgt);
+              if (!best || d < best.d) best = { i, j, d };
+            }
+          });
+          if (!best) break;
+          inSet.add(best.j);
+          edges.push({ a: list[best.i], b: list[best.j] });
+        }
+        return edges;
+      };
+      if (id === "world") {
+        const order = ["us", "uk", "de", "kr", "jp"]
+          .map((k) => nodes.find((n) => n.key === k))
+          .filter(Boolean);
+        for (let i = 0; i < order.length - 1; i += 1) {
+          lines.push({ a: order[i], b: order[i + 1], color: accent, bow: i % 2 ? 18 : -18 });
+        }
+        if (order.length > 2) lines.push({ a: order[order.length - 1], b: order[0], color: accent2, bow: 60, faint: true });
+      } else {
+        const latChain = chainBy("lat");
+        mstEdges(nodes).forEach((e, i) => {
+          lines.push({ a: e.a, b: e.b, color: accent, bow: (i % 2 ? 1 : -1) * 12 });
+        });
+        for (let i = 0; i < latChain.length - 1; i += 1) {
+          lines.push({ a: latChain[i], b: latChain[i + 1], color: accent2, bow: i % 2 ? -16 : 16, faint: true });
+        }
+      }
+
+      let grid = "";
+      for (let i = 1; i < 10; i += 1) {
+        const gx = ((i * w) / 10).toFixed(1);
+        const gy = ((i * hgt) / 10).toFixed(1);
+        grid += `<line x1="${gx}" y1="0" x2="${gx}" y2="${hgt}" stroke="rgba(120,190,235,.055)" stroke-width="1"/>`;
+        grid += `<line x1="0" y1="${gy}" x2="${w}" y2="${gy}" stroke="rgba(120,190,235,.055)" stroke-width="1"/>`;
+      }
+
+      let land = "";      geo.outlines.forEach((flat) => {
+        const pts = [];
+        for (let i = 0; i + 1 < flat.length; i += 2) pts.push(VP(flat[i], flat[i + 1]));
+        if (pts.length < 3) return;
+        const d = "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L") + " Z";
+        land += `<path d="${d}" fill="none" stroke="${hexA("#bfe6ff", 0.07)}" stroke-width="7" stroke-linejoin="round"/>`;
+        land += `<path d="${d}" fill="url(#mapLand)" stroke="${hexA("#bfe6ff", 0.5)}" stroke-width="1.4" stroke-linejoin="round"/>`;
+      });
+
+      let routes = "";
+      lines.forEach((ln) => {
+        const d = segPath(ln.a, ln.b, ln.bow);
+        if (ln.faint) {
+          routes += `<path class="map-ties" d="${d}" fill="none" stroke="${hexA(ln.color, 0.75)}" stroke-width="1.8" stroke-dasharray="4 6" stroke-linecap="round"/>`;
+        } else {
+          routes += `<path d="${d}" fill="none" stroke="${hexA(ln.color, 0.16)}" stroke-width="9" stroke-linecap="round"/>`;
+          routes += `<path d="${d}" fill="none" stroke="${hexA(ln.color, 1)}" stroke-width="3.6" stroke-linecap="round"/>`;
+          routes += `<path class="map-ties" d="${d}" fill="none" stroke="${hexA("#ffffff", 0.62)}" stroke-width="1.1" stroke-dasharray="1.5 8" stroke-linecap="round"/>`;
+        }
+      });
+
+      let dots = "";
+      nodes.forEach((nd) => {
+        const x = (nd.p[0] * w).toFixed(1);
+        const y = (nd.p[1] * hgt).toFixed(1);
+        const active = nd.kind === "nation"
+          ? city === (NATIONS.find((n) => n.id === nd.key) || {}).meta
+          : city === nd.key;
+        if (active) {
+          dots += `<circle class="map-ping" cx="${x}" cy="${y}" r="7" fill="none" stroke="${hexA(accent, 0.9)}" stroke-width="2"/>`;
+        }
+        const r = active ? 4.8 : 3.6;
+        dots += `<circle cx="${x}" cy="${y}" r="${r}" fill="#06131f" stroke="${active ? accent : hexA("#e2f2ff", 0.8)}" stroke-width="${active ? 2.6 : 1.8}"/>`;
+      });
+
+      svg.innerHTML =
+        `<defs>` +
+        `<linearGradient id="mapLand" x1="0" y1="0" x2="0" y2="1">` +
+        `<stop offset="0%" stop-color="#15394f"/>` +
+        `<stop offset="100%" stop-color="#0a2130"/>` +
+        `</linearGradient>` +
+        `<radialGradient id="mapGlow" cx="50%" cy="38%" r="62%">` +
+        `<stop offset="0%" stop-color="${hexA(accent, 0.17)}"/>` +
+        `<stop offset="100%" stop-color="${hexA(accent, 0)}"/>` +
+        `</radialGradient>` +
+        `</defs>` +
+        `<rect x="0" y="0" width="${w}" height="${hgt}" fill="url(#mapGlow)"/>` +
+        grid +
+        [58, 106, 154]
+          .map((r) => `<circle cx="${w / 2}" cy="${hgt / 2}" r="${r}" fill="none" stroke="${hexA(accent, 0.09)}" stroke-width="1" stroke-dasharray="4 9"/>`)
+          .join("") +
+        land + routes + dots +
+        `<g opacity="0.5">` +
+        `<circle cx="25" cy="${hgt - 26}" r="11" fill="none" stroke="${hexA("#cfe8ff", 0.24)}" stroke-width="1"/>` +
+        `<path d="M25 ${hgt - 34} L28.6 ${hgt - 23} L25 ${hgt - 26} L21.4 ${hgt - 23} Z" fill="${hexA("#cfe8ff", 0.45)}"/>` +
+        `<text x="25" y="${hgt - 9}" text-anchor="middle" font-size="6" font-family="Barlow Condensed, Arial Narrow, sans-serif" letter-spacing="1" fill="${hexA("#cfe8ff", 0.55)}">N</text>` +
+        `</g>`;
+
+      layer.innerHTML = "";
+      const items = [];
+      nodes.forEach((nd, ndIndex) => {
+        let inner = "";
+        let cls = "";
+        let color = accent;
+        let active = false;
+        let label = "";
+        if (nd.kind === "nation") {
+          const nn = NATIONS.find((x) => x.id === nd.key) || { label: nd.key, flag: "🌍", meta: nd.key };
+          const t = nationTotals(nd.key);
+          color = (NATION_META[nd.key] || {}).accent || accent;
+          cls = "badge-hub";
+          active = city === nn.meta;
+          label = nn.label;
+          inner = `<span class="b-flag">${nn.flag}</span><span class="b-name">${nn.label}</span><span class="b-sub">${t.cities}도시 ${t.stations}역</span>`;
+        } else {
+          const p = PACKS[nd.key];
+          if (!p) return;
+          const st = meta.style;
+          const theme = packThemeFor(nd.key);
+          const cols = p.corePool.slice(0, 2).map((x) => (p.lines[x] || {}).color || theme.accent);
+          label = BADGE_LABEL[nd.key] || packLabelOf(nd.key);
+          const latin = (CITY_GEO[nd.key] || [])[2] || "";
+          color = theme.accent;
+          active = city === nd.key;
+          if (st === "kr") {
+            cls = "badge-kr";
+            inner = `<span class="b-bar" style="background:${theme.accent}"></span><span class="b-body"><span class="b-name">${label}</span><span class="b-sub">${latin}</span></span>`;
+          } else if (st === "jp") {
+            cls = "badge-jp";
+            inner = `<span class="b-no" style="background:${theme.accent}">${latin.charAt(0) || "M"}</span><span class="b-body"><span class="b-name">${label}</span><span class="b-sub">${latin}</span></span>`;
+          } else if (st === "de") {
+            cls = "badge-de";
+            inner = `<span class="b-u">U</span><span class="b-name">${label}</span>`;
+          } else if (st === "us") {
+            cls = "badge-us";
+            inner = `<span class="b-bullets"><i style="background:${cols[0]}"></i><i style="background:${cols[1] || cols[0]}"></i></span><span class="b-name">${label}</span>`;
+          } else {
+            cls = "badge-uk";
+            inner = `<span class="b-roundel"></span><span class="b-name">${label}</span>`;
+          }
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "map-badge " + cls + (active ? " active" : "");
+        btn.style.setProperty("--c", color);
+        btn.innerHTML = inner;
+        btn.setAttribute("aria-label", label);
+        if (nd.kind === "nation") btn.dataset.nation = nd.key;
+        else btn.dataset.city = nd.key;
+        btn.addEventListener("click", () => {
+          if (nd.kind === "nation") {
+            if (nation !== nd.key) selectNation(nd.key);
+            return;
+          }
+          if (city === nd.key) {
+            renderMap();
+            return;
+          }
+          setCity(nd.key);
+        });
+        layer.appendChild(btn);
+        const vx = nd.p[0] - 0.5;
+        const vy = nd.p[1] - 0.5;
+        const vl = Math.hypot(vx * w, vy * hgt) || 1;
+        const ux = (vx * w) / vl;
+        const uy = (vy * hgt) / vl;
+        // 세로로 긴 나라(영국·독일)는 좌우로 번가라 붙여 세로로 쌓이지 않게 한다
+        const narrow = Math.abs(vx) < 0.26;
+        items.push({
+          el: btn,
+          nx: nd.p[0],
+          ny: nd.p[1],
+          side: narrow ? (ndIndex % 2 ? -1 : 1) : 0,
+          ox: ux * 20,
+          oy: uy * 10
+        });
+      });
+
+      layoutBadges(items, w, hgt);
+
+      let lead = "";
+      items.forEach((it) => {
+        if (Math.hypot(it.px - it.ax, it.py - it.ay) < 11) return;
+        const x1 = (it.ax).toFixed(1);
+        const y1 = (it.ay).toFixed(1);
+        const x2 = (it.px).toFixed(1);
+        const y2 = (it.py).toFixed(1);
+        lead += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${hexA(accent, 0.7)}" stroke-width="1.4" stroke-dasharray="2 3"/>`;
+      });
+      if (lead) svg.insertAdjacentHTML("beforeend", `<g>${lead}</g>`);
+
+      const allBtn = document.getElementById("mapAllBtn");
+      if (allBtn) {
+        const nn = NATIONS.find((x) => x.id === id) || NATIONS[0];
+        const t = nationTotals(id);
+        allBtn.innerHTML = `${nn.flag} ${nn.label} 전국 <span class="ma-cnt">${t.stations}역</span>`;
+        allBtn.classList.toggle("active", city === nn.meta);
+      }
+      const hudEl = document.getElementById("mapHud");
+      if (hudEl) {
+        const t = nationTotals(id);
+        hudEl.innerHTML = `${t.cities}도시 <b>${t.stations}</b>역 · <b>${t.lines}</b>노선`;
+      }
+    }
+
+    function setMapCollapsed(v) {
+      mapCollapsed = !!v;
+      const hub = document.getElementById("mapHub");
+      if (hub) hub.classList.toggle("collapsed", mapCollapsed);
+      const txt = document.getElementById("mapToggleTxt");
+      if (txt) txt.textContent = mapCollapsed ? "펼치기" : "접기";
+      const btn = document.getElementById("mapToggle");
+      if (btn) btn.setAttribute("aria-expanded", mapCollapsed ? "false" : "true");
+      try { sessionStorage.setItem("subway_map_fold", mapCollapsed ? "1" : "0"); } catch (_) {}
+      if (!mapCollapsed) renderMap();
+    }
+
+    /* 첫 문제 풀이가 시작되면 지도를 접어 시야를 가리지 않는다 */
+    function maybeFoldMap() {
+      if (mapCollapsed || mapManualOpen) return;
+      setMapCollapsed(true);
+    }
+
+    function selectNation(id) {
+      const n = NATIONS.find((x) => x.id === id) || NATIONS[0];
+      nation = n.id;
+      if (city === n.meta) {
+        renderNationRow();
+        renderMap();
+        return;
+      }
+      setCity(n.meta);
+    }
+
     function renderNationRow() {
       const row = document.getElementById("nationRow");
       if (!row) return;
@@ -4718,36 +5891,24 @@
       NATIONS.forEach((n) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "city-btn" + (n.id === nation ? " active" : "");
+        b.className = "nation-btn" + (n.id === nation ? " active" : "");
         b.dataset.nation = n.id;
-        b.textContent = n.flag + " " + n.label;
+        b.style.setProperty("--nb-color", (NATION_META[n.id] || {}).accent || "#37b0ff");
+        b.innerHTML = `<span class="nb-flag">${n.flag}</span><span class="nb-lab">${n.label}</span>`;
         b.addEventListener("click", () => {
-          if (nation === n.id) return;
-          nation = n.id;
-          renderNationRow();
-          setCity(n.meta);
+          if (nation === n.id) {
+            renderMap();
+            return;
+          }
+          selectNation(n.id);
         });
         row.appendChild(b);
       });
-    }
-
-    function renderPackRow() {
-      const row = document.getElementById("packRow");
-      if (!row) return;
-      row.innerHTML = "";
-      const n = NATIONS.find((x) => x.id === nation) || NATIONS[0];
-      n.packs.forEach((pair) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "city-btn" + (pair[0] === city ? " active" : "");
-        b.dataset.city = pair[0];
-        b.textContent = pair[1];
-        b.addEventListener("click", () => {
-          if (city === pair[0]) return;
-          setCity(pair[0]);
-        });
-        row.appendChild(b);
-      });
+      const g = document.getElementById("mhGlobal");
+      if (g) {
+        const t = globalTotals();
+        g.textContent = `${t.cities}도시 · ${t.stations}역 · ${t.lines}노선`;
+      }
     }
 
     function setCity(key) {
@@ -4757,10 +5918,31 @@
       voiceLang = CITY_DEFAULT_LANG[city] || "ko-KR";
       updateVoiceLangLabel();
       renderNationRow();
-      renderPackRow();
+      renderMap();
       applyPackTheme();
       startGame(mode);
     }
+
+    document.getElementById("mapToggle").addEventListener("click", () => {
+      setMapCollapsed(!mapCollapsed);
+      if (!mapCollapsed) mapManualOpen = true;
+    });
+
+    document.getElementById("mapAllBtn").addEventListener("click", () => {
+      const n = NATIONS.find((x) => x.id === nation) || NATIONS[0];
+      if (city === n.meta) {
+        startGame(mode);
+        return;
+      }
+      setCity(n.meta);
+    });
+
+    let mapResizeTimer = null;
+    window.addEventListener("resize", () => {
+      if (mapCollapsed) return;
+      if (mapResizeTimer) clearTimeout(mapResizeTimer);
+      mapResizeTimer = setTimeout(() => renderMap(), 160);
+    });
 
     document.querySelectorAll(".mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -4821,10 +6003,14 @@
     voiceLang = CITY_DEFAULT_LANG[city] || "ko-KR";
     updateVoiceLangLabel();
     renderNationRow();
-    renderPackRow();
+    const hubEl = document.getElementById("mapHub");
+    if (hubEl) hubEl.classList.toggle("collapsed", mapCollapsed);
+    const tglTxt = document.getElementById("mapToggleTxt");
+    if (tglTxt) tglTxt.textContent = mapCollapsed ? "펼치기" : "접기";
     applyPackTheme();
 
     startGame("core");
+    renderMap();
     startPidClock();
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
