@@ -435,7 +435,7 @@
     }
 
     @media (min-width: 600px) { .map-stage { height: 392px; } }
-    @media (max-width: 360px) { .map-stage { height: 240px; } }
+    @media (max-width: 360px) { .map-stage { height: 258px; } }
 
     @keyframes mapTies { to { stroke-dashoffset: -34; } }
     .map-ties { animation: mapTies 2.4s linear infinite; }
@@ -995,17 +995,26 @@
         0 1px 0 rgba(0, 0, 0, 0.9);
       max-width: 100%;
       word-break: keep-all;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      column-gap: 10px;
+      row-gap: 0;
     }
 
     .pid-board .station-pill .station-sub {
-      font-family: "Pretendard", sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      color: rgba(255, 205, 120, 0.78);
-      text-shadow: 0 0 8px rgba(255, 176, 32, 0.45);
-      margin-top: 1px;
+      font-family: "Pretendard", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      font-size: clamp(12px, 3.5vw, 18px);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: rgba(255, 216, 140, 0.9);
+      text-shadow: 0 0 8px rgba(255, 176, 32, 0.5);
+      margin-top: 0;
+      line-height: 1.2;
+      white-space: nowrap;
     }
+    .pid-board .station-pill .station-sub::before { content: "- "; opacity: 0.7; }
 
     .pid-board .q-hint {
       margin: 0;
@@ -2037,6 +2046,20 @@
 
     .hidden {
       display: none !important;
+    }
+
+    /* 🌐 모국어 병기 (한국어 - 모국어) */
+    .pp-name { white-space: normal; }
+    .pp-name .bi-nat { font-size: 10.5px; font-weight: 800; opacity: 0.72; letter-spacing: -0.01em; }
+    .pp-name .bi-nat::before { content: "- "; opacity: 0.7; }
+    .pp-name .pp-tail { font-weight: 900; }
+    .map-badge .b-name .bn { font-style: normal; font-weight: 800; opacity: 0.72; font-size: 0.8em; margin-left: 2px; letter-spacing: -0.01em; }
+    .map-badge.badge-us .b-name .bn, .map-badge.badge-de .b-name .bn, .map-badge.badge-uk .b-name .bn, .map-badge.badge-hub .b-name .bn { font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif; }
+    .nation-btn .nb-nat { display: block; max-width: 100%; font-size: 6.5px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: inherit; opacity: 0.72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nation-btn.active .nb-nat { opacity: 0.9; }
+    @media (max-width: 380px) {
+      .map-badge.badge-us .b-name, .map-badge.badge-uk .b-name, .map-badge.badge-de .b-name, .map-badge.badge-jp .b-name { font-size: 9px; }
+      .map-badge .b-name .bn { font-size: 0.76em; margin-left: 1px; }
     }
   </style>
 </head>
@@ -3725,6 +3748,60 @@
       { id: "de", flag: "🇩🇪", label: "독일", meta: "germany", packs: [["germany", "전국"], ["berlin", "베를린"], ["munich", "뮌헨"], ["frankfurt", "프랑크푸르트"], ["hamburg", "함부르크"], ["cologne", "쾰른"], ["nuremberg", "뉘른베르크"], ["stuttgart", "슈투트가르트"], ["dusseldorf", "뒤셀도르프"], ["hannover", "하노버"]] },
       { id: "world", flag: "🌍", label: "전세계", meta: "world", packs: [["world", "전세계"]] }
     ];
+    /* 🌐 나라·도시·역 모국어 표기 */
+    const NATION_NATIVE = { kr: "", jp: "日本", us: "English (US)", uk: "English (UK)", de: "Deutschland", world: "" };
+    const CITY_NATIVE = {
+      tokyo: "東京", osaka: "大阪", kyoto: "京都", nagoya: "名古屋", fukuoka: "福岡", sapporo: "札幌", yokohama: "横浜", kobe: "神戸", sendai: "仙台",
+      nyc: "New York", chicago: "Chicago", washingtondc: "Washington DC", boston: "Boston", sf: "San Francisco", la: "Los Angeles", philadelphia: "Philadelphia", atlanta: "Atlanta", miami: "Miami",
+      london: "London", manchester: "Manchester", glasgow: "Glasgow", newcastle: "Newcastle", birminghammersey: "Birmingham · Liverpool", sheffield: "Sheffield", edinburgh: "Edinburgh",
+      berlin: "Berlin", munich: "München", frankfurt: "Frankfurt", hamburg: "Hamburg", cologne: "Köln", nuremberg: "Nürnberg", stuttgart: "Stuttgart", dusseldorf: "Düsseldorf", hannover: "Hannover"
+    };
+    const BADGE_NATIVE = { birminghammersey: "Birmingham", philadelphia: "Philadelphia", washingtondc: "Washington" };
+    const STATION_NATIVE_OVERRIDE = {
+      "메이지진구마에 (하라주쿠)": { ko: "메이지진구마에 (하라주쿠)", native: "明治神宮前" }
+    };
+    function escHTML(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function biSpanHTML(ko, native) {
+      const k = escHTML(ko);
+      return native ? `<span class="bi-ko">${k}</span><span class="bi-nat">${escHTML(native)}</span>` : k;
+    }
+    function nationBilingual(id) {
+      const n = NATIONS.find((x) => x.id === id) || NATIONS[0];
+      const nat = NATION_NATIVE[id] || "";
+      return nat ? `${n.label} - ${nat}` : n.label;
+    }
+    function cityBilingual(key) {
+      if (META_CITIES.includes(key)) {
+        if (key === "world") return "전세계";
+        if (key === "korea") return "한국 전국";
+        const n = NATIONS.find((x) => x.meta === key);
+        const nat = n ? (NATION_NATIVE[n.id] || "") : "";
+        return `${n ? n.label : ""}${nat ? " - " + nat : ""} 전국`;
+      }
+      const lab = packLabelOf(key);
+      const nat = CITY_NATIVE[key] || "";
+      return nat ? `${lab} - ${nat}` : lab;
+    }
+    function stationBilingual(st) {
+      if (!st) return { ko: "", native: "" };
+      const raw = String(st.name || "");
+      if (STATION_NATIVE_OVERRIDE[raw]) return STATION_NATIVE_OVERRIDE[raw];
+      const m = raw.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+      if (m && /[\uAC00-\uD7A3]/.test(m[1]) && /[\u3040-\u30ff\u3400-\u9fff]/.test(m[2]) && !/[\uAC00-\uD7A3]/.test(m[2])) {
+        return { ko: m[1].trim(), native: m[2].trim() };
+      }
+      const sub = String(st.sub || "");
+      if (sub && /[\uAC00-\uD7A3]/.test(sub) && !/[\uAC00-\uD7A3]/.test(raw)) {
+        return { ko: sub.trim(), native: raw.trim() };
+      }
+      return { ko: raw, native: "" };
+    }
+    function stationDisplayText(st) {
+      const b = stationBilingual(st);
+      return b.native ? `${b.ko} - ${b.native}` : b.ko;
+    }
     const PACK_THEME = {
       seoul: { accent: "#0052A4", bar: "linear-gradient(90deg,#0052A4 0%,#00A84D 18%,#EF7C1C 36%,#00A5DE 54%,#996CAC 72%,#E6186C 90%)" },
       busan: { accent: "#F06A00", bar: "linear-gradient(90deg,#F06A00 0%,#81BF48 22%,#BB8C00 45%,#217DCB 68%,#8451A0 88%)" },
@@ -3781,7 +3858,8 @@
     const TTS_SUPPORTED = ("speechSynthesis" in window) && (typeof SpeechSynthesisUtterance !== "undefined");
     const VOICE_LANG_CYCLE = [
       { code: "ko-KR", label: "🇰🇷 한국어" },
-      { code: "en-US", label: "🇺🇸 English" },
+      { code: "en-US", label: "🇺🇸 English (US)" },
+      { code: "en-GB", label: "🇬🇧 English (UK)" },
       { code: "ja-JP", label: "🇯🇵 日本語" },
       { code: "de-DE", label: "🇩🇪 Deutsch" }
     ];
@@ -3963,10 +4041,24 @@
     function pickTtsVoice(lang, gender) {
       let voices = [];
       try { voices = window.speechSynthesis.getVoices() || []; } catch (_) { return null; }
-      const want = lang.toLowerCase();
+      const want = String(lang || "").toLowerCase().replace("_", "-");
       const base = want.slice(0, 2);
       const norm = (l) => (l || "").toLowerCase().replace("_", "-");
       let cands = voices.filter((v) => norm(v.lang) === want);
+      if (!cands.length && base === "en") {
+        /* 🇺🇸 en-US ↔ 🇬🇧 en-GB 분리: 같은 로케일 보이스가 없으면 이름·로케일 단서로 영국/미국 보이스를 우선 선택 */
+        const allEn = voices.filter((v) => norm(v.lang).indexOf("en") === 0);
+        const gbHint = /(united kingdom|\(uk\)|uk english|google uk|en-gb|daniel|serena|kate|oliver|arthur|martha|stephanie|libby|sonia|ryan|george|hannah|moira|fiona|tessa|malcolm)/i;
+        const usHint = /(united states|\(us\)|us english|google us|en-us|samantha|alex|fred|victoria|karen|allison|susan|ava|zoe|tom|aaron|nick|joanna|matthew|justin|aria|guy|davis|jenny|michelle|ana)/i;
+        if (want === "en-gb" || want.indexOf("-gb") > 0) {
+          const gb = allEn.filter((v) => norm(v.lang) === "en-gb" || gbHint.test(String(v.name || "")));
+          if (gb.length) cands = gb;
+        } else {
+          const us = allEn.filter((v) => norm(v.lang) === "en-us" || (!norm(v.lang).startsWith("en-gb") && usHint.test(String(v.name || ""))));
+          if (us.length) cands = us;
+          else cands = allEn.filter((v) => !norm(v.lang).startsWith("en-gb"));
+        }
+      }
       if (!cands.length) cands = voices.filter((v) => norm(v.lang).startsWith(base));
       if (!cands.length) return null;
       if (gender === "female" || gender === "male") {
@@ -3986,7 +4078,8 @@
     function updateVoiceLangLabel() {
       const btn = document.getElementById("voiceLangBtn");
       if (!btn) return;
-      if (voiceLang.startsWith("en")) btn.textContent = "🇺🇸 English";
+      if (voiceLang === "en-GB" || voiceLang.indexOf("en-GB") === 0) btn.textContent = "🇬🇧 English (UK)";
+      else if (voiceLang.startsWith("en")) btn.textContent = "🇺🇸 English (US)";
       else if (voiceLang.startsWith("ja")) btn.textContent = "🇯🇵 日本語";
       else if (voiceLang.startsWith("de")) btn.textContent = "🇩🇪 Deutsch";
       else btn.textContent = "🇰🇷 한국어";
@@ -4093,6 +4186,7 @@
       const paren = raw.match(/\(([^)]+)\)/);
       const noParen = raw.replace(/\s*\(.*?\)\s*/g, "").trim();
       const hasJaScript = (s) => /[\u3040-\u30ff\u3400-\u9fff]/.test(s || "");
+      const hasHangul = (t) => /[\uAC00-\uD7A3]/.test(t || "");
       if (base === "ja") {
         if (JAPAN_PACKS.includes(ac)) {
           if (paren && hasJaScript(paren[1])) return paren[1];
@@ -4102,7 +4196,7 @@
         return raw;
       }
       if (base === "en") {
-        if (JAPAN_PACKS.includes(ac)) return current.sub || noParen;
+        if (JAPAN_PACKS.includes(ac)) return (current.sub && !hasHangul(current.sub)) ? current.sub : capWords(hangulToRoman(current.sub || noParen));
         if (KOREA_PACKS.includes(ac)) return capWords(hangulToRoman(noParen));
         return noParen;
       }
@@ -4110,7 +4204,7 @@
         if (GERMANY_PACKS.includes(ac)) return noParen;
         return raw;
       }
-      if (JAPAN_PACKS.includes(ac)) return noParen;
+      if (JAPAN_PACKS.includes(ac)) return (current.sub && hasHangul(current.sub) && !hasHangul(noParen)) ? current.sub : noParen;
       if (LATIN_PACKS.includes(ac)) return current.sub ? current.sub.replace(/\s*\(.*?\)\s*/g, "").trim() : raw;
       return noParen;
     }
@@ -4237,13 +4331,19 @@
         const n = NATIONS.find((x) => x.meta === city);
         desc.textContent = city === "world"
           ? `전세계 ${metaPacks.length}개 도시 통합` + mt
-          : `${n ? n.label : ""} ${metaPacks.length}개 도시 통합` + mt;
+          : `전국 ${metaPacks.length}개 도시 통합` + mt;
         count.textContent = `${stations}개 역 · ${metaPacks.length}도시`;
-        if (nameEl) nameEl.textContent = city === "world" ? "전세계 통합" : `${n ? n.label : ""} 전국`;
+        if (nameEl) {
+          if (city === "world") nameEl.textContent = "전세계 통합";
+          else {
+            const nat = n ? (NATION_NATIVE[n.id] || "") : "";
+            nameEl.innerHTML = biSpanHTML(n ? n.label : "", nat) + ' <span class="pp-tail">전국</span>';
+          }
+        }
       } else {
         desc.textContent = (p.blurb || p.label) + mt;
         count.textContent = `노선 ${Object.keys(p.lines).length} · 역 ${p.coreStations.length}`;
-        if (nameEl) nameEl.textContent = packLabelOf(city);
+        if (nameEl) nameEl.innerHTML = biSpanHTML(packLabelOf(city), CITY_NATIVE[city] || "");
       }
       if (markEl) {
         const c1 = p.corePool[0] && p.lines[p.corePool[0]] ? p.lines[p.corePool[0]].color : theme.accent;
@@ -4404,7 +4504,7 @@
       if (cap) cap.textContent = v.caption;
       if (tag) {
         const lab = NATIONS.find((n) => n.id === nationOfCity(active));
-        tag.textContent = `${lab ? lab.flag : "🚆"} ${cityLabel(active)} 창밖`;
+        tag.textContent = `${lab ? lab.flag : "🚆"} ${cityBilingual(active)} 창밖`;
       }
     }
 
@@ -4822,7 +4922,13 @@
         voiceLang = CITY_DEFAULT_LANG[getActiveCity()] || "ko-KR";
         updateVoiceLangLabel();
       }
-      const regionTag = city === "korea" ? `🇰🇷 전국 · ${pack.label}` : city === "world" ? `🌍 ${pack.label}` : pack.label;
+      const actKey = getActiveCity();
+      const regionN = NATIONS.find((n) => n.id === nationOfCity(actKey)) || NATIONS[0];
+      const regionTag = city === "korea"
+        ? `🇰🇷 한국 전국 · ${pack.label}`
+        : city === "world"
+        ? `🌍 전세계 · ${cityBilingual(actKey)}`
+        : `${regionN.flag} ${cityBilingual(actKey)}`;
       document.getElementById("qMeta").textContent =
         `${qNumber}번째 역 · ${regionTag}${mode === "time" ? " · ⏱️ 타임어택" : ""}`;
       renderStationDisplay();
@@ -4831,7 +4937,7 @@
       beginPidEta();
       {
         const hdr = pidHeaderFor(pidKey);
-        const stnNow = document.getElementById("stationName").textContent || "";
+        const stnNow = stationDisplayText(current);
         updatePidTicker(
           "◆ " + hdr + " ◆ 이번 역 " + stnNow + " ◆ 이 역을 지나는 노선을 모두 알려 주세요 ◆" +
           (mode === "time" ? " 60초 블리츠 ◆" : "")
@@ -4979,7 +5085,7 @@
       }
       document.getElementById("resultEmoji").textContent = score >= 1000 ? "🏆" : score >= 500 ? "🚆" : "🚇";
       document.getElementById("resultTitle").textContent =
-        score >= 1000 ? `${cityLabel(city)} 지하철 마스터!` : score >= 500 ? "꽤 잘 아시는데요?" : "운행 종료!";
+        score >= 1000 ? `${cityBilingual(city)} 지하철 마스터!` : score >= 500 ? "꽤 잘 아시는데요?" : "운행 종료!";
       const nickInput = document.getElementById("nickInput");
       if (nickInput && !nickInput.value) {
         nickInput.value = localStorage.getItem("player_nick") || "";
@@ -4998,7 +5104,7 @@
       }
       box.innerHTML = rows.slice(0, 10).map((r, i) => {
         const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`;
-        const cLabel = r.city === "world" ? "🌍전세계" : r.city === "korea" ? "🇰🇷전국" : (PACKS[r.city]?.label || r.city);
+        const cLabel = r.city === "world" ? "🌍 전세계" : r.city === "korea" ? "🇰🇷 한국 전국" : (PACKS[r.city] ? cityBilingual(r.city) : r.city);
         return `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 10px; border-radius:10px; background:var(--surface-muted);">
           <span><strong>${medal} ${r.name}</strong> <span style="color:var(--text-sub); font-size:11.5px;">(${cLabel})</span></span>
           <strong style="font-family:'JetBrains Mono', monospace;">${r.score}점</strong>
@@ -5192,28 +5298,16 @@
 
     function renderStationDisplay() {
       if (!current) return;
-      const ac = getActiveCity();
+      const info = stationBilingual(current);
       const nameEl = document.getElementById("stationName");
       const subEl = document.getElementById("stationSub");
-      if (pronMode) {
-        if (ac === "tokyo") {
-          nameEl.textContent = current.name.replace(/\s*\([^\x00-\x7F]+\)/g, "").trim();
-          subEl.classList.add("hidden");
-        } else if (ac === "london" || ac === "nyc") {
-          nameEl.textContent = current.sub || current.name;
-          subEl.classList.add("hidden");
-        } else {
-          nameEl.textContent = current.name;
-          subEl.classList.add("hidden");
-        }
+      nameEl.textContent = info.ko;
+      if (info.native) {
+        subEl.textContent = info.native;
+        subEl.classList.remove("hidden");
       } else {
-        nameEl.textContent = current.name;
-        if (current.sub) {
-          subEl.textContent = current.sub;
-          subEl.classList.remove("hidden");
-        } else {
-          subEl.classList.add("hidden");
-        }
+        subEl.textContent = "";
+        subEl.classList.add("hidden");
       }
     }
 
@@ -5286,9 +5380,9 @@
     document.getElementById("micBtn").addEventListener("click", startVoiceAnswer);
 
     document.getElementById("voiceLangBtn").addEventListener("click", () => {
-      const idx = VOICE_LANG_CYCLE.findIndex((x) =>
-        voiceLang.startsWith(x.code.slice(0, 2))
-      );
+      let idx = VOICE_LANG_CYCLE.findIndex((x) => x.code === voiceLang);
+      if (idx < 0) idx = VOICE_LANG_CYCLE.findIndex((x) => voiceLang.startsWith(x.code.slice(0, 2)));
+      if (idx < 0) idx = 0;
       const next = VOICE_LANG_CYCLE[(idx + 1) % VOICE_LANG_CYCLE.length];
       voiceLang = next.code;
       updateVoiceLangLabel();
@@ -5610,6 +5704,38 @@
           it.py = Math.min(hgt - it.h / 2 - 3, Math.max(it.h / 2 + 3, it.py));
         });
       }
+      /* 마무리: 바깥으로 당기는 힘을 뺀 순수 분리 패스 — 모국어 병기로 넓어진 배지가 겹치지 않게 */
+      for (let settle = 0; settle < 80; settle += 1) {
+        let moved = false;
+        for (let i = 0; i < items.length; i += 1) {
+          const a = items[i];
+          for (let j = i + 1; j < items.length; j += 1) {
+            const b = items[j];
+            const dx = b.px - a.px;
+            const dy = b.py - a.py;
+            const ox = (a.w + b.w) / 2 + GAP - Math.abs(dx);
+            const oy = (a.h + b.h) / 2 + GAP - Math.abs(dy);
+            if (ox <= 0 || oy <= 0) continue;
+            moved = true;
+            if (ox < oy) {
+              const dir = dx === 0 ? (i < j ? 1 : -1) : Math.sign(dx);
+              const push = ox / 2 + 0.4;
+              a.px -= push * dir;
+              b.px += push * dir;
+            } else {
+              const dir = dy === 0 ? (i < j ? 1 : -1) : Math.sign(dy);
+              const push = oy / 2 + 0.4;
+              a.py -= push * dir;
+              b.py += push * dir;
+            }
+          }
+        }
+        items.forEach((it) => {
+          it.px = Math.min(w - it.w / 2 - 3, Math.max(it.w / 2 + 3, it.px));
+          it.py = Math.min(hgt - it.h / 2 - 3, Math.max(it.h / 2 + 3, it.py));
+        });
+        if (!moved) break;
+      }
       items.forEach((it) => {
         it.el.style.left = ((it.px / w) * 100).toFixed(2) + "%";
         it.el.style.top = ((it.py / hgt) * 100).toFixed(2) + "%";
@@ -5792,33 +5918,37 @@
           color = (NATION_META[nd.key] || {}).accent || accent;
           cls = "badge-hub";
           active = city === nn.meta;
-          label = nn.label;
-          inner = `<span class="b-flag">${nn.flag}</span><span class="b-name">${nn.label}</span><span class="b-sub">${t.cities}도시 ${t.stations}역</span>`;
+          const hNat = NATION_NATIVE[nd.key] || "";
+          label = nn.label + (hNat ? " - " + hNat : "");
+          inner = `<span class="b-flag">${nn.flag}</span><span class="b-name">${nn.label}${hNat ? `<i class="bn"> · ${escHTML(hNat)}</i>` : ""}</span><span class="b-sub">${t.cities}도시 ${t.stations}역</span>`;
         } else {
           const p = PACKS[nd.key];
           if (!p) return;
           const st = meta.style;
           const theme = packThemeFor(nd.key);
           const cols = p.corePool.slice(0, 2).map((x) => (p.lines[x] || {}).color || theme.accent);
-          label = BADGE_LABEL[nd.key] || packLabelOf(nd.key);
+          const krLabel = BADGE_LABEL[nd.key] || packLabelOf(nd.key);
+          const nat = BADGE_NATIVE[nd.key] || CITY_NATIVE[nd.key] || "";
+          const bn = nat ? `<i class="bn"> · ${escHTML(nat)}</i>` : "";
+          label = krLabel + (nat ? " - " + nat : "");
           const latin = (CITY_GEO[nd.key] || [])[2] || "";
           color = theme.accent;
           active = city === nd.key;
           if (st === "kr") {
             cls = "badge-kr";
-            inner = `<span class="b-bar" style="background:${theme.accent}"></span><span class="b-body"><span class="b-name">${label}</span><span class="b-sub">${latin}</span></span>`;
+            inner = `<span class="b-bar" style="background:${theme.accent}"></span><span class="b-body"><span class="b-name">${krLabel}</span><span class="b-sub">${latin}</span></span>`;
           } else if (st === "jp") {
             cls = "badge-jp";
-            inner = `<span class="b-no" style="background:${theme.accent}">${latin.charAt(0) || "M"}</span><span class="b-body"><span class="b-name">${label}</span><span class="b-sub">${latin}</span></span>`;
+            inner = `<span class="b-no" style="background:${theme.accent}">${latin.charAt(0) || "M"}</span><span class="b-body"><span class="b-name">${krLabel}${bn}</span><span class="b-sub">${latin}</span></span>`;
           } else if (st === "de") {
             cls = "badge-de";
-            inner = `<span class="b-u">U</span><span class="b-name">${label}</span>`;
+            inner = `<span class="b-u">U</span><span class="b-name">${krLabel}${bn}</span>`;
           } else if (st === "us") {
             cls = "badge-us";
-            inner = `<span class="b-bullets"><i style="background:${cols[0]}"></i><i style="background:${cols[1] || cols[0]}"></i></span><span class="b-name">${label}</span>`;
+            inner = `<span class="b-bullets"><i style="background:${cols[0]}"></i><i style="background:${cols[1] || cols[0]}"></i></span><span class="b-name">${krLabel}${bn}</span>`;
           } else {
             cls = "badge-uk";
-            inner = `<span class="b-roundel"></span><span class="b-name">${label}</span>`;
+            inner = `<span class="b-roundel"></span><span class="b-name">${krLabel}${bn}</span>`;
           }
         }
         const btn = document.createElement("button");
@@ -5875,7 +6005,8 @@
       if (allBtn) {
         const nn = NATIONS.find((x) => x.id === id) || NATIONS[0];
         const t = nationTotals(id);
-        allBtn.innerHTML = `${nn.flag} ${nn.label} 전국 <span class="ma-cnt">${t.stations}역</span>`;
+        const allNat = NATION_NATIVE[id] || "";
+        allBtn.innerHTML = `${nn.flag} ${nn.label}${allNat ? ` - ${escHTML(allNat)}` : ""} 전국 <span class="ma-cnt">${t.stations}역</span>`;
         allBtn.classList.toggle("active", city === nn.meta);
       }
       const hudEl = document.getElementById("mapHud");
@@ -5924,7 +6055,9 @@
         b.className = "nation-btn" + (n.id === nation ? " active" : "");
         b.dataset.nation = n.id;
         b.style.setProperty("--nb-color", (NATION_META[n.id] || {}).accent || "#37b0ff");
-        b.innerHTML = `<span class="nb-flag">${n.flag}</span><span class="nb-lab">${n.label}</span>`;
+        const nat = NATION_NATIVE[n.id] || "";
+        if (nat) b.setAttribute("aria-label", `${n.label} - ${nat}`);
+        b.innerHTML = `<span class="nb-flag">${n.flag}</span><span class="nb-lab">${n.label}</span><span class="nb-nat">${nat ? "- " + escHTML(nat) : "&nbsp;"}</span>`;
         b.addEventListener("click", () => {
           if (nation === n.id) {
             renderMap();
@@ -5995,7 +6128,7 @@
       const opening = panel.classList.contains("hidden");
       panel.classList.toggle("hidden", !opening);
       if (opening) {
-        document.getElementById("rankCityLabel").textContent = cityLabel(city);
+        document.getElementById("rankCityLabel").textContent = cityBilingual(city);
         loadLeaderboard("rankList", city);
       }
     });

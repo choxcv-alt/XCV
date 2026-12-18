@@ -713,6 +713,21 @@
       75% { opacity: 1; transform: scale(1); }
       100% { opacity: 0; transform: scale(1.15) translateY(-16px); }
     }
+
+    /* 🌐 모국어 병기 (한국어 - 모국어) */
+    .mh-tab .tab-nat { font-style: normal; font-size: 8px; font-weight: 800; color: inherit; opacity: 0.72; letter-spacing: -0.02em; white-space: nowrap; line-height: 1.05; }
+    .plate .pl-nat { font-style: normal; font-weight: 800; font-size: 0.8em; opacity: 0.72; letter-spacing: -0.01em; }
+    .plate.jp .jp-name, .plate.de .de-name, .plate.us .us-name, .plate.uk .uk-name {
+      white-space: normal; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2px; line-height: 1.12;
+    }
+    .plate.jp .jp-name { overflow: visible; text-overflow: clip; }
+    .ann-val.bi { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: 4px; row-gap: 0; }
+    .ann-val .bi-ko { display: inline-block; }
+    .ann-val .bi-nat { font-family: "Pretendard", "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 0.66em; font-weight: 800; color: rgba(255, 216, 140, 0.9); letter-spacing: 0; text-shadow: 0 0 6px rgba(255, 176, 32, 0.5); }
+    .ann-val .bi-nat::before { content: "- "; opacity: 0.7; }
+    @media (max-width: 420px) {
+      .mh-tab .tab-nat { font-size: 6.2px; opacity: 0.8; }
+    }
   </style>
 </head>
 <body data-group="kr">
@@ -876,6 +891,34 @@
     "use strict";
     const PACKS = window.BUS_PACKS;
     const GROUPS = window.BUS_GROUPS;
+    /* 🌐 나라별 모국어 표기 (🇺🇸 English (US) / 🇬🇧 English (UK) 구분) */
+    const GROUP_NATIVE = { kr: "", jp: "日本", us: "English (US)", uk: "English (UK)", de: "Deutschland", world: "" };
+    const PACK_NATIVE = {
+      tokyo: "東京", kyoto: "京都", osaka: "大阪", fukuoka: "福岡", sapporo: "札幌", nagoya: "名古屋",
+      nyc: "New York", la: "Los Angeles", sf: "San Francisco", chicago: "Chicago", dc: "Washington DC", boston: "Boston", vegas: "Las Vegas",
+      london: "London", manchester: "Manchester", edinburgh: "Edinburgh", liverpool: "Liverpool", oxford: "Oxford", brighton: "Brighton",
+      berlin: "Berlin", munich: "München", frankfurt: "Frankfurt", hamburg: "Hamburg", heidelberg: "Heidelberg"
+    };
+    function escHTML(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    function biHTML(ko, nat) {
+      const k = escHTML(ko);
+      return nat ? `<span class="bi-ko">${k}</span><span class="bi-nat">${escHTML(nat)}</span>` : k;
+    }
+    function stopBilingual(stop) {
+      const raw = String(stop == null ? "" : stop);
+      if (!raw) return { ko: "", nat: "" };
+      const pid = (current && current._pack) || city;
+      const gid = (groupOf(pid) || {}).id || "kr";
+      const ko = koReading(raw);
+      if (gid === "kr") return { ko: ko, nat: "" };
+      return { ko: ko, nat: raw };
+    }
+    function stopBiText(stop) {
+      const b = stopBilingual(stop);
+      return b.nat ? `${b.ko} - ${b.nat}` : b.ko;
+    }
 
     /* 권역별 차창 밖 풍경 풀 — 문제마다 랜덤, 연속 중복 없음 */
     const SC = {
@@ -964,7 +1007,7 @@
     const TTS_SUPPORTED = ("speechSynthesis" in window) && (typeof SpeechSynthesisUtterance !== "undefined");
     const LANG_CYCLE = [
       { code: "ko-KR", label: "🇰🇷 한국어" },
-      { code: "en-US", label: "🇺🇸 English" },
+      { code: "en-US", label: "🇺🇸 English (US)" },
       { code: "ja-JP", label: "🇯🇵 日本語" },
       { code: "de-DE", label: "🇩🇪 Deutsch" },
       { code: "en-GB", label: "🇬🇧 English (UK)" }
@@ -1141,7 +1184,7 @@
       ["Old Trafford", "올드 트래퍼드"],
       ["Princes Street", "프린시스 스트리트"],
       ["Waverley Station", "웨이벌리 역"],
-      ["Liverpool Lime Street", "라이미 스트리트"],
+      ["Liverpool Lime Street", "리버풀 라임 스트리트"],
       ["Albert Dock", "앨버트 도크"],
       ["Penny Lane", "펜니 레인"],
       ["Oxford Station", "옥스퍼드 역"],
@@ -1150,6 +1193,8 @@
       ["Brighton Station", "브라이턴 역"],
       ["Palace Pier", "팰리스 피어"],
       ["The Lanes", "더 레인스"],
+      ["Leith", "리스"],
+      ["Anfield", "안필드"],
       ["Trafalgar Square", "트라팔가 광장"],
       ["Oxford Street", "옥스퍼드 스트리트"],
       ["Tottenham Court Road", "토트넘 코트 로드"],
@@ -1283,10 +1328,24 @@
     function pickVoice(lang, gender) {
       let voices = [];
       try { voices = window.speechSynthesis.getVoices() || []; } catch (_) { return null; }
-      const want = String(lang || "").toLowerCase();
+      const want = String(lang || "").toLowerCase().replace("_", "-");
       const base = want.slice(0, 2);
       const norm = (l) => String(l || "").toLowerCase().replace("_", "-");
       let cands = voices.filter((v) => norm(v.lang) === want);
+      if (!cands.length && base === "en") {
+        /* 🇺🇸 en-US ↔ 🇬🇧 en-GB 분리: 같은 로케일 보이스가 없으면 이름·로케일 단서로 영국/미국 보이스를 우선 선택 */
+        const allEn = voices.filter((v) => norm(v.lang).indexOf("en") === 0);
+        const gbHint = /(united kingdom|\(uk\)|uk english|google uk|en-gb|daniel|serena|kate|oliver|arthur|martha|stephanie|libby|sonia|ryan|george|hannah|moira|fiona|tessa|malcolm)/i;
+        const usHint = /(united states|\(us\)|us english|google us|en-us|samantha|alex|fred|victoria|karen|allison|susan|ava|zoe|tom|aaron|nick|joanna|matthew|justin|aria|guy|davis|jenny|michelle|ana)/i;
+        if (want === "en-gb" || want.indexOf("-gb") > 0) {
+          const gb = allEn.filter((v) => norm(v.lang) === "en-gb" || gbHint.test(String(v.name || "")));
+          if (gb.length) cands = gb;
+        } else {
+          const us = allEn.filter((v) => norm(v.lang) === "en-us" || (!norm(v.lang).startsWith("en-gb") && usHint.test(String(v.name || ""))));
+          if (us.length) cands = us;
+          else cands = allEn.filter((v) => !norm(v.lang).startsWith("en-gb"));
+        }
+      }
       if (!cands.length) cands = voices.filter((v) => norm(v.lang).indexOf(base) === 0);
       if (!cands.length) return null;
       if (gender === "female" || gender === "male") {
@@ -1627,7 +1686,26 @@
       }
       return GROUPS[0];
     }
-    function packLabel(id) { return groupOf(id).flag + " " + packOf(id).label; }
+    function packNative(id) {
+      const p = packOf(id);
+      if (p.union) return GROUP_NATIVE[groupOf(id).id] || "";
+      return PACK_NATIVE[id] || "";
+    }
+    function packBilingualName(id) {
+      const p = packOf(id);
+      if (p.union) {
+        const g = groupOf(id);
+        if (id === "world") return "전세계";
+        const nat = GROUP_NATIVE[g.id] || "";
+        return g.label + (nat ? " - " + nat : "") + " 전국";
+      }
+      const nat = PACK_NATIVE[id] || "";
+      return p.label + (nat ? " - " + nat : "");
+    }
+    function packLabel(id) {
+      const g = groupOf(id);
+      return g.flag + " " + packBilingualName(id);
+    }
     function catText(pack, cat) {
       let c = String(cat || "");
       const label = String((pack && pack.label) || "");
@@ -1780,7 +1858,7 @@
 
       document.body.dataset.group = groupOf(city).id;
       setScenery(pickScenery(picked.pack));
-      document.getElementById("winBadge").textContent = packLabel(city) + " · " + pack.label;
+      document.getElementById("winBadge").textContent = packLabel(packId);
       document.getElementById("qCount").textContent = "Q" + qNum;
       const ri = routeInfo(current, pack, packId);
       const boardEl = document.getElementById("bitBoard");
@@ -1790,7 +1868,7 @@
       const typeEl = document.getElementById("bitType");
       if (typeEl) typeEl.textContent = ri.label;
       document.getElementById("routePlate").textContent = ri.name;
-      document.getElementById("qCategory").textContent = pack.label + " · " + catText(pack, current.cat);
+      document.getElementById("qCategory").textContent = packBilingualName(packId) + " · " + catText(pack, current.cat);
 
       const lbl1 = document.getElementById("annLbl1");
       const val1 = document.getElementById("annVal1");
@@ -1803,8 +1881,9 @@
       val2.textContent = "?";
       if (current.kind === "stop") {
         lbl1.textContent = "이번 정류장";
-        val1.className = "ann-val";
-        val1.textContent = displayText(current.stop);
+        const sbi = stopBilingual(current.stop);
+        val1.className = "ann-val bi";
+        val1.innerHTML = biHTML(sbi.ko, sbi.nat);
         mid.classList.remove("hide");
         lbl2.textContent = "다음 정류장";
         qSub.className = "q-sub";
@@ -1823,7 +1902,7 @@
       resetRouteBar();
       beginEta();
       const tickerLine = current.kind === "stop"
-        ? "◆ " + (pack.bit || "BUS BIT") + " ◆ 이번 정류장 " + displayText(current.stop) + " ◆ " + displayText(current.q) + " ◆ "
+        ? "◆ " + (pack.bit || "BUS BIT") + " ◆ 이번 정류장 " + stopBiText(current.stop) + " ◆ " + displayText(current.q) + " ◆ "
         : "◆ " + (pack.bit || "BUS BIT") + " ◆ " + displayText(current.q) + " ◆";
       updateBitTicker(tickerLine);
       document.getElementById("feedbackBox").className = "feedback";
@@ -2208,6 +2287,9 @@
       const krChips = codes.slice(0, 3).map((r) => '<em class="rt" style="--rc:' + r[1] + '">' + r[0] + "</em>").join("");
       const bu = codes.slice(0, 3).map((r) => '<em class="bu" style="--rc:' + r[1] + '">' + r[0] + "</em>").join("");
       const foot = '<span class="muted cnt">' + (s.sub || "") + '</span><span class="cnt" style="color:#16283c">' + (s.count || "") + "</span>";
+      const nameHTML = s.nat
+        ? '<span class="pl-ko">' + escHTML(s.label) + '</span><i class="pl-nat"> · ' + escHTML(s.nat) + "</i>"
+        : escHTML(s.label);
       if (s.kind === "kr") {
         return '<span class="plate kr" style="--c:' + c + '">' +
           '<span class="kr-head"><b>' + s.label + "</b><i>" + (s.sid || "") + "</i></span>" +
@@ -2217,7 +2299,7 @@
       }
       if (s.kind === "jp") {
         return '<span class="plate jp" style="--c:' + c + '">' +
-          '<span class="jp-top"><span class="jp-num">' + (s.sid || "") + '</span><b class="jp-name">' + s.label + "</b></span>" +
+          '<span class="jp-top"><span class="jp-num">' + (s.sid || "") + '</span><b class="jp-name">' + nameHTML + "</b></span>" +
           '<span class="jp-routes">' + krChips + "</span>" +
           '<span class="jp-line"></span>' +
           '<span class="foot">' + foot + "</span>" +
@@ -2226,7 +2308,7 @@
       if (s.kind === "de") {
         const chips = codes.slice(0, 3).map((r) => '<em class="rt" style="--rc:' + r[1] + '">' + r[0] + "</em>").join("");
         return '<span class="plate de" style="--c:' + c + '">' +
-          '<span class="de-row"><span class="de-h">H</span><span><b class="de-name">' + s.label + "</b>" +
+          '<span class="de-row"><span class="de-h">H</span><span><b class="de-name">' + nameHTML + "</b>" +
           '<span class="de-sub">' + (s.sid || "") + "</span></span></span>" +
           '<span class="de-routes">' + chips + "</span>" +
           '<span class="foot">' + foot + "</span>" +
@@ -2235,7 +2317,7 @@
       if (s.kind === "us") {
         return '<span class="plate us" style="--c:' + c + '">' +
           '<span class="us-top">BUS STOP</span>' +
-          '<span class="us-name">' + s.label + "</span>" +
+          '<span class="us-name">' + nameHTML + "</span>" +
           '<span class="us-routes">' + bu + "</span>" +
           '<span class="foot">' + foot + "</span>" +
           "</span>";
@@ -2243,13 +2325,13 @@
       if (s.kind === "uk") {
         return '<span class="plate uk" style="--c:' + c + '">' +
           '<span class="uk-top"><span class="uk-roundel"><b>' + ((codes[0] || [""])[0]) + "</b></span>" +
-          '<b class="uk-name">' + s.label + "</b></span>" +
+          '<b class="uk-name">' + nameHTML + "</b></span>" +
           '<span class="uk-routes">' + krChips + "</span>" +
           '<span class="foot">' + foot + "</span>" +
           "</span>";
       }
       return '<span class="plate world" style="--c:' + c + '">' +
-        '<span class="wd-top"><b>' + s.label + "</b><i>" + (s.sid || "") + "</i></span>" +
+        '<span class="wd-top"><b>' + nameHTML + "</b><i>" + (s.sid || "") + "</i></span>" +
         '<span class="wd-body"><span class="muted cnt">' + (s.sub || "") + '</span><span class="cnt" style="color:#16283c">' + (s.count || "") + "</span></span>" +
         "</span>";
     }
@@ -2261,11 +2343,14 @@
         const meta = BUS_MAP.meta[g.id] || {};
         const tot = countryTotals(g.id);
         const on = g.id === mapView;
+        const gnat = GROUP_NATIVE[g.id] || "";
         return '<button class="mh-tab' + (on ? " active" : "") + '" type="button" role="tab" aria-selected="' + on +
           '" data-ck="' + g.id + '" style="--c:' + (meta.c1 || "#0b74d1") + '">' +
           '<span class="tab-bar"></span>' +
           (g.flag ? '<span class="tab-flag">' + g.flag + "</span>" : "") +
-          "<b>" + g.label + "</b><i>" + tot.packs + "팩</i></button>";
+          "<b>" + g.label + "</b>" +
+          (gnat ? '<em class="tab-nat">- ' + escHTML(gnat) + "</em>" : "") +
+          "<i>" + tot.packs + "팩</i></button>";
       }).join("");
       Array.prototype.forEach.call(box.querySelectorAll(".mh-tab"), (btn) => {
         btn.addEventListener("click", () => {
@@ -2286,8 +2371,9 @@
       const t = packStats(hubId);
       if (!btn) return;
       const isWorld = mapView === "world";
+      const hNat = GROUP_NATIVE[mapView] || "";
       btn.innerHTML = '<span class="hub-flag">' + (isWorld ? "🌍" : meta.flag) + "</span>" +
-        '<span class="hub-main"><b>' + (isWorld ? "전세계 전 노선" : meta.short + " 전국 노선") + " · " + (pack.bit || "BUS BIT") + "</b>" +
+        '<span class="hub-main"><b>' + (isWorld ? "전세계 - World 전 노선" : meta.short + (hNat ? " - " + escHTML(hNat) : "") + " 전국 노선") + " · " + (pack.bit || "BUS BIT") + "</b>" +
         "<em>" + (isWorld ? "5개국 30권역" : t.cities + "권역") + " · " + t.total + "문제 · " + (pack.note || "") + "</em></span>" +
         '<span class="hub-go">탑승 →</span>';
       btn.classList.toggle("is-active", city === hubId);
@@ -2312,11 +2398,12 @@
           const tot = countryTotals(ck);
           const pt = geo.pts[ck];
           if (!pt) return;
+          const wnat = GROUP_NATIVE[ck] || "";
           specs.push({
             key: ck, ck: ck,
             x: pt[0], y: pt[1],
-            html: plateHTML({ kind: meta.sign, label: meta.short, sid: "", sub: tot.packs + "팩", count: tot.q + "문제", c: meta.c1, codes: [] }),
-            title: meta.name + " 지도 보기"
+            html: plateHTML({ kind: meta.sign, label: meta.short, nat: wnat, sid: "", sub: tot.packs + "팩", count: tot.q + "문제", c: meta.c1, codes: [] }),
+            title: meta.name + (wnat ? " - " + wnat : "") + " 지도 보기"
           });
         });
       } else {
@@ -2328,15 +2415,16 @@
           const st = BUS_MAP.signs[pid] || {};
           const t = packStats(pid);
           const meta = BUS_MAP.meta[view] || {};
+          const cnat = PACK_NATIVE[pid] || "";
           specs.push({
             key: pid, ck: view,
             x: pt[0], y: pt[1],
             html: plateHTML({
-              kind: meta.sign, label: packOf(pid).label, sid: st.sid || "",
+              kind: meta.sign, label: packOf(pid).label, nat: cnat, sid: st.sid || "",
               sub: t.stops + "정류장", count: t.total + "문제",
               c: st.c || meta.c1, codes: st.codes || []
             }),
-            title: packOf(pid).label + " · " + t.total + "문제"
+            title: packOf(pid).label + (cnat ? " - " + cnat : "") + " · " + t.total + "문제"
           });
         });
       }
@@ -2547,7 +2635,15 @@
       e.currentTarget.classList.toggle("on", pronMode);
       e.currentTarget.textContent = pronMode ? "한글발음 ON" : "한글발음";
       if (current) {
-        document.getElementById("annVal1").textContent = displayText(current.kind === "stop" ? current.stop : catText(packOf(current._pack || city), current.cat));
+        const v1 = document.getElementById("annVal1");
+        if (current.kind === "stop") {
+          const sbi2 = stopBilingual(current.stop);
+          v1.className = "ann-val bi";
+          v1.innerHTML = biHTML(sbi2.ko, sbi2.nat);
+        } else {
+          v1.className = "ann-val";
+          v1.textContent = displayText(catText(packOf(current._pack || city), current.cat));
+        }
         document.getElementById("qSub").textContent = displayText(current.q);
         const btns = document.querySelectorAll(".choice-btn span:last-child");
         if (current._mixed) {

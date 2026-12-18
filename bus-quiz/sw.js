@@ -1,4 +1,4 @@
-const CACHE = "bus-quiz-v8";
+const CACHE = "bus-quiz-v9";
 const SHELL = [
   "./",
   "./index.html",
