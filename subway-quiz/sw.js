@@ -1,22 +1,92 @@
-const CACHE = "subway-quiz-v6";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
+const CACHE = "subway-quiz-v7";
+const PRECACHE = [
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-maskable-192.png",
+  "./icon-maskable-512.png",
+  "./apple-touch-icon.png",
+  "./favicon-32.png",
+  "./assets/de-2.jpg",
+  "./assets/de-berlin.jpg",
+  "./assets/de-munich.jpg",
+  "./assets/jp-fuji.jpg",
+  "./assets/jp-fukuoka.jpg",
+  "./assets/jp-kyoto.jpg",
+  "./assets/jp-nagoya.jpg",
+  "./assets/jp-osaka.jpg",
+  "./assets/jp-sapporo.jpg",
+  "./assets/jp-tokyo-shibuya.jpg",
+  "./assets/kr-busan-gamcheon.jpg",
+  "./assets/kr-busan.jpg",
+  "./assets/kr-daegu-monorail.jpg",
+  "./assets/kr-daegu.jpg",
+  "./assets/kr-daejeon.jpg",
+  "./assets/kr-gwangju.jpg",
+  "./assets/kr-gyeongbokgung.jpg",
+  "./assets/kr-han-river.jpg",
+  "./assets/kr-lotte-tower.jpg",
+  "./assets/train-interior.webp",
+  "./assets/train-seat.jpg",
+  "./assets/train-wall.jpg",
+  "./assets/uk-2.jpg",
+  "./assets/uk-london.jpg",
+  "./assets/us-2.jpg",
+  "./assets/us-boston.jpg",
+  "./assets/us-chicago.jpg",
+  "./assets/us-la.jpg",
+  "./assets/us-manhattan.jpg",
+  "./assets/us-washingtondc.jpg"
+];
 
+/* 설치: 앱 껍데기와 게임 에셋 전체를 미리 캐시해 오프라인에서도 바로 실행 */
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE && k.startsWith("subway-quiz-")).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
 
+/* 페이지는 네트워크 먼저(새 버전 즉시 반영), 오프라인이면 캐시. 에셋은 캐시 먼저 */
 self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  const isPage = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("index.html");
+
+  if (isPage) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match("./index.html")))
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+        }
+        return res;
+      });
+    })
   );
 });

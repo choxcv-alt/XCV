@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#031026"/>
+      <stop offset="0.46" stop-color="#0a3c7d"/>
+      <stop offset="1" stop-color="#041324"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#5fd8ff" stop-opacity="0.68"/>
+      <stop offset="0.52" stop-color="#1a79d8" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#041026" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.34" stop-color="#e4f2ff"/>
+      <stop offset="0.7" stop-color="#a5c6e8"/>
+      <stop offset="1" stop-color="#5c88b6"/>
+    </linearGradient>
+    <linearGradient id="glassG" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#06182b"/>
+      <stop offset="0.42" stop-color="#11538a"/>
+      <stop offset="1" stop-color="#39b3ee"/>
+    </linearGradient>
+    <linearGradient id="roadG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1d36"/>
+      <stop offset="1" stop-color="#020810"/>
+    </linearGradient>
+    <linearGradient id="bumperG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#213b5e"/>
+      <stop offset="1" stop-color="#081524"/>
+    </linearGradient>
+    <pattern id="led" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="4.5" cy="4.5" r="1.4" fill="#ffb020" opacity="0.22"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="15" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowSoft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="busClip">
+      <path d="M 366 250 Q 512 228 658 250 L 716 636 Q 720 702 652 704 L 372 704 Q 304 702 308 636 Z"/>
+    </clipPath>
+    <clipPath id="glassClip">
+      <rect x="330" y="382" width="364" height="200" rx="30"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="512" cy="460" r="480" fill="url(#halo)"/>
+
+  <!-- city skyline & bokeh -->
+  <g opacity="0.5">
+    <path d="M 0 760 L 0 560 L 74 560 L 74 500 L 140 500 L 140 604 L 206 604 L 206 470 L 262 470 L 262 612 L 300 612 L 300 760 Z" fill="#082b55"/>
+    <path d="M 1024 760 L 1024 540 L 956 540 L 956 486 L 890 486 L 890 590 L 824 590 L 824 452 L 768 452 L 768 604 L 730 604 L 730 760 Z" fill="#082b55"/>
+    <g fill="#ffe39a">
+      <rect x="92" y="522" width="10" height="14"/><rect x="112" y="548" width="10" height="14"/>
+      <rect x="222" y="498" width="10" height="14"/><rect x="240" y="528" width="10" height="14"/>
+      <rect x="906" y="508" width="10" height="14"/><rect x="930" y="556" width="10" height="14"/>
+      <rect x="780" y="482" width="10" height="14"/><rect x="800" y="530" width="10" height="14"/>
+    </g>
+  </g>
+  <g fill="#9fe6ff">
+    <circle cx="120" cy="250" r="7" opacity="0.5"/>
+    <circle cx="904" cy="236" r="8" opacity="0.45"/>
+    <circle cx="204" cy="150" r="5" opacity="0.6"/>
+    <circle cx="836" cy="140" r="5" opacity="0.55"/>
+  </g>
+
+  <!-- road -->
+  <path d="M 0 792 L 1024 792 L 1024 1024 L 0 1024 Z" fill="url(#roadG)"/>
+  <path d="M 0 792 L 1024 792" stroke="#3bb7ff" stroke-width="6" opacity="0.45"/>
+  <g fill="#cfe8ff" opacity="0.3">
+    <path d="M 96 1024 L 150 812 L 172 812 L 140 1024 Z"/>
+    <path d="M 928 1024 L 874 812 L 852 812 L 884 1024 Z"/>
+  </g>
+
+  <!-- bus -->
+  <rect x="416" y="212" width="192" height="42" rx="18" fill="#d3e8ff" stroke="#0a2138" stroke-width="6"/>
+
+  <!-- mirrors -->
+  <rect x="272" y="420" width="46" height="16" rx="8" fill="#9fc4e6"/>
+  <rect x="244" y="402" width="40" height="102" rx="16" fill="#102a48" stroke="#6fd0ff" stroke-width="6"/>
+  <rect x="706" y="420" width="46" height="16" rx="8" fill="#9fc4e6"/>
+  <rect x="740" y="402" width="40" height="102" rx="16" fill="#102a48" stroke="#6fd0ff" stroke-width="6"/>
+
+  <path d="M 366 250 Q 512 228 658 250 L 716 636 Q 720 702 652 704 L 372 704 Q 304 702 308 636 Z" fill="url(#bodyG)" stroke="#051d3b" stroke-width="9"/>
+  <g clip-path="url(#busClip)">
+    <path d="M 320 470 L 380 470 L 330 704 L 280 704 Z" fill="#ffffff" opacity="0.3"/>
+    <rect x="280" y="590" width="464" height="36" fill="#0b74d1"/>
+    <rect x="280" y="626" width="464" height="8" fill="#6fe0ff" opacity="0.85"/>
+    <rect x="290" y="662" width="444" height="50" fill="url(#bumperG)"/>
+    <path d="M 688 262 L 730 630 L 688 700 Z" fill="#12325a" opacity="0.28"/>
+  </g>
+
+  <!-- destination LED board -->
+  <rect x="372" y="274" width="280" height="80" rx="13" fill="#050f09" stroke="#1e3a28" stroke-width="6"/>
+  <rect x="378" y="280" width="268" height="68" rx="9" fill="url(#led)"/>
+  <text x="512" y="337" text-anchor="middle" font-family="'Liberation Sans','DejaVu Sans',Arial,sans-serif" font-weight="900" font-size="58" letter-spacing="2" fill="#ffbe2e" filter="url(#glowSoft)">9401</text>
+
+  <!-- windshield -->
+  <rect x="330" y="382" width="364" height="200" rx="30" fill="url(#glassG)" stroke="#071b30" stroke-width="8"/>
+  <g clip-path="url(#glassClip)">
+    <path d="M 356 372 L 440 370 L 386 590 L 322 590 Z" fill="#ffffff" opacity="0.2"/>
+    <path d="M 470 370 L 504 370 L 444 590 L 418 590 Z" fill="#ffffff" opacity="0.11"/>
+    <rect x="330" y="536" width="364" height="50" rx="14" fill="#5fe4ff" opacity="0.26"/>
+    <circle cx="596" cy="482" r="20" fill="#04101e" opacity="0.6"/>
+    <ellipse cx="596" cy="534" rx="40" ry="30" fill="#04101e" opacity="0.6"/>
+    <circle cx="596" cy="556" r="34" fill="none" stroke="#04101e" stroke-width="8" opacity="0.55"/>
+  </g>
+  <path d="M 484 580 L 420 486" stroke="#06121f" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="484" cy="580" r="10" fill="#06121f"/>
+  <path d="M 556 580 L 622 486" stroke="#06121f" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="556" cy="580" r="10" fill="#06121f"/>
+
+  <!-- lights, grille, plate -->
+  <g>
+    <rect x="314" y="606" width="34" height="18" rx="9" fill="#ffb020"/>
+    <rect x="676" y="606" width="34" height="18" rx="9" fill="#ffb020"/>
+    <circle cx="362" cy="642" r="42" fill="#0a223d" stroke="#5cc8ff" stroke-width="7"/>
+    <circle cx="362" cy="642" r="28" fill="#fffbe8" filter="url(#glow)"/>
+    <circle cx="362" cy="642" r="13" fill="#ffffff"/>
+    <circle cx="662" cy="642" r="42" fill="#0a223d" stroke="#5cc8ff" stroke-width="7"/>
+    <circle cx="662" cy="642" r="28" fill="#fffbe8" filter="url(#glow)"/>
+    <circle cx="662" cy="642" r="13" fill="#ffffff"/>
+    <g fill="#44648a" opacity="0.9">
+      <rect x="452" y="604" width="120" height="10" rx="5"/>
+      <rect x="452" y="622" width="120" height="10" rx="5"/>
+      <rect x="452" y="640" width="120" height="10" rx="5"/>
+    </g>
+    <rect x="460" y="672" width="104" height="24" rx="6" fill="#eaf4ff" stroke="#6da6d8" stroke-width="4"/>
+  </g>
+
+  <!-- bus route ribbon with stops -->
+  <path d="M 76 882 C 244 824 388 904 512 868 C 640 830 780 822 948 872" fill="none" stroke="#4be6ff" stroke-width="18" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M 76 882 C 244 824 388 904 512 868 C 640 830 780 822 948 872" fill="none" stroke="#9af2ff" stroke-width="6" stroke-linecap="round"/>
+  <g>
+    <circle cx="170" cy="860" r="24" fill="#ffffff" stroke="#0b74d1" stroke-width="10"/>
+    <circle cx="170" cy="860" r="8" fill="#0b74d1"/>
+    <circle cx="512" cy="868" r="28" fill="#ffffff" stroke="#0b74d1" stroke-width="11"/>
+    <circle cx="512" cy="868" r="10" fill="#0b74d1"/>
+    <circle cx="860" cy="850" r="24" fill="#ffffff" stroke="#0b74d1" stroke-width="10"/>
+    <circle cx="860" cy="850" r="8" fill="#0b74d1"/>
+  </g>
+</svg>

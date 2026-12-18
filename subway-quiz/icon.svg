@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#020917"/>
+      <stop offset="0.48" stop-color="#07275a"/>
+      <stop offset="1" stop-color="#030d1c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.44" r="0.62">
+      <stop offset="0" stop-color="#2ec4ff" stop-opacity="0.72"/>
+      <stop offset="0.5" stop-color="#1665d8" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#041026" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringG" x1="0.08" y1="0.05" x2="0.92" y2="0.95">
+      <stop offset="0" stop-color="#5df4ff"/>
+      <stop offset="0.26" stop-color="#2ee07a"/>
+      <stop offset="0.5" stop-color="#ffd23c"/>
+      <stop offset="0.74" stop-color="#ff5b8a"/>
+      <stop offset="1" stop-color="#8a78ff"/>
+    </linearGradient>
+    <linearGradient id="bodyG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.3" stop-color="#e3f0ff"/>
+      <stop offset="0.68" stop-color="#9bb9dc"/>
+      <stop offset="1" stop-color="#4a678d"/>
+    </linearGradient>
+    <linearGradient id="glassG" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#061426"/>
+      <stop offset="0.42" stop-color="#145082"/>
+      <stop offset="1" stop-color="#46b9f2"/>
+    </linearGradient>
+    <linearGradient id="bumperG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f3a5c"/>
+      <stop offset="1" stop-color="#091728"/>
+    </linearGradient>
+    <pattern id="led" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="4.5" cy="4.5" r="1.4" fill="#ffb020" opacity="0.22"/>
+    </pattern>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowSoft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="trainClip">
+      <path d="M 358 260 Q 512 238 666 260 L 716 634 Q 722 700 658 704 L 366 704 Q 302 700 308 634 Z"/>
+    </clipPath>
+    <clipPath id="glassClip">
+      <path d="M 370 398 Q 512 380 654 398 L 674 522 Q 678 556 642 558 L 382 558 Q 346 556 350 522 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="512" cy="470" r="470" fill="url(#halo)"/>
+
+  <!-- speed streaks -->
+  <g stroke-linecap="round" opacity="0.4">
+    <path d="M 70 236 L 226 322" stroke="#58c7ff" stroke-width="10"/>
+    <path d="M 110 168 L 208 214" stroke="#7fd4ff" stroke-width="6"/>
+    <path d="M 954 236 L 798 322" stroke="#ff6d9c" stroke-width="10"/>
+    <path d="M 914 168 L 816 214" stroke="#ffc85a" stroke-width="6"/>
+    <path d="M 52 560 L 128 520" stroke="#8b7dff" stroke-width="8"/>
+    <path d="M 972 560 L 896 520" stroke="#2ee07a" stroke-width="8"/>
+  </g>
+  <g fill="#8fe6ff">
+    <circle cx="86" cy="404" r="8" opacity="0.55"/>
+    <circle cx="940" cy="404" r="8" opacity="0.55"/>
+    <circle cx="176" cy="112" r="5" opacity="0.7"/>
+    <circle cx="858" cy="118" r="6" opacity="0.6"/>
+  </g>
+
+  <!-- tunnel interior -->
+  <circle cx="512" cy="472" r="336" fill="#04101f"/>
+  <circle cx="512" cy="472" r="316" fill="#06162e"/>
+  <path d="M 260 360 A 300 300 0 0 1 764 360" fill="none" stroke="#1d4f86" stroke-width="10" opacity="0.7"/>
+  <path d="M 225 472 A 287 287 0 0 0 799 472" fill="none" stroke="#0f3058" stroke-width="8" opacity="0.8"/>
+
+  <!-- metro lines bursting toward viewer -->
+  <g fill="none" stroke-linecap="round" filter="url(#glowSoft)">
+    <path d="M 112 924 C 206 842 330 760 456 704" stroke="#1e8fff" stroke-width="22"/>
+    <path d="M 912 924 C 818 842 694 760 568 704" stroke="#2ee07a" stroke-width="22"/>
+    <path d="M 330 960 C 392 866 456 786 500 708" stroke="#ff9d2e" stroke-width="20"/>
+    <path d="M 694 960 C 632 866 568 786 524 708" stroke="#ff4f8b" stroke-width="20"/>
+  </g>
+
+  <!-- neon ring -->
+  <circle cx="512" cy="472" r="336" fill="none" stroke="url(#ringG)" stroke-width="40" filter="url(#glow)"/>
+  <circle cx="512" cy="472" r="336" fill="none" stroke="url(#ringG)" stroke-width="34"/>
+  <circle cx="512" cy="472" r="310" fill="none" stroke="#a9f0ff" stroke-opacity="0.35" stroke-width="6"/>
+
+  <!-- train -->
+  <rect x="438" y="224" width="148" height="42" rx="16" fill="#c6dcf5" stroke="#0a2138" stroke-width="6"/>
+  <path d="M 358 260 Q 512 238 666 260 L 716 634 Q 722 700 658 704 L 366 704 Q 302 700 308 634 Z" fill="url(#bodyG)" stroke="#061a33" stroke-width="9"/>
+  <g clip-path="url(#trainClip)">
+    <path d="M 320 470 L 380 470 L 330 704 L 280 704 Z" fill="#ffffff" opacity="0.35"/>
+    <rect x="280" y="566" width="464" height="34" fill="#0b63c9"/>
+    <rect x="280" y="600" width="464" height="8" fill="#7fe4ff" opacity="0.85"/>
+    <rect x="286" y="652" width="452" height="60" fill="url(#bumperG)"/>
+    <rect x="336" y="672" width="352" height="10" rx="5" fill="#ffcf33" opacity="0.92"/>
+    <path d="M 690 268 L 730 630 L 690 700 Z" fill="#12325a" opacity="0.28"/>
+  </g>
+
+  <!-- LED destination board -->
+  <rect x="374" y="288" width="276" height="82" rx="14" fill="#050f09" stroke="#1e3a28" stroke-width="6"/>
+  <rect x="380" y="294" width="264" height="70" rx="10" fill="url(#led)"/>
+  <text x="512" y="348" text-anchor="middle" font-family="'Noto Sans CJK KR','Noto Sans KR','Liberation Sans',sans-serif" font-weight="900" font-size="56" fill="#ffc233" filter="url(#glowSoft)">2호선</text>
+
+  <!-- windshield -->
+  <path d="M 370 398 Q 512 380 654 398 L 674 522 Q 678 556 642 558 L 382 558 Q 346 556 350 522 Z" fill="url(#glassG)" stroke="#06152a" stroke-width="8"/>
+  <g clip-path="url(#glassClip)">
+    <path d="M 392 390 L 474 380 L 420 560 L 356 560 Z" fill="#ffffff" opacity="0.2"/>
+    <path d="M 506 380 L 538 380 L 476 560 L 448 560 Z" fill="#ffffff" opacity="0.11"/>
+    <rect x="348" y="520" width="330" height="40" rx="12" fill="#5fe4ff" opacity="0.28"/>
+    <circle cx="602" cy="486" r="17" fill="#04101e" opacity="0.55"/>
+    <ellipse cx="602" cy="532" rx="36" ry="26" fill="#04101e" opacity="0.55"/>
+  </g>
+  <path d="M 518 556 L 606 470" stroke="#0a1626" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="518" cy="556" r="10" fill="#0a1626"/>
+  <path d="M 420 556 L 500 474" stroke="#0a1626" stroke-width="7" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- headlights & route badge -->
+  <g>
+    <circle cx="382" cy="622" r="42" fill="#0a223d" stroke="#5cc8ff" stroke-width="7"/>
+    <circle cx="382" cy="622" r="28" fill="#effcff" filter="url(#glow)"/>
+    <circle cx="382" cy="622" r="13" fill="#ffffff"/>
+    <circle cx="642" cy="622" r="42" fill="#0a223d" stroke="#5cc8ff" stroke-width="7"/>
+    <circle cx="642" cy="622" r="28" fill="#effcff" filter="url(#glow)"/>
+    <circle cx="642" cy="622" r="13" fill="#ffffff"/>
+    <circle cx="512" cy="622" r="34" fill="#00a84d" stroke="#eafff2" stroke-width="6"/>
+    <text x="512" y="638" text-anchor="middle" font-family="'Liberation Sans',Arial,sans-serif" font-weight="900" font-size="44" fill="#ffffff">2</text>
+  </g>
+</svg>

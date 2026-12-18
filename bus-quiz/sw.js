@@ -1,33 +1,69 @@
-const CACHE = "bus-quiz-v10";
-const SHELL = [
+const CACHE = "bus-quiz-v11";
+const PRECACHE = [
   "./",
   "./index.html",
   "./packs.js",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
+  "./icon-maskable-192.png",
+  "./icon-maskable-512.png",
+  "./apple-touch-icon.png",
+  "./favicon-32.png",
+  "./assets/bg-airport-2.jpg",
+  "./assets/bg-airport.jpg",
+  "./assets/bg-berlin-2.jpg",
+  "./assets/bg-berlin.jpg",
+  "./assets/bg-busan-2.jpg",
+  "./assets/bg-busan.jpg",
+  "./assets/bg-daegu-2.jpg",
+  "./assets/bg-daegu.jpg",
+  "./assets/bg-daejeon-2.jpg",
+  "./assets/bg-daejeon.jpg",
+  "./assets/bg-heidelberg-2.jpg",
+  "./assets/bg-heidelberg.jpg",
+  "./assets/bg-kyoto-2.jpg",
+  "./assets/bg-kyoto.jpg",
+  "./assets/bg-la-2.jpg",
+  "./assets/bg-la.jpg",
+  "./assets/bg-london-2.jpg",
+  "./assets/bg-london.jpg",
+  "./assets/bg-munich-2.jpg",
+  "./assets/bg-munich.jpg",
+  "./assets/bg-nyc-2.jpg",
+  "./assets/bg-nyc.jpg",
+  "./assets/bg-osaka-2.jpg",
+  "./assets/bg-osaka.jpg",
+  "./assets/bg-seoul-2.jpg",
+  "./assets/bg-seoul.jpg",
+  "./assets/bg-sf-2.jpg",
+  "./assets/bg-sf.jpg",
+  "./assets/bg-tokyo-2.jpg",
+  "./assets/bg-tokyo.jpg",
   "./assets/bus-interior.png"
 ];
 
+/* 설치: 앱 껍데기와 게임 에셋 전체를 미리 캐시해 오프라인에서도 바로 실행 */
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE && k.startsWith("bus-quiz-")).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
 
-/* 페이지는 항상 네트워크 먼저(새 버전 즉시 반영), 풍경 이미지는 캐시 먼저 */
+/* 페이지는 네트워크 먼저(새 버전 즉시 반영), 오프라인이면 캐시. 에셋은 캐시 먼저 */
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
   const isPage = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("index.html");
 
   if (isPage) {
@@ -38,16 +74,16 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match("./index.html")))
     );
     return;
   }
 
   event.respondWith(
-    caches.match(req).then((cached) => {
+    caches.match(req, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
       return fetch(req).then((res) => {
-        if (res.ok && url.origin === self.location.origin) {
+        if (res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
         }
