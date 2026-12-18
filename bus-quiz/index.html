@@ -2533,7 +2533,6 @@
       country = groupOf(id).id;
       const pack = packOf(id);
       document.body.dataset.group = country;
-      document.getElementById("packNote").textContent = pack.label + " · " + pack.note;
       if (langAuto && pack.lang) { voiceLang = pack.lang; updateLangLabel(); }
       preloadPool(id);
       setScenery(pickScenery(pack.union ? pack.union[0] : id));
@@ -2663,7 +2662,6 @@
     renderMapBoard();
     updateLangLabel();
     updateGenderLabel();
-    document.getElementById("packNote").textContent = packOf(city).label + " · " + packOf(city).note;
     setScenery(pickScenery(city));
     startGame("stop");
 
