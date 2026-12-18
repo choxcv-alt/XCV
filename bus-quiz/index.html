@@ -115,6 +115,8 @@
     .mh-tab i {
       font-style: normal; font-size: 8.5px; font-family: "JetBrains Mono", monospace; color: #9aabbb;
     }
+    .mh-tab:focus { outline: none; }
+    .mh-tab:focus-visible { outline: 2px solid var(--c); outline-offset: 1px; }
     .mh-tab.active {
       color: #fff; border-color: transparent;
       background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #0b1220));
@@ -739,7 +741,6 @@
         <div class="mh-stage" id="mhStage">
           <svg class="mh-svg" id="mhSvg" aria-hidden="true"></svg>
           <div class="mh-pins" id="mhPins"></div>
-          <span class="mh-hint">표지판을 누르면 바로 탑승</span>
         </div>
         <button class="mh-hub" id="mhHub" type="button"></button>
         <div class="pack-note" id="packNote">서울 · 간선·지선·순환·광역 + 도심 주요 정류장</div>
