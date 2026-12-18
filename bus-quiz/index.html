@@ -76,20 +76,284 @@
       color: var(--ink-sub); white-space: nowrap;
     }
 
-    /* ── 칩 ── */
-    .chip-row { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; min-width: 0; }
-    .chip-row::-webkit-scrollbar { display: none; }
-    .chip {
-      flex: 0 0 auto; border: 1px solid var(--border); background: rgba(255,255,255,0.9); color: var(--ink-sub);
-      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    /* ══════════ 🗺️ 노선 지도 · 표지판 보드 ══════════ */
+    .map-hub {
+      position: relative; border-radius: 20px; overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #f3faff 100%);
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+      padding: 9px 9px 9px; display: flex; flex-direction: column; gap: 7px;
     }
-    .chip.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff;
-      box-shadow: 0 5px 14px var(--ring);
+    .map-hub::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0.9;
     }
-    .chip-row.country .chip { font-size: 12.5px; padding: 7px 12px; }
-    .chip-row.city .chip { font-size: 11.5px; padding: 5px 10px; }
-    .pack-note { font-size: 10.5px; color: var(--ink-sub); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mh-head { display: flex; align-items: center; gap: 6px; padding-top: 2px; }
+    .mh-kicker {
+      display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 900; color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .mh-meta {
+      font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 800; color: var(--ink-sub);
+      background: #fff; border: 1px solid var(--border); padding: 2px 6px; border-radius: 999px; white-space: nowrap;
+    }
+    .mh-toggle {
+      margin-left: auto; border: 1px solid var(--border); background: #fff; color: var(--ink-sub);
+      font-size: 10.5px; font-weight: 900; border-radius: 999px; padding: 3px 9px; cursor: pointer; white-space: nowrap;
+    }
+    .mh-toggle:active { transform: translateY(1px); }
+
+    /* 나라 탭 — 노선 안내판 느낌 */
+    .mh-tabs { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
+    .mh-tabs::-webkit-scrollbar { display: none; }
+    .mh-tab {
+      flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 5px 9px 5px 7px;
+      border-radius: 9px; border: 1px solid var(--border); background: #fff; cursor: pointer;
+      font-size: 11px; font-weight: 900; color: var(--ink-sub); position: relative; overflow: hidden;
+      box-shadow: 0 2px 5px rgba(20, 80, 140, 0.05);
+    }
+    .mh-tab .tab-bar { width: 3px; height: 15px; border-radius: 2px; background: var(--c); opacity: 0.6; flex: 0 0 auto; }
+    .mh-tab i {
+      font-style: normal; font-size: 8.5px; font-family: "JetBrains Mono", monospace; color: #9aabbb;
+    }
+    .mh-tab.active {
+      color: #fff; border-color: transparent;
+      background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 55%, #0b1220));
+      box-shadow: 0 5px 14px color-mix(in srgb, var(--c) 38%, transparent);
+    }
+    .mh-tab.active .tab-bar { background: #fff; opacity: 0.92; }
+    .mh-tab.active i { color: rgba(255, 255, 255, 0.82); }
+
+    .mh-body { display: flex; flex-direction: column; gap: 7px; }
+    .map-hub.collapsed .mh-body { display: none; }
+
+    /* 무대(지도) */
+    .mh-stage {
+      position: relative; height: clamp(272px, 76vw, 344px); border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(rgba(11, 116, 209, 0.13) 1px, transparent 1.25px) 0 0 / 13px 13px,
+        radial-gradient(120% 92% at 50% 0%, color-mix(in srgb, var(--stage-c, var(--accent)) 13%, #ffffff) 0%, #ffffff 62%),
+        linear-gradient(180deg, #f9fdff 0%, #eff8ff 100%);
+      isolation: isolate;
+    }
+    .mh-stage::after { /* 종이 질감 + 안쪽 테두리 */
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 -18px 26px rgba(20, 80, 140, 0.06);
+      border-radius: 13px;
+    }
+    .mh-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .mh-pins { position: absolute; inset: 0; pointer-events: none; }
+    .mh-north {
+      position: absolute; right: 7px; top: 6px; z-index: 4; display: flex; flex-direction: column; align-items: center;
+      font-family: "JetBrains Mono", monospace; font-size: 8px; font-weight: 800; color: var(--ink-sub);
+      opacity: 0.65; letter-spacing: 0.06em; pointer-events: none;
+    }
+    .mh-north::before {
+      content: ""; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent;
+      border-bottom: 8px solid var(--accent); opacity: 0.8; margin-bottom: 2px;
+    }
+    .mh-hint {
+      display: none; position: absolute; left: 7px; top: 6px; z-index: 4;
+      font-size: 7.5px; font-weight: 800; color: var(--ink-sub); background: rgba(255, 255, 255, 0.7);
+      border: 1px solid var(--border); border-radius: 999px; padding: 1px 6px; backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+
+    /* 표지판 핀 */
+    .pin {
+      position: absolute; left: 0; top: 0; border: 0; background: none; padding: 0; cursor: pointer;
+      pointer-events: auto; transition: filter 0.2s ease;
+      opacity: 0;
+    }
+    .mh-pins.ready .pin { opacity: 1; transition: opacity 0.3s ease, filter 0.2s ease; }
+    .pin:hover { filter: brightness(1.03) drop-shadow(0 2px 4px rgba(20, 80, 140, 0.18)); }
+    .plate {
+      display: block; text-align: left; border-radius: 6px; overflow: hidden; position: relative;
+      font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif; font-size: 10px; line-height: 1.2;
+      letter-spacing: -0.02em; color: #16283c;
+      box-shadow: 0 5px 13px rgba(16, 52, 88, 0.2), 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+      transition: box-shadow 0.2s ease, transform 0.16s ease;
+    }
+    .pin.is-active .plate {
+      box-shadow: 0 0 0 2.5px var(--accent), 0 9px 20px rgba(11, 116, 209, 0.3);
+      transform: translateY(-1px);
+    }
+    .pin:active .plate { transform: translateY(1px); }
+    .plate .muted { color: #7a8ea3; font-weight: 800; }
+    .plate .cnt { font-family: "JetBrains Mono", monospace; font-size: 8px; font-weight: 800; }
+
+    /* 🇰🇷 한국 — 간선/지선/광역 컬러 헤더 정류장 표지판 */
+    .plate.kr { width: 96px; background: #fff; border: 1px solid #c8d8e8; }
+    .plate.kr .kr-head {
+      display: flex; align-items: center; gap: 3px; background: var(--c); color: #fff; padding: 2px 6px 2.5px;
+    }
+    .plate.kr .kr-head b { white-space: nowrap; font-size: 10.5px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
+    .plate.kr .kr-head i {
+      font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 7px; margin-left: auto;
+      opacity: 0.9; letter-spacing: 0.02em;
+    }
+    .plate.kr .kr-routes { display: flex; gap: 2px; padding: 3px 5px 2px; flex-wrap: nowrap; }
+    .plate.kr .rt {
+      font-style: normal; font-size: 8px; font-weight: 900; color: #fff; background: var(--rc);
+      border-radius: 3px; padding: 0.5px 3px; line-height: 1.35; white-space: nowrap;
+    }
+    .plate .foot { display: flex; justify-content: space-between; padding: 0 5px 2.5px; }
+    .plate .kr-routes:empty, .plate .jp-routes:empty, .plate .de-routes:empty,
+    .plate .us-routes:empty, .plate .uk-routes:empty { display: none; }
+
+    /* 🇯🇵 일본 — 계통번호 원형 배지 + 하단 컬러 라인 */
+    .plate.jp { width: 94px; background: #fff; border: 1px solid #cdd8e4; }
+    .plate.jp .jp-top { display: flex; align-items: center; gap: 4px; padding: 3px 5px 1px; }
+    .plate.jp .jp-num {
+      flex: 0 0 auto; min-width: 17px; height: 17px; border-radius: 50%; background: var(--c); color: #fff;
+      font-family: "JetBrains Mono", monospace; font-size: 7px; font-weight: 900; display: grid; place-items: center;
+      padding: 0 2px; letter-spacing: -0.02em;
+    }
+    .plate.jp .jp-name {
+      font-size: 9.5px; font-weight: 900; color: #101a24; letter-spacing: -0.05em; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1;
+    }
+    .plate.jp .jp-routes { display: flex; gap: 2px; padding: 0 5px 2.5px; overflow: hidden; }
+    .plate.jp .rt {
+      font-style: normal; font-size: 7.5px; font-weight: 900; color: #fff; background: var(--rc);
+      border-radius: 2px; padding: 0 3px; line-height: 1.4; white-space: nowrap;
+    }
+    .plate.jp .jp-line { display: block; height: 3px; background: var(--c); }
+
+
+    /* 🇩🇪 독일 — 노란 원 + 초록 H (Haltestelle) */
+    .plate.de { width: 96px; background: #fff; border: 1px solid #d5dde6; }
+    .plate.de .de-row { display: flex; align-items: center; gap: 5px; padding: 4px 5px 3px; }
+    .plate.de .de-h {
+      flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: #f7c600; border: 2.5px solid #15803d;
+      color: #15803d; font-family: "Do Hyeon", "Pretendard", sans-serif; font-size: 13px; line-height: 1;
+      display: grid; place-items: center; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+    .plate.de .de-name { display: block; white-space: nowrap; font-size: 10px; font-weight: 900; color: #111827; line-height: 1.1; letter-spacing: -0.03em; }
+    .plate.de .de-sub { display: block; font-family: "JetBrains Mono", monospace; font-size: 7px; color: #71808f; font-weight: 700; }
+    .plate.de .de-routes { display: flex; gap: 2px; padding: 0 5px 3px; border-top: 1px dashed #e5eaf0; margin-top: 1px; padding-top: 2.5px; }
+    .plate.de .rt {
+      font-style: normal; font-size: 7.5px; font-weight: 900; color: #101720; background: #f1f5f9;
+      border: 1px solid var(--rc); border-radius: 3px; padding: 0 2.5px; line-height: 1.3;
+    }
+
+    /* 🇺🇸 미국 — BUS STOP 배지 + 루트 불릿 */
+    .plate.us { width: 96px; background: #fff; border: 1px solid #16337a; }
+    .plate.us .us-top {
+      display: block; background: #0b3d91; color: #fff; font-size: 7px; font-weight: 900; letter-spacing: 0.14em;
+      text-align: center; padding: 1.5px 0 1.5px;
+    }
+    .plate.us .us-name { display: block; white-space: nowrap; font-size: 10px; font-weight: 900; color: #0b1f3a; padding: 2.5px 5px 0; letter-spacing: -0.03em; }
+    .plate.us .us-routes { display: flex; gap: 2px; padding: 2px 5px 1px; flex-wrap: nowrap; }
+    .plate.us .bu {
+      font-style: normal; min-width: 14px; height: 13px; padding: 0 3px; border-radius: 6.5px; background: var(--rc);
+      color: #fff; font-family: "JetBrains Mono", monospace; font-size: 7px; font-weight: 800;
+      display: grid; place-items: center; white-space: nowrap;
+    }
+
+
+    /* 🇬🇧 영국 — 런던 버스 스톱 라운델 */
+    .plate.uk { width: 98px; background: #fff; border: 1px solid #dde4ee; }
+    .plate.uk .uk-top { display: flex; align-items: center; gap: 5px; padding: 4px 5px 2px; }
+    .plate.uk .uk-roundel {
+      position: relative; flex: 0 0 auto; width: 25px; height: 25px; border-radius: 50%;
+      border: 3.5px solid #c8102e; background: #fff; display: grid; place-items: center;
+    }
+    .plate.uk .uk-roundel::after {
+      content: ""; position: absolute; left: -3.5px; right: -3.5px; top: 50%; transform: translateY(-50%);
+      height: 8px; background: #c8102e;
+    }
+    .plate.uk .uk-roundel b {
+      position: relative; z-index: 2; color: #fff; font-family: "JetBrains Mono", monospace; font-size: 6.5px;
+      font-weight: 900; letter-spacing: -0.03em; max-width: 100%; text-align: center;
+    }
+    .plate.uk .uk-name { white-space: nowrap; font-size: 10px; font-weight: 900; color: #101a24; letter-spacing: -0.03em; line-height: 1.1; }
+    .plate.uk .uk-routes { display: flex; gap: 2px; padding: 0 5px 2px; }
+    .plate.uk .rt {
+      font-style: normal; font-size: 7.5px; font-weight: 900; color: #fff; background: var(--rc);
+      border-radius: 2px; padding: 0 3px; line-height: 1.4;
+    }
+
+
+    /* 🌍 전세계 — 국가 허브 표지판 */
+    .plate.world { width: 92px; background: #fff; border: 1px solid #d9dcf0; }
+    .plate.world .wd-top {
+      display: flex; align-items: center; gap: 4px; background: linear-gradient(135deg, var(--c), #22c1c3);
+      color: #fff; padding: 2px 6px;
+    }
+    .plate.world .wd-top b { font-size: 10px; font-weight: 900; }
+    .plate.world .wd-top i { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 6.5px; margin-left: auto; opacity: 0.9; }
+    .plate.world .wd-body { display: flex; align-items: center; justify-content: space-between; padding: 3px 6px; }
+
+    /* 하단 통합(전국) 노선 판 */
+    .mh-hub {
+      width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; cursor: pointer;
+      border: 1px solid var(--border); border-radius: 12px; padding: 6px 9px 6px 8px; position: relative; overflow: hidden;
+      background: linear-gradient(100deg, #ffffff 0%, color-mix(in srgb, var(--accent) 7%, #ffffff) 100%);
+      box-shadow: 0 3px 10px rgba(20, 80, 140, 0.07);
+    }
+    .mh-hub::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+    }
+    .mh-hub .hub-flag { font-size: 17px; line-height: 1; flex: 0 0 auto; }
+    .mh-hub .hub-main { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+    .mh-hub .hub-main b { font-size: 11.5px; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+    .mh-hub .hub-main em {
+      font-style: normal; font-size: 9px; font-weight: 800; color: var(--ink-sub);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mh-hub .hub-go {
+      flex: 0 0 auto; font-size: 10px; font-weight: 900; color: #fff; padding: 4px 9px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 4px 10px var(--ring);
+    }
+    .mh-hub.is-active { box-shadow: 0 0 0 2px var(--accent), 0 6px 16px var(--ring); }
+
+    .pack-note { font-size: 10.5px; color: var(--ink-sub); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
+
+    @media (max-width: 420px) {
+      .plate.kr, .plate.us, .plate.de { width: 84px; }
+      .plate.jp { width: 82px; }
+      .plate.uk, .plate.world { width: 86px; }
+      .plate { font-size: 9px; }
+      .plate.kr .kr-head b, .plate.jp .jp-name, .plate.de .de-name, .plate.us .us-name, .plate.uk .uk-name { font-size: 9px; }
+      .plate.kr .rt, .plate.jp .rt, .plate.uk .rt, .plate.de .rt { font-size: 7px; padding: 0 2px; }
+      .plate.de .de-h { width: 19px; height: 19px; font-size: 11px; border-width: 2px; }
+      .plate.uk .uk-roundel { width: 21px; height: 21px; border-width: 3px; }
+      .plate.uk .uk-roundel::after { height: 7px; left: -3px; right: -3px; }
+      .plate .foot .cnt { font-size: 7.5px; }
+      .mh-stage { height: clamp(272px, 78vw, 336px); }
+      .mh-kicker { font-size: 11px; }
+      .mh-tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; overflow: visible; }
+      .mh-tab {
+        flex-direction: column; gap: 0; padding: 3px 1px 4px; font-size: 9.5px; justify-content: center; border-radius: 8px;
+      }
+      .mh-tab .tab-bar { display: none; }
+      .mh-tab .tab-flag { font-size: 13px; line-height: 1.1; }
+      .mh-tab i { display: none; }
+      .mh-tab b { letter-spacing: -0.05em; }
+    }
+
+    @media (min-width: 560px) {
+      .plate.kr, .plate.us, .plate.de { width: 110px; }
+      .plate.jp { width: 106px; }
+      .plate.uk, .plate.world { width: 112px; }
+      .plate { font-size: 11px; }
+      .plate.kr .kr-head b, .plate.jp .jp-name, .plate.de .de-name, .plate.us .us-name, .plate.uk .uk-name { font-size: 11.5px; }
+      .plate.kr .kr-head i { font-size: 8px; }
+      .plate.kr .rt, .plate.jp .rt, .plate.uk .rt { font-size: 8.5px; padding: 0 3px; }
+      .plate.de .rt { font-size: 8.5px; }
+      .plate .foot .cnt { font-size: 9px; }
+      .plate.jp .jp-num { min-width: 20px; height: 20px; font-size: 8px; }
+      .plate.de .de-h { width: 25px; height: 25px; font-size: 14px; }
+      .plate.de .de-sub { font-size: 8px; }
+      .plate.uk .uk-roundel { width: 29px; height: 29px; border-width: 4px; }
+      .plate.uk .uk-roundel::after { height: 9px; left: -4px; right: -4px; }
+      .plate.uk .uk-roundel b { font-size: 7.5px; }
+      .plate.us .us-top { font-size: 8px; padding: 2px 0; }
+      .plate.us .bu { font-size: 8px; height: 15px; min-width: 16px; border-radius: 7.5px; }
+      .mh-stage { height: clamp(320px, 42vw, 384px); }
+    }
 
     /* ── 차창 밖 풍경 ── */
     .window-band {
@@ -335,14 +599,25 @@
     .bit-board.delayed .bit-status { color: #fecaca; background: rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.55); }
     .bit-board.delayed .bit-eta { color: #fca5a5; text-shadow: 0 0 8px rgba(248,113,113,0.9); }
 
-    .bit-ticker { position: relative; overflow: hidden; height: 17px; border-radius: 6px; background: rgba(0,0,0,0.5); border: 1px solid rgba(120,170,220,0.12); }
+    .bit-ticker {
+      position: relative; overflow: hidden; height: 22px; border-radius: 7px; background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(120,170,220,0.12); display: flex; align-items: center;
+    }
     .bit-ticker span {
       display: inline-block; white-space: nowrap; padding-left: 100%; will-change: transform;
-      font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 9.5px; font-weight: 800; line-height: 15px;
+      padding-top: 2px; padding-bottom: 2px;
+      font-family: "JetBrains Mono", "Pretendard", monospace; font-size: 10px; font-weight: 800; line-height: 16px;
       color: var(--bit-led); text-shadow: 0 0 7px rgba(255,176,32,0.85);
-      animation: bitTickerMove 16s linear infinite;
+      animation: bitTickerMove 18s linear infinite;
     }
     @keyframes bitTickerMove { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+    @media (prefers-reduced-motion: reduce) {
+      .bit-ticker { height: auto; min-height: 22px; }
+      .bit-ticker span {
+        animation: none !important; padding-left: 6px; padding-right: 6px;
+        white-space: normal; line-height: 1.35; word-break: keep-all;
+      }
+    }
 
     .bit-board .q-sub { margin: 0; font-size: 12px; line-height: 1.35; color: #ffd98a; text-align: center; font-weight: 800; text-shadow: 0 0 8px rgba(255,176,32,0.5); }
     .bit-board .q-sub.big { font-size: 13.5px; color: #ffe2a3; }
@@ -453,9 +728,23 @@
       </div>
     </header>
 
-    <nav class="chip-row country" id="countryRow" role="tablist" aria-label="나라 선택"></nav>
-    <nav class="chip-row city" id="cityRow" role="tablist" aria-label="도시·전국 선택"></nav>
-    <div class="pack-note" id="packNote">서울 · 간선·지선·순환·광역 + 도심 주요 정류장</div>
+    <section class="map-hub" id="mapHub">
+      <div class="mh-head">
+        <span class="mh-kicker">🗺️ 노선 지도 · 표지판</span>
+        <span class="mh-meta" id="mhMeta">36팩 · 232문제</span>
+        <button class="mh-toggle" id="mapToggle" type="button" aria-expanded="true" aria-controls="mhBody">접기 ▴</button>
+      </div>
+      <nav class="mh-tabs" id="mhTabs" role="tablist" aria-label="나라 선택"></nav>
+      <div class="mh-body" id="mhBody">
+        <div class="mh-stage" id="mhStage">
+          <svg class="mh-svg" id="mhSvg" aria-hidden="true"></svg>
+          <div class="mh-pins" id="mhPins"></div>
+          <span class="mh-hint">표지판을 누르면 바로 탑승</span>
+        </div>
+        <button class="mh-hub" id="mhHub" type="button"></button>
+        <div class="pack-note" id="packNote">서울 · 간선·지선·순환·광역 + 도심 주요 정류장</div>
+      </div>
+    </section>
 
     <section class="window-band" id="windowBand">
       <img class="scenery" id="windowImg" src="assets/bg-seoul.jpg" alt="버스 창밖 풍경" />
@@ -1321,7 +1610,11 @@
       el.textContent = text;
       el.style.animation = "none";
       void el.offsetWidth;
-      el.style.animation = "";
+      /* 문구 길이에 맞춰 순환 속도를 조절해 끝까지 읽히도록 */
+      const boxW = (el.parentElement && el.parentElement.clientWidth) || 0;
+      const textW = el.scrollWidth || 0;
+      const dur = Math.max(9, Math.min(30, (textW + boxW) / 44));
+      el.style.animation = "bitTickerMove " + dur.toFixed(1) + "s linear infinite";
     }
 
     /* ─────────── 팩 / 덱 ─────────── */
@@ -1869,36 +2162,371 @@
       btn.textContent = g.label;
     }
 
-    function renderCountryRow() {
-      const row = document.getElementById("countryRow");
-      row.innerHTML = "";
+    /* ─────────── 🗺️ 노선 지도 · 표지판 보드 ─────────── */
+    const BUS_MAP = window.BUS_MAP || { geo: {}, meta: {}, signs: {}, corridors: {} };
+    let mapView = "kr";
+    let mapCollapsed = false;
+    let mhResizeTimer = null;
+
+    function packStats(id) {
+      const p = packOf(id);
+      const ids = p.union ? p.union : [id];
+      let stops = 0, routes = 0;
+      ids.forEach((pid) => { const pp = packOf(pid); stops += pp.stops.length; routes += pp.routes.length; });
+      return { stops: stops, routes: routes, total: stops + routes, cities: ids.length };
+    }
+    const MAP_TOTALS = (function () {
+      let packs = 0, q = 0;
       GROUPS.forEach((g) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip" + (g.id === country ? " active" : "");
-        btn.textContent = g.flag + " " + g.label;
-        btn.addEventListener("click", () => {
-          country = g.id;
-          renderCountryRow();
-          setCity(g.defaultPack);
+        g.packs.forEach((row) => {
+          packs += 1;
+          if (!packOf(row[0]).union) q += packStats(row[0]).total;
         });
-        row.appendChild(btn);
+      });
+      return { packs: packs, q: q };
+    })();
+
+    function countryTotals(ck) {
+      if (ck === "world") return { packs: MAP_TOTALS.packs, q: MAP_TOTALS.q };
+      const g = GROUPS.filter((x) => x.id === ck)[0];
+      if (!g) return { packs: 0, q: 0 };
+      let packs = 0, q = 0;
+      g.packs.forEach((row) => {
+        const p = packOf(row[0]);
+        if (p.union) return;
+        packs += 1;
+        q += packStats(row[0]).total;
+      });
+      return { packs: packs, q: q };
+    }
+
+    /* ── 나라별 실제 표지판 마크업 ── */
+    function plateHTML(s) {
+      const codes = s.codes || [];
+      const c = s.c || "#0b74d1";
+      const krChips = codes.slice(0, 3).map((r) => '<em class="rt" style="--rc:' + r[1] + '">' + r[0] + "</em>").join("");
+      const bu = codes.slice(0, 3).map((r) => '<em class="bu" style="--rc:' + r[1] + '">' + r[0] + "</em>").join("");
+      const foot = '<span class="muted cnt">' + (s.sub || "") + '</span><span class="cnt" style="color:#16283c">' + (s.count || "") + "</span>";
+      if (s.kind === "kr") {
+        return '<span class="plate kr" style="--c:' + c + '">' +
+          '<span class="kr-head"><b>' + s.label + "</b><i>" + (s.sid || "") + "</i></span>" +
+          '<span class="kr-routes">' + krChips + "</span>" +
+          '<span class="foot">' + foot + "</span>" +
+          "</span>";
+      }
+      if (s.kind === "jp") {
+        return '<span class="plate jp" style="--c:' + c + '">' +
+          '<span class="jp-top"><span class="jp-num">' + (s.sid || "") + '</span><b class="jp-name">' + s.label + "</b></span>" +
+          '<span class="jp-routes">' + krChips + "</span>" +
+          '<span class="jp-line"></span>' +
+          '<span class="foot">' + foot + "</span>" +
+          "</span>";
+      }
+      if (s.kind === "de") {
+        const chips = codes.slice(0, 3).map((r) => '<em class="rt" style="--rc:' + r[1] + '">' + r[0] + "</em>").join("");
+        return '<span class="plate de" style="--c:' + c + '">' +
+          '<span class="de-row"><span class="de-h">H</span><span><b class="de-name">' + s.label + "</b>" +
+          '<span class="de-sub">' + (s.sid || "") + "</span></span></span>" +
+          '<span class="de-routes">' + chips + "</span>" +
+          '<span class="foot">' + foot + "</span>" +
+          "</span>";
+      }
+      if (s.kind === "us") {
+        return '<span class="plate us" style="--c:' + c + '">' +
+          '<span class="us-top">BUS STOP</span>' +
+          '<span class="us-name">' + s.label + "</span>" +
+          '<span class="us-routes">' + bu + "</span>" +
+          '<span class="foot">' + foot + "</span>" +
+          "</span>";
+      }
+      if (s.kind === "uk") {
+        return '<span class="plate uk" style="--c:' + c + '">' +
+          '<span class="uk-top"><span class="uk-roundel"><b>' + ((codes[0] || [""])[0]) + "</b></span>" +
+          '<b class="uk-name">' + s.label + "</b></span>" +
+          '<span class="uk-routes">' + krChips + "</span>" +
+          '<span class="foot">' + foot + "</span>" +
+          "</span>";
+      }
+      return '<span class="plate world" style="--c:' + c + '">' +
+        '<span class="wd-top"><b>' + s.label + "</b><i>" + (s.sid || "") + "</i></span>" +
+        '<span class="wd-body"><span class="muted cnt">' + (s.sub || "") + '</span><span class="cnt" style="color:#16283c">' + (s.count || "") + "</span></span>" +
+        "</span>";
+    }
+
+    function renderMhTabs() {
+      const box = document.getElementById("mhTabs");
+      if (!box) return;
+      box.innerHTML = GROUPS.map((g) => {
+        const meta = BUS_MAP.meta[g.id] || {};
+        const tot = countryTotals(g.id);
+        const on = g.id === mapView;
+        return '<button class="mh-tab' + (on ? " active" : "") + '" type="button" role="tab" aria-selected="' + on +
+          '" data-ck="' + g.id + '" style="--c:' + (meta.c1 || "#0b74d1") + '">' +
+          '<span class="tab-bar"></span>' +
+          (g.flag ? '<span class="tab-flag">' + g.flag + "</span>" : "") +
+          "<b>" + g.label + "</b><i>" + tot.packs + "팩</i></button>";
+      }).join("");
+      Array.prototype.forEach.call(box.querySelectorAll(".mh-tab"), (btn) => {
+        btn.addEventListener("click", () => {
+          const ck = btn.dataset.ck;
+          if (!ck) return;
+          mapView = ck;
+          if (mapCollapsed) setMapCollapsed(false);
+          renderMapBoard();
+        });
       });
     }
 
-    function renderCityRow() {
-      const row = document.getElementById("cityRow");
-      row.innerHTML = "";
-      const g = GROUPS.filter((x) => x.id === country)[0] || GROUPS[0];
-      g.packs.forEach((p) => {
+    function renderMhHub() {
+      const btn = document.getElementById("mhHub");
+      const meta = BUS_MAP.meta[mapView] || BUS_MAP.meta.kr;
+      const hubId = meta.hub || "world";
+      const pack = packOf(hubId);
+      const t = packStats(hubId);
+      if (!btn) return;
+      const isWorld = mapView === "world";
+      btn.innerHTML = '<span class="hub-flag">' + (isWorld ? "🌍" : meta.flag) + "</span>" +
+        '<span class="hub-main"><b>' + (isWorld ? "전세계 전 노선" : meta.short + " 전국 노선") + " · " + (pack.bit || "BUS BIT") + "</b>" +
+        "<em>" + (isWorld ? "5개국 30권역" : t.cities + "권역") + " · " + t.total + "문제 · " + (pack.note || "") + "</em></span>" +
+        '<span class="hub-go">탑승 →</span>';
+      btn.classList.toggle("is-active", city === hubId);
+      btn.onclick = () => {
+        setMapCollapsed(true);
+        setCity(hubId);
+      };
+    }
+
+    function renderMapStage() {
+      const pinsBox = document.getElementById("mhPins");
+      if (!pinsBox) return;
+      const view = mapView;
+      const geo = BUS_MAP.geo[view];
+      pinsBox.innerHTML = "";
+      pinsBox.classList.remove("ready");
+      if (!geo) { renderMhHub(); return; }
+      const specs = [];
+      if (view === "world") {
+        ["kr", "jp", "de", "us", "uk"].forEach((ck) => {
+          const meta = BUS_MAP.meta[ck] || {};
+          const tot = countryTotals(ck);
+          const pt = geo.pts[ck];
+          if (!pt) return;
+          specs.push({
+            key: ck, ck: ck,
+            x: pt[0], y: pt[1],
+            html: plateHTML({ kind: meta.sign, label: meta.short, sid: "", sub: tot.packs + "팩", count: tot.q + "문제", c: meta.c1, codes: [] }),
+            title: meta.name + " 지도 보기"
+          });
+        });
+      } else {
+        GROUPS.filter((g) => g.id === view)[0].packs.forEach((row) => {
+          const pid = row[0];
+          if (packOf(pid).union) return;
+          const pt = geo.pts[pid];
+          if (!pt) return;
+          const st = BUS_MAP.signs[pid] || {};
+          const t = packStats(pid);
+          const meta = BUS_MAP.meta[view] || {};
+          specs.push({
+            key: pid, ck: view,
+            x: pt[0], y: pt[1],
+            html: plateHTML({
+              kind: meta.sign, label: packOf(pid).label, sid: st.sid || "",
+              sub: t.stops + "정류장", count: t.total + "문제",
+              c: st.c || meta.c1, codes: st.codes || []
+            }),
+            title: packOf(pid).label + " · " + t.total + "문제"
+          });
+        });
+      }
+      specs.forEach((sp) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "chip" + (p[0] === city ? " active" : "");
-        btn.textContent = p[1];
-        btn.addEventListener("click", () => setCity(p[0]));
-        row.appendChild(btn);
+        btn.className = "pin" + ((view !== "world" && sp.key === city) ? " is-active" : "");
+        btn.dataset.x = String(sp.x);
+        btn.dataset.y = String(sp.y);
+        btn.dataset.key = sp.key;
+        btn.setAttribute("aria-label", sp.title);
+        btn.innerHTML = sp.html;
+        btn.addEventListener("click", () => {
+          if (view === "world") {
+            mapView = sp.key;
+            renderMapBoard();
+            return;
+          }
+          setMapCollapsed(true);
+          setCity(sp.key);
+        });
+        pinsBox.appendChild(btn);
       });
+      renderMhHub();
+      requestAnimationFrame(() => requestAnimationFrame(layoutMapStage));
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => { if (!mapCollapsed) layoutMapStage(); });
+      }
+      setTimeout(() => { if (!mapCollapsed) layoutMapStage(); }, 420);
     }
+
+    function placePins(items, W, H, box) {
+      const gap = 5;
+      const clampX = (v, hw) => (W <= hw * 2 + 6 ? W / 2 : Math.max(hw + 4, Math.min(W - hw - 4, v)));
+      const clampY = (v, hh) => (H <= hh * 2 + 6 ? H / 2 : Math.max(hh + 4, Math.min(H - hh - 4, v)));
+      const overlap = (a, b) => {
+        const ox = Math.min(a.px + a.w / 2, b.px + b.w / 2) - Math.max(a.px - a.w / 2, b.px - b.w / 2);
+        const oy = Math.min(a.py + a.h / 2, b.py + b.h / 2) - Math.max(a.py - a.h / 2, b.py - b.h / 2);
+        return (ox > 0 && oy > 0) ? ox * oy : 0;
+      };
+      const dirs = [[1, 0], [-1, 0], [0, -1], [0, 1], [0.8, -0.8], [-0.8, -0.8], [0.8, 0.8], [-0.8, 0.8],
+        [1, -0.5], [-1, -0.5], [1, 0.5], [-1, 0.5]];
+      const placed = [];
+      const cx = W / 2, cy = H / 2;
+      items.forEach((it) => {
+        let best = null;
+        const ovx = it.x - cx, ovy = it.y - cy;
+        const on = Math.sqrt(ovx * ovx + ovy * ovy) || 1;
+        const prefer = [ovx / on, ovy / on];
+        const radii = [Math.max(it.w, it.h) / 2 + 12, Math.max(it.w, it.h) / 2 + 62, Math.max(it.w, it.h) / 2 + 118];
+        radii.forEach((R) => {
+          dirs.forEach((d) => {
+            const n = Math.sqrt(d[0] * d[0] + d[1] * d[1]) || 1;
+            const px = clampX(it.x + (d[0] / n) * R, it.w / 2);
+            const py = clampY(it.y + (d[1] / n) * R, it.h / 2);
+            let cost = Math.sqrt((px - it.x) * (px - it.x) + (py - it.y) * (py - it.y)) * 0.5;
+            const align = (d[0] / n) * prefer[0] + (d[1] / n) * prefer[1];
+            cost += (1 - align) * 42;   // 지도 바깥쪽으로 펼치기
+            placed.forEach((o) => { cost += overlap({ px: px, py: py, w: it.w, h: it.h }, o) * 0.12; });
+            if (box) {
+              const inX = px + it.w / 2 > box.x0 && px - it.w / 2 < box.x1;
+              const inY = py + it.h / 2 > box.y0 && py - it.h / 2 < box.y1;
+              const ccx = px > box.x0 && px < box.x1, ccy = py > box.y0 && py < box.y1;
+              if (inX && inY) cost += ccx && ccy ? 260 : 110;   // 지도 윤곽을 되도록 가리지 않기
+            }
+            if (!best || cost < best.cost) best = { px: px, py: py, cost: cost };
+          });
+        });
+        it.px = best.px; it.py = best.py;
+        placed.push(it);
+      });
+      for (let k = 0; k < 120; k++) {
+        let moved = false;
+        for (let i = 0; i < items.length; i++) {
+          for (let j = i + 1; j < items.length; j++) {
+            const a = items[i], b = items[j];
+            const ox = Math.min(a.px + a.w / 2, b.px + b.w / 2) - Math.max(a.px - a.w / 2, b.px - b.w / 2);
+            const oy = Math.min(a.py + a.h / 2, b.py + b.h / 2) - Math.max(a.py - a.h / 2, b.py - b.h / 2);
+            if (ox > -gap && oy > -gap) {
+              if (ox < oy) {
+                const push = (ox + gap) / 2 + 0.4;
+                if (a.px < b.px) { a.px -= push; b.px += push; } else { a.px += push; b.px -= push; }
+              } else {
+                const push = (oy + gap) / 2 + 0.4;
+                if (a.py < b.py) { a.py -= push; b.py += push; } else { a.py += push; b.py -= push; }
+              }
+              moved = true;
+            }
+          }
+        }
+        items.forEach((it) => { it.px = clampX(it.px, it.w / 2); it.py = clampY(it.py, it.h / 2); });
+        if (!moved) break;
+      }
+    }
+
+    function layoutMapStage() {
+      const stage = document.getElementById("mhStage");
+      const svg = document.getElementById("mhSvg");
+      const pinsBox = document.getElementById("mhPins");
+      if (!stage || !svg || !pinsBox) return;
+      const W = stage.clientWidth, H = stage.clientHeight;
+      if (!W || !H) return;
+      const view = mapView;
+      const geo = BUS_MAP.geo[view];
+      if (!geo) return;
+      const meta = BUS_MAP.meta[view] || {};
+      const c1 = meta.c1 || "#0b74d1";
+      const c2 = meta.c2 || "#12b886";
+      const landStroke = view === "world" ? "#8fa8c0" : c1;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      stage.style.setProperty("--stage-c", c1);
+      const scale = Math.min((W - 12) / geo.w, (H - 14) / geo.h) * (view === "world" ? 0.99 : 0.8);
+      const ox = (W - geo.w * scale) / 2;
+      const oy = (H - geo.h * scale) / 2;
+      const P = (pt) => [ox + pt[0] * scale, oy + pt[1] * scale];
+      const parts = [];
+      parts.push('<defs><linearGradient id="mhFill" x1="0" y1="0" x2="0.55" y2="1">' +
+        '<stop offset="0" stop-color="' + c1 + '" stop-opacity="0.24"/>' +
+        '<stop offset="1" stop-color="' + c1 + '" stop-opacity="0.05"/></linearGradient></defs>');
+      geo.paths.forEach((d) => {
+        parts.push('<path d="' + d + '" fill="url(#mhFill)" stroke="' + landStroke + '" stroke-opacity="' +
+          (view === "world" ? 0.55 : 0.72) + '" stroke-width="1.2" stroke-linejoin="round" vector-effect="non-scaling-stroke" transform="translate(' +
+          ox.toFixed(2) + " " + oy.toFixed(2) + ") scale(" + scale.toFixed(4) + ')"/>');
+      });
+      (BUS_MAP.corridors[view] || []).forEach((row) => {
+        const pa = geo.pts[row[0]], pb = geo.pts[row[1]];
+        if (!pa || !pb) return;
+        const A = P(pa), B = P(pb);
+        parts.push('<line x1="' + A[0].toFixed(1) + '" y1="' + A[1].toFixed(1) + '" x2="' + B[0].toFixed(1) + '" y2="' + B[1].toFixed(1) +
+          '" stroke="' + c1 + '" stroke-opacity="0.5" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="' +
+          (row[2] ? "2 6" : "8 6") + '" class="mh-route"/>');
+      });
+      const items = [];
+      Array.prototype.forEach.call(pinsBox.querySelectorAll(".pin"), (el) => {
+        const pt = P([Number(el.dataset.x), Number(el.dataset.y)]);
+        const r = el.getBoundingClientRect();
+        items.push({ el: el, x: pt[0], y: pt[1], px: pt[0], py: pt[1], w: r.width || 90, h: r.height || 46 });
+      });
+      items.forEach((it) => {
+        parts.push('<circle cx="' + it.x.toFixed(1) + '" cy="' + it.y.toFixed(1) + '" r="3.6" fill="#fff" stroke="' + c1 + '" stroke-width="2.2"/>');
+        parts.push('<circle cx="' + it.x.toFixed(1) + '" cy="' + it.y.toFixed(1) + '" r="1.3" fill="' + c1 + '"/>');
+      });
+      placePins(items, W, H, { x0: ox - 6, y0: oy - 6, x1: ox + geo.w * scale + 6, y1: oy + geo.h * scale + 6 });
+      items.forEach((it) => {
+        it.el.style.transform = "translate(" + it.px.toFixed(1) + "px, " + it.py.toFixed(1) + "px) translate(-50%, -50%)";
+        const ax = Math.max(it.px - it.w / 2, Math.min(it.x, it.px + it.w / 2));
+        const ay = Math.max(it.py - it.h / 2, Math.min(it.y, it.py + it.h / 2));
+        const d = Math.sqrt((ax - it.x) * (ax - it.x) + (ay - it.y) * (ay - it.y));
+        if (d > 7) {
+          parts.push('<line x1="' + it.x.toFixed(1) + '" y1="' + it.y.toFixed(1) + '" x2="' + ax.toFixed(1) + '" y2="' + ay.toFixed(1) +
+            '" stroke="' + c1 + '" stroke-opacity="0.62" stroke-width="1" stroke-dasharray="2 3"/>');
+        }
+      });
+      svg.innerHTML = parts.join("");
+      pinsBox.classList.add("ready");
+    }
+
+    function setMapCollapsed(v) {
+      mapCollapsed = !!v;
+      const hub = document.getElementById("mapHub");
+      const btn = document.getElementById("mapToggle");
+      if (hub) hub.classList.toggle("collapsed", mapCollapsed);
+      if (btn) {
+        btn.textContent = mapCollapsed ? "지도 펼치기 ▾" : "접기 ▴";
+        btn.setAttribute("aria-expanded", mapCollapsed ? "false" : "true");
+      }
+      if (!mapCollapsed) requestAnimationFrame(() => requestAnimationFrame(layoutMapStage));
+    }
+
+    function renderMapBoard() {
+      const pack = packOf(city);
+      renderMhTabs();
+      renderMapStage();
+      const meta = document.getElementById("mhMeta");
+      if (meta) meta.textContent = MAP_TOTALS.packs + "팩 · " + MAP_TOTALS.q + "문제";
+      const note = document.getElementById("packNote");
+      if (note) note.textContent = "🚏 탑승 중 · " + packLabel(city) + " · " + pack.note;
+      setMapCollapsed(mapCollapsed);
+    }
+
+    (function bindMapHub() {
+      const tg = document.getElementById("mapToggle");
+      if (tg) tg.addEventListener("click", () => setMapCollapsed(!mapCollapsed));
+      window.addEventListener("resize", () => {
+        clearTimeout(mhResizeTimer);
+        mhResizeTimer = setTimeout(() => { if (!mapCollapsed) layoutMapStage(); }, 130);
+      });
+      window.addEventListener("orientationchange", () => {
+        setTimeout(() => { if (!mapCollapsed) layoutMapStage(); }, 260);
+      });
+    })();
 
     function setCity(id) {
       city = id;
@@ -1909,8 +2537,8 @@
       if (langAuto && pack.lang) { voiceLang = pack.lang; updateLangLabel(); }
       preloadPool(id);
       setScenery(pickScenery(pack.union ? pack.union[0] : id));
-      renderCountryRow();
-      renderCityRow();
+      if (mapView !== country) mapView = country;
+      renderMapBoard();
       startGame(mode);
     }
 
@@ -2031,8 +2659,8 @@
     }
 
     preloadPool(city);
-    renderCountryRow();
-    renderCityRow();
+    mapView = groupOf(city).id;
+    renderMapBoard();
     updateLangLabel();
     updateGenderLabel();
     document.getElementById("packNote").textContent = packOf(city).label + " · " + packOf(city).note;
