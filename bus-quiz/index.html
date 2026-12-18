@@ -897,7 +897,9 @@
       tokyo: "東京", kyoto: "京都", osaka: "大阪", fukuoka: "福岡", sapporo: "札幌", nagoya: "名古屋",
       nyc: "New York", la: "Los Angeles", sf: "San Francisco", chicago: "Chicago", dc: "Washington DC", boston: "Boston", vegas: "Las Vegas",
       london: "London", manchester: "Manchester", edinburgh: "Edinburgh", liverpool: "Liverpool", oxford: "Oxford", brighton: "Brighton",
-      berlin: "Berlin", munich: "München", frankfurt: "Frankfurt", hamburg: "Hamburg", heidelberg: "Heidelberg"
+      berlin: "Berlin", munich: "München", frankfurt: "Frankfurt", hamburg: "Hamburg", heidelberg: "Heidelberg",
+      yokohama: "横浜", seattle: "Seattle", philadelphia: "Philadelphia", glasgow: "Glasgow", bristol: "Bristol",
+      cologne: "Köln", stuttgart: "Stuttgart"
     };
     function escHTML(s) {
       return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -2496,27 +2498,82 @@
         it.px = best.px; it.py = best.py;
         placed.push(it);
       });
-      for (let k = 0; k < 120; k++) {
+      const sepX = (a, b) => {
+        const ox = Math.min(a.px + a.w / 2, b.px + b.w / 2) - Math.max(a.px - a.w / 2, b.px - b.w / 2);
+        const oy = Math.min(a.py + a.h / 2, b.py + b.h / 2) - Math.max(a.py - a.h / 2, b.py - b.h / 2);
+        if (!(ox > -gap && oy > -gap)) return false;
+        const dir = a.px <= b.px ? 1 : -1;
+        const push = (ox + gap) / 2 + 0.4;
+        a.px -= push * dir;
+        b.px += push * dir;
+        return true;
+      };
+      const sepY = (a, b) => {
+        const ox = Math.min(a.px + a.w / 2, b.px + b.w / 2) - Math.max(a.px - a.w / 2, b.px - b.w / 2);
+        const oy = Math.min(a.py + a.h / 2, b.py + b.h / 2) - Math.max(a.py - a.h / 2, b.py - b.h / 2);
+        if (!(ox > -gap && oy > -gap)) return false;
+        const dir = a.py <= b.py ? 1 : -1;
+        const push = (oy + gap) / 2 + 0.4;
+        a.py -= push * dir;
+        b.py += push * dir;
+        return true;
+      };
+      const clampAll = () => items.forEach((it) => {
+        it.px = clampX(it.px, it.w / 2);
+        it.py = clampY(it.py, it.h / 2);
+      });
+      for (let k = 0; k < 200; k++) {
         let moved = false;
         for (let i = 0; i < items.length; i++) {
           for (let j = i + 1; j < items.length; j++) {
             const a = items[i], b = items[j];
             const ox = Math.min(a.px + a.w / 2, b.px + b.w / 2) - Math.max(a.px - a.w / 2, b.px - b.w / 2);
             const oy = Math.min(a.py + a.h / 2, b.py + b.h / 2) - Math.max(a.py - a.h / 2, b.py - b.h / 2);
-            if (ox > -gap && oy > -gap) {
-              if (ox < oy) {
-                const push = (ox + gap) / 2 + 0.4;
-                if (a.px < b.px) { a.px -= push; b.px += push; } else { a.px += push; b.px -= push; }
-              } else {
-                const push = (oy + gap) / 2 + 0.4;
-                if (a.py < b.py) { a.py -= push; b.py += push; } else { a.py += push; b.py -= push; }
-              }
-              moved = true;
+            if (!(ox > -gap && oy > -gap)) continue;
+            moved = true;
+            /* 1차: 겹침이 작은 축으로 민다. 가장자리에 막혀 그대로면 반대 축으로 다시 민다. */
+            const before = { ax: a.px, ay: a.py, bx: b.px, by: b.py };
+            if (ox < oy) sepX(a, b); else sepY(a, b);
+            clampAll();
+            const stillX = Math.min(a.px + a.w / 2, b.px + b.w / 2) - Math.max(a.px - a.w / 2, b.px - b.w / 2);
+            const stillY = Math.min(a.py + a.h / 2, b.py + b.h / 2) - Math.max(a.py - a.h / 2, b.py - b.h / 2);
+            const noMove = Math.abs(a.px - before.ax) < 0.2 && Math.abs(b.px - before.bx) < 0.2 &&
+                           Math.abs(a.py - before.ay) < 0.2 && Math.abs(b.py - before.by) < 0.2;
+            if (noMove && stillX > -gap && stillY > -gap) {
+              if (ox < oy) sepY(a, b); else sepX(a, b);
+              clampAll();
             }
           }
         }
-        items.forEach((it) => { it.px = clampX(it.px, it.w / 2); it.py = clampY(it.py, it.h / 2); });
         if (!moved) break;
+      }
+      /* 마지막 확인: 남은 겹침은 위아래로 최대한 벌린다 */
+      for (let k = 0; k < 60; k++) {
+        let fixed = false;
+        for (let i = 0; i < items.length; i++) {
+          for (let j = i + 1; j < items.length; j++) {
+            const a = items[i], b = items[j];
+            const ox = Math.min(a.px + a.w / 2, b.px + b.w / 2) - Math.max(a.px - a.w / 2, b.px - b.w / 2);
+            const oy = Math.min(a.py + a.h / 2, b.py + b.h / 2) - Math.max(a.py - a.h / 2, b.py - b.h / 2);
+            if (!(ox > 0 && oy > 0)) continue;
+            fixed = true;
+            const dir = a.py <= b.py ? 1 : -1;
+            const push = oy / 2 + 0.8;
+            a.py -= push * dir;
+            b.py += push * dir;
+            clampAll();
+            const ox2 = Math.min(a.px + a.w / 2, b.px + b.w / 2) - Math.max(a.px - a.w / 2, b.px - b.w / 2);
+            const oy2 = Math.min(a.py + a.h / 2, b.py + b.h / 2) - Math.max(a.py - a.h / 2, b.py - b.h / 2);
+            if (ox2 > 0 && oy2 > 0) {
+              const p2 = (ox2 + gap) / 2 + 0.6;
+              const d2 = a.px <= b.px ? 1 : -1;
+              a.px -= p2 * d2;
+              b.px += p2 * d2;
+              clampAll();
+            }
+          }
+        }
+        if (!fixed) break;
       }
     }
 
