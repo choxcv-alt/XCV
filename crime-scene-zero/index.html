@@ -2081,6 +2081,118 @@ h2.sec-title em{color:#ff2e88;text-shadow:0 0 26px rgba(255,46,136,.55)}
 .cut-evi .ce-banner span{letter-spacing:.16em}
 #fx .fx-shell{background:radial-gradient(72% 70% at 50% 46%, #050b12, #03050a 78%)}
 
+/* =========================================================
+   V8 — 순수 웹 실시간 초대 (피클 앱 불필요 · WSS 릴레이)
+   ========================================================= */
+.lobby-net{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:10px;
+  border-top:1px dashed rgba(255,255,255,.14);
+}
+.lobby-net .btn{width:auto;flex:0 1 auto;padding:8px 10px;font-size:12px}
+.lobby-net .ln-code{
+  font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dim);
+  border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.09);padding:4px 8px;border-radius:8px;
+}
+.lobby-net .ln-code b{color:#8ff3ff;font-size:13px;letter-spacing:.2em;text-shadow:0 0 14px rgba(34,211,238,.8)}
+
+.room-code-big{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin:10px 0 8px;padding:12px 14px;border:1px solid rgba(34,211,238,.45);
+  background:radial-gradient(120% 160% at 0% 0%,rgba(34,211,238,.16),transparent 62%),linear-gradient(180deg,rgba(10,20,34,.95),rgba(5,10,20,.95));
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  box-shadow:0 18px 40px -26px rgba(34,211,238,.8);
+}
+.room-code-big span{font-family:var(--mono);font-size:9px;letter-spacing:.22em;color:var(--dimmer)}
+.room-code-big b{
+  font-family:var(--mono);font-size:40px;line-height:1;letter-spacing:.18em;color:#9ff6ff;
+  text-shadow:0 0 26px rgba(34,211,238,.9),0 0 4px rgba(255,255,255,.6);
+}
+.room-code-big i{font-style:normal;font-size:10.5px;color:var(--dim);margin-left:auto}
+
+.invite-box{
+  margin:8px 0 4px;padding:9px 10px;border:1px dashed rgba(255,255,255,.22);border-radius:10px;
+  background:rgba(0,0,0,.28);
+}
+.invite-txt{
+  font-family:var(--mono);font-size:10.5px;line-height:1.55;color:#cfe6f5;word-break:break-all;
+  user-select:all;-webkit-user-select:all;
+}
+.invite-box .btn{width:auto}
+
+.join-form{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.join-form .jf-l{font-size:11px;font-family:var(--mono);letter-spacing:.14em;color:var(--dim)}
+.join-form input{
+  width:100%;padding:12px 13px;border-radius:10px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.05);color:var(--ink);font-size:16px;outline:none;letter-spacing:.04em;
+}
+.join-form input:focus{border-color:rgba(34,211,238,.7);background:rgba(34,211,238,.08)}
+.join-form .join-code-in{
+  font-family:var(--mono);font-size:34px;letter-spacing:.36em;text-align:center;padding:10px 6px 10px 18px;
+  color:#9ff6ff;text-shadow:0 0 20px rgba(34,211,238,.8);border-color:rgba(34,211,238,.45);
+}
+
+.join-badge{
+  display:inline-flex;align-items:center;gap:8px;margin:2px 0 10px;
+  border:1px solid rgba(255,46,136,.5);background:rgba(255,46,136,.12);
+  padding:4px 10px;border-radius:8px;
+  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+}
+.join-badge span{font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;color:#ffb3d4}
+.join-badge b{font-family:var(--mono);font-size:14px;letter-spacing:.18em;color:#fff;text-shadow:0 0 16px rgba(255,46,136,.9)}
+
+.join-gate .panel{margin-top:4px}
+.join-gate .cta-stack .btn.big{font-size:15.5px}
+
+.gl-status{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px;padding:10px 12px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.04);border-radius:10px;
+  font-size:12.5px;line-height:1.5;color:#dbe6f5;
+}
+.gl-status b{color:#fff}
+.gl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:#22d3ee;box-shadow:0 0 10px currentColor}
+.gl-dot.ok{background:#34d399;animation:none}
+.gl-dot.wait{background:#22d3ee;animation:blinkDot 1.4s infinite}
+
+.guest-lobby .panel{margin-bottom:12px}
+.guest-lobby .invite-box{margin-top:4px}
+
+.gl-cast{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.glc{min-width:0;text-align:center}
+.glc .pcut{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:1px solid var(--line2);background:#0b0f19}
+.glc b{display:block;margin-top:4px;font-size:11px;line-height:1.2;color:#eef2fb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.glc i{display:block;font-style:normal;font-size:9px;color:var(--dimmer);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.guest-wait{
+  padding:11px 12px;border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.07);
+  border-radius:10px;font-size:12.5px;line-height:1.6;color:#cfeeff;text-align:center;
+}
+.guest-wait b{color:#8ff3ff}
+.guest-wait .row2{margin-top:8px}
+
+.gl-vote-note{
+  margin-top:8px;font-size:11.5px;color:var(--dim);line-height:1.5;
+  border:1px dashed rgba(34,211,238,.32);background:rgba(34,211,238,.05);padding:7px 9px;border-radius:8px;
+}
+.gl-vote-note b{color:#8ff3ff}
+
+.msg.guest{flex-direction:row}
+.msg.guest .av{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.45)}
+.msg.guest .who{color:#6ee7b7}
+.msg.guest .tx{
+  background:linear-gradient(180deg,rgba(52,211,153,.16),rgba(6,60,44,.28));color:#d8fbea;
+  border-color:rgba(52,211,153,.32);border-radius:13px 13px 13px 4px;
+}
+.vote-card .vbtn.voted{background:linear-gradient(180deg,#34d399,#047857);color:#03130c}
+
+@media (max-width:520px){
+  .room-code-big b{font-size:34px}
+  .gl-cast{grid-template-columns:repeat(5,1fr);gap:5px}
+  .glc b{font-size:9.5px}
+  .lobby-net .btn{font-size:11px;padding:7px 8px}
+  .lobby-net .ln-code{font-size:9px}
+  .lobby-net .ln-code b{font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -2714,21 +2826,49 @@ const BG = (function () {
 
 'use strict';
 /* =========================================================
-   NET — PeerJS P2P 초대 방 + 비밀 메신저
-   GitHub Pages 정적 호스팅에서 WebRTC P2P 로 친구와 같은 사건을 본다.
-   연결 실패 / 방화벽 → 오프라인 로컬 2인 교대 모드로 폴백.
+   NET v2 — 순수 웹 실시간 방 (피클 앱·로그인 없음)
+   - 자체 내장 MQTT 3.1.1-over-WebSocket 클라이언트 (외부 SDK 없음)
+   - 공개 WSS 릴레이(443 포트 우선) 자동 선택, 실패 시 다음 브로커로 폴백
+   - 대기방 합류 / 비밀 메신저 / 게임 상태 동기화(방장→참가자, 참가자→방장)
    ========================================================= */
 const NET = (function () {
-  const PEER_SRC = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
   const NICK_KEY = 'crimeSceneZero.nick.v1';
-  const ID_PREFIX = 'cszx-';
-  function pid(c) { return ID_PREFIX + String(c || '').toLowerCase(); }
+  const TOPIC_PREFIX = 'choxcv/csz/v2/room/';
+  /* 공개 WSS MQTT 릴레이 — 브라우저 표준 443 포트 우선(모바일 LTE/5G·Wi-Fi 방화벽 통과) */
+  const BROKERS = [
+    { url: 'wss://demo.tbmq.io/mqtt', user: 'demo', pass: '' },
+    { url: 'wss://public.runmqtt.com/mqtt', user: 'ajbkvbp/device', pass: 'JInuPYBHMrHqMwkb' },
+    { url: 'wss://broker.emqx.io:8084/mqtt' },
+    { url: 'wss://broker.hivemq.com:8884/mqtt' }
+  ];
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+
+  function rid() { return 'p' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); }
   const S = {
-    peer: null, conns: [], room: null, me: null, host: false,
-    status: 'idle', error: '', tried: false, offline: false,
-    players: [], msgs: [], unread: 0, panel: false, ready: false, hint: false
+    id: rid(),
+    role: 'idle',            // idle | host | guest
+    room: null, me: null,
+    status: 'idle',          // idle | connecting | searching | online | error
+    error: '',
+    joined: false,
+    hostId: '', hostName: '', hs: '',
+    broker: -1,
+    seq: 0, maxSeq: 0,
+    users: {},               // id -> {id, name, host, lastSeen}
+    lobby: null,             // guest: 마지막 lobby 스냅샷
+    lastHostAt: 0,
+    msgs: [], unread: 0, panel: false,
+    myVote: null, hint: false, localDuo: false
   };
-  const CS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+  let T = null;              // 활성 MQTT 클라이언트
+  let timers = [];
+  let scanToken = 0;
+  let lastStateProbe = '';
+  let syncTimer = null;
+  let lastPublishedAt = 0;
+  let cbGuest = null;
 
   function nick() {
     let n = '';
@@ -2739,165 +2879,474 @@ const NET = (function () {
     const s = String(v || '').trim().slice(0, 12) || '탐정';
     try { localStorage.setItem(NICK_KEY, s); } catch (e) {}
     S.me = s;
+    if (S.users[S.id]) S.users[S.id].name = s;
     paint();
     return s;
   }
-  function code(n) {
-    let s = '';
-    for (let i = 0; i < (n || 5); i++) s += CS[Math.floor(Math.random() * CS.length)];
-    return s;
-  }
+  function code4() { return String(1000 + Math.floor(Math.random() * 9000)); }
+  function topicFor(c) { return TOPIC_PREFIX + String(c || '').toUpperCase(); }
   function inviteURL(c) {
-    try {
-      const u = new URL(location.href);
-      u.search = '?room=' + encodeURIComponent(c || S.room || '');
-      u.hash = '';
-      return u.toString();
-    } catch (e) { return location.href + '?room=' + (c || S.room || ''); }
+    const code = c || S.room || '';
+    try { const u = new URL(location.href); u.search = '?room=' + encodeURIComponent(code); u.hash = ''; return u.toString(); }
+    catch (e) { return location.origin + location.pathname + '?room=' + encodeURIComponent(code); }
+  }
+  function inviteText(c) {
+    const code = c || S.room || '';
+    return '크라임씬 한 판 하자! 👉 ' + inviteURL(code) + ' (방 코드: ' + code + ')';
   }
   function roomFromURL() {
-    try { return new URLSearchParams(location.search).get('room') || ''; } catch (e) { return ''; }
+    try { return (new URLSearchParams(location.search).get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8); }
+    catch (e) { return ''; }
   }
-
-  /* ---------- PeerJS 로더 ---------- */
-  function loadPeer(cb) {
-    if (window.Peer) { cb(true); return; }
-    const t = document.createElement('script');
-    t.src = PEER_SRC;
-    t.async = true;
-    let settled = false;
-    const done = ok => { if (!settled) { settled = true; cb(ok); } };
-    t.onload = () => done(!!window.Peer);
-    t.onerror = () => done(false);
-    document.head.appendChild(t);
-    setTimeout(() => done(!!window.Peer), 9000);
+  function toast(t, tone) { if (typeof showToast === 'function') showToast(t, tone); }
+  function sfx(k) { if (typeof playSfx === 'function') playSfx(k); }
+  function esc2(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
+  function el(id) { return document.getElementById(id); }
 
-  function setStatus(st, err) {
-    S.status = st;
-    S.error = err || '';
-    paint();
-    if (st === 'error') {
-      S.offline = true;
-      if (typeof showToast === 'function') showToast('연결 실패 — 로컬 2인 교대 모드로 전환합니다.', 'warn');
+  /* =========================================================
+     MQTT 3.1.1 over WebSocket (미니 클라이언트)
+     ========================================================= */
+  function mstr(s) { const b = enc.encode(s); const r = new Uint8Array(2 + b.length); r[0] = b.length >> 8; r[1] = b.length & 255; r.set(b, 2); return r; }
+  function cat() {
+    let n = 0;
+    for (let i = 0; i < arguments.length; i++) n += arguments[i].length;
+    const r = new Uint8Array(n); let o = 0;
+    for (let i = 0; i < arguments.length; i++) { r.set(arguments[i], o); o += arguments[i].length; }
+    return r;
+  }
+  function varint(n) {
+    const out = [];
+    do { let d = n % 128; n = Math.floor(n / 128); if (n > 0) d |= 128; out.push(d); } while (n > 0);
+    return new Uint8Array(out);
+  }
+  function pkt(h, body) { return cat(new Uint8Array([h]), varint(body.length), body); }
+
+  function mqttOpen(broker, clientId, onReady) {
+    let ws;
+    try { ws = new WebSocket(broker.url, 'mqtt'); }
+    catch (e) { onReady('ctor', null); return null; }
+    ws.binaryType = 'arraybuffer';
+    const cl = { ws: ws, buf: new Uint8Array(0), ready: false, dead: false, pid: 1, url: broker.url, onMsg: null, onDie: null, keepT: null };
+    let pending = onReady;
+    cl.close = function () {
+      if (cl.dead) return;
+      cl.dead = true;
+      if (cl.keepT) { clearInterval(cl.keepT); cl.keepT = null; }
+      try { if (ws.readyState === 1) ws.send(pkt(0xE0, new Uint8Array(0))); } catch (e) {}
+      try { ws.close(); } catch (e) {}
+    };
+    cl.sub = function (topic) {
+      if (!cl.ready || cl.dead) return;
+      const id = cl.pid++ & 0xFFFF;
+      try { ws.send(pkt(0x82, cat(new Uint8Array([id >> 8, id & 255]), mstr(topic), new Uint8Array([0])))); } catch (e) {}
+    };
+    cl.pub = function (topic, str) {
+      if (!cl.ready || cl.dead || ws.readyState !== 1) return false;
+      try { ws.send(pkt(0x30, cat(mstr(topic), enc.encode(str)))); return true; } catch (e) { return false; }
+    };
+    ws.onopen = function () {
+      const flags = 0x02 | (broker.user ? 0x80 : 0) | (broker.pass ? 0x40 : 0);
+      const vh = cat(mstr('MQTT'), new Uint8Array([4, flags, 0, 30]));
+      const parts = [mstr(clientId)];
+      if (broker.user) parts.push(mstr(broker.user));
+      if (broker.pass) parts.push(mstr(broker.pass));
+      try { ws.send(pkt(0x10, cat.apply(null, [vh].concat(parts)))); }
+      catch (e) { fail('send'); }
+    };
+    ws.onmessage = function (ev) {
+      if (cl.dead) return;
+      let add;
+      try { add = new Uint8Array(ev.data); } catch (e) { return; }
+      if (!add.length) return;
+      const nb = new Uint8Array(cl.buf.length + add.length);
+      nb.set(cl.buf, 0); nb.set(add, cl.buf.length); cl.buf = nb;
+      for (;;) {
+        const u = cl.buf;
+        if (u.length < 2) break;
+        let mult = 1, len = 0, i = 1, byte, okLen = false;
+        while (i < u.length) {
+          byte = u[i++]; len += (byte & 127) * mult; mult *= 128;
+          if (!(byte & 128)) { okLen = true; break; }
+          if (i > 5) break;
+        }
+        if (!okLen) break;
+        const total = i + len;
+        if (u.length < total) break;
+        const h = u[0], type = h >> 4;
+        const body = u.subarray(i, total);
+        cl.buf = u.slice(total);
+        if (type === 2) {                         /* CONNACK */
+          const rc = body.length > 1 ? body[1] : 1;
+          if (rc !== 0) { const f = pending; pending = null; cl.close(); if (f) f('connack-' + rc, null); return; }
+          cl.ready = true;
+          cl.keepT = setInterval(function () {
+            try { if (ws.readyState === 1) ws.send(pkt(0xC0, new Uint8Array(0))); } catch (e) {}
+          }, 20000);
+          const f = pending; pending = null;
+          if (f) f(null, cl);
+        } else if (type === 3) {                  /* PUBLISH */
+          const tl = (body[0] << 8) | body[1];
+          let o = 2;
+          let topic = '';
+          try { topic = dec.decode(body.subarray(o, o + tl)); } catch (e) {}
+          o += tl;
+          const qos = (h >> 1) & 3;
+          if (qos > 0) o += 2;
+          let payload = '';
+          try { payload = dec.decode(body.subarray(o)); } catch (e) {}
+          if (cl.onMsg) { try { cl.onMsg(topic, payload); } catch (e) { console.error('[CSZ] net msg', e); } }
+        }
+      }
+    };
+    function fail(why) {
+      if (cl.dead) return;
+      const wasReady = cl.ready;
+      cl.close();
+      if (pending) { const f = pending; pending = null; f(why || 'closed', null); }
+      else if (wasReady && cl.onDie) { const d = cl.onDie; cl.onDie = null; try { d(); } catch (e) {} }
     }
+    ws.onerror = function () { fail('error'); };
+    ws.onclose = function () { fail('close'); };
+    setTimeout(function () { if (!cl.ready && !cl.dead) fail('timeout'); }, 6500);
+    return cl;
   }
 
-  /* ---------- 방 만들기 / 참가 ---------- */
-  function createRoom(cb) {
-    S.me = nick();
-    S.room = code(5);
-    S.host = true;
-    S.offline = false;
-    setStatus('connecting');
-    loadPeer(ok => {
-      if (!ok) { setStatus('error', 'peerjs-load'); if (cb) cb(false); return; }
-      try {
-        S.peer = new window.Peer(pid(S.room), { debug: 0 });
-        S.peer.on('open', () => { S.ready = true; setStatus('online'); if (cb) cb(true); });
-        S.peer.on('connection', conn => bind(conn));
-        S.peer.on('error', err => {
-          const t = (err && err.type) || 'peer-error';
-          if (t === 'peer-unavailable') { S.error = t; paint(); if (cb) cb(false); return; }
-          setStatus('error', t);
-          if (cb) cb(false);
-        });
-        S.peer.on('disconnected', () => { try { S.peer.reconnect(); } catch (e) {} });
-      } catch (e) { setStatus('error', 'peer-init'); if (cb) cb(false); }
+  /* =========================================================
+     방 상태 / 로스터
+     ========================================================= */
+  function usersArr() { return Object.keys(S.users).map(k => S.users[k]); }
+  function othersList() {
+    return usersArr().filter(u => u.id !== S.id).sort((a, b) => (b.host ? 1 : 0) - (a.host ? 1 : 0));
+  }
+  function rosterOut() {
+    const h = { id: S.id, name: S.me || nick(), host: true };
+    const g = Object.keys(S.users).map(k => S.users[k]).filter(u => u.id !== S.id && !u.host).map(u => ({ id: u.id, name: u.name, host: false }));
+    return [h].concat(g);
+  }
+  function setUsersFromRoster(list) {
+    if (!Array.isArray(list)) return;
+    const now = Date.now();
+    Object.keys(S.users).forEach(id => {
+      if (id === S.id) return;
+      if (!list.some(p => p && p.id === id)) delete S.users[id];
     });
+    list.forEach(p => {
+      if (!p || !p.id) return;
+      S.users[p.id] = { id: p.id, name: String(p.name || '탐정').slice(0, 12), host: !!p.host, lastSeen: now };
+    });
+    if (!S.users[S.id]) S.users[S.id] = { id: S.id, name: S.me || nick(), host: S.role === 'host', lastSeen: now };
+  }
+
+  function stopTimers() {
+    timers.forEach(t => clearInterval(t)); timers = [];
+    if (syncTimer) { clearTimeout(syncTimer); syncTimer = null; }
+  }
+  function addT(fn, ms) { timers.push(setInterval(fn, ms)); }
+
+  function publish(o) {
+    if (!T || !T.ready || !S.room) return false;
+    o.from = S.id; o.rid = S.room;
+    return T.pub(topicFor(S.room), JSON.stringify(o));
+  }
+  function sendJoin() { publish({ t: S.joined ? 'ping' : 'join', name: S.me || nick() }); }
+  function sendAsk() { publish({ t: 'ask', name: S.me || nick() }); }
+
+  /* =========================================================
+     방장(host) : 방 만들기 / 상태 전파
+     ========================================================= */
+  function publishBeat() {
+    if (!T || !T.ready) return;
+    lastPublishedAt = Date.now();
+    T.pub(topicFor(S.room), JSON.stringify({ t: 'beat', from: S.id, name: S.me || nick(), host: true, hs: S.hs, seq: S.seq, players: rosterOut() }));
+  }
+  function publishState(force) {
+    if (S.role !== 'host' || !T || !T.ready || !S.room) return;
+    let snap = null;
+    try { snap = (typeof __netMakeSnapshot === 'function') ? __netMakeSnapshot() : null; } catch (e) { snap = null; }
+    if (!snap) return;
+    snap.t = 'state'; snap.from = S.id; snap.name = S.me || nick(); snap.host = true; snap.hs = S.hs;
+    snap.players = rosterOut();
+    let probe = '';
+    try { probe = JSON.stringify(snap); } catch (e) { return; }
+    if (!force && probe === lastStateProbe) return;
+    lastStateProbe = probe;
+    snap.seq = ++S.seq;
+    lastPublishedAt = Date.now();
+    T.pub(topicFor(S.room), JSON.stringify(snap));
+  }
+  function syncSoon() {
+    if (S.role !== 'host') return;
+    if (syncTimer) return;
+    syncTimer = setTimeout(function () { syncTimer = null; publishState(false); }, 150);
+  }
+
+  function startHostTimers(token) {
+    addT(function () {
+      if (token !== scanToken || S.role !== 'host') return;
+      publishState(false);
+      if (Date.now() - lastPublishedAt > 4500) publishBeat();
+    }, 1600);
+    addT(function () {
+      if (token !== scanToken || S.role !== 'host') return;
+      const now = Date.now(); let changed = false;
+      Object.keys(S.users).forEach(id => {
+        if (id === S.id) return;
+        if (now - (S.users[id].lastSeen || 0) > 13500) { delete S.users[id]; changed = true; }
+      });
+      if (changed) {
+        if (typeof __netRosterChanged === 'function') { try { __netRosterChanged(); } catch (e) {} }
+        paint();
+        publishState(true);
+      }
+    }, 1500);
+  }
+
+  function connectHost(cb, startIdx) {
+    const token = ++scanToken;
+    S.status = 'connecting'; S.error = ''; paint();
+    let i = startIdx || 0;
+    const tryNext = function () {
+      if (token !== scanToken) return;
+      if (i >= BROKERS.length) {
+        S.status = 'error'; S.error = 'all-brokers'; paint();
+        toast('실시간 릴레이 연결 실패 — 네트워크를 확인 후 다시 시도하세요.', 'warn');
+        if (cb) { const f = cb; cb = null; f(false); }
+        return;
+      }
+      const idx = i;
+      let cl = null;
+      cl = mqttOpen(BROKERS[idx], 'cszh_' + S.id, function (err, client) {
+        if (token !== scanToken) { if (client) client.close(); return; }
+        if (err) { i++; tryNext(); return; }
+        T = client; S.broker = idx; S.status = 'online'; S.joined = true; S.hint = false;
+        cl.onMsg = onWire;
+        cl.onDie = function () {
+          if (token !== scanToken) return;
+          S.status = 'connecting'; S.joined = false; paint();
+          toast('실시간 연결이 끊겼습니다 — 자동으로 재연결 중…', 'warn');
+          stopTimers();
+          setTimeout(function () { if (token === scanToken && S.role === 'host') connectHost(null, S.broker); }, 1200);
+        };
+        cl.sub(topicFor(S.room));
+        setTimeout(function () { if (token === scanToken) publishState(true); }, 140);
+        startHostTimers(token);
+        paint();
+        if (typeof __netRosterChanged === 'function') { try { __netRosterChanged(); } catch (e) {} }
+        if (cb) { const f = cb; cb = null; f(true); }
+      });
+    };
+    tryNext();
+  }
+
+  function createRoom(cb) {
+    if (S.role === 'host' && S.room && S.status === 'online') { if (cb) cb(true); return S.room; }
+    if (T) { T.onDie = null; T.close(); T = null; }
+    stopTimers();
+    S.me = S.me || nick();
+    S.role = 'host';
+    S.room = code4();
+    S.seq = 0; S.maxSeq = 0; S.hs = S.id + '-' + Date.now().toString(36);
+    S.users = {}; S.users[S.id] = { id: S.id, name: S.me, host: true, lastSeen: Date.now() };
+    S.lobby = null; S.joined = false; S.myVote = null; S.hint = false; S.error = '';
+    lastStateProbe = ''; lastPublishedAt = 0;
+    connectHost(cb, 0);
     paint();
-    setTimeout(() => { if (!S.conns.length) { S.hint = true; paint(); } }, 15000);
+    /* 15초 동안 아무도 입장하지 않으면 힌트 표시 */
+    setTimeout(function () { if (S.role === 'host' && S.room && !othersList().length) { S.hint = true; paint(); } }, 15000);
     return S.room;
   }
+
+  /* =========================================================
+     참가자(guest) : 브로커 스캔 → 방장 응답한 릴레이에 고정
+     ========================================================= */
+  function startGuestTimers(token) {
+    addT(function () {
+      if (token !== scanToken || S.role !== 'guest') return;
+      if (!T || !T.ready) return;
+      sendJoin();
+    }, 3000);
+    addT(function () {
+      if (token !== scanToken || S.role !== 'guest') return;
+      const now = Date.now();
+      if (S.joined && S.lastHostAt && now - S.lastHostAt > 16000) {
+        S.joined = false; S.status = 'searching'; S.hint = true; S.lobby = null; paint();
+        sendJoin();
+      } else if (!S.joined && S.lastHostAt && now - S.lastHostAt > 26000) {
+        S.lastHostAt = 0;
+        connectGuest(S.room);
+      }
+    }, 2000);
+  }
+
+  function connectGuest(code) {
+    const token = ++scanToken;
+    if (T) { T.onDie = null; T.close(); T = null; }
+    stopTimers();
+    S.role = 'guest'; S.room = code;
+    S.status = 'connecting'; S.error = ''; S.joined = false;
+    S.hostId = ''; S.hostName = ''; S.hs = ''; S.maxSeq = 0; S.lastHostAt = 0;
+    paint();
+    let i = 0, round = 0;
+    const next = function () {
+      if (token !== scanToken) return;
+      if (S.joined) return;
+      if (i >= BROKERS.length) {
+        round++; i = 0;
+        S.status = round >= 2 ? 'error' : 'searching';
+        S.error = round >= 2 ? 'no-host' : '';
+        paint();
+        setTimeout(function () { if (token === scanToken && !S.joined) next(); }, round >= 2 ? 2200 : 400);
+        return;
+      }
+      const idx = i;
+      S.status = round === 0 && idx === 0 ? 'connecting' : 'searching';
+      paint();
+      let settled = false;
+      let cl = null;
+      cl = mqttOpen(BROKERS[idx], 'cszg_' + S.id, function (err, client) {
+        if (token !== scanToken) { if (client) client.close(); return; }
+        if (err) { i++; next(); return; }
+        T = client;
+        client.onMsg = onWire;
+        client.onDie = function () {
+          if (token !== scanToken) return;
+          S.joined = false; S.status = 'connecting'; S.lobby = null; paint();
+          toast('실시간 연결이 끊겼습니다 — 자동으로 재연결 중…', 'warn');
+          setTimeout(function () { if (token === scanToken && S.role === 'guest') connectGuest(S.room); }, 1200);
+        };
+        client.sub(topicFor(S.room));
+        setTimeout(function () { if (token === scanToken && T === client) sendJoin(); }, 80);
+        /* 이 브로커에서 방장 응답이 없으면 다음 브로커로 */
+        setTimeout(function () {
+          if (token !== scanToken || settled || S.joined) return;
+          settled = true;
+          if (T === client) T = null;
+          client.onDie = null; client.close();
+          i++; next();
+        }, 4200);
+      });
+    };
+    next();
+  }
+
+  function onGuestLocked(client) {
+    if (S.joined) return;
+    S.joined = true; S.status = 'online'; S.error = ''; S.hint = false;
+    S.broker = BROKERS.findIndex(b => b.url === client.url);
+    S.lastHostAt = Date.now();
+    startGuestTimers(scanToken);
+    paint();
+    if (cbGuest) { const f = cbGuest; cbGuest = null; f(true); }
+  }
+
   function joinRoom(c, cb) {
     const rc = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
-    if (rc.length < 4) { setStatus('error', 'bad-code'); if (cb) cb(false); return false; }
-    S.me = nick();
-    S.room = rc;
-    S.host = false;
-    S.offline = false;
-    setStatus('connecting');
-    loadPeer(ok => {
-      if (!ok) { setStatus('error', 'peerjs-load'); if (cb) cb(false); return; }
-      try {
-        S.peer = new window.Peer({ debug: 0 });
-        S.peer.on('open', () => {
-          S.ready = true;
-          const conn = S.peer.connect(pid(rc), { reliable: true });
-          bind(conn);
-          setStatus('online');
-          if (cb) cb(true);
-        });
-        S.peer.on('error', err => {
-          const t = (err && err.type) || 'peer-error';
-          S.error = t;
-          if (t === 'peer-unavailable') { paint(); if (cb) cb(false); return; }
-          setStatus('error', t);
-          if (cb) cb(false);
-        });
-      } catch (e) { setStatus('error', 'peer-init'); if (cb) cb(false); }
-    });
-    paint();
-    setTimeout(() => { if (!S.conns.length) { S.hint = true; paint(); } }, 15000);
+    if (rc.length < 4) { S.error = 'bad-code'; toast('4자리 방 코드를 정확히 입력하세요.', 'warn'); if (cb) cb(false); return false; }
+    S.me = S.me || nick();
+    if (S.role === 'guest' && S.room === rc && (S.status === 'online' || S.status === 'searching' || S.status === 'connecting')) {
+      if (cb && S.joined) cb(true);
+      return true;
+    }
+    cbGuest = cb || null;
+    S.role = 'guest'; S.room = rc; S.users = {}; S.lobby = null; S.myVote = null; S.msgs = []; S.unread = 0; S.panel = false;
+    connectGuest(rc);
     return true;
   }
 
-  function bind(conn) {
-    if (!conn) return;
-    conn.on('open', () => {
-      if (S.conns.indexOf(conn) < 0) S.conns.push(conn);
-      S.offline = false;
-      setStatus('online');
-      send(conn, { t: 'hello', name: S.me, host: S.host });
-      if (!S.host) send(conn, { t: 'ask' });
-      paint();
-    });
-    conn.on('data', d => onData(d, conn));
-    conn.on('close', () => drop(conn));
-    conn.on('error', () => drop(conn));
-  }
-  function drop(conn) {
-    const i = S.conns.indexOf(conn);
-    if (i >= 0) S.conns.splice(i, 1);
-    const who = conn && conn.peer;
-    S.players = S.players.filter(p => p.peer !== who);
+  function leaveRoom() {
+    try { if (T && T.ready) publish({ t: 'bye', name: S.me || nick() }); } catch (e) {}
+    scanToken++;
+    stopTimers();
+    if (T) { T.onDie = null; T.close(); T = null; }
+    S.role = 'idle'; S.room = null; S.status = 'idle'; S.error = ''; S.joined = false;
+    S.hostId = ''; S.hostName = ''; S.hs = ''; S.users = {}; S.lobby = null; S.maxSeq = 0; S.seq = 0;
+    S.msgs = []; S.unread = 0; S.panel = false; S.myVote = null; S.broker = -1;
     paint();
   }
-  function send(conn, obj) { try { conn.send(obj); } catch (e) {} }
-  function broadcast(obj) { S.conns.forEach(c => send(c, obj)); }
 
-  function onData(d, conn) {
+  /* =========================================================
+     수신 처리
+     ========================================================= */
+  function onWire(topic, payload) {
+    if (topic !== topicFor(S.room)) return;
+    let d;
+    try { d = JSON.parse(payload); } catch (e) { return; }
     if (!d || typeof d !== 'object') return;
-    if (d.t === 'hello' || d.t === 'hi') {
-      const name = String(d.name || '플레이어').slice(0, 12);
-      const peer = (conn && conn.peer) || name;
-      if (!S.players.some(p => p.peer === peer)) S.players.push({ peer: peer, name: name, host: !!d.host, at: Date.now() });
-      if (d.t === 'hello') send(conn, { t: 'hi', name: S.me, host: S.host, players: S.players.map(p => p.name) });
-      if (typeof showToast === 'function') showToast('🟢 ' + name + ' 님이 플레이어로 입장했습니다!', 'good');
-      if (typeof playSfx === 'function') playSfx('chime');
-      try { if (typeof render === 'function' && (VIEW === 'setup' || VIEW === 'title')) render(); } catch (e) {}
-      paint();
-      return;
-    }
-    if (d.t === 'ask') {
-      send(conn, { t: 'hi', name: S.me, host: S.host, players: S.players.map(p => p.name) });
-      return;
-    }
-    if (d.t === 'chat') {
-      pushMsg({ from: String(d.name || '친구'), text: String(d.text || '').slice(0, 240), me: false, at: Date.now() });
-      return;
-    }
-    if (d.t === 'bye') { drop(conn); return; }
+    if (d.from === S.id) return;
+    if (S.role === 'host') onRoomMsgAsHost(d);
+    else if (S.role === 'guest') onRoomMsgAsGuest(d);
   }
 
-  /* ---------- 메신저 ---------- */
+  function onRoomMsgAsHost(d) {
+    const now = Date.now();
+    const id = String(d.from || ''); if (!id) return;
+    const name = String(d.name || '플레이어').slice(0, 12);
+    if (d.t === 'state' || d.t === 'beat') return;
+    let u = S.users[id];
+    if (!u) {
+      u = S.users[id] = { id: id, name: name, host: false, lastSeen: now };
+      toast('🟢 ' + name + ' 님이 실시간으로 입장했습니다!', 'good');
+      sfx('chime');
+      if (typeof __netRosterChanged === 'function') { try { __netRosterChanged(); } catch (e) {} }
+      paint();
+    } else {
+      u.lastSeen = now;
+      if (u.name !== name) u.name = name;
+    }
+    if (d.t === 'join' || d.t === 'ask') { publishState(true); return; }
+    if (d.t === 'ping') return;
+    if (d.t === 'bye') {
+      delete S.users[id];
+      if (typeof __netRosterChanged === 'function') { try { __netRosterChanged(); } catch (e) {} }
+      paint();
+      publishState(true);
+      return;
+    }
+    if (d.t === 'secret') { pushMsg({ from: name, text: String(d.text || '').slice(0, 240), me: false, at: now }); return; }
+    if (d.t === 'gchat') { if (typeof __netGuestChat === 'function') { try { __netGuestChat(name, d.text); } catch (e) {} } return; }
+    if (d.t === 'vote') { if (typeof __netGuestVote === 'function') { try { __netGuestVote(name, d.sid); } catch (e) {} } return; }
+    if (d.t === 'objection') { if (typeof __netGuestObjection === 'function') { try { __netGuestObjection(name, d.sid, d.cid); } catch (e) {} } return; }
+  }
+
+  function onRoomMsgAsGuest(d) {
+    if (d.t === 'state' || d.t === 'beat') {
+      if (!d.host || !T) return;
+      if (S.hostId && d.from !== S.hostId) return;
+      const first = !S.joined;
+      S.hostId = d.from;
+      S.hostName = String(d.name || S.hostName || '수사반장').slice(0, 12);
+      S.lastHostAt = Date.now();
+      if (d.hs && d.hs !== S.hs) { S.hs = d.hs; S.maxSeq = 0; }
+      if (d.players) setUsersFromRoster(d.players);
+      if (d.t === 'beat') {
+        if (!S.joined || S.status !== 'online') { S.joined = true; S.status = 'online'; if (first) onGuestLocked(T); else paint(); }
+        if ((d.seq || 0) > S.maxSeq) sendAsk();
+        else if (typeof __netLobbyTick === 'function') { try { __netLobbyTick(); } catch (e) {} }
+        return;
+      }
+      if (d.seq && S.maxSeq && d.seq <= S.maxSeq) { if (!S.joined) { S.joined = true; S.status = 'online'; onGuestLocked(T); } return; }
+      S.maxSeq = d.seq || S.maxSeq;
+      S.lobby = (d.view === 'lobby') ? d : null;
+      if (typeof __netApplyState === 'function') { try { __netApplyState(d); } catch (e) { console.error('[CSZ] applyState', e); } }
+      if (!S.joined) onGuestLocked(T);
+      else { S.status = 'online'; paint(); }
+      return;
+    }
+    if (d.t === 'secret') { pushMsg({ from: String(d.name || '친구'), text: String(d.text || '').slice(0, 240), me: false, at: Date.now() }); return; }
+  }
+
+  /* =========================================================
+     비밀 메신저 + 참가자 → 방장 액션
+     ========================================================= */
   function pushMsg(m) {
     S.msgs.push(m);
     if (S.msgs.length > 200) S.msgs.shift();
     if (!S.panel && !m.me) {
       S.unread++;
-      if (typeof playSfx === 'function') playSfx('chat');
-      if (typeof showToast === 'function') showToast('💬 ' + m.from + ' — ' + m.text.slice(0, 40), '');
+      sfx('chat');
+      toast('💬 ' + m.from + ' — ' + m.text.slice(0, 40), '');
     }
     paintLog();
     paint();
@@ -2906,80 +3355,175 @@ const NET = (function () {
     const t = String(text || '').trim().slice(0, 240);
     if (!t) return false;
     pushMsg({ from: S.me || nick(), text: t, me: true, at: Date.now() });
-    if (S.conns.length) broadcast({ t: 'chat', name: S.me || nick(), text: t });
-    else if (!S.offline) {
-      pushMsg({ from: 'system', text: '연결된 친구가 없습니다. 초대 링크를 먼저 보내세요.', me: true, at: Date.now(), sys: true });
-    }
+    if ((S.role === 'host' && S.status === 'online') || (S.role === 'guest' && S.joined)) publish({ t: 'secret', name: S.me || nick(), text: t });
+    else pushMsg({ from: 'system', text: '아직 방에 연결되지 않았습니다. 잠시 후 다시 시도하세요.', me: true, at: Date.now(), sys: true });
     return true;
   }
+  function sendGameChat(text) { return publish({ t: 'gchat', name: S.me || nick(), text: String(text || '').slice(0, 90) }); }
+  function sendVote(sid) { return publish({ t: 'vote', name: S.me || nick(), sid: String(sid || '') }); }
+  function sendObjection(sid, cid) { return publish({ t: 'objection', name: S.me || nick(), sid: String(sid || ''), cid: String(cid || '') }); }
   function togglePanel(force) {
     S.panel = typeof force === 'boolean' ? force : !S.panel;
     if (S.panel) { S.unread = 0; setTimeout(scrollLog, 30); }
     paint();
     return S.panel;
   }
+  function paintLog() {
+    const log = el('mpLog');
+    if (!log) return;
+    if (!S.msgs.length) { log.innerHTML = '<div class="mp-empty">아직 메시지가 없습니다.<br>방 사람들에게만 보이는 쪽지로 추리를 공유하세요.</div>'; return; }
+    log.innerHTML = S.msgs.map(m => m.sys
+      ? '<div class="mp-sys">' + esc2(m.text) + '</div>'
+      : '<div class="mp-m ' + (m.me ? 'me' : '') + '"><b>' + esc2(m.from) + '</b><span>' + esc2(m.text) + '</span></div>').join('');
+  }
+  function scrollLog() { const l = el('mpLog'); if (l) l.scrollTop = l.scrollHeight; }
 
-  /* ---------- 렌더 ---------- */
-  function el(id) { return document.getElementById(id); }
+  /* =========================================================
+     렌더
+     ========================================================= */
+  function statusText() {
+    const others = othersList().length;
+    if (S.status === 'online' && S.joined) {
+      if (S.role === 'host') return others ? '실시간 연결됨 · ' + (others + 1) + '명' : (S.hint ? '친구 입장 대기 중 · 초대 링크를 보내세요' : '친구 입장 대기 중');
+      return others ? '실시간 연결됨 · ' + (others + 1) + '명' : '실시간 연결됨';
+    }
+    if (S.status === 'searching') return '방 찾는 중…';
+    if (S.status === 'error') return '연결 재시도 중…';
+    return '연결 중…';
+  }
+  function guestStatusHTML() {
+    if (S.role !== 'guest') return '';
+    if (S.joined) {
+      return '<span class="gl-dot ok"></span><b>실시간 연결됨</b> — 수사반장 <b>' + esc2(S.hostName || '') + '</b> 님의 방에 합류했습니다. 사건이 시작되면 화면이 자동으로 넘어갑니다.';
+    }
+    if (S.status === 'searching' || S.status === 'error') {
+      return '<span class="gl-dot wait"></span><b>방장을 찾는 중…</b> — 방 코드 <b>' + esc2(S.room || '') + '</b>. 방장이 아직 방을 열지 않았거나 코드가 다르면 계속 다시 찾습니다.';
+    }
+    if (S.status === 'connecting') return '<span class="gl-dot wait"></span><b>실시간 릴레이에 연결하는 중…</b> 잠시만 기다려 주세요.';
+    return '<span class="gl-dot wait"></span>대기 중…';
+  }
+
   function paint() {
     const bar = el('roomBar');
     if (bar) {
-      if (!S.room) { bar.className = ''; bar.innerHTML = ''; }
+      const hideForGate = (S.role === 'guest' && typeof VIEW !== 'undefined' && VIEW === 'join');
+      const show = !!S.room && S.role !== 'idle' && !hideForGate;
+      if (!show) { bar.className = ''; bar.innerHTML = ''; }
       else {
-        const st = S.status === 'online' ? (S.conns.length ? 'ok' : 'wait') : (S.status === 'error' ? 'bad' : 'connecting');
-        const stTxt = S.status === 'online'
-          ? (S.conns.length ? 'P2P 연결됨 · ' + (S.conns.length + 1) + '명' : (S.hint ? '친구 대기 중 · 방화벽이면 2인 교대' : '친구 대기 중'))
-          : (S.status === 'error' ? '오프라인 2인 모드' : '연결 중…');
+        const live = S.status === 'online' && S.joined;
+        const st = live ? (othersList().length ? 'ok' : 'wait') : (S.status === 'error' ? 'bad' : 'wait');
         bar.className = 'on ' + st;
+        const others = othersList();
         bar.innerHTML = '<div class="rb-in">' +
           '<span class="rb-dot"></span>' +
-          '<b>ROOM ' + S.room + '</b>' +
-          '<span class="rb-st">' + stTxt + '</span>' +
-          S.players.map(p => '<span class="rb-p">👤 ' + p.name + (p.host ? ' (호스트)' : '') + '</span>').join('') +
+          '<b>ROOM ' + esc2(S.room) + '</b>' +
+          '<span class="rb-st">' + esc2(statusText()) + '</span>' +
+          others.slice(0, 4).map(p => '<span class="rb-p">👤 ' + esc2(p.name) + (p.host ? ' (방장)' : '') + '</span>').join('') +
           '<button class="rb-btn" data-net="msg">💬 메신저' + (S.unread ? ' <i>' + S.unread + '</i>' : '') + '</button>' +
           '<button class="rb-btn" data-net="invite">🔗 초대</button>' +
           '</div>';
       }
     }
     const fab = el('msgFab'), badge = el('msgBadge'), panel = el('msgPanel');
-    if (fab) fab.classList.toggle('on', !!S.room);
+    if (fab) fab.classList.toggle('on', !!S.room && S.role !== 'idle' && !(typeof VIEW !== 'undefined' && VIEW === 'join'));
     if (badge) { badge.textContent = S.unread > 99 ? '99+' : String(S.unread); badge.classList.toggle('on', S.unread > 0); }
     if (panel) {
       panel.classList.toggle('on', S.panel);
       panel.setAttribute('aria-hidden', S.panel ? 'false' : 'true');
       const who = el('mpWho');
-      if (who) who.textContent = S.room ? ('ROOM ' + S.room + ' · ' + (S.conns.length + 1) + '명') : '연결된 방 없음';
+      if (who) who.textContent = S.room ? ('ROOM ' + S.room + ' · ' + (othersList().length + 1) + '명') : '연결된 방 없음';
       const note = el('mpNote');
       if (note) {
-        note.textContent = S.status === 'error'
-          ? '⚠️ P2P 연결 실패 — 오프라인 2인 교대 모드입니다. 메시지는 이 기기에만 남습니다.'
-          : (!S.conns.length ? '친구가 입장하면 이 창으로만 대화할 수 있습니다. (AI 공방 로그와 분리)' : '🟢 친구와 실시간 연결됨');
+        note.textContent = (S.status === 'online' && S.joined)
+          ? '🟢 실시간 연결됨 — 이 방 사람들에게만 보입니다. (AI 공방 로그와 분리)'
+          : '연결 중… 방에 연결되면 메시지가 전달됩니다.';
       }
     }
     paintLog();
-    const modal = document.querySelector('#modalBox .room-players');
-    if (modal) modal.innerHTML = playersHTML();
-  }
-  function playersHTML() {
-    let h = '<span class="rp me">🕵️ ' + nick() + ' <i>나</i></span>';
-    S.players.forEach(p => { h += '<span class="rp">👤 ' + p.name + (p.host ? ' <i>호스트</i>' : ' <i>친구 플레이어</i>') + '</span>'; });
-    if (!S.players.length) h += '<span class="rp dim">아직 입장한 친구가 없습니다</span>';
-    return h;
-  }
-  function paintLog() {
-    const log = el('mpLog');
-    if (!log) return;
-    if (!S.msgs.length) { log.innerHTML = '<div class="mp-empty">아직 메시지가 없습니다.<br>친구에게만 보이는 쪽지로 추리를 공유하세요.</div>'; return; }
-    log.innerHTML = S.msgs.map(m => m.sys
-      ? '<div class="mp-sys">' + esc2(m.text) + '</div>'
-      : '<div class="mp-m ' + (m.me ? 'me' : '') + '"><b>' + esc2(m.from) + '</b><span>' + esc2(m.text) + '</span></div>').join('');
-  }
-  function scrollLog() { const l = el('mpLog'); if (l) l.scrollTop = l.scrollHeight; }
-  function esc2(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const gls = el('glStatus');
+    if (gls) gls.innerHTML = guestStatusHTML();
+    /* 열려 있는 초대 모달의 상태·참가자 실시간 갱신 (입력 중인 값은 건드리지 않음) */
+    const rs = el('roomStatus');
+    if (rs) {
+      const live = S.status === 'online' && S.joined;
+      const n = othersList().length;
+      rs.className = 'room-status ' + (live ? 'online' : (S.status === 'error' ? 'error' : ''));
+      rs.textContent = S.room
+        ? (live ? (n ? '🟢 실시간 연결됨 — ' + (n + 1) + '명이 같은 방에 있습니다.' : '🟢 방이 열렸습니다. 링크나 방 코드를 받은 친구가 입장하길 기다리는 중…')
+                : (S.status === 'error' ? '⚠️ 릴레이 연결이 불안정합니다 — 자동으로 다시 시도 중…' : '⏳ 실시간 릴레이에 연결 중…'))
+        : '아직 방을 만들지 않았습니다. 아래 「새 초대 방 만들기」를 누르세요.';
+    }
+    const mpl = document.querySelector('#modalBox .room-players');
+    if (mpl) mpl.innerHTML = playersHTML();
   }
 
-  /* ---------- 바인딩 ---------- */
+  function playersHTML() {
+    let h = '<span class="rp me">🕵️ ' + esc2(S.me || nick()) + ' <i>' + (S.role === 'host' ? '방장' : '나') + '</i></span>';
+    othersList().forEach(p => { h += '<span class="rp">👤 ' + esc2(p.name) + (p.host ? ' <i>수사반장</i>' : ' <i>참가자</i>') + '</span>'; });
+    if (!othersList().length) h += '<span class="rp dim">아직 입장한 친구가 없습니다</span>';
+    return h;
+  }
+
+  /* =========================================================
+     초대 / 공유
+     ========================================================= */
+  function legacyCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copyInvite() {
+    const text = inviteText();
+    const done = ok => toast(ok ? '📋 초대 메시지를 복사했습니다 — 카톡·문자에 붙여넣기!' : '복사가 막혔습니다 — 초대 문구를 길게 눌러 복사하세요.', ok ? 'good' : 'warn');
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => done(true), () => done(legacyCopy(text)));
+        return text;
+      }
+    } catch (e) {}
+    done(legacyCopy(text));
+    return text;
+  }
+  function shareInvite() {
+    const text = inviteText();
+    try {
+      if (navigator.share) {
+        navigator.share({ title: '크라임씬 : 제로 미스터리 — 친구 초대', text: text }).catch(err => {
+          if (err && err.name === 'AbortError') return;
+          copyInvite();
+        });
+        return true;
+      }
+    } catch (e) {}
+    copyInvite();
+    return false;
+  }
+
+  /* =========================================================
+     로컬 2인 교대(오프라인) — 기존 기능 유지
+     ========================================================= */
+  function localDuo(on) {
+    S.localDuo = !!on;
+    if (on) {
+      S.hint = false;
+      if (!S.room) S.room = 'LOCAL';
+      if (S.role === 'idle') S.role = 'host';
+    }
+    paint();
+    try { if (typeof render === 'function' && (VIEW === 'setup' || VIEW === 'title')) render(); } catch (e) {}
+    return othersList().length + (on ? 1 : 0);
+  }
+
+  /* =========================================================
+     초기화 / 바인딩
+     ========================================================= */
   function init() {
     S.me = nick();
     document.addEventListener('click', e => {
@@ -3007,58 +3551,34 @@ const NET = (function () {
         e.target.value = '';
       }
     });
-    /* 메신저 입력은 게임 단축키(Enter 전송)를 가로채지 않도록 별도 처리 */
+    window.addEventListener('beforeunload', () => {
+      try { if (T && T.ready) publish({ t: 'bye', name: S.me || nick() }); } catch (e) {}
+    });
     const room = roomFromURL();
     if (room) {
-      S.me = nick();
-      S.room = room.toUpperCase();
-      setTimeout(() => { joinRoom(room); }, 350);
+      S.role = 'guest'; S.room = room; S.status = 'idle'; S.joined = false;
+      if (typeof __netShowJoinGate === 'function') { try { __netShowJoinGate(room); } catch (e) {} }
     }
     paint();
-    window.addEventListener('beforeunload', () => { try { broadcast({ t: 'bye' }); } catch (e) {} });
   }
 
-  function localDuo(on) {
-    if (on) {
-      S.offline = true;
-      S.hint = false;
-      if (!S.room) S.room = 'LOCAL';
-      if (!S.players.some(p => p.local)) S.players.push({ peer: 'local-2', name: '플레이어 2', local: true, at: Date.now() });
-    } else {
-      S.players = S.players.filter(p => !p.local);
-    }
-    paint();
-    try { if (typeof render === 'function' && (VIEW === 'setup' || VIEW === 'title')) render(); } catch (e) {}
-    return S.players.length;
-  }
-
-  function copyInvite() {
-    const url = inviteURL();
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url);
-        if (typeof showToast === 'function') showToast('초대 링크를 복사했습니다.', 'good');
-        return true;
-      }
-    } catch (e) {}
-    if (typeof showToast === 'function') showToast('링크 — ' + url, '');
-    return url;
-  }
-  function shareInvite() {
-    const url = inviteURL();
-    const data = { title: '크라임씬 : ZERO MYSTERY', text: '이 사건 같이 풀래? 내 방으로 들어와 — ' + S.room, url: url };
-    try {
-      if (navigator.share) { navigator.share(data).catch(() => copyInvite()); return; }
-    } catch (e) {}
-    copyInvite();
+  function playersArr() {
+    const a = othersList().map(p => ({ id: p.id, name: p.name, host: p.host }));
+    if (S.localDuo && S.role === 'host') a.push({ id: 'local-2', name: '플레이어 2', local: true });
+    return a;
   }
 
   return {
-    init: init, createRoom: createRoom, joinRoom: joinRoom, inviteURL: inviteURL,
-    copyInvite: copyInvite, shareInvite: shareInvite, sendChat: sendChat, playersHTML: playersHTML,
-    togglePanel: togglePanel, setNick: setNick, paint: paint, localDuo: localDuo,
-    get state() { return S; }, get room() { return S.room; }, get online() { return S.status === 'online'; },
-    get players() { return S.players; }, get unread() { return S.unread; }
+    init, createRoom, joinRoom, leaveRoom, inviteURL, inviteText, copyInvite, shareInvite,
+    sendChat, sendGameChat, sendVote, sendObjection, playersHTML, togglePanel, setNick, paint, localDuo,
+    syncSoon, statusText, guestStatusHTML,
+    get state() { return S; },
+    get room() { return S.room; },
+    get online() { return S.status === 'online'; },
+    get joined() { return S.joined; },
+    get role() { return S.role; },
+    get players() { return playersArr(); },
+    get unread() { return S.unread; }
   };
 })();
 
@@ -3128,7 +3648,13 @@ function clearTimers() {
   stopCourtTimer();
   TQ.clear();
 }
-function stopCourtTimer() { if (UI.courtTimer) { clearInterval(UI.courtTimer); UI.courtTimer = null; } }
+function stopCourtTimer() {
+  if (UI.courtTimer) { clearInterval(UI.courtTimer); UI.courtTimer = null; }
+  if (UI.guestCourtTimer) { clearInterval(UI.guestCourtTimer); UI.guestCourtTimer = null; }
+}
+/* 실시간 방(NET v2) 공동 수사관 모드 판별 */
+function isGuestMode() { return typeof NET !== 'undefined' && NET.state && NET.state.role === 'guest'; }
+function isGuest() { return isGuestMode() && !!NET.state.joined; }
 
 /* ---------------- lookups ---------------- */
 const getLoc = id => LOCATIONS.find(x => x.id === id) || LOCATIONS[0];
@@ -3471,12 +3997,18 @@ if (!LOBBY || !Array.isArray(LOBBY.slots) || LOBBY.slots.length !== 5) {
 }
 function saveLobby() { lsSet(LOBBY_KEY, LOBBY); }
 function lobbySyncFriends() {
+  if (isGuest()) return;
   const ps = (typeof NET !== 'undefined' && NET.players) ? NET.players : [];
+  const names = ps.map(p => p.name);
   let changed = false;
+  for (let i = 1; i < LOBBY.slots.length; i++) {
+    const sl = LOBBY.slots[i];
+    if (sl.t === 'friend' && names.indexOf(sl.name) < 0) { LOBBY.slots[i] = { t: 'empty' }; changed = true; }
+  }
   ps.forEach(p => {
     if (!LOBBY.slots.some(s => s.t === 'friend' && s.name === p.name)) {
       const i = LOBBY.slots.findIndex(s => s.t === 'empty');
-      if (i > 0) { LOBBY.slots[i] = { t: 'friend', name: p.name }; changed = true; }
+      if (i >= 1) { LOBBY.slots[i] = { t: 'friend', name: p.name }; changed = true; }
     }
   });
   if (changed) saveLobby();
@@ -3498,22 +4030,27 @@ function lobbyHTML() {
   lobbySyncFriends();
   const cells = LOBBY.slots.map((s, i) => {
     if (s.t === 'me') return `<button class="lslot me" data-act="lslot" data-i="${i}"><span class="ls-ico">🕵️</span><span class="ls-name">ME · 나</span><span class="ls-sub">HOST</span></button>`;
-    if (s.t === 'friend') return `<button class="lslot friend" data-act="lslot" data-i="${i}"><span class="ls-ico">🟢</span><span class="ls-name">친구 · ${esc(s.name || '')}</span><span class="ls-sub">P2P 연결</span></button>`;
+    if (s.t === 'friend') return `<button class="lslot friend" data-act="lslot" data-i="${i}"><span class="ls-ico">🟢</span><span class="ls-name">친구 · ${esc(s.name || '')}</span><span class="ls-sub">실시간 접속</span></button>`;
     if (s.t === 'ai') return `<button class="lslot ai" data-act="lslot" data-i="${i}"><span class="ls-ico">🤖</span><span class="ls-name">${esc(s.name || 'AI')}</span><span class="ls-sub">AI 플레이어</span></button>`;
     return `<button class="lslot empty" data-act="lslot" data-i="${i}"><span class="ls-ico">+</span><span class="ls-name">빈 슬롯</span><span class="ls-sub">탭해서 초대</span></button>`;
   }).join('');
   const aiN = LOBBY.slots.filter(s => s.t === 'ai').length;
   const frN = LOBBY.slots.filter(s => s.t === 'friend').length;
   const emN = LOBBY.slots.filter(s => s.t === 'empty').length;
+  const hostRoom = (typeof NET !== 'undefined' && NET.role === 'host' && NET.room) ? NET.room : '';
+  const netBar = hostRoom
+    ? `<span class="ln-code">ROOM <b>${esc(hostRoom)}</b></span><button class="btn pri sm" data-act="room-copy">📋 초대 링크 원탭 복사</button><button class="btn amb sm" data-act="room-share">📤 카톡·문자 공유</button><button class="btn ghost sm" data-act="room-open">🔗 초대 화면</button>`
+    : `<button class="btn pri sm" data-act="room-quick-copy">🔗 친구 초대 — 원탭 링크 복사</button><button class="btn amb sm" data-act="room-quick-share">📤 카톡·문자로 공유</button>`;
   return `<div class="lobby">
     <div class="lobby-head"><span class="lh-k">PLAYER LOBBY</span><b>5인 대기방</b>
-      <i>빈 [ + ] 슬롯을 탭하면 친구를 초대하거나 AI를 넣을 수 있습니다.</i></div>
+      <i>빈 [ + ] 슬롯을 탭하면 친구를 초대하거나 AI를 넣을 수 있습니다. 친구는 피클 앱 없이 웹 링크·4자리 코드만으로 실시간 합류합니다.</i></div>
     <div class="lobby-row">${cells}</div>
     <div class="lobby-foot">
       <span class="pill ok">나 1</span><span class="pill">🟢 친구 ${frN}</span><span class="pill">🤖 AI ${aiN}</span>
       <span class="pill">＋ 빈 슬롯 ${emN}</span>
       ${emN ? '<span>사건을 시작하면 빈 슬롯은 자동으로 AI가 채웁니다</span>' : '<span>5인 준비 완료 — 사건을 시작하세요</span>'}
     </div>
+    <div class="lobby-net">${netBar}<button class="btn cyan sm" data-act="join-open">🔑 방 코드로 합류</button></div>
   </div>`;
 }
 
@@ -3715,9 +4252,11 @@ function renderModal() {
     const head = s.t === 'ai' ? '🤖 AI 플레이어 — ' + esc(s.name || '') : s.t === 'friend' ? '🟢 친구 플레이어 — ' + esc(s.name || '') : '＋ 빈 슬롯 ' + (i + 1);
     let body = '';
     if (s.t === 'empty') {
-      body = `<p class="tiny">이 슬롯을 어떻게 채울까요?</p>
+      body = `<p class="tiny">이 슬롯을 어떻게 채울까요? 친구는 <b>피클 앱 없이</b> 웹 링크·4자리 방 코드만으로 실시간 합류합니다.</p>
         <div class="slot-choice">
-          <button class="sc-item" data-act="lslot-friend" data-i="${i}"><b>🔗 친구 초대</b><span>초대 링크를 만들어 친구가 이 방으로 들어오게 합니다</span></button>
+          <button class="sc-item" data-act="room-quick-copy" data-i="${i}"><b>📋 초대 링크 원탭 복사</b><span>방을 열고 「크라임씬 한 판 하자! 👉 링크 (방 코드: XXXX)」 메시지를 바로 복사합니다</span></button>
+          <button class="sc-item" data-act="room-quick-share" data-i="${i}"><b>📤 카톡·문자로 공유</b><span>모바일 공유 시트로 친구에게 바로 보냅니다</span></button>
+          <button class="sc-item" data-act="lslot-friend" data-i="${i}"><b>🔗 초대 화면 열기</b><span>방 코드·참가자·초대 링크를 한 화면에서 확인합니다</span></button>
           <button class="sc-item" data-act="lslot-ai" data-i="${i}"><b>🤖 AI 추가</b><span>AI 플레이어로 슬롯을 채웁니다 (언제든 교체·제거 가능)</span></button>
         </div>`;
     } else if (s.t === 'ai') {
@@ -3741,28 +4280,33 @@ function renderModal() {
       </div>`;
   } else if (m.type === 'room') {
     const st = NET.state;
-    const url = NET.inviteURL();
+    const txt = NET.inviteText();
     let curNick = '탐정';
     try { curNick = localStorage.getItem('crimeSceneZero.nick.v1') || '탐정'; } catch (e) { curNick = '탐정'; }
-    const line = st.status === 'online'
-      ? (st.conns.length ? '🟢 ' + (st.conns.length + 1) + '명 접속 — 친구와 실시간 연결됨' : '🟢 방이 열렸습니다. 링크를 받은 친구가 입장하길 기다리는 중…')
-      : (st.status === 'error' ? '⚠️ P2P 연결 실패 — 오프라인 로컬 2인 교대 모드로 진행합니다.' : (st.status === 'connecting' ? '⏳ 연결 중…' : '아직 방을 만들지 않았습니다.'));
+    const live = st.status === 'online' && st.joined;
+    const others = (NET.players || []).filter(p => !p.local).length;
+    const line = st.room
+      ? (live ? (others ? '🟢 실시간 연결됨 — ' + (others + 1) + '명이 같은 방에 있습니다.' : '🟢 방이 열렸습니다. 링크나 방 코드를 받은 친구가 입장하길 기다리는 중…')
+              : (st.status === 'error' ? '⚠️ 릴레이 연결이 불안정합니다 — 자동으로 다시 시도 중…' : '⏳ 실시간 릴레이에 연결 중…'))
+      : '아직 방을 만들지 않았습니다. 아래 「새 초대 방 만들기」를 누르세요.';
     box.innerHTML = `<div class="modal-head"><h3>🔗 친구 초대 · 같은 사건 플레이</h3><button class="mx" data-act="modal-close" aria-label="닫기">✕</button></div>
       <div class="modal-body">
-        <p class="tiny">방 코드를 공유하면 친구가 <b>플레이어</b>로 입장합니다. 초대 링크는 WebRTC P2P 로 연결되며 서버에 저장되는 정보는 없습니다.</p>
-        <div class="room-status ${st.status}">${esc(line)}</div>
-        <div class="room-code"><span>ROOM</span><b>${esc(st.room || '—')}</b></div>
-        <div class="room-link">${esc(url)}</div>
-        <div class="row2" style="margin-top:8px">
-          <button class="btn pri sm" data-act="room-copy">📋 링크 복사</button>
-          <button class="btn amb sm" data-act="room-share">📤 공유하기</button>
-        </div>
+        <p class="tiny">피클 앱·로그인 없이 <b>일반 웹 링크</b>만으로 친구가 입장합니다. 링크를 받은 친구는 닉네임만 정하면 바로 이 대기방에 합류합니다.</p>
+        <div class="room-status ${live ? 'online' : (st.status === 'error' ? 'error' : '')}" id="roomStatus">${esc(line)}</div>
+        ${st.room ? `
+        <div class="room-code-big"><span>ROOM CODE</span><b id="roomCodeBig">${esc(st.room)}</b><i>4자리를 불러 줘도 OK</i></div>
+        <div class="invite-box"><div class="invite-txt" id="inviteText">${esc(txt)}</div>
+          <div class="row2" style="margin-top:8px">
+            <button class="btn pri sm" data-act="room-copy">📋 원탭 초대 링크 복사</button>
+            <button class="btn amb sm" data-act="room-share">📤 카톡·문자로 공유</button>
+          </div>
+        </div>` : ''}
         <div class="h-sec" style="margin-top:14px"><span class="n">P</span> 참가자</div>
-        <div class="room-players">${NET.playersHTML ? '' : ''}</div>
-        <div class="h-sec" style="margin-top:14px"><span class="n">JOIN</span> 코드로 참가</div>
+        <div class="room-players">${NET.playersHTML()}</div>
+        <div class="h-sec" style="margin-top:14px"><span class="n">JOIN</span> 방 코드로 합류</div>
         <div class="room-join">
-          <input id="roomCode" type="text" maxlength="8" placeholder="방 코드 5자리" autocomplete="off" value="${esc(st.host ? '' : (st.room || ''))}" />
-          <button class="btn cyan sm" data-act="room-join">참가</button>
+          <input id="roomCode" type="text" inputmode="numeric" maxlength="4" placeholder="4자리 방 코드" autocomplete="off" value="${esc(st.role === 'guest' ? (st.room || '') : '')}" />
+          <button class="btn cyan sm" data-act="room-join">🔑 합류</button>
         </div>
         <div class="h-sec" style="margin-top:14px"><span class="n">N</span> 내 닉네임</div>
         <div class="room-join">
@@ -3778,6 +4322,21 @@ function renderModal() {
     const pl = box.querySelector('.room-players');
     if (pl && NET.playersHTML) pl.innerHTML = NET.playersHTML();
     else if (pl) pl.innerHTML = '<span class="rp me">🕵️ 나</span>';
+  } else if (m.type === 'join') {
+    let curNick = '탐정';
+    try { curNick = localStorage.getItem('crimeSceneZero.nick.v1') || '탐정'; } catch (e) { curNick = '탐정'; }
+    box.innerHTML = `<div class="modal-head"><h3>🔑 방 코드로 합류</h3><button class="mx" data-act="modal-close" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <p class="tiny">친구가 보낸 <b>4자리 방 코드</b>를 입력하세요. 피클 앱·로그인 없이 닉네임만 정하면 바로 그 방의 대기방으로 실시간 합류합니다.</p>
+        <div class="join-form">
+          <input id="joinCode" class="join-code-in" type="text" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off" aria-label="4자리 방 코드" />
+          <input id="joinNick" type="text" maxlength="12" placeholder="닉네임" autocomplete="off" value="${esc(curNick)}" aria-label="닉네임" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn ghost" data-act="modal-close">닫기</button>
+          <button class="btn pri" data-act="join-go-modal">🕵️ 입장 — 방 코드로 합류</button>
+        </div>
+      </div>`;
   }
 }
 
@@ -4015,6 +4574,7 @@ function findWeak(text, s) {
 function chatMsgHTML(m) {
   if (m.who === 'sys') return `<div class="msg sys ${esc(m.cls || '')}" data-mid="${m.id}"><div class="tx">${esc(m.text)}</div></div>`;
   if (m.who === 'me') return `<div class="msg me" data-mid="${m.id}"><div class="av">🕵️</div><div class="body"><div class="who">탐정 · 나</div><div class="tx">${esc(m.text)}</div></div></div>`;
+  if (typeof m.who === 'string' && m.who.indexOf('g:') === 0) return `<div class="msg guest" data-mid="${m.id}"><div class="av">🕵️</div><div class="body"><div class="who">${esc(m.who.slice(2))} <i>공동 수사관</i></div><div class="tx">${esc(m.text)}</div></div></div>`;
   const s = susById(m.who);
   if (!s) return `<div class="msg sys" data-mid="${m.id}"><div class="tx">${esc(m.text)}</div></div>`;
   const broken = !!(UI.brokenMids && UI.brokenMids[m.id]);
@@ -4077,6 +4637,8 @@ function render() {
   syncVig();
   switch (VIEW) {
     case 'title': main.innerHTML = screenTitle(); break;
+    case 'join': main.innerHTML = screenJoinGate(); break;
+    case 'guestLobby': main.innerHTML = screenGuestLobby(); break;
     case 'setup': main.innerHTML = screenSetup(); break;
     case 'brief': main.innerHTML = screenBrief(); break;
     case 'investigate': main.innerHTML = screenInvestigate(); requestAnimationFrame(() => { placeHotspots(); syncVig(); }); break;
@@ -4086,6 +4648,7 @@ function render() {
     case 'end': main.innerHTML = screenEnd(); break;
     default: main.innerHTML = '';
   }
+  try { if (typeof NET !== 'undefined' && NET.role === 'host') NET.syncSoon(); } catch (e) {}
 }
 
 function renderHud() {
@@ -4159,6 +4722,7 @@ function screenTitle() {
       <button class="btn pri big" data-act="new-case">▶ 새 사건 수사 시작</button>
       ${info ? `<button class="btn amb" data-act="resume">⏯ 진행 중인 사건 이어하기 — ${esc(info.label)}</button>` : ''}
       <button class="btn cyan" data-act="room-open">🔗 친구 초대 링크 만들기 — 같은 사건 함께 풀기</button>
+      <button class="btn amb" data-act="join-open">🔑 방 코드로 합류 — 친구가 보낸 4자리 코드 입력</button>
       <div class="row2">
         <button class="btn ghost" data-act="manual">📖 수사 매뉴얼</button>
         <button class="btn ghost" data-act="records">📊 수사 기록</button>
@@ -4260,8 +4824,9 @@ function screenBrief() {
       <div class="manual-step"><div class="ms-n">04</div><div><h4>최후의 재판 — ${G.court.timeTotal}초 타임어택</h4><p>제한 시간 안에 증거를 제시하고 <b>범인을 지목</b>하세요.</p></div></div>
     </div>
     <div class="cta-stack">
-      <button class="btn pri big" data-act="to-investigate">🔎 현장 조사 시작</button>
-      <button class="btn ghost" data-act="to-title">← 타이틀로 (진행 상황 저장됨)</button>
+      ${isGuest()
+        ? '<div class="guest-wait"><b>🕵️ 공동 수사관 모드</b> — 수사반장이 「현장 조사 시작」을 누르면 이 화면이 자동으로 넘어갑니다.<br><span>💬 비밀 메신저(우측 하단 버튼)로 추리를 공유하세요.</span></div>'
+        : '<button class="btn pri big" data-act="to-investigate">🔎 현장 조사 시작</button><button class="btn ghost" data-act="to-title">← 타이틀로 (진행 상황 저장됨)</button>'}
     </div>
   </div>`;
 }
@@ -4291,6 +4856,7 @@ function clueKindLabel(kind) {
 
 function screenInvestigate() {
   if (!G) return '';
+  const guest = isGuest();
   const loc = getLoc(G.locId), tr = getTrick(G.trickId), we = getWeather(G.weatherId);
   const pct = trickPct();
   const critFound = clueById('critical').found;
@@ -4307,6 +4873,7 @@ function screenInvestigate() {
     if (z.searched) { cls = 'done'; state = '조사 완료'; dot = '✓'; }
     else if (z.sealed) { cls = 'sealed'; state = '봉쇄'; dot = '✕'; dis = 'disabled'; }
     else if (G.turns <= 0) { cls = 'off'; state = '턴 소진'; dis = 'disabled'; }
+    if (guest) dis = 'disabled';
     return `<button class="hs ${cls} ${p[2] || ''}" data-act="zone" data-i="${i}" data-x="${p[0]}" data-y="${p[1]}" ${dis} aria-label="${esc(z.name)} — ${state}">
       <span class="hs-halo"></span><span class="hs-ring"></span><span class="hs-ring"></span>
       <span class="hs-dot">${dot}</span>
@@ -4322,7 +4889,7 @@ function screenInvestigate() {
         const fresh = UI.freshClueId === c.id ? ' fresh' : '';
         const crit = c.kind === 'critical';
         const zoneTxt = c.zoneName ? '회수 위치 · ' + c.zoneName : '조합 해독 · CRITICAL';
-        return `<button class="evc ${sel ? 'sel' : ''} ${crit ? 'critical' : ''}${fresh}" data-act="clue" data-cid="${c.id}" ${crit ? 'disabled' : ''}>
+        return `<button class="evc ${sel ? 'sel' : ''} ${crit ? 'critical' : ''}${fresh}" data-act="clue" data-cid="${c.id}" ${(crit || guest) ? 'disabled' : ''}>
           <span class="evc-meta"><span class="evc-no">EV-${pad2(i + 1)}</span><span class="evc-kind">${esc(clueKindLabel(c.kind))}</span><span class="evc-stamp">${STAMP[c.kind] || 'CLUE'}</span></span>
           <span class="evc-label">${esc(c.label)}</span>
           <span class="evc-tx">${esc(c.text)}</span>
@@ -4335,7 +4902,7 @@ function screenInvestigate() {
   const b = UI.selClues[1] ? clueById(UI.selClues[1]) : null;
   const ready = !!(a && b && !critFound);
   const slot = (c, k) => c
-    ? `<button class="slot full" data-act="clue" data-cid="${c.id}"><span class="sl-k">${k}</span><span class="sl-v">${esc(c.label)}</span></button>`
+    ? `<button class="slot full" data-act="clue" data-cid="${c.id}" ${guest ? 'disabled' : ''}><span class="sl-k">${k}</span><span class="sl-v">${esc(c.label)}</span></button>`
     : `<span class="slot empty"><span class="sl-k">${k}</span><span class="sl-v">단서를 탭해 넣기</span></span>`;
 
   return `<div class="widebox">
@@ -4374,7 +4941,7 @@ function screenInvestigate() {
           </div>`}
           <div class="evc-list" style="margin-top:10px">${evcHTML}</div>
           <div class="row2" style="margin-top:10px">
-            <button class="btn pri combo ${ready ? 'ready' : ''}" data-act="combine" ${(!critFound && ready && selectable.length >= 2) ? '' : 'disabled'}>🔗 두 단서 조합 — 트릭 해독</button>
+            <button class="btn pri combo ${ready ? 'ready' : ''}" data-act="combine" ${(!guest && !critFound && ready && selectable.length >= 2) ? '' : 'disabled'}>🔗 두 단서 조합 — 트릭 해독</button>
           </div>
         </div>
         <div class="panel">
@@ -4385,6 +4952,7 @@ function screenInvestigate() {
             if (z.searched) { state = '조사 완료'; zcls = 'done'; zd = '발견 — ' + (c ? c.label : ''); }
             else if (z.sealed) { state = '봉쇄됨'; zcls = 'sealed'; zd = '정전 중 증거가 인멸되었다.'; dis = 'disabled'; }
             else if (G.turns <= 0) { state = '턴 소진'; dis = 'disabled'; }
+            if (guest) dis = 'disabled';
             return `<button class="zone ${zcls}" data-act="zone" data-i="${i}" ${dis}>
               <span class="zi">${z.icon}</span><span class="zs">${state}</span>
               <div class="zn">${esc(z.name)}</div><div class="zd">${esc(zd)}</div>
@@ -4402,7 +4970,7 @@ function screenInvestigate() {
           <div class="h-sec"><span class="n">NEXT</span> 정전의 밤</div>
           <p class="tiny">조사를 마치면 <b>정전의 밤</b>이 찾아옵니다. 밤 동안 범인이 증거를 인멸하거나 누명을 씌웁니다. 아침에는 <b>AI 공방전</b>이 이어집니다.</p>
           <div class="row2" style="margin-top:10px">
-            <button class="btn amb" data-act="to-night">🌙 조사 종료 — 정전의 밤으로</button>
+            ${guest ? '<div class="hint">🕵️ 수사반장이 「조사 종료」를 누르면 정전의 밤으로 넘어갑니다.</div>' : '<button class="btn amb" data-act="to-night">🌙 조사 종료 — 정전의 밤으로</button>'}
           </div>
         </div>
       </div>
@@ -4534,7 +5102,7 @@ function screenNight() {
       <div class="night-delta">${delta.join('')}</div>
     </div>
     <div class="cta-stack">
-      <button class="btn pri big" data-act="to-debate">☀️ 아침이 밝았다 — 공방전 시작</button>
+      ${isGuest() ? '<div class="guest-wait"><b>🕵️ 정전의 밤</b> — 수사반장이 「아침이 밝았다」를 누르면 공방전이 시작됩니다.</div>' : '<button class="btn pri big" data-act="to-debate">☀️ 아침이 밝았다 — 공방전 시작</button>'}
     </div>
   </div>`;
 }
@@ -4544,6 +5112,7 @@ function screenNight() {
    ========================================================= */
 function screenDebate() {
   if (!G) return '';
+  const guest = isGuest();
   const loc = getLoc(G.locId), tr = getTrick(G.trickId);
   const critFound = clueById('critical').found;
   let lastSid = G.suspects[0] ? G.suspects[0].id : '';
@@ -4582,9 +5151,10 @@ function screenDebate() {
             <button data-act="chat-send">보내기</button>
           </div>
           <div class="row2" style="margin-top:10px">
-            <button class="btn ghost" data-act="debate-end">⚖️ 최종 재판으로</button>
+            ${guest ? '' : '<button class="btn ghost" data-act="debate-end">⚖️ 최종 재판으로</button>'}
             <button class="btn obj" data-act="obj-open" data-sid="${objTarget && !objTarget.broken ? objTarget.id : (G.suspects.find(s => !s.broken) || G.suspects[0] || {}).id || ''}">⚖️ 반박 제시</button>
           </div>
+          ${guest ? '<div class="hint" style="margin-top:6px;font-size:11px">🕵️ 공동 수사관 모드 — 채팅·이의 제기는 수사반장에게 전달되고, AI 용의자들이 바로 반응합니다.</div>' : ''}
           ${critFound ? '<div class="debnote" style="color:#ffe2a3">✅ 결정적 증거 확보 — 진범에게 제시하라.</div>' : '<div class="debnote">⚠️ 아직 밀실 트릭을 해독하지 못했다. 그래도 이의 있음은 가능하다.</div>'}
         </div>
       </div>
@@ -4610,6 +5180,7 @@ function mountDebate() {
   if (!G) return;
   const log = $('#chatlog'); if (log) log.innerHTML = G.chat.map(chatMsgHTML).join('');
   scrollChat(); refreshTyping(); refreshDebateMeta();
+  if (isGuest()) return;
   const needOpen = G.suspects.some(s => !s.spoke && !s.cleared);
   if (needOpen) { G.debate.opened = true; after(600, openingQueue); }
   else if (G.debate.botLines < G.debate.maxLines && !UI.debTimer) debSchedule(2400);
@@ -4708,6 +5279,14 @@ function sendChat(raw) {
   if (!t || VIEW !== 'debate' || !G) return;
   const input = $('#chatInput'); if (input) input.value = '';
   pushMe(t); playSfx('tap'); haptic(8);
+  if (isGuest()) {
+    /* 참가자 → 방장 전송: 수사반장이 받아 AI 용의자 반응을 처리하고 방 전체에 전파 */
+    if (typeof NET !== 'undefined' && NET.sendGameChat) NET.sendGameChat(t);
+    return;
+  }
+  respondDebate(t);
+}
+function respondDebate(t) {
   if (/피클/.test(t)) { awardEgg('pickle_whisper'); pushSys('…누군가 그 이름에 반응했다.', ''); }
   const mentioned = G.suspects.find(s => !s.broken && t.indexOf(s.name) >= 0);
   let responder = mentioned;
@@ -4831,6 +5410,7 @@ function resolveObjection(sid, cid, fromWeak, mid) {
     TQ.push({ who: target.id, text: line, speed: 24, gap: 320, delay: 350, onDone: () => { refreshDebateSuspects(); refreshHud(); saveRun(); } });
   }
   refreshDebateSuspects(); refreshDebateMeta(); refreshHud(); saveRun();
+  if (typeof NET !== 'undefined' && NET.syncSoon) NET.syncSoon();
 }
 
 /* =========================================================
@@ -4857,6 +5437,7 @@ function toCourt() {
 function screenCourt() {
   if (!G) return '';
   if (G.court.done) return screenVerdict();
+  const guest = isGuest();
   const tr = getTrick(G.trickId), loc = getLoc(G.locId);
   const found = foundClues();
   const ev = G.court.evidence;
@@ -4876,7 +5457,7 @@ function screenCourt() {
     <div class="panel">
       <div class="h-sec"><span class="n">01</span> 제시할 증거 선택 <span class="hx">${esc(tr.name)}</span></div>
       <div class="evidence-pick">
-        ${found.length ? found.map(c => `<button class="evp ${ev === c.id ? 'sel' : ''}" data-act="pick-ev" data-cid="${c.id}" ${G.court.done ? 'disabled' : ''}>
+        ${found.length ? found.map(c => `<button class="evp ${ev === c.id ? 'sel' : ''}" data-act="pick-ev" data-cid="${c.id}" ${(G.court.done || guest) ? 'disabled' : ''}>
           <span class="ev-radio"></span><div><b>${esc(c.label)}</b><span>${esc(c.text)}</span></div>
         </button>`).join('') : '<div class="emptybox">수집한 증거가 없습니다. 증거 없이 지목할 수는 있지만 유죄 입증은 어렵습니다.</div>'}
       </div>
@@ -4893,11 +5474,12 @@ function screenCourt() {
           <button class="vbtn" data-act="vote" data-sid="${s.id}" ${started ? '' : 'disabled'}>⚖️ 지목</button>
         </div>`).join('')}
         </div>
+        ${guest ? '<div class="gl-vote-note">🕵️ 공동 수사관 모드 — 용의자를 지목하면 수사반장 법정에 전달됩니다.' + (NET.state.myVote && susById(NET.state.myVote) ? ' <b>내 지목: ' + esc(susById(NET.state.myVote).name) + '</b>' : '') + '</div>' : ''}
       </div>
     </div>
     <div class="cta-stack">
       ${started ? '<div class="hint" style="text-align:center"><b>범인을 지목하면 즉시 판결이 내려집니다.</b> 시간 초과는 미제 사건(C 랭크) 처리!</div>'
-        : `<button class="btn pri big" data-act="court-start">⏱️ ${G.court.timeTotal}초 타임어택 재판 시작</button>`}
+        : (guest ? '<div class="guest-wait"><b>⏱️ 최후의 재판 준비 완료</b> — 수사반장이 「재판 시작」을 누르면 카운트다운이 시작됩니다.</div>' : `<button class="btn pri big" data-act="court-start">⏱️ ${G.court.timeTotal}초 타임어택 재판 시작</button>`)}
     </div>
   </div>`;
 }
@@ -4907,10 +5489,18 @@ function paintBotVotes() {
   (G.court.botVotes || []).forEach(bv => {
     const who = susById(bv.who), target = susById(bv.target);
     const el = $(`[data-bv="${bv.target}"]`);
-    if (el && who) {
+    if (el && who && target) {
       el.classList.remove('hidden');
       const prev = el.textContent ? el.textContent + ' · ' : '';
       el.textContent = prev + who.name + ' → 지목';
+    }
+  });
+  (G.court.guestVotes || []).forEach(gv => {
+    const el = $(`[data-bv="${gv.target}"]`);
+    if (el) {
+      el.classList.remove('hidden');
+      const prev = el.textContent ? el.textContent + ' · ' : '';
+      el.textContent = prev + '🕵️ ' + gv.name + ' → 지목';
     }
   });
 }
@@ -4918,11 +5508,26 @@ function mountCourt() {
   if (!G) return;
   if (G.court.done) return;
   paintBotVotes();
+  if (isGuest()) { mountGuestCourt(); return; }
   if (G.court.started) {
     stopCourtTimer();
     UI.courtTimer = setInterval(courtTick, 100);
     courtTick();
   }
+}
+function mountGuestCourt() {
+  stopCourtTimer();
+  if (!G || G.court.done || !G.court.started) return;
+  UI.guestCourtTimer = setInterval(guestCourtTick, 100);
+  guestCourtTick();
+}
+function guestCourtTick() {
+  if (!G || VIEW !== 'court' || G.court.done) { stopCourtTimer(); return; }
+  const left = Math.max(0, ((G.court.deadline || 0) - Date.now()) / 1000);
+  const num = $('#courtNum'), fill = $('#courtFill');
+  if (num) { num.textContent = String(Math.ceil(left)); num.classList.toggle('warn', left <= 8); }
+  if (fill) fill.style.width = Math.max(0, Math.min(100, left / (G.court.timeTotal || 30) * 100)) + '%';
+  const hudTime = $('#hud .hud-stats .hstat:last-child b'); if (hudTime) hudTime.textContent = Math.ceil(left) + '초';
 }
 function startCourtTimer() {
   if (VIEW !== 'court' || !G || G.court.started || G.court.done) return;
@@ -4968,13 +5573,39 @@ function courtTick() {
   maybeBotVote(left);
   if (left <= 0) {
     stopCourtTimer();
-    G.court.timeLeft = 0; G.court.timeout = true; G.court.done = true; G.court.voted = null;
-    playSfx('gavel'); haptic([50, 60, 120]);
+    G.court.timeLeft = 0;
+    /* 공동 수사관(참가자) 지목이 있으면 다수 지목을 법정 판결로 채택 */
+    const gv = G.court.guestVotes || [];
+    let pickId = null;
+    if (gv.length) {
+      const tally = {};
+      gv.forEach(v => { tally[v.target] = (tally[v.target] || 0) + 1; });
+      pickId = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0] || null;
+    }
+    const ps = pickId ? susById(pickId) : null;
+    if (ps) {
+      G.court.voted = ps.id; G.court.timeout = false; G.court.done = true;
+      playSfx('gavel'); haptic([50, 60, 120]);
+      showToast('⏱️ 시간 초과 — 공동 수사관 지목으로 판결: ' + ps.name + ' 씨', 'warn');
+      if (ps.isCulprit) {
+        playSfx('barslam');
+        after(420, () => playSfx('gavel'));
+        showVerdictCut(true, ps, '진범 ' + ps.name + ' 씨를 철창 뒤에 세웠다. — CASE CLOSED');
+      } else {
+        playSfx('lose');
+        showVerdictCut(false, ps, '무고한 ' + ps.name + ' 씨가 법정에 섰다. 진범은 어둠으로 사라졌다.');
+      }
+    } else {
+      G.court.timeout = true; G.court.done = true; G.court.voted = null;
+      playSfx('gavel'); haptic([50, 60, 120]);
+    }
     clearRun(); render();
+    if (typeof NET !== 'undefined' && NET.syncSoon) NET.syncSoon();
   }
 }
 function pickEvidence(cid) {
   if (VIEW !== 'court' || !G || G.court.done) return;
+  if (isGuest()) return;
   const c = clueById(cid); if (!c || !c.found) return;
   G.court.evidence = cid;
   playSfx('tap'); render();
@@ -4982,6 +5613,16 @@ function pickEvidence(cid) {
 function castVote(sid) {
   if (VIEW !== 'court' || !G || !G.court.started || G.court.done) return;
   const s = susById(sid); if (!s) return;
+  if (isGuest()) {
+    /* 참가자 → 방장 지목 투표 전송 */
+    if (typeof NET !== 'undefined' && NET.sendVote) NET.sendVote(sid);
+    if (NET.state) NET.state.myVote = sid;
+    playSfx('tap'); haptic(10);
+    showToast('🗳️ ' + s.name + ' 씨 지목을 수사반장에게 전달했습니다.', 'good');
+    const btn = document.querySelector('.vbtn[data-sid="' + sid + '"]');
+    if (btn) { btn.classList.add('voted'); btn.textContent = '지목 전달됨'; }
+    return;
+  }
   stopCourtTimer();
   G.court.voted = sid;
   G.court.timeLeft = Math.max(0, (G.court.deadline - Date.now()) / 1000);
@@ -4998,6 +5639,7 @@ function castVote(sid) {
     showVerdictCut(false, s, '무고한 ' + s.name + ' 씨가 법정에 섰다. 진범은 어둠으로 사라졌다.');
   }
   render();
+  if (typeof NET !== 'undefined' && NET.syncSoon) NET.syncSoon();
 }
 function screenVerdict() {
   if (!G) return '';
@@ -5014,7 +5656,7 @@ function screenVerdict() {
         <h3 style="margin-top:14px">시간 초과 — 재판은 미제로 남았다</h3>
         <p>제한 시간 ${G.court.timeTotal}초가 모두 흘렀다. 법정은 결론을 내리지 못했고, 사건은 미제로 남았다.</p>
       </div>
-      <div class="cta-stack"><button class="btn pri big" data-act="go-end">📋 최종 수사 보고서 확인</button></div>
+      ${isGuest() ? '<div class="cta-stack"><div class="guest-wait"><b>🕵️ 수사반장</b>이 「최종 수사 보고서 확인」을 누르면 보고서 화면으로 넘어갑니다.</div></div>' : '<div class="cta-stack"><button class="btn pri big" data-act="go-end">📋 최종 수사 보고서 확인</button></div>'}
     </div>`;
   }
   if (correct) {
@@ -5025,7 +5667,7 @@ function screenVerdict() {
         <p>법정이 진범 <b>${esc(voted.name)}</b> 씨의 유죄를 선고했다. 밀실 트릭은 「${esc(getTrick(G.trickId).name)}」.</p>
         <p>${critUsed ? '결정적 증거가 법정에 제출되어 완벽한 유죄 입증에 성공했다.' : '결정적 증거 없이 지목했다 — 유죄 입증에는 약할 수 있다.'}</p>
       </div>
-      <div class="cta-stack"><button class="btn pri big" data-act="go-end">📋 최종 수사 보고서 확인</button></div>
+      ${isGuest() ? '<div class="cta-stack"><div class="guest-wait"><b>🕵️ 수사반장</b>이 「최종 수사 보고서 확인」을 누르면 보고서 화면으로 넘어갑니다.</div></div>' : '<div class="cta-stack"><button class="btn pri big" data-act="go-end">📋 최종 수사 보고서 확인</button></div>'}
     </div>`;
   }
   return `<div class="narrow">
@@ -5035,7 +5677,7 @@ function screenVerdict() {
       <h3>${esc(voted.name)} — 무고한 자가 법정에 섰다</h3>
       <p>그 시각, 진짜 범인은 어둠 속으로 사라졌다. 법정은 잘못된 답을 받아들였고 사건은 미제로 남았다.</p>
     </div>
-    <div class="cta-stack"><button class="btn pri big" data-act="go-end">📋 최종 수사 보고서 확인</button></div>
+    ${isGuest() ? '<div class="cta-stack"><div class="guest-wait"><b>🕵️ 수사반장</b>이 「최종 수사 보고서 확인」을 누르면 보고서 화면으로 넘어갑니다.</div></div>' : '<div class="cta-stack"><button class="btn pri big" data-act="go-end">📋 최종 수사 보고서 확인</button></div>'}
   </div>`;
 }
 
@@ -5188,11 +5830,9 @@ function screenEnd() {
       ${R.newRecord ? `<p class="tiny" style="margin-top:7px;color:var(--gold)">🏆 신기록! 이전 최고 점수 ${R.prevBest}점을 넘어섰다.</p>` : ''}
     </div>
     <div class="cta-stack">
-      <button class="btn pri big" data-act="new-case">🎲 새 사건 수사하기</button>
-      <div class="row2">
-        <button class="btn ghost" data-act="replay-same">🔄 이 사건 재수사</button>
-        <button class="btn ghost" data-act="to-title">🏠 타이틀</button>
-      </div>
+      ${isGuest()
+        ? `<div class="guest-wait"><b>🕵️ 사건 종료 — 함께 수사해 주셔서 감사합니다!</b><br>수사반장이 새 사건을 시작하면 이 화면이 자동으로 이어집니다.<div class="row2" style="margin-top:8px"><button class="btn ghost sm" data-act="guest-leave">← 방 나가기</button></div></div>`
+        : '<button class="btn pri big" data-act="new-case">🎲 새 사건 수사하기</button><div class="row2"><button class="btn ghost" data-act="replay-same">🔄 이 사건 재수사</button><button class="btn ghost" data-act="to-title">🏠 타이틀</button></div>'}
     </div>
     <div class="foot">저장됨 — 수사 기록 ${PROFILE.plays}건 · 해결률 ${PROFILE.plays ? Math.round(PROFILE.solved / PROFILE.plays * 100) : 0}%</div>
   </div>`;
@@ -5246,7 +5886,11 @@ const ACTIONS = {
     if (TTS.ok && SETTINGS.tts) speakEvent('day');
     window.scrollTo(0, 0);
   },
-  'to-title': () => { clearTimers(); closeModal(); VIEW = 'title'; render(); playSfx('page'); },
+  'to-title': () => {
+    clearTimers(); closeModal();
+    if (isGuestMode()) { NET.leaveRoom(); G = null; UI.netEndDrawn = false; }
+    VIEW = 'title'; render(); playSfx('page');
+  },
   'obj-open': el => { openObjection(el.dataset.sid); },
   'obj-pick': el => { if (UI.modal && UI.modal.type === 'objection') { UI.modal.cid = el.dataset.cid; playSfx('tap'); renderModal(); } },
   'obj-confirm': () => {
@@ -5254,6 +5898,13 @@ const ACTIONS = {
     if (!m || m.type !== 'objection' || !m.cid) return;
     const mid = m.mid, fromWeak = !!mid;
     closeModal();
+    if (isGuest()) {
+      /* 참가자 → 방장 이의 제기 전송 */
+      if (typeof NET !== 'undefined' && NET.sendObjection) NET.sendObjection(m.sid, m.cid);
+      const sg = susById(m.sid);
+      showToast('⚖️ ' + (sg ? sg.name + ' 씨에게 ' : '') + '이의 제기를 수사반장에게 보냈습니다.', 'good');
+      return;
+    }
     resolveObjection(m.sid, m.cid, fromWeak, mid);
   },
   'arm': el => { toggleArm(el.dataset.cid); },
@@ -5275,19 +5926,26 @@ const ACTIONS = {
   'vote': el => { castVote(el.dataset.sid); },
   'go-end': () => { finishGame(); window.scrollTo(0, 0); },
   'replay-same': () => { replaySame(); window.scrollTo(0, 0); },
-  'room-open': () => { playSfx('tap'); openModal({ type: 'room' }); },
+  'room-open': () => { playSfx('tap'); openModal({ type: 'room' }); NET.paint(); },
   'room-create': () => {
     playSfx('tap'); haptic(10);
     NET.createRoom(ok => {
-      renderModal(); NET.paint();
-      showToast(ok ? '초대 방이 열렸습니다 — ROOM ' + NET.room : '연결 실패 — 오프라인 2인 교대 모드', ok ? 'good' : 'warn');
+      if (UI.modal && UI.modal.type === 'room') renderModal();
+      NET.paint();
+      showToast(ok ? '초대 방이 열렸습니다 — ROOM ' + NET.room : '연결 실패 — 잠시 후 다시 시도하세요', ok ? 'good' : 'warn');
     });
-    renderModal();
+    NET.paint();
+    setTimeout(() => { if (UI.modal && UI.modal.type === 'room') renderModal(); }, 80);
   },
   'room-join': () => {
-    const inp = document.getElementById('roomCode');
-    const c = inp ? inp.value : '';
-    NET.joinRoom(c, ok => { renderModal(); NET.paint(); showToast(ok ? 'ROOM ' + NET.room + ' 참가 시도 중…' : '참가 실패 — 코드/방화벽 확인', ok ? 'good' : 'warn'); });
+    const ci = document.getElementById('roomCode'), ni = document.getElementById('roomNick');
+    const c = (ci ? ci.value : '').replace(/[^0-9A-Za-z]/g, '');
+    if (c.length < 4) { showToast('4자리 방 코드를 입력하세요.', 'warn'); return; }
+    NET.setNick(ni ? ni.value : '탐정');
+    closeModal();
+    if (typeof NET !== 'undefined' && NET.role === 'host') NET.leaveRoom();
+    VIEW = 'guestLobby'; clearTimers(); G = null; UI.netEndDrawn = false; render(); window.scrollTo(0, 0);
+    NET.joinRoom(c, ok => { NET.paint(); showToast(ok ? 'ROOM ' + NET.room + ' 합류 — 실시간 연결됨' : '방을 찾는 중…', ok ? 'good' : ''); });
   },
   'room-copy': () => { NET.copyInvite(); },
   'room-local': () => {
@@ -5301,6 +5959,54 @@ const ACTIONS = {
     NET.setNick(inp ? inp.value : '탐정');
     showToast('닉네임 저장 — ' + NET.state.me, 'good');
     renderModal();
+  },
+  'room-quick-copy': () => {
+    playSfx('tap');
+    if (NET.role === 'idle') NET.createRoom(null);
+    ensureRoomReady(() => { NET.copyInvite(); });
+    setTimeout(() => {
+      if (NET.role === 'host' && NET.room && !(UI.modal && UI.modal.type === 'room')) { UI.modal = { type: 'room' }; renderModal(); }
+      else if (UI.modal && UI.modal.type === 'room') renderModal();
+      NET.paint();
+    }, 80);
+  },
+  'room-quick-share': () => {
+    playSfx('tap');
+    if (NET.role === 'idle') NET.createRoom(null);
+    /* 사용자 탭(제스처) 안에서 바로 공유 시트 호출 — 방 코드는 동기 생성되어 이미 준비됨 */
+    if (NET.room) NET.shareInvite(); else NET.copyInvite();
+    setTimeout(() => {
+      if (NET.role === 'host' && NET.room && !(UI.modal && UI.modal.type === 'room')) { UI.modal = { type: 'room' }; renderModal(); }
+      else if (UI.modal && UI.modal.type === 'room') renderModal();
+      NET.paint();
+    }, 80);
+  },
+  'join-open': () => { playSfx('tap'); openModal({ type: 'join' }); },
+  'join-leave': () => {
+    if (typeof NET !== 'undefined') NET.leaveRoom();
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    clearTimers(); closeModal(); G = null; VIEW = 'title'; render(); playSfx('page');
+  },
+  'join-go': () => {
+    const inp = document.getElementById('joinNick');
+    NET.setNick(inp ? inp.value : '탐정');
+    playSfx('page');
+    VIEW = 'guestLobby'; clearTimers(); closeModal(); G = null; UI.netEndDrawn = false; render(); window.scrollTo(0, 0);
+    NET.joinRoom(NET.state.room, ok => { NET.paint(); showToast(ok ? 'ROOM ' + NET.room + ' 합류 — 실시간 연결됨!' : '방을 찾는 중…', ok ? 'good' : ''); });
+  },
+  'join-go-modal': () => {
+    const ci = document.getElementById('joinCode'), ni = document.getElementById('joinNick');
+    const code = (ci ? ci.value : '').replace(/[^0-9A-Za-z]/g, '');
+    if (code.length < 4) { showToast('4자리 방 코드를 입력하세요.', 'warn'); return; }
+    NET.setNick(ni ? ni.value : '탐정');
+    closeModal();
+    VIEW = 'guestLobby'; clearTimers(); G = null; UI.netEndDrawn = false; render(); window.scrollTo(0, 0);
+    NET.joinRoom(code, ok => { NET.paint(); showToast(ok ? 'ROOM ' + NET.room + ' 합류 — 실시간 연결됨!' : '방을 찾는 중…', ok ? 'good' : ''); });
+  },
+  'guest-leave': () => {
+    if (typeof NET !== 'undefined') NET.leaveRoom();
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    clearTimers(); closeModal(); G = null; VIEW = 'title'; UI.netEndDrawn = false; render(); playSfx('page');
   },
   'lslot': el => {
     const i = +el.dataset.i;
@@ -5332,18 +6038,248 @@ const ACTIONS = {
   },
   'lslot-friend': el => {
     closeModal();
-    if (!NET.room) NET.createRoom(function (ok) { openModal({ type: 'room' }); if (!ok) showToast('P2P 연결 실패 — 오프라인 2인 교대 모드', 'warn'); });
+    playSfx('tap');
+    if (!(NET.role === 'host' && NET.room)) {
+      NET.createRoom(function (ok) { if (!ok) showToast('연결 실패 — 잠시 후 다시 시도하세요', 'warn'); if (UI.modal && UI.modal.type === 'room') renderModal(); NET.paint(); });
+    }
     openModal({ type: 'room' });
+    NET.paint();
   }
 };
 
+const GUEST_BLOCKED = ['new-case', 'reroll', 'diff', 'start-case', 'to-investigate', 'zone', 'clue', 'combine', 'to-night', 'night-confirm', 'to-debate', 'debate-end', 'debate-end-confirm', 'pick-ev', 'court-start', 'go-end', 'replay-same', 'resume', 'lslot', 'lslot-ai', 'lslot-reroll', 'lslot-clear', 'room-create', 'room-join', 'room-local'];
 function action(act, el) {
   if (UI.lock) return;
+  if (isGuest() && GUEST_BLOCKED.indexOf(act) >= 0) return;
   const h = ACTIONS[act];
   if (!h) { console.warn('[CSZ] unknown act:', act); return; }
   UI.lock = true;
   setTimeout(() => { UI.lock = false; }, 70);
   try { h(el); } catch (e) { console.error('[CSZ] action error:', act, e); }
+}
+
+/* =========================================================
+   실시간 초대(NET v2) 화면 + GAME ↔ NET 훅
+   ========================================================= */
+function ensureRoomReady(cb) {
+  if (typeof NET === 'undefined') return;
+  if (NET.role !== 'host' || !NET.room) { cb(); return; }
+  if (NET.online && NET.joined) { cb(); return; }
+  let tries = 0;
+  const t = setInterval(() => {
+    tries++;
+    if (NET.online && NET.joined) { clearInterval(t); cb(); }
+    else if (tries > 30) { clearInterval(t); showToast('릴레이 연결이 느립니다 — 잠시 후 다시 눌러 주세요.', 'warn'); }
+  }, 200);
+}
+
+function screenJoinGate() {
+  let curNick = '탐정';
+  try { curNick = localStorage.getItem('crimeSceneZero.nick.v1') || '탐정'; } catch (e) { curNick = '탐정'; }
+  const code = (typeof NET !== 'undefined' && NET.room) ? NET.room : '';
+  return `<div class="narrow join-gate">
+    <div class="join-badge"><span>INVITATION</span><b>ROOM ${esc(code)}</b></div>
+    <div class="phase-head"><span class="kicker">YOU'RE INVITED · 실시간 같은 사건</span><h2 class="sec-title">친구가 부른 사건 <em>— 닉네임만 정하면 입장</em></h2></div>
+    <div class="panel">
+      <p class="tiny" style="font-size:13px">피클 앱이나 로그인은 <b>전혀 필요 없습니다.</b> 카톡·문자로 받은 링크를 열었다면 닉네임만 입력하고 입장하세요. 같은 방의 친구와 <b>실시간 대기방 → 비밀 메신저 → 같은 사건 수사</b>를 함께 진행합니다.</p>
+      <div class="join-form" style="margin-top:12px">
+        <label class="jf-l" for="joinNick">내 닉네임</label>
+        <input id="joinNick" type="text" maxlength="12" placeholder="예: 탐정왕" autocomplete="off" value="${esc(curNick)}" />
+      </div>
+      <div class="cta-stack" style="margin-top:12px">
+        <button class="btn pri big" data-act="join-go">🕵️ 입장하기 — ROOM ${esc(code)} 대기방으로 합류</button>
+        <button class="btn ghost" data-act="join-leave">그냥 혼자 플레이하기</button>
+      </div>
+      <div class="hint">입장하면 이 방의 대기방 슬롯에 <b>실시간으로 합류</b>합니다. 수사반장이 사건을 시작하면 자동으로 같은 사건 화면이 열립니다.</div>
+    </div>
+  </div>`;
+}
+
+function screenGuestLobby() {
+  const st = (typeof NET !== 'undefined') ? NET.state : null;
+  const code = (st && st.room) || '';
+  const lobby = st && st.lobby;
+  const players = (typeof NET !== 'undefined') ? NET.playersHTML() : '';
+  let caseHTML = '';
+  if (lobby && lobby.case) {
+    const c = lobby.case, loc = getLoc(c.locId), we = getWeather(c.weatherId);
+    const cast = (c.castIds || []).map(ci => CAST[ci]).filter(Boolean);
+    caseHTML = `<div class="hero small">
+      <img class="hero-bg" src="${esc(loc.scene)}" alt="" decoding="sync" />
+      <div class="hero-shade"></div><div class="hero-rain"></div><div class="hero-grid"></div>
+      <div class="hero-txt">
+        <div class="hk">${esc(loc.kicker)} · ${esc(we.name)} · ${c.difficulty === 'hard' ? 'HARD' : 'STANDARD'}</div>
+        <h2 class="ht" style="font-size:clamp(24px,6vw,36px)">${esc(loc.name)}</h2>
+        <div class="hsub">CASE CODE <b>${esc(c.code || '')}</b> · 피해자 ${esc(c.vname || '')} (${c.vage || ''}세)</div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="h-sec"><span class="n">CASE</span> 이번 사건 용의자 5인 <span class="hx">수사반장이 배정한 사건</span></div>
+      <div class="gl-cast">${(c.castIds || []).map((ci, i) => { const k = CAST[ci]; return k ? `<div class="glc">${pcutHTML(ci, 'open', { tag: false })}<b>${esc(k.name)}</b><i>${esc(k.tag)}</i></div>` : ''; }).join('')}</div>
+      <p class="tiny" style="margin-top:8px">수사반장이 <b>🎬 수사 착수</b>를 누르면 이 화면이 사건 브리핑으로 자동 전환됩니다.</p>
+    </div>`;
+  } else {
+    caseHTML = `<div class="panel"><div class="emptybox">수사반장이 사건을 준비하고 있습니다…<br>사건이 배정되면 여기에 사건 파일이 표시됩니다.</div></div>`;
+  }
+  return `<div class="narrow guest-lobby">
+    <div class="join-badge"><span>WAITING ROOM</span><b>ROOM ${esc(code)}</b></div>
+    <div class="phase-head"><span class="kicker">CO-DETECTIVE · 실시간 대기실</span><h2 class="sec-title">수사 대기실 <em>— ${esc((st && st.me) || '탐정')} 님 합류</em></h2></div>
+    <div class="gl-status" id="glStatus">${NET.guestStatusHTML()}</div>
+    <div class="panel">
+      <div class="h-sec"><span class="n">P</span> 이 방의 수사관 <span class="hx">실시간 접속</span></div>
+      <div class="room-players">${players}</div>
+      <div class="h-sec" style="margin-top:14px"><span class="n">INV</span> 이 방에 친구 더 부르기 <span class="hx">방 코드 ${esc(code)}</span></div>
+      <div class="invite-box"><div class="invite-txt">${esc(NET.inviteText())}</div>
+        <div class="row2" style="margin-top:8px">
+          <button class="btn pri sm" data-act="room-copy">📋 초대 링크 복사</button>
+          <button class="btn amb sm" data-act="room-share">📤 친구 더 부르기</button>
+        </div>
+      </div>
+      <div class="row2" style="margin-top:9px">
+        <button class="btn ghost sm" data-act="guest-leave">← 나가기</button>
+      </div>
+    </div>
+    ${caseHTML}
+  </div>`;
+}
+
+/* ---------- NET → GAME ---------- */
+function __netShowJoinGate(room) { VIEW = 'join'; }
+function __netLobbyTick() {
+  if (VIEW === 'guestLobby') {
+    const gls = document.getElementById('glStatus');
+    if (gls) gls.innerHTML = NET.guestStatusHTML();
+  }
+}
+function __netRosterChanged() {
+  if (isGuest()) return;
+  lobbySyncFriends();
+  if (VIEW === 'setup') render();
+  else if (UI.modal && (UI.modal.type === 'room' || UI.modal.type === 'lslot')) renderModal();
+}
+
+function __netMakeSnapshot() {
+  const inGame = !!(G && ['brief', 'investigate', 'night', 'debate', 'court', 'end'].indexOf(VIEW) >= 0);
+  if (!inGame) {
+    if (!isGuest()) lobbySyncFriends();
+    const snap = { view: 'lobby', setup: VIEW === 'setup', slots: LOBBY.slots.map(s => ({ t: s.t, name: s.name || '' })), case: null };
+    const c = UI.pendingCase || null;
+    if (c) snap.case = { locId: c.locId, weatherId: c.weatherId, motiveId: c.motiveId, trickId: c.trickId, vname: c.vname, vage: c.vage, code: c.code, castIds: c.castIds, difficulty: c.difficulty || 'normal' };
+    return snap;
+  }
+  return {
+    view: VIEW,
+    code: G.code, difficulty: G.difficulty,
+    locId: G.locId, trickId: G.trickId, motiveId: G.motiveId, weatherId: G.weatherId,
+    victim: G.victim,
+    /* 진범/위증자 인덱스는 판결이 끝난 뒤(재판 완료·보고서)에만 공개한다 */
+    culpritIdx: (VIEW === 'end' || (G.court && G.court.done)) ? G.culpritIdx : -1,
+    witnessIdx: (VIEW === 'end' || (G.court && G.court.done)) ? G.witnessIdx : -1,
+    suspects: G.suspects.map(s => ({ id: s.id, idx: s.idx, castIdx: s.castIdx, name: s.name, fem: !!s.fem, tag: s.tag, persona: s.persona, accent: s.accent, alibi: s.alibi, suspicion: s.suspicion, stress: s.stress, cleared: !!s.cleared, broken: !!s.broken, spoke: !!s.spoke, tampered: !!s.tampered })),
+    clues: G.clues.map(c => ({ id: c.id, kind: c.found ? c.kind : 'hidden', label: c.found ? c.label : '???', text: c.found ? c.text : '', found: !!c.found, zoneIdx: c.zoneIdx, zoneName: c.found ? (c.zoneName || '') : '' })),
+    zones: G.zones.map(z => ({ idx: z.idx, clueId: z.clueId, searched: !!z.searched, sealed: !!z.sealed })),
+    turns: G.turns, turnsUsed: G.turnsUsed || 0, tension: G.tension, combineFails: G.combineFails || 0,
+    nightEvent: G.nightEvent || null,
+    msgSeq: G.msgSeq || 0,
+    chat: G.chat.slice(-20).map(m => ({ id: m.id, who: m.who, text: m.text, cls: m.cls || '' })),
+    debate: { opened: !!G.debate.opened, botLines: G.debate.botLines, maxLines: G.debate.maxLines, perfect: !!G.debate.perfect, witnessHit: !!G.debate.witnessHit, full: !!G.debate.full },
+    court: { started: !!G.court.started, timeTotal: G.court.timeTotal, voted: G.court.voted || null, evidence: G.court.evidence || null, done: !!G.court.done, timeout: !!G.court.timeout, botVotes: (G.court.botVotes || []).slice(-8), guestVotes: (G.court.guestVotes || []).slice(-12), deadline: (G.court.started && !G.court.done) ? G.court.deadline : 0 },
+    result: G.result || null,
+    recorded: !!G.recorded
+  };
+}
+
+function __netApplyState(snap) {
+  if (!snap || typeof snap !== 'object') return;
+  if (!isGuestMode()) return;
+  if (snap.view === 'lobby') {
+    if (VIEW !== 'guestLobby') {
+      clearTimers(); closeModal(); G = null; UI.netChatKey = ''; UI.netEndDrawn = false;
+      VIEW = 'guestLobby';
+    }
+    render();
+    return;
+  }
+  const base = getLoc(snap.locId);
+  const clues = (snap.clues || []).map(c => Object.assign({}, c));
+  const zones = (snap.zones || []).map((zz, i) => {
+    const bz = base.zones[i] || {};
+    return Object.assign({}, bz, { idx: i, clueId: zz.clueId || (clues[i] ? clues[i].id : ''), searched: !!zz.searched, sealed: !!zz.sealed });
+  });
+  const g = {
+    v: 1, view: snap.view, code: snap.code, difficulty: snap.difficulty,
+    locId: snap.locId, trickId: snap.trickId, motiveId: snap.motiveId, weatherId: snap.weatherId,
+    victim: snap.victim,
+    suspects: (snap.suspects || []).map(s => Object.assign({ isCulprit: false }, s)),
+    culpritIdx: (typeof snap.culpritIdx === 'number') ? snap.culpritIdx : -1,
+    witnessIdx: (typeof snap.witnessIdx === 'number') ? snap.witnessIdx : -1,
+    clues: clues, zones: zones,
+    turns: snap.turns, turnsUsed: snap.turnsUsed || 0, tension: snap.tension, combineFails: snap.combineFails || 0,
+    nightEvent: snap.nightEvent || null,
+    msgSeq: snap.msgSeq || 0,
+    chat: (snap.chat || []).map(m => Object.assign({}, m)),
+    debate: Object.assign({ opened: false, botLines: 0, maxLines: 11, perfect: false, witnessHit: false, full: false }, snap.debate || {}),
+    court: Object.assign({ started: false, timeTotal: 30, voted: null, evidence: null, done: false, timeout: false, botVotes: [], guestVotes: [], deadline: 0 }, snap.court || {}),
+    recorded: !!snap.recorded, result: snap.result || null
+  };
+  const sameView = (VIEW === snap.view) && !!G && G.code === snap.code;
+  G = g;
+  if (!sameView) {
+    clearTimers(); closeModal(); UI.netChatKey = ''; UI.netEndDrawn = false;
+    VIEW = snap.view; G.view = snap.view;
+    render(); window.scrollTo(0, 0);
+    return;
+  }
+  if (VIEW === 'debate') {
+    const last = G.chat.length ? G.chat[G.chat.length - 1] : null;
+    const key = last ? (last.id + '|' + last.who + '|' + last.text) : '';
+    const log = document.getElementById('chatlog');
+    if (log && key !== UI.netChatKey) {
+      UI.netChatKey = key;
+      log.innerHTML = G.chat.map(chatMsgHTML).join('');
+      scrollChat();
+      const sc = stageForView(); if (sc) setStage(sc);
+    }
+    refreshDebateSuspects(); refreshDebateMeta(); renderHud();
+  } else if (VIEW === 'court' && !G.court.done) {
+    render();
+  } else if (VIEW === 'end') {
+    if (!UI.netEndDrawn) { UI.netEndDrawn = true; render(); }
+  } else {
+    render();
+  }
+}
+
+/* ---------- 참가자 → 방장 액션 수신 ---------- */
+function __netGuestChat(name, text) {
+  if (VIEW !== 'debate' || !G || isGuest()) return;
+  const t = String(text == null ? '' : text).trim().slice(0, 90);
+  if (!t) return;
+  const m = { id: ++G.msgSeq, who: 'g:' + name, text: t };
+  G.chat.push(m);
+  if (G.chat.length > 80) G.chat.splice(0, G.chat.length - 80);
+  appendMsg(m); scrollChat(); playSfx('chat');
+  respondDebate(t);
+  if (typeof NET !== 'undefined' && NET.syncSoon) NET.syncSoon();
+}
+function __netGuestVote(name, sid) {
+  if (!G || VIEW !== 'court' || !G.court.started || G.court.done || isGuest()) return;
+  const s = susById(sid); if (!s) return;
+  if (!Array.isArray(G.court.guestVotes)) G.court.guestVotes = [];
+  G.court.guestVotes = G.court.guestVotes.filter(v => v.name !== name);
+  G.court.guestVotes.push({ name: name, target: sid });
+  showToast('🗳️ ' + name + ' 님이 ' + s.name + ' 씨를 지목했습니다.', '');
+  paintBotVotes();
+  if (typeof NET !== 'undefined' && NET.syncSoon) NET.syncSoon();
+}
+function __netGuestObjection(name, sid, cid) {
+  if (!G || VIEW !== 'debate' || isGuest()) return;
+  const s = susById(sid), c = clueById(cid);
+  if (!s || !c || !c.found) return;
+  pushSys('⚖️ ' + name + ' 님의 이의 있음! — ' + s.name + ' 씨에게 「' + c.label + '」 제시', 'obj');
+  showToast('⚖️ ' + name + ' 님이 이의를 제기했습니다!', 'warn');
+  resolveObjection(sid, cid, false, null);
+  if (typeof NET !== 'undefined' && NET.syncSoon) NET.syncSoon();
 }
 
 /* =========================================================
