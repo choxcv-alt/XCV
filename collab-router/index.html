@@ -1220,7 +1220,8 @@
       const total = COUNTRIES.reduce((n, x) => n + x.cities.length, 0);
       $("cityMeta").textContent = "5개국 · " + total + "개 도시 · alerts.json 실시간";
       $("ledNation").textContent = c.flag + " " + c.label;
-      $("ledCity").textContent = cityLabel(state.city) + (cityNative(state.city) && cityNative(state.city) !== cityLabel(state.city) ? " · " + cityNative(state.city) : "");
+      const ledNat = cityNative(state.city);
+      $("ledCity").textContent = cityLabel(state.city) + (ledNat && ledNat !== cityLabel(state.city) && (cityLabel(state.city) + ledNat).length <= 9 ? " · " + ledNat : "");
     }
 
     /* ── 알림 카드 ───────────────────────────────────────── */
