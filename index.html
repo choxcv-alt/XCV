@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="xcv-has-hubnav">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -99,6 +99,67 @@
       opacity: 0;
       transition: opacity 0.5s ease;
       will-change: transform;
+    }
+
+    /* ═══════════ ⇄ 허브 | 🚇 지하철 | 🚌 버스 | 🧭 통합길찾기 — 공용 상단 전환 바 ═══════════ */
+    html.xcv-has-hubnav body { padding-top: calc(36px + env(safe-area-inset-top)); }
+    #xcvHubNav { position: fixed; top: 0; left: 0; right: 0; z-index: 99990; box-sizing: border-box;
+      height: calc(36px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 6px 0;
+      display: flex; align-items: center; gap: 5px;
+      background: rgba(7, 11, 20, 0.94); border-bottom: 1px solid rgba(120, 200, 255, 0.26);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      color: #eaf6ff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    #xcvHubNav a { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      height: 25px; padding: 0 8px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+      font-size: 11px; font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+      color: #cfe6ff; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.12s ease, background 0.2s ease; }
+    #xcvHubNav a:active { transform: scale(0.94); }
+    #xcvHubNav a.hub { color: #ffe27a; border-color: rgba(255, 210, 60, 0.5); background: rgba(255, 210, 60, 0.10); }
+    #xcvHubNav a.sub { color: #9dffc8; border-color: rgba(61, 255, 154, 0.35); background: rgba(0, 168, 77, 0.14); }
+    #xcvHubNav a.bus { color: #a9d8ff; border-color: rgba(79, 176, 255, 0.4); background: rgba(61, 91, 171, 0.22); }
+    #xcvHubNav a.route { color: #d9c8ff; border-color: rgba(181, 151, 255, 0.45); background: rgba(124, 58, 237, 0.22); }
+    #xcvHubNav a.hub.active { color: #241a00; background: linear-gradient(180deg, #ffe9a0, #ffc21a); border-color: #fff3c4; box-shadow: 0 0 12px rgba(255, 200, 40, 0.7); }
+    #xcvHubNav a.sub.active { color: #03140a; background: linear-gradient(180deg, #6dffb0, #00c45e); border-color: #b9ffd8; box-shadow: 0 0 12px rgba(0, 200, 90, 0.6); }
+    #xcvHubNav a.bus.active { color: #04101f; background: linear-gradient(180deg, #a6dcff, #3f8cff); border-color: #c9e8ff; box-shadow: 0 0 12px rgba(63, 140, 255, 0.65); }
+    #xcvHubNav a.route.active { color: #10062a; background: linear-gradient(180deg, #d8c4ff, #8f5cff); border-color: #efe4ff; box-shadow: 0 0 12px rgba(150, 100, 255, 0.75); }
+    #xcvHubNav .xcv-nav-spacer { flex: 1 1 auto; }
+    #xcvHubNav .xcv-nav-title { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 8.5px;
+      letter-spacing: 0.1em; color: #8fb4d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22vw; }
+    #xcvHubNav a:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+    @media (max-width: 430px) { #xcvHubNav .xcv-nav-title { display: none; } }
+
+    /* 통합 길찾기 슬림 바로가기 배너 (2카드 아래) */
+    .route-banner {
+      position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 16px; text-decoration: none; color: #efe8ff;
+      background:
+        radial-gradient(120% 160% at 100% 0%, rgba(150, 100, 255, 0.28), transparent 60%),
+        linear-gradient(180deg, rgba(24, 18, 48, 0.92), rgba(10, 10, 24, 0.94));
+      border: 1px solid rgba(181, 151, 255, 0.42);
+      box-shadow: 0 12px 30px -14px rgba(124, 58, 237, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .route-banner::after { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 2px; border-radius: 99px;
+      background-image: linear-gradient(90deg, transparent, #b596ff, #e6dcff, #b596ff, transparent); background-size: 200% 100%; animation: edgeFlow 3.2s linear infinite; }
+    .route-banner:hover, .route-banner:focus-visible { transform: translateY(-2px); border-color: rgba(216, 196, 255, 0.75);
+      box-shadow: 0 16px 34px -14px rgba(124, 58, 237, 0.7), 0 0 0 1px rgba(180, 150, 255, 0.28); outline: none; }
+    .route-banner:active { transform: scale(0.992); }
+    .route-banner .rb-icon { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px;
+      background: linear-gradient(150deg, #2c1b5c, #140c2e); border: 1px solid rgba(190, 160, 255, 0.5);
+      box-shadow: inset 0 0 16px rgba(150, 100, 255, 0.35), 0 0 16px rgba(124, 58, 237, 0.35); }
+    .route-banner .rb-text { min-width: 0; display: flex; flex-direction: column; gap: 3px; text-align: left; }
+    .route-banner .rb-title { font-size: clamp(15px, 1.8vw, 17px); font-weight: 900; letter-spacing: -0.02em; color: #ffffff; text-shadow: 0 0 14px rgba(180, 150, 255, 0.45); }
+    .route-banner .rb-desc { font-size: 12px; line-height: 1.4; color: #b9b0d8; font-weight: 600; word-break: keep-all; }
+    .route-banner .rb-cta { margin-left: auto; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 8px 13px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 900; white-space: nowrap; color: #10062a; background: linear-gradient(180deg, #d8c4ff, #8f5cff);
+      box-shadow: 0 0 16px rgba(150, 100, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
+    @media (max-width: 480px) {
+      .route-banner { gap: 10px; padding: 11px 11px; }
+      .route-banner .rb-icon { width: 38px; height: 38px; font-size: 19px; border-radius: 12px; }
+      .route-banner .rb-cta { padding: 7px 10px; font-size: 11.5px; }
+      .route-banner .rb-desc { font-size: 11px; }
     }
 
     /* ── Layout ────────────────────────────────────────── */
@@ -722,6 +783,35 @@
   </style>
 </head>
 <body>
+  <nav id="xcvHubNav" aria-label="게임 전환 및 허브">
+    <a class="hub active" href="https://choxcv-alt.github.io/XCV/" aria-label="허브" aria-current="page">⇄ 허브</a>
+    <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=26" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
+    <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=26" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
+    <a class="route" href="https://choxcv-alt.github.io/XCV/collab-router/?v=1" aria-label="통합 콜라보 길찾기로 전환">🧭 통합길찾기</a>
+    <span class="xcv-nav-spacer"></span>
+    <span class="xcv-nav-title">NIGHT LINE ARCADE</span>
+  </nav>
+  <script>
+    /* 웹·미니앱 공용 전환 바. 웹(GitHub Pages·로컬 미리보기)에서는 상대경로, 피클 미니앱(샌드박스)에서는 절대 https + 새 창. */
+    (function () {
+      window.__xcvHubNavReady = true;
+      var host = String(location.hostname || "");
+      var isWeb = /(^|\.)github\.io$/.test(host) || host === "localhost" || host === "127.0.0.1" || host === "";
+      var nav = document.getElementById("xcvHubNav");
+      var a = nav ? nav.querySelectorAll("a") : [];
+      if (isWeb) {
+        if (a[0]) a[0].setAttribute("href", "./");
+        if (a[1]) a[1].setAttribute("href", "./subway-quiz/?v=26");
+        if (a[2]) a[2].setAttribute("href", "./bus-quiz/?v=26");
+        if (a[3]) a[3].setAttribute("href", "./collab-router/?v=1");
+      } else {
+        for (var i = 0; i < a.length; i += 1) {
+          a[i].setAttribute("target", "_blank");
+          a[i].setAttribute("rel", "noopener noreferrer");
+        }
+      }
+    })();
+  </script>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div class="bg-aura" aria-hidden="true"></div>
   <div class="bg-scan" aria-hidden="true"></div>
@@ -735,7 +825,7 @@
         <span class="en">NIGHT LINE <em>ARCADE</em></span>
         <span class="ko">교통 퀴즈 아케이드</span>
       </h1>
-      <p class="lede">밤을 달리는 <strong>2개의 게임</strong> — 지하철 노선 맞추기와 버스정류장 맞추기.<br />5개국 <strong>도식화 노선도</strong>와 성우급 <strong>3개국어 음성</strong>으로 바로 플레이하세요.</p>
+      <p class="lede">밤을 달리는 <strong>2개의 게임</strong>과 <strong>통합 길찾기</strong> — 지하철 노선 맞추기, 버스정류장 맞추기, 그리고 지하철 × 버스 한 번에 찾는 통합 콜라보 길찾기.<br />5개국 <strong>도식화 노선도</strong>와 성우급 <strong>3개국어 음성</strong>으로 바로 플레이하세요.</p>
       <div class="hero-stats" aria-label="서비스 특성">
         <span class="stat-pill"><i></i><b>02</b> GAMES</span>
         <span class="stat-pill"><i></i><b>3</b> LANGUAGES</span>
@@ -746,7 +836,7 @@
 
     <main class="cards cards--duo">
       <!-- 01 · SUBWAY QUIZ -->
-      <a class="card card--subway reveal" href="./subway-quiz/?v=25" style="--delay: 0.05s;" aria-label="지하철 노선 맞추기 — ▶ PLAY">
+      <a class="card card--subway reveal" href="./subway-quiz/?v=26" style="--delay: 0.05s;" aria-label="지하철 노선 맞추기 — ▶ PLAY">
         <span class="card-sheen" aria-hidden="true" style="--delay: 2.4s;"></span>
         <span class="card-index" aria-hidden="true">01</span>
         <div class="card-head">
@@ -774,7 +864,7 @@
       </a>
 
       <!-- 02 · BUS QUIZ -->
-      <a class="card card--bus reveal" href="./bus-quiz/?v=25" style="--delay: 0.16s;" aria-label="버스정류장 맞추기 — ▶ PLAY">
+      <a class="card card--bus reveal" href="./bus-quiz/?v=26" style="--delay: 0.16s;" aria-label="버스정류장 맞추기 — ▶ PLAY">
         <span class="card-sheen" aria-hidden="true" style="--delay: 4.8s;"></span>
         <span class="card-index" aria-hidden="true">02</span>
         <div class="card-head">
@@ -801,6 +891,15 @@
         </div>
       </a>
     </main>
+
+    <a class="route-banner reveal" href="./collab-router/?v=1" style="--delay: 0.26s;" aria-label="통합 콜라보 길찾기 — 지하철과 버스로 최단 경로 찾기">
+      <span class="rb-icon" aria-hidden="true">🧭</span>
+      <span class="rb-text">
+        <span class="rb-title">🧭 통합 콜라보 길찾기</span>
+        <span class="rb-desc">지하철 × 버스 한 번에 — 5개국 39도시 최단 경로 · 급행/환승/버스 조합 · 공사 우회 · 오늘의 alerts 공지</span>
+      </span>
+      <span class="rb-cta">길찾기 →</span>
+    </a>
 
     <footer>
       <span class="foot-brand">Night Line Arcade · Pickle Arcade Studio</span>
