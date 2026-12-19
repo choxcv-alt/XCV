@@ -378,6 +378,33 @@
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
   padding: 10px 12px; pointer-events: none;
 }
+/* ── 애니메이션 일러스트 레이어 (키 비주얼 화풍) ── */
+.scene-card { height: clamp(170px, 46vw, 214px); }
+.scene-card .scene-art {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: 50% 52%;
+  opacity: 0; transition: opacity 0.62s ease;
+  animation: sceneDrift 26s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+.scene-card .scene-art.on { opacity: 1; }
+@keyframes sceneDrift {
+  from { transform: scale(1.03) translate3d(0, 0, 0); }
+  to { transform: scale(1.13) translate3d(-1.4%, -1.2%, 0); }
+}
+.scene-rain {
+  position: absolute; inset: -25% -10%; pointer-events: none; opacity: 0.1;
+  background-image: repeating-linear-gradient(103deg, rgba(210, 245, 255, 0) 0 7px, rgba(210, 245, 255, 0.55) 7px 8px, rgba(210, 245, 255, 0) 8px 19px);
+  background-size: 140px 140px;
+  animation: sceneRain 0.9s linear infinite;
+  mix-blend-mode: screen;
+}
+@keyframes sceneRain { from { background-position: 0 0; } to { background-position: -64px 140px; } }
+.scene-flick { position: absolute; inset: 0; pointer-events: none; background: rgba(190, 235, 255, 0.5); opacity: 0; mix-blend-mode: screen; animation: sceneFlick 7.5s steps(1, end) infinite; }
+@keyframes sceneFlick {
+  0%, 41%, 43%, 47%, 100% { opacity: 0; }
+  42% { opacity: 0.1; } 44% { opacity: 0.05; } 46% { opacity: 0.12; }
+}
 
 /* ================= NOIR ROLE BADGE ================= */
 .rb {
@@ -385,6 +412,18 @@
   border-radius: 11px; overflow: hidden; background: #05070c; border: 1px solid var(--border);
 }
 .rb svg.badge { width: 100%; height: 100%; display: block; }
+.rb-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  object-fit: cover; object-position: 50% 16%;
+  animation: rbIn 0.5s ease both;
+}
+@keyframes rbIn { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
+.rb-grade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4, 6, 12, 0) 42%, rgba(4, 6, 12, 0.55) 78%, rgba(4, 6, 12, 0.9) 100%),
+    radial-gradient(circle at 50% 24%, rgba(34, 211, 238, 0.12), transparent 62%);
+}
 .rb-sc {
   position: absolute; inset: 0; pointer-events: none; opacity: 0.22;
   background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px 3px);
@@ -496,6 +535,17 @@
   border: 1px solid var(--cut, #22d3ee); box-shadow: 0 0 20px -6px var(--cut, #22d3ee);
 }
 .ct-port svg.badge { width: 100%; height: 100%; display: block; }
+.ct-port img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 16%; }
+.ct-art {
+  width: 92px; height: 56px; flex-shrink: 0; border-radius: 6px; overflow: hidden; position: relative; z-index: 1;
+  border: 1px solid var(--cut, #22d3ee); box-shadow: 0 0 20px -6px var(--cut, #22d3ee);
+}
+.ct-art img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 50%; }
+.cutin.big .ct-art { width: 116px; height: 70px; }
+.ct-art::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 40%, rgba(6, 9, 15, 0.75) 100%);
+}
 .ct-ico { display: grid; place-items: center; font-size: 26px; background: rgba(255, 255, 255, 0.06); }
 .ct-tx { position: relative; z-index: 1; min-width: 0; flex: 1; }
 .ct-k { font-family: "JetBrains Mono", monospace; font-size: 8px; letter-spacing: 0.24em; color: #94a3b8; text-transform: uppercase; }
@@ -511,8 +561,143 @@
 }
 #screenFlash.go { animation: sf 0.5s ease-out; }
 @keyframes sf { 0% { opacity: 0; } 12% { opacity: 0.45; } 100% { opacity: 0; } }
+
+/* ── 시네마틱 클라이맥스 (전체 화면 일러스트 컷인) ── */
+#climaxLayer {
+  position: fixed; inset: 0; z-index: 180; pointer-events: none;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.42s ease, visibility 0s linear 0.42s;
+  background: #04060a;
+}
+#climaxLayer.on { opacity: 1; visibility: visible; transition: opacity 0.42s ease, visibility 0s; }
+#climaxLayer .cx { position: absolute; inset: 0; overflow: hidden; }
+#climaxLayer .cx > img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%;
+  animation: cxPush 3.4s ease-out both;
+}
+@keyframes cxPush { from { transform: scale(1.16); } to { transform: scale(1); } }
+#climaxLayer .cx-burst {
+  position: absolute; inset: -30%; pointer-events: none; opacity: 0.22; mix-blend-mode: screen;
+  background: repeating-conic-gradient(from 0deg at 50% 46%, rgba(255, 255, 255, 0.55) 0deg 1.1deg, transparent 1.1deg 7deg);
+  -webkit-mask: radial-gradient(circle at 50% 46%, transparent 20%, #000 64%);
+  mask: radial-gradient(circle at 50% 46%, transparent 20%, #000 64%);
+  animation: cxBurst 2.4s ease-out both;
+}
+@keyframes cxBurst { from { transform: scale(1.4) rotate(0deg); opacity: 0; } 30% { opacity: 0.26; } to { transform: scale(1) rotate(6deg); opacity: 0.16; } }
+#climaxLayer .cx-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4, 6, 10, 0.62) 0%, rgba(4, 6, 10, 0.05) 22%, rgba(4, 6, 10, 0.42) 58%, rgba(4, 6, 10, 0.96) 100%),
+    radial-gradient(circle at 50% 44%, transparent 30%, rgba(4, 6, 10, 0.62) 100%),
+    linear-gradient(90deg, rgba(4, 6, 10, 0.55), transparent 30%, transparent 70%, rgba(4, 6, 10, 0.55));
+}
+#climaxLayer .cx-tx {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 0 20px calc(26px + env(safe-area-inset-bottom));
+  animation: cxTx 0.55s 0.12s ease both;
+}
+@keyframes cxTx { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+#climaxLayer .cx-k {
+  font-family: "JetBrains Mono", monospace; font-size: 9.5px; letter-spacing: 0.24em;
+  color: var(--cut, #22d3ee); text-transform: uppercase; text-shadow: 0 0 14px var(--cut, #22d3ee);
+}
+#climaxLayer .cx-t {
+  font-family: "Do Hyeon", "Pretendard", sans-serif; font-weight: 400;
+  font-size: clamp(27px, 8.6vw, 44px); line-height: 1.08; color: #fff; margin: 5px 0 7px;
+  letter-spacing: 0.01em; text-shadow: 0 2px 26px rgba(0, 0, 0, 0.92), 0 0 34px var(--cut, #22d3ee);
+}
+#climaxLayer .cx-s {
+  font-size: 12.5px; line-height: 1.5; color: #e2e8f0; max-width: 92%;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95);
+}
+#climaxLayer .cx-tag {
+  position: absolute; top: calc(16px + env(safe-area-inset-top)); right: 16px;
+  font-family: "JetBrains Mono", monospace; font-size: 22px; color: var(--cut, #22d3ee);
+  opacity: 0.85; text-shadow: 0 0 18px var(--cut, #22d3ee);
+}
+
+/* ── 엔드 패널 일러스트 ── */
+.end-art-wrap {
+  position: relative; border-radius: 12px; overflow: hidden; height: 122px;
+  border: 1px solid var(--border); background: #05070c;
+}
+.end-art-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; display: block; }
+.end-art-wrap .ea-tx {
+  position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 8px 10px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 6, 10, 0) 40%, rgba(4, 6, 10, 0.88) 100%);
+}
+.end-art-wrap .ea-k {
+  font-family: "JetBrains Mono", monospace; font-size: 8.5px; letter-spacing: 0.2em; color: #a5f3fc;
+}
 @media (prefers-reduced-motion: reduce) {
   .cutin, .ct-beam, #screenFlash.go { animation-duration: 0.01s !important; }
+}
+/* ================= 2026-12-19 거짓말 흔적 · 네온 스트라이크 연출 ================= */
+.sus-card.lie { border-color: rgba(239, 68, 68, 0.75); background: rgba(239, 68, 68, 0.08); animation: lieGlow 1.6s ease-in-out infinite; }
+.sus-card.lie .rb { border-color: var(--red); box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.5), 0 0 18px rgba(239, 68, 68, 0.45); }
+@keyframes lieGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); } 50% { box-shadow: 0 0 16px 0 rgba(239, 68, 68, 0.45); } }
+.sus-lie {
+  font-size: 9.5px; font-weight: 800; color: #fecaca; letter-spacing: 0.02em;
+  background: rgba(239, 68, 68, 0.22); border: 1px solid rgba(239, 68, 68, 0.55);
+  border-radius: 6px; padding: 1px 4px; text-align: center; animation: lieGlow 1.3s ease-in-out infinite;
+}
+.sus-card { overflow: hidden; }
+
+body.neon-hit .wrap { animation: neonHitShake 0.52s cubic-bezier(.36,.07,.19,.97) both; }
+@keyframes neonHitShake {
+  10%, 90% { transform: translate(-2px, 1px); }
+  30%, 70% { transform: translate(3px, -2px); }
+  50% { transform: translate(-3px, 2px); }
+}
+body.neon-hit::before {
+  content: ""; position: fixed; inset: 0; z-index: 150; pointer-events: none;
+  box-shadow: inset 0 0 90px rgba(34, 211, 238, 0.5), inset 0 0 190px rgba(236, 72, 153, 0.32);
+  animation: neonHitFade 0.9s ease-out both;
+}
+@keyframes neonHitFade { from { opacity: 1; } to { opacity: 0; } }
+
+#climaxLayer .cx-neon {
+  position: absolute; inset: -25%; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 18px, rgba(34, 211, 238, 0.55) 18px 21px, transparent 21px 46px,
+      rgba(236, 72, 153, 0.45) 46px 49px, transparent 49px 82px),
+    repeating-linear-gradient(65deg, transparent 0 40px, rgba(168, 85, 247, 0.25) 40px 43px, transparent 43px 96px);
+  animation: cxNeon 1.15s ease-out both;
+}
+@keyframes cxNeon {
+  0% { opacity: 0; transform: translateX(-14%) scale(1.04); }
+  14% { opacity: 0.95; }
+  55% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateX(14%) scale(1.04); }
+}
+#climaxLayer .cx-ring {
+  position: absolute; left: 50%; top: 44%; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  border-radius: 50%; border: 3px solid var(--cut, #22d3ee); pointer-events: none;
+  box-shadow: 0 0 26px var(--cut, #22d3ee), inset 0 0 22px var(--cut, #22d3ee);
+  animation: cxRing 1.15s cubic-bezier(.16,.84,.32,1) both;
+}
+#climaxLayer .cx-ring.r2 {
+  border-color: #ec4899; box-shadow: 0 0 26px #ec4899, inset 0 0 22px #ec4899;
+  animation-delay: 0.18s;
+}
+@keyframes cxRing {
+  0% { transform: scale(0.25); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: scale(13); opacity: 0; }
+}
+#climaxLayer .cx-t { animation: cxTitlePulse 0.7s 0.12s ease both; }
+@keyframes cxTitlePulse {
+  0% { opacity: 0; transform: translateY(14px) scale(1.06); text-shadow: 0 0 60px var(--cut, #22d3ee); }
+  60% { opacity: 1; transform: translateY(0) scale(0.99); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.scene-card.lie-ping { animation: lieFrame 0.7s ease both; }
+@keyframes lieFrame {
+  0%, 100% { box-shadow: 0 14px 34px -22px rgba(168, 85, 247, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.03); }
+  40% { box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.85), 0 0 36px rgba(239, 68, 68, 0.55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.neon-hit .wrap, .sus-card.lie, .sus-lie, #climaxLayer .cx-neon, #climaxLayer .cx-ring, .scene-card.lie-ping { animation-duration: 0.01s !important; }
 }
   </style>
 </head>
@@ -559,6 +744,8 @@
     <div class="scene-card" id="sceneCard">
       <canvas id="noirSceneCanvas" data-scene="train" data-phase="night"></canvas>
       <div class="scene-vig"></div>
+      <div class="scene-rain"></div>
+      <div class="scene-flick"></div>
       <div class="scene-scan"></div>
       <div class="scene-corner tl"></div>
       <div class="scene-corner br"></div>
@@ -576,6 +763,10 @@
     <div class="act-main-row" id="actionsGrid"></div>
 
     <section class="panel hidden" id="endPanel">
+      <div class="end-art-wrap" id="endArtWrap">
+        <img id="endArt" alt="사건 엔딩 일러스트" />
+        <span class="ea-tx"><span class="ea-k" id="endArtKicker">CASE FILE CLOSED</span></span>
+      </div>
       <strong id="endTitle" style="font-size:15.5px;" data-i18n="endTitleDefault">사건 종결!</strong>
       <div id="endDesc" style="font-size:12.5px; color:var(--sub); line-height:1.45;"></div>
       <div style="display:flex; gap:6px;">
@@ -598,7 +789,7 @@
   </div>
 
   <div id="keyVisual" aria-hidden="true">
-    <img src="keyvisual.jpg" alt="크라임씬 : 막차 밀실 추리 키 비주얼" />
+    <img id="kvImg" src="keyvisual.jpg" alt="크라임씬 : 막차 밀실 추리 키 비주얼" />
     <div class="kv-shade"></div>
     <div class="kv-tx">
       <div class="kv-k">CRIME SCENE · LAST TRAIN · TERMINAL ZERO</div>
@@ -608,6 +799,7 @@
     </div>
   </div>
 
+  <div id="climaxLayer" aria-hidden="true"></div>
   <div id="cutinLayer"></div>
   <div id="screenFlash"></div>
 
@@ -782,7 +974,194 @@
       { accent: '#60a5fa', hair: 'messy', gear: 'visor' },   // 차씨 · 설계 팀장
       { accent: '#f43f5e', hair: 'none', gear: 'hood' }      // 요원 K · 비밀 요원
     ];
-    function susArt(stageId, idx) { return SUSPECT_ART[(stageId - 1) * 3 + idx] || SUSPECT_ART[0]; }
+    
+/* =========================================================
+   2026-12-19 — 신규 단서 (스테이지별 2종) · 용의자별 심문/거짓말 흔적 데이터
+   ========================================================= */
+const EXTRA_CLUES = [
+  /* ST1 서울 1호선 */
+  [
+    { name: "멈춘 시계 초침", hint: "깨진 손목시계는 00:11에서 멈춰 있다. 폰이 꺼져 있었다던 김대리가 시각을 알 도리가 없다!", culprit: 0 },
+    { name: "봉인된 비상벨", hint: "비상벨 커버에 먼지가 그대로 앉아 있다. 정전 중 누구도 누르지 않았다.", culprit: -1 }
+  ],
+  /* ST2 서울 2호선 */
+  [
+    { name: "59초 전 포트 흔적", hint: "보안 USB는 급정거 59초 전에 포트에서 빠져나왔다. 윤씨 노트북 로그에 그 흔적이 남아 있다!", culprit: 0 },
+    { name: "꺼져 있던 조명 센서", hint: "4호차 조명 센서는 급정거 순간 꺼진 게 아니다. 누가 미리 꺼 두었다.", culprit: -1 }
+  ],
+  /* ST3 도쿄 야마노테선 */
+  [
+    { name: "사진 메타데이터", hint: "정전 직전 찍힌 사진의 시각이 선반 반대 방향을 향한다. 타나카의 렌즈 각도와 일치한다!", culprit: 1 },
+    { name: "늦게 꺼진 안내방송", hint: "시부야 출발 안내방송이 전원이 꺼진 뒤에도 1분 더 돌고 있었다.", culprit: -1 }
+  ],
+  /* ST4 뉴욕 A트레인 */
+  [
+    { name: "어제 날짜 신문", hint: "존이 읽던 신문은 어제 자다. 정전 전부터 아무것도 읽고 있지 않았다!", culprit: 0 },
+    { name: "5초의 손길", hint: "터널 정전은 정확히 5초. 그 사이 손이 닿을 수 있는 거리는 한 뼘뿐이다.", culprit: -1 }
+  ],
+  /* ST5 폭설 4호선 */
+  [
+    { name: "깨끗한 배터리함", hint: "정씨 무전기의 배터리함 안쪽이 새것처럼 깨끗하다. 오랫동안 열리지 않았다!", culprit: 0 },
+    { name: "녹지 않은 성에", hint: "특실 창에는 손톱 자국조차 없다. 창가 사람은 밖을 본 적이 없다.", culprit: -1 }
+  ],
+  /* ST6 을지로3가역 */
+  [
+    { name: "녹슨 셔터 버튼", hint: "비상 셔터 수동 버튼은 녹이 슬어 있다. 한 번도 눌리지 않았다!", culprit: 0 },
+    { name: "멈춘 역무 시계", hint: "매표소 벽시계는 00:00에서 멈춰 있다. 셔터가 내려간 시각과 어긋난다.", culprit: -1 }
+  ],
+  /* ST7 신주쿠역 */
+  [
+    { name: "잠긴 분실물실 자물쇠", hint: "분실물 센터 잠금장치는 사건 전날부터 열린 적이 없다. 안에서 나올 수 없다!", culprit: 0 },
+    { name: "꺼진 자판기 불빛", hint: "자판기 보충원이 오기 전부터 자판기 두 대가 꺼져 있었다.", culprit: -1 }
+  ],
+  /* ST8 타임스퀘어 42번가 */
+  [
+    { name: "내려간 앰프 스위치", hint: "방송 앰프 스위치가 내려가 있다. 점검한다던 로버트의 손이 닿지 않은 곳이다!", culprit: 0 },
+    { name: "마른 바닥의 발자국", hint: "대합실 바닥 물기가 마른 자리에 닦지 않은 발자국이 남아 있다.", culprit: -1 }
+  ],
+  /* ST9 종각역 통제실 */
+  [
+    { name: "끊긴 백업 로그인", hint: "백업 콘솔 로그에 배씨의 마지막 로그인이 30분 전에 끊겨 있다!", culprit: 0 },
+    { name: "꺼진 예비 전원", hint: "비상 발전기는 연료가 없어 시동도 못 걸었다. 전원은 다른 곳에서 들어왔다.", culprit: -1 }
+  ],
+  /* ST10 종착역 제로 */
+  [
+    { name: "절단면의 흑연", hint: "안테나선 절단면에 검은 흑연 가루가 묻어 있다. 도면을 만지던 차씨의 손과 같다!", culprit: 1 },
+    { name: "안쪽에서 깨진 비상등", hint: "벙커 비상등 유리는 안쪽에서 깨져 있다. 누군가 일부러 깨뜨렸다.", culprit: -1 }
+  ]
+];
+STAGES.forEach((st, i) => { if (EXTRA_CLUES[i]) st.clues = st.clues.concat(EXTRA_CLUES[i]); });
+
+/* 용의자별 심문 반응(calm) · 단서 대면 시 거짓말 흔적(lie) · 오판 시 반박(rebut) */
+const SUSPECT_VOICE = [
+  [ /* ST1 */
+    { calm: "폰요? 아, 배터리가 나가서… 아까부터 그냥 들고만 있었어요. 아무것도 못 봤어요.",
+      lie: "시계요? 한 대 맞았을 뿐이에요… 그런데 정전 직전 시각이 기억이 안 나네요. 폰이 꺼져 있었으니까요.",
+      rebut: "저는 아니에요! 폰이 방전돼서 시각도 몰랐다고요. 열차 키를 왜 제가 훔쳐요." },
+    { calm: "헬멧 벗어놓고 잠깐 앉았어요. 비닐 소리는 그냥 포장재예요.",
+      lie: "보온팩은 원래 늘 갖고 다녀요. 문틈에 끼었다고요? 누가 제 가방에서 찢어 간 거겠죠.",
+      rebut: "내가 열쇠를 왜 가져가! 배달하러 왔지 훔치러 온 게 아니야." },
+    { calm: "인터폰 점검 중이었습니다. 덮개는 아직 열지 못했어요. 봉인이 단단해서요.",
+      lie: "장갑의 파란 잉크요? 역무실 스탬프는 원래 파란색입니다. 그게 왜 가방 지퍼에 묻겠어요.",
+      rebut: "역무원 장갑에 잉크 묻는 건 당연합니다! 제가 가방을 만졌을 리 없어요." }
+  ],
+  [ /* ST2 */
+    { calm: "노트북요? 덮고 있었어요. 어댑터는… 연결은 안 했고요.",
+      lie: "정전기 자국은 옷이 스칠 때도 납니다. 어댑터가 뜨겁다니 그건 누가 만진 거죠.",
+      rebut: "저는 졸고 있었어요! USB 단자 긁힌 건 오래전부터 있던 거예요." },
+    { calm: "취재 메모 정리 중이었어요. 수첩이랑 만년필만 만졌습니다.",
+      lie: "잉크가 떨어졌다고요? 만년필 캡이 열려 있었으니 그럴 수도 있죠. 일련번호는 확인한 적 없어요.",
+      rebut: "기자라고 도둑이냐고요? 메모 쓰다 만 게 다예요." },
+    { calm: "이어폰 끼고 있었어요. 눈 감고 있었고… 아, 음악은 안 켰어요.",
+      lie: "절단기요? 백팩 지퍼가 열려 있어서 그런지 모르겠는데, 제 물건이에요. 이어폰은… 아, 플러그가 빠졌네요.",
+      rebut: "저 아니에요! 가방 열려 있던 건 아까부터였다고요." }
+  ],
+  [ /* ST3 */
+    { calm: "선반은 전혀 신경 쓰지 않았습니다. 명함은… 잃어버린 것 같네요.",
+      lie: "인주는 회사 도장을 찍다 묻었습니다. 명함이 발밑에 떨어져 있었다고요? 오늘 아침에 아직 갖고 있었는데.",
+      rebut: "저는 회사 일만 했어요! 인주 묻은 건 도장 때문입니다." },
+    { calm: "카메라만 안고 있었습니다. 플래시요? 터뜨리지 않았어요.",
+      lie: "렌즈 캡 끈이 끊어졌다고요? 어두워서 아무것도 못 봤습니다. 플래시는 안 터뜨렸어요.",
+      rebut: "사진을 왜 훔쳐요! 제 카메라엔 아무 문제없어요." },
+    { calm: "쓰레기통만 비웠습니다. 카트는 항상 이렇게 끌고 다녀요.",
+      lie: "긁힌 자국은 매일 작업하다 생기는 겁니다. 열쇠함 근처엔 간 적도 없어요. 봉투는 원래 그 시간이면 비어요.",
+      rebut: "청소하던 사람을 도둑으로 몰다니! 저는 쓰레기만 버렸어요." }
+  ],
+  [ /* ST4 */
+    { calm: "난 신문만 봤어. 아무도 못 봤다고.",
+      lie: "신문이 거꾸로? 아니, 그냥 접어 둔 거야. 껌은 어디서 밟았는지 모르겠군.",
+      rebut: "나를 도둑으로 몰다니! 나는 월가에서 일하는 사람이야." },
+    { calm: "기타 옆에 가만히 앉아 있었어요. 정전 때도 그대로요.",
+      lie: "피크가 부러진 건 원래 그래요. 케이스 안에 공구라니, 누가 넣어 둔 거예요.",
+      rebut: "나는 음악만 해! 디스크를 왜 훔쳐." },
+    { calm: "배전반 점검 중이었어요. 어두워지면 단자부터 봐야죠.",
+      lie: "테이프가 풀려 있는 건 작업 중이라 그래요. 배전반 커버는 오늘 손대지 않았어요.",
+      rebut: "정비공이라고 다 도둑이야? 난 그냥 점검했어." }
+  ],
+  [ /* ST5 */
+    { calm: "무전으로 본사와 교신 중이었습니다. 다른 건 못 봤습니다.",
+      lie: "기름때는 차량 순찰하다 묻은 겁니다. 무전기가 꺼져 있었다고요? 아까는 켜져 있었는데.",
+      rebut: "차장이 카드를 훔친다고? 나는 무전만 쳤어." },
+    { calm: "창밖만 봤어요. 눈이 너무 많이 와서 아무것도 안 보이더라고요.",
+      lie: "주머니요? 손수건이랑… 그냥 물건이에요. 창문엔 성에가 껴서 닦을 틈도 없었어요.",
+      rebut: "저 아니에요! 주머니가 불룩한 건 휴대폰이 들어 있어서예요." },
+    { calm: "난방기만 확인했습니다. 따뜻하게 해 드리려고요.",
+      lie: "드라이버 자국은 당연한 거죠. 난방기 덮개는 잠겨 있었으니 내가 손댈 필요도 없었어요.",
+      rebut: "기술자가 잠금장치를 뜯어요? 말이 안 되죠." }
+  ],
+  [ /* ST6 */
+    { calm: "매표소에서 일지 쓰고 있었습니다. 셔터는 자동으로 내려갔어요.",
+      lie: "셔터 녹은 평소 정비하다 묻은 겁니다. 일지는… 아까 분명 적었는데 바람이 불었나 보군요.",
+      rebut: "역장이 금고를 열면 현장에 열쇠가 그대로 있겠습니까!" },
+    { calm: "에스컬레이터 끄고 순찰 돌았습니다. CCTV실에도 들렀어요.",
+      lie: "기름때는 기계 만지면 묻는 겁니다. 무전에 모터음이 녹음됐다고요? 그건 우연이에요.",
+      rebut: "난 경비지 도둑이 아니야!" },
+    { calm: "벤치에서 잤어요… 컵라면은 아까 누가 준 거예요.",
+      lie: "금고 앞에 어떻게 갔냐고요… 화장실 가다가 잠깐 지나갔어요. 열쇠 소리는 그냥 동전 소리예요.",
+      rebut: "잠꾸러기를 도둑으로 몰지 마세요… 나는 그냥 추워서 왔어요." }
+  ],
+  [ /* ST7 */
+    { calm: "분실물 센터 정리 중이었습니다. 제어반은 건드리지 않았어요.",
+      lie: "분필 가루는 안내판 쓸 때 묻어요. 분실물실은 제가 열쇠를 갖고 있지도 않습니다.",
+      rebut: "역무원이 카드를 훔쳐요? 그럴 리가 없습니다." },
+    { calm: "음료 박스 옮기고 있었어요. 자판기 하나 채우고 나니 정전이더라고요.",
+      lie: "장갑은 원래 낡았어요. 박스는 아직 다 안 뜯었습니다. 문틈에 실오라기가 끼었다니 그건 제 장갑이 아니에요.",
+      rebut: "보충원이 제어 카드를 왜 훔쳐요! 난 음료만 옮겼다고요." },
+    { calm: "화장실 순찰 돌았습니다. 전동 제어카드는 못 봤어요.",
+      lie: "손전등은 떨어뜨려서 금이 갔어요. 화장실 센서등이 꺼져 있었다고요? 제가 들어간 땐 켜져 있었는데요.",
+      rebut: "경비가 도둑이라니! 나는 순찰만 돌았어." }
+  ],
+  [ /* ST8 */
+    { calm: "방송 마이크만 점검했어요. 게이트 스위치는 손대지 않았습니다.",
+      lie: "은색 페인트는 오늘 아침 안내판 칠하다 묻었어요. 앰프는 제가 내린 게 아닙니다.",
+      rebut: "매니저가 마스터 배지를 훔쳐요? 말이 안 되죠." },
+    { calm: "바닥만 닦았어요. 대합실 전체를 걸레질했죠.",
+      lie: "벽돌 가루는 밖에서 들어올 때 묻어요. 바닥이 말랐다고요? 물기가 빨리 마른 걸 수도 있죠.",
+      rebut: "난 청소만 했어요! 배지를 왜 가져가겠어요." },
+    { calm: "계단 아래에서 기타 케이스 정리하고 있었어요. 버스킹 자리 찾다가요.",
+      lie: "테이프는 케이블 고정하려고 갖고 다녀요. 계단이 막혀 있었다고요? 그건 반대쪽 계단으로 갔어요.",
+      rebut: "버스커라고 다 도둑이에요? 내 가방엔 기타뿐이야." }
+  ],
+  [ /* ST9 */
+    { calm: "백업 콘솔만 보고 있었어요. 동글은 만지지도 않았습니다.",
+      lie: "안경 나사는 원래 자주 빠져요. 콘솔이 멈춰 있었다고요? 어… 그건 제가 다시 켜려던 참이었습니다.",
+      rebut: "서버 관리자가 암호 동글을 훔쳐요? 내가 관리하는 물건이에요." },
+    { calm: "비상 발전기 돌리고 있었어요. 서버실엔 들어가지 않았습니다.",
+      lie: "장갑은 발전기 돌리다 젖어요. 발전기는 밸브가 잠겨 있었다고요? 그건 담당이 다른 팀이에요.",
+      rebut: "전기 기사가 동글을 왜 가져가! 나는 발전기만 돌렸어." },
+    { calm: "출입문 카드 확인만 했습니다. 서버실 출입은 기록에 따라야죠.",
+      lie: "구두에 붙은 칩은 전자 출입증 조각일 겁니다. 리더기가 꺼져 있었다고요? 그 배선은 제 담당이 아닙니다.",
+      rebut: "보안 요원이 보안을 뚫는다고요? 말이 되십니까." }
+  ],
+  [ /* ST10 */
+    { calm: "지상 교신을 계속 시도했습니다. 안테나는 연결해 봤지만 응답이 없더군요.",
+      lie: "백금 배지는 관제사 신분증입니다. 안테나선이 끊겨 있었다고요? 소리를 못 들었네요. 금고 긁힌 자국은 오래된 겁니다.",
+      rebut: "관제사가 기동 키를 훔친다고? 나는 교신만 시도했다." },
+    { calm: "도면만 회수하려 했습니다. 다른 건 건드리지 않았어요.",
+      lie: "손의 흑연은 도면 작업하다 묻어요. 도면함이 타 버렸다고요? 그럼 회수할 것도 없었네요.",
+      rebut: "설계 팀장이 열차 기동 키를 왜 훔칩니다! 나는 도면만 찾았어요." },
+    { calm: "시스템 방어에 집중하고 있었습니다. 다른 단말기는 보지 않았어요.",
+      lie: "이 단말기의 봉쇄 로그는 작전 기록입니다. 붉은 유리는 복도에서 떨어진 걸 밟았어요.",
+      rebut: "현장을 지키던 요원을 도둑으로 몰다니. 말이 되는 소리 하십시오." }
+  ]
+];
+function susVoice(stageId, idx) {
+  const arr = SUSPECT_VOICE[stageId - 1] || [];
+  return arr[idx] || { calm: '', lie: '', rebut: '' };
+}
+function buzz(pattern) {
+  try { if (navigator && navigator.vibrate) navigator.vibrate(pattern); } catch (_) {}
+}
+function neonHit() {
+  try {
+    document.body.classList.remove('neon-hit');
+    void document.body.offsetWidth;
+    document.body.classList.add('neon-hit');
+    setTimeout(() => { try { document.body.classList.remove('neon-hit'); } catch (_) {} }, 900);
+  } catch (_) {}
+}
+
+function susArt(stageId, idx) { return SUSPECT_ART[(stageId - 1) * 3 + idx] || SUSPECT_ART[0]; }
     let curStageIdx = 0;
     let turnsLeft = 14;
     let trust = 100;
@@ -790,6 +1169,7 @@
     let culpritIdx = 0;
     let foundClues = [];
     let questioned = new Set();
+    let lieFound = new Set();
     let gameOver = false;
     let tts = false;
     let recognition = null;
@@ -804,11 +1184,8 @@
 /* =========================================================
    NOIR ROLE BADGE — silhouette / emblem portrait plates
    clean backlit-silhouette dossier art, no faces.
-   ART SWAP POINT: every badge is produced by badgeSVG(spec, {k:key}).
-   When illustrated PNG art is available, drop portraits/<key>.png into the
-   mini-app folder and replace the badgeSVG(...) call in artHTML()/showCutin()
-   with `<img src="portraits/${key}.png" alt="">` — keys are stable
-   (sus-<stage>-<idx>, cls-<class>, ally-<kind>, cut-<kind>).
+   용의자 카드·컷인은 이제 애니메이션 일러스트(portraitHTML)를 쓴다.
+   badgeSVG는 일러스트가 없을 때의 대체 그림(폴백)으로만 남겨 둔다.
    ========================================================= */
 const BADGE_HAIR = {
   short: '<path d="M34,44 C33,25 67,25 66,44 C65,29 61,26 55,27 C50,28 47,24 43,26 C37,28 35,35 34,44 Z"/>',
@@ -922,9 +1299,126 @@ function badgeSVG(sp, opts) {
 </svg>`;
 }
 
-/* a plate: badge + name plate, ready to drop into a card */
-function artHTML(sp, key, cls) {
-  return `<div class="rb ${cls || ''}">${badgeSVG(sp, { k: key })}<span class="rb-sc"></span></div>`;
+/* =========================================================
+   ANIME ILLUSTRATION POOLS — keyvisual.jpg와 같은 극장판 애니메이션풍 네오 누아르
+   판이 시작될 때마다 장면·용의자·클라이맥스 일러스트를 셔플해 새 조합으로 배정한다.
+   ========================================================= */
+const ART = {
+  train: ['assets/scene-train-1.webp', 'assets/scene-train-2.webp', 'assets/scene-train-3.webp', 'assets/scene-train-4.webp'],
+  station: ['assets/scene-station-1.webp', 'assets/scene-station-2.webp', 'assets/scene-station-3.webp', 'assets/scene-station-4.webp'],
+  snow: ['assets/scene-snow-1.webp'],
+  bunker: ['assets/scene-bunker-1.webp'],
+  suspect: ['assets/suspect-1.webp', 'assets/suspect-2.webp', 'assets/suspect-3.webp', 'assets/suspect-4.webp', 'assets/suspect-5.webp', 'assets/suspect-6.webp'],
+  climax: ['assets/climax-1.webp', 'assets/climax-2.webp'],
+  endSolved: 'assets/end-solved.webp',
+  endMystery: 'assets/end-mystery.webp'
+};
+const ART_ALL = ART.train.concat(ART.station, ART.snow, ART.bunker, ART.suspect, ART.climax, [ART.endSolved, ART.endMystery]);
+/* 미리 받아 두면 판이 바뀔 때 일러스트 전환이 끊기지 않는다 */
+setTimeout(() => { ART_ALL.forEach((src) => { const im = new Image(); im.decoding = 'async'; im.src = src; }); }, 400);
+
+function shuffleArr(arr) {
+  const r = arr.slice();
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = r[i]; r[i] = r[j]; r[j] = t; }
+  return r;
+}
+/* 중복 최소화 덱: 한 바퀴 돌 때까지 같은 그림이 나오지 않고, 덱을 새로 채우는 경계에서도 직전 그림과 겹치지 않는다 */
+function makeDeck(list) {
+  let deck = [], last = null;
+  return {
+    next() {
+      if (!deck.length) {
+        deck = shuffleArr(list);
+        if (list.length > 1 && deck[0] === last) { const t = deck[0]; deck[0] = deck[1]; deck[1] = t; }
+      }
+      last = deck.shift();
+      return last;
+    }
+  };
+}
+const DECKS = {};
+function drawArt(key) {
+  const list = ART[key] || ART.train;
+  if (!DECKS[key]) DECKS[key] = makeDeck(list);
+  return DECKS[key].next();
+}
+function scenePoolKey(S) {
+  if (S.id === 10) return 'bunker';
+  if (S.id === 5) return 'snow';
+  return S.mode === 'station' ? 'station' : 'train';
+}
+
+let caseArt = { scene: ART.train[0], sceneKey: 'train', suspects: ART.suspect.slice(0, 3), climax: ART.climax[0] };
+function assignCaseArt(S) {
+  const key = scenePoolKey(S);
+  caseArt = {
+    sceneKey: key,
+    scene: drawArt(key),
+    suspects: [drawArt('suspect'), drawArt('suspect'), drawArt('suspect')],
+    climax: drawArt('climax')
+  };
+  return caseArt;
+}
+let lastPoster = '';
+function posterArt() {
+  const pool = ['keyvisual.jpg'].concat(ART.train, ART.station, ART.snow, ART.bunker, ART.climax);
+  let pick = pool[Math.floor(Math.random() * pool.length)];
+  if (pool.length > 1 && pick === lastPoster) pick = pool[(pool.indexOf(pick) + 1) % pool.length];
+  lastPoster = pick;
+  return pick;
+}
+
+/* 容疑者ポートレートプレート */
+function portraitHTML(src, cls) {
+  return `<div class="rb ${cls || ''}"><img class="rb-img" src="${src}" alt="" decoding="async" /><span class="rb-grade"></span><span class="rb-sc"></span></div>`;
+}
+
+/* 現場背景のクロスフェード差し替え */
+let currentSceneSrc = '';
+function setSceneArt(src) {
+  const card = document.getElementById('sceneCard');
+  if (!card || !src || src === currentSceneSrc) return;
+  currentSceneSrc = src;
+  const prev = card.querySelector('.scene-art.on');
+  const img = new Image();
+  img.className = 'scene-art';
+  img.alt = '';
+  img.decoding = 'async';
+  img.onload = () => {
+    card.insertBefore(img, card.querySelector('.scene-vig'));
+    requestAnimationFrame(() => {
+      img.classList.add('on');
+      if (prev) { prev.classList.remove('on'); setTimeout(() => { if (!prev.classList.contains('on')) prev.remove(); }, 720); }
+    });
+  };
+  img.src = src;
+}
+
+/* 全画面シネマティック・カットイン */
+let _climaxTimer = null;
+function showClimax(o, col) {
+  const layer = document.getElementById('climaxLayer');
+  if (!layer || !o.art) return;
+  layer.innerHTML = `<div class="cx" style="--cut:${col}">
+    <img src="${o.art}" alt="" decoding="async" />
+    ${o.strike ? '<div class="cx-neon"></div><div class="cx-ring"></div><div class="cx-ring r2"></div>' : ''}
+    <div class="cx-burst"></div>
+    <div class="cx-shade"></div>
+    <div class="cx-tx">
+      <div class="cx-k">${esc(loc(o.kicker || ''))}</div>
+      <div class="cx-t">${esc(loc(o.title || ''))}</div>
+      ${o.sub ? `<div class="cx-s">${esc(loc(o.sub))}</div>` : ''}
+    </div>
+    <div class="cx-tag">${esc(o.tag || '★')}</div>
+  </div>`;
+  layer.setAttribute('aria-hidden', 'false');
+  layer.classList.add('on');
+  if (_climaxTimer) clearTimeout(_climaxTimer);
+  _climaxTimer = setTimeout(() => {
+    layer.classList.remove('on');
+    layer.setAttribute('aria-hidden', 'true');
+    setTimeout(() => { if (!layer.classList.contains('on')) layer.innerHTML = ''; }, 520);
+  }, o.ms || 2800);
 }
 
 /* =========================================================
@@ -1306,8 +1800,17 @@ function showCutin(o) {
   const kind = o.kind || 'clue';
   const col = CUT_COLORS[kind] || '#22d3ee';
   const em = o.icon || '';
+  /* 대형 + 일러스트는 전체 화면 시네마틱 컷인으로 */
+  if (o.big && o.art) {
+    showClimax(o, col);
+    if (o.flash !== false) screenFlash(col);
+    try { playSfx(o.sfx || 'good'); } catch (_) {}
+    return;
+  }
   let port;
-  if (o.badge) port = `<div class="ct-port">${badgeSVG(o.badge, { k: 'cut' + (o.salt || kind) })}</div>`;
+  if (o.portrait) port = `<div class="ct-port">${`<img src="${o.portrait}" alt="" decoding="async" />`}</div>`;
+  else if (o.badge) port = `<div class="ct-port">${badgeSVG(o.badge, { k: 'cut' + (o.salt || kind) })}</div>`;
+  else if (o.art) port = `<div class="ct-art"><img src="${o.art}" alt="" decoding="async" /></div>`;
   else port = `<div class="ct-port ct-ico">${em || '⚡'}</div>`;
   layer.innerHTML = `<div class="cutin ${o.big ? 'big' : ''}" style="--cut:${col}">
     <div class="ct-beam"></div>
@@ -1469,6 +1972,10 @@ function showCutin(o) {
     };
 
     const TR_RULES = [
+      { re: /^🗣️ (.+) 심문 → "(.+)" \(특징: (.+)\)$/, en: "🗣️ Interrogating $1 → \"$2\" (Tell: $3)", ja: "🗣️ $1を尋問 → 「$2」 (特徴: $3)" },
+      { re: /^🗣️ (.+) 반박 → "(.+)"$/, en: "🗣️ $1 rebuts → \"$2\"", ja: "🗣️ $1の反論 → 「$2」" },
+      { re: /^⚠️ 거짓말 흔적 — (.+)의 알리바이 "(.+)" 와 "(.+)" 단서가 서로 충돌한다!$/, en: "⚠️ Lie trace — $1's alibi \"$2\" collides with the \"$3\" clue!", ja: "⚠️ 嘘の痕跡 — $1のアリバイ「$2」と手がかり「$3」が衝突している！" },
+      { re: /^단서 (\d+)개를 전부 모아 배후를 제압했습니다\. 새벽 첫차가 플랫폼에 들어옵니다!$/, en: "All $1 clues gathered and the mastermind defeated. The first train at dawn pulls into the platform!", ja: "手がかり$1個をすべて集め黒幕を制圧した。夜明けの始発列車がホームに入ってくる！" },
       { re: /^진범 (.+) 검거 · 총점 (\d+)점$/, en: "Culprit $1 caught · Total $2 pts", ja: "真犯人 $1 逮捕 · 合計 $2点" },
       { re: /^진범은 (.+)$/, en: "The culprit is $1", ja: "真犯人は $1" },
       { re: /^(.+) ↔ (.+)의 알리바이 붕괴$/, en: "$1 ↔ $2's alibi collapses", ja: "$1 ↔ $2のアリバイ崩壊" },
@@ -1773,6 +2280,8 @@ function showCutin(o) {
       const scName = S.mode === "station" ? (S.id === 10 ? "bunker" : "closed") : "train";
       const scPhase = gameOver ? (gameSolved ? "win" : "danger") : (turnsLeft <= 4 || trust <= 40 ? "danger" : "night");
       NoirScene.set(scName, scPhase);
+      if (caseArt.sceneKey !== scenePoolKey(S)) assignCaseArt(S);
+      setSceneArt(caseArt.scene);
       document.getElementById("sceneTag").textContent = gameOver ? "CASE CLOSED" : (turnsLeft <= 4 ? "WARNING" : "CCTV · LIVE");
       document.getElementById("sceneCode").textContent = (S.mode === "station" ? "STATION " : "LINE ") + String(S.id).padStart(2, "0");
       document.getElementById("sceneSub").textContent = gameOver
@@ -1783,12 +2292,13 @@ function showCutin(o) {
       susBox.innerHTML = "";
       S.suspects.forEach((s, idx) => {
         const card = document.createElement("div");
-        card.className = "sus-card" + (questioned.has(idx) ? " checked" : "");
+        card.className = "sus-card" + (questioned.has(idx) ? " checked" : "") + (lieFound.has(idx) ? " lie" : "");
         card.innerHTML = `
-          ${artHTML(susArt(S.id, idx), `sus${S.id}-${idx}`)}
+          ${portraitHTML(caseArt.suspects[idx] || ART.suspect[idx % ART.suspect.length], `sus${S.id}-${idx}`)}
           <div class="sus-name"><span class="sus-no">${questioned.has(idx) ? "✓" : String(idx + 1).padStart(2, "0")}</span><span class="nm">${esc(s.name)}</span></div>
           <div class="sus-role">${esc(s.role)}</div>
           <div class="sus-tell${questioned.has(idx) ? "" : " idle"}">${questioned.has(idx) ? `👁️ ${esc(s.tell)}` : L("tellUnknown")}</div>
+          ${lieFound.has(idx) ? `<div class="sus-lie">⚠️ 거짓말 흔적</div>` : ''}
           <div class="sus-btn-row">
             <button class="mini-btn" data-act="int">${L("interrogateBtn")}</button>
             <button class="mini-btn acc" data-act="acc">${L("accuseBtn")}</button>
@@ -1830,16 +2340,22 @@ function showCutin(o) {
         if (foundClues.length === 0) { addLog("먼저 단서를 1개 이상 조사해 주세요!", "bad"); return; }
         const key = foundClues.find((cl) => cl.culprit === culpritIdx);
         if (key) {
+          score += 120;
           addLog(`⚡ [이의 있음!] "${key.name}" 단서는 ${S.suspects[culpritIdx].name}의 특징(${S.suspects[culpritIdx].tell})과 직결된다!`, "good");
+          buzz([90, 45, 90, 45, 180]);
+          neonHit();
+          const scEl = document.getElementById("sceneCard");
+          if (scEl) { scEl.classList.remove("lie-ping"); void scEl.offsetWidth; scEl.classList.add("lie-ping"); }
           showCutin({
-            kind: "obj", big: true, kicker: "OBJECTION · 단서 대조",
+            kind: "obj", big: true, art: caseArt.climax, strike: true,
+            kicker: "OBJECTION · 단서 대조",
             title: "⚡ 이의 있음!",
             sub: `${key.name} ↔ ${S.suspects[culpritIdx].name}의 알리바이 붕괴`,
-            badge: susArt(S.id, culpritIdx), salt: "obj", tag: "⚡", ms: 3000
+            tag: "⚡", ms: 3800
           });
         } else {
           addLog("🔍 아직 진범을 직접 가리키는 결정적 단서가 부족하다. 더 조사해 보자!", "clue");
-          showCutin({ kind: "info", kicker: "SCAN · 대조 실패", title: "결정적 단서 부족", sub: "단서를 더 모아 다시 대조하자", icon: "🔍", tag: "🔍", ms: 2100 });
+          showCutin({ kind: "info", art: caseArt.scene, kicker: "SCAN · 대조 실패", title: "결정적 단서 부족", sub: "단서를 더 모아 다시 대조하자", tag: "🔍", ms: 2200 });
         }
       };
       grid.appendChild(scanBtn);
@@ -1868,7 +2384,7 @@ function showCutin(o) {
         if (S.id === 10 && foundClues.length >= S.clues.length) {
           unlockEgg("true_end", "STAGE 10 모든 단서 수집 & 진엔딩 해금!", 1000);
           endingTitle = `🌟 [TRUE ENDING] 종착역 제로 완전 해방! (${score}점)`;
-          endingDesc = "단서 8개를 전부 모아 배후를 제압했습니다. 새벽 첫차가 플랫폼에 들어옵니다!";
+          endingDesc = `단서 ${S.clues.length}개를 전부 모아 배후를 제압했습니다. 새벽 첫차가 플랫폼에 들어옵니다!`;
         } else if (foundClues.length === 0) {
           endingTitle = `🔥 [엔딩 C · 야생의 직감 검거] (${score}점)`;
           endingDesc = `단서 0개 상태에서 눈빛만으로 "${S.suspects[culpritIdx].name}"을 지목해 맞혔습니다!`;
@@ -1880,12 +2396,14 @@ function showCutin(o) {
           endingDesc = `긴박한 상황 속에서도 진범 "${S.suspects[culpritIdx].name}"을 검거했습니다!`;
         }
         addLog(`🎉 ${endingTitle}`, "good", "ending");
+        buzz([80, 40, 80, 40, 180]);
+        neonHit();
         showCutin({
-          kind: "win", big: true,
+          kind: "win", big: true, art: ART.endSolved, strike: true,
           kicker: S.id === 10 && foundClues.length >= S.clues.length ? "TRUE ENDING · 완전 해방" : "CASE CLOSED · 사건 종결",
           title: S.id === 10 && foundClues.length >= S.clues.length ? "종착역 제로 해방" : "사건 해결",
           sub: `진범 ${S.suspects[culpritIdx].name} 검거 · 총점 ${score}점`,
-          badge: susArt(S.id, culpritIdx), salt: "win", tag: "🏆", ms: 3400
+          tag: "🏆", ms: 3800
         });
       } else {
         endingTitle = reason === "trust" ? `💀 [엔딩 D · 신뢰 붕괴 추방] (${score}점)` : `⏱️ [엔딩 E · 막차 타임오버 실종] (${score}점)`;
@@ -1894,16 +2412,20 @@ function showCutin(o) {
           : `제한 턴 초과로 밀실이 영구 봉쇄되었습니다. (진범: ${S.suspects[culpritIdx].name})`;
         addLog(`💀 ${endingTitle}`, "bad", "ending");
         showCutin({
-          kind: "fail", big: true,
+          kind: "fail", big: true, art: ART.endMystery,
           kicker: reason === "trust" ? "CASE FAILED · 신뢰 붕괴" : "CASE FAILED · 타임오버",
           title: reason === "trust" ? "추방 엔딩" : "봉쇄 엔딩",
           sub: `진범은 ${S.suspects[culpritIdx].name}`,
-          icon: "💀", tag: "💀", ms: 3400
+          tag: "💀", ms: 3800
         });
       }
 
       document.getElementById("endTitle").textContent = loc(endingTitle);
       document.getElementById("endDesc").textContent = loc(endingDesc);
+      const endArtEl = document.getElementById("endArt");
+      if (endArtEl) endArtEl.src = solved ? ART.endSolved : ART.endMystery;
+      const endKickEl = document.getElementById("endArtKicker");
+      if (endKickEl) endKickEl.textContent = solved ? "CASE CLOSED · FIRST TRAIN" : "CASE FAILED · SEALED";
       const ni = document.getElementById("nickInput");
       if (!ni.value) ni.value = localStorage.getItem("player_nick") || "";
       document.getElementById("saveScoreBtn").disabled = score <= 0;
@@ -1927,12 +2449,12 @@ function showCutin(o) {
         addLog(`🔎 [단서 ${foundClues.length}/${S.clues.length} · ${picked.name}] ${picked.hint}`, isKey ? "good" : "clue");
         showCutin({
           kind: isKey ? "obj" : "clue",
+          art: caseArt.scene,
           kicker: `EVIDENCE ${String(foundClues.length).padStart(2, "0")}/${String(S.clues.length).padStart(2, "0")}${isKey ? " · KEY" : ""}`,
           title: picked.name,
           sub: picked.hint,
-          icon: isKey ? "⚡" : "🔎",
           tag: isKey ? "⚡" : "🔎",
-          ms: isKey ? 2900 : 2200
+          ms: isKey ? 2900 : 2300
         });
       } else {
         addLog("이 스테이지의 모든 단서를 확보했다! 진범을 지목하자!", "sys");
@@ -1948,7 +2470,35 @@ function showCutin(o) {
       const s = S.suspects[idx];
       questioned.add(idx);
       score += 60;
-      addLog(`🗣️ ${s.name} 심문 → "${s.alibi}." (특징: ${s.tell})`, "sys");
+      const v = susVoice(S.id, idx);
+      const hit = foundClues.find((cl) => cl.culprit === idx);
+      const lieShown = !!(hit && v.lie);
+      const firstLie = lieShown && !lieFound.has(idx);
+      const reply = lieShown ? v.lie : (v.calm || `${s.alibi}.`);
+      addLog(`🗣️ ${s.name} 심문 → "${reply}" (특징: ${s.tell})`, firstLie ? "bad" : "sys");
+      if (firstLie) {
+        /* 단서와 알리바이가 충돌 — 첫 거짓말 흔적 공개: 보너스 점수 · 턴 면제 · 네온 컷인/진동 */
+        lieFound.add(idx);
+        score += 40;
+        turnsLeft += 1;   /* 모순 추궁은 턴을 소모하지 않는다 (한 번만) */
+        buzz([70, 40, 110]);
+        const scEl = document.getElementById("sceneCard");
+        if (scEl) { scEl.classList.remove("lie-ping"); void scEl.offsetWidth; scEl.classList.add("lie-ping"); }
+        addLog(`⚠️ 거짓말 흔적 — ${s.name}의 알리바이 "${s.alibi}" 와 "${hit.name}" 단서가 서로 충돌한다!`, "bad");
+        showCutin({
+          kind: "obj", big: true, art: caseArt.climax, strike: true,
+          kicker: "LIE DETECTED · 거짓말 흔적",
+          title: `⚠️ ${s.name}, 진술이 흔들린다!`,
+          sub: `"${hit.name}" ↔ "${s.alibi}" 모순`,
+          tag: "⚠️", ms: 3200
+        });
+      } else {
+        showCutin({
+          kind: lieShown ? "obj" : "anomaly", portrait: caseArt.suspects[idx] || ART.suspect[0],
+          kicker: lieShown ? `LIE TRACE · ${String(S.id).padStart(2, "0")}-${String(idx + 1).padStart(2, "0")}` : `INTERROGATION · ${String(S.id).padStart(2, "0")}-${String(idx + 1).padStart(2, "0")}`,
+          title: s.name, sub: `${reply} · ${s.tell}`, tag: lieShown ? "⚠️" : "🗣️", ms: 2600, flash: false
+        });
+      }
       if (turnsLeft <= 0) { finishCase(false, "time"); return; }
       render();
     }
@@ -1963,7 +2513,15 @@ function showCutin(o) {
       } else {
         turnsLeft -= 1;
         trust = Math.max(0, trust - 40);
+        const v = susVoice(S.id, idx);
+        buzz([120, 60, 140]);
         addLog(`❌ ${S.suspects[idx].name}은(는) 범인이 아니다! 신뢰도 -40.`, "bad");
+        if (v.rebut) addLog(`🗣️ ${S.suspects[idx].name} 반박 → "${v.rebut}"`, "sys");
+        showCutin({
+          kind: "fail", portrait: caseArt.suspects[idx] || ART.suspect[0],
+          kicker: "WRONG ACCUSATION · 오판", title: "알리바이 불일치",
+          sub: `${S.suspects[idx].name}은(는) 범인이 아니다 · 신뢰도 -40`, tag: "❌", ms: 2600
+        });
         if (trust <= 0) { finishCase(false, "trust"); return; }
         if (turnsLeft <= 0) { finishCase(false, "time"); return; }
         render();
@@ -1996,14 +2554,21 @@ function showCutin(o) {
       turnsLeft = 14; trust = 100;
       if (!keepScore) score = 0;
       culpritIdx = Math.floor(Math.random() * 3);
-      foundClues = []; questioned = new Set(); gameOver = false; gameSolved = false;
+      foundClues = []; questioned = new Set(); lieFound = new Set(); gameOver = false; gameSolved = false;
       const S = curStage();
+      assignCaseArt(S);   /* 매 판 장면·용의자·클라이맥스 일러스트를 새 조합으로 */
       document.getElementById("logBox").innerHTML = "";
       addLog(`[${S.name}] ${S.intro}`, "sys", "tense");
       render();
-      if (/정전/.test(S.intro)) {
-        showCutin({ kind: "fail", big: true, kicker: "EMERGENCY · BLACKOUT", title: "⚡ 정전 발생!", sub: S.intro, icon: "⚡", tag: "⚡", ms: 2400 });
-      }
+      const blackout = /정전/.test(S.intro);
+      showCutin({
+        kind: blackout ? "fail" : "info", big: true, art: caseArt.scene,
+        kicker: blackout ? "EMERGENCY · BLACKOUT" : `CASE FILE ${String(S.id).padStart(2, "0")} · ${S.mode === "station" ? "SEALED STATION" : "LAST TRAIN"}`,
+        title: blackout ? "⚡ 정전 발생!" : S.name,
+        sub: S.intro,
+        tag: blackout ? "⚡" : (S.mode === "station" ? "🏛️" : "🚇"),
+        ms: blackout ? 2800 : 2600
+      });
     }
 
     function renderLeaderboardRows(targetId, rows) {
@@ -2129,6 +2694,8 @@ function showCutin(o) {
     function showKeyVisual(force) {
       const kv = document.getElementById("keyVisual");
       if (!kv) return;
+      const kvImg = document.getElementById("kvImg");
+      if (kvImg) kvImg.src = posterArt();   /* 열 때마다 다른 오프닝 일러스트 */
       kv.classList.add("on");
       kv.setAttribute("aria-hidden", "false");
       const close = () => {

@@ -880,6 +880,36 @@ body.shake-hard #app{animation:shkHard .66s cubic-bezier(.36,.07,.19,.97) both}
   font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;font-weight:700;color:#14100a;
   background:repeating-linear-gradient(45deg,#f5c34b 0 12px,#e0a92f 12px 24px);
   box-shadow:0 6px 18px -10px rgba(245,158,11,.9),inset 0 1px 0 rgba(255,255,255,.4);transform:rotate(-1.4deg)}
+/* ============ location scene art ============ */
+.hero .hero-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;z-index:0;opacity:.95;
+  animation:coverDrift 34s ease-in-out infinite alternate;will-change:transform}
+.hero.has-art canvas{mix-blend-mode:screen;opacity:.78}
+
+/* ============ 30s TENSION PICK (TIME ATTACK) ============ */
+.ta-panel{position:relative;overflow:hidden;border-color:rgba(245,158,11,.55);
+  background:linear-gradient(160deg,rgba(60,20,10,.55),rgba(10,8,14,.92))}
+.ta-count{font-family:"DSEG7 Classic","JetBrains Mono",ui-monospace,monospace;font-size:clamp(48px,15vw,64px);line-height:1;text-align:center;color:#fde68a;
+  text-shadow:0 0 18px rgba(245,158,11,.8),0 0 46px rgba(239,68,68,.45);margin:8px 0 6px;letter-spacing:.06em}
+.ta-bar{position:relative;height:16px;border-radius:8px;overflow:hidden;border:1px solid rgba(245,158,11,.45);background:rgba(0,0,0,.55);
+  box-shadow:inset 0 0 10px rgba(0,0,0,.7)}
+.ta-bar > i{display:block;height:100%;width:100%;border-radius:7px;
+  background:repeating-linear-gradient(90deg,#fde68a 0 10px,#f59e0b 10px 14px,#ef4444 14px 22px);
+  box-shadow:0 0 18px rgba(245,158,11,.75);transition:width .12s linear}
+.ta-panel.hot{border-color:rgba(239,68,68,.8);animation:taShake .28s ease-in-out infinite alternate}
+.ta-panel.hot .ta-count{color:#fecaca;text-shadow:0 0 20px rgba(239,68,68,.95),0 0 52px rgba(239,68,68,.6)}
+.ta-panel.hot .ta-bar > i{background:repeating-linear-gradient(90deg,#fca5a5 0 8px,#ef4444 8px 14px,#7f1d1d 14px 20px);box-shadow:0 0 22px rgba(239,68,68,.9)}
+.ta-panel.crit{border-color:#ef4444;animation-duration:.12s}
+.ta-panel.crit .ta-count{animation:taBeat .5s ease-in-out infinite}
+@keyframes taShake{0%{transform:translate(0,0)}100%{transform:translate(1px,-1px)}}
+@keyframes taBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.ta-hint{font-size:11.5px;color:#e8d9bd;line-height:1.5;margin:8px 0 10px}
+.ta-edge{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  box-shadow:inset 0 0 70px 8px rgba(239,68,68,.5)}
+.ta-edge.on{opacity:1;animation:taEdgePulse .5s ease-in-out infinite alternate}
+.ta-edge.crit{box-shadow:inset 0 0 110px 16px rgba(239,68,68,.75);animation-duration:.22s}
+@keyframes taEdgePulse{from{opacity:.35}to{opacity:1}}
+.ta-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+  color:#fde68a;border:1px solid rgba(245,158,11,.55);background:rgba(245,158,11,.14)}
 </style>
 </head>
 <body>
@@ -891,6 +921,7 @@ body.shake-hard #app{animation:shkHard .66s cubic-bezier(.36,.07,.19,.97) both}
 <div id="overlay"><div class="ov" id="ov"></div></div>
 <div id="toast"></div>
 <div id="phasefx" data-act="skipfx"></div>
+<div id="taEdge" class="ta-edge" aria-hidden="true"></div>
 <script>
 "use strict";
 /* =========================================================
@@ -1341,6 +1372,142 @@ const LOCATIONS = [
       '복도 끝 환기구에서 빗물 떨어지는 소리가 일정하게 들린다.',
       '약품 보관함 자물쇠가 부서져 있다. 누군가 무언가를 꺼냈다.'
     ]
+  },
+  {
+    id: 'theater', name: '심야 폐관 극장 무대', bg: 'station', zone: '무대', seat: '객석',
+    art: 'assets/scene-theater.webp',
+    kicker: 'CASE 05:05 — CURTAIN CALL AFTER HOURS', victimRole: '무대 감독',
+    victimDesc: '이번 시즌 개막작의 조명과 큐시트를 혼자 쥔 무대 감독. 개막 전날 주연 교체를 통보해 원한을 산 사람이 많았다.',
+    story: [
+      '폐관 후 마지막 리허설이 끝난 밤이었다. 객석 조명은 꺼졌고 무대 한가운데 유령등 하나만 켜져 있었다. 정문 셔터는 밖에서 내려갔고, 남은 사람은 명단에 오른 열두 명뿐이었다. 오케스트라 피트에는 악보가 흩어져 있었고, 무대 위 공기는 플라이 락을 움직인 윤활유 냄새로 진동했다.',
+      '무대 감독은 개막 전날 주연 배우를 전격 교체하겠다고 단체방에 통보했다. 자리를 잃을 뻔한 배우, 계약금이 걸린 기획사 매니저, 삭제된 장면을 되살리려던 조연 — 이 극장에 남은 얼굴들은 하나같이 그 문자 한 통을 받아 들었다. 프롬프터 박스에는 감독의 메모가 붙은 큐시트가 꽂혀 있는데, 첫 장이 찢겨 나갔다.',
+      '04시 45분, 극장 조명이 두 번 깜빡이더니 무대 위쪽만 5분간 꺼졌다. 비상등이 켜졌을 때 무대 위 고정식 의자에 앉아 있던 감독은 그대로였다. 그러나 무대 오른쪽 플라이 락에서 밧줄이 풀리는 소리와 함께 무언가가 머리 위로 내려오는 소리를 들었다는 증언이 있다. 그 5분 동안 객석 통로를 지나간 발자국은 하나도 없다.',
+      '05시 05분, 막이 스스로 올라가고 감독이 의자에 기대인 채 발견됐다. 손에는 찢긴 큐시트 한 장이 쥐여 있었고, 발밑 붉은 커튼 자락은 축축했다. 기둥에 박힌 철제 사다리 발판 하나가 새로 긁혀 있었고, 무대 중앙 마룻바닥에는 굳은 촛농 몇 방울이 떨어져 있었다. 유령등은 여전히 켜져 있었다.'
+    ],
+    timeline: [
+      ['22:30', '마지막 리허설 종료. 정문 셔터가 내려가고 객석 조명이 꺼진다.'],
+      ['23:40', '무대 감독이 주연 교체 문자를 단체방에 보낸다.'],
+      ['02:10', '야간 무대 점검. 플라이 락과 조명 큐가 확인된다.'],
+      ['04:45', '무대 위쪽 조명이 5분간 꺼진다. 감독은 무대 의자에 그대로 있었다.'],
+      ['05:05', '막이 오르고 감독이 숨진 채 발견된다.']
+    ],
+    zones: [
+      { id: 'wing', name: '프롬프터 박스', icon: '🎭',
+        look: '프롬프터 박스 안쪽에 찢긴 큐시트 조각과 꺼진 펜라이트가 나란히 놓여 있다.',
+        finds: [
+          '큐시트 첫 장이 찢겨 나갔다. 찢긴 자리가 칼이 아닌 손으로 뜯긴 듯하다.',
+          '펜라이트 배터리 뚜껑이 열려 있다. 불은 어째서인지 들어오지 않는다.',
+          '박스 안쪽에 연필로 지운 메모 — “개막 전에 끝낸다”라고 눌러쓴 자국이 남아 있다.'
+        ],
+        leads: ["찢긴 큐시트 뒤편에 {name} 씨의 악보 메모가 넘어가며 적혀 있다.",
+          "프롬프터 박스 먼지에 {name} 씨 무대화 밑창 자국이 찍혀 있다."] },
+      { id: 'fly', name: '플라이 락 상부 장치', icon: '🪜',
+        look: '밧줄이 감긴 도르래에 기름때가 번져 있다. 철제 사다리 발판 하나가 새로 긁혔다.',
+        finds: [
+          '도르래 밧줄 한 가닥이 풀려 있다. 매듭이 아닌 칼로 끊긴 자국이다.',
+          '모래주머니 하나가 비어 있다. 무게추가 사라진 자리에 먼지가 움푹 꺼져 있다.',
+          '사다리 발판의 긁힌 자국에 붉은 무대 페인트 가루가 묻어 있다.'
+        ],
+        leads: ["사다리 발판에 남은 발자국 무늬가 {name} 씨 공연화 밑창과 일치한다.",
+          "도르래 옆 먼지에서 {name} 씨 소매의 방수 천 섬유가 나왔다."] },
+      { id: 'pit', name: '오케스트라 피트', icon: '🎻',
+        look: '악보가 흩어진 피트 구석에 커튼 끈 조각과 굳은 촛농 방울이 떨어져 있다.',
+        finds: [
+          '촛농 방울이 마룻바닥 쪽으로 한 줄로 이어져 있다. 촛대를 옮긴 자국이다.',
+          '커튼 끈 하나가 칼로 잘려 있다. 매듭은 남아 있지 않다.',
+          '피트 벽면에 비스듬히 그어진 날카로운 긁힘 — 무언가가 떨어진 자리다.'
+        ],
+        leads: ["잘린 커튼 끈 끝에 {name} 씨의 손목시계 줄 가루가 묻어 있다.",
+          "피트의 촛농 방울에서 {name} 씨 라이터의 심지 기름 성분이 나왔다."] }
+    ],
+    ties: [
+      '「{name}」 · {tag} — 개막 전날 주연에서 밀려났다는 통보를 받은 배우다.',
+      '「{name}」 · {tag} — 주연 교체로 계약금이 날아간 상태다.',
+      '「{name}」 · {tag} — 삭제된 장면을 되살려 달라고 세 번이나 청원했다.',
+      '「{name}」 · {tag} — 감독과 무대 연출을 두고 크게 다퉜다는 증언이 있다.',
+      '「{name}」 · {tag} — 플라이 락 열쇠를 마지막으로 사용한 기록이 있다.',
+      '「{name}」 · {tag} — 감독의 큐시트를 몰래 봤다는 말이 돈다.'
+    ],
+    leads: [
+      '{name} 씨의 무대화 밑창에서 무대 마룻바닥에만 쓰인 피아노 도료가 검출됐다.',
+      '{name} 씨의 소매에서 굳은 촛농 조각이 나왔다. 무대 위에서 떨어진 것과 같은 색이다.',
+      '프롬프터 박스의 지워진 메모 — 지운 자국 아래 {name} 씨의 필체가 남아 있다.'
+    ],
+    flavor: [
+      '무대 중앙의 유령등 하나만 켜져 있다. 객석은 완전히 어둡다.',
+      '플라이 락 도르래에 기름때가 번져 있다. 누군가 최근에 밧줄을 만졌다.',
+      '객석 통로에는 발자국이 하나도 없다. 범인은 무대 뒤로 사라졌다.',
+      '무대 중앙 마룻바닥에 굳은 촛농 몇 방울이 떨어져 있다.',
+      '붉은 커튼 자락 한쪽만 축축하게 젖어 있다.'
+    ]
+  },
+  {
+    id: 'datacenter', name: '한밤의 데이터센터 냉각실', bg: 'corridor', zone: '콜드 아일', seat: '캐비닛',
+    art: 'assets/scene-datacenter.webp',
+    kicker: 'CASE 06:18 — COLD AISLE', victimRole: '수석 인프라 엔지니어',
+    victimDesc: '대형 클라우드 사의 백업 서버를 총괄하던 엔지니어. 장애 보고서 한 장으로 팀 절반의 운명을 결정할 수 있는 사람이었다.',
+    story: [
+      '새벽 장애 대응 근무가 이어지던 밤이었다. 데이터센터 콜드 아일의 형광등 절반이 꺼져 있었고, 서버 랙의 냉각팬 소리만 규칙적으로 울렸다. 출입문은 지문 카드로만 열리고, 출입 기록은 보안실 콘솔에서만 확인할 수 있었다. 바닥에는 케이블 타이 조각이 흩어져 있고, 랙 통로 끝에는 붉은 비상등이 하나 켜져 있었다.',
+      '수석 엔지니어는 다음 주 발표될 장애 보고서의 책임자 명단을 들고 있었다. 한 명은 해고, 한 명은 승진. 사건 전날 밤 그 초안을 본 사람은 세 명뿐이었다. 서버 어딘가에는 “최종본”이라는 이름으로 저장된 파일이 하나 남아 있고, 그 파일의 마지막 수정 시각은 04시 30분이다.',
+      '06시 05분, 예고 없이 콜드 아일 전체가 3분간 정전됐다. 비상등이 켜졌을 때 서버 랙 한 줄의 잠금 도어가 열려 있었고, 냉각 온도가 급상승해 경보가 울렸다. 그 3분 동안 누군가 랙 사이를 지나갔다는 출입 로그는 남아 있지 않다. 지문 리더기에만 조용히 찍힌 기록이 하나 있다.',
+      '06시 18분, 냉각실 안쪽에서 엔지니어가 서버 랙에 기대인 채 발견됐다. 손에는 잘린 광케이블 한 가닥이 쥐여 있었고, 바닥에는 젖은 발자국이 랙 뒤에서 끊겨 있었다. 랙 상단에는 꺼진 노트북 하나가 열려 있고, 화면에는 06:05라는 시각이 멈춰 있었다.'
+    ],
+    timeline: [
+      ['03:00', '야간 교대. 콜드 아일 점검표에 이상 없음이 적힌다.'],
+      ['04:30', '수석 엔지니어가 장애 보고서 초안을 서버에 저장한다.'],
+      ['06:05', '예고 없이 콜드 아일이 3분간 정전된다. 랙 잠금 도어 하나가 열린다.'],
+      ['06:08', '전원 복구. 냉각 온도 경보가 울린다.'],
+      ['06:18', '냉각실 안쪽 서버 랙에서 엔지니어가 숨진 채 발견된다.']
+    ],
+    zones: [
+      { id: 'rack', name: '서버 랙 A열', icon: '🗄️',
+        look: '랙 한 대의 잠금 도어가 반쯤 열려 있다. 랙 안쪽 상태 표시등이 붉게 깜빡인다.',
+        finds: [
+          '열린 랙의 하드디스크 트레이 하나가 비어 있다. 나사가 풀린 자국이 새것이다.',
+          '랙 상단에 노트북이 열린 채 멈춰 있다. 화면 시각은 06시 05분이다.',
+          '광케이블 한 가닥이 칼처럼 날카롭게 잘려 있다. 절단면에 파란 가루가 묻었다.'
+        ],
+        leads: ["열린 랙 지문 리더기에 {name} 씨의 지문이 마지막으로 찍혀 있다.",
+          "잘린 광케이블 끝에서 {name} 씨 작업 장갑의 파란 섬유가 나왔다."] },
+      { id: 'coolant', name: '냉각 배관실', icon: '❄️',
+        look: '배관 밸브 하나가 반쯤 잠겨 있다. 바닥에 냉각수 한 줄기가 고여 있다.',
+        finds: [
+          '밸브 손잡이에 젖은 장갑 자국이 남아 있다. 누군가 최근에 돌렸다.',
+          '냉각수 온도 기록지에 06시 05분 전후로 한 줄이 찢겨 나갔다.',
+          '배관실 문틈에 붉은 조명 테이프 조각이 끼어 있다.'
+        ],
+        leads: ["밸브 손잡이의 젖은 자국이 {name} 씨 방수 장갑과 같은 무늬다.",
+          "찢긴 기록지 아래 {name} 씨의 점검 사인이 눌려 있다."] },
+      { id: 'access', name: '출입 보안 콘솔', icon: '🖥️',
+        look: '보안 콘솔 모니터에 출입 로그가 떠 있다. 06시 05분~08분 칸만 비어 있다.',
+        finds: [
+          '출입 로그 세 줄이 06시 05분 직전에 지워졌다. 지운 계정은 관리자다.',
+          '지문 리더기 기록에는 06시 06분 정전 중 한 번의 인증이 남아 있다.',
+          'CCTV 저장소가 순환 녹화로 덮여 그 시간대 영상만 사라졌다.'
+        ],
+        leads: ["지운 로그 계정의 마지막 접속자가 {name} 씨다. 시각은 06시 04분.",
+          "06시 06분 지문 인증 기록이 {name} 씨의 오른손 검지와 일치한다."] }
+    ],
+    ties: [
+      '「{name}」 · {tag} — 장애 보고서 책임자 명단에 이름이 올라 있다.',
+      '「{name}」 · {tag} — 이번 장애의 원인을 덮으려 했다는 의혹이 있다.',
+      '「{name}」 · {tag} — 수석 엔지니어와 승진 자리를 두고 경쟁 중이다.',
+      '「{name}」 · {tag} — 콜드 아일 관리자 계정을 공유해 왔다.',
+      '「{name}」 · {tag} — 사건 전날 보고서 초안을 열람한 세 명 중 하나다.',
+      '「{name}」 · {tag} — 06시 무렵 콜드 아일에서 목격됐지만 부인하고 있다.'
+    ],
+    leads: [
+      '{name} 씨의 장갑에서 냉각수에만 남는 형광 염료가 검출됐다.',
+      '{name} 씨의 사원증 지문 기록이 06시 06분에 찍혀 있다.',
+      '피해자의 주머니에서 {name} 씨 이름이 적힌 해고 통보서 초안이 나왔다.'
+    ],
+    flavor: [
+      '콜드 아일의 형광등 절반이 꺼져 있다. 냉각팬 소리만 규칙적이다.',
+      '랙 통로 끝의 붉은 비상등이 천천히 깜빡인다.',
+      '바닥에 케이블 타이 조각이 흩어져 있다. 누군가 급하게 뜯어낸 자국이다.',
+      '열린 서버 랙 하나만 상태 표시등이 붉게 깜빡인다.',
+      '냉각 온도 경보의 잔음이 복도에 낮게 깔려 있다.'
+    ]
   }
 ];
 const TRICKS = [
@@ -1442,6 +1609,28 @@ const TRICKS = [
       '{name} 씨의 공구 주머니에서 경첩 핀과 같은 규격의 드라이버가 나왔다.'
     ],
     flavor: ['잠긴 문은 안전하지 않다. 경첩은 바깥에 있으니까.', '문틀 나사 하나가 헐거워져 있다.']
+  },
+  {
+    id: 'candle', name: '촛불 실 타임 트릭',
+    brief: '빗장에 묶인 실은 촛불이 태워 끊었다. 촛농과 그을음이 범행 시각을 말해 준다.',
+    real: [
+      '빗장 끝에 실을 묶었던 자국과 검게 그을린 흔적이 남아 있다.',
+      '바닥에 굳은 촛농 방울이 한 줄로 떨어져 있다. 현장에 있던 촛대가 아니다.',
+      '{name} 씨의 소매 끝에 촛농이 굳어 있다.',
+      '{name} 씨의 주머니에서 촛불에 그을린 면사 한 가닥이 나왔다.'
+    ],
+    flavor: ['촛농이 굳은 방향이 한쪽으로 기울어 있다. 불꽃이 오래 흔들렸다.', '실 끝이 타 버린 시각과 사건 시각이 정확히 겹친다.']
+  },
+  {
+    id: 'magnet', name: '외부 자석 빗장',
+    brief: '문은 안쪽에서 잠긴 게 아니었다. 벽 너머 자석으로 빗장을 밀어 걸었다.',
+    real: [
+      '문틀 안쪽 빗장이 벽 쪽으로 쏠려 있다. 밖에서 자석으로 당긴 흔적이다.',
+      '벽지에 손바닥 크기의 흐릿한 변색 — 무거운 자석을 대고 문지른 자국이다.',
+      '{name} 씨의 가방에서 철가루가 묻은 막대 자석이 나왔다.',
+      '{name} 씨의 소매에 붙은 철가루가 빗장 주변 먼지와 성분이 같다.'
+    ],
+    flavor: ['벽지에 자석이 지나간 미끄러운 자국이 남아 있다.', '빗장 주변만 먼지가 한쪽으로 쓸려 있다.']
   }
 ];
 
@@ -1520,6 +1709,7 @@ function composeCase(cfg) {
     title: loc.name + ' — ' + tr.name,
     trick: tr.name, motive: mo.name, weather: we.name, weatherId: we.id, motiveLine: mo.line,
     victim: { name: cfg.vname, role: loc.victimRole, age: cfg.vage, desc: loc.victimDesc },
+    art: loc.art || null,
     story: loc.story.slice(),
     timeline: loc.timeline.slice(),
     zones: loc.zones,
@@ -1764,6 +1954,18 @@ const CHAT2 = {
     '그 시간에 그 자리에 있었으면, 사건 때는 어디로 간 거예요?',
     '압박 넣는 건 좋은데, 동시에 여러 명이 하는 건 멈춰요.',
     '대답이 너무 빨라요. 준비해 둔 말 같아요.'
+  ],
+  rebut: [
+    '그 질문은 답이 정해져 있잖아요. {name} 씨 쪽을 먼저 보세요.',
+    '제 말을 비틀지 마요. 제가 한 말은 그게 끝이에요.',
+    '그 단서랑 제 알리바이 중 뭐가 더 믿기 힘든데요?',
+    '방금 그 질문, 아까 {other} 씨가 한 말이랑 똑같네요. 미리 맞춰 오셨어요?',
+    '억울하면 억울하다고 말하는 거예요. 저는 제 말을 안 바꿔요.',
+    '그 시간의 제 동선은 한 번도 안 바뀌었어요. 바뀐 사람을 보세요.',
+    '질문이 너무 매서운데요. 혹시 제가 뭘 아는지 걱정되시나요?',
+    '제가 그랬다면 증거가 이렇게 허술할 리가 없어요.',
+    '지금 제 말을 끊고 다른 사람한테 넘어가는 게 더 이상하죠.',
+    '그 자리에 있었단 증거 있으면 가져오세요. 추측 말고요.'
   ]
 };
 Object.assign(CHAT, CHAT2);
@@ -1782,6 +1984,60 @@ _more(CHAT.agree.normal, ['그 말은 저도 동의해요. 그럼 {name} 씨부�
 _more(CHAT.doubt.normal, ['아직 아무것도 정해진 게 없어요. 다들 너무 빨라요.', '이러다 진짜 범인 놓치고 엉뚱한 사람 보내는 거 아니에요?']);
 _more(CHAT.nervous.normal, ['불이 또 깜빡이면 저는 진짜 못 버텨요.', '누가 숨 크게 쉬는 소리 들려요. 지금.']);
 _more(CHAT.forensic.normal, ['문이 안에서 잠겼다는 말은 아무 의미 없어요. 바깥에서도 만들 수 있으니까요.', '시간이 맞지 않으면 그 시간에 움직인 사람을 봐야 해요.', '증거가 사람 이름을 부르면 그건 누가 써준 대본이에요.']);
+
+/* 2026-12-19 — 추궁 · 반박 · 블러핑 대사 풀 확장 */
+_more(CHAT2.pressure, [
+  '{name} 씨, 방금 대답까지 세 번 바뀌었어요. 어느 게 맞아요?',
+  '{name} 씨, 왜 그 단서가 나오자마자 말을 돌려요?',
+  '{name} 씨, 지금 손에 뭘 쥐고 있는지 보여줄 수 있어요?',
+  '{name} 씨, 아까 말한 시각이랑 단서의 시각이 7분 차이예요. 설명해 봐요.',
+  '{name} 씨, 제 질문에는 한 글자도 안 답하고 다른 얘기만 하네요.'
+]);
+_more(CHAT2.alibiq, [
+  '{name} 씨, 그 자리에 몇 분쯤 있었어요? 시계는 봤어요?',
+  '{name} 씨는 사건 전후로 누구와 이야기했어요? 한 명만 말해 봐요.',
+  '{name} 씨, 그 시간에 들은 소리가 뭐예요? 하나만 짚어 봐요.'
+]);
+_more(CHAT2.probe, [
+  '그 구역 경계선에 구두 자국이 반만 찍혀 있어요. 누가 급히 돌아섰죠.',
+  '단서에 나온 시간이 사건 시각보다 7분 빠르거나 늦어요. 어느 쪽이 진짜예요?',
+  '문이 안에서 잠긴 게 아니라 밖에서 잠긴 거라면, 그 시간에 문 앞에 있던 사람이 답해야죠.',
+  '이 자국은 방금 난 건지 예전 건지부터 따져요. 시각이 전부 걸려 있어요.'
+]);
+_more(CHAT2.interReact, [
+  '잠깐, 방금 대답에서 2분이 비었어요. 그 사이에 뭐 했어요?',
+  '그 말이 지금까지 한 거랑 반대인데요.',
+  '대답이 매끄러워요. 그 자리에서 보고 말하는 게 아니라 외운 것 같아요.',
+  '그 시간에 그 자리에 있었으면, 같은 시간에 다른 사람은 어디 있었어요?',
+  '지금 그 대답, 단서랑 안 맞아요. 다시 말해 봐요.'
+]);
+_more(CHAT2.deflect, [
+  '{other} 씨는 지금까지 한 번도 조사 이름을 안 꺼냈어요. 이상하지 않아요?',
+  '{name} 씨 말이 나왔으니까 다들 그쪽만 보는데, {other} 씨 알리바이도 같은 시간대예요.',
+  '흐름이 다 한 사람한테 몰리게 되어 있어요. 누가 순서를 만든 것 같아요.',
+  '저라면 {other} 씨부터 조사해요. {name} 씨 쪽은 시간이 지나도 안 바뀌어요.'
+]);
+_more(CHAT2.partnerdef, [
+  '{name} 씨 시간대는 제가 계속 옆에서 지켜봤어요. 억울한 지목이에요.',
+  '저는 {name} 씨보다 지금 조용히 있는 {other} 씨가 더 결이 이상해요.',
+  '{name} 씨를 지목할 거면 그 전에 단서의 기준부터 맞춰야죠.'
+]);
+_more(CHAT2.settle, [
+  '정리하죠. 투표 전에 모두가 동의하는 단서가 뭔지부터 짚어요.',
+  '지금 넘기면 오늘 밤 누가 표적이 될지 알아요? 결정해야 해요.',
+  '한 표 한 표가 오늘 밤 누가 죽게 되는지를 정해요. 가볍게 던지지 마요.'
+]);
+_more(CHAT.forensic.normal, [
+  '촛농이 굳은 방향을 보면 불꽃이 얼마나 오래 탔는지 알 수 있어요. 그 시간에 알리바이가 없는 사람이 범인이죠.',
+  '빗장이 벽 쪽으로 쏠려 있다면 안쪽에서 잠근 게 아니에요. 밖에서 자석을 댄 거죠.',
+  '벽지에 자석 자국이 남을 정도면 손으로 아주 천천히 문질렀다는 뜻이에요.',
+  '알리바이의 시각과 단서의 시각을 나란히 놓고 보세요. 7분만 어긋나도 다 무너져요.'
+]);
+_more(CHAT.forensic.high, [
+  '촛농 방울이 마룻바닥 쪽으로 이어져 있으면 촛대를 옮긴 거예요. 준비된 범행입니다.',
+  '자석은 소리가 나지 않아요. 그래서 밖에 있던 사람은 아무도 안쪽 빗장을 못 봤죠.',
+  '단서의 시각을 맞춰 놓으면 한 사람의 알리바이만 시간이 비어요. 그 공백이 범인의 동선입니다.'
+]);
 
 const TIER_NAME = {
   1: '1단계 · 초보', 2: '2단계 · 일반', 3: '3단계 · 보통', 4: '4단계 · 고수', 5: '5단계 · 마스터',
@@ -1812,7 +2068,12 @@ let lastLayout = null, lastOv = null;
 const UI = { passOk: null, peek: false, codex: false, caseOpen: false, pick: null, barKey: '', typing: null, flash: null, pinSel: null };
 let timers = [];
 function after(ms, fn) { const t = setTimeout(() => { timers = timers.filter(x => x !== t); try { fn(); } catch (e) { console.error(e); } }, ms); timers.push(t); return t; }
-function clearTimers() { timers.forEach(clearTimeout); timers = []; if (typeof resetSpeakQueue === 'function') resetSpeakQueue(); }
+function clearTimers() {
+  timers.forEach(clearTimeout); timers = [];
+  if (typeof resetSpeakQueue === 'function') resetSpeakQueue();
+  if (typeof TA !== 'undefined' && TA.timer) { clearTimeout(TA.timer); TA.timer = 0; }
+  const edge = document.getElementById('taEdge'); if (edge) edge.classList.remove('on', 'crit');
+}
 
 const byId = id => G.players.find(p => p.id === id);
 const alibiOf = p => (p && p.cast ? fillLine(p.cast.alibi, {}) : '');
@@ -1839,7 +2100,7 @@ function startGame(cfg) {
   const mafiaN = (total >= 5 && +cfg.mafiaN === 2) ? 2 : 1;
   G = {
     v: 4,
-    cfg: { case: caseCfg, total, humans, tier: cfg.tier, mafiaN, names: (cfg.names || []).slice(0, humans) },
+    cfg: { case: caseCfg, total, humans, tier: cfg.tier, mafiaN, timeattack: !!cfg.timeattack, names: (cfg.names || []).slice(0, humans) },
     phase: 'deal', stage: 'deal', round: 1,
     players: [], humans: [], lineup: [],
     clues: [], chat: [], votes: {}, verdicts: {}, pins: {},
@@ -2099,12 +2360,39 @@ function specialLine(bot, kind, ctx) {
     if (!t) return null;
     const claim = (tier >= 5 && chance(0.5)) ? 'doctor' : 'police';
     const line = claim === 'police'
-      ? freshFrom([`저 사실 경찰이에요. ${t.name} 씨 조사했는데 시민이었어요.`, `숨기려 했는데… 저 경찰이에요. ${t.name} 씨는 시민이에요.`])
-      : freshFrom([`저 의사예요. 어젯밤 ${t.name} 씨를 치료했어요.`, `제가 의사예요. ${t.name} 씨 살리려고 밤새 그쪽에 있었어요.`]);
+      ? freshFrom([
+        `저 사실 경찰이에요. ${t.name} 씨 조사했는데 시민이었어요.`,
+        `숨기려 했는데… 저 경찰이에요. ${t.name} 씨는 시민이에요.`,
+        `잠깐, 제가 숨긴 게 있어요. 저 경찰이에요. 어젯밤 ${t.name} 씨를 조사했더니 시민이었어요.`,
+        `제 말 믿으세요. 경찰인데 ${t.name} 씨는 시민이에요. 그러니 다른 쪽을 봐야 합니다.`,
+        `공개할게요. 저 경찰이고요, ${t.name} 씨는 시민입니다. 제 조사는 확실해요.`,
+        `사실 저 경찰이에요. 어젯밤 확인했습니다 — ${t.name} 씨, 시민.`
+      ])
+      : freshFrom([
+        `저 의사예요. 어젯밤 ${t.name} 씨를 치료했어요.`,
+        `제가 의사예요. ${t.name} 씨 살리려고 밤새 그쪽에 있었어요.`,
+        `제가 의사예요. 어젯밤 ${t.name} 씨를 치료했어요. 살려낸 사람을 의심하면 안 되죠.`,
+        `숨기려 했는데 말할게요. 의사는 저예요. 그날 밤 ${t.name} 씨를 제가 살렸습니다.`,
+        `저 의사예요. ${t.name} 씨가 노려졌던 게 저는 보여요. 제가 막았어요.`,
+        `믿어 주세요. 제가 의사고, ${t.name} 씨는 아무 일 없이 아침을 맞았어요.`
+      ]);
     if (!line) return null;
     bot.bluffUsed = true;
     G.claims = G.claims || {}; G.claims[bot.id] = claim;
     return claimLine(line);
+  }
+  if (kind === 'counterbluff' && bot.role === 'mafia') {
+    if (tier <= 2) return null;
+    const claimants = Object.keys(G.claims || {}).map(byId).filter(x => x && x.alive && x.id !== bot.id && G.claims[x.id] === 'police');
+    const c = claimants.length ? pick(claimants) : null;
+    if (!c) return null;
+    return claimLine(freshFrom([
+      `${c.name} 씨가 경찰이라고요? 어젯밤 조사 결과가 왜 이제야 나와요. 너무 늦잖아요.`,
+      `${c.name} 씨, 경찰이면 어젯밤 조사한 사람이 누구예요? 말해 봐요.`,
+      `저는 ${c.name} 씨 경찰 주장이 걸려요. 마피아가 경찰을 사칭하는 건 흔한 수법이죠.`,
+      `${c.name} 씨, 경찰이라면서 왜 그 사람을 지금까지 안 지목했어요?`,
+      `잠깐만요. ${c.name} 씨 주장만 믿고 넘어가면 오늘 밤 또 한 명 죽어요.`
+    ]));
   }
   if (kind === 'partnerdef') {
     const p = partnerOf(bot);
@@ -2192,7 +2480,7 @@ function aiLine(bot, kind) {
     const t = fillLine(tpl, ctx);
     if (t && t.length > 4 && !isSaid(t)) return claimLine(t);
   }
-  const alts = ['joke', 'react', 'doubt', 'alibiq', 'nervous'];
+  const alts = ['joke', 'react', 'doubt', 'alibiq', 'nervous', 'rebut'];
   for (const k of shuffle(alts)) {
     const bank2 = bankFor(k, bot.tier);
     for (let i = 0; i < 10; i++) {
@@ -2220,6 +2508,8 @@ function chooseKind(bot) {
   if (bot.role === 'mafia') {
     if (pPressure) add('partnerdef', 5);
     if (G.round >= 2) add('bluff', tier >= 5 ? 3 : tier >= 4 ? 2 : 0);
+    const policeClaims = Object.keys(G.claims || {}).filter(k => k !== bot.id && G.claims[k] === 'police' && byId(k) && byId(k).alive);
+    if (policeClaims.length) add('counterbluff', tier >= 4 ? 4 : 2);
     add('deflect', tier >= 3 ? 5 : 2);
     if (clues.length) add('evref', 3);
     add('pressure', 2); add('react', 2); add('joke', 2);
@@ -2232,11 +2522,11 @@ function chooseKind(bot) {
     add('evref', 3); add('pressure', 2); add('react', 2); add('joke', 1);
   } else if (bot.role === 'doctor') {
     add('summary', 3); if (clues.length) add('evref', 3); add('alibiq', 3);
-    add('pressure', 2); add('joke', 1); add('react', 2);
+    add('pressure', 2); add('joke', 1); add('react', 2); add('rebut', 2);
   } else {
     if (clues.length) { add('evref', 4); add('forensic', tier >= 4 ? 4 : 2); }
     add('summary', 2); add('alibiq', 3); add('pressure', 2); add('react', 3);
-    add('joke', 2); add('doubt', 2);
+    add('joke', 2); add('doubt', 2); add('rebut', 2);
     if ((G.voteHistory || []).length && tier >= 4) add('crossVote', 3);
   }
   if (tier <= 2) { add('joke', 4); add('doubt', 3); add('react', 3); }
@@ -2622,8 +2912,17 @@ function searchZone(zid) {
 
 function questionFor(t) {
   const c = clueAgainst(t.id);
-  if (c) return `「${t.name} 씨, EVIDENCE #${pad2(clueNoById(c.id))}에 나온 그 자리 — 설명해 줄래요?」`;
-  return `「${t.name} 씨, 사건 시각에 정확히 뭘 하고 있었어요? “있었다” 말고요.」`;
+  if (c) return pick([
+    `「${t.name} 씨, EVIDENCE #${pad2(clueNoById(c.id))}에 나온 그 자리 — 설명해 줄래요?」`,
+    `「${t.name} 씨, #${pad2(clueNoById(c.id))}랑 지금 말이 안 맞는데요. 어느 쪽이 진짜예요?」`,
+    `「${t.name} 씨, “${shortText(c.text, 24)}” … 이 단서를 어떻게 설명할 건가요?」`,
+    `「${t.name} 씨, 사건 시각에 정확히 어디 있었는지 다시 한번만 말해 줄래요.」`
+  ]);
+  return pick([
+    `「${t.name} 씨, 사건 시각에 정확히 뭘 하고 있었어요? “있었다” 말고요.」`,
+    `「${t.name} 씨, 그 시간에 본 사람이 있나요? 알리바이를 확인할 수 있게요.」`,
+    `「${t.name} 씨, 아까 말한 거랑 다르지 않아요? 시간부터 다시 맞춰 봐요.」`
+  ]);
 }
 function interrogationAnswer(bot) {
   const c = clueAgainst(bot.id);
@@ -2636,23 +2935,35 @@ function interrogationAnswer(bot) {
     if (c) lines.push(
       `그 단서요? “${shortText(c.text, 26)}” … 그 자리에 있었던 건 맞아요. 근데 그건 사건 전이에요. 왜 하필 그 시간만 집어서…`,
       `잠깐만요. 그 자국은 누구나 남길 수 있어요. 저를 그 자리에 묶어두려는 사람이 있다는 뜻이죠.`,
-      `제 알리바이는 ${al}. 단서가 나왔다고 바로 제가 되는 건 아니잖아요. ${other} 씨 쪽은 확인해 보셨어요?`
+      `제 알리바이는 ${al}. 단서가 나왔다고 바로 제가 되는 건 아니잖아요. ${other} 씨 쪽은 확인해 보셨어요?`,
+      `그 단서가 나온 시각이랑 제가 거기 있었던 시각은 달라요. 겹쳐 놓으니까 이상해 보이는 거죠.`,
+      `EVIDENCE #${pad2(clueNoById(c.id))}… 그거 누가 확인한 거예요? 감식 결과가 조작됐을 수도 있죠.`,
+      `제 말을 계속 바꾸는 건 그쪽이에요. 저는 처음부터 ${al}라고 했어요. ${other} 씨는 왜 안 보죠?`
     );
     else lines.push(
       `저요? 저는 ${al}. 한 발짝도 안 움직였어요. 그 질문을 왜 저한테만 하죠?`,
       `그 시간에 제가 뭘 했는지 물으시는 거면, ${al}. 확인해 줄 사람도 있어요.`,
-      `지금 저를 몰아세우면 오늘 하루를 그냥 버리는 거예요. ${other} 씨는 왜 안 물어봐요?`
+      `지금 저를 몰아세우면 오늘 하루를 그냥 버리는 거예요. ${other} 씨는 왜 안 물어봐요?`,
+      `또 저예요? 아까도 물었잖아요. ${al}. 이번엔 뭐가 궁금한데요?`,
+      `질문이 계속 저한테만 쏠리는데, 누가 시킨 거 아니에요?`,
+      `그 시간에 제가 어디 있었는지보다, 그 시간에 누가 없었는지가 더 중요하죠.`
     );
   } else {
     if (c) lines.push(
       `그 단서 때문에 저를 보는 거죠? 억울해요. 저는 ${al}. 그 단서가 왜 저한테 붙었는지가 더 이상해요.`,
       `아니에요, 그거 제가 아니에요. ${al} — 그 자리에 없었다고요. 그 단서를 누가 만들었는지 보세요.`,
-      `떨리는 건 무서워서예요. 이 단서 하나로 저를 몰면 진짜 범인이 웃어요.`
+      `떨리는 건 무서워서예요. 이 단서 하나로 저를 몰면 진짜 범인이 웃어요.`,
+      `그 단서는 저한테 맞춰서 만들어진 것 같아요. 위치가 너무 정확하잖아요.`,
+      `제 동선을 다시 말할게요. ${al}. 그 단서가 언제 생긴 건지부터 따져 봐요.`,
+      `저는 범인이 아니에요. 무서워서 떨고 있는 걸 범인이라 그러지 마세요.`
     );
     else lines.push(
       `저는 ${al}. 그때 근처에 ${other} 씨도 있었어요. 물어보세요.`,
       `그 시간이면… ${al}. 그 자리에서 나간 적 없어요. 저를 본 사람도 있을 거예요.`,
-      `갑자기 왜 저죠? …아, 아까 제 말이 걸린 거군요. 그건 오해예요. 다시 말할게요.`
+      `갑자기 왜 저죠? …아, 아까 제 말이 걸린 거군요. 그건 오해예요. 다시 말할게요.`,
+      `제가 본 건 그게 다예요. ${al}. 나머지는 다른 사람한테 물어보세요.`,
+      `음… 그 시간이면 ${al}. 거기서 무슨 일이 있었는지 저도 알고 싶어요.`,
+      `왜 저부터 물어보죠? 아까 ${other} 씨가 말을 하다 만 것 같은데.`
     );
   }
   const base = freshFrom(lines) || lines[0];
@@ -2750,6 +3061,8 @@ function beginDay() {
   G.phase = 'day'; G.stage = 'talk';
   G.votes = {}; G.verdicts = {}; G.nom = null; G.defense = null; G.verdict = null; G.exec = null; G.dawn = null;
   G.debateLines = 0; G.debateOpen = false; G.turn = null;
+  G.ta = null; G.taDone = false;
+  const edge = document.getElementById('taEdge'); if (edge) edge.classList.remove('on', 'crit');
   G.stats.days++;
   if (G.round === 2) sysChat('사건 현장 감식이 시작됐다. 단서 2건이 공개됐다.');
   if (alivePlayers().length <= 3) playSfx('heartbeat');
@@ -2759,8 +3072,67 @@ function beginDay() {
   scheduleChat();
 }
 
+/* ---------------- 30초 긴장 지목 (선택형 타임어택) ---------------- */
+const TA = { timer: 0 };
+function startTimeAttack() {
+  if (!G || G.phase !== 'day' || G.stage === 'ta' || G.debateOpen) return;
+  if (TA.timer) { clearTimeout(TA.timer); TA.timer = 0; }
+  G.stage = 'ta';
+  G.ta = { dur: 30, endAt: Date.now() + 30000, lastSec: 31 };
+  playSfx('siren'); haptic([60, 40, 80]);
+  toast('⏱️ 30초 긴장 지목 — 초읽기 시작');
+  save(); render();
+  taTick();
+}
+function taTick() {
+  if (!G || G.phase !== 'day' || G.stage !== 'ta' || !G.ta) {
+    if (TA.timer) { clearTimeout(TA.timer); TA.timer = 0; }
+    const edge0 = document.getElementById('taEdge'); if (edge0) edge0.classList.remove('on', 'crit');
+    return;
+  }
+  const ms = Math.max(0, G.ta.endAt - Date.now());
+  const sec = Math.ceil(ms / 1000);
+  const pct = Math.max(0, Math.min(100, (ms / (G.ta.dur * 1000)) * 100));
+  const num = document.getElementById('taCount');
+  const fill = document.getElementById('taFill');
+  const panel = document.querySelector('.ta-panel');
+  if (num) num.textContent = String(sec).padStart(2, '0');
+  if (fill) fill.style.width = pct.toFixed(1) + '%';
+  if (panel) { panel.classList.toggle('hot', sec <= 10); panel.classList.toggle('crit', sec <= 5); }
+  const edge = document.getElementById('taEdge');
+  if (edge) { edge.classList.toggle('on', sec <= 10); edge.classList.toggle('crit', sec <= 5); }
+  if (sec !== G.ta.lastSec) {
+    G.ta.lastSec = sec;
+    if (sec <= 10 && sec > 0) {
+      playSfx(sec <= 5 ? 'warnfast' : 'warn');
+      if (sec <= 5) haptic([30, 24, 30]);
+      else if (sec === 10) haptic(50);
+    }
+  }
+  if (ms <= 0) { finishTimeAttack(false); return; }
+  if (TA.timer) clearTimeout(TA.timer);
+  TA.timer = setTimeout(taTick, 90);
+}
+function finishTimeAttack(skipped) {
+  if (!G || G.stage !== 'ta') return;
+  if (TA.timer) { clearTimeout(TA.timer); TA.timer = 0; }
+  G.ta = null;
+  G.stage = 'debate';
+  const edge = document.getElementById('taEdge'); if (edge) edge.classList.remove('on', 'crit');
+  if (!skipped) { playSfx('alarm'); haptic([90, 50, 140]); toast('⏱️ 시간 종료 — 지목 투표가 열립니다'); }
+  else playSfx('gong');
+  save();
+  _openDebateNow();
+}
 function openDebate() {
   if (!G || G.phase !== 'day' || G.debateOpen) return;
+  if (G.cfg && G.cfg.timeattack && !G.taDone) { startTimeAttack(); return; }
+  _openDebateNow();
+}
+function _openDebateNow() {
+  if (!G || G.phase !== 'day' || G.debateOpen) return;
+  G.taDone = true;
+  G.ta = null;
   G.debateOpen = true;
   beginTurn('nominate', aliveHumans().map(p => p.id));
   playSfx('gong'); haptic([26]);
@@ -3363,6 +3735,9 @@ function playSfx(kind) {
       case 'siren':
         note(420, 0, 0.55, 'sine', 0.05, 620); note(620, 0.55, 0.55, 'sine', 0.045, 420);
         break;
+      case 'warn': note(880, 0, 0.09, 'square', 0.14); note(1320, 0.05, 0.08, 'triangle', 0.1); break;
+      case 'warnfast': note(1180, 0, 0.07, 'square', 0.16); note(1180, 0.11, 0.07, 'square', 0.14); break;
+      case 'alarm': note(988, 0, 0.16, 'sawtooth', 0.18, 740); note(740, 0.16, 0.3, 'sawtooth', 0.2); break;
       case 'band':
         [392, 523, 659, 784].forEach((f, i) => note(f, i * 0.08, 0.5, 'triangle', 0.05));
         break;
@@ -3655,7 +4030,7 @@ ${frame ? `<rect x="1.2" y="1.2" width="97.6" height="127.6" rx="9" fill="none" 
    multi-layer parallax · volumetric shafts · physics weather · phase lighting
    ========================================================= */
 const NoirScene = (() => {
-  let cvs = null, ctx = null, raf = 0, W = 0, H = 0, dpr = 1, start = 0, scene = 'train', phase = 'night', weather = '';
+  let cvs = null, ctx = null, raf = 0, W = 0, H = 0, dpr = 1, start = 0, scene = 'train', phase = 'night', weather = '', artOverlay = false;
   let flakes = [], motes = [], fog = [], shards = [], running = false, reduce = false, last = 0, tone = null;
 
   const TONES = {
@@ -3949,7 +4324,7 @@ const NoirScene = (() => {
     ctx.translate(-W / 2, -H / 2);
     const g = ctx.createLinearGradient(0, 0, W * 0.6, H);
     g.addColorStop(0, '#0a0f1a'); g.addColorStop(0.55, '#06090f'); g.addColorStop(1, '#02040a');
-    ctx.fillStyle = g; ctx.fillRect(-W * 0.1, -H * 0.1, W * 1.2, H * 1.2);
+    if (!artOverlay) { ctx.fillStyle = g; ctx.fillRect(-W * 0.1, -H * 0.1, W * 1.2, H * 1.2); }
     if (scene === 'train' || scene === 'tunnel') drawTunnel(t);
     else if (scene === 'station' || scene === 'bunker') drawHall(t);
     else drawCorridor(t);
@@ -3974,6 +4349,7 @@ const NoirScene = (() => {
       scene = el.dataset.scene || scene;
       weather = el.dataset.weather || '';
       phase = el.dataset.phase || phase;
+      artOverlay = el.dataset.art === '1';
       tone = TONES[phase] || TONES.night;
       return;
     }
@@ -3983,6 +4359,7 @@ const NoirScene = (() => {
     scene = el.dataset.scene || 'train';
     weather = el.dataset.weather || '';
     phase = el.dataset.phase || 'night';
+    artOverlay = el.dataset.art === '1';
     tone = TONES[phase] || TONES.night;
     reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     resize(); build(); start = 0; last = 0;
@@ -4007,8 +4384,10 @@ function dustHTML() {
 function heroHTML(mode, compact, custom) {
   const sc = SC();
   if (!sc) return '';
-  return `<div class="hero ${mode || 'night'}${compact ? ' compact' : ''}">
-    <canvas id="noirSceneCanvas" data-scene="${esc(sc.scene || 'train')}" data-weather="${esc(sc.weatherId || '')}" data-phase="${esc(mode || 'night')}"></canvas>
+  const art = sc.art ? `<img class="hero-art" src="${esc(sc.art)}" alt="" decoding="async" draggable="false" />` : '';
+  return `<div class="hero ${mode || 'night'}${compact ? ' compact' : ''}${sc.art ? ' has-art' : ''}">
+    ${art}
+    <canvas id="noirSceneCanvas" data-scene="${esc(sc.scene || 'train')}" data-weather="${esc(sc.weatherId || '')}" data-phase="${esc(mode || 'night')}" data-art="${sc.art ? 1 : 0}"></canvas>
     <div class="hero-beam"></div>
     <div class="hero-dust">${dustHTML()}</div>
     <div class="hero-grid"></div>
@@ -4062,6 +4441,7 @@ function layoutKey() {
   c.debateLines = Math.min(c.debateLines || 0, 3);
   c.openingLines = Math.min(c.openingLines || 0, 3);
   delete c.said; delete c.voteHistory;
+  if (c.ta) { c.ta = Object.assign({}, c.ta); delete c.ta.lastSec; }
   return JSON.stringify(c) + '|' + (UI.pick || '') + '|' + (UI.mafiaFake ? 1 : 0) + '|' + (UI.passOk || '')
     + '|p' + (UI.peek ? 1 : 0) + '|c' + (UI.caseOpen ? 1 : 0) + '|k' + (UI.peekPid || '') + '|d' + (UI.defStance || '')
     + '|e' + (UI.pinSel || '');
@@ -4136,7 +4516,7 @@ function todayKey() {
 function renderSetup() {
   clearTimers();
   lastLayout = null; lastOv = null; hdrKey = '';
-  const st = UI.setup || (UI.setup = { total: 5, humans: 1, tier: 'normal', names: ['', '', '', '', ''] });
+  const st = UI.setup || (UI.setup = { total: 5, humans: 1, tier: 'normal', names: ['', '', '', '', ''], timeattack: false });
   if (st.humans > st.total) st.humans = st.total;
   if (!UI.previewCfg) { UI.previewCfg = rollCase(); UI.preview = composeCase(UI.previewCfg); }
   const pv = UI.preview;
@@ -4183,9 +4563,13 @@ function renderSetup() {
       <div class="seg">${[1, 2].map(n => `<button data-act="mafian" data-v="${n}" class="${(st.mafiaN || 1) === n ? 'on' : ''}" ${(n === 2 && st.total < 5) ? 'disabled' : ''}>${n}명</button>`).join('')}</div>
       <div class="hint">${st.total < 5 ? '<b>2명</b>은 5인전에서만 열립니다 — 4인 이하에서 둘이면 시작부터 마피아가 유리해집니다.' : (st.mafiaN === 2 ? '<b>공범 2명</b> — 서로를 알고, 서로에게 투표하지 않습니다. 마피아가 시민보다 많아지면 승리.' : '<b>단독 범인</b> — 고전적인 1인 마피아 구성.')}</div>
     </div>
-    <div class="field" style="margin-bottom:0"><label>AI 지능 — 5단계</label>
+    <div class="field"><label>AI 지능 — 5단계</label>
       <div class="seg amb">${[1, 2, 3, 4, 5].map(n => `<button data-act="tier" data-v="${n}" class="${+st.tier === n ? 'on' : ''}" ${st.humans === st.total ? 'disabled' : ''}>${n}</button>`).join('')}</div>
       <div class="hint">${st.humans === st.total ? 'AI 없이 사람끼리만 진행합니다.' : `<b>${TIER_NAME[+st.tier] || TIER_NAME[3]}</b> — ${TIER_DESC[+st.tier] || TIER_DESC[3]}`}</div>
+    </div>
+    <div class="field" style="margin-bottom:0"><label>⏱ 30초 긴장 지목 — 선택 모드</label>
+      <div class="seg">${[0, 1].map(v => `<button data-act="timeattack" data-v="${v}" class="${!!st.timeattack === !!v ? 'on' : ''}">${v ? '⏱ 30초 긴장 지목' : '여유롭게'}</button>`).join('')}</div>
+      <div class="hint">${st.timeattack ? '<b>30초 초읽기 ON</b> — 지목 투표 직전 30초 카운트다운 바가 돌고, 경고음·펄스·진동과 함께 끝나면 투표가 자동으로 열립니다.' : '<b>기본</b> — 시간 압박 없이 토론을 마치고 직접 <b>지목 투표 열기</b>를 누릅니다.'}</div>
     </div>
   </div>
 
@@ -4380,6 +4764,7 @@ function tensionInfo() {
   const digs = (G.inv && G.inv.round === G.round) ? G.inv.used : 0;
   let v = 12 + msgs * 3.4 + votes * 9 + clues * 2.4 + asks * 4.5 + digs * 4;
   if (G.defense) v += 18;
+  if (G.stage === 'ta') v += 22;
   v = Math.max(8, Math.min(100, Math.round(v)));
   const lv = v < 25 ? '정적' : v < 48 ? '긴장' : v < 72 ? '고조' : '폭발 직전';
   return { v, lv };
@@ -4540,7 +4925,7 @@ function dayScreen() {
   }
 
   return `${heroHTML('day', true)}
-  ${phaseBand('day', `비상등 · DAY ${G.round}`, `생존 ${alive.length}/${G.players.length} · ${G.debateOpen ? '지목 투표 ' + voted + '/' + alive.length : '상황극 · 추궁'}`)}
+  ${phaseBand('day', `비상등 · DAY ${G.round}`, `생존 ${alive.length}/${G.players.length} · ${G.debateOpen ? '지목 투표 ' + voted + '/' + alive.length : G.stage === 'ta' ? '⏱ 30초 긴장 지목 초읽기' : '상황극 · 추궁'}`)}
   ${tensionHTML()}
   ${silenced.length ? `<div class="silentline">🔇 ${silenced.map(p => esc(p.name)).join(', ')} — 충격으로 오늘은 말을 잇지 못합니다. 몸짓만 봐야 합니다.</div>` : ''}
   ${caseStrip()}
@@ -4561,14 +4946,21 @@ function dayScreen() {
       </div>
     </div>
     <div>
-      <div class="panel">
+      ${(G.stage === 'ta' && G.ta) ? `<div class="panel ta-panel">
+        <div class="h-sec"><span class="n">⏱</span> 30초 긴장 지목 <span class="hx">TIME ATTACK</span></div>
+        <div class="ta-count" id="taCount">${String(Math.max(1, Math.ceil((G.ta.endAt - Date.now()) / 1000))).padStart(2, '0')}</div>
+        <div class="ta-bar"><i id="taFill" style="width:${Math.max(0, Math.min(100, ((G.ta.endAt - Date.now()) / (G.ta.dur * 1000)) * 100)).toFixed(1)}%"></i></div>
+        <p class="ta-hint">초읽기가 끝나면 <b>지목 투표가 자동으로 열립니다.</b> 경고음이 빨라지면 바로 대상을 정하세요.</p>
+        <button class="btn pri" data-act="tadone">⚖️ 지금 바로 지목하기</button>
+      </div>` : `<div class="panel">
         <div class="h-sec"><span class="n">05</span> 지목 투표 <span class="hx">${G.debateOpen ? voted + '/' + alive.length : '토론 단계'}</span></div>
         ${!G.debateOpen ? `<div class="debatebox">
           <div class="dbar"><i style="--w:${Math.min(100, ((G.debateLines || 0) / need) * 100)}%"></i></div>
           <p class="tiny">토론 ${Math.min(G.debateLines || 0, need)}/${need} — 단서를 읽고 서로를 추궁하세요. 어느 정도 이야기가 오가면 지목이 열립니다.</p>
+          ${(G.cfg && G.cfg.timeattack) ? `<p class="tiny" style="color:#fde68a;margin-top:4px">⏱ 30초 긴장 지목 ON — 버튼을 누르면 30초 초읽기가 시작되고, 끝나면 투표가 자동으로 열립니다.</p>` : ''}
           <div class="row2 small-gap">
             <button class="btn ghost sm" data-act="moretalk">💬 토론 이어가기</button>
-            <button class="btn pri" data-act="opendebate" ${(G.debateLines || 0) >= need ? '' : 'disabled'}>⚖️ 지목 투표 열기</button>
+            <button class="btn pri" data-act="opendebate" ${(G.debateLines || 0) >= need ? '' : 'disabled'}>${(G.cfg && G.cfg.timeattack) ? '⏱ 30초 초읽기 시작' : '⚖️ 지목 투표 열기'}</button>
           </div></div>`
         : canVote ? `<div class="tiny" style="margin-bottom:8px">가장 수상한 승객을 지목하세요. 최다 지목을 받은 사람이 최후 변론대에 섭니다.</div>
           ${targetGrid(alive.filter(p => p.id !== vp.id).map(p => p.id), 'pick')}
@@ -4578,7 +4970,7 @@ function dayScreen() {
           </div>`
       : `<div class="waitline"><span class="spinner"></span>${vp ? esc(vp.name) + ' 님이 고민 중…' : '지목이 끝났습니다 — 집계 중…'}</div>
          <div class="votebar">${alive.map(p => `<div class="vb${G.votes[p.id] ? ' on' : ''}">${esc(p.name)}</div>`).join('')}</div>`}
-      </div>
+      </div>`}
       <div class="panel">
         <div class="h-sec"><span class="n">06</span> 내 정보</div>
         ${playerRow(mine, { right: `<div class="pill ${isMafia ? 'red' : 'cy'}">${R(mine.role).icon} ${esc(R(mine.role).name)}</div>` })}
@@ -4834,6 +5226,7 @@ function endScreen() {
     <div class="kv"><span>진행</span><b>${G.round}일차</b></div>
     <div class="kv"><span>공개된 단서</span><b>${G.clues.filter(c => c.round).length}건</b></div>
     <div class="kv"><span>AI 지능</span><b>${(TIER_NAME[G.cfg.tier] || '3단계 · 보통').split(' · ')[0]}</b></div>
+    <div class="kv"><span>긴장 지목 모드</span><b>${G.cfg.timeattack ? '⏱ 30초 타임어택' : '기본'}</b></div>
     <div class="kv"><span>마피아</span><b>${mafs.length}명</b></div>
   </div>
   <div class="stack" style="margin-bottom:14px">
@@ -4970,7 +5363,7 @@ document.addEventListener('click', e => {
   if (!t) return;
   const act = t.dataset.act;
   if (act === 'closeov') { closeOverlay(); return; }
-  const setupActs = ['start', 'codex', 'reroll', 'total', 'humans', 'tier', 'mafian', 'resume', 'discard', 'tts', 'ttslang', 'ttsvoice'];
+  const setupActs = ['start', 'codex', 'reroll', 'total', 'humans', 'tier', 'mafian', 'resume', 'discard', 'tts', 'ttslang', 'ttsvoice', 'timeattack'];
   if (!G && setupActs.indexOf(act) < 0) return;
   if (act !== 'skipfx') { playSfx('tap'); haptic(18); }
   switch (act) {
@@ -4978,11 +5371,12 @@ document.addEventListener('click', e => {
     case 'humans': UI.setup.humans = +t.dataset.v; renderSetup(); break;
     case 'tier': UI.setup.tier = +t.dataset.v; renderSetup(); break;
     case 'mafian': UI.setup.mafiaN = +t.dataset.v; renderSetup(); break;
+    case 'timeattack': UI.setup.timeattack = +t.dataset.v === 1; renderSetup(); break;
     case 'reroll': { UI.previewCfg = rollCase(); UI.preview = composeCase(UI.previewCfg); renderSetup(); toast('🎲 새로운 사건이 생성됐습니다 · ' + UI.preview.code); break; }
     case 'start': {
       const cfg = UI.setup || { total: 5, humans: 1, tier: 3, mafiaN: 2, names: [] };
       if (!UI.previewCfg) { UI.previewCfg = rollCase(); UI.preview = composeCase(UI.previewCfg); }
-      startGame({ total: cfg.total, humans: cfg.humans, tier: cfg.tier, mafiaN: cfg.mafiaN, names: cfg.names, caseCfg: UI.previewCfg });
+      startGame({ total: cfg.total, humans: cfg.humans, tier: cfg.tier, mafiaN: cfg.mafiaN, names: cfg.names, caseCfg: UI.previewCfg, timeattack: !!cfg.timeattack });
       UI.previewCfg = rollCase(); UI.preview = composeCase(UI.previewCfg);
       break;
     }
@@ -5036,6 +5430,7 @@ document.addEventListener('click', e => {
     case 'continue': continueFlow(); break;
     case 'firstnight': { if (G.phase === 'opening' && openingReady()) beginNight(); break; }
     case 'opendebate': openDebate(); break;
+    case 'tadone': if (G && G.stage === 'ta') finishTimeAttack(true); break;
     case 'moretalk': {
       if (G.phase === 'day' || G.phase === 'opening' || G.phase === 'defense') {
         const bots = shuffle(aliveBots());
@@ -5049,7 +5444,7 @@ document.addEventListener('click', e => {
     }
     case 'gesture': sendGesture(t.dataset.v); break;
     case 'skipfx': dismissFx(); break;
-    case 'again': { const cfg = G.cfg; const names = cfg.names.slice(); const total = cfg.total, humans = cfg.humans, tier = cfg.tier, mafiaN = cfg.mafiaN; G = null; wipeSave(); startGame({ total, humans, tier, mafiaN, names, caseCfg: rollCase() }); break; }
+    case 'again': { const cfg = G.cfg; const names = cfg.names.slice(); const total = cfg.total, humans = cfg.humans, tier = cfg.tier, mafiaN = cfg.mafiaN, timeattack = !!cfg.timeattack; G = null; wipeSave(); startGame({ total, humans, tier, mafiaN, names, caseCfg: rollCase(), timeattack }); break; }
     case 'settings': G = null; wipeSave(); lastLayout = null; lastOv = null; UI.barKey = ''; UI.previewCfg = rollCase(); UI.preview = composeCase(UI.previewCfg); renderSetup(); break;
   }
 });
@@ -5083,13 +5478,16 @@ function resumeTimers() {
     after(2200, () => { if (G && G.phase === 'defense') beginVerdict(); });
   }
   if (G.phase === 'night' && G.turn && !G.turn.ids.length) after(600, resolveNight);
+  if (G.phase === 'day' && G.stage === 'ta' && G.ta) {
+    if (Date.now() >= G.ta.endAt) finishTimeAttack(false); else taTick();
+  }
 }
 
 /* =========================================================
    BOOT
    ========================================================= */
 (function boot() {
-  UI.setup = { total: 5, humans: 1, tier: 3, mafiaN: 1, names: ['', '', '', '', ''] };
+  UI.setup = { total: 5, humans: 1, tier: 3, mafiaN: 1, names: ['', '', '', '', ''], timeattack: false };
   UI.previewCfg = rollCase();
   UI.preview = composeCase(UI.previewCfg);
   document.addEventListener('visibilitychange', () => {
