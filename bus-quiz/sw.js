@@ -1,8 +1,9 @@
-const CACHE = "bus-quiz-v11";
+const CACHE = "bus-quiz-v13";
 const PRECACHE = [
   "./",
   "./index.html",
   "./packs.js",
+  "./sch-data.js",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",

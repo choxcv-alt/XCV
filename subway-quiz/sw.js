@@ -1,7 +1,8 @@
-const CACHE = "subway-quiz-v7";
+const CACHE = "subway-quiz-v9";
 const PRECACHE = [
   "./",
   "./index.html",
+  "./sch-data.js",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
