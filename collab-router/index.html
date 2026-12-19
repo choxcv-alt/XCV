@@ -25,6 +25,8 @@
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
+  html { scroll-padding-top: calc(48px + env(safe-area-inset-top)); }
+  #results, .panel, .route-card, .quick-panel, .alerts-panel { scroll-margin-top: calc(48px + env(safe-area-inset-top)); }
   html.xcv-has-hubnav body { padding-top: calc(36px + env(safe-area-inset-top)) !important; }
   body {
     background: var(--bg);
@@ -53,7 +55,7 @@
   #xcvHubNav { position: fixed; top: 0; left: 0; right: 0; z-index: 99990; box-sizing: border-box;
     height: calc(36px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 6px 0;
     display: flex; align-items: center; gap: 5px;
-    background: rgba(7, 11, 20, 0.95); border-bottom: 1px solid rgba(120, 200, 255, 0.26);
+    background: #070b14; border-bottom: 1px solid rgba(120, 200, 255, 0.26);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
     font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
     color: #eaf6ff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
@@ -93,11 +95,8 @@
   .led-cell.cyan { border-color: rgba(95, 230, 255, 0.3); box-shadow: inset 0 0 18px rgba(95, 230, 255, 0.08), 0 4px 14px rgba(0,0,0,.45); }
   .led-cell.cyan .led-cap { color: #3a7d93; }
   .led-cell.cyan .led-val { color: var(--cyan); text-shadow: 0 0 10px rgba(95, 230, 255, 0.7); }
-  .ticker { margin-top: 8px; overflow: hidden; border-radius: 999px; border: 1px solid rgba(110, 200, 255, 0.22); background: rgba(5, 10, 20, 0.8); padding: 5px 0; }
-  .ticker-track { display: inline-block; white-space: nowrap; font-size: 11px; font-weight: 800; color: #a9d2f0; letter-spacing: .01em;
-    animation: tick 22s linear infinite; padding-left: 100%; }
-  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; padding-left: 10px; } }
+  .ticker { margin-top: 8px; overflow: hidden; border-radius: 14px; border: 1px solid rgba(110, 200, 255, 0.22); background: rgba(5, 10, 20, 0.8); padding: 7px 10px; }
+  .ticker-track { display: block; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; text-align: center; font-size: 10.5px; line-height: 1.55; font-weight: 800; color: #a9d2f0; letter-spacing: .005em; animation: none; padding: 0; }
 
   /* ═══════════ PANELS ═══════════ */
   .panel { position: relative; margin-top: 10px; padding: 12px; border-radius: 18px;
@@ -172,7 +171,11 @@
   .chip.date.active { border-color: var(--mint); background: linear-gradient(180deg, rgba(109, 255, 176, 0.24), rgba(0, 110, 65, 0.26)); box-shadow: 0 0 12px rgba(109, 255, 176, 0.35); }
   .chip.time.active { border-color: var(--violet); background: linear-gradient(180deg, rgba(181, 151, 255, 0.28), rgba(70, 45, 130, 0.28)); box-shadow: 0 0 12px rgba(181, 151, 255, 0.4); }
   .time-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .time-row input[type="time"] { height: 34px; padding: 0 8px; border-radius: 10px; border: 1px solid rgba(181, 151, 255, 0.45); background: rgba(4, 9, 18, 0.9); color: #e6dbff; font-family: ui-monospace, Menlo, monospace; font-weight: 900; font-size: 12.5px; }
+  .time-pick { position: relative; display: inline-flex; align-items: center; }
+  .time-row select.time-select { height: 34px; padding: 0 24px 0 10px; border-radius: 10px; border: 1px solid rgba(181, 151, 255, 0.5); background: rgba(4, 9, 18, 0.92); color: #e6dbff; font-family: ui-monospace, Menlo, monospace; font-weight: 900; font-size: 12.5px; letter-spacing: 0.02em; outline: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+  .time-row select.time-select:focus { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(181, 151, 255, 0.18); }
+  .time-pick .time-caret { position: absolute; right: 9px; pointer-events: none; font-size: 10px; color: #b9a6ff; }
+  .time-note { font-size: 9.5px; font-weight: 800; color: #8d85b8; letter-spacing: .02em; }
   .toggle-row { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 13px;
     background: rgba(4, 9, 18, 0.62); border: 1px solid rgba(255, 176, 32, 0.35); }
   .toggle-row .tlabel { font-size: 12px; font-weight: 900; color: #ffe2ad; display: flex; align-items: center; gap: 6px; }
@@ -329,6 +332,31 @@
   footer.foot { margin-top: 14px; text-align: center; font-size: 10px; color: var(--dim); font-weight: 700; line-height: 1.6; }
   .data-warn { margin-top: 10px; padding: 10px 12px; border-radius: 14px; font-size: 12px; font-weight: 800; color: #ffd7de; background: rgba(70, 12, 26, 0.55); border: 1px solid rgba(255, 90, 120, 0.5); display: none; }
   .data-warn.show { display: block; }
+
+  /* ═══════════ 🔎 한 줄 통합 자연어 검색 ═══════════ */
+  .quick-panel { border-color: rgba(95, 230, 255, 0.5); background: linear-gradient(180deg, rgba(10, 28, 52, 0.96), rgba(7, 15, 30, 0.96)); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(95, 230, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+  .quick-panel::before { background: linear-gradient(90deg, transparent, rgba(95, 230, 255, 0.95), rgba(255, 106, 213, 0.75), transparent); height: 2px; }
+  .quick-box { display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 10px; border-radius: 14px; border: 1.5px solid rgba(95, 230, 255, 0.65); background: rgba(3, 8, 16, 0.96); box-shadow: 0 0 0 3px rgba(95, 230, 255, 0.08), 0 0 18px rgba(95, 230, 255, 0.16); }
+  .quick-box:focus-within { border-color: #9df3ff; box-shadow: 0 0 0 3px rgba(95, 230, 255, 0.2), 0 0 22px rgba(95, 230, 255, 0.35); }
+  .quick-box .quick-ico { flex: 0 0 auto; font-size: 15px; filter: drop-shadow(0 0 6px rgba(95, 230, 255, 0.8)); }
+  #quickSearch { flex: 1 1 auto; min-width: 0; height: 38px; border: 0; outline: none; background: transparent; color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; -webkit-appearance: none; appearance: none; }
+  #quickSearch::placeholder { color: #6f8fb0; font-weight: 700; font-size: 10.5px; }
+  .quick-box .quick-btn { flex: 0 0 auto; height: 36px; border-radius: 10px; cursor: pointer; font-family: inherit; font-weight: 900; }
+  .quick-box #quickClear { width: 30px; padding: 0; border: 1px solid rgba(140, 190, 240, 0.25); background: rgba(255, 255, 255, 0.05); color: #9fb9d6; font-size: 12px; }
+  .quick-box #quickGo { padding: 0 12px; border: 1px solid #bff4ff; background: linear-gradient(180deg, #63f0ff, #1e9bd8 60%, #1358a8); color: #031222; font-size: 12px; box-shadow: 0 3px 12px rgba(30, 155, 216, 0.45); white-space: nowrap; }
+  .quick-box .quick-btn:active { transform: translateY(1px); }
+  .quick-hint { margin-top: 8px; padding: 7px 10px; border-radius: 11px; font-size: 11px; font-weight: 700; line-height: 1.55; color: #c4dcf2; background: rgba(5, 10, 20, 0.6); border: 1px dashed rgba(110, 200, 255, 0.28); word-break: keep-all; overflow-wrap: anywhere; }
+  .quick-hint.ok { border-style: solid; border-color: rgba(109, 255, 176, 0.5); color: #dcffec; background: rgba(6, 40, 28, 0.55); }
+  .quick-hint.warn { border-style: solid; border-color: rgba(255, 176, 32, 0.55); color: #ffe7b5; background: rgba(55, 35, 5, 0.5); }
+  .quick-hint.err { border-style: solid; border-color: rgba(255, 90, 120, 0.55); color: #ffd6de; background: rgba(60, 10, 22, 0.5); }
+  .quick-hint b { color: #ffffff; }
+  .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .quick-chips:empty { display: none; }
+  .q-chip { cursor: pointer; border-radius: 11px; padding: 7px 10px; border: 1px solid rgba(140, 190, 240, 0.32); background: rgba(255, 255, 255, 0.055); color: #dcefff; font-family: inherit; font-size: 11px; font-weight: 800; line-height: 1.4; text-align: left; word-break: keep-all; overflow-wrap: anywhere; max-width: 100%; }
+  .q-chip:hover, .q-chip:focus-visible { border-color: var(--cyan); background: rgba(95, 230, 255, 0.16); outline: none; }
+  .q-chip b { color: #ffffff; }
+  .q-chip .qc-nat { color: #93b7d6; font-weight: 700; font-size: 10px; }
+  .bus-badge.bus-generic { background: linear-gradient(180deg, #5c7fa8, #35557a) !important; }
 </style>
 </head>
 <body>
@@ -375,6 +403,21 @@
     </header>
 
     <div class="data-warn" id="dataWarn">⚠ 노선 데이터(../subway-quiz/sch-data.js)를 불러오지 못했습니다. XCV 서버(또는 같은 폴더 구조)에서 열어 주세요.</div>
+
+    <section class="panel quick-panel" id="quickPanel" aria-label="한 줄 통합 검색">
+      <div class="p-head">
+        <div class="p-title"><span class="dot" style="background:#ff6ad5;box-shadow:0 0 10px #ff6ad5"></span>🔎 한 줄 통합 검색</div>
+        <div class="p-sub">지하철 역 · 버스 정류장 · 노선 · 옵션 자동 감지</div>
+      </div>
+      <div class="quick-box">
+        <span class="quick-ico" aria-hidden="true">🔎</span>
+        <input id="quickSearch" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" inputmode="search" placeholder="예: 시청에서 강남 급행 / 워털루 → 뱅크 / 신주쿠 시부야" aria-label="한 줄 통합 검색">
+        <button type="button" class="quick-btn" id="quickClear" aria-label="검색어 지우기">✕</button>
+        <button type="button" class="quick-btn" id="quickGo" aria-label="통합 검색 실행">탐색</button>
+      </div>
+      <div class="quick-hint" id="quickHint" aria-live="polite"></div>
+      <div class="quick-chips" id="quickChips" role="group" aria-label="검색 후보 · 예시"></div>
+    </section>
 
     <section class="panel" aria-label="구역 선택">
       <div class="p-head">
@@ -426,7 +469,7 @@
           <button class="chip time" type="button" data-time="18:30">퇴근 18:30</button>
           <button class="chip time" type="button" data-time="23:40">심야 23:40</button>
         </div>
-        <input id="timeInput" type="time" value="13:00" aria-label="직접 시간 입력">
+        <span class="time-pick"><select id="timeInput" class="time-select" aria-label="직접 시간 입력 (24시간)"></select><span class="time-caret" aria-hidden="true">▾</span></span><span class="time-note">24시간제</span>
       </div>
 
       <div class="sub-label">⚡ 급행 · 우선 옵션</div>
@@ -509,6 +552,33 @@
     };
     const KOREA = ["seoul", "busan", "daegu", "daejeon", "gwangju"];
     const BUS_KEY = { washingtondc: "dc" };
+    /* 데이터 보정: sch-data.js(지하철 퀴즈 공용)는 건드리지 않고 collab-router 내부에서만 적용한다.
+       - GEO_FIX: 좌표 오류(시내 한복판 역이 도시 밖으로 찍힌 경우) 보정
+       - LINE_ORDER_FIX: 지선역이 본선 사이에 끼어들거나 순서가 뒤바뀐 노선열 보정 */
+    const GEO_FIX = {
+      frankfurt: { "Hauptbahnhof": [50.10715, 8.66379] },
+      philadelphia: { "City Hall": [39.9524, -75.1636] }
+    };
+    const LINE_ORDER_FIX = {
+      seoul: {
+        "2": ["신림", "대림", "신도림", "영등포구청", "당산", "합정", "홍대입구", "충정로", "시청", "을지로3가", "을지로4가", "동대문역사문화공원", "신당", "왕십리", "성수", "건대입구", "잠실", "종합운동장", "삼성", "선릉", "강남", "교대", "사당"],
+        "5": ["김포공항", "영등포구청", "여의도", "공덕", "충정로", "종로3가", "을지로4가", "동대문역사문화공원", "청구", "왕십리", "군자", "천호", "미사", "하남시청"],
+        "경춘": ["춘천", "남춘천", "김유정", "강촌", "가평", "마석", "상봉", "광운대", "회기", "청량리"],
+        "경의중앙": ["구리", "상봉", "회기", "청량리", "왕십리", "이촌", "용산", "공덕", "홍대입구", "디지털미디어시티", "대곡", "일산", "운정", "문산"]
+      },
+      osaka: { "Y": ["니시우메다 (西梅田)", "혼마치 (本町)", "난바 (難波)"] },
+      hannover: { "1": ["Langenhagen Zentrum", "Hauptbahnhof", "Kröpcke", "Aegidientorplatz", "Sarstedt"] }
+    };
+    const geoCache = {};
+    function geoOf(city) {
+      if (!geoCache[city]) {
+        const g = Object.assign({}, (SUB && SUB.geo && SUB.geo[city]) || {});
+        const fx = GEO_FIX[city];
+        if (fx) for (const k of Object.keys(fx)) if (g[k]) g[k] = fx[k];
+        geoCache[city] = g;
+      }
+      return geoCache[city];
+    }
     const EXPRESS = { seoul: { "1": 1, "9": 1, "신분당": 1, "GTX-A": 1, "수인분당": 1 } };
     const LIGHT = { "김포골드": 1, "우이신설": 1, "신림": 1, "의정부경전철": 1, "용인경전철": 1, "인천1": 1, "인천2": 1, "유리카모메": 1, "DLR": 1, "tram": 1 };
     const REGIONAL = { "경의중앙": 1, "수인분당": 1, "경춘": 1, "경강": 1, "서해": 1, "공항": 1, "야마노테": 1, "린카이": 1, "도큐도요코": 1, "오다큐": 1, "세이부": 1, "Overground": 1, "Elizabeth": 1, "S": 1, "JR": 1, "rail": 1 };
@@ -592,25 +662,31 @@
       const m = lineMeta(city, lk);
       return '<span class="line-badge" style="background:' + esc(m.color) + '" title="' + esc(m.full) + '">' + esc(m.text) + '</span>';
     }
+    /* 노선별 표정속도(km/h, 정차·가감속 포함 현실 상용속도 기준).
+       sch-data.js는 환승역 중심의 축약 그래프라 역간 거리가 실제보다 길거나 짧을 수 있어,
+       실제 주요 구간 소요시간(예: 서울 2호선 시청→강남 ≈ 30분)에 맞춰 보정했다. */
     function lineSpeed(city, lk) {
-      if (lk === "GTX-A") return 70;
-      if ((EXPRESS[city] || {})[lk]) return 48;
-      if (LIGHT[lk]) return 22;
-      if (REGIONAL[lk]) return 40;
-      return 32;
+      if (lk === "GTX-A") return 82;
+      if ((EXPRESS[city] || {})[lk]) return 60;
+      if (LIGHT[lk]) return 32;
+      if (REGIONAL[lk]) return 54;
+      return 52;
     }
     function hopMinutes(city, lk, a, b) {
-      const ga = SUB.geo[city][a], gb = SUB.geo[city][b];
+      const g = geoOf(city);
+      const ga = g[a], gb = g[b];
       const d = hav(ga, gb);
-      return Math.max(1.4, d / lineSpeed(city, lk) * 60) + 0.4;
+      return Math.max(1.1, d / lineSpeed(city, lk) * 60) + 0.45;
     }
 
     /* ── 도시 그래프 ─────────────────────────────────────── */
     const cityCache = {};
     function getCity(city) {
       if (cityCache[city]) return cityCache[city];
-      const geo = (SUB && SUB.geo && SUB.geo[city]) || {};
-      const order = (SUB && SUB.order && SUB.order[city]) || {};
+      const geo = geoOf(city);
+      const rawOrder = (SUB && SUB.order && SUB.order[city]) || {};
+      const order = {};
+      for (const lk of Object.keys(rawOrder)) order[lk] = (LINE_ORDER_FIX[city] && LINE_ORDER_FIX[city][lk]) || rawOrder[lk];
       const loop = (SUB && SUB.loop && SUB.loop[city]) || [];
       // 연결 요소(가장 큰 요소만 라우팅 대상)
       const uf = {};
@@ -1030,8 +1106,9 @@
           if (b) bestD[s] = b;
         }
         // 역별 최적 정류장
+        // 현실적인 도보 환승: 정류장-역 앵커가 가까운(도보 5분 이내) 정류장만 콜라보 후보로 사용한다.
         const stopByAnchor = {};
-        for (const st of cs.busStops) { if (!stopByAnchor[st.anchor] || st.walkMin < stopByAnchor[st.anchor].walkMin) stopByAnchor[st.anchor] = st; }
+        for (const st of cs.busStops) { if (st.walkMin > 5) continue; if (!stopByAnchor[st.anchor] || st.walkMin < stopByAnchor[st.anchor].walkMin) stopByAnchor[st.anchor] = st; }
         const anchors = Object.keys(stopByAnchor);
         const candsP = anchors.filter(a => bestO[a]).sort((a, b) => (bestO[a].cost + stopByAnchor[a].walkMin) - (bestO[b].cost + stopByAnchor[b].walkMin)).slice(0, 8);
         const candsQ = anchors.filter(a => bestD[a]).sort((a, b) => (bestD[a].cost + stopByAnchor[a].walkMin) - (bestD[b].cost + stopByAnchor[b].walkMin)).slice(0, 8);
@@ -1116,7 +1193,7 @@
       else if (route.kind === "bus") base = "버스 직행";
       else base = route.hasExpress ? "지하철 급행 단독" : "지하철 단독";
       const detour = plan.blocked.size > 0 && route.kind !== "bus";
-      if (route.origin === "subway-alt" && plan.blocked.size === 0) return "🔄 대체 우회 루트 · " + base;
+      if (route.origin === "subway-alt" && plan.blocked.size === 0) return "🔄 대안 경로 · " + base;
       if (route.origin === "subway-alt" && plan.blocked.size > 0) return "🚧 공사 우회 대체 루트";
       if (detour) return "🚧 공사 우회 · " + base;
       if (route.origin === "subway-transfer" && plan.mode === "transfer") return "🔄 최소 환승 · " + base;
@@ -1174,13 +1251,36 @@
           '<div class="leg-meta">' + esc(lg.label) + ' · 약 ' + Math.max(0.1, lg.distKm || 0).toFixed(1) + 'km</div></div>';
       }
       if (lg.type === "bus") {
-        return '<div class="leg leg-bus"><div class="leg-top"><span class="line-badge bus-badge">🚌 ' + esc(lg.route) + '</span>' +
+        const ri = busRouteInfo(lg.route);
+        const badgeTxt = ri.number ? "🚌 " + ri.badge : "🚌 버스";
+        const meta = "버스 " + (lg.distKm || 0).toFixed(1) + "km · 대기 포함 · " + ri.detail;
+        return '<div class="leg leg-bus"><div class="leg-top"><span class="line-badge bus-badge' + (ri.number ? "" : " bus-generic") + '" title="' + esc(ri.detail) + '">' + esc(badgeTxt) + '</span>' +
           (lg.delayMin > 0 ? '<span class="led-badge warn">우회/지연 +' + lg.delayMin + '분</span>' : "") +
           '<span class="leg-min">' + lg.minutes + '분</span></div>' +
           '<div class="leg-route">' + biHTML(lg.fromBi) + '<span class="arrow">→</span>' + biHTML(lg.toBi) + '</div>' +
-          '<div class="leg-meta">버스 ' + (lg.distKm || 0).toFixed(1) + 'km · 대기 포함 · 노선 ' + esc(lg.route) + '</div></div>';
+          '<div class="leg-meta">' + esc(meta) + '</div></div>';
       }
       return "";
+    }
+    /* 버스 노선 표기: 실제 번호가 있으면 번호 배지, 도로축/방면/유형만 있으면 '버스' 배지로 구분한다. */
+    function busRouteInfo(route) {
+      const raw = String(route == null ? "버스" : route).trim().replace(/\s+/g, " ") || "버스";
+      let num = "";
+      let m = raw.match(/(\d{1,4})\s*번/);
+      if (m) num = m[1] + "번";
+      if (!num) { m = raw.match(/(?:^|[\s(])([A-Z]{1,3}\d{1,4}[A-Z]?)(?=$|[\s)])/i); if (m) num = m[1].toUpperCase(); }
+      if (!num) { m = raw.match(/(\d{1,4}[A-Z]?)(?=$|[\s)])/i); if (m) num = m[1]; }
+      const direction = /방면$/.test(raw) ? raw : "";
+      const road = (!direction && /(대로|로|길)$/.test(raw) && !/[A-Za-z0-9]/.test(raw)) ? raw : "";
+      const typeName = (!num && !road && !direction) ? raw : "";
+      return {
+        raw: raw, number: num, badge: num || "버스", road: road, direction: direction, typeName: typeName,
+        detail: num ? ("노선 " + raw) : road ? ("도로축 " + road + " · 노선번호 미확인") : direction ? ("운행 방향 " + direction) : ("노선 " + raw)
+      };
+    }
+    function busRouteText(route) {
+      const ri = busRouteInfo(route);
+      return ri.number ? ("" + ri.badge + " 버스 (" + ri.raw + ")") : ri.road ? ("버스 · 도로축 " + ri.road) : ri.direction ? ("버스 · " + ri.direction) : ("버스 · " + ri.typeName);
     }
     function routeCardHTML(route, idx, plan, cs) {
       const rank = idx + 1;
@@ -1454,8 +1554,16 @@
         runSearch();
       });
       $("timeInput").addEventListener("input", () => {
-        if (!$("timeInput").value) return;
-        state.time = $("timeInput").value;
+        const el = $("timeInput"); if (!el || !el.value) return;
+        if (state.time === el.value) return;
+        state.time = el.value;
+        document.querySelectorAll("#timeChips .chip").forEach(x => x.classList.toggle("active", x.dataset.time === state.time));
+        runSearch();
+      });
+      $("timeInput").addEventListener("change", () => {
+        const el = $("timeInput"); if (!el || !el.value) return;
+        if (state.time === el.value) return;
+        state.time = el.value;
         document.querySelectorAll("#timeChips .chip").forEach(x => x.classList.toggle("active", x.dataset.time === state.time));
         runSearch();
       });
@@ -1470,7 +1578,7 @@
         const t = state.from; state.from = state.to; state.to = t;
         runSearch();
       });
-      $("searchBtn").addEventListener("click", () => { runSearch(); const el = $("results"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      $("searchBtn").addEventListener("click", () => { runSearch(); qScrollResults(); });
       ["from", "to"].forEach(which => {
         const input = $(which === "from" ? "fromInput" : "toInput");
         const box = $(which === "from" ? "fromBox" : "toBox");
@@ -1504,8 +1612,10 @@
       $("testReset").addEventListener("click", () => { state.test[state.city] = {}; renderTestLines(); runSearch(); });
 
       // 초기 도시
+      initTimeSelect();
       switchCity(state.city);
       renderAlertsMeta();
+      initQuickSearch();
 
       // alerts.json 라이브 로드 (실패 시 내장 기본값)
       fetch("./alerts.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
@@ -1520,8 +1630,906 @@
         }).catch(() => { state.alertsLive = false; renderAlertsMeta(); });
     }
 
+    /* ══════════════════════════════════════════════════════════════════
+       🔎 한 줄 통합 자연어 검색 — 지하철 역 · 버스 정류장 · 버스 노선번호 · 노선 · 옵션 자동 감지
+       ══════════════════════════════════════════════════════════════════ */
+    const Q_MODE_LABEL = { time: "⚡ 최단 시간", transfer: "🔄 최소 환승", subway: "🚇 지하철 우선", bus: "🚌 버스 직행 우선" };
+    const Q_DAY_LABEL = { today: "📅 오늘", weekday: "📅 평일", sat: "📅 토요일", sun: "📅 일요일·공휴일" };
+    const Q_TIME_LABEL = { "08:00": "🕗 출근 08:00", "13:00": "🕐 낮 13:00", "18:30": "🕕 퇴근 18:30", "23:40": "🕚 심야 23:40" };
+    const Q_EXAMPLES = ["시청에서 강남 급행", "워털루 → 뱅크", "신주쿠에서 시부야", "타임스퀘어 → 브루클린"];
+
+    const QCITY_ALIAS = {
+      seoul: ["서울", "서울시", "서울특별시", "서울·경기", "서울경기", "수도권", "seoul"],
+      busan: ["부산", "부산광역시", "busan"],
+      daegu: ["대구", "대구광역시", "daegu"],
+      daejeon: ["대전", "대전광역시", "daejeon"],
+      gwangju: ["광주", "광주광역시", "gwangju"],
+      tokyo: ["도쿄", "동경", "tokyo", "東京"],
+      osaka: ["오사카", "osaka", "大阪"],
+      kyoto: ["교토", "kyoto", "京都"],
+      nagoya: ["나고야", "nagoya", "名古屋"],
+      fukuoka: ["후쿠오카", "fukuoka", "福岡"],
+      sapporo: ["삿포로", "sapporo", "札幌"],
+      yokohama: ["요코하마", "yokohama", "横浜"],
+      kobe: ["고베", "kobe", "神戸"],
+      sendai: ["센다이", "sendai", "仙台"],
+      nyc: ["뉴욕", "뉴욕시", "nyc", "new york", "new york city", "뉴욕 맨해튼"],
+      chicago: ["시카고", "chicago"],
+      washingtondc: ["워싱턴", "워싱턴dc", "워싱턴 d.c.", "워싱턴 d.c", "워싱턴디씨", "washington", "washington dc", "washington d.c.", "dc"],
+      boston: ["보스턴", "boston"],
+      sf: ["샌프란시스코", "샌프란", "sf", "san francisco"],
+      la: ["la", "엘에이", "로스앤젤레스", "los angeles"],
+      philadelphia: ["필라델피아", "필라", "philadelphia", "philly"],
+      atlanta: ["애틀랜타", "atlanta"],
+      miami: ["마이애미", "miami"],
+      london: ["런던", "london"],
+      manchester: ["맨체스터", "manchester"],
+      glasgow: ["글래스고", "glasgow"],
+      newcastle: ["뉴캐슬", "newcastle", "newcastle upon tyne"],
+      birminghammersey: ["버밍엄", "리버풀", "버밍엄·리버풀", "버밍엄 리버풀", "birmingham", "liverpool", "birmingham liverpool", "머지사이드"],
+      sheffield: ["셰필드", "sheffield"],
+      edinburgh: ["에든버러", "edinburgh"],
+      berlin: ["베를린", "berlin"],
+      munich: ["뮌헨", "뮌첸", "munich", "münchen", "muenchen"],
+      frankfurt: ["프랑크푸르트", "프랑크푸르트암마인", "frankfurt", "frankfurt am main"],
+      hamburg: ["함부르크", "hamburg"],
+      cologne: ["쾰른", "koeln", "köln", "cologne"],
+      nuremberg: ["뉘른베르크", "nuremberg", "nürnberg", "nuernberg"],
+      stuttgart: ["슈투트가르트", "stuttgart"],
+      dusseldorf: ["뒤셀도르프", "dusseldorf", "düsseldorf", "duesseldorf"],
+      hannover: ["하노버", "hannover", "hanover"]
+    };
+    const QSTATION_ALIAS = {
+      nyc: [
+        { al: ["타임스퀘어", "타임즈스퀘어", "타임스 스퀘어", "타임즈 스퀘어", "타임스퀘어역", "Times Square", "Times Sq", "Times Square 42 St"], station: "Times Sq–42 St", bus: "Times Square (42 St & 7 Av)" },
+        { al: ["WTC", "월드트레이드센터", "세계무역센터", "World Trade Center", "World Trade Ctr"], station: "Fulton St", note: "WTC 인근 0.6km · 풀턴 스트리트역 기준" },
+        { al: ["브루클린", "Brooklyn", "브루클린 다운타운", "다운타운 브루클린", "Downtown Brooklyn"], station: "Jay St–MetroTech", note: "다운타운 브루클린 기준" },
+        { al: ["월가", "Wall Street", "월 스트리트", "Wall St"], station: "Wall St" },
+        { al: ["그랜드센트럴", "그랜드 센트럴", "Grand Central"], station: "Grand Central–42 St", bus: "Grand Central (42 St & Lexington)" },
+        { al: ["브라이언트파크", "브라이언트 파크", "Bryant Park"], station: "42 St–Bryant Park" },
+        { al: ["펜역", "Penn Station", "페인 스테이션", "펜 스테이션"], station: "34 St–Penn Station" },
+        { al: ["센트럴파크", "Central Park"], station: "59 St–Columbus Circle" }
+      ],
+      london: [
+        { al: ["빅벤", "Big Ben", "웨스트민스터 사원"], station: "Westminster" },
+        { al: ["버킹엄궁", "버킹엄 궁전", "Buckingham Palace"], station: "Victoria" },
+        { al: ["타워브리지", "Tower Bridge"], station: "London Bridge", bus: "Tower Hill" },
+        { al: ["타워힐", "Tower Hill"], station: "London Bridge", bus: "Tower Hill" },
+        { al: ["세인트폴", "St Paul's", "St Pauls"], station: "Bank" },
+        { al: ["코벤트가든", "Covent Garden"], station: "Leicester Square" },
+        { al: ["소호", "Soho"], station: "Tottenham Court Road" }
+      ],
+      tokyo: [
+        { al: ["하라주쿠", "原宿"], station: "메이지진구마에 (하라주쿠)" },
+        { al: ["도쿄역", "Tokyo Station", "東京駅"], station: "도쿄 (東京)" },
+        { al: ["시부야역", "Shibuya"], station: "시부야 (渋谷)" },
+        { al: ["신주쿠역", "Shinjuku", "新宿駅"], station: "신주쿠 (新宿)" },
+        { al: ["아키하바라역", "Akihabara"], station: "아키하바라 (秋葉原)" }
+      ],
+      osaka: [
+        { al: ["도톤보리", "Dotonbori", "道頓堀"], station: "난바 (難波)" },
+        { al: ["오사카역", "Osaka Station", "大阪駅"], station: "우메다 (梅田)" },
+        { al: ["우메다역", "Umeda"], station: "우메다 (梅田)", bus: "梅田" }
+      ],
+      seoul: [
+        { al: ["강남역", "江南駅"], station: "강남", bus: "강남역" },
+        { al: ["서울역", "Seoul Station"], station: "서울역" },
+        { al: ["여의도역", "Yeouido"], station: "여의도", bus: "여의도환승센터" },
+        { al: ["홍대", "Hongdae", "홍대거리"], station: "홍대입구", bus: "홍대입구역" },
+        { al: ["광화문역", "광화문광장", "Gwanghwamun"], bus: "광화문" },
+        { al: ["잠실역", "Jamsil"], station: "잠실", bus: "잠실역" },
+        { al: ["고속터미널역", "Express Bus Terminal"], station: "고속터미널" },
+        { al: ["김포공항역", "Gimpo Airport"], station: "김포공항", bus: "김포공항" },
+        { al: ["강변역", "Gangbyeon"], bus: "강변역" }
+      ],
+      busan: [
+        { al: ["부산역", "Busan Station"], station: "부산역", bus: "부산역" },
+        { al: ["해운대역", "Haeundae"], station: "해운대", bus: "해운대해수욕장" }
+      ],
+      berlin: [
+        { al: ["알렉산더 광장", "알렉산더광장"], station: "Alexanderplatz", bus: "Alexanderplatz" },
+        { al: ["브란덴부르크문", "브란덴부르크 문", "Brandenburger Tor"], station: "Friedrichstraße", bus: "Brandenburger Tor" },
+        { al: ["베를린 중앙역", "Berlin Hbf", "Hbf"], station: "Hauptbahnhof", bus: "Hauptbahnhof" },
+        { al: ["동물원역", "동물원", "Zoologischer Garten"], station: "Zoologischer Garten", bus: "Zoologischer Garten" }
+      ],
+      munich: [{ al: ["Hbf", "뮌헨 중앙역"], station: "Hauptbahnhof", bus: "Hauptbahnhof" }],
+      frankfurt: [{ al: ["Hbf", "프랑크푸르트 중앙역"], station: "Hauptbahnhof" }, { al: ["프랑크푸르트 공항", "Frankfurt Airport"], station: "Flughafen Frankfurt" }],
+      hamburg: [{ al: ["Hbf", "함부르크 중앙역"], station: "Hauptbahnhof", bus: "Hauptbahnhof" }],
+      cologne: [{ al: ["Hbf", "쾰른 중앙역", "Köln Hbf"], station: "Dom/Hauptbahnhof", bus: "Dom/Hauptbahnhof" }],
+      nuremberg: [{ al: ["Hbf", "뉘른베르크 중앙역"], station: "Hauptbahnhof" }],
+      stuttgart: [{ al: ["Hbf", "슈투트가르트 중앙역"], station: "Hauptbahnhof", bus: "Hauptbahnhof" }],
+      dusseldorf: [{ al: ["Hbf", "뒤셀도르프 중앙역"], station: "Düsseldorf Hbf" }],
+      hannover: [{ al: ["Hbf", "하노버 중앙역"], station: "Hauptbahnhof" }],
+      washingtondc: [{ al: ["백악관", "White House"], station: "Foggy Bottom", bus: "White House (15th & Pennsylvania)" }],
+      chicago: [{ al: ["밀레니엄 파크", "Millennium Park"], station: "Adams/Wabash", bus: "Millennium Park" }],
+      sf: [{ al: ["샌프란시스코 공항", "San Francisco Airport"], station: "SFO" }, { al: ["유니언 스퀘어", "Union Square"], station: "Powell St", bus: "Union Square" }],
+      la: [{ al: ["유니언 스테이션", "Union Station"], station: "Union Station", bus: "Union Station" }, { al: ["할리우드", "Hollywood"], station: "Hollywood/Vine", bus: "Hollywood & Highland" }]
+    };
+
+    function qnorm(s) {
+      let t = String(s == null ? "" : s);
+      try { if (t.normalize) t = t.normalize("NFKC"); } catch (e) {}
+      return t.toLowerCase();
+    }
+    function qcompact(s) {
+      return qnorm(s).replace(/[\s\u00a0·.,\-–—_,/&+'"“”‘’()\[\]{}<>~!?|]+/g, "");
+    }
+    function qtokens(s) {
+      return qnorm(s).replace(/[()\[\]{}"'“”‘’]/g, " ").split(/[\s\u00a0·,\-–—/&+.]+/).filter(Boolean);
+    }
+    function qlev(a, b, max) {
+      const la = a.length, lb = b.length;
+      if (Math.abs(la - lb) > max) return max + 1;
+      let prev = [], cur = [];
+      for (let j = 0; j <= lb; j++) prev[j] = j;
+      for (let i = 1; i <= la; i++) {
+        cur[0] = i; let rowMin = cur[0];
+        for (let j = 1; j <= lb; j++) {
+          const cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+          cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+          if (cur[j] < rowMin) rowMin = cur[j];
+        }
+        if (rowMin > max) return max + 1;
+        const t = prev; prev = cur; cur = t;
+      }
+      return prev[lb];
+    }
+    function qaddName(names, text, weight, tokenOnly) {
+      const raw = String(text == null ? "" : text).trim();
+      const c = qcompact(raw);
+      if (!c) return;
+      if (tokenOnly) { names.push({ tok: c, w: weight || 1, tokenOnly: true }); return; }
+      names.push({ c: c, t: qtokens(raw), w: weight || 1 });
+      const m = raw.match(/^(.+?)\s*[\(（]\s*(.+?)\s*[\)）]\s*$/);
+      if (m) {
+        for (const p of [m[1], m[2]]) {
+          const pc = qcompact(p);
+          if (pc && pc.length >= 2 && pc !== c) names.push({ c: pc, t: qtokens(p), w: (weight || 1) * 0.99 });
+        }
+      }
+      if (/[·\/]/.test(raw)) {
+        for (const p of raw.split(/[·\/]/)) {
+          const pc = qcompact(p);
+          if (pc && pc.length >= 2 && pc !== c) names.push({ c: pc, t: qtokens(p), w: (weight || 1) * 0.94 });
+        }
+      }
+    }
+    function qrouteTokens(route) {
+      const raw = String(route || "").trim();
+      const toks = new Set();
+      if (!raw) return [];
+      const pushTok = t => { const c = qcompact(t); if (c) toks.add(c); };
+      pushTok(raw);
+      for (const t of raw.split(/[\s()]+/)) if (t) pushTok(t);
+      const scan = [raw].concat(raw.split(/[\s()]+/));
+      for (const t of scan) {
+        const m = t.match(/^([A-Za-z]{0,3}\d{1,4})(번?)$/);
+        if (m) { pushTok(m[1]); pushTok(m[1] + "번"); }
+      }
+      return Array.from(toks);
+    }
+
+    let QIDX = null;
+    function qIndex() {
+      if (QIDX) return QIDX;
+      const entries = [];
+      const cityOrder = {};
+      const cityAlias = {};
+      let co = 0;
+      for (const c of COUNTRIES) {
+        for (const city of c.cities) {
+          cityOrder[city] = co++;
+          const cs = getCity(city);
+          for (const raw of cs.stations) {
+            const b = stationBi(city, raw);
+            const names = [];
+            qaddName(names, raw, 1);
+            qaddName(names, b.ko, 1);
+            if (b.native && b.native !== b.ko) qaddName(names, b.native, 1);
+            if (b.ko && b.native && b.native !== b.ko) qaddName(names, b.ko + " " + b.native, 0.97);
+            entries.push({ kind: "station", city: city, raw: raw, label: stationText(city, raw), names: names, _i: entries.length });
+          }
+          for (const st of cs.busStops) {
+            const names = [];
+            qaddName(names, st.raw, 1);
+            qaddName(names, st.ko, 1);
+            if (st.native && st.native !== st.ko) qaddName(names, st.native, 1);
+            if (st.route) qaddName(names, st.route, 0.99);
+            for (const tk of qrouteTokens(st.route)) qaddName(names, tk, 1, true);
+            entries.push({ kind: "busstop", city: city, raw: st.id, stop: st, label: (st.ko || st.raw), names: names, _i: entries.length });
+          }
+          for (const lk of Object.keys(cs.lines)) {
+            const m = lineMeta(city, lk);
+            const names = [];
+            qaddName(names, lk, 1);
+            qaddName(names, m.text, 1);
+            qaddName(names, m.name, 1);
+            if (/^\d+$/.test(lk)) qaddName(names, lk + "호선", 1);
+            entries.push({ kind: "line", city: city, raw: lk, label: m.full, names: names, _i: entries.length });
+          }
+          const set = new Set();
+          const addA = s => { const q = qcompact(s); if (q) set.add(q); };
+          for (const s of [city, cityLabel(city), cityNative(city)].concat(QCITY_ALIAS[city] || [])) addA(s);
+          cityAlias[city] = set;
+        }
+      }
+      for (const c of COUNTRIES) {
+        for (const city of c.cities) {
+          const names = [];
+          for (const s of [city, cityLabel(city), cityNative(city)].concat(QCITY_ALIAS[city] || [])) qaddName(names, s, 1);
+          entries.push({ kind: "city", city: city, raw: city, label: cityLabel(city), names: names, _i: entries.length });
+        }
+      }
+      for (const city of Object.keys(QSTATION_ALIAS)) {
+        for (const a of QSTATION_ALIAS[city]) {
+          if (a.station) {
+            const e = entries.find(x => x.kind === "station" && x.city === city && x.raw === a.station);
+            if (e) { for (const al of a.al) qaddName(e.names, al, 0.995); if (a.note) e.note = e.note || a.note; }
+          }
+          if (a.bus) {
+            const e = entries.find(x => x.kind === "busstop" && x.city === city && x.stop.raw === a.bus);
+            if (e) { for (const al of a.al) qaddName(e.names, al, 0.995); if (a.note) e.note = e.note || a.note; }
+          }
+        }
+      }
+      QIDX = { entries: entries, cityOrder: cityOrder, cityAlias: cityAlias };
+      return QIDX;
+    }
+
+    function qKindRank(k) { return k === "station" ? 0 : k === "busstop" ? 1 : k === "line" ? 2 : k === "city" ? 3 : 4; }
+    function qKindBonus(kind, busHint) {
+      if (kind === "station") return 45;
+      if (kind === "busstop") return busHint ? 90 : -15;
+      if (kind === "line") return -10;
+      if (kind === "city") return -55;
+      return 0;
+    }
+    function qExtractOptions(original) {
+      let s = String(original).replace(/[?？！!。]+$/g, "").trim();
+      try { if (s.normalize) s = s.normalize("NFKC"); } catch (e) {}
+      const opt = { mode: null, time: null, dayType: null, detour: null, busHint: false, routeLike: false, labels: [] };
+      const addLabel = l => { if (!opt.labels.includes(l)) opt.labels.push(l); };
+      const setMode = (m, l) => { if (!opt.mode) { opt.mode = m; addLabel(l); } };
+      s = s.replace(/(?:환승\s*(?:적게|적은|없이|없는|안\s*하고|안\s*되게|최소(?:로|화)?)|최소\s*환승|환승\s*최소)(?:로|으로)?/g, () => { setMode("transfer", Q_MODE_LABEL.transfer); return " "; });
+      s = s.replace(/(?:버스\s*정류(?:장|소)|정류(?:장|소)|직행|버스)(?:로|을|를|타고|편)?/g, () => { opt.busHint = true; setMode("bus", Q_MODE_LABEL.bus); return " "; });
+      s = s.replace(/지하철(?:로|을|를|타고|역)?/g, () => { setMode("subway", Q_MODE_LABEL.subway); return " "; });
+      s = s.replace(/(?:급행|빠른|빠르게|가장\s*빠른|최단(?:\s*시간)?)(?:으로|로|하게|길)?/g, () => { setMode("time", Q_MODE_LABEL.time); return " "; });
+      s = s.replace(/(?:심야|막차)(?:에|로|시간)?/g, () => { if (!opt.time) { opt.time = "23:40"; addLabel(Q_TIME_LABEL["23:40"]); } return " "; });
+      s = s.replace(/(?:출근|아침)(?:에|길|시간|쯤|타임)?/g, () => { if (!opt.time) { opt.time = "08:00"; addLabel(Q_TIME_LABEL["08:00"]); } return " "; });
+      s = s.replace(/(?:퇴근|저녁)(?:에|길|시간|쯤|타임)?/g, () => { if (!opt.time) { opt.time = "18:30"; addLabel(Q_TIME_LABEL["18:30"]); } return " "; });
+      s = s.replace(/평일(?:에|에는|로)?/g, () => { if (!opt.dayType) { opt.dayType = "weekday"; addLabel(Q_DAY_LABEL.weekday); } return " "; });
+      s = s.replace(/토요일(?:에|에는)?/g, () => { if (!opt.dayType) { opt.dayType = "sat"; addLabel(Q_DAY_LABEL.sat); } return " "; });
+      s = s.replace(/일요일(?:에|에는)?|공휴일(?:에|에는)?/g, () => { if (!opt.dayType) { opt.dayType = "sun"; addLabel(Q_DAY_LABEL.sun); } return " "; });
+      s = s.replace(/주말(?:에|에는)?/g, () => { if (!opt.dayType) { opt.dayType = "sat"; addLabel(Q_DAY_LABEL.sat); } return " "; });
+      s = s.replace(/오늘(?:은|로)?/g, () => { if (!opt.dayType) { opt.dayType = "today"; addLabel(Q_DAY_LABEL.today); } return " "; });
+      s = s.replace(/(?:우회|공사)(?:로|를|중|우회|적용|반영)?/g, () => { opt.detour = true; addLabel("🚧 우회 자동 ON"); return " "; });
+      s = s.replace(/\s+/g, " ").trim();
+      const toks = s.split(/\s+/).filter(Boolean);
+      const kept = [];
+      for (const tk of toks) {
+        const t = tk.replace(/(?:에|에는|요일)$/g, "");
+        if (t === "토") { if (!opt.dayType) { opt.dayType = "sat"; addLabel(Q_DAY_LABEL.sat); } continue; }
+        if (t === "일") { if (!opt.dayType) { opt.dayType = "sun"; addLabel(Q_DAY_LABEL.sun); } continue; }
+        kept.push(tk);
+      }
+      s = kept.join(" ").trim();
+      if (kept.some(t => /^(?:[A-Za-z]{0,3}\d{1,4}[A-Za-z]?|M?\d{1,4}번)$/.test(t) && !/호선$/.test(t))) {
+        opt.busHint = true; opt.routeLike = true;
+      }
+      return { text: s, opt: opt };
+    }
+    function qForms(text) {
+      const raw = String(text == null ? "" : text).trim();
+      const out = [];
+      const seen = new Set();
+      const add = (s, pen) => { const c = qcompact(s); if (!c || seen.has(c)) return; seen.add(c); out.push({ c: c, t: qtokens(s), pen: pen || 0 }); };
+      add(raw, 0);
+      const noParen = raw.replace(/[()\[\]{}"'“”‘’]/g, " ").replace(/\s+/g, " ").trim();
+      if (noParen && noParen !== raw) add(noParen, 4);
+      let s = raw;
+      for (let i = 0; i < 4; i++) {
+        const n = s.replace(/(으로|로|까지|에서|부터|쪽|방면|행|역|정류소|정류장|버스정류장|버스)$/u, "").trim();
+        if (!n || n === s) break;
+        s = n; add(s, 35 + i * 10);
+      }
+      const m = raw.match(/^(.+?)\s*[\(（]\s*(.+?)\s*[\)）]\s*$/);
+      if (m) { add(m[1], 6); add(m[2], 6); }
+      return out;
+    }
+    function qScoreName(form, nm) {
+      const q = form.c, n = nm.c;
+      let base = 0;
+      if (q === n) base = 1000;
+      else {
+        const latinOnly = /^[a-z0-9]+$/.test(q);
+        const minP = latinOnly ? 3 : 2;
+        if (q.length >= minP && n.length > q.length) {
+          const i0 = n.indexOf(q);
+          if (i0 === 0) {
+            if (!(/^\d+$/.test(q) && /\d/.test(n.charAt(q.length)))) base = 770 - Math.min(150, (n.length - q.length) * 7);
+          } else if (i0 > 0) {
+            const prevCh = n.charAt(i0 - 1);
+            const badD = /^\d+$/.test(q) && /\d/.test(prevCh);
+            const badL = /^[a-z0-9]+$/.test(q) && /[a-z0-9]/.test(prevCh);
+            if (!badD && !badL) base = 700 - Math.min(150, (n.length - q.length) * 6);
+          }
+        }
+        if (!base && n.length >= 2 && q.indexOf(n) >= 0 && n.length >= minP) base = 650 - Math.min(150, (q.length - n.length) * 5);
+        if (!base && form.t.length) {
+          const nt = nm.t || [];
+          if ((form.t.length >= 2 || form.t[0].length >= 2) && form.t.every(tk => nt.includes(tk))) base = 610;
+        }
+      }
+      return base ? Math.round(base * (nm.w || 1) - form.pen) : 0;
+    }
+    function qScoreEntry(e, forms) {
+      let best = 0;
+      for (const f of forms) {
+        for (const nm of e.names) {
+          let s = 0;
+          if (nm.tokenOnly) {
+            if (f.t.some(tk => tk === nm.tok) || f.c === nm.tok) s = 1000 * (nm.w || 1) - f.pen;
+          } else {
+            s = qScoreName(f, nm);
+          }
+          if (s > best) best = s;
+        }
+      }
+      return best;
+    }
+    function qCityHint(text) {
+      const idx = qIndex();
+      const parts = String(text || "").trim().split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) {
+        for (let n = Math.min(3, parts.length - 1); n >= 1; n--) {
+          const cand = qcompact(parts.slice(0, n).join(" "));
+          for (const city of Object.keys(idx.cityAlias)) {
+            if (idx.cityAlias[city].has(cand)) return { city: city, rest: parts.slice(n).join(" ") };
+          }
+        }
+      }
+      return { city: null, rest: String(text || "").trim() };
+    }
+    function qMatchEntries(text, opt) {
+      const idx = qIndex();
+      const busHint = !!(opt && opt.busHint);
+      const hint = qCityHint(text);
+      const ff = qForms(text);
+      const fr = (hint.city && hint.rest && hint.rest !== text) ? qForms(hint.rest) : null;
+      const map = new Map();
+      for (const e of idx.entries) {
+        let sc = qScoreEntry(e, ff);
+        if (sc > 0) sc += qKindBonus(e.kind, busHint);
+        if (fr && hint.city && e.city === hint.city) {
+          let sr = qScoreEntry(e, fr);
+          if (sr > 0) { sr += qKindBonus(e.kind, busHint) + 320; if (sr > sc) sc = sr; }
+        }
+        if (sc > 0) {
+          if (hint.city && e.city === hint.city && e.kind !== "city") sc += 30;
+          map.set(e._i, { entry: e, score: Math.round(sc * 10) / 10 });
+        }
+      }
+      const cands = Array.from(map.values()).sort((a, b) => b.score - a.score ||
+        (idx.cityOrder[a.entry.city] || 0) - (idx.cityOrder[b.entry.city] || 0) ||
+        qKindRank(a.entry.kind) - qKindRank(b.entry.kind) || a.entry._i - b.entry._i);
+      return { cands: cands, hint: hint, forms: ff };
+    }
+    function qFuzzyEntries(text, opt, kinds) {
+      const idx = qIndex();
+      const busHint = !!(opt && opt.busHint);
+      const fs = qForms(text).filter(f => f.pen <= 2);
+      if (!fs.length) return [];
+      const qf = fs[0];
+      if (qf.c.length < 2) return [];
+      const out = [];
+      for (const e of idx.entries) {
+        if (kinds && !kinds.includes(e.kind)) continue;
+        let best = 0, bestD = 9;
+        for (const nm of e.names) {
+          if (nm.tokenOnly) continue;
+          const n = nm.c;
+          if (n.length < 2) continue;
+          if (Math.abs(n.length - qf.c.length) > 2) continue;
+          const maxd = Math.min(n.length, qf.c.length) >= 5 ? 2 : 1;
+          if (Math.abs(n.length - qf.c.length) > maxd) continue;
+          const d = qlev(qf.c, n, maxd);
+          if (d <= maxd) {
+            const sc = 430 - d * 60;
+            if (sc > best) { best = sc; bestD = d; }
+          }
+        }
+        if (best > 0) out.push({ entry: e, score: Math.round((best + qKindBonus(e.kind, busHint)) * 10) / 10, fuzzyD: bestD });
+      }
+      out.sort((a, b) => b.score - a.score || (idx.cityOrder[a.entry.city] || 0) - (idx.cityOrder[b.entry.city] || 0) || a.entry._i - b.entry._i);
+      return out;
+    }
+    function qSplitPair(s) {
+      let m = s.match(/^(.+?)\s*(?:→|⇒|➔|➜|↦|->|=>|>>|~|～)\s*(.+)$/u);
+      if (m && m[1].trim() && m[2].trim()) return { from: m[1].trim(), to: m[2].trim(), sep: "arrow" };
+      m = s.match(/^(.+?)\s+[-–—]\s+(.+)$/u);
+      if (m && m[1].trim() && m[2].trim()) return { from: m[1].trim(), to: m[2].trim(), sep: "dash" };
+      m = s.match(/^(.+?)\s*에서\s*(.+)$/u);
+      if (m && m[1].trim() && m[2].trim()) return { from: m[1].trim(), to: m[2].trim(), sep: "eseo" };
+      m = s.match(/^(.+?)\s*부터\s*(.+)$/u);
+      if (m && m[1].trim() && m[2].trim()) return { from: m[1].trim(), to: m[2].trim(), sep: "buteo" };
+      const t2 = s.replace(/^from\s+/i, "");
+      m = t2.match(/^(.+?)\s+to\s+(.+)$/i);
+      if (m && m[1].trim() && m[2].trim()) return { from: m[1].trim(), to: m[2].trim(), sep: "to" };
+      return null;
+    }
+    function qAnchorOf(e) { return e.kind === "busstop" ? e.stop.anchor : e.raw; }
+    function qResolvePair(fromText, toText, opt, o) {
+      const minSide = (o && o.minSide) || 500;
+      const fm = qMatchEntries(fromText, opt);
+      const tm = qMatchEntries(toText, opt);
+      const okKind = k => k === "station" || k === "busstop";
+      const F = fm.cands.filter(c => okKind(c.entry.kind) && c.score >= minSide);
+      const T = tm.cands.filter(c => okKind(c.entry.kind) && c.score >= minSide);
+      const idx = qIndex();
+      const combos = [];
+      const seen = new Set();
+      for (const f of F) {
+        for (const t of T) {
+          if (f.entry.city !== t.entry.city) continue;
+          const key = f.entry.city + "|" + f.entry._i + "|" + t.entry._i;
+          if (seen.has(key)) continue; seen.add(key);
+          const fa = qAnchorOf(f.entry), ta = qAnchorOf(t.entry);
+          combos.push({ city: f.entry.city, from: f, to: t, total: Math.round((f.score + t.score) * 10) / 10, same: fa === ta, fa: fa, ta: ta });
+        }
+      }
+      combos.sort((a, b) => b.total - a.total || (idx.cityOrder[a.city] || 0) - (idx.cityOrder[b.city] || 0) ||
+        a.from.entry._i - b.from.entry._i || a.to.entry._i - b.to.entry._i);
+      return { F: F, T: T, combos: combos, fm: fm, tm: tm };
+    }
+    function qResolve(raw) {
+      const original = String(raw == null ? "" : raw).trim();
+      if (!original) return { error: "empty" };
+      const ex = qExtractOptions(original);
+      const opt = ex.opt;
+      const s = ex.text;
+      if (!s) return { error: "options-only", opt: opt };
+      const pair = qSplitPair(s);
+      if (pair) {
+        const rp = qResolvePair(pair.from, pair.to, opt, {});
+        return { opt: opt, pairText: pair, fromText: pair.from, toText: pair.to, combos: rp.combos, F: rp.F, T: rp.T };
+      }
+      const sm = qMatchEntries(s, opt);
+      const singles = sm.cands.filter(c => ["station", "busstop", "line", "city"].includes(c.entry.kind) && c.score >= 500);
+      const parts = s.split(/\s+/).filter(Boolean);
+      let bestPair = null;
+      if (parts.length >= 2) {
+        for (let i = 1; i < parts.length; i++) {
+          const l = parts.slice(0, i).join(" "), r = parts.slice(i).join(" ");
+          const rp = qResolvePair(l, r, opt, { minSide: 650 });
+          if (rp.combos.length) {
+            const top = rp.combos[0];
+            if (!bestPair || top.total > bestPair.top.total) bestPair = { l: l, r: r, rp: rp, top: top };
+          }
+        }
+      }
+      const topSingle = singles[0];
+      if (bestPair) {
+        const avg = bestPair.top.total / 2;
+        if (!topSingle || topSingle.score < 950 || avg > topSingle.score + 25) {
+          return { opt: opt, pairText: { from: bestPair.l, to: bestPair.r, sep: "space" }, fromText: bestPair.l, toText: bestPair.r, combos: bestPair.rp.combos, F: bestPair.rp.F, T: bestPair.rp.T };
+        }
+      }
+      return { opt: opt, single: singles, text: s, forms: sm.forms };
+    }
+    function qLooseCands(text, opt) {
+      const kinds = ["station", "busstop"];
+      const m = qMatchEntries(text, opt);
+      const ex = m.cands.filter(c => kinds.includes(c.entry.kind) && c.score >= 500);
+      if (ex.length) return { exact: true, list: ex.slice(0, 6) };
+      const fz = qFuzzyEntries(text, opt, kinds).filter(c => c.score >= 350);
+      return { exact: false, list: fz.slice(0, 6) };
+    }
+    function qAlertMatches(text) {
+      const toks = qtokens(text).filter(t => t.length >= 3 || /[a-z]/.test(t) || /\d/.test(t));
+      const uniq = [];
+      for (const t of toks) if (!uniq.includes(t)) uniq.push(t);
+      const out = [];
+      const a = state.alerts;
+      if (!a || !a.countries || !uniq.length) return out;
+      const idx = qIndex();
+      for (const cc of Object.keys(a.countries)) {
+        const list = (a.countries[cc] && a.countries[cc].alerts) || [];
+        for (const al of list) {
+          if (al.status === "normal") continue;
+          const hayL = qnorm((al.title || "") + " " + (al.detail || "") + " " + (al.detour || "") + " " + ((al.lines || []).join(" ")));
+          let hit = null;
+          for (const t of uniq) {
+            if (/^[a-z0-9]+$/.test(t)) {
+              const re = new RegExp("(^|[^a-z0-9])" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "($|[^a-z0-9])", "i");
+              if (re.test(hayL)) { hit = t; break; }
+            } else if (hayL.indexOf(t) >= 0) { hit = t; break; }
+          }
+          if (hit && al.city && idx.cityOrder[al.city] !== undefined) {
+            out.push({ entry: { kind: "alert", city: al.city, raw: "@alert", alert: al, hit: hit, names: [], _i: -1 }, score: 800, alert: al, hit: hit });
+          }
+        }
+      }
+      out.sort((x, y) => (idx.cityOrder[x.entry.city] || 0) - (idx.cityOrder[y.entry.city] || 0));
+      return out;
+    }
+
+    /* ── UI helpers ──────────────────────────────────────── */
+    function qFlag(city) { return countryOf(city).flag; }
+    function qSetHint(html, cls) {
+      const el = $("quickHint"); if (!el) return;
+      el.className = "quick-hint" + (cls ? " " + cls : "");
+      el.innerHTML = html || "";
+      el.dataset.kind = cls || "info";
+    }
+    function qSetChips(list) {
+      const box = $("quickChips"); if (!box) return;
+      box.innerHTML = "";
+      (list || []).slice(0, 4).forEach((c, i) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "q-chip"; b.dataset.qchip = String(i);
+        b.innerHTML = c.label;
+        b.addEventListener("click", ev => {
+          ev.preventDefault();
+          try { c.onClick(); } catch (err) { qSetHint("⚠ 처리 중 문제가 생겼어요: " + esc(err && err.message), "err"); }
+        });
+        box.appendChild(b);
+      });
+    }
+    function qStopHTML(st) { return biHTML({ ko: st.ko || st.raw, native: st.native || "" }); }
+    function qStopText(st) { return (st.ko && st.native && st.native !== st.ko) ? (st.ko + " · " + st.native) : (st.ko || st.raw); }
+    function qRouteShort(st) {
+      const ri = busRouteInfo(st.route);
+      return ri.number ? ("노선 " + ri.badge) : ri.road ? ("도로축 " + ri.road) : ri.direction ? ri.direction : ("노선 " + ri.typeName);
+    }
+    function qExampleChips() {
+      return Q_EXAMPLES.map(ex => ({
+        label: "예: " + esc(ex),
+        onClick: () => { const inp = $("quickSearch"); if (inp) inp.value = ex; qRun(ex); }
+      }));
+    }
+    function qResetHint() {
+      qSetHint("역·정류장·노선·옵션을 한 줄로 입력하세요. <b>예:</b> 시청에서 강남 급행 · 워털루 → 뱅크 · 신주쿠 시부야 · 타임스퀘어 → 브루클린<br><span style='color:#93b7d6'>🚌 버스 예: <b>강남역 버스</b> · <b>광화문에서 강남역 버스</b> · <b>세종대로 버스</b> · <b>9401</b> · <b>11번</b> · <b>M42</b></span>", "");
+      qSetChips(qExampleChips());
+    }
+    function qSyncOptionUI() {
+      const ti = $("timeInput");
+      if (ti && ti.tagName === "SELECT" && ti.querySelector('option[value="' + state.time + '"]')) ti.value = state.time;
+      document.querySelectorAll("#dateChips .chip").forEach(x => x.classList.toggle("active", x.dataset.day === state.dayType));
+      document.querySelectorAll("#timeChips .chip").forEach(x => x.classList.toggle("active", x.dataset.time === state.time));
+      document.querySelectorAll("#modeChips .chip").forEach(x => x.classList.toggle("active", x.dataset.mode === state.mode));
+      if ($("detourToggle")) $("detourToggle").checked = !!state.detourAuto;
+    }
+    function qApplyOptions(opt) {
+      if (!opt) return;
+      if (opt.mode) state.mode = opt.mode;
+      if (opt.time) state.time = opt.time;
+      if (opt.dayType) state.dayType = opt.dayType;
+      if (opt.detour) state.detourAuto = true;
+      qSyncOptionUI();
+    }
+    function qOptSummary(opt, autoBus) {
+      const a = [];
+      if (opt && opt.mode) a.push(Q_MODE_LABEL[opt.mode] || opt.mode);
+      if (autoBus && !(opt && opt.mode === "bus")) a.push(Q_MODE_LABEL.bus + " (자동)");
+      if (opt && opt.time) a.push(Q_TIME_LABEL[opt.time] || opt.time);
+      if (opt && opt.dayType) a.push(Q_DAY_LABEL[opt.dayType] || opt.dayType);
+      if (opt && opt.detour) a.push("🚧 우회 자동 ON");
+      return a;
+    }
+    function qDefaultTo(cs, from) {
+      const pair = defaultPair(cs);
+      if (pair[0] !== from) return pair[0];
+      if (pair[1] !== from) return pair[1];
+      for (const s of cs.stations) if (s !== from) return s;
+      return from;
+    }
+    function qNeighbors(cs, raw) {
+      const out = [];
+      for (const lk of (cs.stationLines[raw] || [])) {
+        const seq = cs.lines[lk] && cs.lines[lk].stations; if (!seq) continue;
+        const i = seq.indexOf(raw);
+        for (const j of [i - 1, i + 1]) {
+          if (j >= 0 && j < seq.length) { const s = seq[j]; if (s !== raw && !out.includes(s)) out.push(s); }
+        }
+      }
+      return out;
+    }
+    function qNotices(cs, raw, lk) {
+      const list = [];
+      for (const a of cityAlerts(cs)) {
+        const sts = a.stations || [], lns = a.lines || [];
+        if (a.status === "normal") continue;
+        if (a.status === "info") { if (lk && lns.includes(lk)) list.push(a); continue; }
+        if ((raw && sts.includes(raw)) || (lk && lns.includes(lk))) list.push(a);
+      }
+      return list.slice(0, 2);
+    }
+    function qScrollResults() {
+      const doScroll = () => {
+        const el = $("results"); if (!el) return;
+        try {
+          const nav = $("xcvHubNav");
+          const navH = nav ? nav.getBoundingClientRect().height : 36;
+          const y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - navH - 10;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        } catch (e) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2) {} }
+      };
+      // 안내문·칩 갱신으로 레이아웃이 바뀐 뒤 스크롤 위치를 계산한다.
+      if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => requestAnimationFrame(doScroll)); else setTimeout(doScroll, 0);
+    }
+    function qGoto(city, fromRaw, toRaw, opt, autoBus) {
+      qApplyOptions(opt);
+      if (autoBus) { state.mode = "bus"; qSyncOptionUI(); }
+      if (state.city !== city) switchCity(city);
+      state.from = fromRaw; state.to = toRaw;
+      runSearch(); qScrollResults();
+      const cs = getCity(city);
+      qSetHint("🧭 " + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> · <b>" + biHTML(stationBi(city, fromRaw)) + "</b> → <b>" + biHTML(stationBi(city, toRaw)) + "</b> — 바로 탐색했습니다.", "ok");
+      qSetChips([]);
+    }
+    function qApplySame(city, raw, opt) {
+      const cs = getCity(city);
+      qApplyOptions(opt);
+      if (state.city !== city) switchCity(city);
+      state.from = raw; state.to = raw;
+      runSearch(); qScrollResults();
+      let alts = qNeighbors(cs, raw);
+      if (!alts.length) for (const s of cs.stations) { if (s !== raw && alts.length < 4) alts.push(s); }
+      qSetHint("⚠ 출발지와 도착지가 <b>같은 역</b>이에요 — " + qFlag(city) + " " + esc(cityLabel(city)) + " <b>" + biHTML(stationBi(city, raw)) + "</b><span> · 아래에서 다른 도착지를 고르면 바로 탐색합니다.</span>", "warn");
+      qSetChips(alts.slice(0, 4).map(s => ({
+        label: "→ " + qFlag(city) + " " + biHTML(stationBi(city, s)),
+        onClick: () => qGoto(city, raw, s, opt, false)
+      })));
+    }
+    function qApplyCombo(combo, opt) {
+      const city = combo.city;
+      const cs = getCity(city);
+      const fe = combo.from.entry, te = combo.to.entry;
+      const fa = qAnchorOf(fe), ta = qAnchorOf(te);
+      if (!cs.stations.includes(fa) || !cs.stations.includes(ta)) { qSetHint("⚠ 이 도시의 라우팅 범위 밖 역이에요. 다른 후보를 선택해 주세요.", "warn"); return; }
+      if (fa === ta) { qApplySame(city, fa, opt); return; }
+      qApplyOptions(opt);
+      let autoBus = false;
+      const usesBus = fe.kind === "busstop" || te.kind === "busstop";
+      if (usesBus && (!opt || !opt.mode)) { state.mode = "bus"; autoBus = true; qSyncOptionUI(); }
+      if (state.city !== city) switchCity(city);
+      state.from = fa; state.to = ta;
+      runSearch(); qScrollResults();
+      let msg = "🧭 " + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> · <b>" + biHTML(stationBi(city, fa)) + "</b> → <b>" + biHTML(stationBi(city, ta)) + "</b>";
+      if (fe.kind === "busstop") { const st = fe.stop; msg += "<br>🚌 출발 정류장 <b>" + qStopHTML(st) + "</b> · " + esc(busRouteText(st.route)) + " · 도보 " + st.walkMin + "분 → <b>" + biHTML(stationBi(city, st.anchor)) + "</b>역 기준"; }
+      if (te.kind === "busstop") { const st = te.stop; msg += "<br>🚌 도착 정류장 <b>" + qStopHTML(st) + "</b> · " + esc(busRouteText(st.route)) + " · 도보 " + st.walkMin + "분 ← <b>" + biHTML(stationBi(city, st.anchor)) + "</b>역 기준"; }
+      const notes = [fe.note, te.note].filter(Boolean);
+      if (notes.length) msg += "<br><span style='color:#ffd98a'>ℹ " + esc(notes.join(" · ")) + "</span>";
+      const opts = qOptSummary(opt, autoBus);
+      if (opts.length) msg += "<br><span style='color:#ffe27a'>옵션: " + esc(opts.join(" · ")) + "</span>";
+      const cn = cityNotices(cs);
+      if (cn.length) msg += "<br>📡 공지 " + cn.length + "건 반영 중: “" + esc(cn[0].title) + "”" + (cn.length > 1 ? " 외 " + (cn.length - 1) + "건" : "");
+      const related = qNotices(cs, fa, null).concat(qNotices(cs, ta, null)).filter(a => !cn.includes(a))[0];
+      if (related) msg += "<br>📡 관련 공지: “" + esc(related.title) + "”";
+      qSetHint(msg, "ok");
+      qSetChips([]);
+    }
+    function qApplyAlert(cand, opt) {
+      const city = cand.entry.city, cs = getCity(city), al = cand.alert;
+      qApplyOptions(opt);
+      state.mode = "bus"; state.detourAuto = true; qSyncOptionUI();
+      if (state.city !== city) switchCity(city);
+      const pair = defaultPair(cs);
+      state.from = pair[0]; state.to = pair[1];
+      runSearch(); qScrollResults();
+      const msg = "📡 오늘 공지에서 <b>" + esc(cand.hit.toUpperCase()) + "</b> 관련 소식을 찾았어요 — " + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> 전환 · 🚌 <b>버스 직행 우선</b> · 🚧 <b>우회 ON</b>으로 기본 경로(" + biHTML(stationBi(city, pair[0])) + " → " + biHTML(stationBi(city, pair[1])) + ")를 탐색했습니다.<br>📡 공지: “" + esc(al.title) + "”";
+      qSetHint(msg, "warn");
+      qSetChips([]);
+    }
+    function qApplySingle(cand, opt) {
+      const e = cand.entry, city = e.city, cs = getCity(city), flag = qFlag(city);
+      if (e.kind === "station") {
+        const raw = e.raw;
+        qApplyOptions(opt);
+        if (state.city !== city) switchCity(city);
+        state.from = raw; state.to = qDefaultTo(cs, raw);
+        runSearch(); qScrollResults();
+        let msg = "📍 <b>" + biHTML(stationBi(city, raw)) + "</b> — " + flag + " <b>" + esc(cityLabel(city)) + "</b> 자동 전환 · <b>출발지</b>로 세팅했어요. 도착지는 <b>" + biHTML(stationBi(city, state.to)) + "</b> 기준으로 탐색합니다.";
+        if (e.note) msg += "<br><span style='color:#ffd98a'>ℹ " + esc(e.note) + "</span>";
+        const ns = qNotices(cs, raw, null);
+        if (ns.length) msg += "<br>📡 관련 공지: “" + esc(ns[0].title) + "”" + (ns.length > 1 ? " 외 " + (ns.length - 1) + "건" : "");
+        const opts = qOptSummary(opt, false);
+        if (opts.length) msg += "<br><span style='color:#ffe27a'>옵션: " + esc(opts.join(" · ")) + "</span>";
+        qSetHint(msg, "ok");
+        qSetChips(qNeighbors(cs, raw).slice(0, 4).map(s => ({ label: "→ " + esc(stationText(city, s)), onClick: () => qGoto(city, raw, s, opt, false) })));
+        return;
+      }
+      if (e.kind === "busstop") {
+        const st = e.stop, anchor = st.anchor;
+        qApplyOptions(opt);
+        state.mode = "bus"; qSyncOptionUI();
+        if (state.city !== city) switchCity(city);
+        state.from = anchor; state.to = qDefaultTo(cs, anchor);
+        runSearch(); qScrollResults();
+        let msg = "🚌 <b>" + qStopHTML(st) + "</b> 정류장 — " + flag + " <b>" + esc(cityLabel(city)) + "</b> 자동 전환 · <b>" + biHTML(stationBi(city, anchor)) + "</b>역 기준(도보 " + st.walkMin + "분)으로 <b>출발지</b> 세팅 · 🚌 <b>버스 직행 우선</b> 자동 선택 → 도착지 <b>" + biHTML(stationBi(city, state.to)) + "</b> 탐색." +
+          "<br><span style='color:#cfe6ff'>" + esc(busRouteText(st.route)) + "</span>";
+        const opts = qOptSummary(opt, true);
+        if (opts.length) msg += "<br><span style='color:#ffe27a'>옵션: " + esc(opts.join(" · ")) + "</span>";
+        if (st.walkMin > 5) msg += "<br><span style='color:#ffd98a'>ℹ 이 정류장은 인근 역에서 도보 " + st.walkMin + "분 거리라 콜라보 자동 후보(도보 5분 이내)에는 포함되지 않아요.</span>";
+        qSetHint(msg, "ok");
+        qSetChips([]);
+        return;
+      }
+      if (e.kind === "line") {
+        const lk = e.raw, seq = cs.lines[lk].stations, pair = defaultPair(cs);
+        let from = pair.find(s => seq.includes(s));
+        if (!from) { let best = seq[0], bd = -1; for (const s of seq) { const d = (cs.stationLines[s] || []).length; if (d > bd) { bd = d; best = s; } } from = best; }
+        let to = pair.find(s => s !== from) || qDefaultTo(cs, from);
+        if (to === from) to = qDefaultTo(cs, from);
+        qApplyOptions(opt);
+        if (state.city !== city) switchCity(city);
+        state.from = from; state.to = to;
+        runSearch(); qScrollResults();
+        let msg = "🚇 <b>" + esc(qLineName(city, lk)) + "</b> 노선 — " + flag + " <b>" + esc(cityLabel(city)) + "</b> 자동 전환 · 출발지 <b>" + biHTML(stationBi(city, from)) + "</b> 세팅 · 도착지 <b>" + biHTML(stationBi(city, to)) + "</b> 기준으로 탐색합니다.";
+        const ns = qNotices(cs, null, lk);
+        if (ns.length) msg += "<br>📡 관련 공지: “" + esc(ns[0].title) + "”" + (ns.length > 1 ? " 외 " + (ns.length - 1) + "건" : "");
+        const opts = qOptSummary(opt, false);
+        if (opts.length) msg += "<br><span style='color:#ffe27a'>옵션: " + esc(opts.join(" · ")) + "</span>";
+        qSetHint(msg, "ok");
+        qSetChips([]);
+        return;
+      }
+      if (e.kind === "city") {
+        qApplyOptions(opt);
+        if (state.city !== city) switchCity(city);
+        const pair = defaultPair(cs);
+        state.from = pair[0]; state.to = pair[1];
+        runSearch(); qScrollResults();
+        const nat = cityNative(city);
+        let msg = "🌍 <b>" + flag + " " + esc(cityLabel(city)) + (nat && nat !== cityLabel(city) ? " · " + esc(nat) : "") + "</b>으로 자동 전환 — 기본 경로 <b>" + biHTML(stationBi(city, pair[0])) + "</b> → <b>" + biHTML(stationBi(city, pair[1])) + "</b> 탐색. 출발지·도착지를 함께 입력하면 바로 다시 찾아요.";
+        const opts = qOptSummary(opt, false);
+        if (opts.length) msg += "<br><span style='color:#ffe27a'>옵션: " + esc(opts.join(" · ")) + "</span>";
+        qSetHint(msg, "ok");
+        qSetChips([]);
+        return;
+      }
+    }
+    function qLineName(city, lk) {
+      const m = lineMeta(city, lk);
+      return (m.name && m.name !== m.text && !/^\d+$/.test(m.name)) ? (m.text + " · " + m.name) : m.text;
+    }
+    function qChipStation(city, raw) { return biHTML(stationBi(city, raw)); }
+    function qChipStop(st) { return qStopHTML(st) + " <span class='qc-nat'>(" + esc(qRouteShort(st)) + ")</span>"; }
+    function qComboLabel(combo, fuzzy) {
+      const city = combo.city, fe = combo.from.entry, te = combo.to.entry;
+      const fTxt = fe.kind === "busstop" ? ("🚌 " + qChipStop(fe.stop)) : qChipStation(city, fe.raw);
+      const tTxt = te.kind === "busstop" ? ("🚌 " + qChipStop(te.stop)) : qChipStation(city, te.raw);
+      return (fuzzy ? "혹시 · " : "") + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> · " + fTxt + " <span class='qc-nat'>→</span> " + tTxt;
+    }
+    function qSingleLabel(c, fuzzy) {
+      const e = c.entry, city = e.city;
+      if (e.kind === "alert") return "📡 " + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> · 오늘 공지: " + esc((c.hit || "").toUpperCase()) + " — " + esc(c.alert ? c.alert.title : "");
+      let body = "";
+      if (e.kind === "station") body = "🚇 " + biHTML(stationBi(city, e.raw));
+      else if (e.kind === "busstop") body = "🚌 " + qChipStop(e.stop);
+      else if (e.kind === "line") { body = "🚇 " + esc(qLineName(city, e.raw)) + " 노선"; }
+      else if (e.kind === "city") { const nat = cityNative(city); body = "🌍 " + esc(cityLabel(city)) + (nat && nat !== cityLabel(city) ? " <span class='qc-nat'>" + esc(nat) + "</span>" : ""); }
+      return (fuzzy ? "혹시 · " : "") + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> · " + body;
+    }
+    function qFail(raw, opt, reason) {
+      qApplyOptions(opt);
+      qSetHint("❌ " + (reason || "검색 결과를 찾지 못했어요.") + "<br>아래 <b>예시 검색</b>을 눌러 보거나, 다른 이름(한국어·모국어·영문)이나 형식(<b>출발 → 도착</b>, <b>출발에서 도착</b>)으로 다시 입력해 주세요.<br><span style='color:#93b7d6'>🚌 버스 예: 강남역 버스 · 광화문에서 강남역 버스 · 세종대로 버스 · 9401 · 11번 · M42</span>", "err");
+      qSetChips(qExampleChips());
+    }
+    function qRun(rawInput) {
+      const raw = String(rawInput == null ? "" : rawInput).trim();
+      if (!raw) { qResetHint(); return { kind: "empty" }; }
+      const res = qResolve(raw);
+      if (res.error === "options-only") {
+        qApplyOptions(res.opt);
+        qSetHint("옵션만 적용했어요 (<b>" + esc(qOptSummary(res.opt, false).join(" · ")) + "</b>). 출발지와 도착지를 함께 입력해 주세요 — 예: <b>시청에서 강남 심야</b>", "warn");
+        qSetChips(qExampleChips());
+        return { kind: "options-only", opt: res.opt };
+      }
+      if (res.error) { qResetHint(); return { kind: "empty" }; }
+      if (res.combos) {
+        if (res.combos.length) {
+          const idx = qIndex();
+          const top = res.combos[0];
+          const close = res.combos.filter(c => c.total >= top.total - 30);
+          const uniq = [];
+          for (const c of close) {
+            const key = c.city + "|" + c.fa + "|" + c.ta + "|" + c.from.entry.kind + "|" + c.to.entry.kind;
+            if (!uniq.some(u => u._k === key)) { c._k = key; uniq.push(c); }
+          }
+          if (top.same) { qApplySame(top.city, top.fa, res.opt); return { kind: "same", combo: top }; }
+          if (uniq.length === 1) { qApplyCombo(top, res.opt); return { kind: "combo", combo: top }; }
+          qSetHint("🤔 출발지·도착지 후보가 여러 개예요 — 아래에서 하나를 고르면 바로 탐색합니다.", "");
+          qSetChips(uniq.slice(0, 4).map(c => ({ label: qComboLabel(c, false), onClick: () => qApplyCombo(c, res.opt) })));
+          return { kind: "combo-chips", combos: uniq.slice(0, 4) };
+        }
+        const fl = qLooseCands(res.fromText, res.opt), tl = qLooseCands(res.toText, res.opt);
+        const fz = [];
+        for (const f of fl.list) for (const t of tl.list) {
+          if (f.entry.city !== t.entry.city) continue;
+          const fa = qAnchorOf(f.entry), ta = qAnchorOf(t.entry);
+          fz.push({ city: f.entry.city, from: f, to: t, total: f.score + t.score, same: fa === ta, fa: fa, ta: ta, fuzzy: !fl.exact || !tl.exact });
+        }
+        fz.sort((a, b) => b.total - a.total || (qIndex().cityOrder[a.city] || 0) - (qIndex().cityOrder[b.city] || 0));
+        if (fz.length) {
+          const topF = fz[0].total;
+          const u = [];
+          for (const c of fz) {
+            if (c.total < topF - 70) continue;
+            const key = c.city + "|" + c.from.entry._i + "|" + c.to.entry._i;
+            if (!u.some(x => x._k === key)) { c._k = key; u.push(c); }
+            if (u.length >= 4) break;
+          }
+          qSetHint("🤔 정확히 일치하는 이름이 없어요. <b>혹시 이걸 찾으셨나요?</b> 아래 후보를 눌러 바로 탐색해 보세요.", "warn");
+          qSetChips(u.map(c => ({ label: qComboLabel(c, true), onClick: () => c.same ? qApplySame(c.city, c.fa, res.opt) : qApplyCombo(c, res.opt) })));
+          return { kind: "fuzzy-chips", combos: u };
+        }
+        qFail(raw, res.opt, "‘<b>" + esc(res.fromText) + "</b>’ 또는 ‘<b>" + esc(res.toText) + "</b>’에 맞는 역·정류장을 찾지 못했어요.");
+        return { kind: "error" };
+      }
+      const singles = res.single || [];
+      if (singles.length) {
+        const top = singles[0], second = singles[1];
+        const gap = second ? top.score - second.score : 999;
+        if (gap >= 25) { qApplySingle(top, res.opt); return { kind: "single", cand: top }; }
+        const near = singles.filter(c => c.score >= top.score - 25);
+        const uniq = [];
+        for (const c of near) {
+          const key = c.entry.kind + "|" + c.entry.city + "|" + c.entry.raw;
+          if (!uniq.some(u => u._k === key)) { c._k = key; uniq.push(c); }
+          if (uniq.length >= 4) break;
+        }
+        qSetHint("🤔 여러 후보가 있어요 — 하나를 고르면 해당 도시로 자동 전환해 바로 탐색합니다. <span style='color:#93b7d6'>(같은 이름이 여러 도시에 있을 수 있어요)</span>", "");
+        qSetChips(uniq.map(c => ({ label: qSingleLabel(c, false), onClick: () => qApplySingle(c, res.opt) })));
+        return { kind: "single-chips", cands: uniq };
+      }
+      const am = qAlertMatches(raw);
+      if (am.length) {
+        qSetHint("📡 노선 데이터에는 없지만 <b>오늘 알림(공지)</b>에서 ‘<b>" + esc((am[0].hit || "").toUpperCase()) + "</b>’ 관련 소식을 찾았어요 — 아래를 누르면 해당 도시로 전환해 공지를 반영합니다.", "warn");
+        qSetChips(am.slice(0, 4).map(c => ({ label: qSingleLabel(c, false), onClick: () => qApplyAlert(c, res.opt) })));
+        return { kind: "alert-chips", alerts: am.slice(0, 4) };
+      }
+      const fz = qFuzzyEntries(res.text || raw, res.opt, ["station", "busstop"]).filter(c => c.score >= 350);
+      if (fz.length) {
+        const topZ = fz[0].score;
+        const uniq = [];
+        for (const c of fz) {
+          if (c.score < topZ - 60) continue;
+          const key = c.entry.kind + "|" + c.entry.city + "|" + c.entry.raw;
+          if (!uniq.some(u => u._k === key)) { c._k = key; uniq.push(c); }
+          if (uniq.length >= 4) break;
+        }
+        qSetHint("🔍 ‘<b>" + esc(raw) + "</b>’와 정확히 일치하는 이름이 없어요. <b>혹시 이걸 찾으셨나요?</b>", "warn");
+        qSetChips(uniq.map(c => ({ label: qSingleLabel(c, true), onClick: () => qApplySingle(c, res.opt) })));
+        return { kind: "fuzzy-chips", cands: uniq };
+      }
+      qFail(raw, res.opt, "‘<b>" + esc(raw) + "</b>’에 맞는 역·정류장·노선을 찾지 못했어요.");
+      return { kind: "error" };
+    }
+    function initTimeSelect() {
+      const sel = $("timeInput"); if (!sel || sel.tagName !== "SELECT") return;
+      const times = [];
+      for (let m = 0; m < 24 * 60; m += 30) {
+        const h = String(Math.floor(m / 60)).padStart(2, "0"), mi = String(m % 60).padStart(2, "0");
+        times.push(h + ":" + mi);
+      }
+      if (!times.includes("23:40")) times.push("23:40");
+      times.sort();
+      sel.innerHTML = times.map(t => '<option value="' + t + '">' + t + '</option>').join("");
+      sel.value = state.time || "13:00";
+    }
+    function initQuickSearch() {
+      const input = $("quickSearch"); if (!input) return;
+      const go = () => { const v = input.value.trim(); if (!v) { qResetHint(); return; } qRun(v); };
+      input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } });
+      if ($("quickGo")) $("quickGo").addEventListener("click", go);
+      if ($("quickClear")) $("quickClear").addEventListener("click", () => { input.value = ""; qResetHint(); input.focus(); });
+      qResetHint();
+    }
+
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
-    window.__collabRouter = { state: state, getCity: getCity, computePlan: computePlan, getProfile: getProfile, defaultPair: defaultPair };
+    window.__collabRouter = { state: state, getCity: getCity, computePlan: computePlan, getProfile: getProfile, defaultPair: defaultPair,
+      busRouteInfo: busRouteInfo, quick: { resolve: qResolve, run: qRun, index: qIndex, match: qMatchEntries, options: qExtractOptions } };
   })();
   </script>
 </body>
