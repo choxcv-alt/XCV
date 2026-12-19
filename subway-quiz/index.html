@@ -6957,9 +6957,11 @@
     var offYv = (sh - sc.h * kVis) / 2 + S.panY;
     var visL = Math.max(0, (-offXv) / kVis), visT = Math.max(0, (-offYv) / kVis);
     var visR = Math.min(sc.w, (sw - offXv) / kVis), visB = Math.min(sc.h, (sh - offYv) / kVis);
+    DBG.vis = [Math.round(visL), Math.round(visT), Math.round(visR), Math.round(visB), Math.round(kVis * 1000), sw, sh, Math.round(S.panX), Math.round(S.panY)];
 
     var placed = [];
     S.stArr.forEach(function (s) {
+      if (activeLine && s.name !== focusSt && (s.lines || []).indexOf(activeLine) < 0) return;
       var r = s.isX ? 7.6 : 5.4;
       placed.push([s.p[0] - r, s.p[1] - r, s.p[0] + r, s.p[1] + r]);
     });
@@ -7037,10 +7039,12 @@
     var count = 0;
     cands.forEach(function (s) {
       if (s.lab) s.lab.classList.add("hide");
+      if (activeLine && s.name !== focusSt && (s.lines || []).indexOf(activeLine) < 0) s.skip = true;
+      else s.skip = false;
     });
     [[1, false], [0.87, false], [0.76, false], [0.66, true]].forEach(function (pass, pi) {
       cands.forEach(function (s) {
-        if (done[s.name]) return;
+        if (done[s.name] || s.skip) return;
         if (pi > 0 && s.name === focusSt) return;
         if (tryPlace(s, pass[0], pass[1])) { done[s.name] = 1; count += 1; }
       });
