@@ -1,9 +1,10 @@
-const CACHE = "subway-quiz-v10";
-/* 버전 쿼리(?v=22)를 붙인 파일은 index.html의 <script src>와 같은 주소로 맞춰 미리 캐시한다 */
+const CACHE = "subway-quiz-v11";
+/* 버전 쿼리(?v=23)를 붙인 파일은 index.html의 <script src>와 같은 주소로 맞춰 미리 캐시한다 */
 const PRECACHE = [
   "./",
   "./index.html",
-  "./sch-data.js?v=22",
+  "./sch-data.js?v=23",
+  "./transit-modes.js?v=23",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
@@ -66,7 +67,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   const isPage = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("index.html");
-  const isData = /\/(sch-data|packs)\.js$/.test(url.pathname);
+  const isData = /\/(sch-data|packs|transit-modes)\.js$/.test(url.pathname);
 
   if (isPage || isData) {
     event.respondWith(

@@ -834,6 +834,129 @@
       grid-template-columns: repeat(2, 1fr);
     }
 
+    .mode-tabs.four {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .mode-tabs.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* 🧭 환승 길찾기 보기 버튼 */
+    .route-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .route-choice {
+      display: grid;
+      grid-template-columns: 26px 1fr auto;
+      grid-template-rows: auto auto;
+      align-items: center;
+      column-gap: 10px;
+      row-gap: 2px;
+      width: 100%;
+      text-align: left;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .route-choice .rc-idx {
+      grid-row: 1 / span 2;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .route-choice .rc-main {
+      grid-column: 2;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .route-choice .rc-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.55), 0 0 8px currentColor;
+    }
+
+    .route-choice .rc-arrow {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--text-sub);
+    }
+
+    .route-choice .rc-sub {
+      grid-column: 2;
+      grid-row: 2;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .route-choice .rc-go {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--text-sub);
+    }
+
+    .route-choice.selected {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+    }
+
+    .route-choice.selected .rc-idx {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .route-choice.correct-reveal {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--ok) 30%, transparent);
+    }
+
+    .route-choice.wrong-pick {
+      border-color: var(--bad);
+    }
+
+    .route-choice:disabled {
+      cursor: default;
+      opacity: 0.9;
+    }
+
+    .fb-arrow {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--text-sub);
+      align-self: center;
+    }
+
     .mode-btn.active {
       background: var(--surface);
       color: var(--text);
@@ -842,7 +965,7 @@
 
     @media (max-width: 400px) {
       .only-wide { display: none; }
-      .mode-btn { font-size: 11.5px; padding: 9px 3px; }
+      .mode-btn { font-size: 10.5px; padding: 9px 2px; letter-spacing: -0.03em; white-space: nowrap; }
     }
 
     @media (max-width: 340px) {
@@ -2159,6 +2282,49 @@
     .sch-pop-tag { display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 6px; font-size: 9px; font-weight: 800; letter-spacing: 0.02em; background: rgba(61, 245, 185, 0.16); color: #5df5c0; border: 1px solid rgba(61, 245, 185, 0.35); vertical-align: 2px; }
     .sch-open-top { border-color: #22d3ee !important; background: linear-gradient(180deg, #172a44, #0f172a) !important; color: #f2fdff !important; font-weight: 900 !important; box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.18), 0 0 14px rgba(34, 211, 238, 0.4), 0 2px 6px rgba(15, 23, 42, 0.35) !important; }
     .sch-open-top:active { transform: translateY(1px); }
+
+    /* ═══════════ 🌐 전국·전세계 통합 도식화 노선도 ═══════════ */
+    .sch-city-all { border-color: rgba(255, 214, 107, 0.45) !important; background: linear-gradient(180deg, rgba(90, 68, 18, 0.35), rgba(20, 16, 6, 0.35)) !important; }
+    .sch-city-all .c-name { color: #ffe6a8; }
+    .sch-city-all .c-sub b { color: #ffd66b; }
+    .sch-city-all.active { border-color: #ffd66b !important; background: linear-gradient(180deg, rgba(255, 214, 107, 0.28), rgba(255, 214, 107, 0.06)) !important; box-shadow: 0 0 14px rgba(255, 214, 107, 0.35) !important; }
+    .sch-region { cursor: pointer; }
+    .sch-region .rg-card { transition: stroke 0.2s ease, filter 0.2s ease; }
+    .sch-region.conquered .rg-card { stroke: #ffd66b !important; stroke-opacity: 0.95; filter: drop-shadow(0 0 5px rgba(255, 214, 107, 0.55)); }
+    .sch-region.conquered .rg-name { fill: #fff7dc; }
+    .rg-mini .sch-line { opacity: 0.3; transition: opacity 0.25s ease; }
+    .rg-mini .sch-line-under { opacity: 0.35; }
+    .rg-mini .sch-line.lit { opacity: 1; filter: drop-shadow(0 0 2px rgba(125, 255, 216, 0.85)); }
+    .rg-mini .sch-line-under.lit { opacity: 0.9; }
+    .rg-mini .sch-dot { opacity: 0.42; }
+    .rg-mini .sch-dot.lit { opacity: 1; fill: #3df5b9; stroke: #eafff8; }
+    .rg-mini .sch-dot.sel { opacity: 1; fill: #fff; stroke: #22d3ee; stroke-width: 1.6; }
+    .sch-svg.filtering .sch-region.off { opacity: 0.14; }
+    .sch-trunk-lab { pointer-events: none; }
+    .sch-trunk-lab text { font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; letter-spacing: -0.02em; }
+    .sch-backland { pointer-events: none; }
+    .sch-zoomlo .rg-lab-hide { display: none; }
+    .sch-dot { transition: opacity 0.2s ease; }
+    .sch-pop-open { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 8px; padding: 8px 10px; border-radius: 11px; border: 1px solid rgba(34, 211, 238, 0.55); background: linear-gradient(180deg, rgba(14, 70, 102, 0.95), rgba(8, 40, 64, 0.95)); color: #b8f2ff; font-size: 12px; font-weight: 900; cursor: pointer; }
+    .sch-pop-open:active { transform: translateY(1px); }
+    .sch-country { cursor: pointer; }
+    .sch-country .wc-card { transition: stroke 0.2s ease, filter 0.2s ease; }
+    .sch-country.conquered .wc-card { stroke: #ffd66b; filter: drop-shadow(0 0 5px rgba(255, 214, 107, 0.55)); }
+    .sch-country .wc-mini .sch-line { opacity: 0.55; }
+    .sch-country .wc-mini .sch-line.lit { opacity: 1; filter: drop-shadow(0 0 1.5px rgba(125, 255, 216, 0.85)); }
+    .sch-svg.zoomlo .wc-cell-lab { display: none; }
+    .sch-svg.zoomlo .rg-lab-hide { display: none; }
+
+    /* 🧭 환승 길찾기 경로 강조 */
+    .sch-svg.pathmode .sch-line:not(.pathline), .sch-svg.pathmode .sch-line-under:not(.pathline) { opacity: 0.1; }
+    .sch-svg.pathmode .sch-line.pathline { stroke-width: 10px; }
+    .sch-svg.pathmode .sch-station.offpath { opacity: 0.22; }
+    .sch-svg.pathmode .sch-station.onpath { opacity: 1; }
+    .sch-path-glow { fill: none; stroke: #3df5b9; stroke-width: 16; opacity: 0.22; stroke-linecap: round; stroke-linejoin: round; filter: blur(3px); }
+    .sch-path-core { fill: none; stroke: #7dffd8; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 12 8; animation: schPathDash 1.1s linear infinite; }
+    @keyframes schPathDash { to { stroke-dashoffset: -20; } }
+    .sch-path-dot { fill: #eafff8; stroke: #3df5b9; stroke-width: 2.2; }
+    .sch-svg.pathmode .sch-label .lab-ko { fill: #eafff8; }
     .mh-sch { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; padding: 5px 10px; border-radius: 999px; border: 1px solid #22d3ee; background: linear-gradient(180deg, #172a44, #0f172a); color: #f2fdff; font-size: 10.5px; font-weight: 900; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35), 0 0 0 2px rgba(34, 211, 238, 0.14); }
     .mh-sch:active { transform: translateY(1px); }
     .pp-sch { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid #22d3ee; background: linear-gradient(180deg, #172a44, #0f172a); color: #f2fdff; font-size: 11px; font-weight: 900; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.4), 0 0 0 2px rgba(34, 211, 238, 0.18); }
@@ -2199,8 +2365,8 @@
 <body>
   <nav id="xcvHubNav" aria-label="게임 전환 및 허브">
     <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
-    <a class="sub active" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=22" aria-label="지하철 노선 맞추기로 전환" aria-current="page">🚇 지하철</a>
-    <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=22" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
+    <a class="sub active" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=23" aria-label="지하철 노선 맞추기로 전환" aria-current="page">🚇 지하철</a>
+    <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=23" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
     <span class="xcv-nav-spacer"></span>
     <span class="xcv-nav-title">SUBWAY · LINE QUIZ</span>
   </nav>
@@ -2216,8 +2382,8 @@
       if (/subway-quiz|bus-quiz/.test(p)) {
         /* 웹(GitHub Pages·로컬 미리보기) */
         if (a[0]) a[0].setAttribute("href", "../");
-        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=22");
-        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=22");
+        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=23");
+        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=23");
       } else if (/\/(subway|bus)(\/|$)/.test(p)) {
         /* 통합 앱 번들(www/subway/index.html, www/bus/index.html) */
         if (a[0]) a[0].setAttribute("href", "../index.html");
@@ -2279,6 +2445,12 @@
       <button class="mode-btn active" data-mode="core" id="modeCore">⚡ 기본 노선</button>
       <button class="mode-btn" data-mode="master" id="modeMaster">🔥 환승 마스터</button>
       <button class="mode-btn" data-mode="time" id="modeTime">⏱️ <span class="only-wide">60초 </span>블리츠</button>
+      <button class="mode-btn" data-mode="route" id="modeRoute">🧭 환승 길찾기</button>
+    </div>
+
+    <div class="xcv-quick-row" id="quickRow">
+      <button class="xcv-quick-btn" id="passportBtn" type="button">🎫 패스포트 <span class="q-pct" id="passportPct">0%</span></button>
+      <button class="xcv-quick-btn danger" id="missionBtn" type="button">🚨 돌발 미션</button>
     </div>
 
     <div class="hud">
@@ -2428,7 +2600,8 @@
     </section>
   </div>
 
-  <script src="sch-data.js?v=22"></script>
+  <script src="sch-data.js?v=23"></script>
+  <script src="transit-modes.js?v=23"></script>
   <script>
     const PACKS = {
       seoul: {
@@ -4565,6 +4738,12 @@
     function speakQuestion() {
       if (!ttsEnabled || !current) return;
       const urgent = mode === "time" && timeLeft <= 15;
+      if (mode === "route") {
+        const a = stationBilingual({ name: current.from });
+        const b = stationBilingual({ name: current.to });
+        speak(`${a.ko || current.from}역에서 ${b.ko || current.to}역까지 최소 환승 노선 조합은 무엇일까요?`, urgent ? "urgent" : "question");
+        return;
+      }
       speak(buildQuestionSpeech(), urgent ? "urgent" : "question");
     }
 
@@ -4658,7 +4837,7 @@
       const p = getPack();
       const pool = getPool();
       const stations = getStations().length;
-      const mt = mode === "master" ? " · 환승 마스터" : "";
+      const mt = mode === "master" ? " · 환승 마스터" : mode === "route" ? " · 환승 길찾기" : "";
       const metaPacks = META_PACKS[city];
       const nId = nationOfCity(city);
       const theme = packThemeFor(city);
@@ -5136,6 +5315,27 @@
     function renderSelectedPreview() {
       const box = document.getElementById("selectedPreview");
       box.innerHTML = "";
+      if (mode === "route") {
+        if (!current || !current.options) return;
+        const idx = Number(Array.from(selected)[0]);
+        const opt = current.options[idx];
+        if (!opt) return;
+        const pk = PACKS[current._city] || getPack();
+        opt.lines.forEach((id, i) => {
+          if (i > 0) {
+            const ar = document.createElement("span");
+            ar.className = "fb-arrow";
+            ar.textContent = "→";
+            box.appendChild(ar);
+          }
+          const chip = document.createElement("span");
+          chip.className = "line-chip";
+          chip.style.background = (pk.lines[id] || {}).color || "#7fb8dd";
+          chip.textContent = (pk.lines[id] || {}).name || id;
+          box.appendChild(chip);
+        });
+        return;
+      }
       const pack = getPack();
       getPool().filter((id) => selected.has(id)).forEach((id) => {
         const chip = document.createElement("span");
@@ -5254,10 +5454,17 @@
       doubleActive = false;
       const bd = document.getElementById("doubleBtn");
       if (bd && !usedDouble) bd.classList.remove("listening");
-      if (deck.length === 0) {
-        deck = shuffle(getStations());
+      if (subwayMission && subwayMission.isActive()) subwayMission.cancel();
+      const isRoute = mode === "route";
+      if (isRoute) {
+        current = genRouteQuestion();
+        if (!current) { mode = "core"; document.getElementById("modeCore").classList.add("active"); document.getElementById("modeRoute").classList.remove("active"); return nextQuestion(); }
+      } else {
+        if (deck.length === 0) {
+          deck = shuffle(getStations());
+        }
+        current = deck.pop();
       }
-      current = deck.pop();
       qNumber += 1;
       selected.clear();
       locked = false;
@@ -5268,26 +5475,40 @@
         voiceLang = CITY_DEFAULT_LANG[getActiveCity()] || "ko-KR";
         updateVoiceLangLabel();
       }
-      const actKey = getActiveCity();
+      const actKey = isRoute ? current._city : getActiveCity();
+      if (isRoute) voiceLang = CITY_DEFAULT_LANG[actKey] || voiceLang;
       const regionN = NATIONS.find((n) => n.id === nationOfCity(actKey)) || NATIONS[0];
       const regionTag = city === "korea"
-        ? `🇰🇷 한국 전국 · ${pack.label}`
+        ? `🇰🇷 한국 전국 · ${packLabelOf(actKey)}`
         : city === "world"
         ? `🌍 전세계 · ${cityBilingual(actKey)}`
         : `${regionN.flag} ${cityBilingual(actKey)}`;
       document.getElementById("qMeta").textContent =
-        `${qNumber}번째 역 · ${regionTag}${mode === "time" ? " · ⏱️ 타임어택" : ""}`;
-      renderStationDisplay();
+        `${qNumber}번째 ${isRoute ? "경로" : "역"} · ${regionTag}${mode === "time" ? " · ⏱️ 타임어택" : isRoute ? " · 🧭 최소 환승" : ""}`;
+      if (isRoute) {
+        renderRouteQuestion();
+      } else {
+        renderStationDisplay();
+        const qh = document.getElementById("qHint");
+        if (qh) qh.textContent = "이 역을 지나는 노선을 모두 선택하세요";
+      }
       const pidKey = applyPidHeader();
       fillPidXfer("", false);
       beginPidEta();
       {
         const hdr = pidHeaderFor(pidKey);
-        const stnNow = stationDisplayText(current);
-        updatePidTicker(
-          "◆ " + hdr + " ◆ 이번 역 " + stnNow + " ◆ 이 역을 지나는 노선을 모두 알려 주세요 ◆" +
-          (mode === "time" ? " 60초 블리츠 ◆" : "")
-        );
+        if (isRoute) {
+          updatePidTicker(
+            "◆ " + hdr + " ◆ 출발 " + current.from + " → 도착 " + current.to + " ◆ 최소 환승 노선 조합을 고르세요 ◆" +
+            (mode === "time" ? " 60초 블리츠 ◆" : "")
+          );
+        } else {
+          const stnNow = stationDisplayText(current);
+          updatePidTicker(
+            "◆ " + hdr + " ◆ 이번 역 " + stnNow + " ◆ 이 역을 지나는 노선을 모두 알려 주세요 ◆" +
+            (mode === "time" ? " 60초 블리츠 ◆" : "")
+          );
+        }
       }
       document.getElementById("selectedPreview").innerHTML = "";
       document.getElementById("feedbackBox").className = "feedback";
@@ -5299,6 +5520,10 @@
         b.classList.remove("selected", "correct-reveal");
         b.disabled = false;
       });
+      document.querySelectorAll(".route-choice").forEach((b) => {
+        b.classList.remove("selected", "correct-reveal", "wrong-pick");
+        b.disabled = false;
+      });
 
       const submitBtn = document.getElementById("submitBtn");
       submitBtn.textContent = "정답 확인";
@@ -5306,9 +5531,19 @@
       document.getElementById("clearBtn").classList.remove("hidden");
 
       speakQuestion();
+      /* 🚨 주기적 돌발 미션: 5·9·13…번째 문제에서 자동 발동 (타임어택 제외) */
+      if (!isRoute || true) {
+        if (mode !== "time" && qNumber > 1 && (qNumber - 1) % 4 === 0) {
+          clearTimeout(subwayMissionAutoTimer);
+          subwayMissionAutoTimer = setTimeout(() => { if (!locked) startSubwayMission(false); }, 420);
+        }
+      }
     }
 
+    let subwayMissionAutoTimer = null;
+
     function checkAnswer() {
+      if (mode === "route") { checkRouteAnswer(); return; }
       if (locked) {
         if (hearts <= 0) showGameOver();
         else nextQuestion();
@@ -5345,6 +5580,7 @@
       const ansLabel = current.lines.map((id) => pack.lines[id].name).join(" · ");
       fillPidXfer(ansLabel, isCorrect);
       arrivePid(isCorrect);
+      const mMult = subwayMission ? subwayMission.answer(isCorrect) : 0;
 
       if (isCorrect) {
         const prevFever = feverIndex(combo);
@@ -5358,10 +5594,12 @@
         let gained = 100 + Math.min(100, (combo - 1) * 20) + speedBonus;
         if (doubleActive) gained *= 2;
         gained = Math.round(gained * feverMult);
+        if (mMult) gained *= mMult;
         score += gained;
         fb.className = "feedback show ok anim-pop";
-        fbHead.textContent = `정답! +${gained}점${feverMult > 1 ? ` 🔥×${feverMult}피버` : ""}${doubleActive ? " (×2배팅)" : ""}${speedBonus ? ` ⚡스피드+${speedBonus}` : ""}${combo >= 2 ? ` (${combo}콤보)` : ""}`;
+        fbHead.textContent = `정답! +${gained}점${feverMult > 1 ? ` 🔥×${feverMult}피버` : ""}${doubleActive ? " (×2배팅)" : ""}${mMult ? ` 🚨×${mMult}돌발` : ""}${speedBonus ? ` ⚡스피드+${speedBonus}` : ""}${combo >= 2 ? ` (${combo}콤보)` : ""}`;
         playTone(true);
+        recordSubwayPassport(current._city || getActiveCity(), [current.name]);
         const ph = ttsPhrase();
         const isDouble = doubleActive;
         const hotCombo = combo >= 3;
@@ -5412,6 +5650,7 @@
     function showGameOver() {
       stopTimer();
       stopPidEta();
+      if (subwayMission) subwayMission.cancel();
       document.getElementById("playArea").classList.add("hidden");
       const card = document.getElementById("resultCard");
       card.classList.add("show");
@@ -5504,6 +5743,7 @@
     function startGame(newMode) {
       stopTimer();
       if (newMode) mode = newMode;
+      if (subwayMission) subwayMission.cancel();
       usedDouble = false; doubleActive = false;
       const bd = document.getElementById("doubleBtn");
       if (bd) { bd.disabled = false; bd.style.opacity = "1"; bd.classList.remove("listening"); }
@@ -5514,13 +5754,17 @@
       hearts = 3;
       timeLeft = 60;
       qNumber = 0;
-      deck = shuffle(getStations());
+      deck = mode === "route" ? [] : shuffle(getStations());
 
       const masterBtn = document.getElementById("modeMaster");
       const hasMaster = META_CITIES.includes(city) || Boolean(getPack().masterStations);
       masterBtn.classList.toggle("hidden", !hasMaster);
       const tabsEl = document.getElementById("modeTabs");
-      if (tabsEl) tabsEl.classList.toggle("two", !hasMaster);
+      if (tabsEl) {
+        tabsEl.classList.remove("two");
+        tabsEl.classList.toggle("four", hasMaster);
+        tabsEl.classList.toggle("three", !hasMaster);
+      }
       if (mode === "master" && !hasMaster) {
         mode = "core";
         document.querySelectorAll(".mode-btn").forEach((b) => b.classList.remove("active"));
@@ -5531,11 +5775,496 @@
       document.getElementById("playArea").classList.remove("hidden");
       updateHud();
       nextQuestion();
-      if (!META_CITIES.includes(city)) renderGrid();
+      if (!META_CITIES.includes(city) && mode !== "route") renderGrid();
       applyPackTheme();
       renderPackNote();
       updateTracker();
       if (mode === "time") startTimer();
+    }
+
+    /* ══════════════════════════════════════════════════════════════════
+       🧭 환승 길찾기 퀴즈 (실제 역 그래프 최소 환승 경로 BFS/Dijkstra)
+       ══════════════════════════════════════════════════════════════════ */
+    const ROUTE_GRAPH_CACHE = {};
+    function routeGraph(cityKey) {
+      if (ROUTE_GRAPH_CACHE[cityKey]) return ROUTE_GRAPH_CACHE[cityKey];
+      const pack = PACKS[cityKey];
+      const sub = window.SCH_SUBWAY || { order: {}, loop: {} };
+      const order = (sub.order && sub.order[cityKey]) || {};
+      const loopSet = new Set((sub.loop && sub.loop[cityKey]) || []);
+      const stationLines = new Map();
+      ["coreStations", "masterStations"].forEach((g) => (pack[g] || []).forEach((st) => {
+        const cur = stationLines.get(st.name) || new Set();
+        (st.lines || []).forEach((l) => cur.add(l));
+        stationLines.set(st.name, cur);
+      }));
+      Object.keys(order).forEach((lk) => (order[lk] || []).forEach((nm) => {
+        if (!stationLines.has(nm)) stationLines.set(nm, new Set([lk]));
+      }));
+      const adj = new Map();
+      const addEdge = (a, b, line) => {
+        if (!a || !b || a === b) return;
+        if (!adj.has(a)) adj.set(a, []);
+        adj.get(a).push({ to: b, line });
+      };
+      Object.keys(order).forEach((lk) => {
+        const arr = order[lk] || [];
+        if (arr.length < 2 || !pack.lines[lk]) return;
+        for (let i = 0; i < arr.length - 1; i += 1) { addEdge(arr[i], arr[i + 1], lk); addEdge(arr[i + 1], arr[i], lk); }
+        if (loopSet.has(lk) && arr.length > 4) { addEdge(arr[arr.length - 1], arr[0], lk); addEdge(arr[0], arr[arr.length - 1], lk); }
+      });
+      const g = { city: cityKey, pack, stationLines, adj, names: Array.from(stationLines.keys()) };
+      ROUTE_GRAPH_CACHE[cityKey] = g;
+      return g;
+    }
+
+    /** 최소 환승(동률이면 최소 정거장) 경로 — 상태 = (역, 현재 노선) */
+    function findMinTransferPath(cityKey, from, to) {
+      if (!from || !to || from === to) return null;
+      const g = routeGraph(cityKey);
+      const linesAt = (st) => Array.from(g.stationLines.get(st) || []);
+      const startLines = linesAt(from);
+      if (!startLines.length) return null;
+      const SEP = "\u0001";
+      const keyOf = (st, l) => st + SEP + l;
+      const best = new Map();
+      const prev = new Map();
+      const pq = [];
+      const less = (a, b) => (a.t !== b.t ? a.t < b.t : a.s < b.s);
+      function push(it) {
+        pq.push(it);
+        let i = pq.length - 1;
+        while (i > 0) {
+          const p = (i - 1) >> 1;
+          if (less(pq[i], pq[p])) { const tmp = pq[i]; pq[i] = pq[p]; pq[p] = tmp; i = p; } else break;
+        }
+      }
+      function pop() {
+        const top = pq[0];
+        const last = pq.pop();
+        if (pq.length) {
+          pq[0] = last;
+          let i = 0;
+          for (;;) {
+            let l = i * 2 + 1, r = l + 1, m = i;
+            if (l < pq.length && less(pq[l], pq[m])) m = l;
+            if (r < pq.length && less(pq[r], pq[m])) m = r;
+            if (m === i) break;
+            const tmp = pq[i]; pq[i] = pq[m]; pq[m] = tmp; i = m;
+          }
+        }
+        return top;
+      }
+      startLines.forEach((l) => {
+        const k = keyOf(from, l);
+        best.set(k, { t: 0, s: 0 });
+        prev.set(k, null);
+        push({ st: from, line: l, t: 0, s: 0, k });
+      });
+      let goal = null;
+      while (pq.length) {
+        const cur = pop();
+        const bk = best.get(cur.k);
+        if (!bk || bk.t !== cur.t || bk.s !== cur.s) continue;
+        if (cur.st === to) { goal = cur; break; }
+        const edges = g.adj.get(cur.st) || [];
+        for (let i = 0; i < edges.length; i += 1) {
+          const e = edges[i];
+          if (e.line !== cur.line) continue;
+          const nk = keyOf(e.to, cur.line);
+          const nt = cur.t, ns = cur.s + 1;
+          const old = best.get(nk);
+          if (!old || nt < old.t || (nt === old.t && ns < old.s)) {
+            best.set(nk, { t: nt, s: ns });
+            prev.set(nk, { from: cur.k, ride: true, line: cur.line });
+            push({ st: e.to, line: cur.line, t: nt, s: ns, k: nk });
+          }
+        }
+        const sl = linesAt(cur.st);
+        for (let i = 0; i < sl.length; i += 1) {
+          const l2 = sl[i];
+          if (l2 === cur.line) continue;
+          const nk = keyOf(cur.st, l2);
+          const nt = cur.t + 1, ns = cur.s;
+          const old = best.get(nk);
+          if (!old || nt < old.t || (nt === old.t && ns < old.s)) {
+            best.set(nk, { t: nt, s: ns });
+            prev.set(nk, { from: cur.k, ride: false, line: l2 });
+            push({ st: cur.st, line: l2, t: nt, s: ns, k: nk });
+          }
+        }
+      }
+      if (!goal) return null;
+      const steps = [];
+      let kk = goal.k;
+      while (kk) {
+        const p = prev.get(kk);
+        const parts = kk.split(SEP);
+        steps.push({ st: parts[0], line: parts[1], ride: !!(p && p.ride) });
+        if (!p) break;
+        kk = p.from;
+      }
+      steps.reverse();
+      const lines = [];
+      const stations = [steps[0].st];
+      steps.forEach((st, i) => {
+        if (i === 0) return;
+        if (st.ride) {
+          if (lines[lines.length - 1] !== st.line) lines.push(st.line);
+          stations.push(st.st);
+        }
+      });
+      return { lines, stations, transfers: Math.max(0, lines.length - 1), stops: Math.max(0, stations.length - 1) };
+    }
+
+    function routeQuestionCity() {
+      if (META_CITIES.includes(city)) {
+        const list = (META_PACKS[city] || []).filter((c) => PACKS[c] && (window.SCH_SUBWAY || {}).order && window.SCH_SUBWAY.order[c]);
+        return list[Math.floor(Math.random() * list.length)] || "seoul";
+      }
+      return city;
+    }
+
+    function findRoutePair(cityKey) {
+      const g = routeGraph(cityKey);
+      const names = g.names.filter((n) => (g.stationLines.get(n) || new Set()).size > 0);
+      if (names.length < 2) return null;
+      let fallback = null;
+      for (let attempt = 0; attempt < 36; attempt += 1) {
+        const a = names[Math.floor(Math.random() * names.length)];
+        let b = names[Math.floor(Math.random() * names.length)];
+        if (a === b) continue;
+        const p = findMinTransferPath(cityKey, a, b);
+        if (!p || !p.lines.length) continue;
+        const good = p.transfers >= 1 && p.stops >= 2 && p.stops <= 16 && p.lines.length <= 4;
+        if (good) return { from: a, to: b, path: p };
+        if (!fallback && p.stops >= 1 && p.stops <= 24 && p.lines.length <= 5) fallback = { from: a, to: b, path: p };
+      }
+      return fallback;
+    }
+
+    function buildRouteOptions(cityKey, pathLines) {
+      const pack = PACKS[cityKey];
+      const pool = Object.keys(pack.lines || {});
+      const textOf = (arr) => arr.map((l) => (pack.lines[l] || {}).name || l).join(" → ");
+      const rndLine = () => pool[Math.floor(Math.random() * pool.length)];
+      const seen = new Set([pathLines.join("|")]);
+      const cands = [];
+      function add(arr) {
+        if (!arr || !arr.length || arr.length > 5) return;
+        for (let i = 0; i < arr.length; i += 1) if (!pack.lines[arr[i]]) return;
+        const k = arr.join("|");
+        if (seen.has(k)) return;
+        seen.add(k);
+        cands.push(arr.slice());
+      }
+      let guard = 0;
+      while (cands.length < 3 && guard < 90) {
+        guard += 1;
+        const kind = Math.floor(Math.random() * 4);
+        let arr;
+        if (kind === 0) {
+          arr = pathLines.slice();
+          const i = Math.floor(Math.random() * arr.length);
+          let nl = rndLine(), t = 0;
+          while (nl === arr[i] && t < 12) { nl = rndLine(); t += 1; }
+          arr[i] = nl;
+        } else if (kind === 1) {
+          arr = pathLines.slice();
+          const pos = 1 + Math.floor(Math.random() * arr.length);
+          arr.splice(pos, 0, rndLine());
+        } else if (kind === 2 && pathLines.length >= 2) {
+          arr = pathLines.slice();
+          arr.splice(Math.floor(Math.random() * arr.length), 1);
+        } else {
+          const len = 1 + Math.floor(Math.random() * Math.min(3, pool.length));
+          arr = [];
+          for (let j = 0; j < len; j += 1) arr.push(rndLine());
+          arr = arr.filter((l, i, a) => i === 0 || l !== a[i - 1]);
+        }
+        add(arr);
+      }
+      const options = [{ lines: pathLines.slice(), correct: true }].concat(cands.slice(0, 3).map((l) => ({ lines: l, correct: false })));
+      for (let i = options.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = options[i]; options[i] = options[j]; options[j] = tmp;
+      }
+      options.forEach((o) => { o.text = textOf(o.lines); });
+      return { options, ansIdx: options.findIndex((o) => o.correct) };
+    }
+
+    function genRouteQuestion() {
+      let ck = routeQuestionCity();
+      let pair = null;
+      for (let t = 0; t < 4 && !pair; t += 1) {
+        ck = routeQuestionCity();
+        pair = findRoutePair(ck);
+      }
+      if (!pair) {
+        const g = routeGraph(ck);
+        for (let i = 0; i < g.names.length - 1 && !pair; i += 1) {
+          for (let j = i + 1; j < g.names.length && !pair; j += 1) {
+            const p = findMinTransferPath(ck, g.names[i], g.names[j]);
+            if (p && p.lines.length) pair = { from: g.names[i], to: g.names[j], path: p };
+          }
+        }
+      }
+      if (!pair) return null;
+      const pack = PACKS[ck];
+      const built = buildRouteOptions(ck, pair.path.lines);
+      const seqNames = pair.path.lines.map((l) => (pack.lines[l] || {}).name || l);
+      return {
+        kind: "route", _city: ck, from: pair.from, to: pair.to,
+        lines: pair.path.lines.slice(), path: pair.path, _path: pair.path,
+        options: built.options, ansIdx: built.ansIdx,
+        note: `최소 환승 경로는 ${seqNames.join(" → ")}! 환승 ${pair.path.transfers}회 · ${pair.path.stops}개 역 구간이에요.`,
+        _passportKeys: [pair.from, pair.to]
+      };
+    }
+
+    function renderRouteQuestion() {
+      if (!current) return;
+      const ck = current._city || getActiveCity();
+      const pack = PACKS[ck];
+      const nameEl = document.getElementById("stationName");
+      const subEl = document.getElementById("stationSub");
+      if (nameEl) nameEl.textContent = `${current.from} → ${current.to}`;
+      if (subEl) { subEl.textContent = `${packLabelOf(ck)} · 최소 환승 경로`; subEl.classList.remove("hidden"); }
+      const qh = document.getElementById("qHint");
+      if (qh) qh.textContent = "출발역에서 도착역까지 최소 환승 노선 조합은?";
+      const grid = document.getElementById("lineGrid");
+      if (!grid) return;
+      grid.className = "line-grid route-grid";
+      grid.innerHTML = "";
+      current.options.forEach((opt, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "route-choice";
+        b.dataset.idx = String(idx);
+        const dots = opt.lines.map((l, i) => {
+          const info = pack.lines[l] || {};
+          const dot = `<span class="rc-dot" style="background:${info.color || "#7fb8dd"};color:${info.color || "#7fb8dd"}"></span>`;
+          return (i ? '<span class="rc-arrow">→</span>' : "") + dot;
+        }).join("");
+        b.innerHTML = `<span class="rc-idx">${idx + 1}</span><span class="rc-main">${dots}<span>${escHTML(opt.text)}</span></span>` +
+          `<span class="rc-sub">환승 ${Math.max(0, opt.lines.length - 1)}회</span><span class="rc-go">선택</span>`;
+        b.addEventListener("click", () => {
+          if (locked) return;
+          maybeFoldMap();
+          selected.clear();
+          selected.add(String(idx));
+          grid.querySelectorAll(".route-choice").forEach((x) => x.classList.remove("selected"));
+          b.classList.add("selected");
+          renderSelectedPreview();
+          document.getElementById("submitBtn").disabled = false;
+        });
+        grid.appendChild(b);
+      });
+      document.getElementById("selectedPreview").innerHTML = "";
+      document.getElementById("submitBtn").textContent = "정답 확인";
+      document.getElementById("clearBtn").classList.remove("hidden");
+    }
+
+    function renderRouteFeedbackLines(container, lines) {
+      const pack = getPack();
+      const ck = current._city || getActiveCity();
+      const pk = PACKS[ck] || pack;
+      container.innerHTML = "";
+      lines.forEach((id, i) => {
+        if (i > 0) {
+          const ar = document.createElement("span");
+          ar.className = "fb-arrow";
+          ar.textContent = "→";
+          container.appendChild(ar);
+        }
+        const chip = document.createElement("span");
+        chip.className = "line-chip";
+        chip.style.background = (pk.lines[id] || {}).color || "#7fb8dd";
+        chip.textContent = (pk.lines[id] || {}).name || id;
+        container.appendChild(chip);
+      });
+    }
+
+    function checkRouteAnswer() {
+      if (locked) {
+        if (hearts <= 0) showGameOver();
+        else nextQuestion();
+        return;
+      }
+      if (!selected.size) return;
+      locked = true;
+      const ck = current._city || getActiveCity();
+      const pk = PACKS[ck];
+      const picked = Number(Array.from(selected)[0]);
+      const isCorrect = picked === current.ansIdx;
+      document.querySelectorAll(".route-choice").forEach((b) => {
+        b.disabled = true;
+        const i = Number(b.dataset.idx);
+        if (i === current.ansIdx) b.classList.add("correct-reveal");
+        if (i === picked && !isCorrect) b.classList.add("wrong-pick");
+        if (i === picked) b.classList.remove("selected");
+      });
+      const fb = document.getElementById("feedbackBox");
+      const fbHead = document.getElementById("feedbackHead");
+      const fbLines = document.getElementById("feedbackLines");
+      const fbNote = document.getElementById("feedbackNote");
+      renderRouteFeedbackLines(fbLines, current.lines);
+      fbNote.textContent = current.note;
+      const ansLabel = current.lines.map((id) => (pk.lines[id] || {}).name || id).join(" → ");
+      fillPidXfer(ansLabel, isCorrect);
+      arrivePid(isCorrect);
+      const mMult = subwayMission ? subwayMission.answer(isCorrect) : 0;
+      if (isCorrect) {
+        const prevFever = feverIndex(combo);
+        combo += 1;
+        maxCombo = Math.max(maxCombo, combo);
+        correctCount += 1;
+        const fever = feverIndex(combo);
+        const feverMult = FEVER_TIERS[fever].mult;
+        const elapsedSec = (Date.now() - qStartMs) / 1000;
+        const speedBonus = elapsedSec < 4 ? 40 : elapsedSec < 8 ? 20 : 0;
+        let gained = 100 + Math.min(100, (combo - 1) * 20) + speedBonus;
+        if (doubleActive) gained *= 2;
+        gained = Math.round(gained * feverMult);
+        if (mMult) gained *= mMult;
+        score += gained;
+        fb.className = "feedback show ok anim-pop";
+        fbHead.textContent = `정답! +${gained}점${feverMult > 1 ? ` 🔥×${feverMult}피버` : ""}${doubleActive ? " (×2배팅)" : ""}${mMult ? ` 🚨×${mMult}돌발` : ""}${speedBonus ? ` ⚡스피드+${speedBonus}` : ""}`;
+        playTone(true);
+        recordSubwayPassport(ck, current._passportKeys || []);
+        const ph = ttsPhrase();
+        const hotCombo = combo >= 3;
+        let line = ph.correct;
+        if (doubleActive && hotCombo) line = `${ph.double} ${ph.combo(combo)}`;
+        else if (doubleActive) line = ph.double;
+        else if (hotCombo) line = ph.combo(combo);
+        if (fever > prevFever && typeof ph.fever === "function") { line = ph.fever(feverMult); burstFever(fever); }
+        speak(line, (doubleActive || hotCombo || fever > 0) ? "excited" : "correct");
+      } else {
+        combo = 0;
+        const board = document.querySelector(".signboard");
+        if (board) { board.classList.remove("anim-shake"); void board.offsetWidth; board.classList.add("anim-shake"); }
+        hearts -= 1;
+        fb.className = "feedback show bad";
+        fbHead.textContent = "아쉬워요! 최소 환승 경로는 이쪽이에요";
+        playTone(false);
+        speak(ttsPhrase().wrong, "sad");
+      }
+      updateHud();
+      document.getElementById("clearBtn").classList.add("hidden");
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = false;
+      submitBtn.textContent = hearts <= 0 ? "결과 보기" : "다음 경로 →";
+    }
+
+    /* ══════════════════════════════════════════════════════════════════
+       🎫 패스포트 · 🚨 돌발 미션 (공용 모듈 transit-modes.js)
+       ══════════════════════════════════════════════════════════════════ */
+    let subwayMission = null;
+    function buildSubwayPassportCatalog() {
+      const nations = NATIONS.filter((n) => n.id !== "world").map((n) => {
+        const cities = n.packs.filter((p) => p[0] !== n.meta && PACKS[p[0]]).map((p) => {
+          const ck = p[0], pack = PACKS[ck];
+          const stMap = new Map();
+          ["coreStations", "masterStations"].forEach((g) => (pack[g] || []).forEach((st) => {
+            const cur = stMap.get(st.name) || new Set();
+            (st.lines || []).forEach((l) => cur.add(l));
+            stMap.set(st.name, cur);
+          }));
+          const items = Array.from(stMap.keys());
+          const lineMap = {};
+          stMap.forEach((lines, nm) => lines.forEach((l) => { if (!lineMap[l]) lineMap[l] = []; lineMap[l].push(nm); }));
+          const lines = Object.keys(pack.lines || {}).map((lid) => ({
+            id: lid, name: pack.lines[lid].name || lid, color: pack.lines[lid].color || "#7fb8dd",
+            items: lineMap[lid] || []
+          })).filter((ln) => ln.items.length > 0);
+          return { key: ck, label: packLabelOf(ck) || p[1], native: CITY_NATIVE[ck] || "", items, lines };
+        });
+        return { id: n.id, flag: n.flag, label: n.label, cities };
+      });
+      return { nations };
+    }
+    function recordSubwayPassport(cityKey, keys) {
+      const P = window.XCV_MODES && window.XCV_MODES.passport;
+      if (!P || !P._inited) return;
+      try { P.record(cityKey, keys); } catch (_) {}
+    }
+    function startSubwayMission(manual) {
+      if (!subwayMission || locked || !current) return false;
+      const XM = window.XCV_MODES;
+      if (mode === "time") {
+        const vs = document.getElementById("voiceStatus");
+        if (vs) vs.textContent = "⏱️ 타임어택에서는 돌발 미션이 자동으로 발동돼요!";
+        return false;
+      }
+      if (subwayMission.isActive()) return false;
+      const ck = current._city || getActiveCity();
+      const pack = PACKS[ck] || getPack();
+      let msg = "";
+      let mult = Math.random() < 0.55 ? 2 : 3;
+      if (mode === "route") {
+        const msgs = [
+          `🚨 급행 열차 지연! ${current.from} → ${current.to} 최소 환승으로 우회하세요`,
+          `🚨 막차 3분 전! 지금 최소 환승 경로를 맞히면 ×${mult} 보너스`,
+          `🚨 신호 장애 발생! ${current.from}역에서 ${current.to}역까지 서둘러 우회하세요`
+        ];
+        msg = msgs[Math.floor(Math.random() * msgs.length)];
+      } else {
+        const ln = (current.lines || []).map((l) => (pack.lines[l] || {}).name || l);
+        const lineName = ln[0] || packLabelOf(ck);
+        const msgs = [
+          `🚨 긴급: ${lineName} 열차 지연! 우회 노선을 고르세요`,
+          `🚨 막차 3분 전! 급행·대체 노선을 지금 선택하세요`,
+          `🚨 신호 장애! ${lineName} 대체 노선을 서둘러 고르세요`,
+          `🚨 돌발 점검! 지금 정답을 맞히면 ×${mult} 보너스`
+        ];
+        msg = msgs[Math.floor(Math.random() * msgs.length)];
+      }
+      const ok = subwayMission.start({ message: msg, mult, secs: 10 + Math.floor(Math.random() * 6) });
+      if (ok) {
+        const mb = document.getElementById("missionBtn");
+        if (mb) mb.classList.add("live");
+      }
+      return ok;
+    }
+    function initSubwayModes() {
+      const XM = window.XCV_MODES;
+      if (!XM) return;
+      XM.passport.init({
+        app: "subway",
+        catalog: buildSubwayPassportCatalog(),
+        onPickCity: (ck) => {
+          if (ck && PACKS[ck]) {
+            city = ck;
+            try { localStorage.setItem("subway_pack", city); } catch (_) {}
+            nation = nationOfCity(city);
+            renderNationRow();
+            renderMap();
+            applyPackTheme();
+            renderPackNote();
+            startGame(mode === "route" ? "core" : mode);
+          }
+        }
+      });
+      const upd = () => {
+        const el = document.getElementById("passportPct");
+        if (el) { try { el.textContent = XM.passport.overall().pct + "%"; } catch (_) {} }
+      };
+      XM.passport.onChange(upd);
+      upd();
+      const pb = document.getElementById("passportBtn");
+      if (pb) pb.addEventListener("click", () => XM.passport.open());
+      subwayMission = XM.createMission({
+        label: "지하철 긴급",
+        speak: (text, mood) => { try { speak(text, mood || "urgent"); } catch (_) {} },
+        onResult: (res) => {
+          const mb = document.getElementById("missionBtn");
+          if (mb) mb.classList.remove("live");
+          if (res && res.result === "success") { try { XM.passport.recordMission(); } catch (_) {} upd(); }
+        }
+      });
+      const mb = document.getElementById("missionBtn");
+      if (mb) mb.addEventListener("click", () => startSubwayMission(true));
     }
 
     function resetMicUI() {
@@ -5554,6 +6283,11 @@
     // 음성 입력 (Web Speech API)
     function startVoiceAnswer() {
       if (locked) return;
+      if (mode === "route") {
+        const vs = document.getElementById("voiceStatus");
+        if (vs) vs.textContent = "🧭 길찾기 모드에서는 보기 버튼이나 번호 입력(1~4)으로 답해 주세요!";
+        return;
+      }
       maybeFoldMap();
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       const status = document.getElementById("voiceStatus");
@@ -5663,6 +6397,16 @@
       const input = document.getElementById("textInput");
       const raw = (input.value || "").trim();
       if (!raw) return;
+      if (mode === "route") {
+        const num = Number(String(raw).replace(/[^0-9]/g, ""));
+        const idx = num >= 1 && num <= (current.options || []).length ? num - 1 : -1;
+        if (idx < 0) { document.getElementById("voiceStatus").textContent = `"${raw}" — 1~4번 보기 번호를 입력해 주세요`; return; }
+        const b = document.querySelector(`.route-choice[data-idx="${idx}"]`);
+        if (b) b.click();
+        input.value = "";
+        checkAnswer();
+        return;
+      }
       const ids = findLineMatches(raw);
       let matched = 0;
       ids.forEach((id) => {
@@ -6473,6 +7217,7 @@
       if (locked) return;
       selected.clear();
       document.querySelectorAll(".line-btn").forEach((b) => b.classList.remove("selected"));
+      document.querySelectorAll(".route-choice").forEach((b) => b.classList.remove("selected"));
       renderSelectedPreview();
       document.getElementById("submitBtn").disabled = true;
     });
@@ -6526,6 +7271,7 @@
     if (tglTxt) tglTxt.textContent = mapCollapsed ? "펼치기" : "접기";
     applyPackTheme();
 
+    initSubwayModes();
     startGame("core");
     renderMap();
     startPidClock();
@@ -6546,7 +7292,8 @@
   var S = {
     open: false, city: null, nation: "kr", zoom: 1, k: 0.4, panX: 0, panY: 0,
     filter: null, focus: null, scene: null, layoutTimer: null, popStation: null,
-    stArr: [], world: null, lineColor: null, labelCount: 0
+    stArr: [], world: null, lineColor: null, labelCount: 0,
+    path: null, pathSet: null, labelsCity: null, activeCity: null, anim: null
   };
 
   var el = function (id) { return document.getElementById(id); };
@@ -6557,6 +7304,745 @@
   }
   function cssEsc(s) { return String(s).replace(/["\\]/g, "\\$&"); }
   function dataOK(k) { return !!(D.geo && D.geo[k] && typeof PACKS !== "undefined" && PACKS[k]); }
+  var META_NATION = { korea: "kr", japan: "jp", usa: "us", uk: "uk", germany: "de", world: "world" };
+  var NATION_METAKEY = { kr: "korea", jp: "japan", us: "usa", uk: "uk", de: "germany", world: "world" };
+  function isMetaKey(k) { return !!META_NATION[k]; }
+  function validKey(k) { return dataOK(k) || isMetaKey(k); }
+  function maxZoom() {
+    var sc = S.scene;
+    if (!sc) return 7;
+    if (sc.mode === "world") return 5;
+    if (sc.mode === "nation") return 8;
+    return 7;
+  }
+
+  /* ── 🎫 패스포트 연동 헬퍼 ─────────────────────────────────── */
+  function passportFor() {
+    return (window.XCV_MODES && window.XCV_MODES.passport && window.XCV_MODES.passport._inited) ? window.XCV_MODES.passport : null;
+  }
+  function cityPassport(cityKey) {
+    var P = passportFor(); if (!P) return null;
+    try { return P.cityStats(cityKey); } catch (_) { return null; }
+  }
+  function linePassportLit(cityKey, lineId) {
+    var P = passportFor(); if (!P) return false;
+    try {
+      var c = P.cities[cityKey]; if (!c) return false;
+      var ln = (c.lines || []).filter(function (x) { return x.id === lineId; })[0];
+      if (!ln) return false;
+      return P.lineStats(cityKey, ln).lit;
+    } catch (_) { return false; }
+  }
+  function stationPassportLit(cityKey, name) {
+    var P = passportFor(); if (!P) return false;
+    try { return ((P.state.answers[cityKey] || {})[name] || 0) > 0; } catch (_) { return false; }
+  }
+  function nationPassport(id) {
+    var P = passportFor(); if (!P) return null;
+    try { return P.nationStats(id); } catch (_) { return null; }
+  }
+
+  /* ═══════════════════════════════════════════════════════════════
+     🌐 전국·전세계 통합 도식화 노선도
+     실제 지리 상대 위치에 권역 카드를 배치하고, 각 카드 안에
+     실제 노선 색의 미니 도식망(확대 시 역명·환승링·모국어 노출)을 그린다.
+     ═══════════════════════════════════════════════════════════════ */
+  var SCENE_CACHE = {};
+  function getCityScene(k) {
+    if (!SCENE_CACHE[k]) SCENE_CACHE[k] = buildScene(k);
+    return SCENE_CACHE[k];
+  }
+
+  var NATION_TRUNKS = {
+    kr: [
+      { path: ["seoul", "daejeon", "daegu", "busan"], label: "KTX 경부선", color: "#38d6ff" },
+      { path: ["seoul", "daejeon", "gwangju"], label: "KTX 호남선", color: "#3df5b9" }
+    ],
+    jp: [
+      { path: ["sapporo", "sendai", "tokyo"], label: "도호쿠·홋카이도 신칸센", color: "#ff6b9d" },
+      { path: ["tokyo", "yokohama", "nagoya", "kyoto", "osaka", "kobe", "fukuoka"], label: "도카이도·산요 신칸센", color: "#38d6ff" }
+    ],
+    us: [
+      { path: ["boston", "nyc", "philadelphia", "washingtondc"], label: "Northeast Corridor", color: "#5b9bff" },
+      { path: ["washingtondc", "atlanta", "miami"], label: "Amtrak 실버·팔메토", color: "#3df5b9" },
+      { path: ["nyc", "chicago", "la"], label: "Lake Shore · Southwest Chief", color: "#ffb347", faint: true },
+      { path: ["la", "sf"], label: "Coast Starlight", color: "#ffd166", faint: true }
+    ],
+    uk: [
+      { path: ["london", "newcastle", "edinburgh"], label: "LNER 동해안선", color: "#ff6b6b" },
+      { path: ["london", "manchester", "glasgow"], label: "Avanti 웨스트코스트", color: "#38d6ff" },
+      { path: ["london", "sheffield", "manchester"], label: "East Midlands · TransPennine", color: "#ffb347", faint: true },
+      { path: ["london", "oxford"], label: "GWR", color: "#3df5b9", faint: true },
+      { path: ["london", "bristol"], label: "GWR", color: "#3df5b9", faint: true },
+      { path: ["london", "brighton"], label: "Gatwick Express", color: "#b48cff", faint: true },
+      { path: ["edinburgh", "glasgow"], label: "ScotRail", color: "#ff6b9d", faint: true },
+      { path: ["manchester", "liverpool"], label: "Northern", color: "#8fd3ff", faint: true }
+    ],
+    de: [
+      { path: ["hamburg", "hannover", "frankfurt", "stuttgart", "munich"], label: "ICE 22·25", color: "#ffd166" },
+      { path: ["berlin", "hannover"], label: "ICE 10", color: "#38d6ff" },
+      { path: ["hamburg", "berlin"], label: "ICE 28", color: "#ff9f68" },
+      { path: ["berlin", "nuremberg", "munich"], label: "ICE 28", color: "#ff9f68", faint: true },
+      { path: ["cologne", "frankfurt"], label: "ICE 78·79", color: "#3df5b9" },
+      { path: ["dusseldorf", "cologne"], label: "RE · RB", color: "#8fd3ff", faint: true },
+      { path: ["hannover", "dusseldorf"], label: "ICE 10", color: "#38d6ff", faint: true },
+      { path: ["frankfurt", "heidelberg", "stuttgart"], label: "ICE", color: "#b48cff", faint: true },
+      { path: ["frankfurt", "nuremberg"], label: "ICE", color: "#b48cff", faint: true }
+    ]
+  };
+  var WORLD_HUBS = { kr: [127.5, 36.3], jp: [138.0, 37.2], de: [10.4, 51.2], us: [-98.0, 39.0], uk: [-2.0, 54.0] };
+
+  function cardSizeFor(sc) {
+    var n = sc.stMap.size;
+    var nl = sc.orderKeys.filter(function (lk) { return (sc.lineNodes[lk] || []).length >= 2; }).length;
+    var w = clamp(150 + Math.sqrt(n) * 13 + Math.sqrt(nl) * 9.5, 206, 318);
+    var h = clamp(128 + Math.sqrt(n) * 11 + Math.sqrt(nl) * 8, 176, 292);
+    return [Math.round(w), Math.round(h)];
+  }
+
+  function layoutNationCards(metaKey) {
+    var nationId = META_NATION[metaKey];
+    var cities = packsOfNation(nationId);
+    var cards = cities.map(function (ck) {
+      var sc = getCityScene(ck);
+      var sz = cardSizeFor(sc);
+      var g = CITY_GEO[ck] || [0, 0];
+      return { key: ck, sc: sc, w: sz[0], h: sz[1], lon: g[0], lat: g[1], x: 0, y: 0, ax: 0, ay: 0 };
+    });
+    var minLon = Math.min.apply(null, cards.map(function (c) { return c.lon; }));
+    var maxLon = Math.max.apply(null, cards.map(function (c) { return c.lon; }));
+    var minLat = Math.min.apply(null, cards.map(function (c) { return c.lat; }));
+    var maxLat = Math.max.apply(null, cards.map(function (c) { return c.lat; }));
+    var midLat = (minLat + maxLat) / 2;
+    var kx = Math.cos((midLat * Math.PI) / 180);
+    var spanX = Math.max(1e-6, (maxLon - minLon) * kx);
+    var spanY = Math.max(1e-6, maxLat - minLat);
+    var aspect = spanY / spanX;
+    var M = 24;
+    var H0 = clamp(Math.round(W * aspect * 0.92), 760, 1420);
+    cards.forEach(function (c) {
+      var nx = ((c.lon - minLon) * kx) / spanX;
+      var ny = (maxLat - c.lat) / spanY;
+      c.ax = M + c.w / 2 + nx * (W - 2 * M - c.w);
+      c.ay = M + c.h / 2 + ny * (H0 - 2 * M - c.h);
+      c.x = c.ax; c.y = c.ay;
+    });
+    var GAPX = 14, GAPY = 16, H = H0;
+    function clampCard(c) {
+      c.x = clamp(c.x, M + c.w / 2, W - M - c.w / 2);
+      c.y = clamp(c.y, M + c.h / 2, H - M - c.h / 2);
+    }
+    for (var iter = 0; iter < 1100; iter += 1) {
+      var moved = false;
+      for (var i = 0; i < cards.length; i += 1) {
+        var a = cards[i];
+        for (var j = i + 1; j < cards.length; j += 1) {
+          var b = cards[j];
+          var dx = b.x - a.x, dy = b.y - a.y;
+          var ox = (a.w + b.w) / 2 + GAPX - Math.abs(dx);
+          var oy = (a.h + b.h) / 2 + GAPY - Math.abs(dy);
+          if (ox <= 0 || oy <= 0) continue;
+          moved = true;
+          if (ox < oy) {
+            var pushX = (ox / 2 + 0.5) * (dx === 0 ? (i < j ? 1 : -1) : Math.sign(dx));
+            a.x -= pushX; b.x += pushX;
+          } else {
+            var pushY = (oy / 2 + 0.5) * (dy === 0 ? (i < j ? 1 : -1) : Math.sign(dy));
+            a.y -= pushY; b.y += pushY;
+          }
+        }
+      }
+      cards.forEach(function (c) {
+        c.x += (c.ax - c.x) * 0.006;
+        c.y += (c.ay - c.y) * 0.006;
+        if (c.y + c.h / 2 > H - M) H += (c.y + c.h / 2 - (H - M));
+        clampCard(c);
+      });
+      if (!moved && iter > 200) break;
+    }
+    /* 마무리: 앵커 당김 없이 순수 분리 패스 — 카드가 서로 겹치지 않게 */
+    for (var st = 0; st < 260; st += 1) {
+      var any = false;
+      for (var si = 0; si < cards.length; si += 1) {
+        var ca = cards[si];
+        for (var sj = si + 1; sj < cards.length; sj += 1) {
+          var cc = cards[sj];
+          var ddx = cc.x - ca.x, ddy = cc.y - ca.y;
+          var oox = (ca.w + cc.w) / 2 + GAPX - Math.abs(ddx);
+          var ooy = (ca.h + cc.h) / 2 + GAPY - Math.abs(ddy);
+          if (oox <= 0 || ooy <= 0) continue;
+          any = true;
+          if (oox < ooy) {
+            var ppx = (oox / 2 + 0.6) * (ddx === 0 ? (si < sj ? 1 : -1) : Math.sign(ddx));
+            ca.x -= ppx; cc.x += ppx;
+          } else {
+            var ppy = (ooy / 2 + 0.6) * (ddy === 0 ? (si < sj ? 1 : -1) : Math.sign(ddy));
+            ca.y -= ppy; cc.y += ppy;
+          }
+        }
+      }
+      cards.forEach(function (c) {
+        if (c.y + c.h / 2 > H - M) H += (c.y + c.h / 2 - (H - M));
+        clampCard(c);
+      });
+      if (!any) break;
+    }
+    var minXb = Infinity, maxXb = -Infinity, minYb = Infinity, maxYb = -Infinity;
+    cards.forEach(function (c) {
+      minXb = Math.min(minXb, c.x - c.w / 2); maxXb = Math.max(maxXb, c.x + c.w / 2);
+      minYb = Math.min(minYb, c.y - c.h / 2); maxYb = Math.max(maxYb, c.y + c.h / 2);
+    });
+    var shiftX = (W - (maxXb - minXb)) / 2 - minXb;
+    var shiftY = M - minYb;
+    cards.forEach(function (c) { c.x += shiftX; c.y += shiftY; c.ax += shiftX; c.ay += shiftY; });
+    var Hf = Math.max(560, Math.round(maxYb + shiftY + M + 26));
+    return { w: W, h: Hf, cards: cards, nationId: nationId };
+  }
+
+  function buildNationScene(metaKey) {
+    var nationId = META_NATION[metaKey];
+    var lay = layoutNationCards(metaKey);
+    var cards = lay.cards;
+    var HEAD = 48;
+    var stations = [];
+    cards.forEach(function (c) {
+      var sc = c.sc;
+      var innerX = c.x - c.w / 2 + 12;
+      var innerY = c.y - c.h / 2 + HEAD + 2;
+      var innerW = c.w - 24;
+      var innerH = c.h - HEAD - 16;
+      c.inner = { x: innerX, y: innerY, w: innerW, h: innerH };
+      c.sx = innerW / sc.w;
+      c.sy = innerH / sc.h;
+      var pts = [];
+      sc.stMap.forEach(function (v, name) {
+        var p = sc.proj.pts[name];
+        if (!p) return;
+        var lines = sc.stLineIdx[name] || [];
+        var b = stationBilingual({ name: name, sub: v.sub });
+        var wp = [innerX + p[0] * c.sx, innerY + p[1] * c.sy];
+        pts.push(wp);
+        stations.push({ name: name, city: c.key, p: wp, lines: lines, isX: lines.length > 1, v: v, ko: b.ko || name, nat: b.native || "" });
+      });
+      var nn = [];
+      for (var i = 0; i < pts.length; i += 1) {
+        var bestD = Infinity;
+        for (var j = 0; j < pts.length; j += 1) {
+          if (i === j) continue;
+          var d = Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]);
+          if (d < bestD) bestD = d;
+        }
+        if (isFinite(bestD)) nn.push(bestD);
+      }
+      nn.sort(function (a, b) { return a - b; });
+      c.nnWorld = nn.length ? nn[Math.floor(nn.length / 2)] : 10;
+    });
+    var conns = [];
+    var cardByKey = {};
+    cards.forEach(function (c) { cardByKey[c.key] = c; });
+    (NATION_TRUNKS[nationId] || []).forEach(function (tk) {
+      for (var i = 0; i < tk.path.length - 1; i += 1) {
+        var a = cardByKey[tk.path[i]], b = cardByKey[tk.path[i + 1]];
+        if (!a || !b) continue;
+        conns.push({ a: a, b: b, label: i === 0 ? tk.label : "", color: tk.color, faint: !!tk.faint });
+      }
+    });
+    return { mode: "nation", metaKey: metaKey, nationId: nationId, w: lay.w, h: lay.h, cards: cards, cardByKey: cardByKey, connections: conns, stations: stations };
+  }
+
+  function drawCityMini(sc, inner, strokew, dotR, withMarks, withCityAttr) {
+    var sx = inner.w / sc.w, sy = inner.h / sc.h;
+    var under = "", over = "", marks = "";
+    var loops = new Set(D.loop[sc.city] || []);
+    var colorOf = function (lk) { return ((sc.pack.lines || {})[lk] || {}).color || "#7fb8dd"; };
+    sc.orderKeys.forEach(function (lk) {
+      var nodes = sc.lineNodes[lk];
+      if (!nodes || nodes.length < 2) return;
+      var mapped = nodes.map(function (pt) { return [inner.x + pt[0] * sx, inner.y + pt[1] * sy]; });
+      var d = linePath(mapped, loops.has(lk) && nodes.length > 4);
+      under += '<path class="sch-line-under" data-city="' + esc(sc.city) + '" data-line="' + esc(lk) + '" d="' + d + '" stroke-width="' + (strokew * 1.55).toFixed(2) + '"/>';
+      over += '<path class="sch-line" data-city="' + esc(sc.city) + '" data-line="' + esc(lk) + '" d="' + d + '" stroke="' + colorOf(lk) + '" stroke-width="' + strokew + '"/>';
+    });
+    if (withMarks) {
+      sc.stMap.forEach(function (v, name) {
+        var p = sc.proj.pts[name];
+        if (!p) return;
+        var lines = sc.stLineIdx[name] || [];
+        var isX = lines.length > 1;
+        var x = inner.x + p[0] * sx, y = inner.y + p[1] * sy;
+        var r = isX ? dotR * 1.5 : dotR;
+        marks += '<circle class="sch-dot' + (isX ? ' xfer' : '') + '" data-city="' + esc(sc.city) + '" data-st="' + esc(name) + '" cx="' + num(x) + '" cy="' + num(y) + '" r="' + num(r) + '" fill="' + (isX ? "#ffffff" : "#0a1522") + '" stroke="' + (isX ? "#08111c" : "#e8f6ff") + '" stroke-width="' + (isX ? (dotR * 0.6).toFixed(2) : (dotR * 0.75).toFixed(2)) + '"/>';
+      });
+    }
+    return { under: under, over: over, marks: marks };
+  }
+
+  function renderNationScene() {
+    var metaKey = S.city;
+    var sc = buildNationScene(metaKey);
+    var HEAD = 48;
+    S.scene = sc;
+    var svg = el("schSvg");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    svg.classList.remove("filtering", "hlmode", "pathmode", "zoomlo");
+    var accent = ((typeof NATION_META !== "undefined" && NATION_META[sc.nationId]) || {}).accent || "#22d3ee";
+    var back = "";
+    var boxO = (typeof MAP_OUTLINE !== "undefined" && MAP_OUTLINE[sc.nationId]) ? MAP_OUTLINE[sc.nationId] : null;
+    if (boxO && boxO.paths) {
+      var sca = Math.min((sc.w * 0.94) / boxO.w, (sc.h * 0.94) / boxO.h);
+      var ox = (sc.w - boxO.w * sca) / 2, oy = (sc.h - boxO.h * sca) / 2;
+      var paths = boxO.paths.map(function (d) { return '<path d="' + d + '"/>'; }).join("");
+      back = '<g class="sch-backland" transform="translate(' + ox.toFixed(1) + ' ' + oy.toFixed(1) + ') scale(' + sca.toFixed(4) + ')" fill="rgba(22,54,82,.32)" stroke="rgba(150,210,255,.26)" stroke-width="' + (1.8 / sca).toFixed(2) + '" stroke-linejoin="round">' + paths + '</g>';
+    }
+    var connHtml = "";
+    sc.connections.forEach(function (cn) {
+      var ax = cn.a.x, ay = cn.a.y, bx = cn.b.x, by = cn.b.y;
+      var dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
+      var bow = Math.min(46, len * 0.12) * (cn.faint ? -1 : 1);
+      var cx = (ax + bx) / 2 + (-dy / len) * bow, cy = (ay + by) / 2 + (dx / len) * bow;
+      var d = "M" + num(ax) + " " + num(ay) + " Q" + num(cx) + " " + num(cy) + " " + num(bx) + " " + num(by);
+      connHtml += '<path class="sch-trunk' + (cn.faint ? ' faint' : '') + '" d="' + d + '" fill="none" stroke="' + cn.color + '" stroke-width="' + (cn.faint ? 2 : 3.4) + '" stroke-linecap="round" stroke-dasharray="' + (cn.faint ? "3 7" : "10 8") + '" opacity="' + (cn.faint ? 0.5 : 0.9) + '"/>';
+      if (cn.label) {
+        var lw = cn.label.length * 10.4 + 16;
+        connHtml += '<g class="sch-trunk-lab rg-lab-hide" transform="translate(' + num(cx) + ' ' + num(cy) + ')"><rect x="' + num(-lw / 2) + '" y="-11" width="' + num(lw) + '" height="20" rx="10" fill="rgba(4,12,24,.86)" stroke="' + cn.color + '" stroke-opacity=".55" stroke-width="1.2"/><text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + cn.color + '">' + esc(cn.label) + '</text></g>';
+      }
+    });
+    var cardsHtml = "";
+    sc.cards.forEach(function (c) {
+      var pstat = cityPassport(c.key);
+      var stamp = pstat ? pstat.stamp : 0;
+      var pct = pstat ? pstat.pct : 0;
+      var theme = (typeof PACK_THEME !== "undefined" && PACK_THEME[c.key]) ? PACK_THEME[c.key] : null;
+      var cardAccent = theme ? theme.accent : accent;
+      var mini = drawCityMini(c.sc, c.inner, 2.1, 2.0, true, true);
+      var lab = packLabelOf(c.key);
+      var nat = (typeof CITY_NATIVE !== "undefined" && CITY_NATIVE[c.key]) || "";
+      var nLines = c.sc.orderKeys.filter(function (lk) { return (c.sc.lineNodes[lk] || []).length >= 2; }).length;
+      cardsHtml += '<g class="sch-region' + (stamp >= 1 ? " conquered" : "") + '" data-city="' + esc(c.key) + '" data-stamp="' + stamp + '">' +
+        '<rect class="rg-card" x="' + num(c.x - c.w / 2) + '" y="' + num(c.y - c.h / 2) + '" width="' + num(c.w) + '" height="' + num(c.h) + '" rx="16" fill="rgba(6,16,30,.9)" stroke="' + cardAccent + '" stroke-opacity=".55" stroke-width="1.8"/>' +
+        '<rect class="rg-head" x="' + num(c.x - c.w / 2 + 1) + '" y="' + num(c.y - c.h / 2 + 1) + '" width="' + num(c.w - 2) + '" height="' + (HEAD - 6) + '" rx="15" fill="rgba(255,255,255,.045)"/>' +
+        '<rect x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 9) + '" width="4" height="' + (HEAD - 22) + '" rx="2" fill="' + cardAccent + '"/>' +
+        '<text class="rg-name" x="' + num(c.x - c.w / 2 + 22) + '" y="' + num(c.y - c.h / 2 + 25) + '" font-size="20" font-weight="900" fill="#f4fbff">' + esc(lab) + '</text>' +
+        (nat ? '<text class="rg-nat" x="' + num(c.x + c.w / 2 - 12) + '" y="' + num(c.y - c.h / 2 + 24) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="#8fc5e6">' + esc(nat) + '</text>' : "") +
+        '<text class="rg-sub" x="' + num(c.x - c.w / 2 + 22) + '" y="' + num(c.y - c.h / 2 + 41) + '" font-size="10.5" font-weight="700" fill="#8fb2cf">' + c.sc.stMap.size + '역 · ' + nLines + '노선</text>' +
+        '<g class="rg-pct" data-city="' + esc(c.key) + '"><text x="' + num(c.x + c.w / 2 - 12) + '" y="' + num(c.y - c.h / 2 + 41) + '" text-anchor="end" font-size="11" font-weight="900" fill="' + (stamp >= 1 ? "#ffd87a" : "#6f8aa6") + '">' + (stamp >= 3 ? "🥇 " : stamp >= 2 ? "🥈 " : stamp >= 1 ? "🥉 " : "미개척 ") + pct + '%</text></g>' +
+        '<g class="rg-mini" data-city="' + esc(c.key) + '">' + mini.under + mini.over + mini.marks + '</g>' +
+        '<g class="rg-zoom" data-city="' + esc(c.key) + '" transform="translate(' + num(c.x + c.w / 2 - 22) + ' ' + num(c.y + c.h / 2 - 22) + ')"><circle r="12" fill="rgba(34,211,238,.18)" stroke="#22d3ee" stroke-width="1.4"/><text y="4" text-anchor="middle" font-size="13" font-weight="900" fill="#bff4ff">↗</text></g>' +
+      '</g>';
+    });
+    svg.innerHTML = '<g id="schWorld">' + back + '<g class="sch-conns">' + connHtml + '</g><g class="sch-regions">' + cardsHtml +
+      '</g><g class="sch-labels"></g></g>';
+    S.world = svg.querySelector("#schWorld");
+    var labG = svg.querySelector(".sch-labels");
+    var html = "";
+    S.stArr = sc.stations;
+    S.stArr.forEach(function (s) {
+      html += '<g class="sch-label hide" data-city="' + esc(s.city) + '" data-st="' + esc(s.name) + '"><text>' +
+        '<tspan class="lab-ko">' + esc(s.ko) + '</tspan>' +
+        (s.nat ? '<tspan class="lab-nat">' + esc(s.nat) + '</tspan>' : "") + '</text></g>';
+    });
+    labG.innerHTML = html;
+    S.stArr.forEach(function (s) { s.lab = labG.querySelector('[data-city="' + cssEsc(s.city) + '"][data-st="' + cssEsc(s.name) + '"]'); });
+    updateChips();
+    var nstat = nationPassport(sc.nationId);
+    var nName = (NATIONS.filter(function (n) { return n.id === sc.nationId; })[0] || {}).label || "";
+    el("schTitleName").textContent = "🗺️ " + nName + " 전국 통합 노선도";
+    el("schTitleSub").textContent = "NATIONWIDE MAP · " + sc.cards.length + "도시 · " + S.stArr.length + "역" + (nstat ? " · 정복 " + nstat.pct + "%" : "");
+    el("schLegend").innerHTML = "";
+    var hint = el("schHint");
+    if (hint) hint.textContent = "권역 배지·카드를 누르면 확대 · 끌어서 이동 · 두 손가락 확대 · ↙ 헤더로 상세 노선도";
+    applyPassportGlow();
+    resetView(false);
+    applyFilter();
+  }
+
+  function buildWorldScene() {
+    var w = 1000, h = 620;
+    var box = (typeof MAP_OUTLINE !== "undefined" && MAP_OUTLINE.world) ? MAP_OUTLINE.world : { w: 1000, h: 561.1, paths: [] };
+    var fit = (typeof MAP_FIT !== "undefined" && MAP_FIT.world) ? MAP_FIT.world : null;
+    var scale = Math.min((w * 0.94) / box.w, (h * 0.94) / box.h);
+    var ox = (w - box.w * scale) / 2, oy = (h - box.h * scale) / 2;
+    var cards = [];
+    ["us", "uk", "de", "kr", "jp"].forEach(function (nid) {
+      var ll = WORLD_HUBS[nid];
+      var bx = fit ? (fit[0] * ll[0] + fit[1]) : 500;
+      var by = fit ? (fit[2] * ll[1] + fit[3]) : 300;
+      var ax = ox + bx * scale, ay = oy + by * scale;
+      var cities = packsOfNation(nid);
+      var cw = 204, chh = 164;
+      cards.push({ key: nid, nationId: nid, x: ax, y: ay, ax: ax, ay: ay, w: cw, h: chh, cities: cities });
+    });
+    var M = 12;
+    for (var iter = 0; iter < 500; iter += 1) {
+      for (var i = 0; i < cards.length; i += 1) {
+        for (var j = i + 1; j < cards.length; j += 1) {
+          var a = cards[i], b = cards[j];
+          var dx = b.x - a.x, dy = b.y - a.y;
+          var ox2 = (a.w + b.w) / 2 + 12 - Math.abs(dx);
+          var oy2 = (a.h + b.h) / 2 + 12 - Math.abs(dy);
+          if (ox2 <= 0 || oy2 <= 0) continue;
+          if (ox2 < oy2) { var px = (ox2 / 2 + 0.4) * (dx === 0 ? (i < j ? 1 : -1) : Math.sign(dx)); a.x -= px; b.x += px; }
+          else { var py = (oy2 / 2 + 0.4) * (dy === 0 ? (i < j ? 1 : -1) : Math.sign(dy)); a.y -= py; b.y += py; }
+        }
+      }
+      cards.forEach(function (c) {
+        c.x += (c.ax - c.x) * 0.02;
+        c.y += (c.ay - c.y) * 0.02;
+        c.x = clamp(c.x, M + c.w / 2, w - M - c.w / 2);
+        c.y = clamp(c.y, M + c.h / 2, h - M - c.h / 2);
+      });
+    }
+    var conns = [];
+    var byKey = {};
+    cards.forEach(function (c) { byKey[c.key] = c; });
+    [["us", "uk"], ["uk", "de"], ["de", "kr"], ["kr", "jp"], ["us", "jp"]].forEach(function (pr, idx) {
+      if (byKey[pr[0]] && byKey[pr[1]]) conns.push({ a: byKey[pr[0]], b: byKey[pr[1]], faint: idx === 4, color: idx === 4 ? "#b48cff" : "#7c9cff" });
+    });
+    return { mode: "world", metaKey: "world", nationId: "world", w: w, h: h, cards: cards, box: box, scale: scale, ox: ox, oy: oy, connections: conns, stations: [] };
+  }
+
+  function renderWorldScene() {
+    var sc = buildWorldScene();
+    S.scene = sc;
+    var svg = el("schSvg");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    svg.classList.remove("filtering", "hlmode", "pathmode");
+    var paths = (sc.box.paths || []).map(function (d) { return '<path d="' + d + '"/>'; }).join("");
+    var back = '<g class="sch-backland" transform="translate(' + sc.ox.toFixed(1) + ' ' + sc.oy.toFixed(1) + ') scale(' + sc.scale.toFixed(4) + ')" fill="rgba(22,54,82,.5)" stroke="rgba(150,210,255,.3)" stroke-width="' + (1.8 / sc.scale).toFixed(2) + '" stroke-linejoin="round">' + paths + '</g>';
+    var connHtml = "";
+    sc.connections.forEach(function (cn) {
+      var ax = cn.a.x, ay = cn.a.y, bx = cn.b.x, by = cn.b.y;
+      var dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
+      var bow = Math.min(60, len * 0.16) * (cn.faint ? -1 : 1);
+      var cx = (ax + bx) / 2 + (-dy / len) * bow, cy = (ay + by) / 2 + (dx / len) * bow;
+      connHtml += '<path class="sch-trunk' + (cn.faint ? ' faint' : '') + '" d="M' + num(ax) + ' ' + num(ay) + ' Q' + num(cx) + ' ' + num(cy) + ' ' + num(bx) + ' ' + num(by) + '" fill="none" stroke="' + cn.color + '" stroke-width="' + (cn.faint ? 2 : 3.2) + '" stroke-linecap="round" stroke-dasharray="' + (cn.faint ? "3 8" : "10 8") + '" opacity="' + (cn.faint ? 0.45 : 0.85) + '"/>';
+    });
+    var cardsHtml = "";
+    sc.cards.forEach(function (c) {
+      var n = NATIONS.filter(function (x) { return x.id === c.key; })[0] || { flag: "", label: c.key };
+      var meta = (typeof NATION_META !== "undefined" && NATION_META[c.key]) || {};
+      var ns = nationPassport(c.key);
+      var pct = ns ? ns.pct : 0;
+      var conv = ns ? ns.conquered >= 1 : false;
+      var t = nationTotalsOf(c.key);
+      var HEAD = 42;
+      var inner = { x: c.x - c.w / 2 + 8, y: c.y - c.h / 2 + HEAD + 2, w: c.w - 16, h: c.h - HEAD - 10 };
+      var nc = c.cities.length;
+      var cols = Math.ceil(Math.sqrt(nc));
+      var rows = Math.ceil(nc / cols);
+      var cellW = inner.w / cols, cellH = inner.h / rows;
+      var miniHtml = "";
+      c.cities.forEach(function (ck, ci) {
+        var ccx = ci % cols, ccy = Math.floor(ci / cols);
+        var cell = { x: inner.x + ccx * cellW + 2, y: inner.y + ccy * cellH + 2, w: cellW - 4, h: cellH - 16 };
+        var mini = drawCityMini(getCityScene(ck), cell, 1.15, 0.9, false, true);
+        miniHtml += '<g class="wc-mini" data-city="' + esc(ck) + '">' + mini.under + mini.over + '</g>' +
+          '<text class="wc-cell-lab rg-lab-hide" x="' + num(cell.x + cell.w / 2) + '" y="' + num(inner.y + ccy * cellH + cellH - 4) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#cfe6fa">' + esc(packLabelOf(ck)) + '</text>';
+      });
+      cardsHtml += '<g class="sch-country' + (conv ? " conquered" : "") + '" data-nation="' + esc(c.key) + '">' +
+        '<rect class="wc-card" x="' + num(c.x - c.w / 2) + '" y="' + num(c.y - c.h / 2) + '" width="' + num(c.w) + '" height="' + num(c.h) + '" rx="15" fill="rgba(6,16,30,.92)" stroke="' + (meta.accent || "#7c9cff") + '" stroke-opacity=".6" stroke-width="1.8"/>' +
+        '<rect x="' + num(c.x - c.w / 2 + 1) + '" y="' + num(c.y - c.h / 2 + 1) + '" width="' + num(c.w - 2) + '" height="' + (HEAD - 4) + '" rx="14" fill="rgba(255,255,255,.05)"/>' +
+        '<text x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 21) + '" font-size="15.5" font-weight="900" fill="#f4fbff">' + n.flag + ' ' + esc(n.label) + '</text>' +
+        '<text class="rg-sub" x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 35) + '" font-size="9.5" font-weight="700" fill="#8fb2cf">' + t.cities + '도시 · ' + t.stations + '역 · ' + t.lines + '노선</text>' +
+        '<text class="wc-pct" x="' + num(c.x + c.w / 2 - 10) + '" y="' + num(c.y - c.h / 2 + 22) + '" text-anchor="end" font-size="10.5" font-weight="900" fill="' + (conv ? "#ffd87a" : "#6f8aa6") + '">' + (conv ? "🥉 " : "미개척 ") + pct + '%</text>' +
+        miniHtml +
+        '<g transform="translate(' + num(c.x + c.w / 2 - 16) + ' ' + num(c.y - c.h / 2 + 34) + ')"><circle r="0" fill="none"/></g>' +
+      '</g>';
+    });
+    svg.innerHTML = '<g id="schWorld">' + back + '<g class="sch-conns">' + connHtml + '</g><g class="sch-countries">' + cardsHtml + '</g><g class="sch-labels"></g></g>';
+    S.world = svg.querySelector("#schWorld");
+    S.stArr = [];
+    updateChips();
+    var all = passportFor() ? passportFor().overall() : null;
+    el("schTitleName").textContent = "🌍 전세계 통합 도식화 노선도";
+    el("schTitleSub").textContent = "WORLDWIDE MAP · 5개국 · 39도시" + (all ? " · 정복 " + all.pct + "%" : "");
+    el("schLegend").innerHTML = "";
+    var hint = el("schHint");
+    if (hint) hint.textContent = "나라 블록을 누르면 전국 통합 노선도로 이동 · 끌어서 이동 · 두 손가락 확대";
+    applyPassportGlow();
+    resetView(false);
+    applyFilter();
+  }
+
+  function nationTotalsOf(id) {
+    var cities = packsOfNation(id);
+    var stations = 0, lines = 0;
+    cities.forEach(function (c) { stations += stationLines(c).size; lines += Object.keys(PACKS[c].lines || {}).length; });
+    return { cities: cities.length, stations: stations, lines: lines };
+  }
+
+  function applyPassportGlow() {
+    var svg = el("schSvg");
+    var sc = S.scene;
+    if (!svg || !sc || sc.mode === "city") return;
+    if (sc.mode === "nation") {
+      sc.cards.forEach(function (c) {
+        var st = cityPassport(c.key);
+        var g = svg.querySelector('.sch-region[data-city="' + cssEsc(c.key) + '"]');
+        if (!g || !st) return;
+        g.classList.toggle("conquered", st.stamp >= 1);
+        g.setAttribute("data-stamp", String(st.stamp));
+        var pctG = g.querySelector(".rg-pct text");
+        if (pctG) {
+          pctG.textContent = (st.stamp >= 3 ? "🥇 " : st.stamp >= 2 ? "🥈 " : st.stamp >= 1 ? "🥉 " : "미개척 ") + st.pct + "%";
+          pctG.setAttribute("fill", st.stamp >= 1 ? "#ffd87a" : "#6f8aa6");
+        }
+      });
+      svg.querySelectorAll(".rg-mini .sch-line").forEach(function (p) {
+        p.classList.toggle("lit", linePassportLit(p.getAttribute("data-city"), p.getAttribute("data-line")));
+      });
+      svg.querySelectorAll(".rg-mini .sch-line-under").forEach(function (p) {
+        p.classList.toggle("lit", linePassportLit(p.getAttribute("data-city"), p.getAttribute("data-line")));
+      });
+      svg.querySelectorAll(".rg-mini .sch-dot").forEach(function (d) {
+        d.classList.toggle("lit", stationPassportLit(d.getAttribute("data-city"), d.getAttribute("data-st")));
+      });
+    } else if (sc.mode === "world") {
+      sc.cards.forEach(function (c) {
+        var ns = nationPassport(c.key);
+        var g = svg.querySelector('.sch-country[data-nation="' + cssEsc(c.key) + '"]');
+        if (!g || !ns) return;
+        g.classList.toggle("conquered", ns.conquered >= 1);
+        var pctEl = g.querySelector(".wc-pct");
+        if (pctEl) {
+          pctEl.textContent = (ns.conquered >= 1 ? "🥉 " : "미개척 ") + ns.pct + "%";
+          pctEl.setAttribute("fill", ns.conquered >= 1 ? "#ffd87a" : "#6f8aa6");
+        }
+      });
+      svg.querySelectorAll(".wc-mini .sch-line").forEach(function (p) {
+        p.classList.toggle("lit", linePassportLit(p.getAttribute("data-city"), p.getAttribute("data-line")));
+      });
+    }
+  }
+
+  /* ── 통합 지도 라벨 배치 (확대된 권역 카드 안에서만) ─────── */
+  function layoutLabelsIntegrated() {
+    DBG.bounds = 0; DBG.hit = 0;
+    var sc = S.scene;
+    var labG = S.world && S.world.querySelector(".sch-labels");
+    if (!labG) return;
+    if (labG.__shown) labG.__shown.forEach(function (g) { g.classList.add("hide"); });
+    labG.__shown = [];
+    if (sc.mode === "world") { S.activeCity = null; return; }
+    var stage = el("schStage");
+    var sw = stage.clientWidth || 380, sh = stage.clientHeight || 460;
+    var kVis = S.k || 0.36;
+    var offXv = (sw - sc.w * kVis) / 2 + S.panX;
+    var offYv = (sh - sc.h * kVis) / 2 + S.panY;
+    var visL = Math.max(0, (-offXv) / kVis), visT = Math.max(0, (-offYv) / kVis);
+    var visR = Math.min(sc.w, (sw - offXv) / kVis), visB = Math.min(sc.h, (sh - offYv) / kVis);
+    var best = null, bestScore = -1;
+    sc.cards.forEach(function (c) {
+      var ix = Math.max(0, Math.min(c.x + c.w / 2, visR) - Math.max(c.x - c.w / 2, visL));
+      var iy = Math.max(0, Math.min(c.y + c.h / 2, visB) - Math.max(c.y - c.h / 2, visT));
+      var visible = ix * iy;
+      if (c.w * kVis < 150 || visible <= 0) return;
+      var score = visible * (c.key === S.labelsCity ? 1.8 : 1);
+      if (score > bestScore) { bestScore = score; best = c; }
+    });
+    var activeCity = best ? best.key : null;
+    S.activeCity = activeCity;
+    if (!activeCity) return;
+    var card = sc.cardByKey[activeCity];
+    if (!card || card.nnWorld * kVis < 5.0) return;
+    var basePx = clamp(card.nnWorld * kVis * 0.72, 8.4, 13);
+    var focusSt = S.popStation;
+    var cands = S.stArr.filter(function (s) { return s.city === activeCity; }).sort(function (a, b) {
+      if (a.name === focusSt) return -1;
+      if (b.name === focusSt) return 1;
+      return ((b.isX ? 60 : 0) + b.lines.length * 8) - ((a.isX ? 60 : 0) + a.lines.length * 8);
+    });
+    var placed = [];
+    cands.forEach(function (s) {
+      var r = s.isX ? 4.4 : 2.9;
+      placed.push([s.p[0] - r, s.p[1] - r, s.p[0] + r, s.p[1] + r]);
+    });
+    function hits(box) {
+      for (var i = 0; i < placed.length; i += 1) {
+        var b = placed[i];
+        if (box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) return true;
+      }
+      return false;
+    }
+    function textW(s, fKo, fNat) {
+      var w1 = 0, ko = s.ko || "";
+      for (var i = 0; i < ko.length; i += 1) w1 += hasCJK(ko[i]) ? fKo : fKo * 0.58;
+      var w2 = 0, nat = s.nat || "";
+      for (var j = 0; j < nat.length; j += 1) w2 += hasCJK(nat[j]) ? fNat : fNat * 0.58;
+      return Math.max(w1, w2);
+    }
+    var dirs = [
+      { a: "start", dx: 1, dy: -0.45 }, { a: "end", dx: -1, dy: -0.45 },
+      { a: "start", dx: 1, dy: 0.95 }, { a: "end", dx: -1, dy: 0.95 },
+      { a: "start", dx: 1, dy: -1.15 }, { a: "end", dx: -1, dy: -1.15 },
+      { a: "start", dx: 1, dy: 1.62 }, { a: "end", dx: -1, dy: 1.62 },
+      { a: "middle", dx: 0, dy: -1.18 }, { a: "middle", dx: 0, dy: 1.72 }
+    ];
+    var done = {};
+    var shown = [];
+    function tryPlace(s, factor, mini) {
+      var g = s.lab;
+      if (!g) return false;
+      var fKo = (basePx * factor) / kVis;
+      var fNat = (basePx * factor * 0.74) / kVis;
+      var hasNat = !!s.nat && !mini;
+      var w = textW(s, fKo, hasNat ? fNat : 0);
+      var blockH = fKo * 1.1 + (hasNat ? fNat * 1.36 : 0);
+      var gap = (s.isX ? 5.2 : 3.6) + (basePx * 0.1) / kVis;
+      var isFocus = s.name === focusSt;
+      for (var i = 0; i < dirs.length; i += 1) {
+        var d = dirs[i];
+        var left = d.a === "start" ? s.p[0] + gap : d.a === "end" ? s.p[0] - gap - w : s.p[0] - w / 2;
+        var top = d.dy < 0 ? s.p[1] + d.dy * (fKo * 0.9) - blockH * 0.42 : s.p[1] + d.dy * (fKo * 0.55);
+        var padW = 1 + 1.4 / kVis;
+        var box = [left - padW, top - fKo * 0.24 - padW * 0.4, left + w + padW, top + blockH + padW * 0.4];
+        if (box[0] < visL + 2 || box[2] > visR - 2 || box[1] < visT + fKo * 0.1 || box[3] > visB - fKo * 0.1) { DBG.bounds++; continue; }
+        if (!isFocus && hits(box)) { DBG.hit++; continue; }
+        var txt = g.querySelector("text");
+        var koEl = g.querySelector(".lab-ko");
+        var natEl = g.querySelector(".lab-nat");
+        var ax = d.a === "start" ? left : d.a === "end" ? left + w : left + w / 2;
+        txt.setAttribute("transform", "translate(0 " + num(top) + ")");
+        koEl.setAttribute("x", num(ax)); koEl.setAttribute("y", num(fKo * 0.88)); koEl.setAttribute("text-anchor", d.a);
+        koEl.style.fontSize = num(fKo) + "px";
+        koEl.style.strokeWidth = num(Math.max(4, fKo * 0.14)) + "px";
+        if (natEl) {
+          natEl.style.display = hasNat ? "" : "none";
+          natEl.setAttribute("x", num(ax)); natEl.setAttribute("y", num(fKo * 0.88 + fNat * 1.16)); natEl.setAttribute("text-anchor", d.a);
+          natEl.style.fontSize = num(fNat) + "px";
+          natEl.style.strokeWidth = num(Math.max(3.4, fNat * 0.15)) + "px";
+        }
+        g.classList.remove("hide");
+        placed.push(box);
+        shown.push(g);
+        return true;
+      }
+      return false;
+    }
+    [[1, false], [0.86, false], [0.74, true]].forEach(function (pass, pi) {
+      cands.forEach(function (s) {
+        if (done[s.name]) return;
+        if (pi > 0 && s.name === focusSt) return;
+        if (tryPlace(s, pass[0], pass[1])) { done[s.name] = 1; }
+      });
+    });
+    labG.__shown = shown;
+    S.labelCount = shown.length;
+  }
+
+  /* ── 통합 지도 줌·이동 헬퍼 ─────────────────────────────── */
+  function animateViewTo(zoom, panX, panY, cb) {
+    var stage = el("schStage"), sc = S.scene;
+    if (!sc || !stage) return;
+    if (S.anim) { cancelAnimationFrame(S.anim); S.anim = null; }
+    var z0 = S.zoom, x0 = S.panX, y0 = S.panY;
+    var t0 = performance.now(), dur = 420;
+    function step(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      S.zoom = z0 + (zoom - z0) * e;
+      S.panX = x0 + (panX - x0) * e;
+      S.panY = y0 + (panY - y0) * e;
+      clampPan();
+      applyView();
+      if (p < 1) { S.anim = requestAnimationFrame(step); }
+      else { S.anim = null; layoutLabels(); if (typeof cb === "function") cb(); }
+    }
+    S.anim = requestAnimationFrame(step);
+  }
+
+  function zoomToRegion(cityKey) {
+    var sc = S.scene;
+    if (!sc || sc.mode !== "nation") return;
+    var card = sc.cardByKey[cityKey];
+    if (!card) return;
+    var stage = el("schStage");
+    var sw = stage.clientWidth || 380, sh = stage.clientHeight || 460;
+    var bk = baseK();
+    var z = Math.min((sw * 0.92) / (card.w * bk), (sh * 0.86) / (card.h * bk));
+    z = clamp(z, 1.7, maxZoom());
+    var k = bk * z;
+    var panX = (sc.w / 2 - card.x) * k;
+    var panY = (sc.h / 2 - card.y) * k;
+    S.labelsCity = cityKey;
+    var h = el("schHint"); if (h) h.classList.add("gone");
+    animateViewTo(z, panX, panY);
+  }
+
+  function openNationIntegrated(nationId) {
+    var mk = NATION_METAKEY[nationId] || "korea";
+    if (!S.open) { open({ city: mk }); return; }
+    S.nation = nationId === "world" ? "world" : nationId;
+    S.city = mk;
+    S.filter = null; S.focus = null; S.path = null; S.popStation = null; S.labelsCity = null;
+    var pop = el("schPop"); if (pop) pop.hidden = true;
+    renderTabs(); renderCities(); renderScene();
+  }
+
+  function openCityDetail(cityKey, stationName) {
+    if (!dataOK(cityKey)) return;
+    if (!S.open) { open({ city: cityKey, station: stationName || null }); return; }
+    S.city = cityKey;
+    S.nation = nationOfCity(cityKey);
+    S.filter = null; S.path = null; S.popStation = null; S.labelsCity = null;
+    S.focus = stationName ? { station: stationName, lines: new Set() } : null;
+    var pop = el("schPop"); if (pop) pop.hidden = true;
+    renderTabs(); renderCities(); renderScene();
+    if (S.focus) {
+      (S.scene.stLineIdx[stationName] || []).forEach(function (l) { S.focus.lines.add(l); });
+      applyFilter(); resetView(true);
+      var st = S.stArr.filter(function (x) { return x.name === stationName; })[0];
+      if (st) showStationPopover(st);
+    }
+  }
+
+  /* ── 🧭 최소 환승 경로 강조 (도시 상세 노선도) ─────────────── */
+  function applyPathHighlightDom() {
+    var sc = S.scene;
+    if (!sc || !S.path || sc.mode !== "city") return;
+    var stMap = {};
+    S.stArr.forEach(function (s) { stMap[s.name] = s; });
+    var pathNames = (S.path.stations || []).filter(function (n) { return !!stMap[n]; });
+    S.pathSet = new Set(pathNames);
+    var lineSet = new Set(S.path.lines || []);
+    var svg = el("schSvg");
+    svg.classList.add("pathmode");
+    svg.querySelectorAll(".sch-line").forEach(function (p) { p.classList.toggle("pathline", lineSet.has(p.getAttribute("data-line"))); });
+    svg.querySelectorAll(".sch-line-under").forEach(function (p) { p.classList.toggle("pathline", lineSet.has(p.getAttribute("data-line"))); });
+    svg.querySelectorAll(".sch-station").forEach(function (g) {
+      var nm = g.getAttribute("data-st");
+      g.classList.toggle("onpath", S.pathSet.has(nm));
+      g.classList.toggle("offpath", !S.pathSet.has(nm));
+    });
+    var pts = pathNames.map(function (n) { var p = stMap[n].p; return num(p[0]) + "," + num(p[1]); }).join(" ");
+    var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.id = "schPathGroup";
+    g.innerHTML = '<polyline class="sch-path-glow" points="' + pts + '"/><polyline class="sch-path-core" points="' + pts + '"/>' +
+      pathNames.map(function (n) { var p = stMap[n].p; return '<circle class="sch-path-dot" cx="' + num(p[0]) + '" cy="' + num(p[1]) + '" r="4.6"/>'; }).join("");
+    S.world.appendChild(g);
+    var hint = el("schHint");
+    if (hint) { hint.textContent = "🟢 초록 발광 = 최소 환승 경로 · 출발 " + (S.path.stations[0] || "") + " → " + (S.path.stations[S.path.stations.length - 1] || ""); hint.classList.remove("gone"); }
+  }
+
+  function focusPathView() {
+    var sc = S.scene, stage = el("schStage");
+    if (!sc || !stage || !S.pathSet || !S.pathSet.size) return;
+    var xs = [], ys = [];
+    S.stArr.forEach(function (s) { if (S.pathSet.has(s.name)) { xs.push(s.p[0]); ys.push(s.p[1]); } });
+    if (!xs.length) return;
+    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+    var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    var cw = Math.max(maxX - minX, 150), chh = Math.max(maxY - minY, 110);
+    var bk = baseK();
+    var z = Math.min((stage.clientWidth * 0.86) / (cw * bk), (stage.clientHeight * 0.72) / (chh * bk));
+    S.zoom = clamp(z, 1.3, maxZoom());
+    var k = bk * S.zoom;
+    S.panX = (sc.w / 2 - (minX + maxX) / 2) * k;
+    S.panY = (sc.h / 2 - (minY + maxY) / 2) * k;
+    setStageHeight();
+    clampPan();
+    applyView();
+  }
 
   /* ── 도시 목록 ─────────────────────────────────────────────── */
   function packsOfNation(id) {
@@ -6687,7 +8173,7 @@
     nns.sort(function (a, b) { return a - b; });
     var nnWorld = nns.length ? nns[Math.floor(nns.length / 2)] : 60;
 
-    return { city: cityKey, pack: pack, proj: proj, stMap: stMap, order: order, orderKeys: orderKeys,
+    return { city: cityKey, mode: "city", pack: pack, proj: proj, stMap: stMap, order: order, orderKeys: orderKeys,
       lineNodes: lineNodes, pairLines: pairLines, stLineIdx: stLineIdx, w: proj.w, h: proj.h, nnWorld: nnWorld };
   }
 
@@ -6799,10 +8285,10 @@
       b.innerHTML = '<span class="t-flag">' + n.flag + '</span><span class="t-lab">' + n.label + '</span><span class="t-nat">' + (nat || "&nbsp;") + "</span>";
       b.addEventListener("click", function () {
         S.nation = n.id;
-        var list = packsOfNation(n.id);
         renderTabs();
         renderCities();
-        if (list.length && list.indexOf(S.city) < 0) switchCity(list[0]);
+        var mk = NATION_METAKEY[n.id];
+        if (mk && S.city !== mk) switchCity(mk);
       });
       tabs.appendChild(b);
     });
@@ -6811,6 +8297,19 @@
   function renderCities() {
     var box = el("schCities");
     box.innerHTML = "";
+    var mk = NATION_METAKEY[S.nation];
+    if (mk) {
+      var t = nationTotalsOf(S.nation);
+      var nn = NATIONS.filter(function (x) { return x.id === S.nation; })[0] || {};
+      var isW = S.nation === "world";
+      var b0 = document.createElement("button");
+      b0.type = "button";
+      b0.className = "sch-city sch-city-all" + (mk === S.city ? " active" : "");
+      b0.innerHTML = '<span class="c-name">' + (isW ? "🌍 전세계 통합" : "🗺️ " + esc(nn.label || "") + " 전국") + '</span><span class="c-sub">' +
+        (isW ? "5개국 · " : "") + t.cities + "도시 · <b>" + t.stations + "</b>역 " + t.lines + "노선</span>";
+      b0.addEventListener("click", function () { if (S.city !== mk) switchCity(mk); });
+      box.appendChild(b0);
+    }
     packsOfNation(S.nation).forEach(function (c) {
       var p = PACKS[c];
       var st = stationLines(c);
@@ -6828,19 +8327,31 @@
   }
 
   function switchCity(c) {
-    if (!dataOK(c)) return;
-    S.city = c; S.filter = null; S.focus = null; S.popStation = null;
+    if (!validKey(c)) return;
+    S.city = c; S.filter = null; S.focus = null; S.path = null; S.pathSet = null; S.popStation = null; S.labelsCity = null;
     renderCities();
     renderScene();
   }
 
   /* ── 장면 렌더 ─────────────────────────────────────────────── */
   function renderScene() {
+    if (isMetaKey(S.city)) {
+      if (S.city === "world") renderWorldScene();
+      else renderNationScene();
+      return;
+    }
+    renderCityScene();
+  }
+
+  function renderCityScene() {
+    if (S.anim) { cancelAnimationFrame(S.anim); S.anim = null; }
     var sc = buildScene(S.city);
     S.scene = sc;
     var svg = el("schSvg");
     var pack = sc.pack;
     svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    svg.classList.remove("filtering", "hlmode", "zoomlo");
+    if (!S.path) svg.classList.remove("pathmode");
 
     var lineColor = function (lk) { return (pack.lines[lk] || {}).color || "#7fb8dd"; };
     S.lineColor = lineColor;
@@ -6893,9 +8404,24 @@
     S.badges = [];
 
     updateChips();
-    el("schTitleName").textContent = packLabelOf(S.city) + " 노선도";
-    el("schTitleSub").textContent = "SCHEMATIC MAP · " + stArr.length + "역 · " + sc.orderKeys.length + "노선";
+    var pth = (S.path && S.path.city === S.city) ? S.path : null;
+    if (pth) {
+      el("schTitleName").textContent = "🧭 " + packLabelOf(S.city) + " 최소 환승 경로";
+      el("schTitleSub").textContent = "TRANSFER ROUTE · " + pth.stations[0] + " → " + pth.stations[pth.stations.length - 1] + " · 환승 " + Math.max(0, (pth.lines || []).length - 1) + "회";
+    } else {
+      el("schTitleName").textContent = packLabelOf(S.city) + " 노선도";
+      el("schTitleSub").textContent = "SCHEMATIC MAP · " + stArr.length + "역 · " + sc.orderKeys.length + "노선";
+    }
     el("schLegend").innerHTML = "";
+    var hint = el("schHint");
+    if (hint && !pth) hint.textContent = "끌어서 이동 · 휠/두 손가락 확대 · 역을 누르면 환승 정보";
+    if (pth) {
+      applyPathHighlightDom();
+      resetView(false);
+      focusPathView();
+      applyFilter();
+      return;
+    }
     resetView(!!S.focus);
     applyFilter();
   }
@@ -6914,6 +8440,34 @@
     var box = el("schChips");
     if (!sc || !box) return;
     box.innerHTML = "";
+    if (sc.mode === "nation" || sc.mode === "world") {
+      if (sc.mode === "world") {
+        NATIONS.forEach(function (n) {
+          if (n.id === "world") return;
+          var t = nationTotalsOf(n.id);
+          var meta = (typeof NATION_META !== "undefined" && NATION_META[n.id]) || {};
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "sch-chip";
+          var col = meta.accent || "#22d3ee";
+          b.innerHTML = '<span class="dot" style="background:' + col + ";color:" + col + '"></span>' + n.flag + " " + esc(n.label) + ' <b style="opacity:.6;font-weight:700;">' + t.stations + '</b>';
+          b.addEventListener("click", function () { openNationIntegrated(n.id); });
+          box.appendChild(b);
+        });
+      } else {
+        sc.cards.forEach(function (c) {
+          var theme = (typeof PACK_THEME !== "undefined" && PACK_THEME[c.key]) || {};
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "sch-chip" + (S.labelsCity === c.key ? " active" : "");
+          var col = theme.accent || "#22d3ee";
+          b.innerHTML = '<span class="dot" style="background:' + col + ";color:" + col + '"></span>' + esc(packLabelOf(c.key)) + ' <b style="opacity:.6;font-weight:700;">' + c.sc.stMap.size + '</b>';
+          b.addEventListener("click", function () { zoomToRegion(c.key); setTimeout(updateChips, 10); });
+          box.appendChild(b);
+        });
+      }
+      return;
+    }
     sc.orderKeys.forEach(function (lk) {
       if ((sc.lineNodes[lk] || []).length < 2) return;
       var info = sc.pack.lines[lk] || {};
@@ -6935,6 +8489,16 @@
     var svg = el("schSvg");
     if (!svg || !S.scene) return;
     var sc = S.scene;
+    if (sc.mode === "nation" || sc.mode === "world") {
+      var f = sc.mode === "nation" ? S.filter : null;
+      svg.querySelectorAll(".sch-region").forEach(function (g) { g.classList.toggle("off", !!f && g.getAttribute("data-city") !== f); });
+      svg.querySelectorAll(".sch-line, .sch-line-under").forEach(function (p) { p.classList.toggle("on", !f || p.getAttribute("data-city") === f); });
+      svg.querySelectorAll(".sch-dot").forEach(function (d) { d.classList.toggle("on", !f || d.getAttribute("data-city") === f); });
+      svg.classList.toggle("filtering", !!f);
+      svg.classList.toggle("hlmode", false);
+      layoutLabels();
+      return;
+    }
     var activeLine = S.filter;
     var focusSt = S.focus && S.focus.station;
     var focusLines = S.focus ? S.focus.lines : null;
@@ -6987,6 +8551,7 @@
     DBG.bounds = 0; DBG.hit = 0;
     var sc = S.scene;
     if (!sc || !S.stArr.length) return;
+    if (sc.mode === "nation" || sc.mode === "world") { layoutLabelsIntegrated(); return; }
     var stage = el("schStage");
     var sw = stage.clientWidth || 380;
     var sh = stage.clientHeight || 460;
@@ -6999,10 +8564,11 @@
     var basePx = clamp(Math.min(sc.nnWorld * bk * 0.62, (9.2 + Math.max(0, 30 - n) * 0.22) * wideAdj), 8.8, 13.4 * wideAdj);
     var activeLine = S.filter;
     var focusSt = S.focus && S.focus.station;
+    var pathSet = (S.path && S.pathSet) ? S.pathSet : null;
 
     var cands = S.stArr.slice().sort(function (a, b) {
-      if (a.name === focusSt) return -1;
-      if (b.name === focusSt) return 1;
+      if (a.name === focusSt || (pathSet && pathSet.has(a.name))) return -1;
+      if (b.name === focusSt || (pathSet && pathSet.has(b.name))) return 1;
       var pa = (activeLine && a.lines.indexOf(activeLine) >= 0 ? 200 : 0) + (a.isX ? 60 : 0) + a.lines.length * 8;
       var pb = (activeLine && b.lines.indexOf(activeLine) >= 0 ? 200 : 0) + (b.isX ? 60 : 0) + b.lines.length * 8;
       return pb - pa;
@@ -7059,7 +8625,7 @@
       var w = textW(s, fKo, hasNat ? fNat : 0);
       var blockH = fKo * 1.1 + (hasNat ? fNat * 1.36 : 0);
       var gap = (s.isX ? 9.4 : 7.2) + (basePx * 0.1) / kNow;
-      var isFocus = s.name === focusSt;
+      var isFocus = s.name === focusSt || !!(pathSet && pathSet.has(s.name));
       for (var i = 0; i < dirs.length; i += 1) {
         var d = dirs[i];
         var left = d.a === "start" ? s.p[0] + gap : d.a === "end" ? s.p[0] - gap - w : s.p[0] - w / 2;
@@ -7102,7 +8668,7 @@
     [[1, false], [0.87, false], [0.76, false], [0.66, true]].forEach(function (pass, pi) {
       cands.forEach(function (s) {
         if (done[s.name] || s.skip) return;
-        if (pi > 0 && s.name === focusSt) return;
+        if (pi > 0 && (s.name === focusSt || (pathSet && pathSet.has(s.name)))) return;
         if (tryPlace(s, pass[0], pass[1])) { done[s.name] = 1; count += 1; }
       });
     });
@@ -7127,6 +8693,7 @@
     var offX = (w - S.scene.w * k) / 2 + S.panX;
     var offY = (h - S.scene.h * k) / 2 + S.panY;
     S.world.setAttribute("transform", "translate(" + num(offX) + " " + num(offY) + ") scale(" + k.toFixed(4) + ")");
+    svg.classList.toggle("zoomlo", S.zoom < 1.75);
   }
   function clampPan() {
     var sc = S.scene, stage = el("schStage");
@@ -7151,7 +8718,9 @@
     S.zoom = 1;
     S.panX = 0;
     S.panY = 0;
-    if (centerFocus && S.focus && S.focus.station && S.scene) {
+    S.labelsCity = null;
+    if (S.anim) { cancelAnimationFrame(S.anim); S.anim = null; }
+    if (centerFocus && S.focus && S.focus.station && S.scene && S.scene.mode === "city") {
       var p = S.scene.proj.pts[S.focus.station];
       if (p) {
         var stage = el("schStage");
@@ -7177,7 +8746,7 @@
     var offX = (stage.clientWidth - sc.w * oldK) / 2 + S.panX;
     var offY = (stage.clientHeight - sc.h * oldK) / 2 + S.panY;
     var wx = (px - offX) / oldK, wy = (py - offY) / oldK;
-    S.zoom = clamp(S.zoom * factor, 1, 7);
+    S.zoom = clamp(S.zoom * factor, 1, maxZoom());
     var nk = baseK() * S.zoom;
     S.panX = px - wx * nk - (stage.clientWidth - sc.w * nk) / 2;
     S.panY = py - wy * nk - (stage.clientHeight - sc.h * nk) / 2;
@@ -7217,7 +8786,7 @@
     if (ptrs.size === 2 && pinchStart) {
       var arr = Array.from(ptrs.values());
       var d = Math.hypot(arr[0][0] - arr[1][0], arr[0][1] - arr[1][1]) || 1;
-      var target = clamp(pinchStart.zoom * (d / pinchStart.d), 1, 7);
+      var target = clamp(pinchStart.zoom * (d / pinchStart.d), 1, maxZoom());
       var factor = target / S.zoom;
       if (Math.abs(factor - 1) > 0.008) zoomAt(factor, pinchStart.mid[0], pinchStart.mid[1]);
       moved = true;
@@ -7261,6 +8830,47 @@
     var offY = (stage.clientHeight - S.scene.h * k) / 2 + S.panY;
     var wx = (e.clientX - r.left - offX) / k;
     var wy = (e.clientY - r.top - offY) / k;
+    var sc = S.scene;
+    if (sc.mode === "world") {
+      for (var wI = 0; wI < sc.cards.length; wI += 1) {
+        var wc = sc.cards[wI];
+        if (wx >= wc.x - wc.w / 2 && wx <= wc.x + wc.w / 2 && wy >= wc.y - wc.h / 2 && wy <= wc.y + wc.h / 2) {
+          openNationIntegrated(wc.nationId);
+          return;
+        }
+      }
+      return;
+    }
+    if (sc.mode === "nation") {
+      var card = null;
+      for (var cI = 0; cI < sc.cards.length; cI += 1) {
+        var cb = sc.cards[cI];
+        if (wx >= cb.x - cb.w / 2 && wx <= cb.x + cb.w / 2 && wy >= cb.y - cb.h / 2 && wy <= cb.y + cb.h / 2) { card = cb; break; }
+      }
+      if (card) {
+        var headH = 46;
+        if (S.zoom >= 1.9) {
+          var tol = Math.max(3.2, 14 / k);
+          var bestC = null;
+          S.stArr.forEach(function (s) {
+            if (s.city !== card.key) return;
+            var d = Math.hypot(s.p[0] - wx, s.p[1] - wy);
+            if (d < tol && (!bestC || d < bestC.d)) bestC = { s: s, d: d };
+          });
+          if (bestC) { showStationPopover(bestC.s); return; }
+          // 카드 헤더(상단 46) 또는 우하단 ↗ 버튼 → 도시 상세 노선도
+          var cornerD = Math.hypot(wx - (card.x + card.w / 2 - 22), wy - (card.y + card.h / 2 - 22));
+          if (wy <= card.y - card.h / 2 + headH || cornerD <= 16) { openCityDetail(card.key, null); return; }
+          return;
+        }
+        var popZ = el("schPop"); if (popZ) popZ.hidden = true;
+        zoomToRegion(card.key);
+        setTimeout(updateChips, 10);
+        return;
+      }
+      var popN = el("schPop"); if (popN) popN.hidden = true;
+      return;
+    }
     var tol = Math.max(11, 20 / k);
     var best = null;
     S.stArr.forEach(function (s) {
@@ -7275,11 +8885,14 @@
   function showStationPopover(s) {
     var pop = el("schPop");
     var sc = S.scene;
-    var pack = sc.pack;
+    var integrated = sc.mode === "nation" || sc.mode === "world";
+    var cityKey = integrated ? s.city : S.city;
+    var csc = integrated ? getCityScene(cityKey) : sc;
+    var pack = PACKS[cityKey] || sc.pack;
     S.popStation = s.name;
     var b = stationBilingual({ name: s.name, sub: s.v.sub });
-    var lines = (sc.stLineIdx[s.name] || []).slice().sort(function (x, y) {
-      return sc.orderKeys.indexOf(x) - sc.orderKeys.indexOf(y);
+    var lines = ((csc.stLineIdx && csc.stLineIdx[s.name]) || s.lines || []).slice().sort(function (x, y) {
+      return csc.orderKeys.indexOf(x) - csc.orderKeys.indexOf(y);
     });
     var chips = lines.map(function (lk) {
       var info = pack.lines[lk] || {};
@@ -7289,35 +8902,51 @@
       : lines.length === 2 ? '<span class="sch-pop-tag">환승역</span>' : "";
     pop.innerHTML = '<div class="sch-pop-head"><div class="sch-pop-name"><b>' + esc(b.ko || s.name) + tag + "</b>" +
       (b.native ? "<i>" + esc(b.native) + "</i>" : "") +
+      (integrated ? '<i style="opacity:.8">' + esc(packLabelOf(cityKey)) + '</i>' : "") +
       '</div><button class="sch-pop-close" type="button" aria-label="닫기">✕</button></div>' +
       '<div class="sch-pop-lines">' + chips + "</div>" +
-      (s.v.note ? '<p class="sch-pop-note">' + esc(s.v.note) + "</p>" : "");
+      (s.v.note ? '<p class="sch-pop-note">' + esc(s.v.note) + "</p>" : "") +
+      (integrated ? '<button class="sch-pop-open" id="schPopOpenCity" type="button">🗺️ ' + esc(packLabelOf(cityKey)) + ' 노선도 크게 보기</button>' : "");
     pop.hidden = false;
     pop.querySelector(".sch-pop-close").addEventListener("click", function () { pop.hidden = true; S.popStation = null; });
     pop.querySelectorAll(".sch-pline").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        if (integrated) { openCityDetail(cityKey, s.name); return; }
         var lk = btn.getAttribute("data-line");
         S.filter = S.filter === lk ? null : lk;
         updateChips();
         applyFilter();
       });
     });
+    if (integrated) {
+      var openBtn = pop.querySelector("#schPopOpenCity");
+      if (openBtn) openBtn.addEventListener("click", function () { openCityDetail(cityKey, s.name); });
+    }
     var svg = el("schSvg");
     svg.querySelectorAll(".sch-station.sel").forEach(function (g) { g.classList.remove("sel"); });
-    var g = svg.querySelector('.sch-station[data-st="' + cssEsc(s.name) + '"]');
-    if (g) g.classList.add("sel");
-    var lg = svg.querySelector('.sch-label[data-st="' + cssEsc(s.name) + '"]');
-    if (lg) lg.classList.remove("hide");
+    svg.querySelectorAll(".sch-dot.sel").forEach(function (g) { g.classList.remove("sel"); });
+    if (integrated) {
+      var dot = svg.querySelector('.sch-dot[data-city="' + cssEsc(cityKey) + '"][data-st="' + cssEsc(s.name) + '"]');
+      if (dot) dot.classList.add("sel");
+      layoutLabels();
+    } else {
+      var g = svg.querySelector('.sch-station[data-st="' + cssEsc(s.name) + '"]');
+      if (g) g.classList.add("sel");
+      var lg = svg.querySelector('.sch-label[data-st="' + cssEsc(s.name) + '"]');
+      if (lg) lg.classList.remove("hide");
+    }
     try { if (typeof speak === "function") speak(b.native || b.ko, "question"); } catch (_) {}
   }
 
   /* ── 열기 / 닫기 ───────────────────────────────────────────── */
   function currentCityKey() {
-    if (typeof city !== "undefined" && dataOK(city)) return city;
+    if (typeof city !== "undefined") {
+      if (dataOK(city)) return city;
+      if (isMetaKey(city)) return city;
+    }
     var c = (typeof getActiveCity === "function") ? getActiveCity() : "seoul";
     if (dataOK(c)) return c;
     if (typeof current !== "undefined" && current && current._city && dataOK(current._city)) return current._city;
-    if (typeof city !== "undefined" && dataOK(city)) return city;
     return "seoul";
   }
 
@@ -7327,10 +8956,19 @@
     el("schOverlay").hidden = false;
     document.body.classList.add("sch-open");
     S.open = true;
-    var target = opts.city && dataOK(opts.city) ? opts.city : currentCityKey();
+    var target = opts.city && validKey(opts.city) ? opts.city : currentCityKey();
     S.city = target;
-    S.nation = nationOfCity(target);
+    S.nation = isMetaKey(target) ? META_NATION[target] : nationOfCity(target);
     S.filter = null;
+    S.path = opts.routePath ? {
+      city: opts.routePath.city || (dataOK(target) ? target : null),
+      stations: (opts.routePath.stations || []).slice(),
+      lines: (opts.routePath.lines || []).slice()
+    } : null;
+    if (S.path && !dataOK(S.path.city)) S.path = null;
+    S.pathSet = null;
+    S.labelsCity = null;
+    S.popStation = null;
     S.focus = opts.station ? { station: opts.station, lines: new Set(opts.lines && opts.lines.length ? opts.lines : []) } : null;
     renderTabs();
     renderCities();
@@ -7343,10 +8981,10 @@
       if (st) showStationPopover(st);
     }
     requestAnimationFrame(function () { setStageHeight(); applyView(); layoutLabels(); });
-    setTimeout(function () { if (S.open) { setStageHeight(); applyView(); layoutLabels(); } }, 120);
+    setTimeout(function () { if (S.open) { setStageHeight(); applyView(); layoutLabels(); if (S.scene && S.scene.mode !== "city") applyPassportGlow(); } }, 120);
     var h = el("schHint");
     if (h) {
-      h.classList.remove("gone");
+      if (!S.path) h.classList.remove("gone");
       setTimeout(function () { if (S.open) h.classList.add("gone"); }, 5000);
     }
   }
@@ -7377,14 +9015,19 @@
     removeFeedbackBtn();
     var fb = el("feedbackBox");
     if (!fb || !current) return;
+    var isRoute = !!(current._path);
     var b = document.createElement("button");
     b.type = "button";
     b.className = "sch-view-btn";
     b.id = "schFeedbackBtn";
-    b.innerHTML = "🗺️ 이 역 노선도 보기";
+    b.innerHTML = isRoute ? "🗺️ 이 경로 노선도 보기" : "🗺️ 이 역 노선도 보기";
     b.addEventListener("click", function (ev) {
       ev.stopPropagation();
-      open({ city: currentCityKey(), station: current.name, lines: current.lines });
+      if (isRoute) {
+        open({ city: current._city, routePath: { city: current._city, stations: current._path.stations || [], lines: current._path.lines || current.lines || [] } });
+      } else {
+        open({ city: currentCityKey(), station: current.name, lines: current.lines });
+      }
     });
     fb.appendChild(b);
   }
@@ -7430,6 +9073,12 @@
       if (meta) meta.appendChild(b3);
     }
     attachQuiz();
+    /* 🎫 패스포트 변화 시 통합 노선도 네온 발광 갱신 */
+    if (window.XCV_MODES && window.XCV_MODES.passport && window.XCV_MODES.passport._inited) {
+      window.XCV_MODES.passport.onChange(function () { if (S.open && S.scene) applyPassportGlow(); });
+    } else if (window.XCV_MODES) {
+      window.XCV_MODES.passport.onChange(function () { if (S.open && S.scene) applyPassportGlow(); });
+    }
     window.addEventListener("resize", function () {
       if (S.open && S.scene) { setStageHeight(); applyView(); clearTimeout(S.layoutTimer); S.layoutTimer = setTimeout(layoutLabels, 120); }
     });
@@ -7440,7 +9089,11 @@
     }
   }
 
-  window.SCH = { open: open, close: close, state: S, scene: function (c) { return buildScene(c); } };
+  window.SCH = {
+    open: open, close: close, state: S,
+    scene: function (c) { return buildScene(c); },
+    openNation: openNationIntegrated, openCity: openCityDetail, zoomToRegion: zoomToRegion
+  };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
   else mount();

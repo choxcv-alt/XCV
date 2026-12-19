@@ -496,7 +496,7 @@
     body[data-fever="2"] .bit-eta, body[data-fever="2"] .bit-sys { text-shadow: 0 0 10px rgba(232,121,249,0.95), 0 0 22px rgba(232,121,249,0.55); }
     body[data-fever="3"] .bit-eta, body[data-fever="3"] .bit-sys { text-shadow: 0 0 12px rgba(250,204,21,0.98), 0 0 26px rgba(250,204,21,0.6); }
 
-    .mode-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: rgba(255,255,255,0.65); padding: 3px; border-radius: 13px; border: 1px solid var(--border); }
+    .mode-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: rgba(255,255,255,0.65); padding: 3px; border-radius: 13px; border: 1px solid var(--border); }
     .mode-btn { border: 0; background: transparent; color: var(--ink-sub); padding: 6px 6px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .mode-btn.active { background: #fff; color: var(--accent); box-shadow: 0 3px 10px rgba(20,80,140,0.10); }
     @media (max-width: 400px) { .only-wide { display: none; } .mode-btn { font-size: 11px; padding: 6px 3px; } }
@@ -900,13 +900,46 @@
     .sch-legend2 b { color: #5fd9f5; }
     .sch-pop { position: sticky; bottom: 0; left: 0; right: 0; margin: 0 8px 8px; }
 
+    /* ═══════════ 🌐 전국·전세계 통합 버스 노선도 ═══════════ */
+    .sch-zoom { flex: 0 0 auto; display: flex; gap: 4px; }
+    .sch-zoom button { width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(140, 200, 255, 0.26); background: rgba(255, 255, 255, 0.07); color: #e8f7ff; font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; }
+    .sch-zoom button:active { background: rgba(34, 211, 238, 0.3); }
+    .sch-stage.sch-pan { overflow: hidden; }
+    .sch-svg-pan { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+    .sch-svg-pan:active { cursor: grabbing; }
+    .sch-hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 4px 10px; border-radius: 999px; font-size: 9.5px; font-weight: 700; color: #a7d2ee; background: rgba(5, 12, 24, 0.72); border: 1px solid rgba(110, 180, 230, 0.22); white-space: nowrap; pointer-events: none; opacity: 0.92; transition: opacity 0.3s ease; max-width: 96%; overflow: hidden; text-overflow: ellipsis; }
+    .sch-hint.gone { opacity: 0; }
+    .sch-city-all { border-color: rgba(255, 214, 107, 0.45) !important; background: linear-gradient(180deg, rgba(90, 68, 18, 0.35), rgba(20, 16, 6, 0.35)) !important; }
+    .sch-city-all .c-name { color: #ffe6a8; }
+    .sch-city-all .c-sub b { color: #ffd66b; }
+    .sch-city-all.active { border-color: #ffd66b !important; background: linear-gradient(180deg, rgba(255, 214, 107, 0.28), rgba(255, 214, 107, 0.06)) !important; box-shadow: 0 0 14px rgba(255, 214, 107, 0.35) !important; }
+    .sch-region { cursor: pointer; }
+    .sch-region .rg-card { transition: stroke 0.2s ease, filter 0.2s ease; }
+    .sch-region.conquered .rg-card { stroke: #ffd66b !important; stroke-opacity: 0.95; filter: drop-shadow(0 0 5px rgba(255, 214, 107, 0.55)); }
+    .rg-mini .mini-lane { opacity: 0.34; transition: opacity 0.25s ease; }
+    .rg-mini .mini-lane.lit { opacity: 1; filter: drop-shadow(0 0 2px rgba(125, 255, 216, 0.85)); }
+    .rg-mini .mini-dot { opacity: 0.45; }
+    .rg-mini .mini-dot.lit { opacity: 1; fill: #3df5b9; stroke: #eafff8; }
+    .rg-mini .mini-dot.sel { opacity: 1; fill: #fff; stroke: #22d3ee; stroke-width: 1.6; }
+    .rg-mini text { font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans JP", sans-serif; pointer-events: none; }
+    .rg-mini .mini-tag { fill: #fff; }
+    .sch-svg.zoomlo .mini-lab { display: none; }
+    .sch-trunk-lab { pointer-events: none; }
+    .sch-trunk-lab text { font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; letter-spacing: -0.02em; }
+    .sch-backland { pointer-events: none; }
+    .sch-country { cursor: pointer; }
+    .sch-country .wc-card { transition: stroke 0.2s ease, filter 0.2s ease; }
+    .sch-country.conquered .wc-card { stroke: #ffd66b; filter: drop-shadow(0 0 5px rgba(255, 214, 107, 0.55)); }
+    .sch-pop-open { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 8px; padding: 8px 10px; border-radius: 11px; border: 1px solid rgba(34, 211, 238, 0.55); background: linear-gradient(180deg, rgba(14, 70, 102, 0.95), rgba(8, 40, 64, 0.95)); color: #b8f2ff; font-size: 12px; font-weight: 900; cursor: pointer; }
+    .sch-pop-open:active { transform: translateY(1px); }
+
   </style>
 </head>
 <body data-group="kr">
   <nav id="xcvHubNav" aria-label="게임 전환 및 허브">
     <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
-    <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=22" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
-    <a class="bus active" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=22" aria-label="버스정류장 맞추기로 전환" aria-current="page">🚌 버스</a>
+    <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=23" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
+    <a class="bus active" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=23" aria-label="버스정류장 맞추기로 전환" aria-current="page">🚌 버스</a>
     <span class="xcv-nav-spacer"></span>
     <span class="xcv-nav-title">BUS · STOP QUIZ</span>
   </nav>
@@ -922,8 +955,8 @@
       if (/subway-quiz|bus-quiz/.test(p)) {
         /* 웹(GitHub Pages·로컬 미리보기) */
         if (a[0]) a[0].setAttribute("href", "../");
-        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=22");
-        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=22");
+        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=23");
+        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=23");
       } else if (/\/(subway|bus)(\/|$)/.test(p)) {
         /* 통합 앱 번들(www/subway/index.html, www/bus/index.html) */
         if (a[0]) a[0].setAttribute("href", "../index.html");
@@ -986,9 +1019,15 @@
     <div class="fever-bar"><div class="fever-fill" id="feverFill"></div></div>
 
     <div class="mode-tabs" role="tablist">
-      <button class="mode-btn active" data-mode="stop" type="button">🚏 정류장 퀴즈</button>
+      <button class="mode-btn active" data-mode="stop" type="button">🚏 정류장<span class="only-wide"> 퀴즈</span></button>
       <button class="mode-btn" data-mode="route" type="button">🚌 노선·규칙</button>
+      <button class="mode-btn" data-mode="link" type="button">🧭 경유·연결</button>
       <button class="mode-btn" data-mode="time" type="button">⏱️ <span class="only-wide">60초 </span>타임어택</button>
+    </div>
+
+    <div class="xcv-quick-row" id="quickRow">
+      <button class="xcv-quick-btn" id="passportBtn" type="button">🎫 패스포트 <span class="q-pct" id="passportPct">0%</span></button>
+      <button class="xcv-quick-btn danger" id="missionBtn" type="button">🚨 돌발 미션</button>
     </div>
 
     <section class="result-card hidden" id="rankPanel" style="display:flex; padding:13px; gap:8px; text-align:left;">
@@ -1087,12 +1126,14 @@
 
   <div class="fever-burst" id="feverBurst" aria-hidden="true"></div>
 
-  <script src="sch-data.js?v=22"></script>
-  <script src="packs.js?v=22"></script>
+  <script src="sch-data.js?v=23"></script>
+  <script src="packs.js?v=23"></script>
+  <script src="transit-modes.js?v=23"></script>
   <script>
     "use strict";
     const PACKS = window.BUS_PACKS;
     const GROUPS = window.BUS_GROUPS;
+    const SCHD = window.SCH_BUS || { packs: {}, groups: [] };
     /* 🌐 나라별 모국어 표기 (🇺🇸 English (US) / 🇬🇧 English (UK) 구분) */
     const GROUP_NATIVE = { kr: "", jp: "日本", us: "English (US)", uk: "English (UK)", de: "Deutschland", world: "" };
     const PACK_NATIVE = {
@@ -1922,10 +1963,166 @@
       const out = [];
       ids.forEach((pid) => {
         const pp = packOf(pid);
-        const items = wanted === "stop" ? pp.stops : wanted === "route" ? pp.routes : [].concat(pp.stops, pp.routes);
+        let items;
+        if (wanted === "link") items = linkQuestionsFor(pid);
+        else items = wanted === "stop" ? pp.stops : wanted === "route" ? pp.routes : [].concat(pp.stops, pp.routes);
         items.forEach((it) => out.push({ item: it, pack: pid }));
       });
       return out;
+    }
+
+    /* ══════════════════════════════════════════════════════════════════
+       🧭 경유·노선 연결 퀴즈 — 선택한 도시·권역의 노선·정류장 연결 맞추기
+       ══════════════════════════════════════════════════════════════════ */
+    function linkQuestionsFor(pid) {
+      const pd = (SCHD && SCHD.packs) ? SCHD.packs[pid] : null;
+      if (!pd) return [];
+      const out = [];
+      const stopsAll = (pd.stops || []).map((s) => s.n);
+      const routes = (pd.routes || []).filter((r) => (r.stops || []).length > 0);
+      const routeNames = routes.map((r) => r.r);
+      function push(kind, q, correct, wrong, note, keys, routeLabel) {
+        if (!correct || !wrong || wrong.length < 3) return;
+        const opts = [correct].concat(wrong.slice(0, 3));
+        out.push({
+          kind: "route", _link: true, _linkKind: kind, cat: "경유·연결", route: "", stop: "",
+          q: q, options: opts, ans: 0, note: note, _passportKeys: keys, _routeLabel: routeLabel || ""
+        });
+      }
+      routes.forEach((r) => {
+        const rs = r.stops || [];
+        if (rs.length >= 1 && stopsAll.length >= 4) {
+          const correct = rs[0];
+          const wrong = shuffle(stopsAll.filter((s) => rs.indexOf(s) < 0)).slice(0, 3);
+          push("노선 → 정류장", `'${r.r}' 노선이 가는 정류장은 어디일까요?`, correct, wrong,
+            `'${r.r}' 노선은 ${rs.slice(0, 4).join(" → ")}${rs.length > 4 ? " …" : ""} 방면으로 달려요.`, ["s:" + correct], r.r);
+        }
+        if (rs.length >= 2) {
+          const i = Math.floor(Math.random() * (rs.length - 1));
+          const a = rs[i], b = rs[i + 1];
+          const wrong = shuffle(stopsAll.filter((s) => s !== a && s !== b)).slice(0, 3);
+          push("다음 정류장", `'${r.r}' 노선, ${a} 다음 정류장은?`, b, wrong,
+            `'${r.r}' 노선은 ${a} 다음에 ${b}에 정차해요.`, ["s:" + b], r.r);
+          if (routeNames.length >= 4) {
+            const wrongR = shuffle(routeNames.filter((n) => n !== r.r)).slice(0, 3);
+            push("연결 노선", `${a}와 ${b}를 나란히 잇는 노선은?`, r.r, wrongR,
+              `${a} → ${b} 구간은 '${r.r}' 노선이 지나요.`, ["s:" + a, "s:" + b], r.r);
+          }
+        }
+        if (rs.length >= 3) {
+          const i = Math.floor(Math.random() * (rs.length - 2));
+          const a = rs[i], b = rs[i + 1], c = rs[i + 2];
+          const wrong = shuffle(stopsAll.filter((s) => s !== a && s !== b && s !== c)).slice(0, 3);
+          push("경유 순서", `'${r.r}' 노선: ${a} → ? → ${c}, 가운데 정류장은?`, b, wrong,
+            `${a} → ${b} → ${c} 순서로 정차해요.`, ["s:" + b], r.r);
+        }
+      });
+      (pd.stops || []).forEach((s) => {
+        const rr = routes.filter((r) => (r.stops || []).indexOf(s.n) >= 0);
+        if (rr.length === 1 && routeNames.length >= 4) {
+          const correct = rr[0].r;
+          const wrong = shuffle(routeNames.filter((n) => n !== correct)).slice(0, 3);
+          push("정류장 → 노선", `'${s.n}' 정류장을 지나는 노선은?`, correct, wrong,
+            `${s.n} 정류장은 '${correct}' 노선이 정차해요.`, ["s:" + s.n], correct);
+        }
+      });
+      return out;
+    }
+
+    /* ══════════════════════════════════════════════════════════════════
+       🎫 패스포트 · 🚨 돌발 미션 (공용 모듈 transit-modes.js)
+       ══════════════════════════════════════════════════════════════════ */
+    let busMission = null;
+    let busMissionAutoTimer = null;
+    function busPassportKey(it) {
+      if (!it) return "";
+      return it.kind === "stop" ? "s:" + it.stop : "r:" + it.q;
+    }
+    function buildBusPassportCatalog() {
+      const nations = GROUPS.filter((g) => g.id !== "world").map((g) => {
+        const cities = g.packs.filter((p) => p[0] !== g.id && PACKS[p[0]] && SCHD && SCHD.packs && SCHD.packs[p[0]]).map((p) => {
+          const pid = p[0];
+          const bp = PACKS[pid];
+          const dp = SCHD.packs[pid];
+          const items = [];
+          const seen = new Set();
+          (dp.stops || []).forEach((s) => { const k = "s:" + s.n; if (!seen.has(k)) { seen.add(k); items.push(k); } });
+          (bp.routes || []).forEach((r) => { const k = "r:" + r.q; if (!seen.has(k)) { seen.add(k); items.push(k); } });
+          const lines = [];
+          const lineSeen = {};
+          (dp.routes || []).forEach((r) => {
+            if (lineSeen[r.r]) return;
+            lineSeen[r.r] = 1;
+            lines.push({ id: r.r, name: r.r, color: "#38bdf8", items: (r.stops || []).map((s) => "s:" + s) });
+          });
+          return { key: pid, label: dp.label || p[1], native: PACK_NATIVE[pid] || "", items: items, lines: lines };
+        });
+        return { id: g.id, flag: g.flag, label: g.label, cities: cities };
+      });
+      return { nations: nations };
+    }
+    function recordBusPassport(packId, keys) {
+      const P = window.XCV_MODES && window.XCV_MODES.passport;
+      if (!P || !P._inited) return;
+      try { P.record(packId, keys); } catch (_) {}
+    }
+    function startBusMission(manual) {
+      if (!busMission || locked || !current) return false;
+      if (mode === "time") {
+        const vs = document.getElementById("voiceStatus");
+        if (vs) vs.textContent = "⏱️ 타임어택에서는 돌발 미션이 자동으로 발동돼요!";
+        return false;
+      }
+      if (busMission.isActive()) return false;
+      const packId = current._pack || city;
+      const pd = (SCHD && SCHD.packs) ? SCHD.packs[packId] : null;
+      const mult = Math.random() < 0.55 ? 2 : 3;
+      let rname = current.route || (current._routeLabel || "");
+      if (!rname && pd) rname = pd.label || "";
+      if (!rname) rname = "버스";
+      const msgs = [
+        `🚨 긴급: ${rname} 노선 지연! 우회 노선을 고르세요`,
+        `🚨 막차 3분 전! 급행 버스를 지금 잡으세요`,
+        `🚨 교통 체증 발생! ${rname} 대체 정류장을 서둘러 고르세요`,
+        `🚨 돌발 점검! 지금 정답을 맞히면 ×${mult} 보너스`
+      ];
+      const msg = msgs[Math.floor(Math.random() * msgs.length)];
+      const ok = busMission.start({ message: msg, mult: mult, secs: 10 + Math.floor(Math.random() * 6) });
+      if (ok) { const mb = document.getElementById("missionBtn"); if (mb) mb.classList.add("live"); }
+      return ok;
+    }
+    function initBusModes() {
+      const XM = window.XCV_MODES;
+      if (!XM) return;
+      XM.passport.init({
+        app: "bus",
+        catalog: buildBusPassportCatalog(),
+        onPickCity: (pk) => {
+          if (pk && PACKS[pk]) {
+            setCity(pk);
+            startGame(mode);
+          }
+        }
+      });
+      const upd = () => {
+        const el = document.getElementById("passportPct");
+        if (el) { try { el.textContent = XM.passport.overall().pct + "%"; } catch (_) {} }
+      };
+      XM.passport.onChange(upd);
+      upd();
+      const pb = document.getElementById("passportBtn");
+      if (pb) pb.addEventListener("click", () => XM.passport.open());
+      busMission = XM.createMission({
+        label: "버스 긴급",
+        speak: (text, mood) => { try { announce([text], mood || "urgent", { chime: true }); } catch (_) {} },
+        onResult: (res) => {
+          const mb = document.getElementById("missionBtn");
+          if (mb) mb.classList.remove("live");
+          if (res && res.result === "success") { try { XM.passport.recordMission(); } catch (_) {} upd(); }
+        }
+      });
+      const mb = document.getElementById("missionBtn");
+      if (mb) mb.addEventListener("click", () => startBusMission(true));
     }
     function shuffle(arr) {
       const c = arr.slice();
@@ -2047,6 +2244,7 @@
       doubleActive = false;
       const bd = document.getElementById("doubleBtn");
       if (bd && !usedDouble) bd.classList.remove("listening");
+      if (busMission && busMission.isActive()) busMission.cancel();
       if (deck.length === 0) deck = shuffle(deckSource(city, mode));
       const picked = deck.pop();
       current = picked.item;
@@ -2094,9 +2292,9 @@
         qSub.textContent = displayText(current.q);
         qSub.classList.remove("hidden");
       } else {
-        lbl1.textContent = "노선·규칙";
+        lbl1.textContent = current._link ? "경유·연결" : "노선·규칙";
         val1.className = "ann-val";
-        val1.textContent = catText(pack, current.cat);
+        val1.textContent = current._link ? (current._linkKind || "노선 연결") : catText(pack, current.cat);
         mid.classList.add("hide");
         lbl2.textContent = "정답";
         qSub.className = "q-sub big";
@@ -2136,6 +2334,11 @@
       });
 
       speakQuestion();
+      /* 🚨 주기적 돌발 미션: 5·9·13…번째 문제에서 자동 발동 (타임어택 제외) */
+      if (mode !== "time" && qNum > 1 && (qNum - 1) % 4 === 0) {
+        clearTimeout(busMissionAutoTimer);
+        busMissionAutoTimer = setTimeout(() => { if (!locked) startBusMission(false); }, 420);
+      }
     }
 
     function pickOption(idx) {
@@ -2161,6 +2364,7 @@
       const head = document.getElementById("feedbackHead");
       const noteEl = document.getElementById("feedbackNote");
       noteEl.textContent = current.note || ('정답은 "' + shown + '"입니다.');
+      const mMult = busMission ? busMission.answer(ok) : 0;
 
       if (ok) {
         const prevTier = feverIndex(combo);
@@ -2173,15 +2377,18 @@
         const speedBonus = elapsedSec < 3 ? 40 : elapsedSec < 6 ? 20 : 0;
         let pts = Math.round((100 + Math.min(100, (combo - 1) * 20) + speedBonus) * mult);
         if (doubleActive) pts *= 2;
+        if (mMult) pts *= mMult;
         score += pts;
         fb.className = "feedback show ok anim-pop";
         head.textContent = "정답! +" + pts + "점"
           + (mult > 1 ? " (×" + mult + ")" : "")
           + (doubleActive ? " 🔥×2" : "")
+          + (mMult ? " 🚨×" + mMult + "돌발" : "")
           + (speedBonus ? " ⚡스피드+" + speedBonus : "")
           + (combo >= 2 ? " · " + combo + "콤보" : "");
         playTone(true);
         arriveEta(true);
+        recordBusPassport(current._pack || city, current._passportKeys || [busPassportKey(current)]);
         const ph = phrases();
         const lines = [revealSpeech(answerText)];
         if (doubleActive && combo >= 3) lines.push(ph.double + " " + ph.combo(combo));
@@ -2228,6 +2435,7 @@
       stopTimer();
       stopEtaTimer();
       stopClockTimer();
+      if (busMission) busMission.cancel();
       document.getElementById("playArea").classList.add("hidden");
       document.getElementById("resultCard").classList.add("show");
       const prev = getBest();
@@ -2312,6 +2520,7 @@
       stopEtaTimer();
       startClockTimer();
       if (newMode) mode = newMode;
+      if (busMission) busMission.cancel();
       score = 0; combo = 0; maxCombo = 0; correctCount = 0;
       hearts = 3; timeLeft = 60; qNum = 0; deck = [];
       used50 = false; usedDouble = false; doubleActive = false;
@@ -3019,6 +3228,7 @@
     updateLangLabel();
     updateGenderLabel();
     setScenery(pickScenery(city));
+    initBusModes();
     startGame("stop");
 
     if ("serviceWorker" in navigator) {
@@ -3033,7 +3243,8 @@
 (function () {
   "use strict";
   var D = window.SCH_BUS || { packs: {}, groups: [] };
-  var S = { open: false, pack: null, group: "kr", filter: null, focus: null, stops: [], strip: null };
+  var S = { open: false, pack: null, group: "kr", filter: null, focus: null, stops: [], strip: null,
+    scene: null, world: null, zoom: 1, k: 0.4, bk: 0.4, panX: 0, panY: 0, anim: null, labelsCity: null };
 
   var el = function (id) { return document.getElementById(id); };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
@@ -3061,6 +3272,706 @@
   function groupOfBus(id) { return D.groups.filter(function (g) { return g.id === id; })[0]; }
   function packLabel(id) { var p = packData(id); return p ? p.label : id; }
 
+  /* ═══════════════════════════════════════════════════════════════
+     🌐 전국·전세계 통합 버스 노선도 (지리 상대 위치 + 권역별 계통도 미니 카드)
+     ═══════════════════════════════════════════════════════════════ */
+  var META_GROUP = { korea: "kr", japan: "jp", usa: "us", uk: "uk", germany: "de", world: "world" };
+  var GROUP_META = { kr: "korea", jp: "japan", us: "usa", uk: "uk", de: "germany", world: "world" };
+  function isMetaPack(pk) { return !!META_GROUP[pk]; }
+  function validPack(pk) { return !!packData(pk) || isMetaPack(pk); }
+  function maxZoom() {
+    var sc = S.scene;
+    if (!sc) return 7;
+    if (sc.mode === "world") return 5;
+    if (sc.mode === "nation") return 8;
+    return 7;
+  }
+  function memberPacks(gid) {
+    if (gid === "world") {
+      var uni = (typeof BUS_PACKS !== "undefined" && BUS_PACKS.world && BUS_PACKS.world.union) ? BUS_PACKS.world.union : [];
+      return uni.filter(function (pk) { return !!packData(pk); });
+    }
+    var grp = groupOfBus(gid);
+    if (!grp) return [];
+    return grp.packs.map(function (p) { return p[0]; }).filter(function (pk) { return pk !== grp.id && !!packData(pk); });
+  }
+  function groupTotals(gid) {
+    var ids = memberPacks(gid);
+    var stops = 0, routes = 0;
+    ids.forEach(function (pid) { var pd = packData(pid); if (pd) { stops += pd.stops.length; routes += pd.routes.length; } });
+    return { packs: ids.length, stops: stops, routes: routes };
+  }
+  var BUS_MAP_GEO = (typeof BUS_MAP !== "undefined" && BUS_MAP.geo) ? BUS_MAP.geo : {};
+  var BUS_MAP_META = (typeof BUS_MAP !== "undefined" && BUS_MAP.meta) ? BUS_MAP.meta : {};
+  var BUS_MAP_CORR = (typeof BUS_MAP !== "undefined" && BUS_MAP.corridors) ? BUS_MAP.corridors : {};
+
+  function passportFor() {
+    return (window.XCV_MODES && window.XCV_MODES.passport && window.XCV_MODES.passport._inited) ? window.XCV_MODES.passport : null;
+  }
+  function packPassportStat(pid) {
+    var P = passportFor(); if (!P) return null;
+    try { return P.cityStats(pid); } catch (_) { return null; }
+  }
+  function packLineLit(pid, routeName) {
+    var P = passportFor(); if (!P) return false;
+    try {
+      var c = P.cities[pid]; if (!c) return false;
+      var ln = (c.lines || []).filter(function (x) { return x.id === routeName; })[0];
+      if (!ln) return false;
+      return P.lineStats(pid, ln).lit;
+    } catch (_) { return false; }
+  }
+  function packStopLit(pid, stopName) {
+    var P = passportFor(); if (!P) return false;
+    try { return ((P.state.answers[pid] || {})["s:" + stopName] || 0) > 0; } catch (_) { return false; }
+  }
+  function nationPassportBus(gid) {
+    var P = passportFor(); if (!P) return null;
+    try { return P.nationStats(gid); } catch (_) { return null; }
+  }
+
+  var CARD_W = 400, CARD_HEAD = 42;
+  function packCardMetrics(pid) {
+    var pd = packData(pid);
+    var multis = [], singles = [];
+    (pd.routes || []).forEach(function (r) { if ((r.stops || []).length <= 1) singles.push(r); else multis.push(r); });
+    var rowsH = multis.length * 52 + Math.ceil(singles.length / 2) * 36;
+    return { w: CARD_W, h: Math.max(148, CARD_HEAD + 12 + rowsH + 8), multis: multis, singles: singles };
+  }
+  function shortLabel(s, maxCJK, maxLat) {
+    var str = String(s || "");
+    var max = hasCJK(str) ? maxCJK : maxLat;
+    return str.length > max ? str.slice(0, max - 1) + "…" : str;
+  }
+
+  function layoutBusCards(gid) {
+    var ids = memberPacks(gid);
+    var geo = BUS_MAP_GEO[gid] || { w: 1000, h: 1000, pts: {} };
+    var cards = ids.map(function (pid) {
+      var m = packCardMetrics(pid);
+      var pt = (geo.pts && geo.pts[pid]) || [geo.w / 2, geo.h / 2];
+      return { key: pid, w: m.w, h: m.h, metrics: m, nx: pt[0] / geo.w, ny: pt[1] / geo.h, x: 0, y: 0, ax: 0, ay: 0 };
+    });
+    var W = 1000, M = 24;
+    var aspect = (geo.h || 1000) / (geo.w || 1000);
+    var H0 = clamp(Math.round(W * aspect * 0.9), 820, 1650);
+    cards.forEach(function (c) {
+      c.ax = M + c.w / 2 + clamp(c.nx, 0, 1) * (W - 2 * M - c.w);
+      c.ay = M + c.h / 2 + clamp(c.ny, 0, 1) * (H0 - 2 * M - c.h);
+      c.x = c.ax; c.y = c.ay;
+    });
+    var GAPX = 14, GAPY = 14, H = H0;
+    function clampCard(c) {
+      c.x = clamp(c.x, M + c.w / 2, W - M - c.w / 2);
+      c.y = clamp(c.y, M + c.h / 2, H - M - c.h / 2);
+    }
+    for (var iter = 0; iter < 1100; iter += 1) {
+      var moved = false;
+      for (var i = 0; i < cards.length; i += 1) {
+        var a = cards[i];
+        for (var j = i + 1; j < cards.length; j += 1) {
+          var b = cards[j];
+          var dx = b.x - a.x, dy = b.y - a.y;
+          var ox = (a.w + b.w) / 2 + GAPX - Math.abs(dx);
+          var oy = (a.h + b.h) / 2 + GAPY - Math.abs(dy);
+          if (ox <= 0 || oy <= 0) continue;
+          moved = true;
+          if (ox < oy) {
+            var pushX = (ox / 2 + 0.5) * (dx === 0 ? (i < j ? 1 : -1) : Math.sign(dx));
+            a.x -= pushX; b.x += pushX;
+          } else {
+            var pushY = (oy / 2 + 0.5) * (dy === 0 ? (i < j ? 1 : -1) : Math.sign(dy));
+            a.y -= pushY; b.y += pushY;
+          }
+        }
+      }
+      cards.forEach(function (c) {
+        c.x += (c.ax - c.x) * 0.006;
+        c.y += (c.ay - c.y) * 0.006;
+        if (c.y + c.h / 2 > H - M) H += (c.y + c.h / 2 - (H - M));
+        clampCard(c);
+      });
+      if (!moved && iter > 200) break;
+    }
+    for (var st = 0; st < 280; st += 1) {
+      var any = false;
+      for (var si = 0; si < cards.length; si += 1) {
+        var ca = cards[si];
+        for (var sj = si + 1; sj < cards.length; sj += 1) {
+          var cc = cards[sj];
+          var ddx = cc.x - ca.x, ddy = cc.y - ca.y;
+          var oox = (ca.w + cc.w) / 2 + GAPX - Math.abs(ddx);
+          var ooy = (ca.h + cc.h) / 2 + GAPY - Math.abs(ddy);
+          if (oox <= 0 || ooy <= 0) continue;
+          any = true;
+          if (oox < ooy) {
+            var ppx = (oox / 2 + 0.6) * (ddx === 0 ? (si < sj ? 1 : -1) : Math.sign(ddx));
+            ca.x -= ppx; cc.x += ppx;
+          } else {
+            var ppy = (ooy / 2 + 0.6) * (ddy === 0 ? (si < sj ? 1 : -1) : Math.sign(ddy));
+            ca.y -= ppy; cc.y += ppy;
+          }
+        }
+      }
+      cards.forEach(function (c) {
+        if (c.y + c.h / 2 > H - M) H += (c.y + c.h / 2 - (H - M));
+        clampCard(c);
+      });
+      if (!any) break;
+    }
+    var minXb = Infinity, maxXb = -Infinity, minYb = Infinity, maxYb = -Infinity;
+    cards.forEach(function (c) {
+      minXb = Math.min(minXb, c.x - c.w / 2); maxXb = Math.max(maxXb, c.x + c.w / 2);
+      minYb = Math.min(minYb, c.y - c.h / 2); maxYb = Math.max(maxYb, c.y + c.h / 2);
+    });
+    var shiftX = (W - (maxXb - minXb)) / 2 - minXb;
+    var shiftY = M - minYb;
+    cards.forEach(function (c) { c.x += shiftX; c.y += shiftY; c.ax += shiftX; c.ay += shiftY; });
+    var Hf = Math.max(560, Math.round(maxYb + shiftY + M + 26));
+    return { w: W, h: Hf, cards: cards };
+  }
+
+  function parseCorridors(gid, cardByKey) {
+    var list = BUS_MAP_CORR[gid] || [];
+    var seen = {};
+    var edges = [];
+    function add(a, b) {
+      if (!cardByKey[a] || !cardByKey[b] || a === b) return;
+      var k = a < b ? a + "|" + b : b + "|" + a;
+      if (seen[k]) return;
+      seen[k] = 1;
+      edges.push({ a: cardByKey[a], b: cardByKey[b] });
+    }
+    list.forEach(function (en) {
+      if (!en || en.length < 2) return;
+      add(en[0], en[1]);
+      for (var i = 2; i < en.length; i += 1) {
+        var x = en[i];
+        if (!x) continue;
+        if (typeof x === "number") continue;
+        if (typeof x[0] === "string") add(x[0], x[1]);
+        else if (Array.isArray(x[0])) x.forEach(function (p) { if (p && p.length >= 2) add(p[0], p[1]); });
+      }
+    });
+    return edges;
+  }
+
+  function drawPackMini(c, stopsOut) {
+    var pid = c.key;
+    var pd = packData(pid);
+    var m = c.metrics;
+    var innerX = c.x - c.w / 2 + 10;
+    var rightX = c.x + c.w / 2 - 14;
+    var y = c.y - c.h / 2 + CARD_HEAD + 6;
+    var html = "";
+    function stopData(sn, rname) {
+      return (pd.stops || []).filter(function (s) { return s.n === sn; })[0] || { n: sn, r: rname, note: "", cat: "" };
+    }
+    m.multis.forEach(function (r) {
+      var color = routeColor(r.r);
+      var sts = r.stops || [];
+      var n = sts.length;
+      var cy = y + 26;
+      var lx0 = innerX + 70, lx1 = rightX;
+      html += '<g class="mini-lane" data-pack="' + esc(pid) + '" data-route="' + esc(r.r) + '">';
+      html += '<rect x="' + num(innerX) + '" y="' + num(y + 8) + '" width="66" height="21" rx="7" fill="' + color + '" opacity="0.94"/>';
+      html += '<text class="mini-tag" x="' + num(innerX + 33) + '" y="' + num(y + 22) + '" text-anchor="middle" font-size="8.6" font-weight="900">' + esc(shortLabel(r.r, 7, 9)) + '</text>';
+      html += '<line x1="' + num(lx0) + '" y1="' + num(cy) + '" x2="' + num(lx1) + '" y2="' + num(cy) + '" stroke="' + color + '" stroke-width="3.2" stroke-linecap="round"/>';
+      var step = n > 1 ? (lx1 - lx0) / (n - 1) : 0;
+      sts.forEach(function (sn, si) {
+        var x = lx0 + step * si;
+        var up = si % 2 === 0;
+        var ly = up ? cy - 9 : cy + 17;
+        var bi = (typeof stopBilingual === "function") ? stopBilingual(sn) : { ko: sn, nat: "" };
+        var disp = shortLabel(bi.ko || sn, 7, 12);
+        html += '<circle class="mini-dot" data-pack="' + esc(pid) + '" data-route="' + esc(r.r) + '" data-stop="' + esc(sn) + '" cx="' + num(x) + '" cy="' + num(cy) + '" r="4.6" fill="#0a1522" stroke="' + color + '" stroke-width="2"/>';
+        html += '<text class="mini-mark" x="' + num(x) + '" y="' + num(cy + 2.4) + '" text-anchor="middle" font-size="5.8" font-weight="900" fill="#eaf7ff">' + (si + 1) + '</text>';
+        html += '<text class="mini-lab" x="' + num(x) + '" y="' + num(ly) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="#f2fbff" style="paint-order:stroke fill;stroke:#050a13;stroke-width:2.4px">' + esc(disp) + '</text>';
+        if (stopsOut) stopsOut.push({ n: sn, route: r.r, pack: pid, x: x, y: cy, color: color, seq: si + 1, total: n, s: stopData(sn, r.r) });
+      });
+      html += '</g>';
+      y += 52;
+    });
+    var cellW = (c.w - 20 - 8) / 2;
+    m.singles.forEach(function (r, idx) {
+      var color = routeColor(r.r);
+      var col = idx % 2, rowI = Math.floor(idx / 2);
+      var cx0 = innerX + col * (cellW + 8);
+      var yy = y + rowI * 36;
+      var cy = yy + 18;
+      var sn = (r.stops || [])[0];
+      var bi = (typeof stopBilingual === "function") ? stopBilingual(sn) : { ko: sn, nat: "" };
+      var disp = shortLabel(bi.ko || sn, 9, 17);
+      html += '<g class="mini-lane" data-pack="' + esc(pid) + '" data-route="' + esc(r.r) + '">';
+      html += '<rect x="' + num(cx0) + '" y="' + num(yy + 6) + '" width="54" height="22" rx="7" fill="' + color + '" opacity="0.94"/>';
+      html += '<text class="mini-tag" x="' + num(cx0 + 27) + '" y="' + num(yy + 21) + '" text-anchor="middle" font-size="8.4" font-weight="900">' + esc(shortLabel(r.r, 5, 7)) + '</text>';
+      html += '<line x1="' + num(cx0 + 56) + '" y1="' + num(cy) + '" x2="' + num(cx0 + cellW) + '" y2="' + num(cy) + '" stroke="' + color + '" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>';
+      var dx = cx0 + 64;
+      html += '<circle class="mini-dot" data-pack="' + esc(pid) + '" data-route="' + esc(r.r) + '" data-stop="' + esc(sn) + '" cx="' + num(dx) + '" cy="' + num(cy) + '" r="4.8" fill="#0a1522" stroke="' + color + '" stroke-width="2.2"/>';
+      html += '<text class="mini-lab" x="' + num(dx + 8) + '" y="' + num(cy + 3.4) + '" text-anchor="start" font-size="10" font-weight="800" fill="#f2fbff" style="paint-order:stroke fill;stroke:#050a13;stroke-width:2.6px">' + esc(disp) + '</text>';
+      if (stopsOut) stopsOut.push({ n: sn, route: r.r, pack: pid, x: dx, y: cy, color: color, seq: 1, total: 1, s: stopData(sn, r.r) });
+      html += '</g>';
+    });
+    return html;
+  }
+
+  function renderNationScene() {
+    var meta = S.pack;
+    var gid = META_GROUP[meta];
+    var lay = layoutBusCards(gid);
+    var cards = lay.cards;
+    var cardByKey = {};
+    cards.forEach(function (c) { cardByKey[c.key] = c; });
+    var geo = BUS_MAP_GEO[gid] || { w: 1000, h: 1000, paths: [] };
+    var metaInfo = BUS_MAP_META[gid] || {};
+    var c1 = metaInfo.c1 || "#38d6ff", c2 = metaInfo.c2 || "#3df5b9";
+    var sc = { mode: "nation", pack: meta, gid: gid, w: lay.w, h: lay.h, cards: cards, cardByKey: cardByKey };
+    S.scene = sc;
+    S.stops = [];
+    var svg = el("schSvg");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    svg.classList.remove("zoomlo");
+    var back = "";
+    if (geo.paths && geo.paths.length) {
+      var sca = Math.min((sc.w * 0.94) / geo.w, (sc.h * 0.94) / geo.h);
+      var ox = (sc.w - geo.w * sca) / 2, oy = (sc.h - geo.h * sca) / 2;
+      var paths = geo.paths.map(function (d) { return '<path d="' + d + '"/>'; }).join("");
+      back = '<g class="sch-backland" transform="translate(' + ox.toFixed(1) + ' ' + oy.toFixed(1) + ') scale(' + sca.toFixed(4) + ')" fill="rgba(22,54,82,.32)" stroke="rgba(150,210,255,.26)" stroke-width="' + (1.8 / sca).toFixed(2) + '" stroke-linejoin="round">' + paths + '</g>';
+    }
+    var connHtml = "";
+    parseCorridors(gid, cardByKey).forEach(function (e, i) {
+      var ax = e.a.x, ay = e.a.y, bx = e.b.x, by = e.b.y;
+      var dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy) || 1;
+      var bow = Math.min(46, len * 0.12) * (i % 2 ? 1 : -1);
+      var cx = (ax + bx) / 2 + (-dy / len) * bow, cy = (ay + by) / 2 + (dx / len) * bow;
+      connHtml += '<path class="sch-trunk" d="M' + num(ax) + ' ' + num(ay) + ' Q' + num(cx) + ' ' + num(cy) + ' ' + num(bx) + ' ' + num(by) + '" fill="none" stroke="' + (i % 2 ? c2 : c1) + '" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 8" opacity="0.78"/>';
+    });
+    var cardsHtml = "";
+    cards.forEach(function (c) {
+      var pd = packData(c.key);
+      var pstat = packPassportStat(c.key);
+      var stamp = pstat ? pstat.stamp : 0;
+      var pct = pstat ? pstat.pct : 0;
+      var accent = metaInfo.c1 || "#38d6ff";
+      var mini = drawPackMini(c, S.stops);
+      var nat = (typeof PACK_NATIVE !== "undefined" && PACK_NATIVE[c.key]) || "";
+      cardsHtml += '<g class="sch-region' + (stamp >= 1 ? " conquered" : "") + '" data-pack="' + esc(c.key) + '" data-stamp="' + stamp + '">' +
+        '<rect class="rg-card" x="' + num(c.x - c.w / 2) + '" y="' + num(c.y - c.h / 2) + '" width="' + num(c.w) + '" height="' + num(c.h) + '" rx="15" fill="rgba(6,16,30,.9)" stroke="' + accent + '" stroke-opacity=".55" stroke-width="1.8"/>' +
+        '<rect class="rg-head" x="' + num(c.x - c.w / 2 + 1) + '" y="' + num(c.y - c.h / 2 + 1) + '" width="' + num(c.w - 2) + '" height="' + (CARD_HEAD - 6) + '" rx="14" fill="rgba(255,255,255,.045)"/>' +
+        '<rect x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 9) + '" width="4" height="' + (CARD_HEAD - 22) + '" rx="2" fill="' + accent + '"/>' +
+        '<text class="rg-name" x="' + num(c.x - c.w / 2 + 22) + '" y="' + num(c.y - c.h / 2 + 24) + '" font-size="19" font-weight="900" fill="#f4fbff">' + esc(pd.label || c.key) + '</text>' +
+        (nat ? '<text class="rg-nat" x="' + num(c.x + c.w / 2 - 12) + '" y="' + num(c.y - c.h / 2 + 23) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="#8fc5e6">' + esc(nat) + '</text>' : "") +
+        '<text class="rg-sub" x="' + num(c.x - c.w / 2 + 22) + '" y="' + num(c.y - c.h / 2 + 38) + '" font-size="10" font-weight="700" fill="#8fb2cf">' + pd.routes.length + '노선 · ' + pd.stops.length + '정류장</text>' +
+        '<g class="rg-pct" data-pack="' + esc(c.key) + '"><text x="' + num(c.x + c.w / 2 - 12) + '" y="' + num(c.y - c.h / 2 + 38) + '" text-anchor="end" font-size="10.5" font-weight="900" fill="' + (stamp >= 1 ? "#ffd87a" : "#6f8aa6") + '">' + (stamp >= 3 ? "🥇 " : stamp >= 2 ? "🥈 " : stamp >= 1 ? "🥉 " : "미개척 ") + pct + '%</text></g>' +
+        '<g class="rg-mini">' + mini + '</g>' +
+        '<g class="rg-zoom" transform="translate(' + num(c.x + c.w / 2 - 20) + ' ' + num(c.y + c.h / 2 - 20) + ')"><circle r="12" fill="rgba(34,211,238,.18)" stroke="#22d3ee" stroke-width="1.4"/><text y="4" text-anchor="middle" font-size="13" font-weight="900" fill="#bff4ff">↗</text></g>' +
+      '</g>';
+    });
+    svg.innerHTML = '<g id="schWorld">' + back + '<g class="sch-conns">' + connHtml + '</g><g class="sch-regions">' + cardsHtml + '</g></g>';
+    S.world = svg.querySelector("#schWorld");
+    svg.classList.remove("sch-svg-list");
+    svg.classList.add("sch-svg-pan");
+    svg.style.height = "100%";
+    var stage = el("schStage");
+    stage.classList.remove("sch-scroll");
+    stage.classList.add("sch-pan");
+    var zbox = el("schZoom"); if (zbox) zbox.hidden = false;
+    var hint = el("schHint");
+    if (hint) { hint.hidden = false; hint.classList.remove("gone"); hint.textContent = "권역 배지·카드를 누르면 확대 · 끌어서 이동 · 두 손가락 확대 · ↘ 헤더로 상세"; }
+    var gname = (typeof GROUPS !== "undefined" && GROUPS.filter(function (x) { return x.id === gid; })[0]) ? GROUPS.filter(function (x) { return x.id === gid; })[0].label : (metaInfo.name || "");
+    var nstat = nationPassportBus(gid);
+    el("schTitleName").textContent = "🗺️ " + gname + " 전국 통합 정류장 노선도";
+    el("schTitleSub").textContent = "NATIONWIDE BUS MAP · " + cards.length + "권역 · " + S.stops.length + "정류장" + (nstat ? " · 정복 " + nstat.pct + "%" : "");
+    updateChips();
+    applyPassportGlow();
+    resetViewInt();
+    applyFilter();
+    requestAnimationFrame(function () { fitStageHeightInt(); applyViewInt(); });
+    setTimeout(function () { if (S.open && S.scene === sc) { fitStageHeightInt(); applyViewInt(); } }, 120);
+  }
+
+  function buildWorldBusScene() {
+    var w = 1000, h = 620;
+    var geo = BUS_MAP_GEO.world || { w: 1000, h: 561.1, pts: {}, paths: [] };
+    var sca = Math.min((w * 0.94) / geo.w, (h * 0.94) / geo.h);
+    var ox = (w - geo.w * sca) / 2, oy = (h - geo.h * sca) / 2;
+    var cards = [];
+    ["us", "uk", "de", "kr", "jp"].forEach(function (gid) {
+      var pt = (geo.pts && geo.pts[gid]) || [geo.w / 2, geo.h / 2];
+      var ax = ox + pt[0] * sca, ay = oy + pt[1] * sca;
+      cards.push({ key: gid, x: ax, y: ay, ax: ax, ay: ay, w: 204, h: 164, packs: memberPacks(gid) });
+    });
+    var M = 12;
+    for (var iter = 0; iter < 500; iter += 1) {
+      for (var i = 0; i < cards.length; i += 1) {
+        for (var j = i + 1; j < cards.length; j += 1) {
+          var a = cards[i], b = cards[j];
+          var dx = b.x - a.x, dy = b.y - a.y;
+          var ox2 = (a.w + b.w) / 2 + 12 - Math.abs(dx);
+          var oy2 = (a.h + b.h) / 2 + 12 - Math.abs(dy);
+          if (ox2 <= 0 || oy2 <= 0) continue;
+          if (ox2 < oy2) { var px = (ox2 / 2 + 0.4) * (dx === 0 ? (i < j ? 1 : -1) : Math.sign(dx)); a.x -= px; b.x += px; }
+          else { var py = (oy2 / 2 + 0.4) * (dy === 0 ? (i < j ? 1 : -1) : Math.sign(dy)); a.y -= py; b.y += py; }
+        }
+      }
+      cards.forEach(function (c) {
+        c.x += (c.ax - c.x) * 0.02;
+        c.y += (c.ay - c.y) * 0.02;
+        c.x = clamp(c.x, M + c.w / 2, w - M - c.w / 2);
+        c.y = clamp(c.y, M + c.h / 2, h - M - c.h / 2);
+      });
+    }
+    return { mode: "world", pack: "world", gid: "world", w: w, h: h, cards: cards, geo: geo, sca: sca, ox: ox, oy: oy };
+  }
+
+  function renderWorldScene() {
+    var sc = buildWorldBusScene();
+    S.scene = sc;
+    S.stops = [];
+    var svg = el("schSvg");
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    svg.classList.remove("zoomlo");
+    var geo = sc.geo;
+    var paths = (geo.paths || []).map(function (d) { return '<path d="' + d + '"/>'; }).join("");
+    var back = '<g class="sch-backland" transform="translate(' + sc.ox.toFixed(1) + ' ' + sc.oy.toFixed(1) + ') scale(' + sc.sca.toFixed(4) + ')" fill="rgba(22,54,82,.5)" stroke="rgba(150,210,255,.3)" stroke-width="' + (1.8 / sc.sca).toFixed(2) + '" stroke-linejoin="round">' + paths + '</g>';
+    var cardsHtml = "";
+    sc.cards.forEach(function (c) {
+      var mi = BUS_MAP_META[c.key] || {};
+      var g = (typeof GROUPS !== "undefined" && GROUPS.filter(function (x) { return x.id === c.key; })[0]) || { flag: mi.flag || "", label: mi.short || c.key };
+      var t = groupTotals(c.key);
+      var ns = nationPassportBus(c.key);
+      var pct = ns ? ns.pct : 0;
+      var conv = ns ? ns.conquered >= 1 : false;
+      var HEADW = 38;
+      var inner = { x: c.x - c.w / 2 + 8, y: c.y - c.h / 2 + HEADW + 2, w: c.w - 16, h: c.h - HEADW - 10 };
+      var nc = c.packs.length;
+      var cols = Math.ceil(Math.sqrt(nc));
+      var rows = Math.ceil(nc / cols);
+      var cellW = inner.w / cols, cellH = inner.h / rows;
+      var mini = "";
+      c.packs.forEach(function (pid, pi) {
+        var pd = packData(pid);
+        var ccx = pi % cols, ccy = Math.floor(pi / cols);
+        var cell = { x: inner.x + ccx * cellW + 2, y: inner.y + ccy * cellH + 2, w: cellW - 4, h: cellH - 14 };
+        var routes = (pd.routes || []).filter(function (r) { return (r.stops || []).length > 0; }).slice(0, 5);
+        var bars = "";
+        routes.forEach(function (r, ri) {
+          var col = routeColor(r.r);
+          var frac = Math.min(1, 0.35 + ((r.stops || []).length / 10) * 0.65);
+          var by = cell.y + 4 + ri * ((cell.h - 4) / Math.max(1, routes.length));
+          bars += '<line x1="' + num(cell.x + 2) + '" y1="' + num(by) + '" x2="' + num(cell.x + 2 + (cell.w - 4) * frac) + '" y2="' + num(by) + '" stroke="' + col + '" stroke-width="2.6" stroke-linecap="round"/>';
+        });
+        mini += '<g class="wc-mini" data-pack="' + esc(pid) + '">' + bars + '</g>' +
+          '<text class="wc-cell-lab" x="' + num(cell.x + cell.w / 2) + '" y="' + num(inner.y + ccy * cellH + cellH - 2) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#cfe6fa">' + esc(pd.label || pid) + '</text>';
+      });
+      cardsHtml += '<g class="sch-country' + (conv ? " conquered" : "") + '" data-nation="' + esc(c.key) + '">' +
+        '<rect class="wc-card" x="' + num(c.x - c.w / 2) + '" y="' + num(c.y - c.h / 2) + '" width="' + num(c.w) + '" height="' + num(c.h) + '" rx="15" fill="rgba(6,16,30,.92)" stroke="' + (mi.c1 || "#7c9cff") + '" stroke-opacity=".6" stroke-width="1.8"/>' +
+        '<rect x="' + num(c.x - c.w / 2 + 1) + '" y="' + num(c.y - c.h / 2 + 1) + '" width="' + num(c.w - 2) + '" height="' + (HEADW - 4) + '" rx="14" fill="rgba(255,255,255,.05)"/>' +
+        '<text x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 20) + '" font-size="15.5" font-weight="900" fill="#f4fbff">' + g.flag + ' ' + esc(g.label) + '</text>' +
+        '<text class="rg-sub" x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 32) + '" font-size="9" font-weight="700" fill="#8fb2cf">' + t.packs + '권역 · ' + t.stops + '정류장 · ' + t.routes + '노선</text>' +
+        '<text class="wc-pct" x="' + num(c.x + c.w / 2 - 10) + '" y="' + num(c.y - c.h / 2 + 21) + '" text-anchor="end" font-size="10.5" font-weight="900" fill="' + (conv ? "#ffd87a" : "#6f8aa6") + '">' + (conv ? "🥉 " : "미개척 ") + pct + '%</text>' +
+        mini +
+      '</g>';
+    });
+    svg.innerHTML = '<g id="schWorld">' + back + '<g class="sch-countries">' + cardsHtml + '</g></g>';
+    S.world = svg.querySelector("#schWorld");
+    svg.classList.remove("sch-svg-list");
+    svg.classList.add("sch-svg-pan");
+    svg.style.height = "100%";
+    var stage = el("schStage");
+    stage.classList.remove("sch-scroll");
+    stage.classList.add("sch-pan");
+    var zbox = el("schZoom"); if (zbox) zbox.hidden = false;
+    var hint = el("schHint");
+    if (hint) { hint.hidden = false; hint.classList.remove("gone"); hint.textContent = "나라 블록을 누르면 전국 통합 노선도로 이동 · 끌어서 이동 · 두 손가락 확대"; }
+    var all = passportFor() ? passportFor().overall() : null;
+    el("schTitleName").textContent = "🌍 전세계 통합 정류장 노선도";
+    el("schTitleSub").textContent = "WORLDWIDE BUS MAP · 5개국 · 40권역" + (all ? " · 정복 " + all.pct + "%" : "");
+    updateChips();
+    applyPassportGlow();
+    resetViewInt();
+    requestAnimationFrame(function () { fitStageHeightInt(); applyViewInt(); });
+    setTimeout(function () { if (S.open && S.scene === sc) { fitStageHeightInt(); applyViewInt(); } }, 120);
+  }
+
+  function applyPassportGlow() {
+    var svg = el("schSvg");
+    var sc = S.scene;
+    if (!svg || !sc || sc.mode === "detail") return;
+    if (sc.mode === "nation") {
+      sc.cards.forEach(function (c) {
+        var st = packPassportStat(c.key);
+        var g = svg.querySelector('.sch-region[data-pack="' + cssEsc(c.key) + '"]');
+        if (!g || !st) return;
+        g.classList.toggle("conquered", st.stamp >= 1);
+        g.setAttribute("data-stamp", String(st.stamp));
+        var pctG = g.querySelector(".rg-pct text");
+        if (pctG) {
+          pctG.textContent = (st.stamp >= 3 ? "🥇 " : st.stamp >= 2 ? "🥈 " : st.stamp >= 1 ? "🥉 " : "미개척 ") + st.pct + "%";
+          pctG.setAttribute("fill", st.stamp >= 1 ? "#ffd87a" : "#6f8aa6");
+        }
+      });
+      svg.querySelectorAll(".rg-mini .mini-lane").forEach(function (g) {
+        g.classList.toggle("lit", packLineLit(g.getAttribute("data-pack"), g.getAttribute("data-route")));
+      });
+      svg.querySelectorAll(".rg-mini .mini-dot").forEach(function (d) {
+        d.classList.toggle("lit", packStopLit(d.getAttribute("data-pack"), d.getAttribute("data-stop")));
+      });
+    } else if (sc.mode === "world") {
+      sc.cards.forEach(function (c) {
+        var ns = nationPassportBus(c.key);
+        var g = svg.querySelector('.sch-country[data-nation="' + cssEsc(c.key) + '"]');
+        if (!g || !ns) return;
+        g.classList.toggle("conquered", ns.conquered >= 1);
+        var pctEl = g.querySelector(".wc-pct");
+        if (pctEl) {
+          pctEl.textContent = (ns.conquered >= 1 ? "🥉 " : "미개척 ") + ns.pct + "%";
+          pctEl.setAttribute("fill", ns.conquered >= 1 ? "#ffd87a" : "#6f8aa6");
+        }
+      });
+    }
+  }
+
+  /* ── 통합 지도 팬·줌 ─────────────────────────────────────── */
+  function isIntMode() { return !!(S.scene && (S.scene.mode === "nation" || S.scene.mode === "world")); }
+  function baseKInt() {
+    var sc = S.scene, stage = el("schStage");
+    if (!sc || !stage) return 0.4;
+    return Math.min(stage.clientWidth / sc.w, stage.clientHeight / sc.h) || 0.4;
+  }
+  function fitStageHeightInt() {
+    var sc = S.scene, stage = el("schStage"), sheet = document.querySelector(".sch-sheet");
+    if (!sc || !stage || !sheet) return;
+    var chrome = Math.max(0, sheet.getBoundingClientRect().height - stage.getBoundingClientRect().height);
+    var maxSheet = Math.min(window.innerHeight * 0.96, 940);
+    if (window.innerWidth >= 760) maxSheet = Math.min(window.innerHeight * 0.92, 900);
+    var avail = Math.max(280, maxSheet - chrome);
+    var want = stage.clientWidth * (sc.h / sc.w);
+    stage.style.height = Math.round(clamp(want, 292, avail)) + "px";
+  }
+  function applyViewInt() {
+    var stage = el("schStage"), svg = el("schSvg");
+    if (!S.world || !S.scene || !stage) return;
+    var w = stage.clientWidth || 390, h = stage.clientHeight || 460;
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    var bk = Math.min(w / S.scene.w, h / S.scene.h) || 0.4;
+    var k = bk * S.zoom;
+    S.bk = bk; S.k = k;
+    var offX = (w - S.scene.w * k) / 2 + S.panX;
+    var offY = (h - S.scene.h * k) / 2 + S.panY;
+    S.world.setAttribute("transform", "translate(" + num(offX) + " " + num(offY) + ") scale(" + k.toFixed(4) + ")");
+    svg.classList.toggle("zoomlo", S.zoom < 1.75);
+  }
+  function clampPanInt() {
+    var sc = S.scene, stage = el("schStage");
+    if (!sc || !stage) return;
+    var k = baseKInt() * S.zoom;
+    var maxX = Math.max(0, (sc.w * k - stage.clientWidth) / 2) + stage.clientWidth * 0.4;
+    var maxY = Math.max(0, (sc.h * k - stage.clientHeight) / 2) + stage.clientHeight * 0.4;
+    S.panX = clamp(S.panX, -maxX, maxX);
+    S.panY = clamp(S.panY, -maxY, maxY);
+  }
+  function resetViewInt() {
+    S.zoom = 1; S.panX = 0; S.panY = 0; S.labelsCity = null;
+    if (S.anim) { cancelAnimationFrame(S.anim); S.anim = null; }
+    applyViewInt();
+  }
+  function animateViewTo(zoom, panX, panY) {
+    if (S.anim) { cancelAnimationFrame(S.anim); S.anim = null; }
+    var z0 = S.zoom, x0 = S.panX, y0 = S.panY;
+    var t0 = performance.now(), dur = 420;
+    function step(now) {
+      var p = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      S.zoom = z0 + (zoom - z0) * e;
+      S.panX = x0 + (panX - x0) * e;
+      S.panY = y0 + (panY - y0) * e;
+      clampPanInt();
+      applyViewInt();
+      if (p < 1) S.anim = requestAnimationFrame(step);
+      else S.anim = null;
+    }
+    S.anim = requestAnimationFrame(step);
+  }
+  function zoomAtInt(factor, cx, cy) {
+    var stage = el("schStage"), sc = S.scene;
+    if (!sc || !stage) return;
+    var oldK = baseKInt() * S.zoom;
+    var px = cx == null ? stage.clientWidth / 2 : cx;
+    var py = cy == null ? stage.clientHeight / 2 : cy;
+    var offX = (stage.clientWidth - sc.w * oldK) / 2 + S.panX;
+    var offY = (stage.clientHeight - sc.h * oldK) / 2 + S.panY;
+    var wx = (px - offX) / oldK, wy = (py - offY) / oldK;
+    S.zoom = clamp(S.zoom * factor, 1, maxZoom());
+    var nk = baseKInt() * S.zoom;
+    S.panX = px - wx * nk - (stage.clientWidth - sc.w * nk) / 2;
+    S.panY = py - wy * nk - (stage.clientHeight - sc.h * nk) / 2;
+    clampPanInt();
+    applyViewInt();
+    var h = el("schHint"); if (h) h.classList.add("gone");
+  }
+  function zoomToRegion(pid) {
+    var sc = S.scene;
+    if (!sc || sc.mode !== "nation") return;
+    var card = sc.cardByKey[pid];
+    if (!card) return;
+    var stage = el("schStage");
+    var sw = stage.clientWidth || 380, sh = stage.clientHeight || 460;
+    var bk = baseKInt();
+    var z = Math.min((sw * 0.92) / (card.w * bk), (sh * 0.86) / (card.h * bk));
+    z = clamp(z, 1.6, maxZoom());
+    var k = bk * z;
+    var panX = (sc.w / 2 - card.x) * k;
+    var panY = (sc.h / 2 - card.y) * k;
+    S.labelsCity = pid;
+    var h = el("schHint"); if (h) h.classList.add("gone");
+    animateViewTo(z, panX, panY);
+  }
+  function openGroupIntegrated(gid) {
+    var meta = GROUP_META[gid] || "korea";
+    if (!S.open) { open({ pack: meta }); return; }
+    S.pack = meta;
+    S.group = gid === "world" ? "world" : gid;
+    S.filter = null; S.focus = null; S.labelsCity = null;
+    var pop = el("schPop"); if (pop) pop.hidden = true;
+    renderTabs(); renderCities(); renderScene();
+  }
+  function openDetailPack(pid, route, stop) {
+    if (!packData(pid)) return;
+    if (!S.open) { open({ pack: pid, route: route || "", stop: stop || "" }); return; }
+    var grp = (typeof groupOf === "function") ? groupOf(pid) : null;
+    S.group = grp ? grp.id : S.group;
+    S.pack = pid;
+    S.filter = route || null;
+    S.focus = stop ? { stop: stop, route: route || "" } : null;
+    S.labelsCity = null;
+    var pop = el("schPop"); if (pop) pop.hidden = true;
+    renderTabs(); renderCities(); renderScene();
+    var st = el("schStage"); if (st) st.scrollTop = 0;
+    if (S.focus) {
+      applyFilter();
+      var o = S.stops.filter(function (x) { return x.n === stop; })[0];
+      if (o) { showPop(o); setTimeout(function () { scrollToRoute(o.route); }, 60); }
+    } else if (S.filter) {
+      scrollToRoute(S.filter);
+    }
+  }
+
+  /* ── 통합 지도 포인터 제스처 ─────────────────────────────── */
+  var busPtrs = new Map(), busDrag = null, busPinch = null, busMoved = false;
+  function busLocal(e) {
+    var r = el("schSvg").getBoundingClientRect();
+    return [e.clientX - r.left, e.clientY - r.top];
+  }
+  function busDown(e) {
+    if (!isIntMode()) return;
+    var svg = el("schSvg");
+    if (svg.setPointerCapture) { try { svg.setPointerCapture(e.pointerId); } catch (_) {} }
+    busPtrs.set(e.pointerId, busLocal(e));
+    busMoved = false;
+    if (busPtrs.size === 1) {
+      busDrag = { p: busLocal(e), panX: S.panX, panY: S.panY };
+    } else if (busPtrs.size === 2) {
+      var arr = Array.from(busPtrs.values());
+      busPinch = {
+        d: Math.hypot(arr[0][0] - arr[1][0], arr[0][1] - arr[1][1]) || 1,
+        zoom: S.zoom,
+        mid: [(arr[0][0] + arr[1][0]) / 2, (arr[0][1] + arr[1][1]) / 2]
+      };
+    }
+  }
+  function busMove(e) {
+    if (!isIntMode() || !busPtrs.has(e.pointerId)) return;
+    var p = busLocal(e);
+    busPtrs.set(e.pointerId, p);
+    if (busPtrs.size === 2 && busPinch) {
+      var arr = Array.from(busPtrs.values());
+      var d = Math.hypot(arr[0][0] - arr[1][0], arr[0][1] - arr[1][1]) || 1;
+      var target = clamp(busPinch.zoom * (d / busPinch.d), 1, maxZoom());
+      var factor = target / S.zoom;
+      if (Math.abs(factor - 1) > 0.008) zoomAtInt(factor, busPinch.mid[0], busPinch.mid[1]);
+      busMoved = true;
+      return;
+    }
+    if (busPtrs.size === 1 && busDrag) {
+      var dx = p[0] - busDrag.p[0], dy = p[1] - busDrag.p[1];
+      if (Math.abs(dx) + Math.abs(dy) > 7) busMoved = true;
+      if (busMoved) {
+        S.panX = busDrag.panX + dx;
+        S.panY = busDrag.panY + dy;
+        clampPanInt();
+        applyViewInt();
+      }
+    }
+  }
+  function busUp(e) {
+    if (!isIntMode()) return;
+    var had = busPtrs.has(e.pointerId);
+    busPtrs.delete(e.pointerId);
+    if (busPtrs.size < 2) busPinch = null;
+    if (!had) return;
+    if (busPtrs.size === 0) {
+      var wasDrag = busMoved;
+      busDrag = null;
+      busMoved = false;
+      if (!wasDrag && e.type === "pointerup") busTapInt(e);
+    }
+  }
+  function busWheel(e) {
+    if (!isIntMode()) return;
+    e.preventDefault();
+    var p = busLocal(e);
+    zoomAtInt(clamp(Math.pow(1.0016, -e.deltaY), 0.6, 1.6), p[0], p[1]);
+  }
+  function busTapInt(e) {
+    var stage = el("schStage");
+    var r = stage.getBoundingClientRect();
+    var k = S.k || baseKInt();
+    var sc = S.scene;
+    var offX = (stage.clientWidth - sc.w * k) / 2 + S.panX;
+    var offY = (stage.clientHeight - sc.h * k) / 2 + S.panY;
+    var wx = (e.clientX - r.left - offX) / k;
+    var wy = (e.clientY - r.top - offY) / k;
+    if (sc.mode === "world") {
+      for (var wi = 0; wi < sc.cards.length; wi += 1) {
+        var wc = sc.cards[wi];
+        if (wx >= wc.x - wc.w / 2 && wx <= wc.x + wc.w / 2 && wy >= wc.y - wc.h / 2 && wy <= wc.y + wc.h / 2) {
+          openGroupIntegrated(wc.key);
+          return;
+        }
+      }
+      return;
+    }
+    if (sc.mode === "nation") {
+      var card = null;
+      for (var ci = 0; ci < sc.cards.length; ci += 1) {
+        var cb = sc.cards[ci];
+        if (wx >= cb.x - cb.w / 2 && wx <= cb.x + cb.w / 2 && wy >= cb.y - cb.h / 2 && wy <= cb.y + cb.h / 2) { card = cb; break; }
+      }
+      if (card) {
+        if (S.zoom >= 1.9) {
+          var tol = Math.max(5, 14 / k);
+          var bestO = null;
+          S.stops.forEach(function (o) {
+            if (o.pack !== card.key) return;
+            var d = Math.hypot(o.x - wx, o.y - wy);
+            if (d < tol && (!bestO || d < bestO.d)) bestO = { o: o, d: d };
+          });
+          if (bestO) { showPop(bestO.o); return; }
+          var cornerD = Math.hypot(wx - (card.x + card.w / 2 - 20), wy - (card.y + card.h / 2 - 20));
+          if (wy <= card.y - card.h / 2 + CARD_HEAD || cornerD <= 15) { openDetailPack(card.key, "", ""); return; }
+          return;
+        }
+        var popZ = el("schPop"); if (popZ) popZ.hidden = true;
+        zoomToRegion(card.key);
+        setTimeout(updateChips, 10);
+        return;
+      }
+      var popN = el("schPop"); if (popN) popN.hidden = true;
+      return;
+    }
+  }
+
   /* ── UI ───────────────────────────────────────────────────── */
   function ensureUI() {
     if (el("schOverlay")) return;
@@ -3076,9 +3987,13 @@
         '<div class="sch-tabs" id="schTabs" role="tablist"></div>' +
         '<div class="sch-cities" id="schCities"></div>' +
         '<div class="sch-tools"><div class="sch-chips" id="schChips"></div>' +
+          '<div class="sch-zoom" id="schZoom" hidden><button type="button" id="schZoomOut" aria-label="축소">−</button>' +
+          '<button type="button" id="schZoomIn" aria-label="확대">+</button>' +
+          '<button type="button" id="schFit" aria-label="전체 보기">⤢</button></div>' +
           '</div>' +
         '<div class="sch-stage sch-scroll" id="schStage">' +
           '<svg class="sch-svg sch-svg-list" id="schSvg" xmlns="http://www.w3.org/2000/svg"></svg>' +
+          '<div class="sch-hint" id="schHint" hidden>끌어서 이동 · 두 손가락 확대 · 권역을 누르면 확대</div>' +
           '<div class="sch-pop" id="schPop" hidden></div>' +
         '</div>' +
       '</div>';
@@ -3087,6 +4002,22 @@
     wrap.addEventListener("click", function (e) { if (e.target === wrap) close(); });
     var svg = el("schSvg");
     svg.addEventListener("click", onClick);
+    svg.addEventListener("pointerdown", busDown);
+    svg.addEventListener("pointermove", busMove);
+    svg.addEventListener("pointerup", busUp);
+    svg.addEventListener("pointercancel", busUp);
+    svg.addEventListener("wheel", busWheel, { passive: false });
+    el("schZoomIn").addEventListener("click", function () { zoomAtInt(1.4); });
+    el("schZoomOut").addEventListener("click", function () { zoomAtInt(1 / 1.4); });
+    el("schFit").addEventListener("click", function () { if (S.scene) resetViewInt(); });
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () {
+        if (!S.open || !isIntMode()) return;
+        fitStageHeightInt();
+        applyViewInt();
+      });
+      ro.observe(el("schStage"));
+    }
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && S.open) close(); });
   }
 
@@ -3101,8 +4032,7 @@
       b.addEventListener("click", function () {
         S.group = g.id;
         renderTabs(); renderCities();
-        var list = g.packs.map(function (p) { return p[0]; }).filter(function (p) { return packData(p); });
-        if (list.length && list.indexOf(S.pack) < 0) switchPack(list[0]);
+        switchPack(GROUP_META[g.id] || "korea");
       });
       tabs.appendChild(b);
     });
@@ -3112,6 +4042,18 @@
     var box = el("schCities");
     box.innerHTML = "";
     var g = groupOfBus(S.group);
+    var gid = g ? g.id : "kr";
+    var meta = GROUP_META[gid] || "korea";
+    var t = groupTotals(gid === "world" ? "world" : gid);
+    var gg = (typeof GROUPS !== "undefined" && GROUPS.filter(function (x) { return x.id === gid; })[0]) || g || {};
+    var isW = gid === "world";
+    var b0 = document.createElement("button");
+    b0.type = "button";
+    b0.className = "sch-city sch-city-all" + (meta === S.pack ? " active" : "");
+    b0.innerHTML = '<span class="c-name">' + (isW ? "🌍 전세계 통합" : "🗺️ " + esc(gg.label || "") + " 전국") + '</span><span class="c-sub">' +
+      (isW ? "5개국 · " : "") + t.packs + "권역 · <b>" + t.stops + "</b>정류장</span>";
+    b0.addEventListener("click", function () { if (S.pack !== meta) switchPack(meta); });
+    box.appendChild(b0);
     (g ? g.packs : []).forEach(function (p) {
       var pd = packData(p[0]);
       if (!pd) return;
@@ -3127,8 +4069,9 @@
   }
 
   function switchPack(pk) {
-    if (!packData(pk)) return;
-    S.pack = pk; S.filter = null; S.focus = null;
+    if (!validPack(pk)) return;
+    S.pack = pk; S.filter = null; S.focus = null; S.labelsCity = null;
+    var pop = el("schPop"); if (pop) pop.hidden = true;
     renderCities(); renderScene();
     var st = el("schStage"); if (st) st.scrollTop = 0;
   }
@@ -3150,8 +4093,21 @@
   }
 
   function renderScene() {
+    if (isMetaPack(S.pack)) {
+      if (S.pack === "world") renderWorldScene();
+      else renderNationScene();
+      return;
+    }
+    renderDetailScene();
+  }
+
+  function renderDetailScene() {
+    if (S.anim) { cancelAnimationFrame(S.anim); S.anim = null; }
     var pd = packData(S.pack);
     var svg = el("schSvg");
+    S.scene = { mode: "detail", pack: S.pack };
+    svg.classList.remove("sch-svg-pan", "zoomlo");
+    svg.classList.add("sch-svg-list");
     var routes = pd.routes.filter(function (r) { return r.stops.length > 0; });
     S.stops = [];
     var body = "";
@@ -3244,9 +4200,13 @@
     var pop = el("schPop"); if (pop) pop.hidden = true;
     var stage = el("schStage");
     if (stage) {
+      stage.classList.add("sch-scroll");
+      stage.classList.remove("sch-pan");
       var avail = Math.min(window.innerHeight * 0.96, 940) - 232;
       stage.style.height = Math.round(clamp(H * (stage.clientWidth / 1000) + 6, 220, Math.max(240, avail))) + "px";
     }
+    var zbox = el("schZoom"); if (zbox) zbox.hidden = true;
+    var hintD = el("schHint"); if (hintD) hintD.hidden = true;
     el("schTitleName").textContent = pd.label + " 노선도";
     el("schTitleSub").textContent = "ROUTE DIAGRAM · " + pd.routes.length + "노선 · " + pd.stops.length + "정류장";
     updateChips();
@@ -3254,8 +4214,37 @@
   }
 
   function updateChips() {
-    var pd = packData(S.pack), box = el("schChips");
-    if (!pd || !box) return;
+    var box = el("schChips");
+    if (!box) return;
+    if (isMetaPack(S.pack)) {
+      box.innerHTML = "";
+      if (S.pack === "world") {
+        ["kr", "jp", "us", "uk", "de"].forEach(function (gid) {
+          var gg = (typeof GROUPS !== "undefined" && GROUPS.filter(function (x) { return x.id === gid; })[0]) || { flag: "", label: gid };
+          var t = groupTotals(gid);
+          var mi = BUS_MAP_META[gid] || {};
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "sch-chip";
+          b.innerHTML = '<span class="dot" style="background:' + (mi.c1 || "#38d6ff") + ";color:" + (mi.c1 || "#38d6ff") + '"></span>' + gg.flag + " " + esc(gg.label) + ' <b style="opacity:.6;font-weight:700;">' + t.stops + '</b>';
+          b.addEventListener("click", function () { openGroupIntegrated(gid); });
+          box.appendChild(b);
+        });
+      } else {
+        var sc = S.scene;
+        (sc && sc.cards ? sc.cards : []).forEach(function (c) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "sch-chip" + (S.labelsCity === c.key ? " active" : "");
+          b.innerHTML = '<span class="dot" style="background:#38d6ff;color:#38d6ff"></span>' + esc(packLabel(c.key)) + ' <b style="opacity:.6;font-weight:700;">' + packData(c.key).stops.length + '</b>';
+          b.addEventListener("click", function () { zoomToRegion(c.key); setTimeout(updateChips, 10); });
+          box.appendChild(b);
+        });
+      }
+      return;
+    }
+    var pd = packData(S.pack);
+    if (!pd) return;
     box.innerHTML = "";
     pd.routes.forEach(function (r) {
       var b = document.createElement("button");
@@ -3284,7 +4273,7 @@
 
   function applyFilter() {
     var svg = el("schSvg");
-    if (!svg) return;
+    if (!svg || isIntMode()) return;
     var f = S.filter;
     var focusStop = S.focus && S.focus.stop;
     svg.querySelectorAll(".sch-lane").forEach(function (g) {
@@ -3301,6 +4290,7 @@
 
   /* ── 정류장 팝오버 ───────────────────────────────────────── */
   function onClick(e) {
+    if (isIntMode()) return;
     var g = e.target.closest ? e.target.closest(".sch-stop") : null;
     if (!g) return;
     var nm = g.getAttribute("data-stop");
@@ -3312,23 +4302,33 @@
     var pop = el("schPop");
     var bi = (typeof stopBilingual === "function") ? stopBilingual(o.n) : { ko: o.n, nat: "" };
     var next = "";
-    var pd = packData(S.pack);
+    var pid = o.pack || S.pack;
+    var pd = packData(pid);
+    if (!pd) pd = { routes: [], stops: [] };
+    var intMode = isIntMode();
     var rt = pd.routes.filter(function (x) { return x.r === o.route; })[0];
     if (rt && o.seq < rt.stops.length) next = rt.stops[o.seq];
     pop.innerHTML = '<div class="sch-pop-head"><div class="sch-pop-name"><b>' + esc(bi.ko || o.n) +
       '<span class="sch-pop-tag">' + o.seq + " / " + o.total + "번째</span></b>" +
       (bi.nat ? "<i>" + esc(bi.nat) + "</i>" : "") +
+      (intMode && pd.label ? '<i style="opacity:.8">' + esc(pd.label) + "</i>" : "") +
       '</div><button class="sch-pop-close" type="button" aria-label="닫기">✕</button></div>' +
       '<div class="sch-pop-lines"><button class="sch-pline" type="button" data-route="' + esc(o.route) + '" style="background:' + o.color + '"><i></i><b>' + esc(o.route || "기타") + "</b></button></div>" +
       (next ? '<p class="sch-pop-note"><b>다음 정류장</b> · ' + esc(next) + "</p>" : "") +
       (o.s.note ? '<p class="sch-pop-note clamp">' + esc(o.s.note) + "</p>" : "") +
-      '<div class="sch-pop-foot"><button class="sch-tts" id="schTts" type="button">🔊 안내방송</button></div>';
+      '<div class="sch-pop-foot"><button class="sch-tts" id="schTts" type="button">🔊 안내방송</button></div>' +
+      (intMode ? '<button class="sch-pop-open" id="schPopOpenPack" type="button">🗺️ ' + esc(pd.label || pid) + " 상세 노선도 보기</button>" : "");
     pop.hidden = false;
     pop.querySelector(".sch-pop-close").addEventListener("click", function () { pop.hidden = true; });
     pop.querySelector(".sch-pline").addEventListener("click", function () {
+      if (intMode) { openDetailPack(pid, o.route, o.n); return; }
       S.filter = S.filter === o.route ? null : o.route;
       updateChips(); applyFilter(); scrollToRoute(S.filter);
     });
+    if (intMode) {
+      var ob = pop.querySelector("#schPopOpenPack");
+      if (ob) ob.addEventListener("click", function () { openDetailPack(pid, "", ""); });
+    }
     el("schTts").addEventListener("click", function () {
       var txt = "이번 정류장은 " + (bi.nat || bi.ko) + "입니다." + (next ? " 다음 정류장은 " + next + "입니다." : "");
       try {
@@ -3338,14 +4338,20 @@
     });
     var svg = el("schSvg");
     svg.querySelectorAll(".sch-stop.sel").forEach(function (x) { x.classList.remove("sel"); });
-    var g = svg.querySelector('.sch-stop[data-stop="' + cssEsc(o.n) + '"][data-route="' + cssEsc(o.route) + '"]');
-    if (g) g.classList.add("sel");
+    svg.querySelectorAll(".mini-dot.sel").forEach(function (x) { x.classList.remove("sel"); });
+    if (intMode) {
+      var md = svg.querySelector('.mini-dot[data-pack="' + cssEsc(pid) + '"][data-stop="' + cssEsc(o.n) + '"][data-route="' + cssEsc(o.route) + '"]');
+      if (md) md.classList.add("sel");
+    } else {
+      var g = svg.querySelector('.sch-stop[data-stop="' + cssEsc(o.n) + '"][data-route="' + cssEsc(o.route) + '"]');
+      if (g) g.classList.add("sel");
+    }
   }
 
   /* ── 열기/닫기 ───────────────────────────────────────────── */
   function currentPackKey() {
     var c = (typeof city !== "undefined") ? city : null;
-    if (c && packData(c)) return c;
+    if (c && validPack(c)) return c;
     if (typeof current !== "undefined" && current && current._pack && packData(current._pack)) return current._pack;
     return Object.keys(D.packs)[0];
   }
@@ -3355,14 +4361,15 @@
     el("schOverlay").hidden = false;
     document.body.classList.add("sch-open");
     S.open = true;
-    var pk = opts.pack && packData(opts.pack) ? opts.pack : currentPackKey();
+    var pk = opts.pack && validPack(opts.pack) ? opts.pack : currentPackKey();
     S.pack = pk;
     var g = (typeof groupOf === "function") ? groupOf(pk) : null;
     S.group = g ? g.id : "kr";
     S.filter = opts.route || null;
     S.focus = opts.stop ? { stop: opts.stop, route: opts.route || "" } : null;
+    S.labelsCity = null;
     renderTabs(); renderCities(); renderScene();
-    if (S.focus) {
+    if (S.focus && !isMetaPack(pk)) {
       applyFilter();
       var o = S.stops.filter(function (x) { return x.n === opts.stop; })[0];
       if (o) { showPop(o); setTimeout(function () { scrollToRoute(o.route); }, 60); }
@@ -3399,7 +4406,8 @@
     b.innerHTML = "🗺️ 이 정류장 노선도 보기";
     b.addEventListener("click", function (ev) {
       ev.stopPropagation();
-      open({ pack: currentPackKey(), stop: current.kind === "stop" ? current.stop : "", route: current.route || "" });
+      var pk = (current._pack && packData(current._pack)) ? current._pack : currentPackKey();
+      open({ pack: pk, stop: current.kind === "stop" ? current.stop : "", route: current.route || "" });
     });
     fb.appendChild(b);
   }
@@ -3429,9 +4437,18 @@
       mhHead.appendChild(b2);
     }
     attachQuiz();
+    if (window.XCV_MODES && window.XCV_MODES.passport) {
+      window.XCV_MODES.passport.onChange(function () { if (S.open && isIntMode()) applyPassportGlow(); });
+    }
+    window.addEventListener("resize", function () {
+      if (S.open && isIntMode()) { fitStageHeightInt(); applyViewInt(); }
+    });
   }
 
-  window.SCH = { open: open, close: close, state: S };
+  window.SCH = {
+    open: open, close: close, state: S,
+    openGroup: openGroupIntegrated, openPack: openDetailPack, zoomToRegion: zoomToRegion
+  };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
   else mount();
 })();
