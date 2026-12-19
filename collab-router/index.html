@@ -798,9 +798,11 @@
   /* 이벤트·테마 (수단별 전용 섹션) */
   .fm-side { flex: 0 0 auto; height: 28dvh; max-height: 28dvh; min-height: 168px; display: flex; flex-direction: column;
     background: linear-gradient(180deg, rgba(8, 15, 29, .98), rgba(5, 10, 20, .98)); border-top: 1px solid rgba(110, 200, 255, .3); }
-  .fm-side-head { flex: 0 0 auto; display: flex; align-items: baseline; gap: 6px; padding: 8px 10px 6px; font-size: 12px; font-weight: 900; color: #ffe9a8;
-    border-bottom: 1px solid rgba(110, 200, 255, .16); }
-  .fm-side-head .fm-side-sub { margin-left: auto; font-size: 9px; font-weight: 700; color: var(--muted); text-align: right; line-height: 1.35; }
+  .fm-side-head { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding: 8px 10px 6px; font-size: 12px; font-weight: 900; color: #ffe9a8;
+    border-bottom: 1px solid rgba(110, 200, 255, .16); word-break: keep-all; overflow-wrap: normal; }
+  .fm-side-head #fmEventTitle { white-space: nowrap; word-break: keep-all; }
+  .fm-side-head .fm-side-sub { flex: 1 1 auto; margin-left: auto; font-size: 9px; font-weight: 700; color: var(--muted); text-align: right; line-height: 1.35;
+    white-space: nowrap; word-break: keep-all; overflow-wrap: normal; }
   .fm-side-dot { width: 7px; height: 7px; border-radius: 50%; background: #ffd23c; box-shadow: 0 0 10px #ffd23c; align-self: center; flex: 0 0 auto; }
   .fm-events { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     padding: 8px 9px 12px; display: flex; flex-direction: column; gap: 6px; }
@@ -840,6 +842,85 @@
     .map-btn.fm-hl { animation: none; }
     .fm-pin-ring { animation: none; }
   }
+
+  /* ═══════════ v3: 클릭 가능한 공지·이벤트 카드 · 상세 모달 · 버스 노선 배지 ═══════════ */
+  .fm-lab, .fm-labels, .fm-route-badges { pointer-events: none; }
+  .fm-route-badge text { font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif; letter-spacing: -.02em; }
+  .fm-clickable { cursor: pointer; transition: border-color .14s, box-shadow .14s, transform .1s; }
+  .fm-clickable:hover { border-color: rgba(255, 210, 60, .55); box-shadow: 0 0 14px rgba(255, 210, 60, .14); }
+  .fm-clickable:active { transform: scale(.992); }
+  .fm-clickable:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  .fm-card-more { display: flex; align-items: center; justify-content: flex-end; gap: 3px; margin-top: 4px; font-size: 9.5px; font-weight: 900;
+    color: #ffe08a; letter-spacing: -.01em; white-space: nowrap; }
+  .fm-card-more span { font-size: 11px; line-height: 1; color: #ffd23c; }
+  .fm-ev.fm-clickable { border-color: rgba(140, 190, 240, .28); background: rgba(255, 255, 255, .04); }
+  .fm-ev.fm-clickable:hover { border-color: rgba(255, 210, 60, .6); background: rgba(255, 210, 60, .06); }
+  .fm-notice-card.fm-clickable:hover { border-color: rgba(255, 210, 60, .65); }
+  .alert-card.fm-clickable { cursor: pointer; transition: border-color .14s, box-shadow .14s; }
+  .alert-card.fm-clickable:hover { border-color: rgba(255, 210, 60, .55); box-shadow: 0 0 14px rgba(255, 210, 60, .12); }
+  .alert-card.fm-clickable:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  .alert-card .al-more { display: flex; align-items: center; justify-content: flex-end; gap: 3px; margin-top: 5px; font-size: 10px; font-weight: 900;
+    color: #ffe08a; letter-spacing: -.01em; white-space: nowrap; }
+  .alert-card .al-more span { font-size: 12px; line-height: 1; color: #ffd23c; }
+  .alert-card.normal .al-more { color: #9fc7e6; }
+  .alert-card.normal .al-more span { color: #8fdcff; }
+
+  /* 상세 모달 (다크 네온) */
+  .fm-detail { position: fixed; inset: 0; z-index: 100020; display: flex; align-items: center; justify-content: center; padding: 14px;
+    background: rgba(2, 5, 11, .84); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .fm-detail[hidden] { display: none !important; }
+  .fm-detail-card { width: min(540px, 100%); max-height: 88dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    padding: 14px 14px 15px; border-radius: 20px; color: #eaf6ff;
+    background:
+      radial-gradient(600px 260px at 88% 0%, rgba(0, 200, 255, .16), transparent 60%),
+      radial-gradient(480px 240px at 0% 100%, rgba(255, 70, 190, .12), transparent 62%),
+      linear-gradient(180deg, rgba(11, 22, 40, .99), rgba(5, 11, 22, .99));
+    border: 1px solid rgba(95, 217, 245, .55);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .7), 0 0 34px rgba(34, 211, 238, .18), inset 0 1px 0 rgba(255, 255, 255, .06);
+    animation: fmDetailIn .18s cubic-bezier(.2, .8, .25, 1); }
+  @keyframes fmDetailIn { from { transform: translateY(10px) scale(.985); opacity: .35; } to { transform: none; opacity: 1; } }
+  .fm-detail-head { display: flex; align-items: center; gap: 8px; }
+  .fm-detail-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 900;
+    line-height: 1.35; white-space: nowrap; border: 1px solid; }
+  .fm-detail-badge.susp, .fm-detail-badge.ev-end { color: #ffd7de; border-color: rgba(255, 100, 130, .65); background: rgba(90, 14, 30, .72); }
+  .fm-detail-badge.con { color: #ffe6b8; border-color: rgba(255, 176, 32, .65); background: rgba(80, 50, 6, .62); }
+  .fm-detail-badge.del { color: #ffe6b8; border-color: rgba(255, 176, 32, .65); background: rgba(80, 50, 6, .62); }
+  .fm-detail-badge.rally { color: #ffe1ea; border-color: rgba(255, 100, 170, .65); background: rgba(90, 16, 58, .68); }
+  .fm-detail-badge.detour { color: #d6e2ff; border-color: rgba(140, 170, 255, .65); background: rgba(30, 40, 90, .68); }
+  .fm-detail-badge.norm { color: #c8ffe2; border-color: rgba(109, 255, 176, .55); background: rgba(8, 70, 44, .6); }
+  .fm-detail-badge.info, .fm-detail-badge.ev-check { color: #c6f4ff; border-color: rgba(95, 230, 255, .6); background: rgba(10, 52, 74, .68); }
+  .fm-detail-badge.ev-live { color: #052014; border-color: rgba(157, 255, 207, .6); background: linear-gradient(180deg, #9dffcf, #3ddc8c); }
+  .fm-detail-badge.ev-season { color: #2a1400; border-color: rgba(255, 228, 143, .6); background: linear-gradient(180deg, #ffe48f, #ffb020); }
+  .fm-detail-x { margin-left: auto; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 900;
+    color: #ffd7de; background: rgba(90, 14, 30, .62); border: 1px solid rgba(255, 100, 130, .55); }
+  .fm-detail-x:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  .fm-detail-title { margin: 9px 0 0; font-size: 16.5px; font-weight: 900; line-height: 1.38; letter-spacing: -.025em; color: #f4fbff;
+    word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-detail-nat { display: block; margin-top: 3px; font-size: 12px; font-weight: 800; color: #a9d2f0; letter-spacing: 0; }
+  .fm-detail-sub { margin-top: 4px; font-size: 10.5px; font-weight: 800; color: #8fc7ea; line-height: 1.45; word-break: keep-all; }
+  .fm-detail-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .fm-detail-row { display: flex; align-items: flex-start; gap: 8px; padding: 7px 9px; border-radius: 11px;
+    border: 1px solid rgba(140, 190, 240, .22); background: rgba(255, 255, 255, .04); }
+  .fm-detail-k { flex: 0 0 auto; min-width: 76px; font-size: 10.5px; font-weight: 900; color: #ffe08a; line-height: 1.55; word-break: keep-all; white-space: nowrap; }
+  .fm-detail-v { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 800; color: #e6f4ff; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-detail-chip { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 900; line-height: 1.5; margin: 0 2px 2px 0; }
+  .fm-detail-sec { margin-top: 8px; padding: 8px 10px; border-radius: 12px; border: 1px solid rgba(140, 190, 240, .2); background: rgba(255, 255, 255, .035); }
+  .fm-detail-sec.fm-detail-detour { border-color: rgba(109, 255, 176, .34); background: rgba(8, 40, 28, .42); }
+  .fm-detail-h { font-size: 10.5px; font-weight: 900; color: #9fe8ff; margin-bottom: 3px; letter-spacing: -.01em; }
+  .fm-detail-detour .fm-detail-h { color: #b8ffe0; }
+  .fm-detail-sec p { margin: 0; font-size: 12px; font-weight: 700; color: #dcefff; line-height: 1.62; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-detail-src { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 11px; min-height: 44px; padding: 9px 12px; border-radius: 13px;
+    text-decoration: none; font-size: 12.5px; font-weight: 900; color: #fff6d8;
+    border: 1px solid rgba(255, 210, 60, .68);
+    background: linear-gradient(180deg, rgba(96, 70, 10, .85), rgba(36, 26, 4, .88));
+    box-shadow: 0 0 18px rgba(255, 210, 60, .22), inset 0 1px 0 rgba(255, 255, 255, .08); }
+  .fm-detail-src span { font-size: 14px; color: #ffd23c; }
+  .fm-detail-src:active { transform: scale(.985); }
+  .fm-detail-src:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  .fm-detail-meta { margin-top: 7px; font-size: 10px; font-weight: 800; color: #9fc7e6; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-detail-foot { margin-top: 9px; font-size: 9.5px; font-weight: 700; color: #7fa3c2; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  @media (min-width: 760px) { .fm-detail-card { width: min(580px, 100%); padding: 18px 18px 19px; } .fm-detail-title { font-size: 18px; } }
+  @media (prefers-reduced-motion: reduce) { .fm-detail-card { animation: none; } .fm-clickable { transition: none; } }
 /* __FM_CSS_END__ */
 </style>
 </head>
@@ -848,13 +929,13 @@
     <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
     <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=26" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
     <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=26" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
-    <a class="route active" href="https://choxcv-alt.github.io/XCV/collab-router/?v=2" aria-label="통합 콜라보 길찾기" aria-current="page">🧭 통합길찾기</a>
+    <a class="route active" href="https://choxcv-alt.github.io/XCV/collab-router/?v=3" aria-label="통합 콜라보 길찾기" aria-current="page">🧭 통합길찾기</a>
     <span class="xcv-nav-spacer"></span>
     <span class="xcv-nav-title">SUBWAY×BUS · COLLAB</span>
   </nav>
   <script>
     /* 웹·통합앱 공용 전환 바. 통합 앱에서 hub-nav.js가 주입돼도 #xcvHubNav 중복 렌더 없이 이 바 하나만 쓴다.
-       웹(GitHub Pages·로컬 미리보기): ../ · ../subway-quiz/?v=26 · ../bus-quiz/?v=26 · ./?v=2
+       웹(GitHub Pages·로컬 미리보기): ../ · ../subway-quiz/?v=26 · ../bus-quiz/?v=26 · ./?v=3
        통합 앱 번들(www/router/index.html): ../index.html · ../subway/index.html · ../bus/index.html · ../router/index.html
        피클 미니앱(샌드박스 iframe): 절대 https 주소 + target="_blank" rel="noopener noreferrer" */
     (function () {
@@ -874,7 +955,7 @@
         if (a[0]) a[0].setAttribute("href", "../");
         if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=26");
         if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=26");
-        if (a[3]) a[3].setAttribute("href", "./?v=2");
+        if (a[3]) a[3].setAttribute("href", "./?v=3");
       } else {
         /* 피클 미니앱(샌드박스 iframe): 정적 https 주소를 새 창(앱 밖 브라우저)으로 연다. */
         for (var i = 0; i < a.length; i += 1) {
@@ -1131,6 +1212,10 @@
     </div>
   </div>
 
+  <!-- ═══════════ 🗺️ 공지·이벤트 상세 모달 — 기간 · 대상 노선 · 전체 내용 · 원본 출처 링크 ═══════════ -->
+  <div class="fm-detail" id="fmDetail" hidden>
+    <div class="fm-detail-card" id="fmDetailCard" role="dialog" aria-modal="true" aria-labelledby="fmDetailTitle"></div>
+  </div>
 <!-- __FM_OVERLAY_END__ -->
 
   <script src="../subway-quiz/sch-data.js"></script>
@@ -3339,6 +3424,13 @@
 
 // __FM_JS_START__
     /* ══════════════════════════════════════════════════════════════════
+       🚌 도시별 실제 버스 노선 번호·색상 (bus-quiz/packs.js BUS_MAP.signs에서 추출)
+       좌표 누락·중복 정류장 보정 (OpenStreetMap 기준 대표 좌표)
+       ══════════════════════════════════════════════════════════════════ */
+    const FM_BUS_SIGNS = {"korea":{"c":"#0b74d1","codes":[["143","#3b82f6"],["9401","#ef4444"]],"sid":"전국"},"seoul":{"c":"#3d5bab","codes":[["143","#3b82f6"],["7011","#22c55e"],["9401","#ef4444"]],"sid":"02-341"},"gyeonggi":{"c":"#ef4444","codes":[["9401","#ef4444"],["3000","#22c55e"],["M6428","#3b82f6"]],"sid":"11-204"},"busan":{"c":"#0067ac","codes":[["1003","#d92b2b"],["86","#0067ac"],["51","#0e9f6e"]],"sid":"05-118"},"daegu":{"c":"#0e7fb8","codes":[["401","#0e7fb8"],["730","#e5484d"],["순환2","#12b886"]],"sid":"07-302"},"daejeon":{"c":"#2b6cb0","codes":[["106","#2b6cb0"],["201","#e5484d"]],"sid":"09-141"},"airport":{"c":"#7c3aed","codes":[["6001","#7c3aed"],["6015","#4f46e5"]],"sid":"01-001"},"japan":{"c":"#e03a52","codes":[["都01","#0f9d58"],["88","#e03a52"]],"sid":"전국"},"tokyo":{"c":"#0f9d58","codes":[["都01","#0f9d58"],["渋88","#e03a52"],["KM01","#1d6fd0"]],"sid":"T-01"},"kyoto":{"c":"#0e7d3a","codes":[["205","#0e7d3a"],["17","#e03a52"],["特06","#1d6fd0"]],"sid":"K-205"},"osaka":{"c":"#0a4d9c","codes":[["62","#0a4d9c"],["88","#e03a52"]],"sid":"O-62"},"fukuoka":{"c":"#d92b2b","codes":[["1","#d92b2b"],["300","#1d6fd0"],["W1","#0e9f6e"]],"sid":"F-1"},"sapporo":{"c":"#0b6fb7","codes":[["2","#0b6fb7"],["65","#0e9f6e"],["快7","#d92b2b"]],"sid":"S-2"},"nagoya":{"c":"#1a7a3c","codes":[["基幹1","#1a7a3c"],["栄26","#0b6fb7"]],"sid":"N-1"},"usa":{"c":"#1136d8","codes":[["M15","#1136d8"],["720","#e86c00"]],"sid":"USA"},"nyc":{"c":"#1136d8","codes":[["M15","#1136d8"],["M42","#1136d8"],["B41","#f6b73c"]],"sid":"M15"},"boston":{"c":"#00843d","codes":[["1","#00843d"],["39","#00843d"],["SL1","#7b8794"]],"sid":"1"},"dc":{"c":"#d4002a","codes":[["42","#d4002a"],["16Y","#0b3d91"],["X2","#d4002a"]],"sid":"42"},"chicago":{"c":"#00a1de","codes":[["151","#00a1de"],["66","#00a1de"],["J14","#e4002b"]],"sid":"151"},"vegas":{"c":"#d0202e","codes":[["Deuce","#d0202e"],["202","#1d6fd0"],["SDX","#f6b73c"]],"sid":"202"},"la":{"c":"#e86c00","codes":[["720","#e86c00"],["234","#e86c00"],["R3","#0072bc"]],"sid":"720"},"sf":{"c":"#8b1f41","codes":[["38","#8b1f41"],["49","#8b1f41"],["14R","#0072bc"]],"sid":"38"},"uk":{"c":"#c8102e","codes":[["11","#c8102e"],["24","#c8102e"]],"sid":"UK"},"london":{"c":"#c8102e","codes":[["11","#c8102e"],["24","#c8102e"],["390","#c8102e"]],"sid":"010"},"manchester":{"c":"#f2b21b","codes":[["192","#111827"],["X43","#f2b21b"]],"sid":"192"},"edinburgh":{"c":"#7a1f2b","codes":[["11","#7a1f2b"],["26","#7a1f2b"],["X26","#0b6fb7"]],"sid":"11"},"liverpool":{"c":"#0057a8","codes":[["10A","#0057a8"],["82","#0057a8"],["500","#e5484d"]],"sid":"10A"},"oxford":{"c":"#00539f","codes":[["1","#00539f"],["300","#0e9f6e"],["X90","#e5484d"]],"sid":"1"},"brighton":{"c":"#003087","codes":[["1","#003087"],["7","#0e9f6e"],["12","#e5484d"]],"sid":"1"},"germany":{"c":"#f2b21b","codes":[["100","#f2b21b"],["M41","#1f7a3f"]],"sid":"DE"},"berlin":{"c":"#f2b21b","codes":[["100","#f2b21b"],["200","#f2b21b"],["M41","#1f7a3f"]],"sid":"H 100"},"munich":{"c":"#0b6fb2","codes":[["100","#0b6fb2"],["52","#0b6fb2"],["X30","#1f7a3f"]],"sid":"H 52"},"frankfurt":{"c":"#c8102e","codes":[["30","#c8102e"],["50","#c8102e"],["X77","#1f7a3f"]],"sid":"H 30"},"hamburg":{"c":"#004a99","codes":[["111","#004a99"],["5","#004a99"],["X35","#1f7a3f"]],"sid":"H 111"},"heidelberg":{"c":"#00a2a2","codes":[["32","#00a2a2"],["5","#00a2a2"]],"sid":"H 32"},"world":{"c":"#7c4ddb","codes":[["W1","#7c4ddb"],["W2","#22c1c3"]],"sid":"WORLD"},"incheon":{"c":"#0b74d1","codes":[["13","#0b74d1"],["909","#ef4444"]],"sid":"13-101"},"gwangju":{"c":"#0e9f6e","codes":[["12","#0e9f6e"],["518","#1d6fd0"]],"sid":"12-045"},"ulsan":{"c":"#0e8f5b","codes":[["126","#0e8f5b"],["702","#f6b73c"]],"sid":"126-203"},"yokohama":{"c":"#0f7a4b","codes":[["8","#0f7a4b"],["26","#e03a52"],["あかいくつ","#f0a500"]],"sid":"Y-08"},"seattle":{"c":"#0d5c63","codes":[["D Line","#0d5c63"],["40","#1d6fd0"],["124","#e86c00"]],"sid":"D-03"},"philadelphia":{"c":"#0b3d91","codes":[["42","#0b3d91"],["38","#e5484d"],["17","#0e9f6e"]],"sid":"42"},"glasgow":{"c":"#5b2b82","codes":[["75","#5b2b82"],["6","#0b6fb7"],["500","#e86c00"]],"sid":"75"},"bristol":{"c":"#1f4e9c","codes":[["m1","#1f4e9c"],["8","#0e9f6e"],["m3","#e5484d"]],"sid":"m1"},"cologne":{"c":"#c8102e","codes":[["132","#c8102e"],["133","#c8102e"],["159","#1d6fd0"]],"sid":"H 132"},"stuttgart":{"c":"#f6b73c","codes":[["U1","#0b6fb2"],["U11","#0b6fb2"],["U19","#1f7a3f"]],"sid":"H U1"}};
+    const FM_BUS_LL_FIX = {"gwangju":{"518기념공원":[35.1516,126.8994],"첨단지구":[35.2267,126.8486]},"daegu":{"김광석다시그리기길":[35.8595,128.606]},"kyoto":{"金閣寺道":[35.0277,135.7295],"清水道":[34.9948,135.7829],"銀閣寺前":[35.0266,135.7947]},"sapporo":{"円山公園":[43.0553,141.3208],"白い恋人パーク":[43.0891,141.3405]},"washingtondc":{"White House (15th & Pennsylvania)":[38.8977,-77.0365]},"la":{"LAX City Bus Center":[33.9451,-118.3869]},"nyc":{"5 Av & 59 St":[40.7644,-73.973],"42 St & 8 Av":[40.759,-73.9865]}};
+
+    /* ══════════════════════════════════════════════════════════════════
        🚅 5개국 고속열차 데이터 (KTX·SRT · 신칸센 · Acela · LNER/Avanti/Eurostar · ICE)
        좌표는 대표 역 위치(약), 소요시간·요금은 노선 거리 기반 "참고 추정치" — 실제와 다를 수 있음
        ══════════════════════════════════════════════════════════════════ */
@@ -3496,89 +3588,89 @@
     const FM_EVENTS = {
       subway: {
         kr: [
-          { ko: "서울교통공사 문화테마열차 (해치 캐릭터)", nat: "", route: "서울 1~8호선 일부 순환", meta: "기간·편성 수시 변경", note: "세부 운행일·노선은 서울교통공사 운영사 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "서울 크리스마스·연말 테마 래핑 열차", nat: "", route: "서울 2호선 등 일부 편성", meta: "12월 연말 시즌 한정 가능", note: "운행 편성·시간은 운영사 공지 확인", badge: ["시즌", "season"] },
-          { ko: "부산 도시철도 캐릭터·시즌 래핑 열차", nat: "", route: "부산 1~4호선 일부 편성", meta: "기간 한정", note: "운영사(부산교통공사) 공지 확인", badge: ["공지 확인", "check"] }
+          { ko: "서울교통공사 문화테마열차 (해치 캐릭터)", nat: "", route: "서울 1~8호선 일부 순환", meta: "기간·편성 수시 변경", note: "세부 운행일·노선은 서울교통공사 운영사 공지 확인", badge: ["공지 확인", "check"], url: "https://www.seoulmetro.co.kr/", src: "서울교통공사" },
+          { ko: "서울 크리스마스·연말 테마 래핑 열차", nat: "", route: "서울 2호선 등 일부 편성", meta: "12월 연말 시즌 한정 가능", note: "운행 편성·시간은 운영사 공지 확인", badge: ["시즌", "season"], url: "https://www.seoulmetro.co.kr/", src: "서울교통공사" },
+          { ko: "부산 도시철도 캐릭터·시즌 래핑 열차", nat: "", route: "부산 1~4호선 일부 편성", meta: "기간 한정", note: "운영사(부산교통공사) 공지 확인", badge: ["공지 확인", "check"], url: "https://www.humetro.busan.kr/", src: "부산교통공사" }
         ],
         jp: [
-          { ko: "도쿄 야마노테선 기간한정 래핑 열차", nat: "山手線 ラッピング列車", route: "JR 야마노테선 山手線 전 구간", meta: "기간 한정 편성", note: "세부 운행 기간·편성은 JR 동일본 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "도쿄 메트로·도에이 캐릭터 래핑·테마 열차", nat: "東京メトロ・都営 キャラクターラッピング列車", route: "도쿄 도심 지하철 東京メトロ·都営線", meta: "기간·노선 수시 변경", note: "도쿄메트로·도에이 교통국 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "오사카 메트로 시즌 래핑 열차", nat: "大阪メトロ ラッピング列車", route: "오사카 메트로 大阪メトロ 각 노선", meta: "기간 한정", note: "오사카 메트로 공지 확인", badge: ["공지 확인", "check"] }
+          { ko: "도쿄 야마노테선 기간한정 래핑 열차", nat: "山手線 ラッピング列車", route: "JR 야마노테선 山手線 전 구간", meta: "기간 한정 편성", note: "세부 운행 기간·편성은 JR 동일본 공지 확인", badge: ["공지 확인", "check"], url: "https://www.jreast.co.jp/", src: "JR 동일본" },
+          { ko: "도쿄 메트로·도에이 캐릭터 래핑·테마 열차", nat: "東京メトロ・都営 キャラクターラッピング列車", route: "도쿄 도심 지하철 東京メトロ·都営線", meta: "기간·노선 수시 변경", note: "도쿄메트로·도에이 교통국 공지 확인", badge: ["공지 확인", "check"], url: "https://www.tokyometro.jp/", src: "도쿄메트로" },
+          { ko: "오사카 메트로 시즌 래핑 열차", nat: "大阪メトロ ラッピング列車", route: "오사카 메트로 大阪メトロ 각 노선", meta: "기간 한정", note: "오사카 메트로 공지 확인", badge: ["공지 확인", "check"], url: "https://subway.osakametro.co.jp/", src: "오사카 메트로" }
         ],
         us: [
-          { ko: "뉴욕 MTA 홀리데이 트레인 · 노스탤지아 쇼퍼스 스페셜", nat: "MTA Holiday Train · Nostalgia Shoppers' Special (New York City Subway)", route: "뉴욕 지하철 New York City Subway (빈티지 차량)", meta: "연말 주말 한정 운행", note: "운행일·구간은 MTA 공지 확인", badge: ["시즌", "season"] },
-          { ko: "시카고 CTA 홀리데이 트레인", nat: "CTA Holiday Train (Chicago 'L')", route: "시카고 'L' Chicago 'L' 각 노선", meta: "연말 시즌 한정", note: "운행일정은 CTA 공지 확인", badge: ["시즌", "season"] },
-          { ko: "워싱턴 메트로·보스턴 MBTA 특별·기념 열차", nat: "Washington Metro · MBTA Special/Commemorative Trains", route: "워싱턴 Metro Washington Metro · 보스턴 MBTA MBTA", meta: "기념일·행사 한정", note: "운영기관 공지 확인", badge: ["공지 확인", "check"] }
+          { ko: "뉴욕 MTA 홀리데이 트레인 · 노스탤지아 쇼퍼스 스페셜", nat: "MTA Holiday Train · Nostalgia Shoppers' Special (New York City Subway)", route: "뉴욕 지하철 New York City Subway (빈티지 차량)", meta: "연말 주말 한정 운행", note: "운행일·구간은 MTA 공지 확인", badge: ["시즌", "season"], url: "https://www.mta.info/", src: "MTA" },
+          { ko: "시카고 CTA 홀리데이 트레인", nat: "CTA Holiday Train (Chicago 'L')", route: "시카고 'L' Chicago 'L' 각 노선", meta: "연말 시즌 한정", note: "운행일정은 CTA 공지 확인", badge: ["시즌", "season"], url: "https://www.transitchicago.com/", src: "CTA" },
+          { ko: "워싱턴 메트로·보스턴 MBTA 특별·기념 열차", nat: "Washington Metro · MBTA Special/Commemorative Trains", route: "워싱턴 Metro Washington Metro · 보스턴 MBTA MBTA", meta: "기념일·행사 한정", note: "운영기관 공지 확인", badge: ["공지 확인", "check"], url: "https://www.wmata.com/", src: "WMATA" }
         ],
         uk: [
-          { ko: "런던 지하철 헤리티지 열차 · 스팀 온 더 메트", nat: "London Underground Heritage Train · Steam on the Met", route: "런던 지하철 London Underground 일부 구간", meta: "특별 운행일 한정", note: "운행일·승차권은 TfL 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "런던 지하철 기념 래핑·전시 열차", nat: "London Underground Commemorative Wrapped & Exhibition Trains", route: "런던 지하철 London Underground 각 노선", meta: "기념 행사 기간", note: "TfL 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "글래스고·뉴캐슬 메트로 기념 래핑", nat: "Glasgow Subway · Tyne and Wear Metro Wrapped Trains", route: "SPT 글래스고 지하철 Glasgow Subway · Tyne and Wear Metro", meta: "기간 한정", note: "운영사 공지 확인", badge: ["공지 확인", "check"] }
+          { ko: "런던 지하철 헤리티지 열차 · 스팀 온 더 메트", nat: "London Underground Heritage Train · Steam on the Met", route: "런던 지하철 London Underground 일부 구간", meta: "특별 운행일 한정", note: "운행일·승차권은 TfL 공지 확인", badge: ["공지 확인", "check"], url: "https://tfl.gov.uk/", src: "TfL" },
+          { ko: "런던 지하철 기념 래핑·전시 열차", nat: "London Underground Commemorative Wrapped & Exhibition Trains", route: "런던 지하철 London Underground 각 노선", meta: "기념 행사 기간", note: "TfL 공지 확인", badge: ["공지 확인", "check"], url: "https://tfl.gov.uk/", src: "TfL" },
+          { ko: "글래스고·뉴캐슬 메트로 기념 래핑", nat: "Glasgow Subway · Tyne and Wear Metro Wrapped Trains", route: "SPT 글래스고 지하철 Glasgow Subway · Tyne and Wear Metro", meta: "기간 한정", note: "운영사 공지 확인", badge: ["공지 확인", "check"], url: "https://www.spt.co.uk/", src: "SPT" }
         ],
         de: [
-          { ko: "베를린 BVG 바이흐나흐츠만(산타) U-Bahn", nat: "BVG Weihnachtsmann U-Bahn (Berlin)", route: "베를린 U-Bahn U-Bahn Berlin 일부 노선", meta: "연말 시즌 한정", note: "운행일은 BVG 공지 확인", badge: ["시즌", "season"] },
-          { ko: "BVG 캐릭터·시즌 래핑 U-Bahn·S-Bahn", nat: "BVG Motiv- & Saison-U-Bahn/S-Bahn (Berlin)", route: "베를린 U-Bahn·S-Bahn U-Bahn & S-Bahn Berlin 일부", meta: "기간 한정", note: "BVG·S-Bahn 공지 확인", badge: ["공지 확인", "check"] }
+          { ko: "베를린 BVG 바이흐나흐츠만(산타) U-Bahn", nat: "BVG Weihnachtsmann U-Bahn (Berlin)", route: "베를린 U-Bahn U-Bahn Berlin 일부 노선", meta: "연말 시즌 한정", note: "운행일은 BVG 공지 확인", badge: ["시즌", "season"], url: "https://www.bvg.de/", src: "BVG" },
+          { ko: "BVG 캐릭터·시즌 래핑 U-Bahn·S-Bahn", nat: "BVG Motiv- & Saison-U-Bahn/S-Bahn (Berlin)", route: "베를린 U-Bahn·S-Bahn U-Bahn & S-Bahn Berlin 일부", meta: "기간 한정", note: "BVG·S-Bahn 공지 확인", badge: ["공지 확인", "check"], url: "https://www.bvg.de/", src: "BVG" }
         ]
       },
       bus: {
         kr: [
-          { ko: "서울 크리스마스 산타버스", nat: "", route: "서울 도심 일부 노선", meta: "연말 시즌 한정 운행", note: "운행 노선·시간은 서울시 공지 확인", badge: ["시즌", "season"] },
-          { ko: "타요버스 (타요 캐릭터 버스)", nat: "", route: "서울·경기 일부 노선", meta: "운행 기간·노선 수시 변경", note: "서울시·경기도 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "서울시티투어버스", nat: "", route: "도심·고궁·한강 코스 (예매 필요)", meta: "매일 운행 · 코스별 상이", note: "운행 코스·요금은 공식 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "올빼미버스 (심야 N26·N51 등)", nat: "", route: "서울 심야 전 노선", meta: "심야 시간대 운행", note: "운행 시간표는 서울시 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "부산 시티투어버스", nat: "", route: "부산 주요 관광지 순환", meta: "코스별 운행 상이", note: "부산시 공지 확인", badge: ["공지 확인", "check"] }
+          { ko: "서울 크리스마스 산타버스", nat: "", route: "서울 도심 일부 노선", meta: "연말 시즌 한정 운행", note: "운행 노선·시간은 서울시 공지 확인", badge: ["시즌", "season"], url: "https://www.seoul.go.kr/", src: "서울시" },
+          { ko: "타요버스 (타요 캐릭터 버스)", nat: "", route: "서울·경기 일부 노선", meta: "운행 기간·노선 수시 변경", note: "서울시·경기도 공지 확인", badge: ["공지 확인", "check"], url: "https://www.seoul.go.kr/", src: "서울시" },
+          { ko: "서울시티투어버스", nat: "", route: "도심·고궁·한강 코스 (예매 필요)", meta: "매일 운행 · 코스별 상이", note: "운행 코스·요금은 공식 공지 확인", badge: ["공지 확인", "check"], url: "https://www.seoulcitybus.com/", src: "서울시티투어버스" },
+          { ko: "올빼미버스 (심야 N26·N51 등)", nat: "", route: "서울 심야 전 노선", meta: "심야 시간대 운행", note: "운행 시간표는 서울시 공지 확인", badge: ["공지 확인", "check"], url: "https://www.seoul.go.kr/", src: "서울시" },
+          { ko: "부산 시티투어버스", nat: "", route: "부산 주요 관광지 순환", meta: "코스별 운행 상이", note: "부산시 공지 확인", badge: ["공지 확인", "check"], url: "https://www.citytourbusan.com/", src: "부산시티투어버스" }
         ],
         jp: [
-          { ko: "하토버스 (도에이 관광 노선)", nat: "はとバス (都営観光路線)", route: "도쿄 東京 도심 순환", meta: "운행일 공지 확인", note: "도에이 교통국 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "공항 리무진버스 · 도쿄 스카이트리 셔틀", nat: "空港リムジンバス・東京スカイツリーシャトル", route: "도쿄 東京 주요 터미널 ↔ 공항 空港 · 스카이트리 東京スカイツリー", meta: "예매·운행 시간 공지 확인", note: "운영사 공식 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "교토시버스 관광 루트", nat: "京都市バス 観光ルート", route: "교토 京都 주요 사찰·명소", meta: "운행일 공지 확인", note: "교토시 교통국 공지 확인", badge: ["공지 확인", "check"] }
+          { ko: "하토버스 (도에이 관광 노선)", nat: "はとバス (都営観光路線)", route: "도쿄 東京 도심 순환", meta: "운행일 공지 확인", note: "도에이 교통국 공지 확인", badge: ["공지 확인", "check"], url: "https://www.hatobus.co.jp/", src: "하토버스" },
+          { ko: "공항 리무진버스 · 도쿄 스카이트리 셔틀", nat: "空港リムジンバス・東京スカイツリーシャトル", route: "도쿄 東京 주요 터미널 ↔ 공항 空港 · 스카이트리 東京スカイツリー", meta: "예매·운행 시간 공지 확인", note: "운영사 공식 공지 확인", badge: ["공지 확인", "check"], url: "https://www.limousinebus.co.jp/", src: "도쿄공항교통" },
+          { ko: "교토시버스 관광 루트", nat: "京都市バス 観光ルート", route: "교토 京都 주요 사찰·명소", meta: "운행일 공지 확인", note: "교토시 교통국 공지 확인", badge: ["공지 확인", "check"], url: "https://www.city.kyoto.lg.jp/kotsu/", src: "교토시 교통국" }
         ],
         us: [
-          { ko: "뉴욕 MTA Holiday Bus", nat: "MTA Holiday Bus (New York City)", route: "뉴욕 버스 New York City Bus 일부 노선", meta: "연말 한정", note: "운행일은 MTA 공지 확인", badge: ["시즌", "season"] },
-          { ko: "뉴욕 빅버스 · 시티사이트시잉 투어버스", nat: "Big Bus New York · CitySightseeing New York", route: "맨해튼 Manhattan · 브루클린 Brooklyn 관광 코스", meta: "예매 필요", note: "운행 코스·요금은 공식 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "샌프란시스코 케이블카 · 관광버스", nat: "San Francisco Cable Car & Sightseeing Bus", route: "샌프란시스코 San Francisco 주요 명소", meta: "예매·요금 공지 확인", note: "Muni 공식 공지 확인", badge: ["공지 확인", "check"] }
+          { ko: "뉴욕 MTA Holiday Bus", nat: "MTA Holiday Bus (New York City)", route: "뉴욕 버스 New York City Bus 일부 노선", meta: "연말 한정", note: "운행일은 MTA 공지 확인", badge: ["시즌", "season"], url: "https://www.mta.info/", src: "MTA" },
+          { ko: "뉴욕 빅버스 · 시티사이트시잉 투어버스", nat: "Big Bus New York · CitySightseeing New York", route: "맨해튼 Manhattan · 브루클린 Brooklyn 관광 코스", meta: "예매 필요", note: "운행 코스·요금은 공식 공지 확인", badge: ["공지 확인", "check"], url: "https://www.bigbustours.com/en/new-york/new-york-bus-tours", src: "Big Bus Tours" },
+          { ko: "샌프란시스코 케이블카 · 관광버스", nat: "San Francisco Cable Car & Sightseeing Bus", route: "샌프란시스코 San Francisco 주요 명소", meta: "예매·요금 공지 확인", note: "Muni 공식 공지 확인", badge: ["공지 확인", "check"], url: "https://www.sfmta.com/", src: "SFMTA" }
         ],
         uk: [
-          { ko: "런던 빨간 2층 투어버스 (빅버스·시티사이트시잉)", nat: "London Red Double-Decker Tour Bus (Big Bus · City Sightseeing)", route: "런던 London 도심 · 템스강 River Thames 코스", meta: "예매 필요", note: "운행 코스·요금은 공식 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "런던 헤리티지 라우트마스터 (15번 등)", nat: "Heritage Routemaster (Route 15, London)", route: "런던 London 일부 노선", meta: "특정 시간대 한정", note: "TfL 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "에든버러·맨체스터 시티투어버스", nat: "Edinburgh · Manchester City Tour Bus", route: "에든버러 Edinburgh · 맨체스터 Manchester 관광 순환", meta: "예매·운행 공지 확인", note: "운영사 공지 확인", badge: ["공지 확인", "check"] }
+          { ko: "런던 빨간 2층 투어버스 (빅버스·시티사이트시잉)", nat: "London Red Double-Decker Tour Bus (Big Bus · City Sightseeing)", route: "런던 London 도심 · 템스강 River Thames 코스", meta: "예매 필요", note: "운행 코스·요금은 공식 공지 확인", badge: ["공지 확인", "check"], url: "https://www.bigbustours.com/en/london/london-bus-tours", src: "Big Bus Tours" },
+          { ko: "런던 헤리티지 라우트마스터 (15번 등)", nat: "Heritage Routemaster (Route 15, London)", route: "런던 London 일부 노선", meta: "특정 시간대 한정", note: "TfL 공지 확인", badge: ["공지 확인", "check"], url: "https://tfl.gov.uk/modes/buses/", src: "TfL 버스" },
+          { ko: "에든버러·맨체스터 시티투어버스", nat: "Edinburgh · Manchester City Tour Bus", route: "에든버러 Edinburgh · 맨체스터 Manchester 관광 순환", meta: "예매·운행 공지 확인", note: "운영사 공지 확인", badge: ["공지 확인", "check"], url: "https://www.edinburghtour.com/", src: "Edinburgh Tour" }
         ],
         de: [
-          { ko: "베를린 100번·200번 명소 시내버스", nat: "Berlin Bus 100 / 200 (Sightseeing Lines)", route: "베를린 Berlin 주요 명소 순환 (일상 노선)", meta: "매일 운행", note: "운행 시간표는 BVG 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "베를린 시티 서클 관광버스", nat: "Berlin City Circle Sightseeing Bus", route: "베를린 Berlin 도심 순환", meta: "예매 필요", note: "운행 코스·요금은 공식 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "뮌헨·프랑크푸르트 시티투어버스", nat: "München · Frankfurt City Tour Bus", route: "뮌헨 München · 프랑크푸르트 Frankfurt 관광 순환", meta: "예매·운행 공지 확인", note: "운영사 공지 확인", badge: ["공지 확인", "check"] }
+          { ko: "베를린 100번·200번 명소 시내버스", nat: "Berlin Bus 100 / 200 (Sightseeing Lines)", route: "베를린 Berlin 주요 명소 순환 (일상 노선)", meta: "매일 운행", note: "운행 시간표는 BVG 공지 확인", badge: ["공지 확인", "check"], url: "https://www.bvg.de/", src: "BVG" },
+          { ko: "베를린 시티 서클 관광버스", nat: "Berlin City Circle Sightseeing Bus", route: "베를린 Berlin 도심 순환", meta: "예매 필요", note: "운행 코스·요금은 공식 공지 확인", badge: ["공지 확인", "check"], url: "https://www.berlin-city-tour.de/", src: "Berlin City Tour" },
+          { ko: "뮌헨·프랑크푸르트 시티투어버스", nat: "München · Frankfurt City Tour Bus", route: "뮌헨 München · 프랑크푸르트 Frankfurt 관광 순환", meta: "예매·운행 공지 확인", note: "운영사 공지 확인", badge: ["공지 확인", "check"], url: "https://www.mvg.de/", src: "MVG" }
         ]
       },
       rail: {
         kr: [
-          { ko: "동해산타열차", nat: "", route: "강릉 ↔ 분천 ↔ 영주", meta: "운행 목~일 · 예매 출발 2개월 전 오전 7시 (코레일+)", note: "운행일·객실은 코레일 공지 확인", badge: ["운행 중", "live"] },
-          { ko: "백두대간협곡열차 (V-train)", nat: "", route: "영주 ↔ 철암", meta: "운행 목~월 · 유리 전망실", note: "운행일·요금은 코레일 공지 확인", badge: ["운행 중", "live"] },
-          { ko: "서해금빛열차 (G-train)", nat: "", route: "용산 ↔ 익산", meta: "운행 목~월 · 한옥 온돌마루실", note: "운행일·요금은 코레일 공지 확인", badge: ["운행 중", "live"] },
-          { ko: "남도해양열차 (S-train)", nat: "", route: "전라선 서울 ↔ 여수엑스포 (목~월)", meta: "⚠ 경전선 부산 ↔ 목포는 2026.12.1~2027.1.31 점검 운휴", note: "운행 구간·일정은 코레일·SR 공지 확인", badge: ["운행 중", "live"] },
-          { ko: "정선아리랑열차 (A-train)", nat: "", route: "제천 ↔ 아우라지", meta: "토·일 + 2·7일 장날 운행", note: "운행일은 코레일 공지 확인", badge: ["운행 중", "live"] },
-          { ko: "DMZ 평화이음 열차", nat: "", route: "서울 ↔ 도라산 (여행상품)", meta: "신분증 필수 · 예약제", note: "출입 절차·운행일은 코레일 관광 공지 확인", badge: ["운행 중", "live"] },
-          { ko: "레일크루즈 해랑", nat: "", route: "숙박형 관광 열차 (전국 순환 코스)", meta: "예약제 · 코스별 출발일 상이", note: "운행 일정·요금은 코레일 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "바다열차", nat: "", route: "강릉 ↔ 삼척 (동해안)", meta: "2023.12 운행 종료", note: "종료된 열차 — 운행하지 않습니다", badge: ["종료", "end"] }
+          { ko: "동해산타열차", nat: "", route: "강릉 ↔ 분천 ↔ 영주", meta: "운행 목~일 · 예매 출발 2개월 전 오전 7시 (코레일+)", note: "운행일·객실은 코레일 공지 확인", badge: ["운행 중", "live"], url: "https://www.korail.com/tour/train", src: "코레일 관광열차" },
+          { ko: "백두대간협곡열차 (V-train)", nat: "", route: "영주 ↔ 철암", meta: "운행 목~월 · 유리 전망실", note: "운행일·요금은 코레일 공지 확인", badge: ["운행 중", "live"], url: "https://www.korail.com/tour/train", src: "코레일 관광열차" },
+          { ko: "서해금빛열차 (G-train)", nat: "", route: "용산 ↔ 익산", meta: "운행 목~월 · 한옥 온돌마루실", note: "운행일·요금은 코레일 공지 확인", badge: ["운행 중", "live"], url: "https://www.korail.com/tour/train", src: "코레일 관광열차" },
+          { ko: "남도해양열차 (S-train)", nat: "", route: "전라선 서울 ↔ 여수엑스포 (목~월)", meta: "⚠ 경전선 부산 ↔ 목포는 2026.12.1~2027.1.31 점검 운휴", note: "운행 구간·일정은 코레일·SR 공지 확인", badge: ["운행 중", "live"], url: "https://www.korail.com/tour/train", src: "코레일 관광열차" },
+          { ko: "정선아리랑열차 (A-train)", nat: "", route: "제천 ↔ 아우라지", meta: "토·일 + 2·7일 장날 운행", note: "운행일은 코레일 공지 확인", badge: ["운행 중", "live"], url: "https://www.korail.com/tour/train", src: "코레일 관광열차" },
+          { ko: "DMZ 평화이음 열차", nat: "", route: "서울 ↔ 도라산 (여행상품)", meta: "신분증 필수 · 예약제", note: "출입 절차·운행일은 코레일 관광 공지 확인", badge: ["운행 중", "live"], url: "https://www.korail.com/tour/train", src: "코레일 관광열차" },
+          { ko: "레일크루즈 해랑", nat: "", route: "숙박형 관광 열차 (전국 순환 코스)", meta: "예약제 · 코스별 출발일 상이", note: "운행 일정·요금은 코레일 공지 확인", badge: ["공지 확인", "check"], url: "https://www.railcruise.co.kr/", src: "레일크루즈 해랑" },
+          { ko: "바다열차", nat: "", route: "강릉 ↔ 삼척 (동해안)", meta: "2023.12 운행 종료", note: "종료된 열차 — 운행하지 않습니다", badge: ["종료", "end"], url: "https://www.korail.com/tour/train", src: "코레일 관광열차" }
         ],
         jp: [
-          { ko: "원피스 신칸센", nat: "ONE PIECE 新幹線", route: "신오사카 新大阪 ↔ 하카타 博多 (고다마 こだま 3편성)", meta: "2027.2월 시간표 공개 예정", note: "운행 편성·시각은 JR 서일본 공지 확인", badge: ["운행 중", "live"] },
-          { ko: "디즈니 Magical Jubilee 신칸센", nat: "Disney Magical Jubilee 新幹線", route: "도쿄 東京 ↔ 신하코다테호쿠토 新函館北斗", meta: "~2027.3월 초", note: "운행일·지정석은 JR 동일본 공지 확인", badge: ["시즌", "season"] },
-          { ko: "디즈니 Sparkling Dreams 신칸센", nat: "Disney Sparkling Dreams 新幹線", route: "도쿄 東京 ↔ 신오사카 新大阪", meta: "~2027.3월 중순", note: "운행일·지정석은 JR 도카이·서일본 공지 확인", badge: ["시즌", "season"] },
-          { ko: "유후인노모리 · 이부스키노 타마테바코 · 아소보이! (JR 규슈 D&S)", nat: "ゆふいんの森 · 指宿のたまて箱 · あそぼーい! (JR九州 D&S)", route: "규슈 九州 각 관광 구간", meta: "운행일·좌석 지정제", note: "운행일·예매는 JR 규슈 공지 확인", badge: ["운행 중", "live"] },
-          { ko: "포켓몬 위드 유 트레인", nat: "Pokémon with YOU トレイン", route: "도호쿠 東北 지역 (지정석 指定席)", meta: "기간 한정 · 지정석", note: "운행일은 JR 동일본 공지 확인", badge: ["공지 확인", "check"] },
-          { ko: "헬로키티 신칸센", nat: "ハローキティ新幹線", route: "신오사카 新大阪 ↔ 하카타 博多 (고다마 こだま)", meta: "2026.5.17 운행 종료", note: "종료된 열차 — 운행하지 않습니다", badge: ["종료", "end"] }
+          { ko: "원피스 신칸센", nat: "ONE PIECE 新幹線", route: "신오사카 新大阪 ↔ 하카타 博多 (고다마 こだま 3편성)", meta: "2027.2월 시간표 공개 예정", note: "운행 편성·시각은 JR 서일본 공지 확인", badge: ["운행 중", "live"], url: "https://www.westjr.co.jp/", src: "JR 서일본" },
+          { ko: "디즈니 Magical Jubilee 신칸센", nat: "Disney Magical Jubilee 新幹線", route: "도쿄 東京 ↔ 신하코다테호쿠토 新函館北斗", meta: "~2027.3월 초", note: "운행일·지정석은 JR 동일본 공지 확인", badge: ["시즌", "season"], url: "https://www.jreast.co.jp/", src: "JR 동일본" },
+          { ko: "디즈니 Sparkling Dreams 신칸센", nat: "Disney Sparkling Dreams 新幹線", route: "도쿄 東京 ↔ 신오사카 新大阪", meta: "~2027.3월 중순", note: "운행일·지정석은 JR 도카이·서일본 공지 확인", badge: ["시즌", "season"], url: "https://jr-central.co.jp/", src: "JR 도카이" },
+          { ko: "유후인노모리 · 이부스키노 타마테바코 · 아소보이! (JR 규슈 D&S)", nat: "ゆふいんの森 · 指宿のたまて箱 · あそぼーい! (JR九州 D&S)", route: "규슈 九州 각 관광 구간", meta: "운행일·좌석 지정제", note: "운행일·예매는 JR 규슈 공지 확인", badge: ["운행 중", "live"], url: "https://www.jrkyushu.co.jp/", src: "JR 규슈" },
+          { ko: "포켓몬 위드 유 트레인", nat: "Pokémon with YOU トレイン", route: "도호쿠 東北 지역 (지정석 指定席)", meta: "기간 한정 · 지정석", note: "운행일은 JR 동일본 공지 확인", badge: ["공지 확인", "check"], url: "https://www.jreast.co.jp/", src: "JR 동일본" },
+          { ko: "헬로키티 신칸센", nat: "ハローキティ新幹線", route: "신오사카 新大阪 ↔ 하카타 博多 (고다마 こだま)", meta: "2026.5.17 운행 종료", note: "종료된 열차 — 운행하지 않습니다", badge: ["종료", "end"], url: "https://www.westjr.co.jp/", src: "JR 서일본" }
         ],
         us: [
-          { ko: "그랜드 캐니언 레일웨이 (관광열차)", nat: "Grand Canyon Railway", route: "플래그스태프 Flagstaff ↔ 그랜드 캐니언 Grand Canyon", meta: "운행일·요금 공식 사이트 확인", note: "시즌별 운행 — 공식 사이트 확인", badge: ["공지 확인", "check"] },
-          { ko: "캘리포니아 제퍼 (장거리 관광 노선)", nat: "California Zephyr (Amtrak)", route: "시카고 Chicago ↔ 샌프란시스코 San Francisco", meta: "운행 스케줄·요금 공식 사이트 확인", note: "Amtrak 공식 사이트 확인", badge: ["공지 확인", "check"] }
+          { ko: "그랜드 캐니언 레일웨이 (관광열차)", nat: "Grand Canyon Railway", route: "플래그스태프 Flagstaff ↔ 그랜드 캐니언 Grand Canyon", meta: "운행일·요금 공식 사이트 확인", note: "시즌별 운행 — 공식 사이트 확인", badge: ["공지 확인", "check"], url: "https://www.thetrain.com/", src: "Grand Canyon Railway" },
+          { ko: "캘리포니아 제퍼 (장거리 관광 노선)", nat: "California Zephyr (Amtrak)", route: "시카고 Chicago ↔ 샌프란시스코 San Francisco", meta: "운행 스케줄·요금 공식 사이트 확인", note: "Amtrak 공식 사이트 확인", badge: ["공지 확인", "check"], url: "https://www.amtrak.com/", src: "Amtrak" }
         ],
         uk: [
-          { ko: "브리티시 풀먼 (관광열차)", nat: "British Pullman (Belmond)", route: "런던 빅토리아 London Victoria 출발 당일 코스", meta: "운행일·요금 공식 사이트 확인", note: "Belmond 공식 사이트 확인", badge: ["공지 확인", "check"] },
-          { ko: "제이코바이트 증기열차", nat: "Jacobite Steam Train", route: "포트윌리엄 Fort William ↔ 맬레이그 Mallaig (스코틀랜드 Scotland)", meta: "계절 운행 · 운행일 공식 사이트 확인", note: "West Coast Railways 공식 사이트 확인", badge: ["시즌", "season"] }
+          { ko: "브리티시 풀먼 (관광열차)", nat: "British Pullman (Belmond)", route: "런던 빅토리아 London Victoria 출발 당일 코스", meta: "운행일·요금 공식 사이트 확인", note: "Belmond 공식 사이트 확인", badge: ["공지 확인", "check"], url: "https://www.belmond.com/", src: "Belmond" },
+          { ko: "제이코바이트 증기열차", nat: "Jacobite Steam Train", route: "포트윌리엄 Fort William ↔ 맬레이그 Mallaig (스코틀랜드 Scotland)", meta: "계절 운행 · 운행일 공식 사이트 확인", note: "West Coast Railways 공식 사이트 확인", badge: ["시즌", "season"], url: "https://www.westcoastrailways.co.uk/jacobite", src: "West Coast Railways" }
         ],
         de: [
-          { ko: "피히텔베르크 증기 협궤열차", nat: "Fichtelbergbahn", route: "예슈타트 Jöhstadt ↔ 오버비젠탈 Oberwiesenthal", meta: "운행일·요금 공식 사이트 확인", note: "SDG 공식 사이트 확인", badge: ["공지 확인", "check"] },
-          { ko: "하르츠 협궤 증기열차 (브로켄)", nat: "Harzer Schmalspurbahnen (Brockenbahn)", route: "베르니게로데 Wernigerode ↔ 브로켄 Brocken", meta: "운행일·요금 공식 사이트 확인", note: "HSB 공식 사이트 확인", badge: ["공지 확인", "check"] }
+          { ko: "피히텔베르크 증기 협궤열차", nat: "Fichtelbergbahn", route: "예슈타트 Jöhstadt ↔ 오버비젠탈 Oberwiesenthal", meta: "운행일·요금 공식 사이트 확인", note: "SDG 공식 사이트 확인", badge: ["공지 확인", "check"], url: "https://www.fichtelbergbahn.de/", src: "SDG" },
+          { ko: "하르츠 협궤 증기열차 (브로켄)", nat: "Harzer Schmalspurbahnen (Brockenbahn)", route: "베르니게로데 Wernigerode ↔ 브로켄 Brocken", meta: "운행일·요금 공식 사이트 확인", note: "HSB 공식 사이트 확인", badge: ["공지 확인", "check"], url: "https://www.hsb-wr.de/", src: "HSB" }
         ]
       }
     };
@@ -3603,9 +3695,13 @@
       model: null, zoom: 1, panX: 0, panY: 0, sw: 0, sh: 0, k: 0, offX: 0, offY: 0, stageRect: null,
       moving: false, settleTimer: 0, anim: null, animRaf: 0, inertia: null, inertiaRaf: 0,
       sel: { from: null, to: null, fromSet: false, toSet: false }, popKey: null, popOpenedAt: 0, opener: null,
+      curEvents: [], curEventCtx: null,
       reduceMotion: !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     };
     let fmHlTimer = 0;
+    /* 화면 안전 영역: 상단 도구 버튼(⤢ 전체 맞춤 · ＋/－)과 하단 힌트·배율 배지가 차지하는 띠를 라벨·지도 배치에서 제외한다 */
+    const FM_SAFE = { top: 50, right: 6, bottom: 36, left: 6 };
+    const FM_MAX_ZOOM = 6;
 
     function fmEl(id) { return document.getElementById(id); }
     function fmNum(v) { return Math.round(v * 100) / 100; }
@@ -3767,8 +3863,49 @@
       for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
       return pal[h % pal.length];
     }
+    function fmHexToRgb(hex) {
+      let h = String(hex || "").replace("#", "").trim();
+      if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+      if (h.length !== 6) return [143, 216, 255];
+      return [parseInt(h.slice(0, 2), 16) || 0, parseInt(h.slice(2, 4), 16) || 0, parseInt(h.slice(4, 6), 16) || 0];
+    }
+    function fmRgbToHex(r, g, b) {
+      const f = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0");
+      return "#" + f(r) + f(g) + f(b);
+    }
+    function fmShiftColor(hex, deg, dLight) {
+      const [r0, g0, b0] = fmHexToRgb(hex).map(v => v / 255);
+      const mx = Math.max(r0, g0, b0), mn = Math.min(r0, g0, b0), l = (mx + mn) / 2;
+      let h = 0, sat = 0;
+      if (mx !== mn) {
+        const dd = mx - mn;
+        sat = l > 0.5 ? dd / (2 - mx - mn) : dd / (mx + mn);
+        if (mx === r0) h = (g0 - b0) / dd + (g0 < b0 ? 6 : 0);
+        else if (mx === g0) h = (b0 - r0) / dd + 2;
+        else h = (r0 - g0) / dd + 4;
+        h /= 6;
+      }
+      h = (h + deg / 360 + 1) % 1;
+      const nl = Math.max(0.25, Math.min(0.78, l + (dLight || 0)));
+      const q = nl < 0.5 ? nl * (1 + sat) : nl + sat - nl * sat, pp = 2 * nl - q;
+      const hue2 = t => { t = (t + 1) % 1; if (t < 1 / 6) return pp + (q - pp) * 6 * t; if (t < 1 / 2) return q; if (t < 2 / 3) return pp + (q - pp) * (2 / 3 - t) * 6; return pp; };
+      return fmRgbToHex(hue2(h + 1 / 3) * 255, hue2(h) * 255, hue2(h - 1 / 3) * 255);
+    }
+    function fmIsLightColor(hex) {
+      const [r, g, b] = fmHexToRgb(hex);
+      return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.62;
+    }
+    function fmBusBoundaryMatch(text, code) {
+      const c = String(code || "").trim();
+      if (!c) return false;
+      const re = new RegExp("(^|[^0-9A-Za-z])" + c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^0-9A-Za-z]|$)");
+      return re.test(String(text || ""));
+    }
     function fmBusStopLL(city, cs, name) {
       const pack = mgBusPack(city); if (!pack || !pack.stops) return null;
+      /* 좌표 누락·중복 보정표 (OpenStreetMap 기준) */
+      const fx = FM_BUS_LL_FIX[city] && FM_BUS_LL_FIX[city][name];
+      if (fx && fx.length === 2) return fx;
       const st = pack.stops.find(s => s && s.n === name);
       if (st && st.ll && st.ll.length === 2) return st.ll;
       const b = cs.busStops.find(x => x.raw === name);
@@ -3788,61 +3925,248 @@
       }
       return null;
     }
+    /* 버스 노선 구성: 실제 노선 번호·색상(BUS_MAP.signs) + 팩의 다정류장 노선을 엮어 도식화한다.
+       정류장 r 에 적힌 번호는 우선 매칭하고, 나머지 정류장은 가까운 노선에 배정한다. */
+    function fmBuildBusRoutes(city, key, pack, stops, stopPts) {
+      const sign = FM_BUS_SIGNS[key] || FM_BUS_SIGNS[city] || null;
+      const codes = ((sign && sign.codes) || []).map(c => ({ code: String(c[0]), color: mgBrightColor(c[1]) }));
+      const defs = [], byId = {};
+      const ensure = (id, color) => {
+        let d = byId[id];
+        if (!d) { d = { id: id, label: id, color: color || fmBusColor(id), seq: [], explicit: {}, fromPack: false }; byId[id] = d; defs.push(d); }
+        return d;
+      };
+      for (const c of codes) { const d = ensure(c.code, c.color); d.label = c.code; d.color = c.color; }
+      /* 1) 팩에 실제 여러 정류장으로 적힌 노선 */
+      for (const r of (pack.routes || [])) {
+        const rawName = String(r.r || "").trim();
+        const seq = (r.stops || []).filter(n => stopPts[n]);
+        if (seq.length < 2) continue;
+        let id = null;
+        for (const c of codes) if (fmBusBoundaryMatch(rawName, c.code)) { id = c.code; break; }
+        if (!id) {
+          const ri = busRouteInfo(rawName);
+          /* 노선 번호가 없는 운영사·방면 묶음(都営バス·RMV·간선버스 등)은 노선 배지로 만들지 않는다 */
+          if (!ri.number) continue;
+          id = String(ri.number).replace(/\s*번$/, "").replace(/^Route\s+/i, "").trim() || rawName;
+        }
+        const d = ensure(id, fmBusColor(id));
+        d.fromPack = true;
+        seq.forEach(n => { if (!d.seq.includes(n)) d.seq.push(n); });
+      }
+      /* 2) 정류장 r 에 실제 노선번호가 적힌 경우 명시적 매칭 */
+      for (const st of stops) {
+        const raw = String(st.r || "");
+        let hit = false;
+        for (const d of defs) {
+          if (fmBusBoundaryMatch(raw, d.id)) {
+            if (!d.seq.includes(st.n)) d.seq.push(st.n);
+            d.explicit[st.n] = 1; hit = true;
+          }
+        }
+        if (!hit) {
+          const ri = busRouteInfo(raw);
+          const num = String(ri.number || "").replace(/\s*번$/, "").trim();
+          if (num && byId[num]) { if (!byId[num].seq.includes(st.n)) byId[num].seq.push(st.n); byId[num].explicit[st.n] = 1; }
+        }
+      }
+      /* 3) 노선마다 최소 2개 정류장 확보 — 가까운 미배정 정류장을 붙인다 */
+      const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+      const inAny = n => defs.some(d => d.seq.includes(n));
+      const nearestTo = (d, pool) => {
+        let best = null, bd = Infinity;
+        for (const st of pool) {
+          if (d.seq.includes(st.n)) continue;
+          let md = Infinity;
+          if (d.seq.length) for (const m of d.seq) md = Math.min(md, dist(stopPts[st.n], stopPts[m]));
+          else md = 0;
+          if (md < bd) { bd = md; best = st; }
+        }
+        return best;
+      };
+      for (const d of defs) {
+        let guard = 0;
+        while (d.seq.length < 2 && guard++ < 14) {
+          let pick = null;
+          if (!d.seq.length) {
+            /* 빈 노선은 다른 노선들과 가장 멀리 떨어진 정류장에서 시작 */
+            let far = -1;
+            for (const st of stops) {
+              if (!stopPts[st.n] || inAny(st.n)) continue;
+              let md = Infinity;
+              for (const od of defs) for (const m of od.seq) md = Math.min(md, dist(stopPts[st.n], stopPts[m]));
+              if (!isFinite(md)) md = 1e9;
+              if (md > far) { far = md; pick = st; }
+            }
+          }
+          if (!pick) pick = nearestTo(d, stops.filter(st => !!stopPts[st.n] && !inAny(st.n)));
+          if (!pick) pick = nearestTo(d, stops.filter(st => !!stopPts[st.n]));
+          if (!pick) break;
+          d.seq.push(pick.n);
+        }
+      }
+      /* 4) 남은 정류장은 가장 가까운 노선에 배정 */
+      for (const st of stops) {
+        if (!stopPts[st.n] || inAny(st.n)) continue;
+        let best = null, bd = Infinity;
+        for (const d of defs) {
+          if (!d.seq.length) continue;
+          let md = Infinity;
+          for (const m of d.seq) md = Math.min(md, dist(stopPts[st.n], stopPts[m]));
+          if (md < bd) { bd = md; best = d; }
+        }
+        if (best) best.seq.push(st.n);
+      }
+      /* 5) 경로 순서 정리 — 팩의 다정류장 노선은 순서 유지, 나머지는 먼 끝점에서 최근접 탐색 */
+      const orderByNearest = seq => {
+        if (seq.length <= 2) return seq.slice();
+        let a = seq[0], far = -1;
+        for (let i = 0; i < seq.length; i++) for (let j = i + 1; j < seq.length; j++) {
+          const dd = dist(stopPts[seq[i]], stopPts[seq[j]]);
+          if (dd > far) { far = dd; a = seq[i]; }
+        }
+        const left = seq.slice(), out = [a];
+        left.splice(left.indexOf(a), 1);
+        while (left.length) {
+          let bi = 0, bd = Infinity;
+          for (let i = 0; i < left.length; i++) { const dd = dist(stopPts[out[out.length - 1]], stopPts[left[i]]); if (dd < bd) { bd = dd; bi = i; } }
+          out.push(left.splice(bi, 1)[0]);
+        }
+        return out;
+      };
+      const ordered = [];
+      for (const d of defs) {
+        let seq = d.seq.filter(n => stopPts[n]);
+        if (!seq.length) continue;
+        if (!d.fromPack || seq.length < 2) seq = orderByNearest(seq);
+        ordered.push({ id: d.id, label: d.label, color: d.color, seq: seq });
+      }
+      /* 6) 같은 색 노선은 색조를 살짝 흔들어 구분 (실제 색 계열 유지) */
+      const usedCol = {};
+      for (const d of ordered) {
+        const c0 = d.color || "#8fd8ff";
+        const n = usedCol[c0] || 0; usedCol[c0] = n + 1;
+        d.color = n === 0 ? c0 : fmShiftColor(c0, (n % 2 ? 1 : -1) * (14 + 10 * Math.floor((n - 1) / 2)), 0.04 * n);
+      }
+      return ordered;
+    }
     function fmBuildBusModel(city) {
       const pack = mgBusPack(city);
       if (!pack || !pack.stops || !pack.stops.length) return null;
       const cs = getCity(city);
-      const routesOf = {};
-      for (const r of (pack.routes || [])) for (const n of (r.stops || [])) { if (!routesOf[n]) routesOf[n] = []; if (!routesOf[n].includes(r.r)) routesOf[n].push(r.r); }
-      const items = [];
+      const key = BUS_KEY[city] || city;
+      /* 1) 좌표가 있는 정류장 목록 (누락 좌표는 보정표·역 앵커·이름 매칭으로 해결) */
+      const stopList = [];
       for (const st of pack.stops) {
         if (!st || !st.n) continue;
         const ll = fmBusStopLL(city, cs, st.n);
         if (!ll) continue;
-        items.push({ id: "b:" + st.n, ll: ll });
+        stopList.push({ n: st.n, ll: ll, r: st.r || "버스", note: st.note || "", cat: st.cat || "" });
       }
-      if (!items.length) return null;
-      for (const s of cs.stations) { const g = cs.geo[s]; if (g) items.push({ id: "s:" + s, ll: g }); }
+      if (!stopList.length) return null;
+      /* 배경 지하철역은 버스 정류장 권역 주변만 남겨 도심이 촘촘하게 보이도록 한다 (너무 먼 외곽역 제외) */
+      const latMean = stopList.reduce((a, s) => a + s.ll[0], 0) / stopList.length;
+      const lonMean = stopList.reduce((a, s) => a + s.ll[1], 0) / stopList.length;
+      let maxStopKm = 0;
+      for (const s of stopList) maxStopKm = Math.max(maxStopKm, hav([latMean, lonMean], s.ll));
+      const keepKm = Math.max(maxStopKm * 1.6, 3.2);
+      const anchorSet = {};
+      for (const b of cs.busStops) if (b.anchor) anchorSet[b.anchor] = 1;
+      const nearStations = cs.stations.filter(s => {
+        const g = cs.geo[s]; if (!g) return false;
+        if (anchorSet[s]) return true;
+        return hav([latMean, lonMean], g) <= keepKm;
+      });
+      const nearSet = {};
+      for (const s of nearStations) nearSet[s] = 1;
+      const items = stopList.map(s => ({ id: "b:" + s.n, ll: s.ll }));
+      for (const s of nearStations) { const g = cs.geo[s]; if (g) items.push({ id: "s:" + s, ll: g }); }
       const proj = fmProjectItems(items, { w: 1000, hMax: 1080, pad: 46 });
       const W = proj.w, H = proj.h;
-      const stopPts = {}, stationPts = {}, stationItemPts = {};
-      for (const st of pack.stops) if (st && st.n && proj.pts["b:" + st.n]) stopPts[st.n] = proj.pts["b:" + st.n];
-      for (const s of cs.stations) { if (proj.pts["s:" + s]) { stationPts[s] = proj.pts["s:" + s]; stationItemPts[s] = proj.pts["s:" + s]; } }
-      // 배경: 지하철 노선(은은한 유령선) — 같은 투영 좌표 사용
+      const stopPts = {}, stationPts = {};
+      for (const s of stopList) if (proj.pts["b:" + s.n]) stopPts[s.n] = proj.pts["b:" + s.n].slice();
+      for (const s of nearStations) if (proj.pts["s:" + s]) stationPts[s] = proj.pts["s:" + s].slice();
+      /* 2) 겹치는 정류장·역 도트 방지: 같은 자리면 황금각으로 살짝 밀어낸다 */
+      const occupied = Object.values(stationPts).map(p => [p[0], p[1]]);
+      for (const s of stopList) {
+        const p = stopPts[s.n]; if (!p) continue;
+        const base = [p[0], p[1]];
+        let guard = 0;
+        while (guard < 14 && occupied.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 11)) {
+          const ang = -Math.PI / 2 + (guard % 2 ? 1 : -1) * Math.ceil(guard / 2) * 1.15;
+          p[0] = base[0] + Math.cos(ang) * 13; p[1] = base[1] + Math.sin(ang) * 13;
+          guard++;
+        }
+        occupied.push(p);
+      }
+      /* 3) 지하철 배경(통합 노선도) — 또렷한 얇은 선 */
       const ghost = [];
       try {
-        const gArr = Object.keys(cs.lines || {}).map(lk => ({ id: lk, seq: cs.lines[lk].stations, loop: !!cs.lines[lk].loop }));
-        const gGeo = fmBuildLineGeo(gArr, s => stationItemPts[s] || null, 3.4);
+        const gArr = Object.keys(cs.lines || {}).map(lk => ({ id: lk, seq: cs.lines[lk].stations.filter(x => nearSet[x] && stationPts[x]), loop: !!cs.lines[lk].loop })).filter(L => L.seq.length >= 2);
+        const gGeo = fmBuildLineGeo(gArr, s => stationPts[s] || null, 3.0);
         for (const g of gGeo) if (g.d) ghost.push({ d: g.d, color: mgBrightColor(lineMeta(city, g.id).color) });
       } catch (_) {}
-      // 버스 노선
+      /* 4) 버스 노선 — 실제 노선번호(색상 포함) + 팩의 다정류장 노선 */
+      const routeDefs = fmBuildBusRoutes(city, key, pack, stopList, stopPts);
+      const routesOf = {};
       const lines = [];
-      for (const r of (pack.routes || [])) {
-        const seq = (r.stops || []).filter(n => stopPts[n]);
+      for (const rd of routeDefs) {
+        const seq = rd.seq.filter(n => stopPts[n]);
         if (seq.length < 2) continue;
         const nodes = seq.map(n => stopPts[n]);
-        lines.push({ id: r.r, ko: r.r, color: fmBusColor(r.r), nodes: nodes, d: fmLinePath(nodes, false) });
+        const line = { id: rd.id, ko: rd.label, full: rd.label, color: rd.color, nodes: nodes, seq: seq, d: fmLinePath(nodes, false), isBus: true };
+        lines.push(line);
+        for (const n of seq) { if (!routesOf[n]) routesOf[n] = []; if (!routesOf[n].includes(line)) routesOf[n].push(line); }
       }
       const anchorByRaw = {};
       for (const b of cs.busStops) anchorByRaw[b.raw] = b;
       const stations = [];
-      for (const st of pack.stops) {
-        if (!st || !st.n || !stopPts[st.n]) continue;
-        const p = stopPts[st.n], bi = busStopBi(city, st.n), ab = anchorByRaw[st.n];
-        const rs = routesOf[st.n] || [st.r || "버스"];
+      for (const st of stopList) {
+        const p = stopPts[st.n]; if (!p) continue;
+        const bi = busStopBi(city, st.n), ab = anchorByRaw[st.n];
+        const rls = routesOf[st.n] || [];
+        const rs = rls.length ? rls.map(l => l.ko) : [st.r || "버스"];
         stations.push({ key: st.n, kind: "stop", x: p[0], y: p[1], ko: bi.ko || st.n, nat: bi.native || "", lines: rs, r: st.r || "버스", routes: rs,
-          note: st.note || "", cat: st.cat || "", anchor: ab ? ab.anchor : null, walkMin: ab ? ab.walkMin : null, xfer: rs.length > 1 });
+          routeColors: rls.map(l => l.color), note: st.note || "", cat: st.cat || "", anchor: ab ? ab.anchor : null, walkMin: ab ? ab.walkMin : null, xfer: rs.length > 1 });
       }
-      if (!stations.length) return null;
-      return { kind: "bus", city: city, country: cs.country, W: W, H: H, lines: lines, ghost: ghost, stations: stations, stationPts: stationPts, noCoord: pack.stops.length - stations.length };
+      /* 5) 지하철역은 버스 노선도의 환승 거점으로 함께 표시 (지하철 노선도와의 통합) */
+      for (const s of nearStations) {
+        const p = stationPts[s]; if (!p) continue;
+        const b = stationBi(city, s), lids = cs.stationLines[s] || [];
+        stations.push({ key: s, kind: "station", x: p[0], y: p[1], ko: b.ko || s, nat: b.native || "", lines: lids, xfer: lids.length > 1, hub: false, sub: true });
+      }
+      if (!stations.some(s => s.kind === "stop")) return null;
+      return { kind: "bus", city: city, country: cs.country, W: W, H: H, lines: lines, ghost: ghost, stations: stations, stationPts: stationPts,
+        stopCount: stations.filter(s => s.kind === "stop").length, transferCount: stations.filter(s => s.kind === "station").length,
+        noCoord: pack.stops.length - stopList.length };
     }
     function fmBuildRailModel(ccy) {
       const R = FM_RAIL[ccy]; if (!R) return null;
       const items = [], used = new Set();
       R.lines.forEach(L => L.stations.forEach(id => { if (!used.has(id) && R.stations[id]) { used.add(id); items.push({ id: id, ll: R.stations[id].ll }); } }));
       if (items.length < 2) return null;
-      const proj = fmProjectItems(items, { w: 1000, hMax: 860, pad: 60 });
+      const proj = fmProjectItems(items, { w: 1000, hMax: 960, pad: 130 });
       const W = proj.w, H = proj.h, pts = proj.pts;
+      /* 도식화 가독성: 가까운 역들이 겹쳐 빈 원으로 남지 않도록 최소 간격으로 살짝 밀어낸다 (도쿄·런던 등 밀집 권역) */
+      (function spreadRailPts() {
+        const MIN = 72, MARGIN = 110;
+        const ids = Object.keys(pts);
+        for (let it = 0; it < 80; it++) {
+          let moved = false;
+          for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+            const a = pts[ids[i]], b = pts[ids[j]];
+            const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy);
+            if (d < MIN) {
+              const push = (MIN - d) / 2;
+              const ang = d < 0.01 ? (i * 1.3 + j * 2.1) : null;
+              const ux = ang == null ? dx / d : Math.cos(ang), uy = ang == null ? dy / d : Math.sin(ang);
+              a[0] -= ux * push; a[1] -= uy * push; b[0] += ux * push; b[1] += uy * push; moved = true;
+            }
+          }
+          for (const id of ids) { pts[id][0] = fmClamp(pts[id][0], Math.min(MARGIN, W / 2), Math.max(W - MARGIN, W / 2)); pts[id][1] = fmClamp(pts[id][1], Math.min(MARGIN, H / 2), Math.max(H - MARGIN, H / 2)); }
+          if (!moved) break;
+        }
+      })();
       const ptOf = id => pts[id] || null;
       const linesArr = R.lines.map(L => ({ id: L.id, seq: L.stations, loop: false }));
       const geo = fmBuildLineGeo(linesArr, ptOf, 7.5);
@@ -3864,12 +4188,16 @@
     /* ── 라벨 측정/배치/렌더 (화면 px 기준 — 줌하면 더 많은 역명이 드러남 · 말줄임 0) ── */
     function fmStationR(model, st) {
       if (model.kind === "rail") return st.hub ? 7.6 : 5.8;
+      if (model.kind === "bus") {
+        if (st.kind === "station") return st.xfer ? 4.4 : 3.2;
+        return st.xfer ? 6.8 : 5.2;
+      }
       if (st.kind === "stop") return st.xfer ? 6.6 : 5.0;
       return st.xfer ? 6.3 : 4.1;
     }
     function fmMeasureLabel(lb, u) {
-      const padX = (lb.kind === "station" ? 6.5 : (lb.kind === "pin" ? 7 : 9)) * u;
-      const padY = (lb.kind === "station" ? 3.6 : (lb.kind === "pin" ? 4 : 4.5)) * u;
+      const padX = (lb.kind === "station" ? (lb.stop ? 6.2 : 5.4) : (lb.kind === "pin" ? 7 : 9)) * u;
+      const padY = (lb.kind === "station" ? 3.0 : (lb.kind === "pin" ? 4 : 4.5)) * u;
       let w = 0, y = padY;
       const items = [];
       for (const ln of lb.lines) {
@@ -3885,7 +4213,7 @@
     function fmLabelSvg(lb, r, m, u) {
       const rx = (lb.kind === "pin" ? 7 : 4.5) * u;
       let stroke = lb.color || "rgba(140,190,240,.42)", fill = lb.kind === "station" ? "rgba(4,10,22,.86)" : "rgba(4,10,20,.93)", sw = lb.kind === "pin" ? 2 : 1;
-      let out = `<g class="fm-lab fm-lab-${lb.kind}" data-kind="${lb.kind}" data-key="${esc(lb.key || lb.pin || "")}" data-ko="${esc(lb.ko || "")}" data-nat="${esc(lb.nat || "")}">`;
+      let out = `<g class="fm-lab fm-lab-${lb.kind}${lb.sub ? " fm-lab-sub" : ""}" data-kind="${lb.kind}" data-sub="${lb.sub ? "1" : "0"}" data-key="${esc(lb.key || lb.pin || "")}" data-ko="${esc(lb.ko || "")}" data-nat="${esc(lb.nat || "")}">`;
       if (lb.kind === "pin") {
         const ax = lb.anchor[0], ay = lb.anchor[1];
         const cx = fmClamp(ax, r.x, r.x + r.w), cy = fmClamp(ay, r.y, r.y + r.h);
@@ -3907,10 +4235,31 @@
       const u = 1 / k, W = m.W, H = m.H;
       const sw = FM.sw || 390, sh = FM.sh || 400;
       const ox = FM.offX, oy = FM.offY;
-      /* 상단 도구 버튼(46px)·하단 힌트(28px) 영역은 라벨 배치에서 제외 */
-      const view = { x1: (-ox) / k, y1: (-oy + 46) / k, x2: (sw - ox) / k, y2: (sh - oy - 28) / k };
+      const zoom = FM.zoom || 1, zf = 1 / Math.sqrt(Math.max(1, zoom));
+      /* 상단 도구 버튼(⤢ 전체 맞춤 · ＋/－)·하단 힌트·배율 배지 영역을 제외한 안전 뷰 */
+      const LBUF = 2; /* 라벨 테두리(stroke)까지 안전 영역 안에 들어오도록 2px 여유 */
+      const view = {
+        x1: (-ox + FM_SAFE.left + LBUF) / k, y1: (-oy + FM_SAFE.top + LBUF) / k,
+        x2: (sw - ox - FM_SAFE.right - LBUF) / k, y2: (sh - oy - FM_SAFE.bottom - LBUF) / k
+      };
       const placed = [];
-      for (const st of m.stations) { const r = fmStationR(m, st); placed.push({ x: st.x - r, y: st.y - r, w: r * 2, h: r * 2 }); }
+      for (const st of m.stations) {
+        const r = fmStationR(m, st) * zf * 0.82;
+        placed.push({ x: st.x - r, y: st.y - r, w: r * 2, h: r * 2, dot: true, sub: (m.kind === "bus" && st.kind === "station") });
+      }
+      const PAD = 1.9 * u, EPS = 1.5 * u;
+      const vx1 = Math.max(view.x1, EPS), vy1 = Math.max(view.y1, EPS);
+      const vx2 = Math.min(view.x2, W - EPS), vy2 = Math.min(view.y2, H - EPS);
+      /* 라벨은 화면 안전 영역 안 + SVG 뷰박스(0..W, 0..H) 안에 완전히 들어와야 잘리지 않는다 */
+      const inView = r => r.x >= vx1 && r.y >= vy1 && r.x + r.w <= vx2 && r.y + r.h <= vy2;
+      const free = (r, skipSub) => {
+        for (const p of placed) {
+          if (skipSub && p.sub) continue;
+          if (!(r.x + r.w + PAD < p.x || r.x > p.x + p.w + PAD || r.y + r.h + PAD < p.y || r.y > p.y + p.h + PAD)) return false;
+        }
+        return true;
+      };
+      let s = "";
       const labels = [];
       // 🟢 출발 / 🔴 도착 핀 (현재 선택된 역)
       if (m.kind !== "rail") {
@@ -3927,48 +4276,67 @@
         if (FM.sel.from) addPin(FM.sel.from, "from");
         if (FM.sel.to && FM.sel.to !== FM.sel.from) addPin(FM.sel.to, "to");
       }
-      // 역·정류장 라벨 — zoom 1에서는 환승·허브역 위주, 확대하면 일반역까지 드러남 (겹치면 생략, 잘림 0)
-      const zoom = FM.zoom || 1;
-      const showMinor = true;
+      /* 역·정류장 라벨 — 확대하면 더 많은 역명이 드러남 (겹치면 생략, 잘림 0) */
       for (const st of m.stations) {
         if (!st.ko) continue;
-        const isKey = m.kind === "rail" ? (st.hub || st.xfer) : !!st.xfer;
-        if (!isKey && !showMinor) continue;
-        const lines = [{ t: st.ko, size: m.kind === "rail" ? 12 : (isKey ? 11.5 : 10.5), weight: isKey ? 900 : 800, color: "#eaf6ff" }];
-        if (st.nat && st.nat !== st.ko) lines.push({ t: st.nat, size: m.kind === "rail" ? 9.5 : 8.8, weight: 700, color: "#9fc7e6" });
-        const pr = (isKey ? 60 + (st.lines ? st.lines.length : 1) * 8 : 20) + (m.kind === "rail" ? 30 : 0);
-        labels.push({ kind: "station", anchor: [st.x, st.y], lines: lines, priority: pr, optional: true, ko: st.ko, nat: st.nat || "", key: st.key, gap: m.kind === "rail" ? 11 : 8 });
+        let isKey, sizeKo, sizeNat, pr;
+        if (m.kind === "rail") {
+          isKey = !!(st.hub || st.xfer); sizeKo = 12; sizeNat = 9.5;
+          pr = (isKey ? 60 + (st.lines ? st.lines.length : 1) * 8 : 20) + 30;
+        } else if (m.kind === "bus") {
+          if (st.kind === "stop") { isKey = true; sizeKo = 11.2; sizeNat = 8.8; pr = 92 + (st.lines ? st.lines.length : 1) * 7; }
+          else { isKey = !!(st.xfer || (st.lines && st.lines.length >= 2)); sizeKo = 9.8; sizeNat = 8.2; pr = 16 + (st.lines ? st.lines.length : 1) * 6; }
+        } else {
+          isKey = !!st.xfer; sizeKo = isKey ? 11.5 : 10.5; sizeNat = 8.8;
+          pr = (isKey ? 60 + (st.lines ? st.lines.length : 1) * 8 : 20);
+        }
+        const lines = [{ t: st.ko, size: sizeKo, weight: isKey ? 900 : 800, color: "#eaf6ff" }];
+        if (st.nat && st.nat !== st.ko) lines.push({ t: st.nat, size: sizeNat, weight: 700, color: "#9fc7e6" });
+        labels.push({ kind: "station", sub: (m.kind === "bus" && st.kind === "station"), stop: (m.kind === "bus" && st.kind === "stop"), anchor: [st.x, st.y], lines: lines, priority: pr, optional: true, ko: st.ko, nat: st.nat || "", key: st.key, gap: m.kind === "rail" ? 11 : 8 });
       }
       labels.sort((a, b) => (b.priority - a.priority));
-      const PAD = 2.5 * u, EPS = 1.5 * u;
-      const free = r => {
-        for (const p of placed) if (!(r.x + r.w + PAD < p.x || r.x > p.x + p.w + PAD || r.y + r.h + PAD < p.y || r.y > p.y + p.h + PAD)) return false;
-        return true;
-      };
-      const inView = r => r.x >= view.x1 && r.y >= view.y1 && r.x + r.w <= view.x2 && r.y + r.h <= view.y2;
       const out = [];
-      for (const lb of labels) {
+      const shownKo = {};
+      const placeOne = lb => {
+
+        /* 버스 모드: 같은 이름의 버스 정류장 라벨이 이미 있으면 지하철역 중복 라벨 생략 */
+        if (m.kind === "bus" && lb.sub && shownKo[lb.ko]) return;
+        /* 화면(안전 뷰) 밖의 역·정류장 라벨은 배치하지 않는다 — 보이지 않는 점의 라벨이 화면 가장자리를 점유하지 않도록 */
+        if (lb.kind === "station") {
+          const axs = ox + lb.anchor[0] * k, ays = oy + lb.anchor[1] * k;
+          if (axs < FM_SAFE.left || axs > sw - FM_SAFE.right || ays < FM_SAFE.top || ays > sh - FM_SAFE.bottom) return;
+        }
         const m2 = fmMeasureLabel(lb, u);
         const ax = lb.anchor[0], ay = lb.anchor[1], gap = (lb.gap || 9) * u;
         let cands;
         if (lb.kind === "pin") {
-          const g2 = gap * 1.42, g3 = gap * 1.85;
           const ring = g => [[ax + g, ay - m2.h / 2], [ax - g - m2.w, ay - m2.h / 2], [ax - m2.w / 2, ay - g - m2.h], [ax - m2.w / 2, ay + g],
-            [ax + g * 0.72, ay - g * 0.72 - m2.h], [ax + g * 0.72, ay + g * 0.72], [ax - g * 0.72 - m2.w, ay - g * 0.72 - m2.h], [ax - g * 0.72 - m2.w, ay + g * 0.72]];
-          cands = ring(gap).concat(ring(g2), ring(g3), [[ax - m2.w / 2, ay - m2.h / 2]]);
+            [ax + g * 0.72, ay - g * 0.72 - m2.h], [ax + g * 0.72, ay + g * 0.72], [ax - g * 0.72 - m2.w, ay - g * 0.72 - m2.h], [ax - g * 0.72 - m2.w, ay + g * 0.72],
+            [ax + g, ay - g - m2.h], [ax - g - m2.w, ay - g - m2.h], [ax + g, ay + g], [ax - g - m2.w, ay + g]];
+          cands = [];
+          for (const mul of [1, 1.42, 1.85, 2.4, 3.0, 3.8, 4.8]) cands = cands.concat(ring(gap * mul));
+          cands.push([ax - m2.w / 2, ay - m2.h / 2]);
         } else {
-          cands = [[ax + 8 * u, ay - m2.h / 2], [ax - 8 * u - m2.w, ay - m2.h / 2], [ax - m2.w / 2, ay - 8 * u - m2.h], [ax - m2.w / 2, ay + 8 * u],
-            [ax + 6 * u, ay - 6 * u - m2.h], [ax + 6 * u, ay + 6 * u], [ax - 6 * u - m2.w, ay - 6 * u - m2.h], [ax - 6 * u - m2.w, ay + 6 * u], [ax - m2.w / 2, ay - m2.h / 2]];
+          const g1 = 7 * u, g2 = 12 * u, g3 = 18 * u;
+          cands = [[ax + g1, ay - m2.h / 2], [ax - g1 - m2.w, ay - m2.h / 2], [ax - m2.w / 2, ay - g1 - m2.h], [ax - m2.w / 2, ay + g1],
+            [ax + 5 * u, ay - 5 * u - m2.h], [ax + 5 * u, ay + 5 * u], [ax - 5 * u - m2.w, ay - 5 * u - m2.h], [ax - 5 * u - m2.w, ay + 5 * u],
+            [ax + g2, ay - m2.h / 2], [ax - g2 - m2.w, ay - m2.h / 2], [ax - m2.w / 2, ay - g2 - m2.h], [ax - m2.w / 2, ay + g2],
+            [ax + g3, ay - m2.h / 2], [ax - g3 - m2.w, ay - m2.h / 2], [ax - m2.w / 2, ay - g3 - m2.h], [ax - m2.w / 2, ay + g3]];
         }
         let best = null;
-        // 1) 화면(view) 안 + 겹침 없음
+        // 1) 안전 뷰 + 월드 안 + 겹침 없음 (버스 정류장 라벨은 지하철 환승역 점을 양보받아 먼저 자리 잡음)
         for (const c of cands) { const r = { x: c[0], y: c[1], w: m2.w, h: m2.h }; if (inView(r) && free(r)) { best = r; break; } }
-        // 2) 핵심 라벨(핀)은 화면 안에서 겹침이 가장 적은 자리 선택
-        if (!best && !lb.optional) {
+        if (!best && lb.stop) {
+          for (const c of cands) { const r = { x: c[0], y: c[1], w: m2.w, h: m2.h }; if (inView(r) && free(r, true)) { best = r; break; } }
+        }
+        // 2) 핀은 안전 뷰 안에서 겹침이 가장 적은 자리 선택
+        if (!best && lb.kind === "pin") {
           let bestPen = Infinity;
           for (const c of cands) {
-            const r = { x: c[0], y: c[1], w: m2.w, h: m2.h };
-            if (!inView(r)) continue;
+            let r = { x: c[0], y: c[1], w: m2.w, h: m2.h };
+            if (!inView(r)) {
+              r = { x: fmClamp(r.x, vx1, Math.max(vx1, vx2 - m2.w)), y: fmClamp(r.y, vy1, Math.max(vy1, vy2 - m2.h)), w: m2.w, h: m2.h };
+            }
             let ov = 0;
             for (const p of placed) {
               const ix = Math.min(r.x + r.w, p.x + p.w) - Math.max(r.x, p.x), iy = Math.min(r.y + r.h, p.y + p.h) - Math.max(r.y, p.y);
@@ -3977,19 +4345,95 @@
             if (ov < bestPen) { bestPen = ov; best = r; if (ov === 0) break; }
           }
         }
-        // 3) 화면 밖이라도 월드 안 + 겹침 없음
-        if (!best) {
-          for (const c of cands) { const r = { x: c[0], y: c[1], w: m2.w, h: m2.h }; if (r.x >= EPS && r.y >= EPS && r.x + r.w <= W - EPS && r.y + r.h <= H - EPS && free(r)) { best = r; break; } }
+        // 3) 가장자리 역: 후보를 안전 뷰 안으로 밀어 넣어 보고 빈자리가 있으면 배치 (빈 원 방지)
+        if (!best && lb.kind === "station") {
+          for (const c of cands) {
+            const r = { x: fmClamp(c[0], vx1, Math.max(vx1, vx2 - m2.w)), y: fmClamp(c[1], vy1, Math.max(vy1, vy2 - m2.h)), w: m2.w, h: m2.h };
+            if (inView(r) && free(r)) { best = r; break; }
+          }
+          if (!best && lb.stop) {
+            for (const c of cands) {
+              const r = { x: fmClamp(c[0], vx1, Math.max(vx1, vx2 - m2.w)), y: fmClamp(c[1], vy1, Math.max(vy1, vy2 - m2.h)), w: m2.w, h: m2.h };
+              if (inView(r) && free(r, true)) { best = r; break; }
+            }
+          }
         }
-        if (!best) {
-          if (lb.optional) continue;
-          for (const c of cands) { const r = { x: c[0], y: c[1], w: m2.w, h: m2.h }; if (r.x >= EPS && r.y >= EPS && r.x + r.w <= W - EPS && r.y + r.h <= H - EPS) { best = r; break; } }
-          if (!best) best = { x: fmClamp(ax + gap, EPS, Math.max(EPS, W - m2.w - EPS)), y: fmClamp(ay - m2.h / 2, EPS, Math.max(EPS, H - m2.h - EPS)), w: m2.w, h: m2.h };
+        // 4) 마지막으로 8방향 × 여러 간격을 넓혀가며 빈자리 탐색 (특히 버스 정류장 라벨)
+        if (!best && lb.kind === "station") {
+          const dirs = [[1, -0.5], [-1, -0.5], [0, -1], [0, 1], [1, -1], [1, 0], [-1, -1], [-1, 0], [1, 0.5], [-1, 0.5], [0.5, -1], [0.5, 1], [-0.5, -1], [-0.5, 1]];
+          const radii = [9, 15, 22, 30];
+          outer:
+          for (const rpx of radii) {
+            const g = rpx * u;
+            for (const d of dirs) {
+              let x = d[0] > 0 ? ax + g : (d[0] < 0 ? ax - g - m2.w : ax - m2.w / 2);
+              let y = d[1] < 0 ? ay - g - m2.h : (d[1] > 0 ? ay + g : ay - m2.h / 2);
+              if (d[0] !== 0 && d[1] !== 0) { x = d[0] > 0 ? ax + g * 0.75 : ax - g * 0.75 - m2.w; y = d[1] > 0 ? ay + g * 0.75 : ay - g * 0.75 - m2.h; }
+              const r = { x: fmClamp(x, vx1, Math.max(vx1, vx2 - m2.w)), y: fmClamp(y, vy1, Math.max(vy1, vy2 - m2.h)), w: m2.w, h: m2.h };
+              if (inView(r) && (free(r) || (lb.stop && free(r, true)))) { best = r; break outer; }
+            }
+          }
         }
+        if (!best) return;
         placed.push(best);
+        shownKo[lb.ko] = 1;
         out.push({ lb: lb, rect: best, m: m2 });
+            };
+      /* 1차: 핀 + 버스 정류장 라벨 (지하철 환승역 점보다 우선) */
+      for (const lb of labels) if (lb.kind === "pin" || lb.stop) placeOne(lb);
+      /* 🚌 버스 노선 번호 배지 — 화면 px 고정 크기, 실제 노선 번호만 표기 (정류장 라벨 다음에 자리 잡음) */
+      /* 🚌 버스 노선 번호 배지 — 화면 px 고정 크기, 실제 노선 번호만 표기 */
+      let badgesSvg = "";
+      if (m.kind === "bus" && m.lines && m.lines.length) {
+        const fs = 10.5 * u, bh = 17 * u;
+        for (const ln of m.lines) {
+          const nodes = ln.nodes || [];
+          if (nodes.length < 2) continue;
+          const pts = nodes.slice();
+          for (let i = 0; i < nodes.length - 1; i++) {
+            for (const tt of [0.2, 0.4, 0.5, 0.6, 0.8]) pts.push([nodes[i][0] + (nodes[i + 1][0] - nodes[i][0]) * tt, nodes[i][1] + (nodes[i + 1][1] - nodes[i][1]) * tt]);
+          }
+          const pinPts = [FM.sel.from, FM.sel.to].map(raw => m.stationPts && m.stationPts[raw]).filter(Boolean);
+          const bScore = p => pinPts.length ? -Math.min.apply(null, pinPts.map(pin => Math.hypot(p[0] - pin[0], p[1] - pin[1]))) : Math.hypot(p[0] - W / 2, p[1] - H / 2);
+          pts.sort((a, b) => bScore(a) - bScore(b));
+          const txt = String(ln.ko || ln.id);
+          const tw = fmTextW(txt, 10.5, 900) * u + 9.5 * u;
+          let box = null;
+          for (const p of pts) {
+            const cands = [
+              [p[0] - tw / 2, p[1] - bh - 4 * u], [p[0] - tw / 2, p[1] + 4 * u],
+              [p[0] + 4 * u, p[1] - bh / 2], [p[0] - tw - 4 * u, p[1] - bh / 2],
+              [p[0] + 4 * u, p[1] - bh - 3 * u], [p[0] - tw - 4 * u, p[1] - bh - 3 * u],
+              [p[0] + 4 * u, p[1] + 3 * u], [p[0] - tw - 4 * u, p[1] + 3 * u]
+            ];
+            for (const c of cands) {
+              const r = { x: c[0], y: c[1], w: tw, h: bh };
+              if (inView(r) && free(r)) { box = r; break; }
+            }
+            if (box) break;
+          }
+          if (!box) {
+            /* 자리가 없으면 정류장 라벨과 겹치지 않는 선에서 지하철 환승역 점을 양보하고 한 번 더 탐색 */
+            for (const p of pts) {
+              const cands = [[p[0] - tw / 2, p[1] - bh - 4 * u], [p[0] - tw / 2, p[1] + 4 * u], [p[0] + 4 * u, p[1] - bh / 2], [p[0] - tw - 4 * u, p[1] - bh / 2]];
+              for (const c of cands) {
+                const r = { x: c[0], y: c[1], w: tw, h: bh };
+                if (inView(r) && free(r, true)) { box = r; break; }
+              }
+              if (box) break;
+            }
+          }
+          if (!box) continue;
+          placed.push(box);
+          const col = ln.color || fmBusColor(txt);
+          const ink = fmIsLightColor(col) ? "#08111c" : "#ffffff";
+          badgesSvg += '<g class="fm-route-badge" data-route="' + esc(txt) + '">' +
+            '<rect x="' + fmNum(box.x) + '" y="' + fmNum(box.y) + '" width="' + fmNum(box.w) + '" height="' + fmNum(box.h) + '" rx="' + fmNum(5 * u) + '" fill="' + esc(col) + '" stroke="#04101c" stroke-width="' + fmNum(1.3 * u) + '"/>' +
+            '<text x="' + fmNum(box.x + box.w / 2) + '" y="' + fmNum(box.y + box.h / 2 + fs * 0.36) + '" text-anchor="middle" font-size="' + fmNum(fs) + '" font-weight="900" fill="' + ink + '">' + esc(txt) + '</text></g>';
+        }
       }
-      let s = "";
+      /* 2차: 지하철역·고속열차역 라벨 */
+      for (const lb of labels) if (!(lb.kind === "pin" || lb.stop)) placeOne(lb);
       if (m.kind !== "rail") {
         [["from", FM.sel.from, "#6dffb0"], ["to", (FM.sel.to === FM.sel.from ? null : FM.sel.to), "#ff4567"]].forEach(([which, raw, color]) => {
           const p = raw && m.stationPts && m.stationPts[raw]; if (!p) return;
@@ -4004,6 +4448,7 @@
         if (st) s += `<circle class="fm-selring" cx="${fmNum(st.x)}" cy="${fmNum(st.y)}" r="${fmNum((m.kind === "rail" ? 13 : 9.5) * u)}" fill="none" stroke="#ffd23c" stroke-width="2.2" vector-effect="non-scaling-stroke"/>`;
       }
       out.sort((a, b) => (a.lb.kind === "pin" ? 1 : 0) - (b.lb.kind === "pin" ? 1 : 0));
+      s += '<g class="fm-route-badges">' + badgesSvg + "</g>";
       s += '<g class="fm-labels">' + out.map(o => fmLabelSvg(o.lb, o.rect, o.m, u)).join("") + "</g>";
       dyn.innerHTML = s;
     }
@@ -4012,24 +4457,37 @@
     function fmBuildSvg(model) {
       let s = "";
       if (model.ghost && model.ghost.length) {
-        s += '<g class="fm-ghost-lines">' + model.ghost.map(g => `<path d="${g.d}" stroke="${esc(g.color)}" stroke-width="3.4" fill="none" opacity=".2" stroke-linecap="round" stroke-linejoin="round"/>`).join("") + "</g>";
+        const ghW = 2.4;
+        s += '<g class="fm-ghost-lines">' + model.ghost.map(g => `<path d="${g.d}" stroke="${esc(g.color)}" stroke-width="${ghW}" data-bw="${ghW}" fill="none" opacity=".52" stroke-linecap="round" stroke-linejoin="round"/>`).join("") + "</g>";
       }
       s += '<g class="fm-lines">' + model.lines.map(l => {
         const col = esc(l.color);
-        const wCore = model.kind === "rail" ? 5.8 : (model.kind === "bus" ? 6.2 : 7.0);
+        const wCore = model.kind === "rail" ? 5.8 : (model.kind === "bus" ? 6.6 : 7.0);
+        const wGlow = wCore + (model.kind === "bus" ? 6.4 : 5.5);
         let g = `<g class="fm-line" data-line="${esc(l.id)}">` +
-          `<path d="${l.d}" stroke="${col}" stroke-width="${wCore + 5.5}" opacity=".2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
-          `<path class="fm-line-core" d="${l.d}" stroke="${col}" stroke-width="${wCore}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-        if (model.kind === "rail") g += `<path class="fm-line-flow mg-flow" d="${l.d}" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="4 14" opacity=".8" fill="none" stroke-linecap="round"/>`;
+          `<path class="fm-line-glow" d="${l.d}" stroke="${col}" stroke-width="${wGlow}" data-bw="${wGlow}" opacity="${model.kind === "bus" ? ".32" : ".2"}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+          `<path class="fm-line-core" d="${l.d}" stroke="${col}" stroke-width="${wCore}" data-bw="${wCore}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+        if (model.kind === "rail") g += `<path class="fm-line-flow mg-flow" d="${l.d}" stroke="#ffffff" stroke-width="1.8" data-bw="1.8" stroke-dasharray="4 14" opacity=".8" fill="none" stroke-linecap="round"/>`;
+        if (model.kind === "bus") g += `<path class="fm-line-flow mg-flow" d="${l.d}" stroke="#ffffff" stroke-width="1.5" data-bw="1.5" stroke-dasharray="3 16" opacity=".55" fill="none" stroke-linecap="round"/>`;
         g += "</g>";
         return g;
       }).join("") + "</g>";
       s += '<g class="fm-stations">' + model.stations.map(st => {
         const r = fmStationR(model, st);
         const big = st.hub || st.xfer;
-        return `<g class="fm-st fm-st-${st.kind}${big ? " fm-st-xfer" : ""}" data-key="${esc(st.key)}">` +
-          `<circle cx="${fmNum(st.x)}" cy="${fmNum(st.y)}" r="${fmNum(r)}" fill="${big ? "#ffffff" : "#0a1522"}" stroke="${big ? "#08111c" : "#e8f6ff"}" stroke-width="${big ? 2.4 : 2.6}"/>` +
-          (big ? `<circle cx="${fmNum(st.x)}" cy="${fmNum(st.y)}" r="${fmNum(r * 0.48)}" fill="none" stroke="#08111c" stroke-width="1.5"/>` : "") +
+        if (model.kind === "bus" && st.kind === "station") {
+          const sw2 = big ? 1.8 : 1.3;
+          return `<g class="fm-st fm-st-station${big ? " fm-st-xfer" : ""}" data-key="${esc(st.key)}" data-kind="station">` +
+            `<circle cx="${fmNum(st.x)}" cy="${fmNum(st.y)}" r="${fmNum(r)}" data-br="${fmNum(r)}" fill="${big ? "#e8f6ff" : "#081a30"}" stroke="${big ? "#08111c" : "#8fb8dd"}" stroke-width="${sw2}" data-bs="${sw2}" opacity="${big ? ".96" : ".86"}"/>` +
+            (big ? `<circle cx="${fmNum(st.x)}" cy="${fmNum(st.y)}" r="${fmNum(r * 0.45)}" data-br="${fmNum(r * 0.45)}" fill="#08111c"/>` : "") + "</g>";
+        }
+        const isBusStop = model.kind === "bus" && st.kind === "stop";
+        const fill = big ? "#ffffff" : (isBusStop ? "#ffd23c" : "#0a1522");
+        const stroke = big ? "#08111c" : (isBusStop ? "#08111c" : "#e8f6ff");
+        const sw2 = big ? 2.4 : (isBusStop ? 2.2 : 2.6);
+        return `<g class="fm-st fm-st-${st.kind}${big ? " fm-st-xfer" : ""}${isBusStop ? " fm-st-bus" : ""}" data-key="${esc(st.key)}" data-kind="${esc(st.kind)}">` +
+          `<circle cx="${fmNum(st.x)}" cy="${fmNum(st.y)}" r="${fmNum(r)}" data-br="${fmNum(r)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw2}" data-bs="${sw2}"/>` +
+          (big ? `<circle cx="${fmNum(st.x)}" cy="${fmNum(st.y)}" r="${fmNum(r * 0.48)}" data-br="${fmNum(r * 0.48)}" fill="none" stroke="#08111c" stroke-width="1.5" data-bs="1.5"/>` : "") +
           "</g>";
       }).join("") + "</g>";
       s += '<g class="fm-dyn" id="fmDyn"></g>';
@@ -4047,7 +4505,16 @@
     function fmBaseK() {
       const m = FM.model; if (!m) return 0.4;
       if (!FM.sw) fmStageSize();
-      return Math.min((FM.sw || 390) / m.W, (FM.sh || 400) / m.H) || 0.4;
+      const sw = FM.sw || 390, sh = FM.sh || 400;
+      const aw = Math.max(120, sw - FM_SAFE.left - FM_SAFE.right), ah = Math.max(120, sh - FM_SAFE.top - FM_SAFE.bottom);
+      return Math.min(aw / m.W, ah / m.H) || 0.4;
+    }
+    function fmApplyZoomStyles(zoom) {
+      const zf = 1 / Math.sqrt(Math.max(1, zoom || 1));
+      const svg = fmEl("fmSvg"); if (!svg) return;
+      svg.querySelectorAll("[data-bw]").forEach(el => { const w = parseFloat(el.getAttribute("data-bw")); if (w) el.setAttribute("stroke-width", Math.round(w * zf * 100) / 100); });
+      svg.querySelectorAll("[data-br]").forEach(el => { const rr = parseFloat(el.getAttribute("data-br")); if (rr) el.setAttribute("r", Math.round(rr * zf * 100) / 100); });
+      svg.querySelectorAll("[data-bs]").forEach(el => { const w = parseFloat(el.getAttribute("data-bs")); if (w) el.setAttribute("stroke-width", Math.round(w * zf * 100) / 100); });
     }
     function fmApplyView() {
       const m = FM.model; if (!m) return;
@@ -4055,18 +4522,22 @@
       const sw = FM.sw || 390, sh = FM.sh || 400;
       const k = fmBaseK() * FM.zoom;
       FM.k = k;
-      const offX = (sw - m.W * k) / 2 + FM.panX, offY = (sh - m.H * k) / 2 + FM.panY;
+      const aw = sw - FM_SAFE.left - FM_SAFE.right, ah = sh - FM_SAFE.top - FM_SAFE.bottom;
+      const offX = FM_SAFE.left + (aw - m.W * k) / 2 + FM.panX;
+      const offY = FM_SAFE.top + (ah - m.H * k) / 2 + FM.panY;
       FM.offX = offX; FM.offY = offY;
       const canvas = fmEl("fmCanvas"), svg = fmEl("fmSvg");
       (canvas || svg).style.transform = "translate3d(" + fmNum(offX) + "px, " + fmNum(offY) + "px, 0) scale(" + (Math.round(k * 10000) / 10000) + ")";
+      fmApplyZoomStyles(FM.zoom);
       const led = fmEl("fmZoomLed"); if (led) led.textContent = "×" + (Math.round(FM.zoom * 10) / 10).toFixed(1);
     }
     function fmClampPan() {
       const m = FM.model; if (!m) return;
       const sw = FM.sw || 390, sh = FM.sh || 400, k = fmBaseK() * FM.zoom;
+      const aw = sw - FM_SAFE.left - FM_SAFE.right, ah = sh - FM_SAFE.top - FM_SAFE.bottom;
       /* 상·하·좌·우·대각선 어느 방향으로든 화면 중앙을 넘어 65%까지 여유롭게 팬 */
-      const maxX = Math.max(0, (m.W * k - sw) / 2) + sw * 0.65;
-      const maxY = Math.max(0, (m.H * k - sh) / 2) + sh * 0.65;
+      const maxX = Math.max(0, (m.W * k - aw) / 2) + aw * 0.65;
+      const maxY = Math.max(0, (m.H * k - ah) / 2) + ah * 0.65;
       FM.panX = fmClamp(FM.panX, -maxX, maxX);
       FM.panY = fmClamp(FM.panY, -maxY, maxY);
     }
@@ -4122,14 +4593,15 @@
       fmStopInertia(); fmStopAnim();
       fmStageSize();
       const sw = FM.sw || 390, sh = FM.sh || 400, baseK = fmBaseK();
+      const aw = sw - FM_SAFE.left - FM_SAFE.right, ah = sh - FM_SAFE.top - FM_SAFE.bottom;
       const oldK = baseK * FM.zoom;
       const px = cx == null ? sw / 2 : cx, py = cy == null ? sh / 2 : cy;
-      const offX = (sw - m.W * oldK) / 2 + FM.panX, offY = (sh - m.H * oldK) / 2 + FM.panY;
+      const offX = FM_SAFE.left + (aw - m.W * oldK) / 2 + FM.panX, offY = FM_SAFE.top + (ah - m.H * oldK) / 2 + FM.panY;
       const wx = (px - offX) / oldK, wy = (py - offY) / oldK;
-      FM.zoom = fmClamp(FM.zoom * factor, 1, 12);
+      FM.zoom = fmClamp(FM.zoom * factor, 1, FM_MAX_ZOOM);
       const nk = baseK * FM.zoom;
-      FM.panX = px - wx * nk - (sw - m.W * nk) / 2;
-      FM.panY = py - wy * nk - (sh - m.H * nk) / 2;
+      FM.panX = px - wx * nk - (FM_SAFE.left + (aw - m.W * nk) / 2);
+      FM.panY = py - wy * nk - (FM_SAFE.top + (ah - m.H * nk) / 2);
       fmClampPan();
       fmSetMoving(true);
       fmApplyView();
@@ -4211,7 +4683,7 @@
       if (fmPtrs.size === 2 && fmPinch) {
         const arr = Array.from(fmPtrs.values());
         const d = Math.hypot(arr[0][0] - arr[1][0], arr[0][1] - arr[1][1]) || 1;
-        const target = fmClamp(fmPinch.zoom * (d / fmPinch.d), 1, 12);
+        const target = fmClamp(fmPinch.zoom * (d / fmPinch.d), 1, FM_MAX_ZOOM);
         const factor = target / FM.zoom;
         if (Math.abs(factor - 1) > 0.008) fmZoomAt(factor, fmPinch.mid[0], fmPinch.mid[1]);
         fmMoved = true;
@@ -4281,11 +4753,14 @@
       if (a.lines && a.lines.length) extra.push("노선 " + a.lines.join(" · "));
       if (a.validUntil) extra.push("~" + a.validUntil);
       if (a.sourceName) extra.push(a.sourceName);
-      return '<div class="fm-notice-card' + (a.mode === "road" || !(a.lines && a.lines.length) ? " info" : "") + '" data-alert-status="' + esc(a.status) + '">' +
+      const aid = esc(a.id || a.title || "");
+      return '<div class="fm-notice-card fm-clickable' + (a.mode === "road" || !(a.lines && a.lines.length) ? " info" : "") + '" data-alert-status="' + esc(a.status) + '" data-fm-alert-id="' + aid + '" role="button" tabindex="0">' +
         '<div class="fm-notice-top"><span class="fm-alert-badge sev-' + esc(a.severity || "low") + '">' + sm.ico + " " + sm.lb + (a.delayMin > 0 ? " +" + a.delayMin + "분" : "") + "</span><b>" + esc(a.title || "") + "</b></div>" +
         ((a.detail || a.detour) ? '<div class="fm-notice-detail">' + esc(a.detail || "") + (a.detour ? " ↪ " + esc(a.detour) : "") + "</div>" : "") +
-        (extra.length ? '<div class="fm-notice-detail">' + esc(extra.join(" · ")) + "</div>" : "") + "</div>";
+        (extra.length ? '<div class="fm-notice-detail">' + esc(extra.join(" · ")) + "</div>" : "") +
+        '<div class="fm-card-more">상세·원본 보기 <span>↗</span></div></div>';
     }
+    /* '공지 없음' 안내 카드에는 클릭 속성 제거 (fmNoticeCardHTML 공통 마크업 유지) */
     function fmAlertsFor(st) {
       const m = FM.model, city = m.city, cs = getCity(city), isBus = st.kind === "stop";
       const all = cityAlerts(cs).filter(a => a.status !== "normal");
@@ -4313,7 +4788,7 @@
       if (!isBus) {
         lineBadges = (st.lines || []).map(lk => { const lm = lineMeta(city, lk); return '<span class="line-badge" style="background:' + esc(lm.color) + '" title="' + esc(lm.full) + '">' + esc(lm.text) + "</span>"; }).join("");
       } else {
-        lineBadges = (st.routes || [st.r]).map(r => '<span class="line-badge" style="background:' + esc(fmBusColor(r)) + '">🚌 ' + esc(r) + "</span>").join("");
+        lineBadges = (st.routes || [st.r]).map((r, ri) => { const c0 = (st.routeColors && st.routeColors[ri]) || fmBusColor(r); return '<span class="line-badge" style="background:' + esc(c0) + ";" + (fmIsLightColor(c0) ? "color:#08111c" : "") + '">🚌 ' + esc(r) + "</span>"; }).join("");
       }
       const al = fmAlertsFor(st);
       const alertBadges = al.list.slice(0, 4).map(fmAlertBadgeHTML).join("");
@@ -4474,6 +4949,100 @@
       fmRender();
     }
 
+    /* ── 공지 · 이벤트 상세 모달 (기간 · 대상 노선 · 전체 내용 · 원본 출처 링크) ── */
+    const FM_DETAIL = { open: false, opener: null };
+    function fmDetailStatusBadge(a) {
+      const st = a.status || "info";
+      if (st === "suspension") return { cls: "susp", ico: "🚫", lb: "점검 운휴" };
+      if (st === "construction") return { cls: "con", ico: "🚧", lb: "공사" };
+      if (st === "delay") return { cls: "del", ico: "⚠", lb: "지연" };
+      if (st === "detour") return /집회/.test(a.title || "") ? { cls: "rally", ico: "📣", lb: "집회" } : { cls: "detour", ico: "🧭", lb: "우회" };
+      if (st === "normal") return { cls: "norm", ico: "✅", lb: "정상" };
+      return { cls: "info", ico: "ℹ", lb: "공지 확인" };
+    }
+    function fmFindAlert(id) {
+      if (!id) return null;
+      const pools = [];
+      if (state && state.alerts && state.alerts.countries) pools.push(state.alerts.countries);
+      if (D && D.ALERTS && D.ALERTS.countries) pools.push(D.ALERTS.countries);
+      for (const cs of pools) for (const k of Object.keys(cs)) for (const a of (cs[k].alerts || [])) if (a.id === id || a.title === id) return a;
+      return null;
+    }
+    function fmDetailOpenHTML(html, opener) {
+      const d = fmEl("fmDetail"); if (!d) return;
+      FM_DETAIL.opener = opener || document.activeElement;
+      const card = d.querySelector("#fmDetailCard") || d.firstElementChild;
+      card.innerHTML = html;
+      d.hidden = false;
+      FM_DETAIL.open = true;
+      document.body.classList.add("mg-lock");
+      const x = card.querySelector(".fm-detail-x"); if (x) { try { x.focus({ preventScroll: true }); } catch (_) {} }
+    }
+    function fmDetailClose(silent) {
+      const d = fmEl("fmDetail"); if (!d || d.hidden) return;
+      d.hidden = true; FM_DETAIL.open = false;
+      const card = d.querySelector("#fmDetailCard"); if (card) card.innerHTML = "";
+      const mo = fmEl("mapOverlay"); const mapOpen = !!(mo && !mo.hidden);
+      if (!FM.open && !mapOpen) document.body.classList.remove("mg-lock");
+      if (!silent && FM_DETAIL.opener && document.body.contains(FM_DETAIL.opener)) { try { FM_DETAIL.opener.focus({ preventScroll: true }); } catch (_) {} }
+      FM_DETAIL.opener = null;
+    }
+    function fmDetailRow(label, val) {
+      if (val == null || val === "") return "";
+      return '<div class="fm-detail-row"><span class="fm-detail-k">' + esc(label) + '</span><span class="fm-detail-v">' + val + "</span></div>";
+    }
+    function fmDetailLineChips(city, lines) {
+      if (!lines || !lines.length) return "";
+      return lines.map(l => {
+        let col = "#ffd23c";
+        try { const lm = lineMeta(city, l); if (lm && lm.color) col = mgBrightColor(lm.color); } catch (_) {}
+        return '<span class="fm-detail-chip" style="background:' + esc(col) + ";color:" + (fmIsLightColor(col) ? "#08111c" : "#ffffff") + '">' + esc(l) + "</span>";
+      }).join(" ");
+    }
+    function fmDetailNoticeHTML(a) {
+      const b = fmDetailStatusBadge(a);
+      const period = [a.validFrom, a.validUntil].filter(Boolean).join(" ~ ");
+      const src = a.source || a.url || a.source_url || "";
+      const srcHtml = src ? '<a class="fm-detail-src" href="' + esc(src) + '" target="_blank" rel="noopener noreferrer">🔗 원본 공지 / 공식 사이트 열기 <span>↗</span></a>' : "";
+      const meta = [a.sourceName, a.checkedAt ? "확인 " + a.checkedAt : "", a.verified === true ? "✅ 출처 검증됨" : (a.verified === false ? "⚠ 미확인" : "")].filter(Boolean).join(" · ");
+      const cityLb = a.cityLabel || cityLabel(a.city || state.city || "seoul") || "";
+      return '<div class="fm-detail-head"><span class="fm-detail-badge ' + b.cls + '">' + b.ico + " " + esc(b.lb) + '</span><button type="button" class="fm-detail-x" data-fmdetailclose aria-label="상세 닫기">✕</button></div>' +
+        '<h3 class="fm-detail-title" id="fmDetailTitle">' + esc(a.title || "공지") + '</h3>' +
+        '<div class="fm-detail-sub">📡 ' + esc(cityLb) + ' · alerts.json 공지</div>' +
+        '<div class="fm-detail-rows">' +
+          fmDetailRow("🗓 기간", period ? esc(period) : "") +
+          fmDetailRow("🚏 대상 노선", fmDetailLineChips(a.city, a.lines)) +
+          fmDetailRow("📍 대상 역·정류장", (a.stations && a.stations.length) ? esc(a.stations.join(" · ")) : "") +
+          fmDetailRow("⏱ 지연", a.delayMin > 0 ? "+" + a.delayMin + "분" : "") +
+        '</div>' +
+        (a.detail ? '<div class="fm-detail-sec"><div class="fm-detail-h">📝 전체 내용</div><p>' + esc(a.detail) + '</p></div>' : "") +
+        (a.detour ? '<div class="fm-detail-sec fm-detail-detour"><div class="fm-detail-h">↪ 우회·이용 안내</div><p>' + esc(a.detour) + '</p></div>' : "") +
+        (a.note && !a.detail ? '<div class="fm-detail-sec"><p>' + esc(a.note) + '</p></div>' : "") +
+        srcHtml + (meta ? '<div class="fm-detail-meta">' + esc(meta) + '</div>' : "") +
+        '<div class="fm-detail-foot">※ 공지 내용은 alerts.json 기준이며, 실제 운행 상황은 원본 출처에서 최종 확인하세요.</div>';
+    }
+    function fmDetailEventHTML(ev, ctx) {
+      const modeName = ctx && ctx.mode === "rail" ? "고속열차·관광열차" : ctx && ctx.mode === "bus" ? "버스" : "지하철";
+      const bcls = ev.badge ? esc(ev.badge[1]) : "check";
+      const bIco = bcls === "end" ? "⛔ " : bcls === "live" ? "🟢 " : bcls === "season" ? "🎄 " : "📣 ";
+      const badge = ev.badge ? '<span class="fm-detail-badge ev-' + bcls + '">' + bIco + esc(ev.badge[0]) + "</span>" : "";
+      const nm = ev.ko || ev.name || "";
+      const titles = '<h3 class="fm-detail-title" id="fmDetailTitle">' + esc(nm) + (ev.nat && ev.nat !== nm ? '<span class="fm-detail-nat">' + esc(ev.nat) + "</span>" : "") + "</h3>";
+      const url = ev.url || "";
+      const srcHtml = url ? '<a class="fm-detail-src" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">🔗 원본 공지 / 공식 사이트 열기 <span>↗</span></a>' : "";
+      const sname = ev.src ? esc(ev.src) + " 공식 홈페이지" : "";
+      return '<div class="fm-detail-head">' + badge + '<button type="button" class="fm-detail-x" data-fmdetailclose aria-label="상세 닫기">✕</button></div>' +
+        titles +
+        '<div class="fm-detail-sub">' + esc((ctx && ctx.label ? ctx.label + " · " : "") + modeName + " 이벤트·테마") + '</div>' +
+        '<div class="fm-detail-rows">' +
+          fmDetailRow("📍 구간", ev.route ? esc(ev.route) : "") +
+          fmDetailRow("🕒 운행일·예매", ev.meta ? esc(ev.meta) : "") +
+        '</div>' +
+        (ev.note ? '<div class="fm-detail-sec"><div class="fm-detail-h">📝 안내·주의사항</div><p>' + esc(ev.note) + '</p></div>' : "") +
+        srcHtml + (sname ? '<div class="fm-detail-meta">출처: ' + sname + '</div>' : "") +
+        '<div class="fm-detail-foot">※ 세부 운행일·운행 구간·요금은 운영사 공지에서 최종 확인하세요.</div>';
+    }
+
     /* ── 헤더 · 범례 · 이벤트·테마 섹션 ───────────────────── */
     function fmRenderHead(model) {
       const city = state.city, cty = countryOf(city);
@@ -4488,6 +5057,8 @@
       const lb = cityLabel(city), nat = cityNative(city);
       const nSt = model ? model.stations.length : 0;
       const nL = model ? model.lines.length : 0;
+      const nStops = model && model.stopCount != null ? model.stopCount : 0;
+      const nTrans = model && model.transferCount ? model.transferCount : 0;
       const natPart = nat && nat !== lb ? " · " + esc(nat) : "";
       if (FM.mode === "subway") {
         title.textContent = "🗺️ " + lb + " 지하철 전체 노선도";
@@ -4495,7 +5066,7 @@
       } else {
         title.textContent = "🗺️ " + lb + " 버스 전체 노선도";
         if (!nSt) sub.innerHTML = "<span>" + cty.flag + " " + esc(cty.label) + natPart + "</span><span>버스 정류장 데이터 없음</span>";
-        else sub.innerHTML = "<span>" + cty.flag + " " + esc(cty.label) + natPart + "</span><span><b>" + nSt + "</b>정류장" + (nL ? " · <b>" + nL + "</b>노선" : "") + " · 45° 도식화</span>";
+        else sub.innerHTML = "<span>" + cty.flag + " " + esc(cty.label) + natPart + "</span><span><b>" + nStops + "</b>정류장" + (nTrans ? " · <b>" + nTrans + "</b>환승역" : "") + (nL ? " · <b>" + nL + "</b>노선" : "") + " · 45° 도식화</span>";
       }
     }
     function fmRenderLegend(model) {
@@ -4512,7 +5083,9 @@
         if (FM.mode === "subway") {
           h += model.lines.slice(0, 24).map(l => '<span class="fm-lg-chip"><span class="lg-dot" style="background:' + esc(l.color) + ';color:' + esc(l.color) + '"></span>' + esc(l.ko) + "</span>").join("");
         } else {
+          if (model.transferCount) h += '<span class="fm-lg-chip">◎ 환승역 ' + model.transferCount + "</span>";
           h += model.lines.slice(0, 24).map(l => '<span class="fm-lg-chip"><span class="lg-dot" style="background:' + esc(l.color) + ';color:' + esc(l.color) + '"></span>🚌 ' + esc(l.ko) + "</span>").join("");
+          if (model.lines.length) h += '<span class="fm-lg-chip">ⓘ 주요 정류장 도식화</span>';
         }
       }
       el.innerHTML = h;
@@ -4538,15 +5111,18 @@
       if (FM.mode === "rail") {
         html += '<div class="fm-tip" data-fmtip="rail"><b>' + esc(FM_RAIL_TIP.title) + "</b><ul>" + FM_RAIL_TIP.items.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></div>";
       }
-      html += evs.map(ev => {
+      FM.curEvents = evs;
+      FM.curEventCtx = { mode: FM.mode, ccy: ccy, label: label };
+      html += evs.map((ev, ei) => {
         const badge = ev.badge ? '<span class="fm-ev-badge ' + esc(ev.badge[1]) + '">' + esc(ev.badge[0]) + "</span>" : "";
         const nm = ev.ko || ev.name || "";
         const nat = ev.nat ? ' <span class="fm-ev-nat">· ' + esc(ev.nat) + "</span>" : "";
         const title = ev.nat ? (esc(nm) + nat) : esc(nm);
-        return '<article class="fm-ev" data-ev-ko="' + esc(nm) + '" data-ev-nat="' + esc(ev.nat || "") + '"><div class="fm-ev-top"><b>' + title + "</b>" + badge + "</div>" +
+        return '<article class="fm-ev fm-clickable" data-ev-idx="' + ei + '" data-ev-ko="' + esc(nm) + '" data-ev-nat="' + esc(ev.nat || "") + '" data-ev-url="' + esc(ev.url || "") + '" role="button" tabindex="0"><div class="fm-ev-top"><b>' + title + "</b>" + badge + "</div>" +
           '<div class="fm-ev-route">📍 ' + esc(ev.route || "") + "</div>" +
           '<div class="fm-ev-meta">🕒 ' + esc(ev.meta || "") + "</div>" +
-          '<div class="fm-ev-note">' + esc(ev.note || "") + "</div></article>";
+          '<div class="fm-ev-note">' + esc(ev.note || "") + "</div>" +
+          '<div class="fm-card-more">상세·원본 보기 <span>↗</span></div></article>';
       }).join("");
       box.innerHTML = html;
       box.scrollTop = 0;
@@ -4625,6 +5201,7 @@
     }
     function fmClose() {
       if (!FM.open) return;
+      if (FM_DETAIL.open) fmDetailClose(true);
       fmStopAnim(); fmStopInertia(); clearTimeout(FM.settleTimer);
       FM.open = false;
       const ov = fmEl("fmOverlay"); if (ov) ov.hidden = true;
@@ -4684,9 +5261,34 @@
       stage.addEventListener("gesturestart", e => e.preventDefault());
       stage.addEventListener("gesturechange", e => e.preventDefault());
       stage.addEventListener("contextmenu", e => e.preventDefault());
+      const det = fmEl("fmDetail");
+      if (det) det.addEventListener("click", e => {
+        if (e.target === det || (e.target.closest && e.target.closest("[data-fmdetailclose]"))) fmDetailClose();
+      });
+      document.addEventListener("click", e => {
+        const t = e.target; if (!t || !t.closest) return;
+        if (t.closest("a")) return;
+        const ev = t.closest("#fmEvents .fm-ev");
+        if (ev) {
+          const i = parseInt(ev.dataset.evIdx, 10);
+          const evv = (FM.curEvents || [])[i];
+          if (evv) { e.preventDefault(); fmDetailOpenHTML(fmDetailEventHTML(evv, FM.curEventCtx), ev); }
+          return;
+        }
+        const nc = t.closest("[data-fm-alert-id]");
+        if (nc) {
+          const a = fmFindAlert(nc.getAttribute("data-fm-alert-id"));
+          if (a) { e.preventDefault(); fmDetailOpenHTML(fmDetailNoticeHTML(a), nc); }
+          return;
+        }
+      });
       document.addEventListener("keydown", e => {
+        const t = e.target;
+        if ((e.key === "Enter" || e.key === " ") && t && t.matches && t.matches("#fmEvents .fm-ev, [data-fm-alert-id]")) { e.preventDefault(); t.click(); return; }
+        if (e.key !== "Escape") return;
+        if (FM_DETAIL.open) { e.preventDefault(); fmDetailClose(); return; }
         if (!FM.open) return;
-        if (e.key === "Escape") { e.preventDefault(); if (FM.popKey) fmClosePop(); else fmClose(); }
+        e.preventDefault(); if (FM.popKey) fmClosePop(); else fmClose();
       });
       window.addEventListener("resize", () => { if (!FM.open) return; fmStageSize(); fmClampPan(); fmApplyView(); fmLayout(FM.k); });
       if (window.ResizeObserver) {
@@ -4703,10 +5305,15 @@
           zoom: FM.zoom, panX: FM.panX, panY: FM.panY, offX: FM.offX, offY: FM.offY, k: FM.k, sw: FM.sw, sh: FM.sh,
           W: m ? m.W : 0, H: m ? m.H : 0, kind: m ? m.kind : "", stations: m ? m.stations.length : 0, lines: m ? m.lines.length : 0, visibleStations: vis,
           popKey: FM.popKey, sel: { from: FM.sel.from, to: FM.sel.to, fromSet: FM.sel.fromSet, toSet: FM.sel.toSet }, entryMode: FM.entryMode,
-          labels: document.querySelectorAll("#fmDyn .fm-lab").length
+          labels: document.querySelectorAll("#fmDyn .fm-lab").length,
+          maxZoom: FM_MAX_ZOOM, safe: FM_SAFE, stopCount: m && m.stopCount != null ? m.stopCount : null, transferCount: m && m.transferCount != null ? m.transferCount : null,
+          routeBadges: document.querySelectorAll("#fmDyn .fm-route-badge").length, detailOpen: FM_DETAIL.open
         };
       };
-      window.__collabFullMap = { open: fmOpen, close: fmClose, setMode: fmSetMode, state: () => window.__collabFullMapState(), openPop: fmOpenPop, tapAt: fmTap, model: () => FM.model };
+      window.__collabFullMap = { open: fmOpen, close: fmClose, setMode: fmSetMode, state: () => window.__collabFullMapState(), openPop: fmOpenPop, tapAt: fmTap, model: () => FM.model,
+        zoomTo: (z) => { fmZoomAt(fmClamp(Number(z) || 1, 1, FM_MAX_ZOOM) / FM.zoom); },
+        panTo: (x, y) => { FM.panX = x; FM.panY = y; fmClampPan(); fmApplyView(); fmLayout(FM.k); },
+        detailOpen: () => fmDetailOpenHTML, detailState: () => ({ open: FM_DETAIL.open, id: (fmEl("fmDetailCard") || {}).querySelector ? ((fmEl("fmDetailCard").querySelector("a.fm-detail-src") || {}).getAttribute ? fmEl("fmDetailCard").querySelector("a.fm-detail-src").getAttribute("href") : "") : "" }) };
     }
     function fmInit() {
       const entry = fmEl("fmEntry");
@@ -4794,7 +5401,8 @@
         const verified = x.verified === true;
         const valid = x.validUntil ? '<span class="al-valid">~' + esc(x.validUntil) + '</span>' : "";
         const lines = (x.lines && x.lines.length) ? '<span>노선 ' + esc(x.lines.join(" · ")) + '</span>' : "";
-        return '<div class="alert-card ' + (x.status === "normal" ? "normal" : "conf-" + (x.severity || "low")) + '" data-status="' + esc(x.status) + '" data-city="' + esc(x.city) + '">' +
+        const xaid = esc(x.id || x.title || "");
+        return '<div class="alert-card fm-clickable ' + (x.status === "normal" ? "normal" : "conf-" + (x.severity || "low")) + '" data-status="' + esc(x.status) + '" data-city="' + esc(x.city) + '" data-fm-alert-id="' + xaid + '" role="button" tabindex="0">' +
           '<div class="al-top"><span class="al-city">' + esc(x.cityLabel || x.city) + '</span>' +
           '<span class="al-status ' + esc(x.status) + '">' + (statusLabel[x.status] || esc(x.status)) + '</span>' +
           (x.delayMin > 0 && x.status !== "normal" ? '<span class="led-badge amber">+ ' + x.delayMin + '분</span>' : "") + lines + valid + '</div>' +
@@ -4808,7 +5416,7 @@
               ? '<span class="ok">✅ 출처 확인</span>' + (x.source ? '<a href="' + esc(x.source) + '" target="_blank" rel="noopener noreferrer">' + esc(x.sourceName || "출처 보기") + ' ↗</a>' : "")
               : '<span class="unv">⚠ 미확인</span>')) +
           (x.checkedAt ? '<span>확인 ' + esc(x.checkedAt) + '</span>' : "") +
-          '</div></div>';
+          '</div><div class="al-more">상세·원본 보기 <span>↗</span></div></div>';
       }).join("") || '<div class="alert-card normal"><div class="al-title">공지 미확인 / 정상 기준 시뮬레이션</div></div>';
       // 국가 요약 배지
       const notice = $("cityNotice");
