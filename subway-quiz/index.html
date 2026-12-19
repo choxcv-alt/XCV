@@ -2303,7 +2303,12 @@
     .sch-trunk-lab { pointer-events: none; }
     .sch-trunk-lab text { font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; letter-spacing: -0.02em; }
     .sch-backland { pointer-events: none; }
-    .sch-zoomlo .rg-lab-hide { display: none; }
+    .sch-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: translate3d(0px,0px,0) scale(0.4); will-change: auto; }
+    .sch-stage.is-moving .sch-canvas { will-change: transform; }
+    .sch-svg.is-moving .sch-path-core, .sch-svg.is-moving .sch-focus-ring { animation-play-state: paused !important; }
+    .sch-svg.is-moving .sch-region.conquered .rg-card, .sch-svg.is-moving .rg-mini .sch-line.lit, .sch-svg.is-moving .rg-mini .sch-line-under.lit, .sch-svg.is-moving .sch-country.conquered .wc-card, .sch-svg.is-moving .sch-country .wc-mini .sch-line.lit, .sch-svg.is-moving .sch-path-glow, .sch-svg.is-moving .sch-focus-ring { filter: none !important; }
+    .sch-svg.is-moving .sch-line, .sch-svg.is-moving .sch-line-under, .sch-svg.is-moving .sch-dot, .sch-svg.is-moving .rg-mini .sch-line, .sch-svg.is-moving .rg-mini .sch-dot { transition: none !important; }
+    .sch-svg .sch-label .lab-ko, .sch-svg .sch-label .lab-nat { dominant-baseline: auto; }
     .sch-dot { transition: opacity 0.2s ease; }
     .sch-pop-open { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 8px; padding: 8px 10px; border-radius: 11px; border: 1px solid rgba(34, 211, 238, 0.55); background: linear-gradient(180deg, rgba(14, 70, 102, 0.95), rgba(8, 40, 64, 0.95)); color: #b8f2ff; font-size: 12px; font-weight: 900; cursor: pointer; }
     .sch-pop-open:active { transform: translateY(1px); }
@@ -2312,8 +2317,8 @@
     .sch-country.conquered .wc-card { stroke: #ffd66b; filter: drop-shadow(0 0 5px rgba(255, 214, 107, 0.55)); }
     .sch-country .wc-mini .sch-line { opacity: 0.55; }
     .sch-country .wc-mini .sch-line.lit { opacity: 1; filter: drop-shadow(0 0 1.5px rgba(125, 255, 216, 0.85)); }
-    .sch-svg.zoomlo .wc-cell-lab { display: none; }
-    .sch-svg.zoomlo .rg-lab-hide { display: none; }
+    .sch-svg .sch-labels { pointer-events: none; }
+    .sch-svg .sch-label text { pointer-events: auto; }
 
     /* 🧭 환승 길찾기 경로 강조 */
     .sch-svg.pathmode .sch-line:not(.pathline), .sch-svg.pathmode .sch-line-under:not(.pathline) { opacity: 0.1; }
@@ -2365,8 +2370,8 @@
 <body>
   <nav id="xcvHubNav" aria-label="게임 전환 및 허브">
     <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
-    <a class="sub active" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=23" aria-label="지하철 노선 맞추기로 전환" aria-current="page">🚇 지하철</a>
-    <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=23" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
+    <a class="sub active" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=24" aria-label="지하철 노선 맞추기로 전환" aria-current="page">🚇 지하철</a>
+    <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=24" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
     <span class="xcv-nav-spacer"></span>
     <span class="xcv-nav-title">SUBWAY · LINE QUIZ</span>
   </nav>
@@ -2382,13 +2387,20 @@
       if (/subway-quiz|bus-quiz/.test(p)) {
         /* 웹(GitHub Pages·로컬 미리보기) */
         if (a[0]) a[0].setAttribute("href", "../");
-        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=23");
-        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=23");
+        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=24");
+        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=24");
       } else if (/\/(subway|bus)(\/|$)/.test(p)) {
         /* 통합 앱 번들(www/subway/index.html, www/bus/index.html) */
         if (a[0]) a[0].setAttribute("href", "../index.html");
         if (a[1]) a[1].setAttribute("href", "../subway/index.html");
         if (a[2]) a[2].setAttribute("href", "../bus/index.html");
+      } else {
+        /* 피클 미니앱(샌드박스 iframe): 정적 https 주소를 새 창(앱 밖 브라우저)으로 연다.
+           target="_blank" rel="noopener noreferrer"가 없으면 탭해도 열리지 않는다. */
+        for (var i = 0; i < a.length; i += 1) {
+          a[i].setAttribute("target", "_blank");
+          a[i].setAttribute("rel", "noopener noreferrer");
+        }
       }
     })();
   </script>
@@ -2600,8 +2612,8 @@
     </section>
   </div>
 
-  <script src="sch-data.js?v=23"></script>
-  <script src="transit-modes.js?v=23"></script>
+  <script src="sch-data.js?v=24"></script>
+  <script src="transit-modes.js?v=24"></script>
   <script>
     const PACKS = {
       seoul: {
@@ -7604,7 +7616,7 @@
       connHtml += '<path class="sch-trunk' + (cn.faint ? ' faint' : '') + '" d="' + d + '" fill="none" stroke="' + cn.color + '" stroke-width="' + (cn.faint ? 2 : 3.4) + '" stroke-linecap="round" stroke-dasharray="' + (cn.faint ? "3 7" : "10 8") + '" opacity="' + (cn.faint ? 0.5 : 0.9) + '"/>';
       if (cn.label) {
         var lw = cn.label.length * 10.4 + 16;
-        connHtml += '<g class="sch-trunk-lab rg-lab-hide" transform="translate(' + num(cx) + ' ' + num(cy) + ')"><rect x="' + num(-lw / 2) + '" y="-11" width="' + num(lw) + '" height="20" rx="10" fill="rgba(4,12,24,.86)" stroke="' + cn.color + '" stroke-opacity=".55" stroke-width="1.2"/><text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + cn.color + '">' + esc(cn.label) + '</text></g>';
+        connHtml += '<g class="sch-trunk-lab" data-lw="' + num(lw) + '" transform="translate(' + num(cx) + ' ' + num(cy) + ')"><rect x="' + num(-lw / 2) + '" y="-11" width="' + num(lw) + '" height="20" rx="10" fill="rgba(4,12,24,.86)" stroke="' + cn.color + '" stroke-opacity=".55" stroke-width="1.2"/><text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="' + cn.color + '">' + esc(cn.label) + '</text></g>';
       }
     });
     var cardsHtml = "";
@@ -7633,6 +7645,7 @@
     svg.innerHTML = '<g id="schWorld">' + back + '<g class="sch-conns">' + connHtml + '</g><g class="sch-regions">' + cardsHtml +
       '</g><g class="sch-labels"></g></g>';
     S.world = svg.querySelector("#schWorld");
+    S.worldT = ""; S.vbKey = "";
     var labG = svg.querySelector(".sch-labels");
     var html = "";
     S.stArr = sc.stations;
@@ -7739,10 +7752,10 @@
         miniHtml += '<g class="wc-mini" data-city="' + esc(ck) + '">' + mini.under + mini.over + '</g>' +
           '<text class="wc-cell-lab rg-lab-hide" x="' + num(cell.x + cell.w / 2) + '" y="' + num(inner.y + ccy * cellH + cellH - 4) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#cfe6fa">' + esc(packLabelOf(ck)) + '</text>';
       });
-      cardsHtml += '<g class="sch-country' + (conv ? " conquered" : "") + '" data-nation="' + esc(c.key) + '">' +
+      cardsHtml += '<g class="sch-country' + (conv ? " conquered" : "") + '" data-nation="' + esc(c.key) + '" data-top="' + num(c.y - c.h / 2) + '" data-left="' + num(c.x - c.w / 2) + '">' +
         '<rect class="wc-card" x="' + num(c.x - c.w / 2) + '" y="' + num(c.y - c.h / 2) + '" width="' + num(c.w) + '" height="' + num(c.h) + '" rx="15" fill="rgba(6,16,30,.92)" stroke="' + (meta.accent || "#7c9cff") + '" stroke-opacity=".6" stroke-width="1.8"/>' +
         '<rect x="' + num(c.x - c.w / 2 + 1) + '" y="' + num(c.y - c.h / 2 + 1) + '" width="' + num(c.w - 2) + '" height="' + (HEAD - 4) + '" rx="14" fill="rgba(255,255,255,.05)"/>' +
-        '<text x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 21) + '" font-size="15.5" font-weight="900" fill="#f4fbff">' + n.flag + ' ' + esc(n.label) + '</text>' +
+        '<text class="wc-name" x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 21) + '" font-size="15.5" font-weight="900" fill="#f4fbff">' + n.flag + ' ' + esc(n.label) + '</text>' +
         '<text class="rg-sub" x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 35) + '" font-size="9.5" font-weight="700" fill="#8fb2cf">' + t.cities + '도시 · ' + t.stations + '역 · ' + t.lines + '노선</text>' +
         '<text class="wc-pct" x="' + num(c.x + c.w / 2 - 10) + '" y="' + num(c.y - c.h / 2 + 22) + '" text-anchor="end" font-size="10.5" font-weight="900" fill="' + (conv ? "#ffd87a" : "#6f8aa6") + '">' + (conv ? "🥉 " : "미개척 ") + pct + '%</text>' +
         miniHtml +
@@ -7751,6 +7764,7 @@
     });
     svg.innerHTML = '<g id="schWorld">' + back + '<g class="sch-conns">' + connHtml + '</g><g class="sch-countries">' + cardsHtml + '</g><g class="sch-labels"></g></g>';
     S.world = svg.querySelector("#schWorld");
+    S.worldT = ""; S.vbKey = "";
     S.stArr = [];
     updateChips();
     var all = passportFor() ? passportFor().overall() : null;
@@ -7815,115 +7829,265 @@
     }
   }
 
-  /* ── 통합 지도 라벨 배치 (확대된 권역 카드 안에서만) ─────── */
+  /* ═══════════════════════════════════════════════════════════
+     🏷️ 라벨 레이아웃 v2 — 화면(px) 기준 배치
+     · 줌에 따라 글씨 크기가 같이 자란다(너무 커지지 않게 완만하게).
+     · 겹침 검사는 화면 픽셀로 수행 → 확대해도 라벨이 사라지지 않는다.
+     ═══════════════════════════════════════════════════════════ */
+  function textWpx(txt, px) {
+    var w = 0, t = String(txt || "");
+    for (var i = 0; i < t.length; i += 1) w += hasCJK(t[i]) ? px : px * 0.58;
+    return w;
+  }
+  function boxHit(box, list, pad) {
+    for (var i = 0; i < list.length; i += 1) {
+      var b = list[i];
+      if (box[0] < b[2] + pad && box[2] > b[0] - pad && box[1] < b[3] + pad && box[3] > b[1] - pad) return true;
+    }
+    return false;
+  }
+  function makeLabelCtx(k, offX, offY) {
+    return {
+      k: k, offX: offX, offY: offY,
+      apply: function (s, anchor, bx, by, w, f, fn, hasNat) {
+        var g = s.lab; if (!g) return;
+        var wf = f / k, wfn = fn / k;
+        var wy = (by - offY) / k;
+        var ax = anchor === "start" ? bx : anchor === "end" ? bx + w : bx + w / 2;
+        var wx = (ax - offX) / k;
+        var txt = g.querySelector("text");
+        var koEl = g.querySelector(".lab-ko");
+        var natEl = g.querySelector(".lab-nat");
+        txt.setAttribute("transform", "translate(0 " + num(wy) + ")");
+        koEl.setAttribute("x", num(wx)); koEl.setAttribute("y", num(wf * 0.9)); koEl.setAttribute("text-anchor", anchor);
+        koEl.style.fontSize = num(wf) + "px";
+        koEl.style.strokeWidth = num(Math.max(0.85, wf * 0.16)) + "px";
+        if (natEl) {
+          natEl.style.display = hasNat ? "" : "none";
+          natEl.setAttribute("x", num(wx)); natEl.setAttribute("y", num(wf * 0.9 + wfn * 1.15)); natEl.setAttribute("text-anchor", anchor);
+          natEl.style.fontSize = num(wfn) + "px";
+          natEl.style.strokeWidth = num(Math.max(0.8, wfn * 0.17)) + "px";
+        }
+        g.classList.remove("hide");
+      }
+    };
+  }
+  function placeStationLabel(s, sx, sy, r, px, mini, dotBlock, placed, dotsBoxes, bound, ctx, far) {
+    var hasNat = !!s.nat && !mini;
+    var f = px, fn = px * 0.74;
+    var w = textWpx(s.ko, f);
+    if (hasNat) w = Math.max(w, textWpx(s.nat, fn));
+    var blockH = f * 1.14 + (hasNat ? fn * 1.2 : 0);
+    var gap = r + Math.max(1.6, f * 0.16) + 1.2;
+    var cands = [
+      ["start", sx + gap, sy - blockH * 0.56],
+      ["end", sx - gap - w, sy - blockH * 0.56],
+      ["start", sx + gap, sy + r * 0.25],
+      ["end", sx - gap - w, sy + r * 0.25],
+      ["start", sx + gap, sy - r * 0.3 - blockH],
+      ["end", sx - gap - w, sy - r * 0.3 - blockH],
+      ["middle", sx - w / 2, sy - r - 2 - blockH],
+      ["middle", sx - w / 2, sy + r + 2]
+    ];
+    if (far) {
+      cands = cands.concat([
+        ["start", sx + gap + f * 1.5, sy - blockH * 0.56],
+        ["end", sx - gap - f * 1.5 - w, sy - blockH * 0.56],
+        ["start", sx + gap + f * 1.5, sy - r * 0.3 - blockH],
+        ["end", sx - gap - f * 1.5 - w, sy - r * 0.3 - blockH],
+        ["start", sx + gap + f * 1.5, sy + r * 0.3 + blockH * 0.35],
+        ["end", sx - gap - f * 1.5 - w, sy + r * 0.3 + blockH * 0.35],
+        ["middle", sx - w / 2, sy - r - 2 - blockH - f * 0.75],
+        ["middle", sx - w / 2, sy + r + 2 + f * 0.7],
+        ["start", sx + gap + f * 2.8, sy - blockH * 0.56],
+        ["end", sx - gap - f * 2.8 - w, sy - blockH * 0.56],
+        ["start", sx + gap + f * 2.8, sy - r - blockH],
+        ["end", sx - gap - f * 2.8 - w, sy - r - blockH],
+        ["start", sx + gap + f * 2.8, sy + r * 0.6],
+        ["end", sx - gap - f * 2.8 - w, sy + r * 0.6],
+        ["middle", sx - w / 2, sy - r - 2 - blockH - f * 1.7],
+        ["middle", sx - w / 2, sy + r + 2 + f * 1.7],
+        ["start", sx + r + 2, sy - blockH * 0.56],
+        ["end", sx - r - 2 - w, sy - blockH * 0.56]
+      ]);
+    }
+    for (var i = 0; i < cands.length; i += 1) {
+      var cd = cands[i];
+      var bx = cd[1], by = cd[2];
+      var box = [bx, by, bx + w, by + blockH];
+      if (box[0] < bound[0] || box[2] > bound[2] || box[1] < bound[1] || box[3] > bound[3]) { DBG.bounds += 1; continue; }
+      if (boxHit(box, placed, 3.0)) { DBG.hit += 1; continue; }
+      if (dotBlock && boxHit(box, dotsBoxes, 0.5)) { DBG.hit += 1; continue; }
+      ctx.apply(s, cd[0], bx, by, w, f, fn, hasNat);
+      placed.push(box);
+      return true;
+    }
+    return false;
+  }
+
+  /* ── 통합 지도 헤더·간선 라벨을 줌에 맞춰 키운다 ───────────── */
+  function updateNationType() {
+    var svg = el("schSvg"), sc = S.scene, k = S.k || 0.4, z = Math.max(1, S.zoom || 1);
+    if (!svg || !sc || sc.mode !== "nation") return;
+    var namePx = clamp(10.8 * Math.pow(z, 0.42), 10.8, 25);
+    var subPx = namePx * 0.62;
+    var nw = Math.min(namePx / k, 25.5);
+    var sw = Math.min(subPx / k, Math.max(6, (41 - 25 - nw * 0.14) / 0.86));
+    var showSub = sw * k >= 6.3;
+    svg.querySelectorAll(".sch-region").forEach(function (g) {
+      var nm = g.querySelector(".rg-name"); if (nm) nm.setAttribute("font-size", num(nw));
+      var nt = g.querySelector(".rg-nat");
+      if (nt) { nt.style.display = showSub ? "" : "none"; nt.setAttribute("font-size", num(sw)); }
+      var sb = g.querySelector(".rg-sub");
+      if (sb) { sb.style.display = showSub ? "" : "none"; sb.setAttribute("font-size", num(sw)); }
+      var pc = g.querySelector(".rg-pct text");
+      if (pc) { pc.style.display = showSub ? "" : "none"; pc.setAttribute("font-size", num(sw)); }
+    });
+    var trPx = clamp(8.8 * Math.pow(z, 0.34), 8.8, 16);
+    svg.querySelectorAll(".sch-trunk-lab").forEach(function (g) {
+      var fw = trPx / k;
+      var tx = g.querySelector("text"); if (tx) { tx.setAttribute("font-size", num(fw)); tx.setAttribute("y", num(fw * 0.36)); }
+      var rc = g.querySelector("rect"); if (rc) {
+        var lw0 = parseFloat(rc.getAttribute("data-lw") || "0");
+        if (!lw0) { lw0 = parseFloat(rc.getAttribute("width")) || 80; rc.setAttribute("data-lw", lw0); }
+        var w = (lw0 - 16) * (fw / 11.5) + 14;
+        rc.setAttribute("width", num(w)); rc.setAttribute("x", num(-w / 2)); rc.setAttribute("height", num(fw * 1.55)); rc.setAttribute("y", num(-fw * 0.86));
+        rc.setAttribute("rx", num(fw * 0.5));
+      }
+    });
+  }
+
+  /* ── 전세계 통합 지도 라벨 (나라 헤더 + 도시 셀 이름) ─────── */
+  function updateWorldType() {
+    var svg = el("schSvg"), sc = S.scene, k = S.k || 0.38, z = Math.max(1, S.zoom || 1);
+    if (!svg || !sc || sc.mode !== "world") return;
+    var namePx = clamp(9.2 * Math.pow(z, 0.45), 9.2, 21);
+    var subPx = namePx * 0.64;
+    var showSub = subPx >= 6.9;
+    svg.querySelectorAll(".sch-country").forEach(function (g) {
+      var top = parseFloat(g.getAttribute("data-top") || "0");
+      var nw = namePx / k;
+      var nm = g.querySelector(".wc-name");
+      if (nm) { nm.setAttribute("font-size", num(nw)); nm.setAttribute("y", num(top + Math.max(17.5, nw * 0.86 + 2.2))); }
+      var sb = g.querySelector(".rg-sub");
+      if (sb) {
+        sb.style.display = showSub ? "" : "none";
+        sb.setAttribute("font-size", num(subPx / k));
+        sb.setAttribute("y", num(top + Math.max(17.5, nw * 0.86 + 2.2) + (subPx / k) * 1.3));
+      }
+      var pc = g.querySelector(".wc-pct");
+      if (pc) {
+        pc.style.display = showSub ? "" : "none";
+        pc.setAttribute("font-size", num(subPx / k));
+        pc.setAttribute("y", num(top + Math.max(20, nw * 0.86 + 4)));
+      }
+    });
+  }
+  function layoutWorldLabels() {
+    var svg = el("schSvg"), sc = S.scene, k = S.k || 0.38;
+    if (!svg || !sc || sc.mode !== "world" || !k) return;
+    updateWorldType();
+    var z = Math.max(1, S.zoom || 1);
+    var px = clamp(8.8 * Math.pow(z, 0.46), 8.8, 17);
+    var shown = 0;
+    sc.cards.forEach(function (c) {
+      var HEAD = 42;
+      var inner = { x: c.x - c.w / 2 + 8, y: c.y - c.h / 2 + HEAD + 2, w: c.w - 16, h: c.h - HEAD - 10 };
+      var nc = c.cities.length;
+      var cols = Math.ceil(Math.sqrt(nc));
+      var cellW = inner.w / cols;
+      var g = svg.querySelector('.sch-country[data-nation="' + cssEsc(c.key) + '"]');
+      if (!g) return;
+      g.querySelectorAll(".wc-cell-lab").forEach(function (t) {
+        var txt = t.getAttribute("data-txt");
+        if (!txt) { txt = t.textContent; t.setAttribute("data-txt", txt); }
+        var maxW = cellW * k - 2;
+        var f = px;
+        var tw = textWpx(txt, f);
+        if (tw > maxW) {
+          f = f * (maxW / tw);
+          if (f < 6.6) { t.style.display = "none"; return; }
+        }
+        t.style.display = "";
+        t.style.fontSize = num(f / k) + "px";
+        shown += 1;
+      });
+    });
+    S.labelCount = shown;
+  }
+
+  /* ── 통합 지도 라벨 배치 (확대된 모든 권역 카드 안에서) ─────── */
   function layoutLabelsIntegrated() {
     DBG.bounds = 0; DBG.hit = 0;
     var sc = S.scene;
+    if (!sc) return;
+    if (sc.mode === "world") { layoutWorldLabels(); return; }
+    var k = S.k, offX = S.offX, offY = S.offY;
+    if (!k) return;
+    var sw = S.sw || 380, sh = S.sh || 460;
     var labG = S.world && S.world.querySelector(".sch-labels");
     if (!labG) return;
     if (labG.__shown) labG.__shown.forEach(function (g) { g.classList.add("hide"); });
     labG.__shown = [];
-    if (sc.mode === "world") { S.activeCity = null; return; }
-    var stage = el("schStage");
-    var sw = stage.clientWidth || 380, sh = stage.clientHeight || 460;
-    var kVis = S.k || 0.36;
-    var offXv = (sw - sc.w * kVis) / 2 + S.panX;
-    var offYv = (sh - sc.h * kVis) / 2 + S.panY;
-    var visL = Math.max(0, (-offXv) / kVis), visT = Math.max(0, (-offYv) / kVis);
-    var visR = Math.min(sc.w, (sw - offXv) / kVis), visB = Math.min(sc.h, (sh - offYv) / kVis);
+    updateNationType();
+    var visL = Math.max(0, -offX / k), visT = Math.max(0, -offY / k);
+    var visR = Math.min(sc.w, (sw - offX) / k), visB = Math.min(sc.h, (sh - offY) / k);
     var best = null, bestScore = -1;
     sc.cards.forEach(function (c) {
       var ix = Math.max(0, Math.min(c.x + c.w / 2, visR) - Math.max(c.x - c.w / 2, visL));
       var iy = Math.max(0, Math.min(c.y + c.h / 2, visB) - Math.max(c.y - c.h / 2, visT));
       var visible = ix * iy;
-      if (c.w * kVis < 150 || visible <= 0) return;
+      if (c.w * k < 150 || visible <= 0) return;
       var score = visible * (c.key === S.labelsCity ? 1.8 : 1);
       if (score > bestScore) { bestScore = score; best = c; }
     });
-    var activeCity = best ? best.key : null;
-    S.activeCity = activeCity;
-    if (!activeCity) return;
-    var card = sc.cardByKey[activeCity];
-    if (!card || card.nnWorld * kVis < 5.0) return;
-    var basePx = clamp(card.nnWorld * kVis * 0.72, 8.4, 13);
-    var focusSt = S.popStation;
-    var cands = S.stArr.filter(function (s) { return s.city === activeCity; }).sort(function (a, b) {
-      if (a.name === focusSt) return -1;
-      if (b.name === focusSt) return 1;
-      return ((b.isX ? 60 : 0) + b.lines.length * 8) - ((a.isX ? 60 : 0) + a.lines.length * 8);
-    });
-    var placed = [];
-    cands.forEach(function (s) {
-      var r = s.isX ? 4.4 : 2.9;
-      placed.push([s.p[0] - r, s.p[1] - r, s.p[0] + r, s.p[1] + r]);
-    });
-    function hits(box) {
-      for (var i = 0; i < placed.length; i += 1) {
-        var b = placed[i];
-        if (box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) return true;
-      }
-      return false;
-    }
-    function textW(s, fKo, fNat) {
-      var w1 = 0, ko = s.ko || "";
-      for (var i = 0; i < ko.length; i += 1) w1 += hasCJK(ko[i]) ? fKo : fKo * 0.58;
-      var w2 = 0, nat = s.nat || "";
-      for (var j = 0; j < nat.length; j += 1) w2 += hasCJK(nat[j]) ? fNat : fNat * 0.58;
-      return Math.max(w1, w2);
-    }
-    var dirs = [
-      { a: "start", dx: 1, dy: -0.45 }, { a: "end", dx: -1, dy: -0.45 },
-      { a: "start", dx: 1, dy: 0.95 }, { a: "end", dx: -1, dy: 0.95 },
-      { a: "start", dx: 1, dy: -1.15 }, { a: "end", dx: -1, dy: -1.15 },
-      { a: "start", dx: 1, dy: 1.62 }, { a: "end", dx: -1, dy: 1.62 },
-      { a: "middle", dx: 0, dy: -1.18 }, { a: "middle", dx: 0, dy: 1.72 }
-    ];
-    var done = {};
+    S.activeCity = best ? best.key : null;
     var shown = [];
-    function tryPlace(s, factor, mini) {
-      var g = s.lab;
-      if (!g) return false;
-      var fKo = (basePx * factor) / kVis;
-      var fNat = (basePx * factor * 0.74) / kVis;
-      var hasNat = !!s.nat && !mini;
-      var w = textW(s, fKo, hasNat ? fNat : 0);
-      var blockH = fKo * 1.1 + (hasNat ? fNat * 1.36 : 0);
-      var gap = (s.isX ? 5.2 : 3.6) + (basePx * 0.1) / kVis;
-      var isFocus = s.name === focusSt;
-      for (var i = 0; i < dirs.length; i += 1) {
-        var d = dirs[i];
-        var left = d.a === "start" ? s.p[0] + gap : d.a === "end" ? s.p[0] - gap - w : s.p[0] - w / 2;
-        var top = d.dy < 0 ? s.p[1] + d.dy * (fKo * 0.9) - blockH * 0.42 : s.p[1] + d.dy * (fKo * 0.55);
-        var padW = 1 + 1.4 / kVis;
-        var box = [left - padW, top - fKo * 0.24 - padW * 0.4, left + w + padW, top + blockH + padW * 0.4];
-        if (box[0] < visL + 2 || box[2] > visR - 2 || box[1] < visT + fKo * 0.1 || box[3] > visB - fKo * 0.1) { DBG.bounds++; continue; }
-        if (!isFocus && hits(box)) { DBG.hit++; continue; }
-        var txt = g.querySelector("text");
-        var koEl = g.querySelector(".lab-ko");
-        var natEl = g.querySelector(".lab-nat");
-        var ax = d.a === "start" ? left : d.a === "end" ? left + w : left + w / 2;
-        txt.setAttribute("transform", "translate(0 " + num(top) + ")");
-        koEl.setAttribute("x", num(ax)); koEl.setAttribute("y", num(fKo * 0.88)); koEl.setAttribute("text-anchor", d.a);
-        koEl.style.fontSize = num(fKo) + "px";
-        koEl.style.strokeWidth = num(Math.max(4, fKo * 0.14)) + "px";
-        if (natEl) {
-          natEl.style.display = hasNat ? "" : "none";
-          natEl.setAttribute("x", num(ax)); natEl.setAttribute("y", num(fKo * 0.88 + fNat * 1.16)); natEl.setAttribute("text-anchor", d.a);
-          natEl.style.fontSize = num(fNat) + "px";
-          natEl.style.strokeWidth = num(Math.max(3.4, fNat * 0.15)) + "px";
-        }
-        g.classList.remove("hide");
-        placed.push(box);
-        shown.push(g);
-        return true;
-      }
-      return false;
-    }
-    [[1, false], [0.86, false], [0.74, true]].forEach(function (pass, pi) {
-      cands.forEach(function (s) {
-        if (done[s.name]) return;
-        if (pi > 0 && s.name === focusSt) return;
-        if (tryPlace(s, pass[0], pass[1])) { done[s.name] = 1; }
+    var ctx = makeLabelCtx(k, offX, offY);
+    sc.cards.forEach(function (card) {
+      var cwPx = card.w * k;
+      var x0 = offX + (card.x - card.w / 2) * k, y0 = offY + (card.y - card.h / 2) * k;
+      var vx0 = Math.max(x0, 0), vy0 = Math.max(y0, 0);
+      var vx1 = Math.min(x0 + cwPx, sw), vy1 = Math.min(y0 + card.h * k, sh);
+      if (cwPx < 150 || vx1 - vx0 < 40 || vy1 - vy0 < 30) return;
+      var inner = card.inner;
+      var clip = [offX + inner.x * k, offY + inner.y * k, offX + (inner.x + inner.w) * k, offY + (inner.y + inner.h) * k];
+      var bound = [Math.max(1, clip[0], vx0), Math.max(1, clip[1], vy0), Math.min(sw - 1, clip[2], vx1), Math.min(sh - 1, clip[3], vy1)];
+      if (bound[2] - bound[0] < 24 || bound[3] - bound[1] < 16) return;
+      var px = clamp(cwPx / 31, 10, 22);
+      var cand = [];
+      var dotsBoxes = [];
+      S.stArr.forEach(function (s) {
+        if (s.city !== card.key) return;
+        if (s.lab) s.lab.classList.add("hide");
+        var sx = offX + s.p[0] * k, sy = offY + s.p[1] * k;
+        if (sx < bound[0] - 40 || sx > bound[2] + 40 || sy < bound[1] - 40 || sy > bound[3] + 40) return;
+        var rr = (s.isX ? 4.4 : 2.9) * k + 0.5;
+        dotsBoxes.push([sx - rr, sy - rr, sx + rr, sy + rr]);
+        cand.push(s);
+      });
+      if (!cand.length) return;
+      cand.sort(function (a, b) {
+        var fa = (S.popStation && a.name === S.popStation) ? 1 : 0;
+        var fb = (S.popStation && b.name === S.popStation) ? 1 : 0;
+        if (fa !== fb) return fb - fa;
+        return ((b.isX ? 60 : 0) + b.lines.length * 8) - ((a.isX ? 60 : 0) + a.lines.length * 8);
+      });
+      var labelBoxes = [], done = {};
+      [
+        { f: 1, mini: false, dots: true, far: false },
+        { f: 1, mini: false, dots: false, far: true },
+        { f: 0.88, mini: false, dots: false, far: true },
+        { f: 0.8, mini: true, dots: false, far: true }
+      ].forEach(function (pass) {
+        cand.forEach(function (s) {
+          if (done[s.name]) return;
+          var sx = offX + s.p[0] * k, sy = offY + s.p[1] * k;
+          var r = (s.isX ? 4.4 : 2.9) * k;
+          if (placeStationLabel(s, sx, sy, r, px * pass.f, pass.mini, pass.dots, labelBoxes, dotsBoxes, bound, ctx, pass.far)) {
+            done[s.name] = 1; shown.push(s.lab);
+          }
+        });
       });
     });
     labG.__shown = shown;
@@ -7937,6 +8101,8 @@
     if (S.anim) { cancelAnimationFrame(S.anim); S.anim = null; }
     var z0 = S.zoom, x0 = S.panX, y0 = S.panY;
     var t0 = performance.now(), dur = 420;
+    clearTimeout(S.settleTimer);
+    setMoving(true);
     function step(now) {
       var p = Math.min(1, (now - t0) / dur);
       var e = 1 - Math.pow(1 - p, 3);
@@ -7946,7 +8112,7 @@
       clampPan();
       applyView();
       if (p < 1) { S.anim = requestAnimationFrame(step); }
-      else { S.anim = null; layoutLabels(); if (typeof cb === "function") cb(); }
+      else { S.anim = null; setMoving(false); layoutLabels(); if (typeof cb === "function") cb(); }
     }
     S.anim = requestAnimationFrame(step);
   }
@@ -7956,8 +8122,8 @@
     if (!sc || sc.mode !== "nation") return;
     var card = sc.cardByKey[cityKey];
     if (!card) return;
-    var stage = el("schStage");
-    var sw = stage.clientWidth || 380, sh = stage.clientHeight || 460;
+    if (!S.sw) stageSize();
+    var sw = S.sw || 380, sh = S.sh || 460;
     var bk = baseK();
     var z = Math.min((sw * 0.92) / (card.w * bk), (sh * 0.86) / (card.h * bk));
     z = clamp(z, 1.7, maxZoom());
@@ -8033,8 +8199,9 @@
     var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
     var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
     var cw = Math.max(maxX - minX, 150), chh = Math.max(maxY - minY, 110);
+    if (!S.sw) stageSize();
     var bk = baseK();
-    var z = Math.min((stage.clientWidth * 0.86) / (cw * bk), (stage.clientHeight * 0.72) / (chh * bk));
+    var z = Math.min(((S.sw || 380) * 0.86) / (cw * bk), ((S.sh || 460) * 0.72) / (chh * bk));
     S.zoom = clamp(z, 1.3, maxZoom());
     var k = bk * S.zoom;
     S.panX = (sc.w / 2 - (minX + maxX) / 2) * k;
@@ -8243,7 +8410,7 @@
           '<button type="button" id="schFit" aria-label="전체 보기">⤢</button></div>' +
         '</div>' +
         '<div class="sch-stage" id="schStage">' +
-          '<svg class="sch-svg" id="schSvg" xmlns="http://www.w3.org/2000/svg"></svg>' +
+          '<div class="sch-canvas" id="schCanvas"><svg class="sch-svg" id="schSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>' +
           '<div class="sch-hint" id="schHint">끌어서 이동 · 휠/두 손가락 확대 · 역을 누르면 환승 정보</div>' +
           '<div class="sch-legend" id="schLegend"></div>' +
           '<div class="sch-pop" id="schPop" hidden></div>' +
@@ -8259,6 +8426,7 @@
     if (window.ResizeObserver) {
       var ro = new ResizeObserver(function () {
         if (!S.open || !S.scene) return;
+        stageSize();
         applyView();
         clearTimeout(S.layoutTimer);
         S.layoutTimer = setTimeout(layoutLabels, 60);
@@ -8383,6 +8551,7 @@
     svg.innerHTML = '<g id="schWorld"><g class="sch-lines">' + under + over + '</g><g class="sch-marks">' + marks +
       '</g><g class="sch-badges"></g><g class="sch-labels"></g></g>';
     S.world = svg.querySelector("#schWorld");
+    S.worldT = ""; S.vbKey = "";
     S.stArr = stArr;
 
     var labG = svg.querySelector(".sch-labels");
@@ -8544,163 +8713,127 @@
     world.appendChild(g);
   }
 
-  /* ── 라벨 배치 ─────────────────────────────────────────────── */
+  /* ── 라벨 배치 (도시 상세) — 화면 px 기준, 줌에 따라 커진다 ── */
   var DBG = { bounds: 0, hit: 0 };
   window.__schdbg = DBG;
+  function labelPxCity(sc) {
+    var z = Math.max(1, S.zoom || 1);
+    var bk = (S.k && z) ? (S.k / z) : 0.36;
+    var aspect = sc.h / sc.w;
+    var wideAdj = aspect < 0.62 ? 0.9 : 1;
+    var base1 = clamp((sc.nnWorld || 40) * bk * 0.78, 10.2, 14.6) * wideAdj;
+    return clamp(base1 * Math.pow(z, 0.45), base1, 25);
+  }
   function layoutLabels() {
     DBG.bounds = 0; DBG.hit = 0;
     var sc = S.scene;
-    if (!sc || !S.stArr.length) return;
+    if (!sc) return;
     if (sc.mode === "nation" || sc.mode === "world") { layoutLabelsIntegrated(); return; }
-    var stage = el("schStage");
-    var sw = stage.clientWidth || 380;
-    var sh = stage.clientHeight || 460;
-    var bk = Math.min(sw / sc.w, sh / sc.h) || 0.35;
-    var kNow = Math.max(bk * S.zoom, 0.001);
-
-    var n = S.stArr.length;
-    var aspect = sc.h / sc.w;
-    var wideAdj = aspect < 0.62 ? 0.86 : 1;
-    var basePx = clamp(Math.min(sc.nnWorld * bk * 0.62, (9.2 + Math.max(0, 30 - n) * 0.22) * wideAdj), 8.8, 13.4 * wideAdj);
+    if (!S.stArr.length) return;
+    var k = S.k, offX = S.offX, offY = S.offY;
+    if (!k || offX == null) return;
+    var sw = S.sw || 380, sh = S.sh || 460;
     var activeLine = S.filter;
     var focusSt = S.focus && S.focus.station;
     var pathSet = (S.path && S.pathSet) ? S.pathSet : null;
-
-    var cands = S.stArr.slice().sort(function (a, b) {
-      if (a.name === focusSt || (pathSet && pathSet.has(a.name))) return -1;
-      if (b.name === focusSt || (pathSet && pathSet.has(b.name))) return 1;
-      var pa = (activeLine && a.lines.indexOf(activeLine) >= 0 ? 200 : 0) + (a.isX ? 60 : 0) + a.lines.length * 8;
-      var pb = (activeLine && b.lines.indexOf(activeLine) >= 0 ? 200 : 0) + (b.isX ? 60 : 0) + b.lines.length * 8;
+    var px = labelPxCity(sc);
+    var bound = [1, 1, sw - 1, sh - 1];
+    var ctx = makeLabelCtx(k, offX, offY);
+    var items = [];
+    var dotsBoxes = [];
+    S.stArr.forEach(function (s) {
+      if (s.lab) s.lab.classList.add("hide");
+      if (activeLine && s.name !== focusSt && (s.lines || []).indexOf(activeLine) < 0) return;
+      var sx = offX + s.p[0] * k, sy = offY + s.p[1] * k;
+      if (sx < -140 || sx > sw + 140 || sy < -90 || sy > sh + 90) return;
+      var rr = (s.isX ? 6.3 : 4.1) * k + 0.6;
+      dotsBoxes.push([sx - rr, sy - rr, sx + rr, sy + rr]);
+      items.push(s);
+    });
+    items.sort(function (a, b) {
+      var fa = (a.name === focusSt || (pathSet && pathSet.has(a.name))) ? 1 : 0;
+      var fb = (b.name === focusSt || (pathSet && pathSet.has(b.name))) ? 1 : 0;
+      if (fa !== fb) return fb - fa;
+      var pa = (a.isX ? 60 : 0) + a.lines.length * 8;
+      var pb = (b.isX ? 60 : 0) + b.lines.length * 8;
       return pb - pa;
     });
-
-    // 현재 화면에 보이는 월드 영역 (팬·줌 반영) — 라벨이 화면 밖으로 잘리지 않게
-    var kVis = S.k || bk * S.zoom;
-    var offXv = (sw - sc.w * kVis) / 2 + S.panX;
-    var offYv = (sh - sc.h * kVis) / 2 + S.panY;
-    var visL = Math.max(0, (-offXv) / kVis), visT = Math.max(0, (-offYv) / kVis);
-    var visR = Math.min(sc.w, (sw - offXv) / kVis), visB = Math.min(sc.h, (sh - offYv) / kVis);
-    DBG.vis = [Math.round(visL), Math.round(visT), Math.round(visR), Math.round(visB), Math.round(kVis * 1000), sw, sh, Math.round(S.panX), Math.round(S.panY)];
-
-    var placed = [];
-    S.stArr.forEach(function (s) {
-      if (activeLine && s.name !== focusSt && (s.lines || []).indexOf(activeLine) < 0) return;
-      var r = s.isX ? 7.6 : 5.4;
-      placed.push([s.p[0] - r, s.p[1] - r, s.p[0] + r, s.p[1] + r]);
-    });
-    function hits(box) {
-      for (var i = 0; i < placed.length; i += 1) {
-        var b = placed[i];
-        if (box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) return true;
-      }
-      return false;
-    }
-    function textW(s, fKo, fNat) {
-      var w1 = 0, ko = s.ko || "";
-      for (var i = 0; i < ko.length; i += 1) w1 += hasCJK(ko[i]) ? fKo : fKo * 0.58;
-      var w2 = 0, nat = s.nat || "";
-      for (var j = 0; j < nat.length; j += 1) w2 += hasCJK(nat[j]) ? fNat : fNat * 0.58;
-      return Math.max(w1, w2);
-    }
-    var dirs = [
-      { a: "start", dx: 1, dy: -0.45 },
-      { a: "end", dx: -1, dy: -0.45 },
-      { a: "start", dx: 1, dy: 0.95 },
-      { a: "end", dx: -1, dy: 0.95 },
-      { a: "start", dx: 1, dy: -1.15 },
-      { a: "end", dx: -1, dy: -1.15 },
-      { a: "start", dx: 1, dy: 1.62 },
-      { a: "end", dx: -1, dy: 1.62 },
-      { a: "middle", dx: 0, dy: -1.18 },
-      { a: "middle", dx: 0, dy: 1.72 }
-    ];
-
-    var done = {};
-    function tryPlace(s, factor, mini) {
-      var g = s.lab;
-      if (!g) return false;
-      var fKo = (basePx * factor) / kNow;
-      var fNat = (basePx * factor * 0.74) / kNow;
-      var hasNat = !!s.nat && !mini;
-      var w = textW(s, fKo, hasNat ? fNat : 0);
-      var blockH = fKo * 1.1 + (hasNat ? fNat * 1.36 : 0);
-      var gap = (s.isX ? 9.4 : 7.2) + (basePx * 0.1) / kNow;
-      var isFocus = s.name === focusSt || !!(pathSet && pathSet.has(s.name));
-      for (var i = 0; i < dirs.length; i += 1) {
-        var d = dirs[i];
-        var left = d.a === "start" ? s.p[0] + gap : d.a === "end" ? s.p[0] - gap - w : s.p[0] - w / 2;
-        var top = d.dy < 0 ? s.p[1] + d.dy * (fKo * 0.9) - blockH * 0.42 : s.p[1] + d.dy * (fKo * 0.55);
-        var padW = 2 + 2.4 / kNow;
-        var box = [left - padW, top - fKo * 0.24 - padW * 0.4, left + w + padW, top + blockH + padW * 0.4];
-        if (box[0] < visL + 3 || box[2] > visR - 3 || box[1] < visT + fKo * 0.1 || box[3] > visB - fKo * 0.1) { DBG.bounds++; continue; }
-        if (!isFocus && hits(box)) { DBG.hit++; continue; }
-        var txt = g.querySelector("text");
-        var koEl = g.querySelector(".lab-ko");
-        var natEl = g.querySelector(".lab-nat");
-        var ax = d.a === "start" ? left : d.a === "end" ? left + w : left + w / 2;
-        txt.setAttribute("transform", "translate(0 " + num(top) + ")");
-        koEl.setAttribute("x", num(ax));
-        koEl.setAttribute("y", num(fKo * 0.88));
-        koEl.setAttribute("text-anchor", d.a);
-        koEl.style.fontSize = num(fKo) + "px";
-        koEl.style.strokeWidth = num(Math.max(1.3, fKo * 0.12)) + "px";
-        if (natEl) {
-          natEl.style.display = hasNat ? "" : "none";
-          natEl.setAttribute("x", num(ax));
-          natEl.setAttribute("y", num(fKo * 0.88 + fNat * 1.16));
-          natEl.setAttribute("text-anchor", d.a);
-          natEl.style.fontSize = num(fNat) + "px";
-          natEl.style.strokeWidth = num(Math.max(1.1, fNat * 0.13)) + "px";
-        }
-        g.classList.remove("hide");
-        placed.push(box);
-        return true;
-      }
-      return false;
-    }
-
-    var count = 0;
-    cands.forEach(function (s) {
-      if (s.lab) s.lab.classList.add("hide");
-      if (activeLine && s.name !== focusSt && (s.lines || []).indexOf(activeLine) < 0) s.skip = true;
-      else s.skip = false;
-    });
-    [[1, false], [0.87, false], [0.76, false], [0.66, true]].forEach(function (pass, pi) {
-      cands.forEach(function (s) {
-        if (done[s.name] || s.skip) return;
-        if (pi > 0 && (s.name === focusSt || (pathSet && pathSet.has(s.name)))) return;
-        if (tryPlace(s, pass[0], pass[1])) { done[s.name] = 1; count += 1; }
+    var labelBoxes = [], done = {};
+    [
+      { f: 1, mini: false, dots: true, far: false },
+      { f: 1, mini: false, dots: false, far: true },
+      { f: 0.88, mini: false, dots: false, far: true },
+      { f: 0.8, mini: true, dots: false, far: true }
+    ].forEach(function (pass) {
+      items.forEach(function (s) {
+        if (done[s.name]) return;
+        var sx = offX + s.p[0] * k, sy = offY + s.p[1] * k;
+        var r = (s.isX ? 6.3 : 4.1) * k;
+        if (placeStationLabel(s, sx, sy, r, px * pass.f, pass.mini, pass.dots, labelBoxes, dotsBoxes, bound, ctx, pass.far)) done[s.name] = 1;
       });
     });
-    S.labelCount = count;
+    S.labelCount = Object.keys(done).length;
   }
 
-  /* ── 팬·줌 ─────────────────────────────────────────────────── */
+  /* ── 팬·줌 (GPU transform + rAF 1회 반영) ─────────────────── */
+  function stageSize() {
+    var st = el("schStage");
+    if (st) { var w = st.clientWidth, h = st.clientHeight; if (w) S.sw = w; if (h) S.sh = h; }
+    S.svgRect = null;
+    return [S.sw || 380, S.sh || 460];
+  }
   function baseK() {
     var sc = S.scene;
-    var stage = el("schStage");
-    if (!sc || !stage) return 0.4;
-    return Math.min(stage.clientWidth / sc.w, stage.clientHeight / sc.h) || 0.4;
+    if (!sc) return 0.4;
+    if (!S.sw) stageSize();
+    return Math.min((S.sw || 380) / sc.w, (S.sh || 460) / sc.h) || 0.4;
   }
   function applyView() {
-    var stage = el("schStage");
-    var svg = el("schSvg");
+    var stage = el("schStage"), svg = el("schSvg"), canvas = el("schCanvas");
     if (!S.world || !S.scene || !stage) return;
-    var w = stage.clientWidth || 390, h = stage.clientHeight || 520;
-    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
-    var k = Math.min(w / S.scene.w, h / S.scene.h) * S.zoom;
+    if (!S.sw) stageSize();
+    var sw = S.sw || 390, sh = S.sh || 520;
+    var k = Math.min(sw / S.scene.w, sh / S.scene.h) * S.zoom;
     S.k = k;
-    var offX = (w - S.scene.w * k) / 2 + S.panX;
-    var offY = (h - S.scene.h * k) / 2 + S.panY;
-    S.world.setAttribute("transform", "translate(" + num(offX) + " " + num(offY) + ") scale(" + k.toFixed(4) + ")");
+    var offX = (sw - S.scene.w * k) / 2 + S.panX;
+    var offY = (sh - S.scene.h * k) / 2 + S.panY;
+    S.offX = offX; S.offY = offY;
+    var key = S.scene.w + "x" + S.scene.h;
+    if (S.vbKey !== key) {
+      svg.setAttribute("viewBox", "0 0 " + S.scene.w + " " + S.scene.h);
+      svg.style.width = S.scene.w + "px";
+      svg.style.height = S.scene.h + "px";
+      S.vbKey = key;
+    }
+    var tr = "translate3d(" + num(offX) + "px," + num(offY) + "px,0) scale(" + (Math.round(k * 10000) / 10000) + ")";
+    if (S.worldT !== tr) { (canvas || svg).style.transform = tr; S.worldT = tr; }
     svg.classList.toggle("zoomlo", S.zoom < 1.75);
   }
+  function scheduleView() {
+    if (S.rafView) return;
+    S.rafView = requestAnimationFrame(function () { S.rafView = 0; applyView(); });
+  }
+  function setMoving(on) {
+    var svg = el("schSvg"), st = el("schStage");
+    if (!svg) return;
+    if (on) { if (!S.moving) { S.moving = true; svg.classList.add("is-moving"); if (st) st.classList.add("is-moving"); } }
+    else if (S.moving) { S.moving = false; svg.classList.remove("is-moving"); if (st) st.classList.remove("is-moving"); }
+  }
+  function settle(delay) {
+    clearTimeout(S.settleTimer);
+    S.settleTimer = setTimeout(function () {
+      if (S.rafView) { cancelAnimationFrame(S.rafView); S.rafView = 0; applyView(); }
+      setMoving(false);
+      layoutLabels();
+    }, delay == null ? 120 : delay);
+  }
   function clampPan() {
-    var sc = S.scene, stage = el("schStage");
-    if (!sc || !stage) return;
+    var sc = S.scene;
+    if (!sc) return;
+    var sw = S.sw || 380, sh = S.sh || 460;
     var k = baseK() * S.zoom;
-    var maxX = Math.max(0, (sc.w * k - stage.clientWidth) / 2) + stage.clientWidth * 0.4;
-    var maxY = Math.max(0, (sc.h * k - stage.clientHeight) / 2) + stage.clientHeight * 0.4;
+    var maxX = Math.max(0, (sc.w * k - sw) / 2) + sw * 0.4;
+    var maxY = Math.max(0, (sc.h * k - sh) / 2) + sh * 0.4;
     S.panX = clamp(S.panX, -maxX, maxX);
     S.panY = clamp(S.panY, -maxY, maxY);
   }
@@ -8711,8 +8844,9 @@
     var maxSheet = Math.min(window.innerHeight * 0.96, 940);
     if (window.innerWidth >= 760) maxSheet = Math.min(window.innerHeight * 0.92, 900);
     var avail = Math.max(280, maxSheet - chrome);
-    var want = stage.clientWidth * (sc.h / sc.w);
+    var want = (stage.clientWidth || 380) * (sc.h / sc.w);
     stage.style.height = Math.round(clamp(want, 292, avail)) + "px";
+    stageSize();
   }
   function resetView(centerFocus) {
     S.zoom = 1;
@@ -8723,7 +8857,6 @@
     if (centerFocus && S.focus && S.focus.station && S.scene && S.scene.mode === "city") {
       var p = S.scene.proj.pts[S.focus.station];
       if (p) {
-        var stage = el("schStage");
         var z = S.scene.orderKeys.length > 14 ? 2.5 : 2.05;
         S.zoom = z;
         var k = baseK() * z;
@@ -8733,43 +8866,49 @@
     }
     setStageHeight();
     clampPan();
+    setMoving(false);
     applyView();
     clearTimeout(S.layoutTimer);
     S.layoutTimer = setTimeout(layoutLabels, 20);
   }
   function zoomAt(factor, cx, cy) {
-    var stage = el("schStage"), sc = S.scene;
-    if (!sc || !stage) return;
+    var sc = S.scene;
+    if (!sc) return;
+    if (!S.sw) stageSize();
+    var sw = S.sw || 380, sh = S.sh || 460;
     var oldK = baseK() * S.zoom;
-    var px = cx == null ? stage.clientWidth / 2 : cx;
-    var py = cy == null ? stage.clientHeight / 2 : cy;
-    var offX = (stage.clientWidth - sc.w * oldK) / 2 + S.panX;
-    var offY = (stage.clientHeight - sc.h * oldK) / 2 + S.panY;
+    var px = cx == null ? sw / 2 : cx;
+    var py = cy == null ? sh / 2 : cy;
+    var offX = (sw - sc.w * oldK) / 2 + S.panX;
+    var offY = (sh - sc.h * oldK) / 2 + S.panY;
     var wx = (px - offX) / oldK, wy = (py - offY) / oldK;
     S.zoom = clamp(S.zoom * factor, 1, maxZoom());
     var nk = baseK() * S.zoom;
-    S.panX = px - wx * nk - (stage.clientWidth - sc.w * nk) / 2;
-    S.panY = py - wy * nk - (stage.clientHeight - sc.h * nk) / 2;
+    S.panX = px - wx * nk - (sw - sc.w * nk) / 2;
+    S.panY = py - wy * nk - (sh - sc.h * nk) / 2;
     clampPan();
-    applyView();
+    setMoving(true);
+    scheduleView();
+    settle(120);
     var h = el("schHint"); if (h) h.classList.add("gone");
-    clearTimeout(S.layoutTimer);
-    S.layoutTimer = setTimeout(layoutLabels, 40);
   }
 
   var ptrs = new Map(), dragStart = null, pinchStart = null, moved = false;
 
   function localPoint(e) {
-    var r = el("schSvg").getBoundingClientRect();
+    var r = S.svgRect || (S.svgRect = el("schStage").getBoundingClientRect());
     return [e.clientX - r.left, e.clientY - r.top];
   }
   function onDown(e) {
     var svg = el("schSvg");
+    if (ptrs.size === 0) S.svgRect = el("schStage").getBoundingClientRect();
     if (svg.setPointerCapture) { try { svg.setPointerCapture(e.pointerId); } catch (_) {} }
-    ptrs.set(e.pointerId, localPoint(e));
+    var lp = localPoint(e);
+    ptrs.set(e.pointerId, lp);
     moved = false;
     if (ptrs.size === 1) {
-      dragStart = { p: localPoint(e), panX: S.panX, panY: S.panY };
+      dragStart = { p: lp, panX: S.panX, panY: S.panY };
+      setMoving(true);
     } else if (ptrs.size === 2) {
       var arr = Array.from(ptrs.values());
       pinchStart = {
@@ -8799,7 +8938,9 @@
         S.panX = dragStart.panX + dx;
         S.panY = dragStart.panY + dy;
         clampPan();
-        applyView();
+        setMoving(true);
+        scheduleView();
+        settle(120);
       }
     }
   }
@@ -8812,12 +8953,13 @@
       var wasDrag = moved;
       dragStart = null;
       moved = false;
-      if (!wasDrag && e.type === "pointerup") handleTap(e);
-      else if (wasDrag) { clearTimeout(S.layoutTimer); S.layoutTimer = setTimeout(layoutLabels, 90); }
+      if (!wasDrag && e.type === "pointerup") { setMoving(false); handleTap(e); }
+      else settle(120);
     }
   }
   function onWheel(e) {
     e.preventDefault();
+    if (!S.svgRect) S.svgRect = el("schStage").getBoundingClientRect();
     var p = localPoint(e);
     zoomAt(clamp(Math.pow(1.0016, -e.deltaY), 0.6, 1.6), p[0], p[1]);
   }

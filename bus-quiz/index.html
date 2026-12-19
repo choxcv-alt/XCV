@@ -785,6 +785,15 @@
     .sch-stage { position: relative; flex: 1 1 auto; min-height: 260px; height: min(62dvh, 560px); overflow: hidden; border-top: 1px solid rgba(90, 160, 220, 0.2); background-color: #050a13; background-image: radial-gradient(circle at 50% 40%, rgba(34, 211, 238, 0.1), transparent 62%), linear-gradient(rgba(90, 160, 220, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(90, 160, 220, 0.055) 1px, transparent 1px); background-size: auto, 34px 34px, 34px 34px; }
     .sch-svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
     .sch-svg:active { cursor: grabbing; }
+    .sch-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: translate3d(0px,0px,0) scale(0.4); will-change: auto; }
+    .sch-stage.is-moving .sch-canvas { will-change: transform; }
+    .sch-stage.is-moving .sch-path-core, .sch-stage.is-moving .sch-focus-ring { animation-play-state: paused !important; }
+    .sch-stage.is-moving .sch-region.conquered .rg-card, .sch-stage.is-moving .rg-mini .mini-lane.lit, .sch-stage.is-moving .sch-country.conquered .wc-card, .sch-stage.is-moving .sch-line.lit, .sch-stage.is-moving .wc-mini .sch-line.lit { filter: none !important; }
+    .sch-stage.is-moving .rg-mini .mini-lane, .sch-stage.is-moving .rg-mini .mini-dot, .sch-stage.is-moving .mini-lane, .sch-stage.is-moving .sch-svg-list .sch-stop { transition: none !important; }
+    .mini-lab.hide { display: none; }
+    .wc-cell-lab.hide { display: none; }
+    .sch-svg-pan .sch-stop .lead { display: none; }
+    .sch-stop .dl-ko.hide, .sch-stop .dl-nat.hide { display: none; }
     .sch-line { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.18s ease, stroke-width 0.18s ease; }
     .sch-line-under { fill: none; stroke: #050b16; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; transition: opacity 0.18s ease; }
     .sch-svg.filtering .sch-line:not(.on), .sch-svg.filtering .sch-line-under:not(.on) { opacity: 0.07; }
@@ -923,7 +932,6 @@
     .rg-mini .mini-dot.sel { opacity: 1; fill: #fff; stroke: #22d3ee; stroke-width: 1.6; }
     .rg-mini text { font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans JP", sans-serif; pointer-events: none; }
     .rg-mini .mini-tag { fill: #fff; }
-    .sch-svg.zoomlo .mini-lab { display: none; }
     .sch-trunk-lab { pointer-events: none; }
     .sch-trunk-lab text { font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; letter-spacing: -0.02em; }
     .sch-backland { pointer-events: none; }
@@ -938,8 +946,8 @@
 <body data-group="kr">
   <nav id="xcvHubNav" aria-label="게임 전환 및 허브">
     <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
-    <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=23" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
-    <a class="bus active" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=23" aria-label="버스정류장 맞추기로 전환" aria-current="page">🚌 버스</a>
+    <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=24" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
+    <a class="bus active" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=24" aria-label="버스정류장 맞추기로 전환" aria-current="page">🚌 버스</a>
     <span class="xcv-nav-spacer"></span>
     <span class="xcv-nav-title">BUS · STOP QUIZ</span>
   </nav>
@@ -955,13 +963,20 @@
       if (/subway-quiz|bus-quiz/.test(p)) {
         /* 웹(GitHub Pages·로컬 미리보기) */
         if (a[0]) a[0].setAttribute("href", "../");
-        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=23");
-        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=23");
+        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=24");
+        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=24");
       } else if (/\/(subway|bus)(\/|$)/.test(p)) {
         /* 통합 앱 번들(www/subway/index.html, www/bus/index.html) */
         if (a[0]) a[0].setAttribute("href", "../index.html");
         if (a[1]) a[1].setAttribute("href", "../subway/index.html");
         if (a[2]) a[2].setAttribute("href", "../bus/index.html");
+      } else {
+        /* 피클 미니앱(샌드박스 iframe): 정적 https 주소를 새 창(앱 밖 브라우저)으로 연다.
+           target="_blank" rel="noopener noreferrer"가 없으면 탭해도 열리지 않는다. */
+        for (var i = 0; i < a.length; i += 1) {
+          a[i].setAttribute("target", "_blank");
+          a[i].setAttribute("rel", "noopener noreferrer");
+        }
       }
     })();
   </script>
@@ -1126,9 +1141,9 @@
 
   <div class="fever-burst" id="feverBurst" aria-hidden="true"></div>
 
-  <script src="sch-data.js?v=23"></script>
-  <script src="packs.js?v=23"></script>
-  <script src="transit-modes.js?v=23"></script>
+  <script src="sch-data.js?v=24"></script>
+  <script src="packs.js?v=24"></script>
+  <script src="transit-modes.js?v=24"></script>
   <script>
     "use strict";
     const PACKS = window.BUS_PACKS;
@@ -3486,7 +3501,8 @@
         var disp = shortLabel(bi.ko || sn, 7, 12);
         html += '<circle class="mini-dot" data-pack="' + esc(pid) + '" data-route="' + esc(r.r) + '" data-stop="' + esc(sn) + '" cx="' + num(x) + '" cy="' + num(cy) + '" r="4.6" fill="#0a1522" stroke="' + color + '" stroke-width="2"/>';
         html += '<text class="mini-mark" x="' + num(x) + '" y="' + num(cy + 2.4) + '" text-anchor="middle" font-size="5.8" font-weight="900" fill="#eaf7ff">' + (si + 1) + '</text>';
-        html += '<text class="mini-lab" x="' + num(x) + '" y="' + num(ly) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="#f2fbff" style="paint-order:stroke fill;stroke:#050a13;stroke-width:2.4px">' + esc(disp) + '</text>';
+        html += '<text class="mini-lab" data-pack="' + esc(pid) + '" data-stop="' + esc(sn) + '" data-route="' + esc(r.r) + '" x="' + num(x) + '" y="' + num(ly) + '" text-anchor="middle" font-size="8.4" font-weight="800" fill="#f2fbff" style="paint-order:stroke fill;stroke:#050a13;stroke-width:2.4px">' + esc(disp) + '</text>';
+        if (S.miniLabs) S.miniLabs.push({ pack: pid, x: x, cy: cy, side: up ? "up" : "down", dotR: 4.6, txt: disp, stop: sn, route: r.r });
         if (stopsOut) stopsOut.push({ n: sn, route: r.r, pack: pid, x: x, y: cy, color: color, seq: si + 1, total: n, s: stopData(sn, r.r) });
       });
       html += '</g>';
@@ -3508,7 +3524,8 @@
       html += '<line x1="' + num(cx0 + 56) + '" y1="' + num(cy) + '" x2="' + num(cx0 + cellW) + '" y2="' + num(cy) + '" stroke="' + color + '" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>';
       var dx = cx0 + 64;
       html += '<circle class="mini-dot" data-pack="' + esc(pid) + '" data-route="' + esc(r.r) + '" data-stop="' + esc(sn) + '" cx="' + num(dx) + '" cy="' + num(cy) + '" r="4.8" fill="#0a1522" stroke="' + color + '" stroke-width="2.2"/>';
-      html += '<text class="mini-lab" x="' + num(dx + 8) + '" y="' + num(cy + 3.4) + '" text-anchor="start" font-size="10" font-weight="800" fill="#f2fbff" style="paint-order:stroke fill;stroke:#050a13;stroke-width:2.6px">' + esc(disp) + '</text>';
+      html += '<text class="mini-lab" data-pack="' + esc(pid) + '" data-stop="' + esc(sn) + '" data-route="' + esc(r.r) + '" x="' + num(dx + 8) + '" y="' + num(cy + 3.4) + '" text-anchor="start" font-size="10" font-weight="800" fill="#f2fbff" style="paint-order:stroke fill;stroke:#050a13;stroke-width:2.6px">' + esc(disp) + '</text>';
+      if (S.miniLabs) S.miniLabs.push({ pack: pid, x: dx + 8, cy: cy, side: "right", dotR: 4.8, txt: disp, stop: sn, route: r.r });
       if (stopsOut) stopsOut.push({ n: sn, route: r.r, pack: pid, x: dx, y: cy, color: color, seq: 1, total: 1, s: stopData(sn, r.r) });
       html += '</g>';
     });
@@ -3547,6 +3564,7 @@
       connHtml += '<path class="sch-trunk" d="M' + num(ax) + ' ' + num(ay) + ' Q' + num(cx) + ' ' + num(cy) + ' ' + num(bx) + ' ' + num(by) + '" fill="none" stroke="' + (i % 2 ? c2 : c1) + '" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 8" opacity="0.78"/>';
     });
     var cardsHtml = "";
+    S.miniLabs = [];
     cards.forEach(function (c) {
       var pd = packData(c.key);
       var pstat = packPassportStat(c.key);
@@ -3555,7 +3573,7 @@
       var accent = metaInfo.c1 || "#38d6ff";
       var mini = drawPackMini(c, S.stops);
       var nat = (typeof PACK_NATIVE !== "undefined" && PACK_NATIVE[c.key]) || "";
-      cardsHtml += '<g class="sch-region' + (stamp >= 1 ? " conquered" : "") + '" data-pack="' + esc(c.key) + '" data-stamp="' + stamp + '">' +
+      cardsHtml += '<g class="sch-region' + (stamp >= 1 ? " conquered" : "") + '" data-pack="' + esc(c.key) + '" data-stamp="' + stamp + '" data-top="' + num(c.y - c.h / 2) + '">' +
         '<rect class="rg-card" x="' + num(c.x - c.w / 2) + '" y="' + num(c.y - c.h / 2) + '" width="' + num(c.w) + '" height="' + num(c.h) + '" rx="15" fill="rgba(6,16,30,.9)" stroke="' + accent + '" stroke-opacity=".55" stroke-width="1.8"/>' +
         '<rect class="rg-head" x="' + num(c.x - c.w / 2 + 1) + '" y="' + num(c.y - c.h / 2 + 1) + '" width="' + num(c.w - 2) + '" height="' + (CARD_HEAD - 6) + '" rx="14" fill="rgba(255,255,255,.045)"/>' +
         '<rect x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 9) + '" width="4" height="' + (CARD_HEAD - 22) + '" rx="2" fill="' + accent + '"/>' +
@@ -3569,6 +3587,11 @@
     });
     svg.innerHTML = '<g id="schWorld">' + back + '<g class="sch-conns">' + connHtml + '</g><g class="sch-regions">' + cardsHtml + '</g></g>';
     S.world = svg.querySelector("#schWorld");
+    S.worldT = ""; S.vbKey = "";
+    if (S.miniLabs && S.miniLabs.length) {
+      var mls = svg.querySelectorAll(".mini-lab");
+      S.miniLabs.forEach(function (L, i) { L.el = mls[i] || null; });
+    } else S.miniLabs = null;
     svg.classList.remove("sch-svg-list");
     svg.classList.add("sch-svg-pan");
     svg.style.height = "100%";
@@ -3587,7 +3610,7 @@
     resetViewInt();
     applyFilter();
     requestAnimationFrame(function () { fitStageHeightInt(); applyViewInt(); });
-    setTimeout(function () { if (S.open && S.scene === sc) { fitStageHeightInt(); applyViewInt(); } }, 120);
+    setTimeout(function () { if (S.open && S.scene === sc) { fitStageHeightInt(); applyViewInt(); layoutBusLabels(); } }, 120);
   }
 
   function buildWorldBusScene() {
@@ -3628,6 +3651,7 @@
     var sc = buildWorldBusScene();
     S.scene = sc;
     S.stops = [];
+    S.miniLabs = null;
     var svg = el("schSvg");
     svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
     svg.classList.remove("zoomlo");
@@ -3664,10 +3688,10 @@
         mini += '<g class="wc-mini" data-pack="' + esc(pid) + '">' + bars + '</g>' +
           '<text class="wc-cell-lab" x="' + num(cell.x + cell.w / 2) + '" y="' + num(inner.y + ccy * cellH + cellH - 2) + '" text-anchor="middle" font-size="8.6" font-weight="800" fill="#cfe6fa">' + esc(pd.label || pid) + '</text>';
       });
-      cardsHtml += '<g class="sch-country' + (conv ? " conquered" : "") + '" data-nation="' + esc(c.key) + '">' +
+      cardsHtml += '<g class="sch-country' + (conv ? " conquered" : "") + '" data-nation="' + esc(c.key) + '" data-top="' + num(c.y - c.h / 2) + '">' +
         '<rect class="wc-card" x="' + num(c.x - c.w / 2) + '" y="' + num(c.y - c.h / 2) + '" width="' + num(c.w) + '" height="' + num(c.h) + '" rx="15" fill="rgba(6,16,30,.92)" stroke="' + (mi.c1 || "#7c9cff") + '" stroke-opacity=".6" stroke-width="1.8"/>' +
         '<rect x="' + num(c.x - c.w / 2 + 1) + '" y="' + num(c.y - c.h / 2 + 1) + '" width="' + num(c.w - 2) + '" height="' + (HEADW - 4) + '" rx="14" fill="rgba(255,255,255,.05)"/>' +
-        '<text x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 20) + '" font-size="15.5" font-weight="900" fill="#f4fbff">' + g.flag + ' ' + esc(g.label) + '</text>' +
+        '<text class="wc-name" x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 20) + '" font-size="15.5" font-weight="900" fill="#f4fbff">' + g.flag + ' ' + esc(g.label) + '</text>' +
         '<text class="rg-sub" x="' + num(c.x - c.w / 2 + 10) + '" y="' + num(c.y - c.h / 2 + 32) + '" font-size="9" font-weight="700" fill="#8fb2cf">' + t.packs + '권역 · ' + t.stops + '정류장 · ' + t.routes + '노선</text>' +
         '<text class="wc-pct" x="' + num(c.x + c.w / 2 - 10) + '" y="' + num(c.y - c.h / 2 + 21) + '" text-anchor="end" font-size="10.5" font-weight="900" fill="' + (conv ? "#ffd87a" : "#6f8aa6") + '">' + (conv ? "🥉 " : "미개척 ") + pct + '%</text>' +
         mini +
@@ -3675,6 +3699,11 @@
     });
     svg.innerHTML = '<g id="schWorld">' + back + '<g class="sch-countries">' + cardsHtml + '</g></g>';
     S.world = svg.querySelector("#schWorld");
+    S.worldT = ""; S.vbKey = "";
+    if (S.miniLabs && S.miniLabs.length) {
+      var mls = svg.querySelectorAll(".mini-lab");
+      S.miniLabs.forEach(function (L, i) { L.el = mls[i] || null; });
+    } else S.miniLabs = null;
     svg.classList.remove("sch-svg-list");
     svg.classList.add("sch-svg-pan");
     svg.style.height = "100%";
@@ -3691,7 +3720,7 @@
     applyPassportGlow();
     resetViewInt();
     requestAnimationFrame(function () { fitStageHeightInt(); applyViewInt(); });
-    setTimeout(function () { if (S.open && S.scene === sc) { fitStageHeightInt(); applyViewInt(); } }, 120);
+    setTimeout(function () { if (S.open && S.scene === sc) { fitStageHeightInt(); applyViewInt(); layoutBusLabels(); } }, 120);
   }
 
   function applyPassportGlow() {
@@ -3732,12 +3761,349 @@
     }
   }
 
-  /* ── 통합 지도 팬·줌 ─────────────────────────────────────── */
+  /* ═══════════════════════════════════════════════════════════
+     🏷️ 버스 라벨 레이아웃 v2 — 화면(px) 기준, 줌에 따라 같이 커진다
+     ═══════════════════════════════════════════════════════════ */
+  function textWpx(txt, px) {
+    var w = 0, t = String(txt || "");
+    for (var i = 0; i < t.length; i += 1) w += hasCJK(t[i]) ? px : px * 0.56;
+    return w;
+  }
+  function boxHit(box, list, pad) {
+    for (var i = 0; i < list.length; i += 1) {
+      var b = list[i];
+      if (box[0] < b[2] + pad && box[2] > b[0] - pad && box[1] < b[3] + pad && box[3] > b[1] - pad) return true;
+    }
+    return false;
+  }
+  function updateBusType() {
+    var svg = el("schSvg"), sc = S.scene, k = S.k || 0.4, z = Math.max(1, S.zoom || 1);
+    if (!svg || !sc || sc.mode !== "nation") return;
+    var namePx = clamp(10.6 * Math.pow(z, 0.42), 10.6, 24);
+    var nw = Math.min(namePx / k, 29);
+    var subTarget = namePx * 0.62;
+    var sw = Math.min(subTarget / k, Math.max(6, (39 - 25 - nw * 0.16) / 0.86));
+    var showSub = sw * k >= 6.3;
+    svg.querySelectorAll(".sch-region").forEach(function (g) {
+      var top = parseFloat(g.getAttribute("data-top") || "0");
+      var ny = top + Math.max(24, nw * 0.86 + 2.5);
+      var nm = g.querySelector(".rg-name");
+      if (nm) { nm.setAttribute("font-size", num(nw)); nm.setAttribute("y", num(ny)); }
+      var nt = g.querySelector(".rg-nat"); if (nt) { nt.style.display = showSub ? "" : "none"; nt.setAttribute("font-size", num(sw)); }
+      var sb = g.querySelector(".rg-sub");
+      if (sb) {
+        sb.style.display = showSub ? "" : "none";
+        sb.setAttribute("font-size", num(sw));
+        sb.setAttribute("y", num(top + Math.max(38, ny + (sw * 0.86 + 1))));
+      }
+      var pc = g.querySelector(".rg-pct text");
+      if (pc) {
+        pc.style.display = showSub ? "" : "none";
+        pc.setAttribute("font-size", num(sw));
+        pc.setAttribute("y", num(top + Math.max(38, ny + (sw * 0.86 + 1))));
+      }
+    });
+  }
+
+  function layoutBusMiniLabels() {
+    var svg = el("schSvg"), sc = S.scene, k = S.k || 0.38, offX = S.offX, offY = S.offY;
+    if (!svg || !sc || sc.mode !== "nation" || !k || offX == null) return;
+    var sw = S.sw || 380, sh = S.sh || 460;
+    updateBusType();
+    if (!S.miniLabs || !S.miniLabs.length) { S.labelCount = 0; return; }
+    var byPack = {};
+    S.miniLabs.forEach(function (L) { if (!L.el) return; (byPack[L.pack] = byPack[L.pack] || []).push(L); });
+    var dotsByPack = {};
+    (S.stops || []).forEach(function (o) { (dotsByPack[o.pack] = dotsByPack[o.pack] || []).push(o); });
+    var shown = 0;
+    sc.cards.forEach(function (card) {
+      var cwPx = card.w * k;
+      var labs = byPack[card.key] || [];
+      labs.forEach(function (L) { if (L.el) L.el.classList.add("hide"); });
+      if (cwPx < 190) return;
+      var x0 = offX + (card.x - card.w / 2) * k, y0 = offY + (card.y - card.h / 2) * k;
+      var vx0 = Math.max(x0 + 2, 1), vy0 = Math.max(y0 + CARD_HEAD * k, 1);
+      var vx1 = Math.min(x0 + cwPx - 2, sw - 1), vy1 = Math.min(y0 + card.h * k - 2, sh - 1);
+      if (vx1 - vx0 < 40 || vy1 - vy0 < 24) return;
+      var bound = [vx0, vy0, vx1, vy1];
+      var px = clamp(cwPx / 30, 10, 20);
+      var dots = (dotsByPack[card.key] || []).map(function (o) {
+        var sx = offX + o.x * k, sy = offY + o.y * k;
+        var rr = (o.total > 1 ? 4.6 : 4.8) * k + 0.5;
+        return [sx - rr, sy - rr, sx + rr, sy + rr];
+      });
+      var placed = [], done = {};
+      [
+        { f: 1, dots: true },
+        { f: 1, dots: false },
+        { f: 0.86, dots: false }
+      ].forEach(function (ps, pi) {
+        labs.forEach(function (L, idx) {
+          if (done[idx] || !L.el) return;
+          var sx = offX + L.x * k, sy = offY + L.cy * k;
+          if (sx < bound[0] - 30 || sx > bound[2] + 30 || sy < bound[1] - 30 || sy > bound[3] + 30) return;
+          var f = px * ps.f;
+          var w = textWpx(L.txt, f);
+          var r = L.dotR * k;
+          var blkH = f * 1.14;
+          var upC = ["middle", sx - w / 2, sy - r - 2.5 - blkH];
+          var dnC = ["middle", sx - w / 2, sy + r + 3];
+          var cands;
+          if (L.side === "right") {
+            cands = [
+              ["start", sx + r + 2, sy - blkH * 0.72],
+              ["start", sx + r + 2, sy - blkH * 1.06],
+              ["start", sx + r + 2, sy + blkH * 0.05],
+              ["middle", sx - w / 2, sy - r - 2.5 - blkH],
+              ["middle", sx - w / 2, sy + r + 3]
+            ];
+          } else {
+            var first = L.side === "up" ? [upC, dnC] : [dnC, upC];
+            cands = first.concat([
+              ["start", sx + r + 2, sy - blkH * 0.56],
+              ["end", sx - r - 2 - w, sy - blkH * 0.56],
+              ["middle", sx - w / 2, sy - r - 2.5 - blkH - f * 0.95],
+              ["middle", sx - w / 2, sy + r + 3 + f * 0.95]
+            ]);
+          }
+          for (var i = 0; i < cands.length; i += 1) {
+            var cd = cands[i], bx = cd[1], by = cd[2];
+            var box = [bx, by, bx + w, by + blkH];
+            if (box[0] < bound[0] || box[2] > bound[2] || box[1] < bound[1] || box[3] > bound[3]) continue;
+            if (boxHit(box, placed, 3.0)) continue;
+            if (ps.dots && boxHit(box, dots, 0.5)) continue;
+            var ax = cd[0] === "start" ? bx : cd[0] === "end" ? bx + w : bx + w / 2;
+            var wf = f / k;
+            var wy = (by - offY) / k;
+            var wx = (ax - offX) / k;
+            L.el.setAttribute("x", num(wx)); L.el.setAttribute("y", num(wy + wf * 0.86));
+            L.el.setAttribute("text-anchor", cd[0]);
+            L.el.style.fontSize = num(wf) + "px";
+            L.el.style.strokeWidth = num(Math.max(1.4, wf * 0.2)) + "px";
+            L.el.classList.remove("hide");
+            placed.push(box); done[idx] = 1; shown += 1;
+            break;
+          }
+        });
+      });
+    });
+    S.labelCount = shown;
+  }
+
+  function updateBusWorldType() {
+    var svg = el("schSvg"), sc = S.scene, k = S.k || 0.38, z = Math.max(1, S.zoom || 1);
+    if (!svg || !sc || sc.mode !== "world") return;
+    var namePx = clamp(9.2 * Math.pow(z, 0.45), 9.2, 21);
+    var subPx = namePx * 0.64;
+    var showSub = subPx >= 6.9;
+    svg.querySelectorAll(".sch-country").forEach(function (g) {
+      var top = parseFloat(g.getAttribute("data-top") || "0");
+      var nw = namePx / k;
+      var nm = g.querySelector(".wc-name");
+      if (nm) { nm.setAttribute("font-size", num(nw)); nm.setAttribute("y", num(top + Math.max(17.5, nw * 0.86 + 2.2))); }
+      var sb = g.querySelector(".rg-sub");
+      if (sb) { sb.style.display = showSub ? "" : "none"; sb.setAttribute("font-size", num(subPx / k)); sb.setAttribute("y", num(top + Math.max(17.5, nw * 0.86 + 2.2) + (subPx / k) * 1.3)); }
+      var pc = g.querySelector(".wc-pct");
+      if (pc) { pc.style.display = showSub ? "" : "none"; pc.setAttribute("font-size", num(subPx / k)); pc.setAttribute("y", num(top + Math.max(20, nw * 0.86 + 3))); }
+    });
+  }
+  function layoutBusWorldLabels() {
+    var svg = el("schSvg"), sc = S.scene, k = S.k || 0.38;
+    if (!svg || !sc || sc.mode !== "world" || !k) return;
+    updateBusWorldType();
+    var z = Math.max(1, S.zoom || 1);
+    var px = clamp(8.8 * Math.pow(z, 0.46), 8.8, 16);
+    var shown = 0;
+    sc.cards.forEach(function (c) {
+      var HEADW = 38;
+      var inner = { x: c.x - c.w / 2 + 8, y: c.y - c.h / 2 + HEADW + 2, w: c.w - 16, h: c.h - HEADW - 10 };
+      var nc = c.packs.length;
+      var cols = Math.ceil(Math.sqrt(nc));
+      var cellW = inner.w / cols;
+      var g = svg.querySelector('.sch-country[data-nation="' + cssEsc(c.key) + '"]');
+      if (!g) return;
+      g.querySelectorAll(".wc-cell-lab").forEach(function (t) {
+        var txt = t.getAttribute("data-txt");
+        if (!txt) { txt = t.textContent; t.setAttribute("data-txt", txt); }
+        var maxW = cellW * k - 2;
+        var f = px, tw = textWpx(txt, f);
+        if (tw > maxW) { f = f * (maxW / tw); if (f < 6.6) { t.classList.add("hide"); return; } }
+        t.classList.remove("hide");
+        t.style.fontSize = num(f / k) + "px";
+        shown += 1;
+      });
+    });
+    S.labelCount = shown;
+  }
+
+  function layoutDetailLabels() {
+    var svg = el("schSvg"), sc = S.scene, k = S.k, offX = S.offX, offY = S.offY;
+    if (!svg || !sc || sc.mode !== "detail" || !k || offX == null) return;
+    var labs = S.detailLabs;
+    if (!labs || !labs.length) { S.labelCount = 0; return; }
+    var sw = S.sw || 380, sh = S.sh || 460;
+    var z = Math.max(1, S.zoom || 1);
+    var basePx = clamp(10.4 * Math.pow(z, 0.45), 10.4, 23);
+    var bound = [2, 2, sw - 2, sh - 2];
+    var dots = labs.map(function (L) {
+      var sx = offX + L.x * k, sy = offY + L.y * k;
+      var r = 13 * k + 2.4;
+      return [sx - r, sy - r, sx + r, sy + r];
+    });
+    labs.forEach(function (L) {
+      L.placed = 0;
+      if (L.koEl) L.koEl.textContent = L.ko;
+      if (L.natEl) L.natEl.textContent = L.nat;
+    });
+    var placed = [];
+    var shown = 0;
+    [
+      { f: 1, dots: true },
+      { f: 1, dots: false },
+      { f: 0.84, dots: false },
+      { f: 0.74, dots: false }
+    ].forEach(function (ps) {
+      labs.forEach(function (L) {
+        if (L.placed) return;
+        var sx = offX + L.x * k, sy = offY + L.y * k;
+        if (sx < -90 || sx > sw + 90 || sy < -70 || sy > sh + 70) return;
+        var f = basePx * ps.f;
+        var hasNat = !!L.nat;
+        var fn = f * 0.72;
+        var w = textWpx(L.ko, f);
+        if (hasNat) w = Math.max(w, textWpx(L.nat, fn));
+        var blkH = f * 1.14 + (hasNat ? fn * 1.2 : 0);
+        var r = 14.7 * k;
+        var upC = ["middle", sx - w / 2, sy - r - 2 - blkH];
+        var dnC = ["middle", sx - w / 2, sy + r + 2];
+        var cands = L.up ? [upC, dnC] : [dnC, upC];
+        cands = cands.concat([
+          ["start", sx + r + 2, sy - blkH * 0.5],
+          ["end", sx - r - 2 - w, sy - blkH * 0.5],
+          ["middle", sx - w / 2, sy - r - 2 - blkH - f * 0.85],
+          ["middle", sx - w / 2, sy + r + 2 + f * 0.85],
+          ["middle", sx - w / 2, sy - r - 2 - blkH - f * 1.75],
+          ["middle", sx - w / 2, sy + r + 2 + f * 1.75],
+          ["start", sx + r + 2 + f * 0.9, sy - blkH * 0.5],
+          ["end", sx - r - 2 - f * 0.9 - w, sy - blkH * 0.5],
+          ["start", sx + r + 2 + f * 0.9, sy - r - blkH],
+          ["end", sx - r - 2 - f * 0.9 - w, sy - r - blkH],
+          ["start", sx + r + 2 + f * 0.9, sy + r * 0.6],
+          ["end", sx - r - 2 - f * 0.9 - w, sy + r * 0.6]
+        ]);
+        for (var i = 0; i < cands.length; i += 1) {
+          var cd = cands[i], bx = cd[1], by = cd[2];
+          var box = [bx, by, bx + w, by + blkH];
+          if (box[0] < bound[0] || box[2] > bound[2] || box[1] < bound[1] || box[3] > bound[3]) continue;
+          if (boxHit(box, placed, 3.0)) continue;
+          if (ps.dots && boxHit(box, dots, 0)) continue;
+          var wf = f / k, wfn = fn / k;
+          var wy = (by - offY) / k;
+          var ax = cd[0] === "start" ? bx : cd[0] === "end" ? bx + w : bx + w / 2;
+          var wx = (ax - offX) / k;
+          if (L.koEl) {
+            L.koEl.classList.remove("hide");
+            L.koEl.setAttribute("x", num(wx)); L.koEl.setAttribute("y", num(wy + wf * 0.86)); L.koEl.setAttribute("text-anchor", cd[0]);
+            L.koEl.style.fontSize = num(wf) + "px";
+            L.koEl.style.strokeWidth = num(Math.max(1.2, wf * 0.14)) + "px";
+          }
+          if (L.natEl) {
+            if (hasNat) {
+              L.natEl.classList.remove("hide");
+              L.natEl.setAttribute("x", num(wx)); L.natEl.setAttribute("y", num(wy + wf * 0.86 + wfn * 1.12)); L.natEl.setAttribute("text-anchor", cd[0]);
+              L.natEl.style.fontSize = num(wfn) + "px";
+              L.natEl.style.strokeWidth = num(Math.max(1.0, wfn * 0.15)) + "px";
+            } else L.natEl.classList.add("hide");
+          }
+          L.placed = 1; placed.push(box); shown += 1;
+          break;
+        }
+      });
+    });
+    // 마지막 패스: 이름이 길어 자리가 없으면 말줄임으로라도 표시
+    var byRoute = {};
+    labs.forEach(function (L, i) { (byRoute[L.route] = byRoute[L.route] || []).push(i); });
+    var slot = {};
+    Object.keys(byRoute).forEach(function (r) {
+      var idxs = byRoute[r].slice().sort(function (a, b) { return labs[a].x - labs[b].x; });
+      idxs.forEach(function (ix, j) {
+        var d = Infinity;
+        if (j > 0) d = Math.min(d, Math.abs(labs[ix].x - labs[idxs[j - 1]].x));
+        if (j < idxs.length - 1) d = Math.min(d, Math.abs(labs[idxs[j + 1]].x - labs[ix].x));
+        slot[ix] = (isFinite(d) ? d : 140) * k;
+      });
+    });
+    labs.forEach(function (L, ix) {
+      if (L.placed) return;
+      var sx = offX + L.x * k, sy = offY + L.y * k;
+      if (sx < -40 || sx > sw + 40 || sy < -40 || sy > sh + 40) return;
+      var f = basePx * 0.8;
+      var maxW = Math.max(26, (slot[ix] || 90) - 6);
+      var t = L.ko;
+      if (textWpx(t, f) > maxW) {
+        while (t.length > 1 && textWpx(t + "…", f) > maxW) t = t.slice(0, -1);
+        t = t + "…";
+      }
+      var w = textWpx(t, f);
+      var blkH = f * 1.14;
+      var r = 14.7 * k;
+      var upC = ["middle", sx - w / 2, sy - r - 2 - blkH];
+      var dnC = ["middle", sx - w / 2, sy + r + 2];
+      var cands = (L.up ? [upC, dnC] : [dnC, upC]).concat([
+        ["start", sx + r + 2, sy - blkH * 0.5],
+        ["end", sx - r - 2 - w, sy - blkH * 0.5],
+        ["middle", sx - w / 2, sy - r - 2 - blkH - f * 0.85],
+        ["middle", sx - w / 2, sy + r + 2 + f * 0.85]
+      ]);
+      for (var ci = 0; ci < cands.length; ci += 1) {
+        var cd = cands[ci], bx = cd[1], by = cd[2];
+        if (bx < bound[0] || bx + w > bound[2] || by < bound[1] || by + blkH > bound[3]) continue;
+        var box = [bx, by, bx + w, by + blkH];
+        if (boxHit(box, placed, 2.0)) continue;
+        var wf = f / k, wy = (by - offY) / k;
+        var ax = cd[0] === "start" ? bx : cd[0] === "end" ? bx + w : bx + w / 2;
+        if (L.koEl) {
+          L.koEl.textContent = t;
+          L.koEl.classList.remove("hide");
+          L.koEl.setAttribute("x", num((ax - offX) / k)); L.koEl.setAttribute("y", num(wy + wf * 0.86)); L.koEl.setAttribute("text-anchor", cd[0]);
+          L.koEl.style.fontSize = num(wf) + "px";
+          L.koEl.style.strokeWidth = num(Math.max(1.2, wf * 0.14)) + "px";
+        }
+        if (L.natEl) L.natEl.classList.add("hide");
+        L.placed = 1; placed.push(box); shown += 1;
+        break;
+      }
+    });
+    labs.forEach(function (L) {
+      if (L.placed) return;
+      if (L.koEl) L.koEl.classList.add("hide");
+      if (L.natEl) L.natEl.classList.add("hide");
+    });
+    S.labelCount = shown;
+  }
+
+  function layoutBusLabels() {
+    var sc = S.scene;
+    if (!sc) return;
+    if (sc.mode === "nation") { layoutBusMiniLabels(); return; }
+    if (sc.mode === "world") { layoutBusWorldLabels(); return; }
+    if (sc.mode === "detail") { layoutDetailLabels(); return; }
+  }
+
+  /* ── 통합·상세 지도 팬·줌 (GPU transform + rAF 1회 반영) ── */
   function isIntMode() { return !!(S.scene && (S.scene.mode === "nation" || S.scene.mode === "world")); }
+  function isPanMode() { return !!(S.scene && (S.scene.mode === "nation" || S.scene.mode === "world" || S.scene.mode === "detail")); }
+  function stageSizeInt() {
+    var st = el("schStage");
+    if (st) { var w = st.clientWidth, h = st.clientHeight; if (w) S.sw = w; if (h) S.sh = h; }
+    S.stRect = null;
+    return [S.sw || 380, S.sh || 460];
+  }
   function baseKInt() {
-    var sc = S.scene, stage = el("schStage");
-    if (!sc || !stage) return 0.4;
-    return Math.min(stage.clientWidth / sc.w, stage.clientHeight / sc.h) || 0.4;
+    var sc = S.scene;
+    if (!sc) return 0.4;
+    if (!S.sw) stageSizeInt();
+    return Math.min((S.sw || 380) / sc.w, (S.sh || 460) / sc.h) || 0.4;
   }
   function fitStageHeightInt() {
     var sc = S.scene, stage = el("schStage"), sheet = document.querySelector(".sch-sheet");
@@ -3746,40 +4112,74 @@
     var maxSheet = Math.min(window.innerHeight * 0.96, 940);
     if (window.innerWidth >= 760) maxSheet = Math.min(window.innerHeight * 0.92, 900);
     var avail = Math.max(280, maxSheet - chrome);
-    var want = stage.clientWidth * (sc.h / sc.w);
+    var want = (stage.clientWidth || 380) * (sc.h / sc.w);
     stage.style.height = Math.round(clamp(want, 292, avail)) + "px";
+    stageSizeInt();
   }
   function applyViewInt() {
-    var stage = el("schStage"), svg = el("schSvg");
+    var stage = el("schStage"), svg = el("schSvg"), canvas = el("schCanvas");
     if (!S.world || !S.scene || !stage) return;
-    var w = stage.clientWidth || 390, h = stage.clientHeight || 460;
-    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
-    var bk = Math.min(w / S.scene.w, h / S.scene.h) || 0.4;
+    if (!S.sw) stageSizeInt();
+    var sw = S.sw || 390, sh = S.sh || 460;
+    var bk = Math.min(sw / S.scene.w, sh / S.scene.h) || 0.4;
     var k = bk * S.zoom;
     S.bk = bk; S.k = k;
-    var offX = (w - S.scene.w * k) / 2 + S.panX;
-    var offY = (h - S.scene.h * k) / 2 + S.panY;
-    S.world.setAttribute("transform", "translate(" + num(offX) + " " + num(offY) + ") scale(" + k.toFixed(4) + ")");
+    var offX = (sw - S.scene.w * k) / 2 + S.panX;
+    var offY = (sh - S.scene.h * k) / 2 + S.panY;
+    S.offX = offX; S.offY = offY;
+    var key = S.scene.w + "x" + S.scene.h;
+    if (S.vbKey !== key) {
+      svg.setAttribute("viewBox", "0 0 " + S.scene.w + " " + S.scene.h);
+      svg.style.width = S.scene.w + "px";
+      svg.style.height = S.scene.h + "px";
+      S.vbKey = key;
+    }
+    var tr = "translate3d(" + num(offX) + "px," + num(offY) + "px,0) scale(" + (Math.round(k * 10000) / 10000) + ")";
+    if (S.worldT !== tr) { (canvas || svg).style.transform = tr; S.worldT = tr; }
     svg.classList.toggle("zoomlo", S.zoom < 1.75);
   }
+  function scheduleViewInt() {
+    if (S.rafView) return;
+    S.rafView = requestAnimationFrame(function () { S.rafView = 0; applyViewInt(); });
+  }
+  function setMovingInt(on) {
+    var svg = el("schSvg"), st = el("schStage");
+    if (!svg) return;
+    if (on) { if (!S.moving) { S.moving = true; svg.classList.add("is-moving"); if (st) st.classList.add("is-moving"); } }
+    else if (S.moving) { S.moving = false; svg.classList.remove("is-moving"); if (st) st.classList.remove("is-moving"); }
+  }
+  function settleInt(delay) {
+    clearTimeout(S.settleTimer);
+    S.settleTimer = setTimeout(function () {
+      if (S.rafView) { cancelAnimationFrame(S.rafView); S.rafView = 0; applyViewInt(); }
+      setMovingInt(false);
+      layoutBusLabels();
+    }, delay == null ? 120 : delay);
+  }
   function clampPanInt() {
-    var sc = S.scene, stage = el("schStage");
-    if (!sc || !stage) return;
+    var sc = S.scene;
+    if (!sc) return;
+    var sw = S.sw || 380, sh = S.sh || 460;
     var k = baseKInt() * S.zoom;
-    var maxX = Math.max(0, (sc.w * k - stage.clientWidth) / 2) + stage.clientWidth * 0.4;
-    var maxY = Math.max(0, (sc.h * k - stage.clientHeight) / 2) + stage.clientHeight * 0.4;
+    var maxX = Math.max(0, (sc.w * k - sw) / 2) + sw * 0.4;
+    var maxY = Math.max(0, (sc.h * k - sh) / 2) + sh * 0.4;
     S.panX = clamp(S.panX, -maxX, maxX);
     S.panY = clamp(S.panY, -maxY, maxY);
   }
   function resetViewInt() {
     S.zoom = 1; S.panX = 0; S.panY = 0; S.labelsCity = null;
     if (S.anim) { cancelAnimationFrame(S.anim); S.anim = null; }
+    setMovingInt(false);
     applyViewInt();
+    clearTimeout(S.layoutTimer);
+    S.layoutTimer = setTimeout(layoutBusLabels, 20);
   }
   function animateViewTo(zoom, panX, panY) {
     if (S.anim) { cancelAnimationFrame(S.anim); S.anim = null; }
     var z0 = S.zoom, x0 = S.panX, y0 = S.panY;
     var t0 = performance.now(), dur = 420;
+    clearTimeout(S.settleTimer);
+    setMovingInt(true);
     function step(now) {
       var p = Math.min(1, (now - t0) / dur);
       var e = 1 - Math.pow(1 - p, 3);
@@ -3789,25 +4189,29 @@
       clampPanInt();
       applyViewInt();
       if (p < 1) S.anim = requestAnimationFrame(step);
-      else S.anim = null;
+      else { S.anim = null; setMovingInt(false); layoutBusLabels(); }
     }
     S.anim = requestAnimationFrame(step);
   }
   function zoomAtInt(factor, cx, cy) {
-    var stage = el("schStage"), sc = S.scene;
-    if (!sc || !stage) return;
+    var sc = S.scene;
+    if (!sc) return;
+    if (!S.sw) stageSizeInt();
+    var sw = S.sw || 380, sh = S.sh || 460;
     var oldK = baseKInt() * S.zoom;
-    var px = cx == null ? stage.clientWidth / 2 : cx;
-    var py = cy == null ? stage.clientHeight / 2 : cy;
-    var offX = (stage.clientWidth - sc.w * oldK) / 2 + S.panX;
-    var offY = (stage.clientHeight - sc.h * oldK) / 2 + S.panY;
+    var px = cx == null ? sw / 2 : cx;
+    var py = cy == null ? sh / 2 : cy;
+    var offX = (sw - sc.w * oldK) / 2 + S.panX;
+    var offY = (sh - sc.h * oldK) / 2 + S.panY;
     var wx = (px - offX) / oldK, wy = (py - offY) / oldK;
     S.zoom = clamp(S.zoom * factor, 1, maxZoom());
     var nk = baseKInt() * S.zoom;
-    S.panX = px - wx * nk - (stage.clientWidth - sc.w * nk) / 2;
-    S.panY = py - wy * nk - (stage.clientHeight - sc.h * nk) / 2;
+    S.panX = px - wx * nk - (sw - sc.w * nk) / 2;
+    S.panY = py - wy * nk - (sh - sc.h * nk) / 2;
     clampPanInt();
-    applyViewInt();
+    setMovingInt(true);
+    scheduleViewInt();
+    settleInt(120);
     var h = el("schHint"); if (h) h.classList.add("gone");
   }
   function zoomToRegion(pid) {
@@ -3815,8 +4219,8 @@
     if (!sc || sc.mode !== "nation") return;
     var card = sc.cardByKey[pid];
     if (!card) return;
-    var stage = el("schStage");
-    var sw = stage.clientWidth || 380, sh = stage.clientHeight || 460;
+    if (!S.sw) stageSizeInt();
+    var sw = S.sw || 380, sh = S.sh || 460;
     var bk = baseKInt();
     var z = Math.min((sw * 0.92) / (card.w * bk), (sh * 0.86) / (card.h * bk));
     z = clamp(z, 1.6, maxZoom());
@@ -3827,6 +4231,7 @@
     var h = el("schHint"); if (h) h.classList.add("gone");
     animateViewTo(z, panX, panY);
   }
+
   function openGroupIntegrated(gid) {
     var meta = GROUP_META[gid] || "korea";
     if (!S.open) { open({ pack: meta }); return; }
@@ -3857,20 +4262,23 @@
     }
   }
 
-  /* ── 통합 지도 포인터 제스처 ─────────────────────────────── */
-  var busPtrs = new Map(), busDrag = null, busPinch = null, busMoved = false;
+  /* ── 통합·상세 지도 포인터 제스처 (rAF 1회 반영 + debounce) ── */
+  var busPtrs = new Map(), busDrag = null, busPinch = null, busMoved = false, busJustDragged = false;
   function busLocal(e) {
-    var r = el("schSvg").getBoundingClientRect();
+    var r = S.stRect || (S.stRect = el("schStage").getBoundingClientRect());
     return [e.clientX - r.left, e.clientY - r.top];
   }
   function busDown(e) {
-    if (!isIntMode()) return;
+    if (!isPanMode()) return;
     var svg = el("schSvg");
+    if (busPtrs.size === 0) S.stRect = el("schStage").getBoundingClientRect();
     if (svg.setPointerCapture) { try { svg.setPointerCapture(e.pointerId); } catch (_) {} }
-    busPtrs.set(e.pointerId, busLocal(e));
+    var lp = busLocal(e);
+    busPtrs.set(e.pointerId, lp);
     busMoved = false;
     if (busPtrs.size === 1) {
-      busDrag = { p: busLocal(e), panX: S.panX, panY: S.panY };
+      busDrag = { p: lp, panX: S.panX, panY: S.panY };
+      setMovingInt(true);
     } else if (busPtrs.size === 2) {
       var arr = Array.from(busPtrs.values());
       busPinch = {
@@ -3881,7 +4289,7 @@
     }
   }
   function busMove(e) {
-    if (!isIntMode() || !busPtrs.has(e.pointerId)) return;
+    if (!isPanMode() || !busPtrs.has(e.pointerId)) return;
     var p = busLocal(e);
     busPtrs.set(e.pointerId, p);
     if (busPtrs.size === 2 && busPinch) {
@@ -3900,12 +4308,14 @@
         S.panX = busDrag.panX + dx;
         S.panY = busDrag.panY + dy;
         clampPanInt();
-        applyViewInt();
+        setMovingInt(true);
+        scheduleViewInt();
+        settleInt(120);
       }
     }
   }
   function busUp(e) {
-    if (!isIntMode()) return;
+    if (!isPanMode()) return;
     var had = busPtrs.has(e.pointerId);
     busPtrs.delete(e.pointerId);
     if (busPtrs.size < 2) busPinch = null;
@@ -3914,22 +4324,32 @@
       var wasDrag = busMoved;
       busDrag = null;
       busMoved = false;
-      if (!wasDrag && e.type === "pointerup") busTapInt(e);
+      if (wasDrag) {
+        busJustDragged = true;
+        setTimeout(function () { busJustDragged = false; }, 80);
+        settleInt(120);
+      } else {
+        setMovingInt(false);
+        if (e.type === "pointerup" && isIntMode()) busTapInt(e);
+      }
     }
   }
   function busWheel(e) {
-    if (!isIntMode()) return;
+    if (!isPanMode()) return;
     e.preventDefault();
+    if (!S.stRect) S.stRect = el("schStage").getBoundingClientRect();
     var p = busLocal(e);
     zoomAtInt(clamp(Math.pow(1.0016, -e.deltaY), 0.6, 1.6), p[0], p[1]);
   }
+
   function busTapInt(e) {
     var stage = el("schStage");
     var r = stage.getBoundingClientRect();
     var k = S.k || baseKInt();
     var sc = S.scene;
-    var offX = (stage.clientWidth - sc.w * k) / 2 + S.panX;
-    var offY = (stage.clientHeight - sc.h * k) / 2 + S.panY;
+    if (!S.sw) stageSizeInt();
+    var offX = S.offX != null ? S.offX : (S.sw - sc.w * k) / 2 + S.panX;
+    var offY = S.offY != null ? S.offY : (S.sh - sc.h * k) / 2 + S.panY;
     var wx = (e.clientX - r.left - offX) / k;
     var wy = (e.clientY - r.top - offY) / k;
     if (sc.mode === "world") {
@@ -3992,7 +4412,7 @@
           '<button type="button" id="schFit" aria-label="전체 보기">⤢</button></div>' +
           '</div>' +
         '<div class="sch-stage sch-scroll" id="schStage">' +
-          '<svg class="sch-svg sch-svg-list" id="schSvg" xmlns="http://www.w3.org/2000/svg"></svg>' +
+          '<div class="sch-canvas" id="schCanvas"><svg class="sch-svg sch-svg-list" id="schSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>' +
           '<div class="sch-hint" id="schHint" hidden>끌어서 이동 · 두 손가락 확대 · 권역을 누르면 확대</div>' +
           '<div class="sch-pop" id="schPop" hidden></div>' +
         '</div>' +
@@ -4012,9 +4432,11 @@
     el("schFit").addEventListener("click", function () { if (S.scene) resetViewInt(); });
     if (window.ResizeObserver) {
       var ro = new ResizeObserver(function () {
-        if (!S.open || !isIntMode()) return;
-        fitStageHeightInt();
+        if (!S.open || !isPanMode()) return;
+        stageSizeInt();
         applyViewInt();
+        clearTimeout(S.layoutTimer);
+        S.layoutTimer = setTimeout(layoutBusLabels, 80);
       });
       ro.observe(el("schStage"));
     }
@@ -4105,11 +4527,13 @@
     if (S.anim) { cancelAnimationFrame(S.anim); S.anim = null; }
     var pd = packData(S.pack);
     var svg = el("schSvg");
-    S.scene = { mode: "detail", pack: S.pack };
-    svg.classList.remove("sch-svg-pan", "zoomlo");
-    svg.classList.add("sch-svg-list");
+    S.scene = { mode: "detail", pack: S.pack, w: 1000, h: 1000 };
+    svg.classList.remove("zoomlo");
+    svg.classList.add("sch-svg-list", "sch-svg-pan");
     var routes = pd.routes.filter(function (r) { return r.stops.length > 0; });
     S.stops = [];
+    S.miniLabs = null;
+    S.detailLabs = [];
     var body = "";
     var y = TOP;
 
@@ -4118,20 +4542,18 @@
       S.stops.push({ n: sn, route: rname, x: x, y: y, color: color, seq: seq, total: total, s: sdata });
       var g = '<g class="sch-stop" data-stop="' + esc(sn) + '" data-route="' + esc(rname) + '">';
       g += '<circle cx="' + num(x) + '" cy="' + num(y) + '" r="13" fill="#08131f" stroke="' + color + '" stroke-width="3.4"/>';
-      g += '<text x="' + num(x) + '" y="' + num(y + 4.6) + '" text-anchor="middle" font-size="11.5" font-weight="900" fill="#eaf7ff">' + seq + "</text>";
+      g += '<text class="dl-seq" x="' + num(x) + '" y="' + num(y + 4.6) + '" text-anchor="middle" font-size="11.5" font-weight="900" fill="#eaf7ff">' + seq + "</text>";
       var ly = up ? y - 26 : y + 44;
       g += '<line class="lead" x1="' + num(x) + '" y1="' + num(up ? y - 14 : y + 14) + '" x2="' + num(x) + '" y2="' + num(up ? ly + 4 : ly - 15) + '" stroke="' + color + '" stroke-width="1.4" opacity="0.55"/>';
       var bi = (typeof stopBilingual === "function") ? stopBilingual(sn) : { ko: sn, nat: "" };
       var ko = bi.ko || sn;
       var disp = ko.length > 14 ? ko.slice(0, 13) + "…" : ko;
-      var anc = "middle", tx = x;
-      if (x < 120) { anc = "start"; tx = Math.max(14, x - 12); }
-      else if (x > 880) { anc = "end"; tx = Math.min(986, x + 12); }
-      g += '<text x="' + num(tx) + '" y="' + num(ly) + '" text-anchor="' + anc + '" font-size="' + (hasCJK(disp) ? 17 : 15) + '" font-weight="800" fill="#f2fbff" style="paint-order:stroke fill;stroke:#050a13;stroke-width:4px">' + esc(disp) + "</text>";
-      if (bi.nat && bi.nat !== ko) {
-        var nat = bi.nat.length > 18 ? bi.nat.slice(0, 17) + "…" : bi.nat;
-        g += '<text x="' + num(tx) + '" y="' + num(ly + 17) + '" text-anchor="' + anc + '" font-size="11.5" font-weight="700" fill="#8fc5e6" style="paint-order:stroke fill;stroke:#050a13;stroke-width:3.4px">' + esc(nat) + "</text>";
+      var natD = (bi.nat && bi.nat !== ko) ? (bi.nat.length > 18 ? bi.nat.slice(0, 17) + "…" : bi.nat) : "";
+      g += '<text class="dl-ko" x="' + num(x) + '" y="' + num(ly) + '" text-anchor="middle" font-size="17" font-weight="800" fill="#f2fbff" style="paint-order:stroke fill;stroke:#050a13;stroke-width:4px">' + esc(disp) + "</text>";
+      if (natD) {
+        g += '<text class="dl-nat" x="' + num(x) + '" y="' + num(ly + 17) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8fc5e6" style="paint-order:stroke fill;stroke:#050a13;stroke-width:3.4px">' + esc(natD) + "</text>";
       }
+      S.detailLabs.push({ x: x, y: y, up: !!up, ko: disp, nat: natD, stop: sn, route: rname });
       return g + "</g>";
     }
 
@@ -4193,24 +4615,36 @@
     }
 
     var H = y + 30;
-    svg.setAttribute("viewBox", "0 0 1000 " + H);
+    S.scene.h = H;
+    S.worldT = ""; S.vbKey = "";
     svg.setAttribute("preserveAspectRatio", "xMinYMin meet");
-    svg.style.height = Math.round(H * 0.39) + "px";
-    svg.innerHTML = body;
+    svg.innerHTML = '<g id="schWorld">' + body + '</g>';
+    S.world = svg.querySelector("#schWorld");
+    var stopEls = svg.querySelectorAll(".sch-stop");
+    S.detailLabs.forEach(function (L, idx) {
+      var g = stopEls[idx]; if (!g) return;
+      L.g = g;
+      L.koEl = g.querySelector(".dl-ko");
+      L.natEl = g.querySelector(".dl-nat");
+      var lead = g.querySelector(".lead"); if (lead) lead.style.display = "none";
+      if (L.koEl) L.koEl.classList.add("hide");
+      if (L.natEl) L.natEl.classList.add("hide");
+    });
     var pop = el("schPop"); if (pop) pop.hidden = true;
     var stage = el("schStage");
     if (stage) {
-      stage.classList.add("sch-scroll");
-      stage.classList.remove("sch-pan");
-      var avail = Math.min(window.innerHeight * 0.96, 940) - 232;
-      stage.style.height = Math.round(clamp(H * (stage.clientWidth / 1000) + 6, 220, Math.max(240, avail))) + "px";
+      stage.classList.remove("sch-scroll");
+      stage.classList.add("sch-pan");
     }
-    var zbox = el("schZoom"); if (zbox) zbox.hidden = true;
+    var zbox = el("schZoom"); if (zbox) zbox.hidden = false;
     var hintD = el("schHint"); if (hintD) hintD.hidden = true;
     el("schTitleName").textContent = pd.label + " 노선도";
     el("schTitleSub").textContent = "ROUTE DIAGRAM · " + pd.routes.length + "노선 · " + pd.stops.length + "정류장";
     updateChips();
     applyFilter();
+    resetViewInt();
+    requestAnimationFrame(function () { fitStageHeightInt(); applyViewInt(); });
+    setTimeout(function () { if (S.open && S.scene && S.scene.mode === "detail") { fitStageHeightInt(); applyViewInt(); layoutBusLabels(); } }, 120);
   }
 
   function updateChips() {
@@ -4264,11 +4698,18 @@
 
   function scrollToRoute(rname) {
     if (!rname) return;
-    var g = el("schSvg").querySelector('.sch-lane[data-route="' + cssEsc(rname) + '"]');
+    var svg = el("schSvg");
+    var g = svg.querySelector('.sch-lane[data-route="' + cssEsc(rname) + '"]');
     if (!g) return;
-    var bb = g.getBoundingClientRect();
-    var st = el("schStage").getBoundingClientRect();
-    el("schStage").scrollTop += bb.top - st.top - 60;
+    if (!isPanMode() || !S.scene || S.scene.mode !== "detail") return;
+    var bb = null;
+    try { bb = g.getBBox(); } catch (_) {}
+    if (!bb) return;
+    var k = S.k || (baseKInt() * S.zoom);
+    var yc = bb.y + bb.height / 2;
+    S.panY = (S.scene.h / 2 - yc) * k;
+    clampPanInt();
+    applyViewInt();
   }
 
   function applyFilter() {
@@ -4290,7 +4731,7 @@
 
   /* ── 정류장 팝오버 ───────────────────────────────────────── */
   function onClick(e) {
-    if (isIntMode()) return;
+    if (isIntMode() || busJustDragged) return;
     var g = e.target.closest ? e.target.closest(".sch-stop") : null;
     if (!g) return;
     var nm = g.getAttribute("data-stop");
@@ -4441,7 +4882,7 @@
       window.XCV_MODES.passport.onChange(function () { if (S.open && isIntMode()) applyPassportGlow(); });
     }
     window.addEventListener("resize", function () {
-      if (S.open && isIntMode()) { fitStageHeightInt(); applyViewInt(); }
+      if (S.open && isPanMode()) { stageSizeInt(); fitStageHeightInt(); applyViewInt(); clearTimeout(S.layoutTimer); S.layoutTimer = setTimeout(layoutBusLabels, 120); }
     });
   }
 
