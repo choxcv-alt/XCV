@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#05070d" />
-  <meta name="description" content="NIGHT LINE ARCADE — 크라임씬 마피아, 막차 밀실 추리, 막차 생존기, 지하철·버스 퀴즈를 한곳에서." />
+  <meta name="description" content="NIGHT LINE ARCADE — 지하철 노선 맞추기와 버스정류장 맞추기. 5개국 도식화 노선도와 3개국어 음성 퀴즈를 한곳에서." />
   <title>NIGHT LINE ARCADE · 교통 퀴즈 아케이드</title>
   <link rel="icon" href="./subway-quiz/icon-192.png" />
   <style>
@@ -636,6 +636,31 @@
     .card--transit .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.34) 0%, transparent 46%), linear-gradient(150deg, #d1fae5 0%, #4ade80 45%, #f59e0b 100%); }
     .card--fighter .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.36) 0%, transparent 46%), linear-gradient(150deg, #ffe0e4 0%, #ff4d5e 42%, #b3122f 100%); }
 
+    /* 2-card hub layout */
+    .cards--duo {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2.4vw, 28px);
+      align-items: stretch;
+    }
+    .cards--duo .card {
+      gap: 18px;
+      padding: clamp(22px, 2.6vw, 32px);
+      min-height: clamp(320px, 46vh, 440px);
+    }
+    .cards--duo .icon-wrap { width: 84px; height: 84px; border-radius: 24px; }
+    .cards--duo .card h2 { font-size: clamp(22px, 2.6vw, 30px); }
+    .cards--duo .card p { font-size: clamp(13px, 1.4vw, 15px); color: #b7c7e2; }
+    .cards--duo .card-index { font-size: clamp(64px, 9vw, 112px); top: 6px; right: 20px; }
+    .cards--duo .card-foot { margin-top: auto; }
+    .cards--duo .card:nth-child(1) { animation-delay: 0.05s; }
+    .cards--duo .card:nth-child(2) { animation-delay: 0.16s; }
+    @media (max-width: 760px) {
+      .cards--duo { grid-template-columns: 1fr; gap: 14px; }
+      .cards--duo .card { min-height: 0; padding: 20px; gap: 14px; }
+      .cards--duo .icon-wrap { width: 72px; height: 72px; border-radius: 22px; }
+      .cards--duo .card h2 { font-size: clamp(20px, 5.6vw, 24px); }
+      .cards--duo .card-index { font-size: clamp(54px, 14vw, 78px); }
+    }
     .card.featured { grid-column: 1 / -1; }
     .featured .card-head { align-items: center; }
     .featured .badges { padding-top: 4px; }
@@ -710,102 +735,20 @@
         <span class="en">NIGHT LINE <em>ARCADE</em></span>
         <span class="ko">교통 퀴즈 아케이드</span>
       </h1>
-      <p class="lede">밤을 달리는 <strong>7개의 게임</strong> — 1:1 아케이드 격투부터 밀실 추리극, 막차 생존, 지하철·버스 퀴즈까지.<br />성우급 <strong>3개국어 음성</strong>과 손맛 있는 조작감으로 바로 플레이하세요.</p>
+      <p class="lede">밤을 달리는 <strong>2개의 게임</strong> — 지하철 노선 맞추기와 버스정류장 맞추기.<br />5개국 <strong>도식화 노선도</strong>와 성우급 <strong>3개국어 음성</strong>으로 바로 플레이하세요.</p>
       <div class="hero-stats" aria-label="서비스 특성">
-        <span class="stat-pill"><i></i><b>07</b> GAMES</span>
+        <span class="stat-pill"><i></i><b>02</b> GAMES</span>
         <span class="stat-pill"><i></i><b>3</b> LANGUAGES</span>
         <span class="stat-pill"><i></i>VOICE READY</span>
         <span class="stat-pill"><i></i>NO INSTALL · FREE PLAY</span>
       </div>
     </header>
 
-    <main class="cards">
-      <!-- 01 · FEATURED -->
-      <a class="card card--mafia featured reveal" href="./crime-mafia/" style="--delay: 0.05s;" aria-label="크라임씬 마피아 제로 아워 — ▶ PLAY">
-        <span class="card-sheen" aria-hidden="true" style="--delay: 1.2s;"></span>
+    <main class="cards cards--duo">
+      <!-- 01 · SUBWAY QUIZ -->
+      <a class="card card--subway reveal" href="./subway-quiz/?v=25" style="--delay: 0.05s;" aria-label="지하철 노선 맞추기 — ▶ PLAY">
+        <span class="card-sheen" aria-hidden="true" style="--delay: 2.4s;"></span>
         <span class="card-index" aria-hidden="true">01</span>
-        <div class="card-head">
-          <div class="icon-wrap"><span class="icon-emoji" aria-hidden="true">🎭</span></div>
-          <div class="badges">
-            <span class="badge badge--hot"><span class="pulse" aria-hidden="true"></span>FEATURED</span>
-            <span class="badge">밀실 추리 × 마피아</span>
-            <span class="badge badge--accent">NEW SEASON</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <h2>크라임씬 마피아 <span class="accent">: 제로 아워</span></h2>
-          <p>제로 아워의 밀실에 갇힌 플레이어들. AI 용의자와의 치열한 심문 대전, 서로의 정체를 숨기는 한 폰 파티, 매판 새롭게 뒤집히는 사건과 반전까지 — 목소리로 사건을 추리하세요.</p>
-          <div class="chips">
-            <span class="chip">🎙️ 3개국어 성우급 TTS</span>
-            <span class="chip">🧠 AI 대전 &amp; 토론</span>
-            <span class="chip">📱 한 폰 파티</span>
-            <span class="chip">🕵️ 매판 랜덤 사건</span>
-          </div>
-        </div>
-        <div class="card-foot">
-          <span class="genre-tag">Mystery · Social Deduction · AI Party</span>
-          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
-        </div>
-      </a>
-
-      <!-- 02 · MYSTERY MUD -->
-      <a class="card card--mystery reveal" href="./mystery-mud/" style="--delay: 0.14s;" aria-label="막차 밀실 추리 — ▶ PLAY">
-        <span class="card-sheen" aria-hidden="true" style="--delay: 3.1s;"></span>
-        <span class="card-index" aria-hidden="true">02</span>
-        <div class="card-head">
-          <div class="icon-wrap"><span class="icon-emoji" aria-hidden="true">🕵️</span></div>
-          <div class="badges">
-            <span class="badge badge--accent">밀실 추리</span>
-            <span class="badge">TEXT MUD</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <h2>🕵️ 막차 밀실 추리</h2>
-          <p>자정 막차에서 사라진 열쇠. 세 명의 용의자를 심문하고 흩어진 단서를 대조해 진범을 지목하라. 10개 스테이지의 밀실 사건이 기다린다.</p>
-          <div class="chips">
-            <span class="chip">🎙️ 음성 명령</span>
-            <span class="chip">🌐 3개국어</span>
-            <span class="chip">🔎 단서 대조 추리</span>
-          </div>
-        </div>
-        <div class="card-foot">
-          <span class="genre-tag">Locked-Room · Mystery · MUD</span>
-          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
-        </div>
-      </a>
-
-      <!-- 03 · TRANSIT MUD -->
-      <a class="card card--transit reveal" href="./transit-mud/" style="--delay: 0.22s;" aria-label="막차 생존기 : 라스트 트레인 — ▶ PLAY">
-        <span class="card-sheen" aria-hidden="true" style="--delay: 4.5s;"></span>
-        <span class="card-index" aria-hidden="true">03</span>
-        <div class="card-head">
-          <div class="icon-wrap"><span class="icon-emoji" aria-hidden="true">🚇</span></div>
-          <div class="badges">
-            <span class="badge badge--hot"><span class="pulse" aria-hidden="true"></span>REBUILT</span>
-            <span class="badge">2D 벨트스크롤 액션</span>
-            <span class="badge badge--accent">액션 로그라이크</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <h2>🚇 막차 생존기 <span class="accent">: 라스트 트레인</span></h2>
-          <p>2007 던파 감성의 2D 벨트스크롤 액션 로그라이크. KAI-07·LYNN으로 정전된 막차를 뚫고 5종 랜덤 보스에 맞선다. 4단 콤보 → 어퍼컷 공중 콤보 → 바닥 쓸기, 쿨타임 스킬 4종 + 각성기, 3택 1 유물과 일반·정예·정비실 분기 경로, 재시작 후에도 남는 영구 강화까지.</p>
-          <div class="chips">
-            <span class="chip">🥊 2 파이터 · 4단 콤보 &amp; 공중 추격</span>
-            <span class="chip">⚔️ 5종 랜덤 보스 (×5 멀티줄 HP)</span>
-            <span class="chip">🎴 3택 1 유물 · 분기 경로 · 영구 강화</span>
-            <span class="chip">🕹️ 오락실 8각 파이트스틱 · 3개국어 · 60FPS</span>
-          </div>
-        </div>
-        <div class="card-foot">
-          <span class="genre-tag">Belt-Scroll Action · Roguelike · 2007 Arcade</span>
-          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
-        </div>
-      </a>
-
-      <!-- 04 · SUBWAY QUIZ -->
-      <a class="card card--subway reveal" href="./subway-quiz/?v=24" style="--delay: 0.3s;" aria-label="지하철 노선 맞추기 — ▶ PLAY">
-        <span class="card-sheen" aria-hidden="true" style="--delay: 5.8s;"></span>
-        <span class="card-index" aria-hidden="true">04</span>
         <div class="card-head">
           <div class="icon-wrap"><img src="./subway-quiz/icon-192.png" alt="" /></div>
           <div class="badges">
@@ -816,10 +759,11 @@
         </div>
         <div class="card-body">
           <h2>🚇 지하철 노선 맞추기</h2>
-          <p>1~9호선 스피드, 환승 마스터, 60초 타임어택까지. 서울에서 도쿄·런던·뉴욕까지 나라별 팩으로 즐기는 노선 퀴즈.</p>
+          <p>1~9호선 스피드, 환승 마스터, 60초 타임어택까지. 서울에서 도쿄·런던·뉴욕·베를린까지 — <strong>39개 도시 246개 노선</strong>을 나라별 팩과 도식화 노선도로 즐기는 지하철 퀴즈.</p>
           <div class="chips">
             <span class="chip">🏁 60초 타임어택</span>
             <span class="chip">🌐 나라별 팩</span>
+            <span class="chip">🗺️ 5개국 도식화 노선도</span>
             <span class="chip">🎙️ 3개국어 음성</span>
           </div>
         </div>
@@ -829,10 +773,10 @@
         </div>
       </a>
 
-      <!-- 05 · BUS QUIZ -->
-      <a class="card card--bus reveal" href="./bus-quiz/?v=24" style="--delay: 0.38s;" aria-label="버스정류장 맞추기 — ▶ PLAY">
-        <span class="card-sheen" aria-hidden="true" style="--delay: 7.1s;"></span>
-        <span class="card-index" aria-hidden="true">05</span>
+      <!-- 02 · BUS QUIZ -->
+      <a class="card card--bus reveal" href="./bus-quiz/?v=25" style="--delay: 0.16s;" aria-label="버스정류장 맞추기 — ▶ PLAY">
+        <span class="card-sheen" aria-hidden="true" style="--delay: 4.8s;"></span>
+        <span class="card-index" aria-hidden="true">02</span>
         <div class="card-head">
           <div class="icon-wrap"><img src="./bus-quiz/icon-192.png" alt="" /></div>
           <div class="badges">
@@ -843,10 +787,11 @@
         </div>
         <div class="card-body">
           <h2>🚌 버스정류장 맞추기</h2>
-          <p>서울 버스 노선 색깔과 번호 체계, 정류장 퀴즈까지 — 달리는 도시의 길을 한눈에 맞혀라. 나라별 팩과 음성 플레이 지원.</p>
+          <p>서울 버스 노선 색깔과 번호 체계, 정류장 퀴즈까지 — 달리는 도시의 길을 한눈에 맞혀라. <strong>5개국 40개 도시 362문제</strong>를 나라별 팩과 도식화 노선도로 즐긴다.</p>
           <div class="chips">
             <span class="chip">🎨 노선 색깔</span>
             <span class="chip">🔢 번호 체계</span>
+            <span class="chip">🗺️ 5개국 도식화 노선도</span>
             <span class="chip">🌐 나라별 팩</span>
           </div>
         </div>
@@ -855,67 +800,11 @@
           <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
         </div>
       </a>
-
-      <!-- 06 · NEON FIST -->
-      <a class="card card--fighter reveal" href="./arcade-fighter/" style="--delay: 0.46s;" aria-label="NEON FIST 1:1 아케이드 격투 — ▶ PLAY">
-        <span class="card-sheen" aria-hidden="true" style="--delay: 8.6s;"></span>
-        <span class="card-index" aria-hidden="true">06</span>
-        <div class="card-head">
-          <div class="icon-wrap"><span class="icon-emoji" aria-hidden="true">🥊</span></div>
-          <div class="badges">
-            <span class="badge badge--hot"><span class="pulse" aria-hidden="true"></span>NEW</span>
-            <span class="badge">1:1 격투</span>
-            <span class="badge badge--accent">60FPS CANVAS</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <h2>🥊 NEON FIST <span class="accent">: 1:1 격투</span></h2>
-          <p>진·레이나·타이탄·제로-K, 성격 다른 네 파이터가 네온 스테이지에서 맞붙는다. 콤보·필살기·초필살기·자동 가드까지 정통 아케이드 문법을 60fps 캔버스에 담았습니다.</p>
-          <div class="chips">
-            <span class="chip">🥊 4 파이터 · 고유 필살기</span>
-            <span class="chip">🔥 콤보 &amp; 초필살기</span>
-            <span class="chip">📱 가상 아케이드 패드</span>
-            <span class="chip">🤖 5단계 AI · 연습 모드</span>
-          </div>
-        </div>
-        <div class="card-foot">
-          <span class="genre-tag">Fighting · Arcade · 60FPS Canvas</span>
-          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
-        </div>
-      </a>
-
-      <!-- 07 · CRIME SCENE : ZERO MYSTERY -->
-      <a class="card card--zero reveal" href="./crime-scene-zero/" style="--delay: 0.54s;" aria-label="크라임씬 제로 미스터리 — ▶ PLAY">
-        <span class="card-sheen" aria-hidden="true" style="--delay: 9.8s;"></span>
-        <span class="card-index" aria-hidden="true">07</span>
-        <div class="card-head">
-          <div class="icon-wrap"><span class="icon-emoji" aria-hidden="true">🧩</span></div>
-          <div class="badges">
-            <span class="badge badge--hot"><span class="pulse" aria-hidden="true"></span>NEW</span>
-            <span class="badge">밀실 추리 × AI 심리전</span>
-            <span class="badge badge--accent">30초 타임어택</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <h2>크라임씬 <span class="accent">: 제로 미스터리</span></h2>
-          <p>6개 사건 현장, 9가지 밀실 트릭, 12인의 용의자. 흩어진 단서 2개를 조합해 밀실을 깨고, AI 용의자들의 순차 공방전에 ⚖️ 이의 있음!으로 맞선 뒤, 30초 최후의 재판에서 범인을 지목하라.</p>
-          <div class="chips">
-            <span class="chip">🕵️ 6 시나리오 · 9 밀실 트릭</span>
-            <span class="chip">🧩 단서 조합 → 결정적 증거</span>
-            <span class="chip">⚖️ AI 공방전 · 이의 있음!</span>
-            <span class="chip">⏱️ 30초 타임어택 재판</span>
-          </div>
-        </div>
-        <div class="card-foot">
-          <span class="genre-tag">Locked-Room Mystery · AI Cross-Exam · Time Attack</span>
-          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
-        </div>
-      </a>
     </main>
 
     <footer>
       <span class="foot-brand">Night Line Arcade · Pickle Arcade Studio</span>
-      <span>모바일 홈 화면에 추가하면 앱처럼 실행됩니다 · 모든 게임 무료 플레이</span>
+      <span>모바일 홈 화면에 추가하면 앱처럼 실행됩니다 · 지하철·버스 노선 퀴즈 무료 플레이</span>
     </footer>
   </div>
 

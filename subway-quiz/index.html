@@ -2195,9 +2195,9 @@
     }
   
     /* ═══════════ 🗺️ 도식화 노선도 도감 (오프라인 SVG) ═══════════ */
-    .sch-overlay { position: fixed; inset: 0; z-index: 12000; display: flex; align-items: flex-end; justify-content: center; background: rgba(2, 6, 14, 0.78); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+    .sch-overlay { position: fixed; inset: 0; z-index: 12000; display: flex; align-items: flex-end; justify-content: center; background: rgba(2, 6, 14, 0.78); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); overscroll-behavior: contain; -webkit-overflow-scrolling: auto; }
     .sch-overlay[hidden] { display: none; }
-    .sch-sheet { position: relative; width: min(820px, 100%); height: auto; max-height: min(96dvh, 940px); display: flex; flex-direction: column; overflow: hidden; color: #eaf6ff; background: radial-gradient(120% 80% at 50% -10%, #10233f 0%, #070b14 58%, #040812 100%); border: 1px solid rgba(120, 200, 255, 0.16); border-bottom: none; border-radius: 22px 22px 0 0; box-shadow: 0 -18px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(34, 211, 238, 0.08); animation: schUp 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .sch-sheet { position: relative; width: min(820px, 100%); height: auto; max-height: min(96dvh, 940px); display: flex; flex-direction: column; overflow: hidden; color: #eaf6ff; background: radial-gradient(120% 80% at 50% -10%, #10233f 0%, #070b14 58%, #040812 100%); border: 1px solid rgba(120, 200, 255, 0.16); border-bottom: none; border-radius: 22px 22px 0 0; box-shadow: 0 -18px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(34, 211, 238, 0.08); animation: schUp 0.24s cubic-bezier(0.2, 0.8, 0.2, 1); overscroll-behavior: contain; }
     @keyframes schUp { from { transform: translateY(26px); opacity: 0.4; } to { transform: none; opacity: 1; } }
     @media (min-width: 760px) { .sch-overlay { align-items: center; } .sch-sheet { max-height: min(92vh, 900px); border-radius: 22px; border-bottom: 1px solid rgba(120, 200, 255, 0.16); } }
     .sch-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px 8px; padding-top: max(12px, env(safe-area-inset-top)); }
@@ -2229,10 +2229,12 @@
     .sch-chip .dot { width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), 0 0 8px currentColor; }
     .sch-chip.active { background: #f4fbff; color: #06121f; border-color: #fff; box-shadow: 0 0 14px rgba(120, 220, 255, 0.6); }
     .sch-chip.active .dot { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); }
+    .sch-chip em.bi-nat { font-style: normal; font-size: 9px; font-weight: 700; opacity: .72; margin-left: 3px; }
+    .sch-pline em.bi-nat { font-style: normal; font-size: 9px; font-weight: 700; opacity: .82; margin-left: 3px; }
     .sch-zoom { flex: 0 0 auto; display: flex; gap: 4px; }
     .sch-zoom button { width: 30px; height: 30px; border-radius: 9px; border: 1px solid rgba(140, 200, 255, 0.26); background: rgba(255, 255, 255, 0.07); color: #e8f7ff; font-size: 15px; font-weight: 800; line-height: 1; cursor: pointer; }
     .sch-zoom button:active { background: rgba(34, 211, 238, 0.3); }
-    .sch-stage { position: relative; flex: 1 1 auto; min-height: 260px; height: min(62dvh, 560px); overflow: hidden; border-top: 1px solid rgba(90, 160, 220, 0.2); background-color: #050a13; background-image: radial-gradient(circle at 50% 40%, rgba(34, 211, 238, 0.1), transparent 62%), linear-gradient(rgba(90, 160, 220, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(90, 160, 220, 0.055) 1px, transparent 1px); background-size: auto, 34px 34px, 34px 34px; }
+    .sch-stage { position: relative; flex: 1 1 auto; min-height: 260px; height: min(62dvh, 560px); overflow: hidden; touch-action: none; overscroll-behavior: contain; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; border-top: 1px solid rgba(90, 160, 220, 0.2); background-color: #050a13; background-image: radial-gradient(circle at 50% 40%, rgba(34, 211, 238, 0.1), transparent 62%), linear-gradient(rgba(90, 160, 220, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(90, 160, 220, 0.055) 1px, transparent 1px); background-size: auto, 34px 34px, 34px 34px; }
     .sch-svg { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
     .sch-svg:active { cursor: grabbing; }
     .sch-line { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.18s ease, stroke-width 0.18s ease; }
@@ -2266,7 +2268,7 @@
     .sch-legend { display: none; position: absolute; left: 10px; bottom: 10px; pointer-events: none; display: flex; flex-direction: column; gap: 2px; padding: 6px 10px; border-radius: 10px; background: rgba(5, 12, 24, 0.66); border: 1px solid rgba(110, 180, 230, 0.18); font-size: 9.5px; font-weight: 700; color: #b9dcf5; line-height: 1.35; }
     .sch-legend b { color: #ffffff; }
     .sch-legend i { font-style: normal; font-family: "JetBrains Mono", monospace; color: #5fd9f5; font-size: 9px; letter-spacing: -0.02em; }
-    .sch-pop { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 4; padding: 11px 12px 10px; border-radius: 16px; background: linear-gradient(180deg, rgba(12, 26, 45, 0.97), rgba(6, 14, 27, 0.97)); border: 1px solid rgba(95, 217, 245, 0.4); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.6), 0 0 18px rgba(34, 211, 238, 0.14); animation: schPop 0.16s ease; }
+    .sch-pop { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 4; padding: 11px 12px 10px; border-radius: 16px; touch-action: pan-y; overscroll-behavior: contain; background: linear-gradient(180deg, rgba(12, 26, 45, 0.97), rgba(6, 14, 27, 0.97)); border: 1px solid rgba(95, 217, 245, 0.4); box-shadow: 0 10px 34px rgba(0, 0, 0, 0.6), 0 0 18px rgba(34, 211, 238, 0.14); animation: schPop 0.16s ease; }
     @keyframes schPop { from { transform: translateY(8px); opacity: 0.2; } to { transform: none; opacity: 1; } }
     .sch-pop[hidden] { display: none; }
     .sch-pop-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
@@ -2303,7 +2305,7 @@
     .sch-trunk-lab { pointer-events: none; }
     .sch-trunk-lab text { font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; letter-spacing: -0.02em; }
     .sch-backland { pointer-events: none; }
-    .sch-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: translate3d(0px,0px,0) scale(0.4); will-change: auto; }
+    .sch-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: translate3d(0px,0px,0) scale(0.4); will-change: auto; touch-action: none; }
     .sch-stage.is-moving .sch-canvas { will-change: transform; }
     .sch-svg.is-moving .sch-path-core, .sch-svg.is-moving .sch-focus-ring { animation-play-state: paused !important; }
     .sch-svg.is-moving .sch-region.conquered .rg-card, .sch-svg.is-moving .rg-mini .sch-line.lit, .sch-svg.is-moving .rg-mini .sch-line-under.lit, .sch-svg.is-moving .sch-country.conquered .wc-card, .sch-svg.is-moving .sch-country .wc-mini .sch-line.lit, .sch-svg.is-moving .sch-path-glow, .sch-svg.is-moving .sch-focus-ring { filter: none !important; }
@@ -2370,8 +2372,8 @@
 <body>
   <nav id="xcvHubNav" aria-label="게임 전환 및 허브">
     <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
-    <a class="sub active" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=24" aria-label="지하철 노선 맞추기로 전환" aria-current="page">🚇 지하철</a>
-    <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=24" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
+    <a class="sub active" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=25" aria-label="지하철 노선 맞추기로 전환" aria-current="page">🚇 지하철</a>
+    <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=25" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
     <span class="xcv-nav-spacer"></span>
     <span class="xcv-nav-title">SUBWAY · LINE QUIZ</span>
   </nav>
@@ -2387,8 +2389,8 @@
       if (/subway-quiz|bus-quiz/.test(p)) {
         /* 웹(GitHub Pages·로컬 미리보기) */
         if (a[0]) a[0].setAttribute("href", "../");
-        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=24");
-        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=24");
+        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=25");
+        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=25");
       } else if (/\/(subway|bus)(\/|$)/.test(p)) {
         /* 통합 앱 번들(www/subway/index.html, www/bus/index.html) */
         if (a[0]) a[0].setAttribute("href", "../index.html");
@@ -2612,8 +2614,8 @@
     </section>
   </div>
 
-  <script src="sch-data.js?v=24"></script>
-  <script src="transit-modes.js?v=24"></script>
+  <script src="sch-data.js?v=25"></script>
+  <script src="transit-modes.js?v=25"></script>
   <script>
     const PACKS = {
       seoul: {
@@ -4290,7 +4292,39 @@
     }
     function biSpanHTML(ko, native) {
       const k = escHTML(ko);
-      return native ? `<span class="bi-ko">${k}</span><span class="bi-nat">${escHTML(native)}</span>` : k;
+      return (native && native !== ko) ? `<span class="bi-ko">${k}</span><span class="bi-nat">${escHTML(native)}</span>` : k;
+    }
+    function lineNativeName(pack, lk) {
+      const info = (pack && pack.lines && pack.lines[lk]) || null;
+      if (!info) return "";
+      const ko = info.koName || info.name || lk;
+      let c = info.native || "";
+      if (!c && info.name && info.name !== ko && !/[가-힣]/.test(info.name)) c = info.name;
+      if (!c) {
+        const al = info.aliases || [];
+        for (let i = 0; i < al.length; i += 1) {
+          if (/[\u3040-\u30ff\u3400-\u9fff]/.test(al[i]) && !/[가-힣]/.test(al[i]) && al[i] !== ko) { c = al[i]; break; }
+        }
+      }
+      if (!c && info.en && info.en !== ko && !/[가-힣]/.test(info.en)) c = info.en;
+      if (!c && info.name && /[가-힣]/.test(info.name)) {
+        /* 뉴욕 노선 색 이름 등: ‘1·2·3 (빨강)’ → ‘1·2·3 (Red)’ 처럼 모국어 표기 재구성 */
+        var COLOR_EN = { "빨강": "Red", "초록": "Green", "보라": "Purple", "파랑": "Blue", "노랑": "Yellow", "주황": "Orange", "회색": "Gray", "연두": "Lime", "갈색": "Brown", "셔틀": "Shuttle" };
+        var t = info.name.replace(/[가-힣]+/g, function (w) { return COLOR_EN[w] || w; });
+        if (!/[가-힣]/.test(t) && t !== ko) c = t;
+      }
+      return (c && c !== ko) ? c : "";
+    }
+    function lineBiHTML(pack, lk) {
+      const info = (pack && pack.lines && pack.lines[lk]) || {};
+      const ko = info.koName || info.name || lk;
+      const nat = lineNativeName(pack, lk);
+      return escHTML(ko) + (nat ? '<em class="bi-nat">' + escHTML(nat) + '</em>' : "");
+    }
+    function cityNameHTML(key) {
+      const lab = packLabelOf(key);
+      const nat = CITY_NATIVE[key] || "";
+      return escHTML(lab) + (nat && nat !== lab ? '<em class="bi-nat">' + escHTML(nat) + '</em>' : "");
     }
     function nationBilingual(id) {
       const n = NATIONS.find((x) => x.id === id) || NATIONS[0];
@@ -4325,7 +4359,7 @@
     }
     function stationDisplayText(st) {
       const b = stationBilingual(st);
-      return b.native ? `${b.ko} - ${b.native}` : b.ko;
+      return (b.native && b.native !== b.ko) ? `${b.ko} - ${b.native}` : b.ko;
     }
     const PACK_THEME = {
       seoul: { accent: "#0052A4", bar: "linear-gradient(90deg,#0052A4 0%,#00A84D 18%,#EF7C1C 36%,#00A5DE 54%,#996CAC 72%,#E6186C 90%)" },
@@ -7750,7 +7784,7 @@
         var cell = { x: inner.x + ccx * cellW + 2, y: inner.y + ccy * cellH + 2, w: cellW - 4, h: cellH - 16 };
         var mini = drawCityMini(getCityScene(ck), cell, 1.15, 0.9, false, true);
         miniHtml += '<g class="wc-mini" data-city="' + esc(ck) + '">' + mini.under + mini.over + '</g>' +
-          '<text class="wc-cell-lab rg-lab-hide" x="' + num(cell.x + cell.w / 2) + '" y="' + num(inner.y + ccy * cellH + cellH - 4) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#cfe6fa">' + esc(packLabelOf(ck)) + '</text>';
+          '<text class="wc-cell-lab rg-lab-hide" data-ko="' + esc(packLabelOf(ck)) + '" data-nat="' + esc(CITY_NATIVE[ck] || "") + '" data-yb="' + num(inner.y + ccy * cellH + cellH - 4) + '" x="' + num(cell.x + cell.w / 2) + '" y="' + num(inner.y + ccy * cellH + cellH - 4) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#cfe6fa">' + esc(packLabelOf(ck)) + ((CITY_NATIVE[ck] && CITY_NATIVE[ck] !== packLabelOf(ck)) ? '<tspan class="cn-nat" dy="1.06em" font-size="0.72em" font-weight="700" fill="#8fc5e6">' + esc(CITY_NATIVE[ck]) + '</tspan>' : "") + '</text>';
       });
       cardsHtml += '<g class="sch-country' + (conv ? " conquered" : "") + '" data-nation="' + esc(c.key) + '" data-top="' + num(c.y - c.h / 2) + '" data-left="' + num(c.x - c.w / 2) + '">' +
         '<rect class="wc-card" x="' + num(c.x - c.w / 2) + '" y="' + num(c.y - c.h / 2) + '" width="' + num(c.w) + '" height="' + num(c.h) + '" rx="15" fill="rgba(6,16,30,.92)" stroke="' + (meta.accent || "#7c9cff") + '" stroke-opacity=".6" stroke-width="1.8"/>' +
@@ -7834,8 +7868,17 @@
      · 줌에 따라 글씨 크기가 같이 자란다(너무 커지지 않게 완만하게).
      · 겹침 검사는 화면 픽셀로 수행 → 확대해도 라벨이 사라지지 않는다.
      ═══════════════════════════════════════════════════════════ */
+  var _subMeasureCtx = null;
   function textWpx(txt, px) {
-    var w = 0, t = String(txt || "");
+    var t = String(txt || "");
+    if (!t) return 0;
+    try {
+      if (!_subMeasureCtx) _subMeasureCtx = document.createElement("canvas").getContext("2d");
+      _subMeasureCtx.font = "800 " + px + "px Pretendard, 'Apple SD Gothic Neo', 'Noto Sans JP', 'Noto Sans', sans-serif";
+      var mw = _subMeasureCtx.measureText(t).width;
+      if (mw > 0) return mw;
+    } catch (_) {}
+    var w = 0;
     for (var i = 0; i < t.length; i += 1) w += hasCJK(t[i]) ? px : px * 0.58;
     return w;
   }
@@ -7873,7 +7916,8 @@
     };
   }
   function placeStationLabel(s, sx, sy, r, px, mini, dotBlock, placed, dotsBoxes, bound, ctx, far) {
-    var hasNat = !!s.nat && !mini;
+    /* 해외 역은 어떤 폴백 패스에서도 모국어를 생략하지 않는다 — 항상 한국어+모국어 2줄 병기 */
+    var hasNat = !!s.nat;
     var f = px, fn = px * 0.74;
     var w = textWpx(s.ko, f);
     if (hasNat) w = Math.max(w, textWpx(s.nat, fn));
@@ -7937,7 +7981,19 @@
     svg.querySelectorAll(".sch-region").forEach(function (g) {
       var nm = g.querySelector(".rg-name"); if (nm) nm.setAttribute("font-size", num(nw));
       var nt = g.querySelector(".rg-nat");
-      if (nt) { nt.style.display = showSub ? "" : "none"; nt.setAttribute("font-size", num(sw)); }
+      if (nt) {
+        /* 해외 도시 모국어는 줌과 무관하게 항상 병기 — 카드 헤더 폭에 맞게 폰트만 줄인다 */
+        var rc = g.querySelector(".rg-card");
+        var cardW = rc ? (parseFloat(rc.getAttribute("width")) || 300) : 300;
+        var nameW = nm ? textWpx(nm.textContent, nw) : 0;
+        var natF = sw;
+        var room = cardW - 22 - 12 - 8 - nameW;
+        var need = textWpx(nt.textContent, natF);
+        if (need > room && room > 0) natF = natF * (room / need);
+        if (room <= 0) natF = Math.min(natF, 6.2 / Math.max(0.05, k));
+        nt.style.display = "";
+        nt.setAttribute("font-size", num(Math.max(4.6 / Math.max(0.05, k), natF)));
+      }
       var sb = g.querySelector(".rg-sub");
       if (sb) { sb.style.display = showSub ? "" : "none"; sb.setAttribute("font-size", num(sw)); }
       var pc = g.querySelector(".rg-pct text");
@@ -7999,17 +8055,20 @@
       var g = svg.querySelector('.sch-country[data-nation="' + cssEsc(c.key) + '"]');
       if (!g) return;
       g.querySelectorAll(".wc-cell-lab").forEach(function (t) {
-        var txt = t.getAttribute("data-txt");
-        if (!txt) { txt = t.textContent; t.setAttribute("data-txt", txt); }
+        var koTxt = t.getAttribute("data-ko");
+        var natTxt = t.getAttribute("data-nat") || "";
+        if (koTxt == null) { koTxt = t.textContent; t.setAttribute("data-ko", koTxt); }
         var maxW = cellW * k - 2;
         var f = px;
-        var tw = textWpx(txt, f);
+        var tw = Math.max(textWpx(koTxt, f), natTxt ? textWpx(natTxt, f * 0.72) : 0);
         if (tw > maxW) {
           f = f * (maxW / tw);
-          if (f < 6.6) { t.style.display = "none"; return; }
+          if (f < 6.2) { t.style.display = "none"; return; }
         }
         t.style.display = "";
         t.style.fontSize = num(f / k) + "px";
+        var yb = parseFloat(t.getAttribute("data-yb") || "0");
+        t.setAttribute("y", num(yb - (natTxt ? (f * 0.76) / k : 0)));
         shown += 1;
       });
     });
@@ -8098,6 +8157,7 @@
   function animateViewTo(zoom, panX, panY, cb) {
     var stage = el("schStage"), sc = S.scene;
     if (!sc || !stage) return;
+    stopInertia();
     if (S.anim) { cancelAnimationFrame(S.anim); S.anim = null; }
     var z0 = S.zoom, x0 = S.panX, y0 = S.panY;
     var t0 = performance.now(), dur = 420;
@@ -8187,7 +8247,14 @@
       pathNames.map(function (n) { var p = stMap[n].p; return '<circle class="sch-path-dot" cx="' + num(p[0]) + '" cy="' + num(p[1]) + '" r="4.6"/>'; }).join("");
     S.world.appendChild(g);
     var hint = el("schHint");
-    if (hint) { hint.textContent = "🟢 초록 발광 = 최소 환승 경로 · 출발 " + (S.path.stations[0] || "") + " → " + (S.path.stations[S.path.stations.length - 1] || ""); hint.classList.remove("gone"); }
+    if (hint) {
+      var dispName = function (nm) {
+        var hit = S.stArr.filter(function (x) { return x.name === nm; })[0];
+        if (!hit) return nm;
+        return (hit.nat && hit.nat !== hit.ko) ? hit.ko + " (" + hit.nat + ")" : hit.ko;
+      };
+      hint.textContent = "🟢 초록 발광 = 최소 환승 경로 · 출발 " + dispName(S.path.stations[0] || "") + " → " + dispName(S.path.stations[S.path.stations.length - 1] || ""); hint.classList.remove("gone");
+    }
   }
 
   function focusPathView() {
@@ -8434,11 +8501,18 @@
       ro.observe(el("schStage"));
     }
     var svg = el("schSvg");
-    svg.addEventListener("pointerdown", onDown);
-    svg.addEventListener("pointermove", onMove);
-    svg.addEventListener("pointerup", onUp);
-    svg.addEventListener("pointercancel", onUp);
-    svg.addEventListener("wheel", onWheel, { passive: false });
+    var stageEl = el("schStage");
+    /* 포인터·터치를 스테이지 전체(여백 포함)에 바인딩 — 맵 밖 여백에서도 360° 자유 팬 */
+    stageEl.addEventListener("pointerdown", onDown);
+    stageEl.addEventListener("pointermove", onMove);
+    stageEl.addEventListener("pointerup", onUp);
+    stageEl.addEventListener("pointercancel", onUp);
+    stageEl.addEventListener("wheel", onWheel, { passive: false });
+    stageEl.addEventListener("touchstart", onTouchStart, { passive: true });
+    stageEl.addEventListener("touchmove", onTouchMove, { passive: false });
+    wrap.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+    wrap.addEventListener("gesturechange", function (e) { e.preventDefault(); });
+    wrap.addEventListener("contextmenu", function (e) { if (e.target && e.target.closest && e.target.closest("#schStage")) e.preventDefault(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && S.open) close(); });
   }
 
@@ -8503,6 +8577,7 @@
 
   /* ── 장면 렌더 ─────────────────────────────────────────────── */
   function renderScene() {
+    stopInertia();
     if (isMetaKey(S.city)) {
       if (S.city === "world") renderWorldScene();
       else renderNationScene();
@@ -8575,8 +8650,13 @@
     updateChips();
     var pth = (S.path && S.path.city === S.city) ? S.path : null;
     if (pth) {
+      var pathDisp = function (nm) {
+        var hit = stArr.filter(function (x) { return x.name === nm; })[0];
+        if (!hit) return nm;
+        return (hit.nat && hit.nat !== hit.ko) ? hit.ko + " (" + hit.nat + ")" : hit.ko;
+      };
       el("schTitleName").textContent = "🧭 " + packLabelOf(S.city) + " 최소 환승 경로";
-      el("schTitleSub").textContent = "TRANSFER ROUTE · " + pth.stations[0] + " → " + pth.stations[pth.stations.length - 1] + " · 환승 " + Math.max(0, (pth.lines || []).length - 1) + "회";
+      el("schTitleSub").textContent = "TRANSFER ROUTE · " + pathDisp(pth.stations[0]) + " → " + pathDisp(pth.stations[pth.stations.length - 1]) + " · 환승 " + Math.max(0, (pth.lines || []).length - 1) + "회";
     } else {
       el("schTitleName").textContent = packLabelOf(S.city) + " 노선도";
       el("schTitleSub").textContent = "SCHEMATIC MAP · " + stArr.length + "역 · " + sc.orderKeys.length + "노선";
@@ -8630,7 +8710,7 @@
           b.type = "button";
           b.className = "sch-chip" + (S.labelsCity === c.key ? " active" : "");
           var col = theme.accent || "#22d3ee";
-          b.innerHTML = '<span class="dot" style="background:' + col + ";color:" + col + '"></span>' + esc(packLabelOf(c.key)) + ' <b style="opacity:.6;font-weight:700;">' + c.sc.stMap.size + '</b>';
+          b.innerHTML = '<span class="dot" style="background:' + col + ";color:" + col + '"></span>' + cityNameHTML(c.key) + ' <b style="opacity:.6;font-weight:700;">' + c.sc.stMap.size + '</b>';
           b.addEventListener("click", function () { zoomToRegion(c.key); setTimeout(updateChips, 10); });
           box.appendChild(b);
         });
@@ -8644,7 +8724,7 @@
       b.type = "button";
       b.className = "sch-chip" + (S.filter === lk ? " active" : "");
       var col = info.color || "#7fb8dd";
-      b.innerHTML = '<span class="dot" style="background:' + col + ";color:" + col + '"></span>' + esc(info.name || lk);
+      b.innerHTML = '<span class="dot" style="background:' + col + ";color:" + col + '"></span>' + lineBiHTML(sc.pack, lk);
       b.addEventListener("click", function () {
         S.filter = S.filter === lk ? null : lk;
         updateChips();
@@ -8832,8 +8912,9 @@
     if (!sc) return;
     var sw = S.sw || 380, sh = S.sh || 460;
     var k = baseK() * S.zoom;
-    var maxX = Math.max(0, (sc.w * k - sw) / 2) + sw * 0.4;
-    var maxY = Math.max(0, (sc.h * k - sh) / 2) + sh * 0.4;
+    /* 상·하·좌·우·대각선 어느 끝이든 화면 중앙을 넘어 65% 지점까지 여유롭게 팬 */
+    var maxX = Math.max(0, (sc.w * k - sw) / 2) + sw * 0.65;
+    var maxY = Math.max(0, (sc.h * k - sh) / 2) + sh * 0.65;
     S.panX = clamp(S.panX, -maxX, maxX);
     S.panY = clamp(S.panY, -maxY, maxY);
   }
@@ -8849,6 +8930,7 @@
     stageSize();
   }
   function resetView(centerFocus) {
+    stopInertia();
     S.zoom = 1;
     S.panX = 0;
     S.panY = 0;
@@ -8874,6 +8956,7 @@
   function zoomAt(factor, cx, cy) {
     var sc = S.scene;
     if (!sc) return;
+    stopInertia();
     if (!S.sw) stageSize();
     var sw = S.sw || 380, sh = S.sh || 460;
     var oldK = baseK() * S.zoom;
@@ -8894,20 +8977,89 @@
   }
 
   var ptrs = new Map(), dragStart = null, pinchStart = null, moved = false;
+  var touchBlock = false;
 
   function localPoint(e) {
     var r = S.svgRect || (S.svgRect = el("schStage").getBoundingClientRect());
     return [e.clientX - r.left, e.clientY - r.top];
   }
+  /* ── 관성(플릭) 글라이드 — rAF + GPU translate3d, 60fps 유지 ── */
+  function stopInertia() {
+    if (S.inertiaRaf) { cancelAnimationFrame(S.inertiaRaf); S.inertiaRaf = 0; }
+    S.inertia = null;
+  }
+  function startInertia(vx, vy) {
+    stopInertia();
+    if (Math.hypot(vx, vy) < 0.05) return;
+    clearTimeout(S.settleTimer);
+    S.inertia = { vx: vx, vy: vy, last: performance.now() };
+    setMoving(true);
+    S.inertiaRaf = requestAnimationFrame(inertiaStep);
+  }
+  function inertiaStep(now) {
+    var st = S.inertia;
+    if (!st) return;
+    var dt = Math.min(40, Math.max(1, now - st.last));
+    st.last = now;
+    var dec = Math.pow(0.93, dt / 16.67);
+    st.vx *= dec; st.vy *= dec;
+    var nx = S.panX + st.vx * dt, ny = S.panY + st.vy * dt;
+    S.panX = nx; S.panY = ny;
+    clampPan();
+    if (S.panX !== nx) st.vx = 0;
+    if (S.panY !== ny) st.vy = 0;
+    if (S.rafView) { cancelAnimationFrame(S.rafView); S.rafView = 0; }
+    applyView();
+    if (Math.hypot(st.vx, st.vy) < 0.02) {
+      stopInertia();
+      settle(140);
+      return;
+    }
+    S.inertiaRaf = requestAnimationFrame(inertiaStep);
+  }
+  function dragVelocity() {
+    if (!dragStart || !dragStart.samples) return null;
+    var s = dragStart.samples, n = s.length;
+    if (n < 2) return null;
+    var now = performance.now(), last = s[n - 1];
+    if (now - last[2] > 85) return null;
+    var first = last;
+    for (var i = n - 2; i >= 0; i -= 1) {
+      if (last[2] - s[i][2] > 100) break;
+      first = s[i];
+    }
+    var dt = last[2] - first[2];
+    if (dt < 10) return null;
+    var vx = (last[0] - first[0]) / dt, vy = (last[1] - first[1]) / dt;
+    var sp = Math.hypot(vx, vy), cap = 5.5;
+    if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+    return [vx, vy];
+  }
+  function panIgnore(e) {
+    var t = e.target;
+    if (!t || !t.closest) return false;
+    return !!t.closest(".sch-pop, button, a, input, textarea, select, .sch-ribbon, .sch-legend");
+  }
+  function onTouchStart(e) {
+    var t = e.target;
+    touchBlock = !(t && t.closest && t.closest(".sch-pop, button, a, input, textarea, select, .sch-ribbon"));
+  }
+  function onTouchMove(e) {
+    if (touchBlock && e.cancelable) e.preventDefault();
+  }
   function onDown(e) {
-    var svg = el("schSvg");
-    if (ptrs.size === 0) S.svgRect = el("schStage").getBoundingClientRect();
-    if (svg.setPointerCapture) { try { svg.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (!S.open || !S.scene) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (panIgnore(e)) return;
+    stopInertia();
+    var stage = el("schStage");
+    if (ptrs.size === 0) S.svgRect = stage.getBoundingClientRect();
+    if (stage.setPointerCapture) { try { stage.setPointerCapture(e.pointerId); } catch (_) {} }
     var lp = localPoint(e);
     ptrs.set(e.pointerId, lp);
     moved = false;
     if (ptrs.size === 1) {
-      dragStart = { p: lp, panX: S.panX, panY: S.panY };
+      dragStart = { p: lp, panX: S.panX, panY: S.panY, samples: [[lp[0], lp[1], performance.now()]] };
       setMoving(true);
     } else if (ptrs.size === 2) {
       var arr = Array.from(ptrs.values());
@@ -8932,8 +9084,13 @@
       return;
     }
     if (ptrs.size === 1 && dragStart) {
+      var now = performance.now();
+      if (dragStart.samples) {
+        dragStart.samples.push([p[0], p[1], now]);
+        while (dragStart.samples.length > 8 || (dragStart.samples.length > 2 && now - dragStart.samples[0][2] > 140)) dragStart.samples.shift();
+      }
       var dx = p[0] - dragStart.p[0], dy = p[1] - dragStart.p[1];
-      if (Math.abs(dx) + Math.abs(dy) > 7) moved = true;
+      if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
       if (moved) {
         S.panX = dragStart.panX + dx;
         S.panY = dragStart.panY + dy;
@@ -8949,15 +9106,25 @@
     ptrs.delete(e.pointerId);
     if (ptrs.size < 2) pinchStart = null;
     if (!had) return;
+    if (ptrs.size === 1) {
+      /* 핀치에서 손가락 하나를 떼면 남은 손가락으로 바로 이어서 팬 */
+      var rest = Array.from(ptrs.values())[0];
+      dragStart = { p: rest, panX: S.panX, panY: S.panY, samples: [[rest[0], rest[1], performance.now()]] };
+      moved = true;
+      return;
+    }
     if (ptrs.size === 0) {
       var wasDrag = moved;
+      var vel = (wasDrag && e.type === "pointerup") ? dragVelocity() : null;
       dragStart = null;
       moved = false;
-      if (!wasDrag && e.type === "pointerup") { setMoving(false); handleTap(e); }
-      else settle(120);
+      if (vel && Math.hypot(vel[0], vel[1]) > 0.05) startInertia(vel[0], vel[1]);
+      else if (wasDrag) settle(120);
+      else { setMoving(false); if (e.type === "pointerup") handleTap(e); }
     }
   }
   function onWheel(e) {
+    if (!S.open) return;
     e.preventDefault();
     if (!S.svgRect) S.svgRect = el("schStage").getBoundingClientRect();
     var p = localPoint(e);
@@ -9038,13 +9205,13 @@
     });
     var chips = lines.map(function (lk) {
       var info = pack.lines[lk] || {};
-      return '<button class="sch-pline" type="button" data-line="' + esc(lk) + '" style="background:' + (info.color || "#7fb8dd") + '"><i></i><b>' + esc(info.name || lk) + "</b></button>";
+      return '<button class="sch-pline" type="button" data-line="' + esc(lk) + '" style="background:' + (info.color || "#7fb8dd") + '"><i></i><b>' + lineBiHTML(pack, lk) + "</b></button>";
     }).join("");
     var tag = lines.length >= 3 ? '<span class="sch-pop-tag">' + lines.length + "개 노선 환승</span>"
       : lines.length === 2 ? '<span class="sch-pop-tag">환승역</span>' : "";
     pop.innerHTML = '<div class="sch-pop-head"><div class="sch-pop-name"><b>' + esc(b.ko || s.name) + tag + "</b>" +
-      (b.native ? "<i>" + esc(b.native) + "</i>" : "") +
-      (integrated ? '<i style="opacity:.8">' + esc(packLabelOf(cityKey)) + '</i>' : "") +
+      (b.native && b.native !== (b.ko || s.name) ? "<i>" + esc(b.native) + "</i>" : "") +
+      (integrated ? '<i style="opacity:.8">' + esc(cityBilingual(cityKey)) + '</i>' : "") +
       '</div><button class="sch-pop-close" type="button" aria-label="닫기">✕</button></div>' +
       '<div class="sch-pop-lines">' + chips + "</div>" +
       (s.v.note ? '<p class="sch-pop-note">' + esc(s.v.note) + "</p>" : "") +
@@ -9095,6 +9262,7 @@
   function open(opts) {
     opts = opts || {};
     ensureUI();
+    stopInertia();
     el("schOverlay").hidden = false;
     document.body.classList.add("sch-open");
     S.open = true;
@@ -9131,6 +9299,7 @@
     }
   }
   function close() {
+    stopInertia();
     var ov = el("schOverlay");
     if (ov) ov.hidden = true;
     document.body.classList.remove("sch-open");

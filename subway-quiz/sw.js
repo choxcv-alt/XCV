@@ -1,10 +1,10 @@
-const CACHE = "subway-quiz-v12";
-/* 버전 쿼리(?v=24)를 붙인 파일은 index.html의 <script src>와 같은 주소로 맞춰 미리 캐시한다 */
+const CACHE = "subway-quiz-v13";
+/* 버전 쿼리(?v=25)를 붙인 파일은 index.html의 <script src>와 같은 주소로 맞춰 미리 캐시한다 */
 const PRECACHE = [
   "./",
   "./index.html",
-  "./sch-data.js?v=24",
-  "./transit-modes.js?v=24",
+  "./sch-data.js?v=25",
+  "./transit-modes.js?v=25",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
