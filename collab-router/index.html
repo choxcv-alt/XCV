@@ -362,26 +362,37 @@
 <body>
   <nav id="xcvHubNav" aria-label="게임 전환 및 허브">
     <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
-    <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=24" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
-    <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=24" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
+    <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=26" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
+    <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=26" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
     <a class="route active" href="https://choxcv-alt.github.io/XCV/collab-router/?v=1" aria-label="통합 콜라보 길찾기" aria-current="page">🧭 통합길찾기</a>
     <span class="xcv-nav-spacer"></span>
     <span class="xcv-nav-title">SUBWAY×BUS · COLLAB</span>
   </nav>
   <script>
-    /* 웹·통합앱 공용 전환 바. 통합 앱에서 hub-nav.js가 주입돼도 #xcvHubNav 중복 렌더 없이 이 바 하나만 쓴다. */
+    /* 웹·통합앱 공용 전환 바. 통합 앱에서 hub-nav.js가 주입돼도 #xcvHubNav 중복 렌더 없이 이 바 하나만 쓴다.
+       웹(GitHub Pages·로컬 미리보기): ../ · ../subway-quiz/?v=26 · ../bus-quiz/?v=26 · ./?v=1
+       통합 앱 번들(www/router/index.html): ../index.html · ../subway/index.html · ../bus/index.html · ../router/index.html
+       피클 미니앱(샌드박스 iframe): 절대 https 주소 + target="_blank" rel="noopener noreferrer" */
     (function () {
       if (document.getElementById("xcv-hubnav")) { var dup = document.getElementById("xcvHubNav"); if (dup) dup.remove(); window.__xcvHubNavReady = true; return; }
       window.__xcvHubNavReady = true;
       var p = String(location.pathname || "");
       var nav = document.getElementById("xcvHubNav");
       var a = nav ? nav.querySelectorAll("a") : [];
-      if (/collab-router/.test(p)) {
+      if (/(^|\/)(subway|bus|router)(\/|$)/.test(p)) {
+        /* 통합 앱 번들(www/subway/index.html, www/bus/index.html, www/router/index.html) */
+        if (a[0]) a[0].setAttribute("href", "../index.html");
+        if (a[1]) a[1].setAttribute("href", "../subway/index.html");
+        if (a[2]) a[2].setAttribute("href", "../bus/index.html");
+        if (a[3]) a[3].setAttribute("href", "../router/index.html");
+      } else if (/collab-router|subway-quiz|bus-quiz/.test(p)) {
+        /* 웹(GitHub Pages·로컬 미리보기) */
         if (a[0]) a[0].setAttribute("href", "../");
-        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=24");
-        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=24");
+        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=26");
+        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=26");
         if (a[3]) a[3].setAttribute("href", "./?v=1");
       } else {
+        /* 피클 미니앱(샌드박스 iframe): 정적 https 주소를 새 창(앱 밖 브라우저)으로 연다. */
         for (var i = 0; i < a.length; i += 1) {
           a[i].setAttribute("target", "_blank");
           a[i].setAttribute("rel", "noopener noreferrer");
@@ -431,7 +442,7 @@
 
     <section class="panel" aria-label="경로 조건">
       <div class="p-head">
-        <div class="p-title"><span class="dot"></span>출발 → 도착 · 날짜·시간 · 우선 옵션</div>
+        <div class="p-title"><span class="dot"></span>출발 → 도착 · 날짜·시간 · 수단·우선 옵션</div>
       </div>
       <div class="dest-grid">
         <div>
@@ -472,12 +483,16 @@
         <span class="time-pick"><select id="timeInput" class="time-select" aria-label="직접 시간 입력 (24시간)"></select><span class="time-caret" aria-hidden="true">▾</span></span><span class="time-note">24시간제</span>
       </div>
 
-      <div class="sub-label">⚡ 급행 · 우선 옵션</div>
-      <div class="chip-row" id="modeChips">
-        <button class="chip mode active" type="button" data-mode="time">⚡ 최단 시간</button>
-        <button class="chip mode" type="button" data-mode="transfer">🔄 최소 환승</button>
-        <button class="chip mode" type="button" data-mode="subway">🚇 지하철 우선</button>
-        <button class="chip mode" type="button" data-mode="bus">🚌 버스 직행 우선</button>
+      <div class="sub-label">🛣 수단 선택</div>
+      <div class="chip-row" id="vehicleChips">
+        <button class="chip mode active" type="button" data-vehicle="collab">🌐 콜라보(전체)</button>
+        <button class="chip mode" type="button" data-vehicle="subway">🚇 지하철</button>
+        <button class="chip mode" type="button" data-vehicle="bus">🚌 버스</button>
+      </div>
+      <div class="sub-label">⚡ 우선 기준</div>
+      <div class="chip-row" id="criterionChips">
+        <button class="chip mode active" type="button" data-criterion="time">⚡ 최단 시간</button>
+        <button class="chip mode" type="button" data-criterion="transfer">🔄 최소 환승</button>
       </div>
       <div class="toggle-row">
         <div>
@@ -486,7 +501,7 @@
         </div>
         <label class="switch"><input type="checkbox" id="detourToggle" checked aria-label="공사·지연 우회 자동 적용"><span class="track"></span></label>
       </div>
-      <button class="search-btn" id="searchBtn" type="button">🧭 콜라보 최적 경로 탐색</button>
+      <button class="search-btn" id="searchBtn" type="button">🧭 통합 최적 경로 탐색</button>
     </section>
 
     <section class="panel test-panel" aria-label="공사 중 테스트">
@@ -828,7 +843,8 @@
       to: null,
       dayType: "today",
       time: "13:00",
-      mode: "time",
+      vehicle: "collab",
+      criterion: "time",
       detourAuto: true,
       alerts: D.ALERTS || null,
       alertsLive: false,
@@ -1057,12 +1073,16 @@
         usedLines: Array.from(usedLines)
       }, info || {});
     }
+    /* 수단(vehicle: collab | subway | bus) × 우선 기준(criterion: time | transfer) 2축 점수 */
     function scoreRoute(route, mode) {
       const t = route.totalMin, x = route.transfers;
-      if (mode === "transfer") return t + x * 15;
-      if (mode === "subway") return (route.hasBus ? 200 : 0) + t + x * 2;
-      if (mode === "bus") return (route.hasBus ? 0 : 200) + t + x * 2;
-      return t;
+      const vehicle = (mode && mode.vehicle) || "collab";
+      const criterion = (mode && mode.criterion) || "time";
+      let penalty = 0;
+      if (vehicle === "subway") penalty += route.hasBus ? 200 : 0;
+      else if (vehicle === "bus") penalty += route.hasBus ? 0 : 200;
+      if (criterion === "transfer") return penalty + t + x * 15;
+      return penalty + t + (vehicle === "collab" ? 0 : x * 2);
     }
 
     /* ── 계획 수립 ────────────────────────────────────────── */
@@ -1071,9 +1091,12 @@
       const { blocked, lineDelay } = effectiveBlocks(cs, opts);
       const baseCfg = { blocked: blocked, lineDelay: lineDelay, prof: prof };
       const timeCfg = Object.assign({}, baseCfg);
-      const transferExtra = opts.mode === "transfer" ? 8.5 : 0;
+      const vehicle = opts.vehicle || "collab";
+      const criterion = opts.criterion || "time";
+      const modeOpt = { vehicle: vehicle, criterion: criterion };
+      const transferExtra = criterion === "transfer" ? 8.5 : 0;
       const cfgT = Object.assign({}, baseCfg, { transferExtra: transferExtra });
-      const out = { prof: prof, blocked: blocked, lineDelay: lineDelay, routes: [], baseline: null, mode: opts.mode, noRoute: false };
+      const out = { prof: prof, blocked: blocked, lineDelay: lineDelay, routes: [], baseline: null, vehicle: vehicle, criterion: criterion, mode: modeOpt, noRoute: false };
 
       // 1) 지하철 단독 (최단)
       const subTime = findLegs(cs, from, to, cfgT);
@@ -1142,9 +1165,9 @@
             const route = finalizeRoute(cs, legs, { origin: P === from && Q === to ? "bus-only" : "collab" });
             route.busAnchorStations = [P, Q];
             if (route.kind === "bus") {
-              if (!bestBusOnly || scoreRoute(route, opts.mode) < scoreRoute(bestBusOnly, opts.mode)) bestBusOnly = route;
+              if (!bestBusOnly || scoreRoute(route, modeOpt) < scoreRoute(bestBusOnly, modeOpt)) bestBusOnly = route;
             } else {
-              if (!bestMixed || scoreRoute(route, opts.mode) < scoreRoute(bestMixed, opts.mode)) bestMixed = route;
+              if (!bestMixed || scoreRoute(route, modeOpt) < scoreRoute(bestMixed, modeOpt)) bestMixed = route;
             }
           }
         }
@@ -1159,7 +1182,7 @@
       }
 
       // 점수순 정렬 + 중복 제거
-      const scored = out.routes.map(r => ({ route: r, score: scoreRoute(r, opts.mode), sig: r.sig }));
+      const scored = out.routes.map(r => ({ route: r, score: scoreRoute(r, modeOpt), sig: r.sig }));
       scored.sort((a, b) => a.score - b.score || a.route.totalMin - b.route.totalMin);
       const picked = [];
       const seen = new Set();
@@ -1196,7 +1219,7 @@
       if (route.origin === "subway-alt" && plan.blocked.size === 0) return "🔄 대안 경로 · " + base;
       if (route.origin === "subway-alt" && plan.blocked.size > 0) return "🚧 공사 우회 대체 루트";
       if (detour) return "🚧 공사 우회 · " + base;
-      if (route.origin === "subway-transfer" && plan.mode === "transfer") return "🔄 최소 환승 · " + base;
+      if (route.origin === "subway-transfer" && plan.criterion === "transfer") return "🔄 최소 환승 · " + base;
       return base;
     }
     function routeBadgesHTML(route, plan, cs) {
@@ -1221,7 +1244,7 @@
         }
         if (warnLines.size) b.push('<span class="led-badge warn">⚠ 공사/지연 구간 포함 (' + esc(Array.from(warnLines).map(l => lineMeta(cs.city, l).text).join(", ")) + ') — 토글 켜면 우회</span>');
       }
-      if (plan.mode === "transfer" && route.transfers <= 1) b.push('<span class="led-badge mint">🔄 최소 환승</span>');
+      if (plan.criterion === "transfer" && route.transfers <= 1) b.push('<span class="led-badge mint">🔄 최소 환승</span>');
       if (route.kind === "collab") b.push('<span class="led-badge mint">🚌 버스 콜라보</span>');
       if (route.kind === "bus") b.push('<span class="led-badge mint">🚌 버스 직행</span>');
       if (plan.prof.night) b.push('<span class="led-badge violet">🌙 심야 막차 시간표</span>');
@@ -1477,7 +1500,7 @@
         lastPlan = null;
         return;
       }
-      const opts = { dayType: state.dayType, time: state.time, mode: state.mode, detourAuto: state.detourAuto };
+      const opts = { dayType: state.dayType, time: state.time, vehicle: state.vehicle, criterion: state.criterion, detourAuto: state.detourAuto };
       let plan;
       try { plan = computePlan(cs, state.from, state.to, opts); }
       catch (err) { resEl.innerHTML = '<div class="no-route">경로 계산 중 오류가 발생했습니다.<small>' + esc(err && err.message) + '</small></div>'; return; }
@@ -1567,10 +1590,16 @@
         document.querySelectorAll("#timeChips .chip").forEach(x => x.classList.toggle("active", x.dataset.time === state.time));
         runSearch();
       });
-      $("modeChips").addEventListener("click", e => {
-        const btn = e.target.closest("[data-mode]"); if (!btn) return;
-        state.mode = btn.dataset.mode;
-        document.querySelectorAll("#modeChips .chip").forEach(x => x.classList.toggle("active", x === btn));
+      $("vehicleChips").addEventListener("click", e => {
+        const btn = e.target.closest("[data-vehicle]"); if (!btn) return;
+        state.vehicle = btn.dataset.vehicle;
+        document.querySelectorAll("#vehicleChips .chip").forEach(x => x.classList.toggle("active", x === btn));
+        runSearch();
+      });
+      $("criterionChips").addEventListener("click", e => {
+        const btn = e.target.closest("[data-criterion]"); if (!btn) return;
+        state.criterion = btn.dataset.criterion;
+        document.querySelectorAll("#criterionChips .chip").forEach(x => x.classList.toggle("active", x === btn));
         runSearch();
       });
       $("detourToggle").addEventListener("change", () => { state.detourAuto = $("detourToggle").checked; runSearch(); });
@@ -1633,7 +1662,8 @@
     /* ══════════════════════════════════════════════════════════════════
        🔎 한 줄 통합 자연어 검색 — 지하철 역 · 버스 정류장 · 버스 노선번호 · 노선 · 옵션 자동 감지
        ══════════════════════════════════════════════════════════════════ */
-    const Q_MODE_LABEL = { time: "⚡ 최단 시간", transfer: "🔄 최소 환승", subway: "🚇 지하철 우선", bus: "🚌 버스 직행 우선" };
+    const Q_VEHICLE_LABEL = { collab: "🌐 콜라보(전체)", subway: "🚇 지하철", bus: "🚌 버스" };
+    const Q_CRITERION_LABEL = { time: "⚡ 최단 시간", transfer: "🔄 최소 환승" };
     const Q_DAY_LABEL = { today: "📅 오늘", weekday: "📅 평일", sat: "📅 토요일", sun: "📅 일요일·공휴일" };
     const Q_TIME_LABEL = { "08:00": "🕗 출근 08:00", "13:00": "🕐 낮 13:00", "18:30": "🕕 퇴근 18:30", "23:40": "🕚 심야 23:40" };
     const Q_EXAMPLES = ["시청에서 강남 급행", "워털루 → 뱅크", "신주쿠에서 시부야", "타임스퀘어 → 브루클린"];
@@ -1887,13 +1917,15 @@
     function qExtractOptions(original) {
       let s = String(original).replace(/[?？！!。]+$/g, "").trim();
       try { if (s.normalize) s = s.normalize("NFKC"); } catch (e) {}
-      const opt = { mode: null, time: null, dayType: null, detour: null, busHint: false, routeLike: false, labels: [] };
+      const opt = { vehicle: null, criterion: null, time: null, dayType: null, detour: null, busHint: false, routeLike: false, labels: [] };
       const addLabel = l => { if (!opt.labels.includes(l)) opt.labels.push(l); };
-      const setMode = (m, l) => { if (!opt.mode) { opt.mode = m; addLabel(l); } };
-      s = s.replace(/(?:환승\s*(?:적게|적은|없이|없는|안\s*하고|안\s*되게|최소(?:로|화)?)|최소\s*환승|환승\s*최소)(?:로|으로)?/g, () => { setMode("transfer", Q_MODE_LABEL.transfer); return " "; });
-      s = s.replace(/(?:버스\s*정류(?:장|소)|정류(?:장|소)|직행|버스)(?:로|을|를|타고|편)?/g, () => { opt.busHint = true; setMode("bus", Q_MODE_LABEL.bus); return " "; });
-      s = s.replace(/지하철(?:로|을|를|타고|역)?/g, () => { setMode("subway", Q_MODE_LABEL.subway); return " "; });
-      s = s.replace(/(?:급행|빠른|빠르게|가장\s*빠른|최단(?:\s*시간)?)(?:으로|로|하게|길)?/g, () => { setMode("time", Q_MODE_LABEL.time); return " "; });
+      const setVehicle = (v, l) => { if (!opt.vehicle) { opt.vehicle = v; addLabel(l); } };
+      const setCriterion = (c, l) => { if (!opt.criterion) { opt.criterion = c; addLabel(l); } };
+      s = s.replace(/(?:환승\s*(?:적게|적은|없이|없는|안\s*하고|안\s*되게|최소(?:로|화)?)|최소\s*환승|환승\s*최소)(?:로|으로)?/g, () => { setCriterion("transfer", Q_CRITERION_LABEL.transfer); return " "; });
+      s = s.replace(/(?:버스\s*정류(?:장|소)|정류(?:장|소)|직행|버스)(?:로|을|를|타고|편)?/g, () => { opt.busHint = true; setVehicle("bus", Q_VEHICLE_LABEL.bus); return " "; });
+      s = s.replace(/지하철(?:로|을|를|타고|역)?/g, () => { setVehicle("subway", Q_VEHICLE_LABEL.subway); return " "; });
+      s = s.replace(/(?:콜라보|전체\s*수단)(?:로|로만|만)?/g, () => { setVehicle("collab", Q_VEHICLE_LABEL.collab); return " "; });
+      s = s.replace(/(?:급행|빠른|빠르게|가장\s*빠른|최단(?:\s*시간)?)(?:으로|로|하게|길)?/g, () => { setCriterion("time", Q_CRITERION_LABEL.time); return " "; });
       s = s.replace(/(?:심야|막차)(?:에|로|시간)?/g, () => { if (!opt.time) { opt.time = "23:40"; addLabel(Q_TIME_LABEL["23:40"]); } return " "; });
       s = s.replace(/(?:출근|아침)(?:에|길|시간|쯤|타임)?/g, () => { if (!opt.time) { opt.time = "08:00"; addLabel(Q_TIME_LABEL["08:00"]); } return " "; });
       s = s.replace(/(?:퇴근|저녁)(?:에|길|시간|쯤|타임)?/g, () => { if (!opt.time) { opt.time = "18:30"; addLabel(Q_TIME_LABEL["18:30"]); } return " "; });
@@ -2196,12 +2228,14 @@
       if (ti && ti.tagName === "SELECT" && ti.querySelector('option[value="' + state.time + '"]')) ti.value = state.time;
       document.querySelectorAll("#dateChips .chip").forEach(x => x.classList.toggle("active", x.dataset.day === state.dayType));
       document.querySelectorAll("#timeChips .chip").forEach(x => x.classList.toggle("active", x.dataset.time === state.time));
-      document.querySelectorAll("#modeChips .chip").forEach(x => x.classList.toggle("active", x.dataset.mode === state.mode));
+      document.querySelectorAll("#vehicleChips .chip").forEach(x => x.classList.toggle("active", x.dataset.vehicle === state.vehicle));
+      document.querySelectorAll("#criterionChips .chip").forEach(x => x.classList.toggle("active", x.dataset.criterion === state.criterion));
       if ($("detourToggle")) $("detourToggle").checked = !!state.detourAuto;
     }
     function qApplyOptions(opt) {
       if (!opt) return;
-      if (opt.mode) state.mode = opt.mode;
+      if (opt.vehicle) state.vehicle = opt.vehicle;
+      if (opt.criterion) state.criterion = opt.criterion;
       if (opt.time) state.time = opt.time;
       if (opt.dayType) state.dayType = opt.dayType;
       if (opt.detour) state.detourAuto = true;
@@ -2209,8 +2243,9 @@
     }
     function qOptSummary(opt, autoBus) {
       const a = [];
-      if (opt && opt.mode) a.push(Q_MODE_LABEL[opt.mode] || opt.mode);
-      if (autoBus && !(opt && opt.mode === "bus")) a.push(Q_MODE_LABEL.bus + " (자동)");
+      if (opt && opt.vehicle) a.push(Q_VEHICLE_LABEL[opt.vehicle] || opt.vehicle);
+      if (opt && opt.criterion) a.push(Q_CRITERION_LABEL[opt.criterion] || opt.criterion);
+      if (autoBus && !(opt && opt.vehicle === "bus")) a.push(Q_VEHICLE_LABEL.bus + " (자동)");
       if (opt && opt.time) a.push(Q_TIME_LABEL[opt.time] || opt.time);
       if (opt && opt.dayType) a.push(Q_DAY_LABEL[opt.dayType] || opt.dayType);
       if (opt && opt.detour) a.push("🚧 우회 자동 ON");
@@ -2259,7 +2294,7 @@
     }
     function qGoto(city, fromRaw, toRaw, opt, autoBus) {
       qApplyOptions(opt);
-      if (autoBus) { state.mode = "bus"; qSyncOptionUI(); }
+      if (autoBus) { state.vehicle = "bus"; qSyncOptionUI(); }
       if (state.city !== city) switchCity(city);
       state.from = fromRaw; state.to = toRaw;
       runSearch(); qScrollResults();
@@ -2291,7 +2326,7 @@
       qApplyOptions(opt);
       let autoBus = false;
       const usesBus = fe.kind === "busstop" || te.kind === "busstop";
-      if (usesBus && (!opt || !opt.mode)) { state.mode = "bus"; autoBus = true; qSyncOptionUI(); }
+      if (usesBus && (!opt || !opt.vehicle)) { state.vehicle = "bus"; autoBus = true; qSyncOptionUI(); }
       if (state.city !== city) switchCity(city);
       state.from = fa; state.to = ta;
       runSearch(); qScrollResults();
@@ -2312,12 +2347,12 @@
     function qApplyAlert(cand, opt) {
       const city = cand.entry.city, cs = getCity(city), al = cand.alert;
       qApplyOptions(opt);
-      state.mode = "bus"; state.detourAuto = true; qSyncOptionUI();
+      state.vehicle = "bus"; state.detourAuto = true; qSyncOptionUI();
       if (state.city !== city) switchCity(city);
       const pair = defaultPair(cs);
       state.from = pair[0]; state.to = pair[1];
       runSearch(); qScrollResults();
-      const msg = "📡 오늘 공지에서 <b>" + esc(cand.hit.toUpperCase()) + "</b> 관련 소식을 찾았어요 — " + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> 전환 · 🚌 <b>버스 직행 우선</b> · 🚧 <b>우회 ON</b>으로 기본 경로(" + biHTML(stationBi(city, pair[0])) + " → " + biHTML(stationBi(city, pair[1])) + ")를 탐색했습니다.<br>📡 공지: “" + esc(al.title) + "”";
+      const msg = "📡 오늘 공지에서 <b>" + esc(cand.hit.toUpperCase()) + "</b> 관련 소식을 찾았어요 — " + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> 전환 · 🚌 <b>버스</b> · 🚧 <b>우회 ON</b>으로 기본 경로(" + biHTML(stationBi(city, pair[0])) + " → " + biHTML(stationBi(city, pair[1])) + ")를 탐색했습니다.<br>📡 공지: “" + esc(al.title) + "”";
       qSetHint(msg, "warn");
       qSetChips([]);
     }
@@ -2342,11 +2377,11 @@
       if (e.kind === "busstop") {
         const st = e.stop, anchor = st.anchor;
         qApplyOptions(opt);
-        state.mode = "bus"; qSyncOptionUI();
+        state.vehicle = "bus"; qSyncOptionUI();
         if (state.city !== city) switchCity(city);
         state.from = anchor; state.to = qDefaultTo(cs, anchor);
         runSearch(); qScrollResults();
-        let msg = "🚌 <b>" + qStopHTML(st) + "</b> 정류장 — " + flag + " <b>" + esc(cityLabel(city)) + "</b> 자동 전환 · <b>" + biHTML(stationBi(city, anchor)) + "</b>역 기준(도보 " + st.walkMin + "분)으로 <b>출발지</b> 세팅 · 🚌 <b>버스 직행 우선</b> 자동 선택 → 도착지 <b>" + biHTML(stationBi(city, state.to)) + "</b> 탐색." +
+        let msg = "🚌 <b>" + qStopHTML(st) + "</b> 정류장 — " + flag + " <b>" + esc(cityLabel(city)) + "</b> 자동 전환 · <b>" + biHTML(stationBi(city, anchor)) + "</b>역 기준(도보 " + st.walkMin + "분)으로 <b>출발지</b> 세팅 · 🚌 <b>버스</b> 자동 선택 → 도착지 <b>" + biHTML(stationBi(city, state.to)) + "</b> 탐색." +
           "<br><span style='color:#cfe6ff'>" + esc(busRouteText(st.route)) + "</span>";
         const opts = qOptSummary(opt, true);
         if (opts.length) msg += "<br><span style='color:#ffe27a'>옵션: " + esc(opts.join(" · ")) + "</span>";
