@@ -336,7 +336,7 @@
   /* ═══════════ 🔎 한 줄 통합 자연어 검색 ═══════════ */
   .quick-panel { border-color: rgba(95, 230, 255, 0.5); background: linear-gradient(180deg, rgba(10, 28, 52, 0.96), rgba(7, 15, 30, 0.96)); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 24px rgba(95, 230, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
   .quick-panel::before { background: linear-gradient(90deg, transparent, rgba(95, 230, 255, 0.95), rgba(255, 106, 213, 0.75), transparent); height: 2px; }
-  .quick-box { display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 10px; border-radius: 14px; border: 1.5px solid rgba(95, 230, 255, 0.65); background: rgba(3, 8, 16, 0.96); box-shadow: 0 0 0 3px rgba(95, 230, 255, 0.08), 0 0 18px rgba(95, 230, 255, 0.16); }
+  .quick-box { position: relative; display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 10px; border-radius: 14px; border: 1.5px solid rgba(95, 230, 255, 0.65); background: rgba(3, 8, 16, 0.96); box-shadow: 0 0 0 3px rgba(95, 230, 255, 0.08), 0 0 18px rgba(95, 230, 255, 0.16); }
   .quick-box:focus-within { border-color: #9df3ff; box-shadow: 0 0 0 3px rgba(95, 230, 255, 0.2), 0 0 22px rgba(95, 230, 255, 0.35); }
   .quick-box .quick-ico { flex: 0 0 auto; font-size: 15px; filter: drop-shadow(0 0 6px rgba(95, 230, 255, 0.8)); }
   #quickSearch { flex: 1 1 auto; min-width: 0; height: 38px; border: 0; outline: none; background: transparent; color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; -webkit-appearance: none; appearance: none; }
@@ -345,18 +345,339 @@
   .quick-box #quickClear { width: 30px; padding: 0; border: 1px solid rgba(140, 190, 240, 0.25); background: rgba(255, 255, 255, 0.05); color: #9fb9d6; font-size: 12px; }
   .quick-box #quickGo { padding: 0 12px; border: 1px solid #bff4ff; background: linear-gradient(180deg, #63f0ff, #1e9bd8 60%, #1358a8); color: #031222; font-size: 12px; box-shadow: 0 3px 12px rgba(30, 155, 216, 0.45); white-space: nowrap; }
   .quick-box .quick-btn:active { transform: translateY(1px); }
-  .quick-hint { margin-top: 8px; padding: 7px 10px; border-radius: 11px; font-size: 11px; font-weight: 700; line-height: 1.55; color: #c4dcf2; background: rgba(5, 10, 20, 0.6); border: 1px dashed rgba(110, 200, 255, 0.28); word-break: keep-all; overflow-wrap: anywhere; }
+  .quick-hint { margin-top: 6px; padding: 5px 9px; border-radius: 9px; font-size: 10.5px; font-weight: 700; line-height: 1.5; color: #c4dcf2; background: rgba(5, 10, 20, 0.6); border: 1px dashed rgba(110, 200, 255, 0.28); word-break: keep-all; overflow-wrap: anywhere; }
+  .quick-hint:empty { display: none; }
+  .quick-hint .qh-meta { color: #ffe27a; font-weight: 800; }
+  .quick-hint .qh-alert { color: #9fd8ff; font-weight: 800; }
+  .quick-hint.err .qh-meta { color: #ffb9c6; }
+  .quick-ac { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 70; display: none; max-height: 326px; overflow-y: auto; overscroll-behavior: contain; padding: 5px;
+    border-radius: 14px; background: #081428; border: 1.5px solid rgba(95, 230, 255, 0.6); box-shadow: 0 18px 40px rgba(0,0,0,.7), 0 0 18px rgba(95,230,255,.18); }
+  .quick-ac.open { display: block; }
+  .q-ac-item { display: flex; align-items: flex-start; gap: 7px; width: 100%; text-align: left; padding: 7px 8px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font-family: inherit; cursor: pointer; }
+  .q-ac-item:hover, .q-ac-item.active { background: rgba(95, 230, 255, 0.14); }
+  .q-ac-item .qac-ico { flex: 0 0 auto; font-size: 13px; margin-top: 1px; }
+  .q-ac-item .qac-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .q-ac-item .qac-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 5px; font-size: 9.5px; font-weight: 800; color: #8fb1cf; }
+  .q-ac-item .qac-flag { font-size: 11px; }
+  .q-ac-item .qac-city { color: #bfe2ff; font-weight: 900; }
+  .q-ac-item .qac-kind { color: #7fa2c2; }
+  .q-ac-item .qac-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; font-size: 12.5px; font-weight: 900; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+  .q-ac-item .qac-name .bi { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; }
+  .q-ac-item .qac-name .bi-nat { font-weight: 700; font-size: .84em; opacity: .85; }
+  .q-ac-item .qac-go { flex: 0 0 auto; align-self: center; font-size: 9.5px; font-weight: 900; color: #6dffb0; white-space: nowrap; }
+  .q-res-notice { padding: 16px 14px; border-radius: 16px; text-align: center; font-weight: 800; font-size: 12.5px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .q-res-notice b { display: block; font-size: 13.5px; font-weight: 900; }
+  .q-res-notice small { display: block; font-weight: 700; font-size: 10.5px; margin-top: 4px; opacity: .92; }
+  .q-res-notice.info { color: #cfeaff; background: rgba(10, 34, 58, 0.55); border: 1px solid rgba(95, 230, 255, 0.45); }
+  .q-res-notice.warn { color: #ffe7b5; background: rgba(55, 35, 5, 0.5); border: 1px solid rgba(255, 176, 32, 0.55); }
+  .q-res-notice.err { color: #ffd6de; background: rgba(70, 12, 26, 0.55); border: 1px solid rgba(255, 90, 120, 0.55); }
   .quick-hint.ok { border-style: solid; border-color: rgba(109, 255, 176, 0.5); color: #dcffec; background: rgba(6, 40, 28, 0.55); }
   .quick-hint.warn { border-style: solid; border-color: rgba(255, 176, 32, 0.55); color: #ffe7b5; background: rgba(55, 35, 5, 0.5); }
   .quick-hint.err { border-style: solid; border-color: rgba(255, 90, 120, 0.55); color: #ffd6de; background: rgba(60, 10, 22, 0.5); }
   .quick-hint b { color: #ffffff; }
   .quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .quick-chips:empty { display: none; }
-  .q-chip { cursor: pointer; border-radius: 11px; padding: 7px 10px; border: 1px solid rgba(140, 190, 240, 0.32); background: rgba(255, 255, 255, 0.055); color: #dcefff; font-family: inherit; font-size: 11px; font-weight: 800; line-height: 1.4; text-align: left; word-break: keep-all; overflow-wrap: anywhere; max-width: 100%; }
+  .q-chip { cursor: pointer; border-radius: 10px; padding: 6px 9px; border: 1px solid rgba(140, 190, 240, 0.32); background: rgba(255, 255, 255, 0.055); color: #dcefff; font-family: inherit; font-size: 10.5px; font-weight: 800; line-height: 1.4; text-align: left; word-break: keep-all; overflow-wrap: anywhere; max-width: 100%; }
   .q-chip:hover, .q-chip:focus-visible { border-color: var(--cyan); background: rgba(95, 230, 255, 0.16); outline: none; }
   .q-chip b { color: #ffffff; }
   .q-chip .qc-nat { color: #93b7d6; font-weight: 700; font-size: 10px; }
   .bus-badge.bus-generic { background: linear-gradient(180deg, #5c7fa8, #35557a) !important; }
+
+  /* ═══════════ 🗺️ 지도로 보기 버튼 ═══════════ */
+  .rc-actions { display: flex; gap: 6px; margin-top: 9px; }
+  .map-btn { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 40px; padding: 8px 12px; border-radius: 12px; cursor: pointer; font-family: inherit;
+    font-size: 13px; font-weight: 900; letter-spacing: -0.02em; color: #06202b; line-height: 1.3;
+    background: linear-gradient(180deg, #9df4ff 0%, #44c8f2 48%, #2784d8 100%);
+    border: 1px solid #d3f8ff; box-shadow: 0 5px 16px rgba(50, 180, 255, 0.35), inset 0 1px 0 rgba(255,255,255,.6);
+    transition: transform .12s ease, filter .15s ease; }
+  .map-btn:hover { filter: brightness(1.06); }
+  .map-btn:active { transform: translateY(1px) scale(0.99); }
+  .map-btn:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  .route-card.rank-1 .map-btn { background: linear-gradient(180deg, #ffe9a0 0%, #ffc043 50%, #e8861a 100%); border-color: #fff0c2; box-shadow: 0 5px 16px rgba(255, 180, 40, .35), inset 0 1px 0 rgba(255,255,255,.6); color: #2a1500; }
+  .route-card.rank-3 .map-btn { background: linear-gradient(180deg, #e7dcff 0%, #b597ff 50%, #7d5ce0 100%); border-color: #f0e9ff; color: #150733; box-shadow: 0 5px 16px rgba(150, 110, 255, .35), inset 0 1px 0 rgba(255,255,255,.55); }
+
+  /* ═══════════ 🗺️ 경로 지도 오버레이 ═══════════ */
+  body.mg-lock { overflow: hidden !important; }
+  .mg-overlay { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: stretch; justify-content: center;
+    background: rgba(3, 6, 12, 0.84); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+    overscroll-behavior: contain; }
+  .mg-overlay[hidden] { display: none !important; }
+  .mg-sheet { width: 100%; height: 100dvh; max-height: 100dvh; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: contain;
+    background:
+      radial-gradient(900px 420px at 82% 0%, rgba(0, 190, 255, 0.16), transparent 60%),
+      radial-gradient(700px 380px at 8% 100%, rgba(255, 70, 190, 0.10), transparent 62%),
+      #060b15;
+    color: var(--ink); animation: mgSheetIn .28s cubic-bezier(.2,.8,.25,1); }
+  @keyframes mgSheetIn { from { transform: translateY(20px); opacity: .35; } to { transform: translateY(0); opacity: 1; } }
+  .mg-head { flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+    padding: calc(8px + env(safe-area-inset-top)) 10px 8px 11px;
+    background: linear-gradient(180deg, rgba(10, 20, 38, 0.98), rgba(7, 13, 25, 0.94));
+    border-bottom: 1px solid rgba(110, 200, 255, 0.26); }
+  .mg-rank { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+    font-size: 18px; font-weight: 900; color: #06111f; background: linear-gradient(180deg, #b9ecff, #5aa9e8);
+    box-shadow: 0 0 12px rgba(95,230,255,.45); }
+  .mg-rank.r1 { background: linear-gradient(180deg, #ffe89a, #ffb020); box-shadow: 0 0 14px rgba(255,176,32,.6); }
+  .mg-rank.r3 { background: linear-gradient(180deg, #e3d5ff, #a47bff); box-shadow: 0 0 14px rgba(164,123,255,.55); }
+  .mg-headtxt { flex: 1 1 auto; min-width: 0; }
+  .mg-title { font-size: 15px; font-weight: 900; letter-spacing: -0.03em; color: #f2fbff; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+  .mg-sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 5px; font-size: 10.5px; font-weight: 700; color: var(--muted); margin-top: 2px; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .mg-sub b { color: #ffe2a0; font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; }
+  .mg-sub .bi { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 3px; }
+  .mg-close { flex: 0 0 auto; min-height: 34px; padding: 5px 10px; border-radius: 11px; cursor: pointer; font-family: inherit;
+    font-size: 11.5px; font-weight: 900; color: #ffd7de; background: rgba(90, 14, 30, 0.6);
+    border: 1px solid rgba(255, 100, 130, 0.6); box-shadow: 0 3px 10px rgba(0,0,0,.35); white-space: nowrap; }
+  .mg-close:active { transform: scale(.96); }
+
+  .mg-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .mg-mapcol { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .mg-legend { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 5px; padding: 6px 9px;
+    background: rgba(4, 9, 18, 0.7); border-bottom: 1px solid rgba(110, 200, 255, 0.16); font-size: 10px; font-weight: 800; }
+  .mg-legend .mg-lg-item { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; border-radius: 999px;
+    border: 1px solid rgba(140,190,240,.25); color: #cfe4f7; background: rgba(255,255,255,.04); white-space: nowrap; font-size: 9.5px; font-weight: 800; }
+  .mg-legend .mg-lg-item .lg-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; box-shadow: 0 0 6px currentColor; }
+  .mg-legend .mg-lg-sep { width: 1px; height: 14px; background: rgba(140,190,240,.25); margin: 0 2px; }
+
+  /* 지도 스테이지 — touch-action:none · overscroll-behavior:contain · 자유 팬/관성 */
+  .sch-stage { position: relative; flex: 1 1 auto; min-height: 180px; overflow: hidden;
+    touch-action: none; overscroll-behavior: contain; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    cursor: grab; border-top: 1px solid rgba(90, 160, 220, 0.16);
+    background-color: #040912;
+    background-image:
+      radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.11), transparent 62%),
+      linear-gradient(rgba(90, 160, 220, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(90, 160, 220, 0.07) 1px, transparent 1px);
+    background-size: auto, 30px 30px, 30px 30px; }
+  .sch-stage:active { cursor: grabbing; }
+  .sch-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: translate3d(0px, 0px, 0) scale(0.4);
+    will-change: auto; touch-action: none; }
+  .sch-stage.is-moving .sch-canvas { will-change: transform; }
+  .sch-svg { display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .sch-svg text { font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif; }
+  .mg-tools { position: absolute; z-index: 6; display: flex; gap: 5px; align-items: center; }
+  .mg-tools.tl { top: 8px; left: 8px; }
+  .mg-tools.tr { top: 8px; right: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - 104px); }
+  .mg-tool { cursor: pointer; min-height: 34px; padding: 5px 9px; border-radius: 10px; font-family: inherit;
+    font-size: 11px; font-weight: 900; color: #dff4ff; background: rgba(6, 14, 28, 0.9);
+    border: 1px solid rgba(110, 200, 255, 0.45); box-shadow: 0 3px 10px rgba(0,0,0,.45); white-space: nowrap; line-height: 1.2; }
+  .mg-tool:active { transform: scale(0.96); }
+  .mg-tool:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  .mg-tool.play { border-color: rgba(109,255,176,.65); color: #ccffe2; box-shadow: 0 0 12px rgba(109,255,176,.22); }
+  .mg-tool.play.playing { border-color: #6dffb0; background: rgba(8, 48, 30, 0.92); color: #eafff5; }
+  .mg-tool.icon { width: 34px; padding: 0; font-size: 17px; font-weight: 900; display: grid; place-items: center; }
+  .mg-zoomled { position: absolute; right: 9px; bottom: 8px; z-index: 4; font-family: ui-monospace, Menlo, monospace; font-size: 9.5px;
+    font-weight: 900; color: #9fd8ff; padding: 3px 6px; border-radius: 7px; background: rgba(4,10,20,.82);
+    border: 1px solid rgba(110,200,255,.3); pointer-events: none; }
+  .mg-hint { position: absolute; left: 9px; bottom: 8px; z-index: 4; max-width: 64%; font-size: 9px; font-weight: 800; color: #9fbcd8;
+    padding: 3px 7px; border-radius: 8px; background: rgba(4,10,20,.74); border: 1px dashed rgba(110,200,255,.25);
+    pointer-events: none; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .sch-stage.is-moving .mg-hint { opacity: .45; }
+  .sch-stage.is-moving .mg-flow, .sch-stage.is-moving .mg-blocked, .sch-stage.is-moving .mg-pin-ring,
+  .sch-stage.is-moving .mg-runner-halo, .sch-stage.is-moving .mg-warn-halo, .sch-stage.is-moving .mg-delay-halo { animation-play-state: paused !important; }
+
+  /* 지도 SVG 요소 */
+  .mg-flow { animation: mgFlow 1.15s linear infinite; }
+  @keyframes mgFlow { to { stroke-dashoffset: -22; } }
+  .mg-blocked { animation: mgWarnPulse 1.15s ease-in-out infinite; fill: none; }
+  @keyframes mgWarnPulse { 0%,100% { opacity: .42; stroke-width: 5; } 50% { opacity: 1; stroke-width: 8.5; } }
+  .mg-warn-halo { animation: mgWarnHalo 1.25s ease-in-out infinite; fill: none; }
+  @keyframes mgWarnHalo { 0%,100% { opacity: .18; } 50% { opacity: .62; } }
+  .mg-delay-halo { animation: mgWarnHalo 1.25s ease-in-out infinite; fill: none; }
+  .mg-pin-ring { transform-box: fill-box; transform-origin: center; animation: mgPinPing 1.9s ease-out infinite; }
+  @keyframes mgPinPing { 0% { transform: scale(.65); opacity: .95; } 80%,100% { transform: scale(1.7); opacity: 0; } }
+  .mg-runner-halo { transform-box: fill-box; transform-origin: center; animation: mgRunnerHalo 1.2s ease-in-out infinite; }
+  @keyframes mgRunnerHalo { 0%,100% { opacity: .22; transform: scale(.9); } 50% { opacity: .55; transform: scale(1.16); } }
+  .mg-lab rect { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55)); }
+  .mg-lab text { paint-order: stroke; }
+  .mg-runner-core { filter: drop-shadow(0 0 6px rgba(255,255,255,.9)); }
+  .mg-route-walk { fill: none; stroke-linecap: round; }
+  .mg-route-bus-flow, .mg-route-subway .mg-flow { fill: none; }
+
+  /* 사이드(모바일 하단 탭 · 데스크톱 좌측) */
+  .mg-side { flex: 0 0 auto; display: flex; flex-direction: column; height: 37dvh; max-height: 37dvh; min-height: 240px;
+    background: linear-gradient(180deg, rgba(8, 15, 29, 0.98), rgba(5, 10, 20, 0.98));
+    border-top: 1px solid rgba(110, 200, 255, 0.3); }
+  .mg-tabs { flex: 0 0 auto; display: flex; gap: 5px; padding: 6px 8px; background: rgba(4, 9, 18, 0.72);
+    border-bottom: 1px solid rgba(110,200,255,.18); }
+  .mg-tab { flex: 1 1 0; min-height: 36px; cursor: pointer; border-radius: 11px; border: 1px solid rgba(140,190,240,.25);
+    background: rgba(255,255,255,.04); color: #cfe4f7; font-family: inherit; font-size: 12px; font-weight: 900; line-height: 1.3; }
+  .mg-tab.active[data-mgtab="steps"] { border-color: #5fe6ff; background: linear-gradient(180deg, rgba(95,230,255,.26), rgba(30,90,140,.3)); color: #fff; box-shadow: 0 0 12px rgba(95,230,255,.3); }
+  .mg-tab.active[data-mgtab="prep"] { border-color: #ffd23c; background: linear-gradient(180deg, rgba(255,210,60,.24), rgba(110,80,10,.3)); color: #fff; box-shadow: 0 0 12px rgba(255,210,60,.3); }
+  .mg-panels { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 8px 9px 14px; }
+  .mg-panel { display: none; }
+  .mg-panel.active { display: block; }
+  .mg-panel-head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 900; color: #eaf6ff; margin-bottom: 7px; }
+  .mg-panel-head span { font-size: 9.5px; font-weight: 700; color: var(--muted); }
+
+  /* 구간 안내 스텝 */
+  .mg-steps { display: flex; flex-direction: column; gap: 6px; }
+  .mg-step { display: flex; align-items: flex-start; gap: 8px; width: 100%; text-align: left; cursor: pointer; font-family: inherit;
+    padding: 8px 9px; border-radius: 12px; border: 1px solid rgba(140,190,240,.22); background: rgba(255,255,255,.035); color: #eaf6ff; }
+  .mg-step:hover, .mg-step:focus-visible { border-color: rgba(95,230,255,.65); background: rgba(95,230,255,.10); outline: none; }
+  .mg-step.active { border-color: var(--gold); background: linear-gradient(180deg, rgba(255,210,60,.16), rgba(40,60,90,.28)); box-shadow: 0 0 14px rgba(255,210,60,.22); }
+  .mg-step .ms-idx { flex: 0 0 auto; width: 19px; height: 19px; border-radius: 6px; display: grid; place-items: center; font-size: 10px; font-weight: 900; color: #04101c; background: #8fd8ff; margin-top: 2px; }
+  .mg-step .ms-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .mg-step .ms-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .mg-step .ms-route { font-size: 11.5px; font-weight: 800; color: #eaf6ff; line-height: 1.45; display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 5px; word-break: keep-all; overflow-wrap: anywhere; }
+  .mg-step .ms-route .arrow { color: var(--cyan); font-weight: 900; }
+  .mg-step .ms-meta { font-size: 9.5px; font-weight: 700; color: var(--muted); line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .mg-step .ms-min { flex: 0 0 auto; font-family: ui-monospace, Menlo, monospace; font-size: 11px; font-weight: 900; color: #ffe2a0; white-space: nowrap; margin-top: 2px; }
+  .mg-step .bus-badge { font-size: 10.5px; min-height: 18px; }
+
+  /* 준비물·팁 */
+  .mg-progress { height: 6px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; margin-bottom: 9px; }
+  .mg-progress i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #5fe6ff, #6dffb0); box-shadow: 0 0 10px rgba(109,255,176,.6); transition: width .25s ease; }
+  .mg-sec-head { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: 11.5px; font-weight: 900; color: #eaf6ff; margin: 10px 0 6px; }
+  .mg-sec-head:first-child { margin-top: 0; }
+  .mg-sec-head span { font-size: 9.5px; font-weight: 700; color: var(--muted); }
+  .mg-sec-head.warn { color: #ffe0a6; }
+  .mg-sec-head.anim { color: #c9f4ff; }
+  .mg-sec-head.check { color: #c9ffe4; }
+
+  /* ⚠️ 주의할 점 */
+  .mg-warns { display: flex; flex-direction: column; gap: 6px; }
+  .mg-warn-card { border-radius: 12px; border: 1px solid rgba(255, 120, 100, 0.34); background: rgba(34, 14, 12, 0.5); padding: 8px 9px; }
+  .mg-warn-card.hot { border-color: rgba(255, 140, 70, 0.85); background: linear-gradient(180deg, rgba(70, 30, 8, 0.72), rgba(40, 16, 6, 0.72)); box-shadow: 0 0 14px rgba(255, 130, 50, 0.22); }
+  .mg-warn-card.mode { border-color: rgba(95, 200, 255, 0.42); background: rgba(6, 26, 42, 0.6); }
+  .mg-warn-card.mode.hot { border-color: rgba(95, 230, 255, 0.8); background: linear-gradient(180deg, rgba(8, 44, 66, 0.75), rgba(5, 22, 36, 0.75)); box-shadow: 0 0 14px rgba(95, 230, 255, 0.2); }
+  .mg-warn-top { display: flex; align-items: flex-start; gap: 6px; flex-wrap: wrap; }
+  .mg-warn-top b { font-size: 11.5px; font-weight: 900; color: #ffe2c2; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .mg-warn-card.mode .mg-warn-top b { color: #d9f4ff; }
+  .mg-warn-top .mg-hot-tag { margin-left: auto; font-size: 8.5px; font-weight: 900; color: #2a1200; background: linear-gradient(180deg, #ffd27a, #ff9a3c); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
+  .mg-warn-card.mode .mg-hot-tag { color: #04202a; background: linear-gradient(180deg, #9df4ff, #44c8f2); }
+  .mg-warn-card .mg-warn-text { font-size: 10px; font-weight: 700; color: #ffd2bd; line-height: 1.55; margin-top: 2px; word-break: keep-all; overflow-wrap: anywhere; }
+  .mg-warn-card.mode .mg-warn-text { color: #bfe2f6; }
+  .mg-warn-card ul { margin: 4px 0 0; padding: 0 0 0 14px; display: flex; flex-direction: column; gap: 2px; }
+  .mg-warn-card li { font-size: 10px; font-weight: 700; color: #bfe2f6; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .mg-warn-card li::marker { color: #5fe6ff; }
+
+  /* 🎬 상황별 미니 애니메이션 */
+  .mg-anims { display: flex; flex-direction: column; gap: 7px; }
+  .mg-anim { border-radius: 13px; border: 1px solid rgba(110, 200, 255, 0.24); background: rgba(4, 9, 18, 0.66); padding: 7px 8px 8px; }
+  .mg-anim.hit { border-color: rgba(109, 255, 176, 0.5); box-shadow: 0 0 14px rgba(109, 255, 176, 0.12); }
+  .mg-anim-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+  .mg-anim-top b { font-size: 11.5px; font-weight: 900; color: #f0faff; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+  .mg-anim-top .mg-hit { margin-left: auto; font-size: 8.5px; font-weight: 900; color: #06201a; background: linear-gradient(180deg, #9dffcf, #3ddc8c); border-radius: 999px; padding: 2px 6px; white-space: nowrap; }
+  .mg-anim-cap { font-size: 9.5px; color: var(--muted); font-weight: 700; line-height: 1.5; margin-bottom: 5px; word-break: keep-all; overflow-wrap: anywhere; }
+  .mg-anim-svg { display: block; width: 100%; height: auto; aspect-ratio: 340 / 92; border-radius: 10px; }
+
+  .mg-checks { display: flex; flex-direction: column; gap: 6px; }
+  .mg-check { position: relative; display: flex; align-items: flex-start; gap: 8px; padding: 8px 9px; border-radius: 12px; border: 1px solid rgba(140,190,240,.2); background: rgba(255,255,255,.035); cursor: pointer; }
+  .mg-check input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .mg-check .mg-box { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 7px; border: 1.6px solid rgba(140,190,240,.5); background: rgba(4,9,18,.85); display: grid; place-items: center; color: transparent; font-size: 13px; font-weight: 900; margin-top: 1px; }
+  .mg-check input:checked + .mg-box { background: linear-gradient(180deg, #7dffc0, #16b06a); border-color: #c9ffe4; color: #032015; box-shadow: 0 0 12px rgba(109,255,176,.45); }
+  .mg-check input:focus-visible + .mg-box { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  .mg-check .mg-ck-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .mg-check .mg-ck-body b { font-size: 11.5px; font-weight: 900; color: #eef9ff; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .mg-check .mg-ck-body span { font-size: 10px; font-weight: 700; color: #a9c6de; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .mg-check.done { border-color: rgba(109,255,176,.42); background: rgba(8, 40, 28, 0.45); }
+  .mg-check.done .mg-ck-body b { color: #bfffe0; }
+
+  /* 데스크톱(≥760px): 좌측 안내·체크리스트 / 우측 네온 지도 2단 */
+  @media (min-width: 760px) {
+    .mg-overlay { padding: 2vh 2vw; align-items: center; }
+    .mg-sheet { width: min(1260px, 100%); height: 94vh; max-height: 900px; border-radius: 22px;
+      border: 1px solid rgba(95,230,255,.35); box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 40px rgba(95,230,255,.12); }
+    .mg-head { padding: 12px 14px 10px; }
+    .mg-body { display: grid; grid-template-columns: minmax(330px, 390px) minmax(0, 1fr); grid-template-areas: "side map"; }
+    .mg-mapcol { grid-area: map; min-width: 0; min-height: 0; }
+    .mg-side { grid-area: side; height: auto; max-height: none; min-height: 0; border-top: 0; border-right: 1px solid rgba(110,200,255,.26); }
+    .mg-tabs { display: none; }
+    .mg-panel { display: block !important; }
+    #mgPanelSteps { border-bottom: 1px solid rgba(110,200,255,.18); padding-bottom: 10px; margin-bottom: 4px; }
+    .mg-panels { padding: 10px 11px 16px; }
+    .sch-stage { min-height: 0; }
+    .mg-hint { max-width: 48%; }
+    .mg-steps { display: grid; grid-template-columns: 1fr; }
+  }
+
+  /* ── 미니 애니메이션 1: 카드 태그 / 개찰 ── */
+  .anim-tag .tg-card { animation: mgTagCard 3.4s cubic-bezier(.4,0,.2,1) infinite; }
+  @keyframes mgTagCard { 0%,10% { transform: translate(0, 0); } 34%,48% { transform: translate(140px, -2px); } 66%,100% { transform: translate(0, 0); } }
+  .anim-tag .tg-wave { transform-box: fill-box; transform-origin: center; opacity: 0; animation: mgWave 3.4s ease-out infinite; }
+  .anim-tag .tg-wave.w2 { animation-delay: .28s; }
+  @keyframes mgWave { 0%,28% { opacity: 0; transform: scale(.3); } 40% { opacity: .95; } 58%,100% { opacity: 0; transform: scale(2.2); } }
+  .anim-tag .tg-led { animation: mgLed 3.4s steps(1, end) infinite; }
+  @keyframes mgLed { 0%,36% { fill: #ff5964; } 38%,86% { fill: #6dffb0; } 88%,100% { fill: #ff5964; } }
+  .anim-tag .tg-gl { animation: mgGateL 3.4s ease-in-out infinite; }
+  .anim-tag .tg-gr { animation: mgGateR 3.4s ease-in-out infinite; }
+  @keyframes mgGateL { 0%,42% { transform: translateX(0); } 54%,80% { transform: translateX(-12px); } 92%,100% { transform: translateX(0); } }
+  @keyframes mgGateR { 0%,42% { transform: translateX(0); } 54%,80% { transform: translateX(12px); } 92%,100% { transform: translateX(0); } }
+  .anim-tag .tg-ok { opacity: .25; animation: mgOk 3.4s ease infinite; }
+  @keyframes mgOk { 0%,34% { opacity: .25; } 46%,86% { opacity: 1; } 100% { opacity: .25; } }
+
+  /* ── 미니 애니메이션 2: 독일 Entwerten 펀칭 ── */
+  .anim-ent .ent-ticket { animation: mgEntTicket 3.6s ease-in-out infinite; }
+  @keyframes mgEntTicket { 0%,8% { transform: translateX(-90px); opacity: .2; } 26%,100% { transform: translateX(0); opacity: 1; } }
+  .anim-ent .ent-punch { animation: mgEntPunch 3.6s ease-in-out infinite; }
+  @keyframes mgEntPunch { 0%,34% { transform: translateY(-14px); } 46%,58% { transform: translateY(12px); } 72%,100% { transform: translateY(-14px); } }
+  .anim-ent .ent-hole { opacity: 0; animation: mgEntHole 3.6s steps(1) infinite; }
+  @keyframes mgEntHole { 0%,44% { opacity: 0; } 46%,100% { opacity: 1; } }
+  .anim-ent .ent-stamp { transform-box: fill-box; transform-origin: center; opacity: .1; animation: mgEntStamp 3.6s ease-out infinite; }
+  @keyframes mgEntStamp { 0%,44% { opacity: .1; transform: scale(1.6) rotate(-8deg); } 52% { opacity: 1; transform: scale(1) rotate(-8deg); } 88% { opacity: 1; } 100% { opacity: .1; transform: scale(1) rotate(-8deg); } }
+
+  /* ── 미니 애니메이션 3: 열차 탑승 · 급행/완행 · 야마노테 내·외선 ── */
+  .anim-train .tr-train { animation: mgTrain 3.8s linear infinite; }
+  @keyframes mgTrain { 0% { transform: translateX(0px); } 100% { transform: translateX(276px); } }
+  .anim-train.normal .tr-st { animation: mgStPulse 3.8s linear infinite; }
+  .anim-train.normal .tr-st.s0 { animation-delay: 0s; } .anim-train.normal .tr-st.s1 { animation-delay: .95s; }
+  .anim-train.normal .tr-st.s2 { animation-delay: 1.9s; } .anim-train.normal .tr-st.s3 { animation-delay: 2.85s; }
+  @keyframes mgStPulse { 0%,18% { fill: #6dffb0; stroke: #d9ffe9; r: 7.5; } 24%,100% { fill: #0a1522; stroke: #9fd2ff; r: 5.5; } }
+  .anim-train.express .tr-st.skip { opacity: .4; stroke: #ffb020; stroke-dasharray: 2 2; }
+  .anim-train.express .tr-sk { animation: mgSk 3.8s ease infinite; }
+  @keyframes mgSk { 0%,18% { opacity: 0; } 30%,52% { opacity: 1; } 66%,100% { opacity: 0; } }
+  .anim-train.express .tr-st.keep { animation: mgStPulse 3.8s linear infinite; }
+  .anim-train.express .tr-st.s0 { animation-delay: 0s; } .anim-train.express .tr-st.s3 { animation-delay: 2.85s; }
+  .anim-yama .ym-rot { animation: mgSpin 3.2s linear infinite; }
+  .anim-yama .ym-rot.rev { animation-direction: reverse; animation-duration: 4.2s; }
+  @keyframes mgSpin { to { transform: rotate(360deg); } }
+  .anim-yama .ym-dash { animation: mgFlow 1.1s linear infinite; }
+
+  /* ── 미니 애니메이션 4: 환승 · 도보 ── */
+  .anim-xfer .xf-path { animation: mgFlow 1.05s linear infinite; }
+  .anim-xfer .xf-arrow { transform-box: fill-box; transform-origin: center; animation: mgXfArrow 1.4s ease-in-out infinite; }
+  @keyframes mgXfArrow { 0%,100% { opacity: .45; transform: translateX(0); } 50% { opacity: 1; transform: translateX(5px); } }
+  .anim-xfer .xf-node { animation: mgXfNode 1.9s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .anim-xfer .xf-node.end { animation-delay: .95s; }
+  @keyframes mgXfNode { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+  /* ── 미니 애니메이션 5: 버스 승·하차 ── */
+  .anim-bus .bs-pax { animation: mgBusPax 5.6s ease-in-out infinite; }
+  @keyframes mgBusPax {
+    0%,8% { transform: translate(0px, 0px); opacity: 1; }
+    16%,22% { transform: translate(180px, -2px); opacity: 1; }
+    28%,42% { transform: translate(176px, -10px); opacity: 1; }
+    50%,62% { transform: translate(126px, -12px); opacity: 1; }
+    76%,82% { transform: translate(58px, -2px); opacity: 1; }
+    90%,94% { transform: translate(-8px, 2px); opacity: 1; }
+    97%,100% { transform: translate(-8px, 2px); opacity: 0; }
+  }
+  .anim-bus .bs-door-front { transform-box: fill-box; transform-origin: right center; animation: mgBusFront 5.6s ease-in-out infinite; }
+  @keyframes mgBusFront { 0%,20% { transform: scaleX(1); } 26%,44% { transform: scaleX(.15); } 50%,100% { transform: scaleX(1); } }
+  .anim-bus .bs-door-rear { transform-box: fill-box; transform-origin: left center; animation: mgBusRear 5.6s ease-in-out infinite; }
+  @keyframes mgBusRear { 0%,72% { transform: scaleX(1); } 78%,94% { transform: scaleX(.15); } 100% { transform: scaleX(1); } }
+  .anim-bus .bs-bell { transform-box: fill-box; transform-origin: center; animation: mgBell 5.6s ease-in-out infinite; }
+  @keyframes mgBell { 0%,60% { transform: rotate(0deg); } 63% { transform: rotate(-16deg); } 66% { transform: rotate(14deg); } 69% { transform: rotate(-12deg); } 72%,100% { transform: rotate(0deg); } }
+  .anim-bus .bs-ring { transform-box: fill-box; transform-origin: center; opacity: 0; animation: mgRing 5.6s ease-out infinite; }
+  .anim-bus .bs-ring.r2 { animation-delay: .18s; }
+  @keyframes mgRing { 0%,60% { opacity: 0; transform: scale(.4); } 65% { opacity: .95; } 78%,100% { opacity: 0; transform: scale(1.9); } }
+  .anim-bus .bs-tag { opacity: .2; animation: mgBusTag 5.6s steps(1, end) infinite; }
+  @keyframes mgBusTag { 0%,84% { opacity: .2; } 86%,100% { opacity: 1; } }
+
+  /* ── 미니 애니메이션 6: 공사 · 우회 ── */
+  .anim-detour .dt-path { animation: mgDetourFlow 1.1s linear infinite; }
+  @keyframes mgDetourFlow { to { stroke-dashoffset: -36; } }
+  .anim-detour .dt-lamp { animation: mgLampBlink .7s steps(1, end) infinite; }
+  @keyframes mgLampBlink { 0%,49% { fill: #ff4567; } 50%,100% { fill: #ffd23c; } }
+  .anim-detour .dt-bar { transform-box: fill-box; transform-origin: center; animation: mgBarPulse 1.1s ease-in-out infinite; }
+  @keyframes mgBarPulse { 0%,100% { opacity: .72; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+  .anim-detour .dt-arrow { transform-box: fill-box; transform-origin: center; animation: mgXfArrow 1.2s ease-in-out infinite; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mg-sheet, .mg-flow, .mg-blocked, .mg-warn-halo, .mg-delay-halo, .mg-pin-ring, .mg-runner-halo,
+    .mg-progress i, .mg-anim-svg * { animation: none !important; }
+  }
+
 </style>
 </head>
 <body>
@@ -422,9 +743,10 @@
       </div>
       <div class="quick-box">
         <span class="quick-ico" aria-hidden="true">🔎</span>
-        <input id="quickSearch" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" inputmode="search" placeholder="예: 시청에서 강남 급행 / 워털루 → 뱅크 / 신주쿠 시부야" aria-label="한 줄 통합 검색">
+        <input id="quickSearch" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" inputmode="search" placeholder="역·정류장·노선 검색 (예: 시청 → 강남)" aria-label="한 줄 통합 검색" role="combobox" aria-autocomplete="list" aria-controls="quickAc" aria-expanded="false">
         <button type="button" class="quick-btn" id="quickClear" aria-label="검색어 지우기">✕</button>
         <button type="button" class="quick-btn" id="quickGo" aria-label="통합 검색 실행">탐색</button>
+        <div class="quick-ac" id="quickAc" role="listbox" aria-label="실시간 검색 추천"></div>
       </div>
       <div class="quick-hint" id="quickHint" aria-live="polite"></div>
       <div class="quick-chips" id="quickChips" role="group" aria-label="검색 후보 · 예시"></div>
@@ -533,6 +855,59 @@
       🚇×🚌 통합 콜라보 길찾기 · 노선·역 데이터: ../subway-quiz/sch-data.js + ../bus-quiz/sch-data.js (오프라인) · 공지: ./alerts.json (매일 10:00 갱신)<br>
       소요시간은 노선 거리·정차역·환승·시간대 가중치 기반 <b>예상치</b>이며, 실제 첫차·막차·운휴는 공식 안내를 확인하세요.
     </footer>
+  </div>
+
+  <!-- ═══════════ 🗺️ 경로 지도 오버레이 (오프라인 SVG · 자유 팬/관성/줌 · 주행 · 준비물/주의/애니메이션) ═══════════ -->
+  <div class="mg-overlay" id="mapOverlay" hidden>
+    <div class="mg-sheet" id="mgSheet" role="dialog" aria-modal="true" aria-labelledby="mgTitle">
+      <div class="mg-head">
+        <div class="mg-rank" id="mgRank">①</div>
+        <div class="mg-headtxt">
+          <div class="mg-title" id="mgTitle">경로 지도</div>
+          <div class="mg-sub" id="mgSub"></div>
+        </div>
+        <button type="button" class="mg-close" id="mapClose" aria-label="지도 닫기">✕ 닫기</button>
+      </div>
+      <div class="mg-body">
+        <div class="mg-mapcol" id="mgMapcol">
+          <div class="mg-legend" id="mgLegend" aria-label="지도 범례"></div>
+          <div class="sch-stage" id="mapStage" aria-label="경로 지도 — 끌어서 이동, 두 손가락 확대">
+            <div class="sch-canvas" id="mapCanvas"><svg class="sch-svg" id="mapSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="선택한 경로 노선도"></svg></div>
+            <div class="mg-tools tl">
+              <button type="button" class="mg-tool play" id="mapPlay" aria-pressed="false" aria-label="경로 주행 재생">▶ 재생</button>
+            </div>
+            <div class="mg-tools tr">
+              <button type="button" class="mg-tool" id="mapFit" aria-label="전체 경로 맞춤">⤢ 전체 경로 맞춤</button>
+              <button type="button" class="mg-tool icon" id="mapZoomIn" aria-label="확대">＋</button>
+              <button type="button" class="mg-tool icon" id="mapZoomOut" aria-label="축소">−</button>
+            </div>
+            <div class="mg-hint" id="mapHint">끌어서 이동 · 두 손가락 확대 · 구간 칩으로 자동 이동</div>
+            <div class="mg-zoomled" id="mapZoomLed">×1.0</div>
+          </div>
+        </div>
+        <div class="mg-side" id="mgSide">
+          <div class="mg-tabs" role="tablist" aria-label="안내 패널">
+            <button type="button" class="mg-tab active" data-mgtab="steps" role="tab" aria-selected="true">📍 구간 안내</button>
+            <button type="button" class="mg-tab" data-mgtab="prep" role="tab" aria-selected="false">🧳 준비물·팁</button>
+          </div>
+          <div class="mg-panels" id="mgPanels">
+            <section class="mg-panel active" id="mgPanelSteps" data-mgpanel="steps" aria-label="구간 안내">
+              <div class="mg-panel-head">📍 구간 안내 <span>칩을 누르면 지도가 그 구간으로 부드럽게 이동</span></div>
+              <div class="mg-steps" id="mapSteps"></div>
+            </section>
+            <section class="mg-panel" id="mgPanelPrep" data-mgpanel="prep" aria-label="준비물과 팁">
+              <div class="mg-sec-head warn">⚠️ 주의할 점 <span>이 경로에 해당하는 항목이 맨 위에 강조됩니다</span></div>
+              <div class="mg-warns" id="mgWarns"></div>
+              <div class="mg-sec-head anim">🎬 상황별 미니 애니메이션 <span>선택 경로에 해당하는 상황 먼저</span></div>
+              <div class="mg-anims" id="mgAnims"></div>
+              <div class="mg-sec-head check">🧳 무엇을 준비해야 하는지 <span id="mgPrepProgress">준비 0/0 완료</span></div>
+              <div class="mg-progress"><i id="mgProgressBar"></i></div>
+              <div class="mg-checks" id="mgChecks"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="../subway-quiz/sch-data.js"></script>
@@ -1305,6 +1680,1432 @@
       const ri = busRouteInfo(route);
       return ri.number ? ("" + ri.badge + " 버스 (" + ri.raw + ")") : ri.road ? ("버스 · 도로축 " + ri.road) : ri.direction ? ("버스 · " + ri.direction) : ("버스 · " + ri.typeName);
     }
+    /* ══════════════════════════════════════════════════════════════════
+       🗺️ 경로 지도 오버레이 — 오프라인 SVG 지도 · 360° 자유 팬/관성/줌
+       · 출발/환승/도착 핀 · 구간 자동 포커스 · 주행 애니메이션
+       · 5개국 39개 도시 준비물/주의/상황별 미니 애니메이션
+       ══════════════════════════════════════════════════════════════════ */
+    const MG = {
+      open: false, bound: false, route: null, model: null, plan: null, cs: null, from: null, to: null, city: null, idx: 0,
+      zoom: 1, panX: 0, panY: 0, sw: 0, sh: 0, k: 0, offX: 0, offY: 0, stageRect: null,
+      moving: false, settleTimer: 0, anim: null, animRaf: 0,
+      inertia: null, inertiaRaf: 0,
+      runner: { segs: [], total: 0, dist: 0, playing: false, raf: 0, last: 0, durMs: 12000 },
+      activeStep: -1, tab: "steps", opener: null, chkKey: "", prepCtx: null,
+      reduceMotion: !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    };
+    let mgMeasureCtx = null;
+
+    function mgEl(id) { return document.getElementById(id); }
+    function mgClamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function mgNum(v) { return Math.round(v * 100) / 100; }
+    function mgTextW(t, size, weight) {
+      if (!mgMeasureCtx) { try { mgMeasureCtx = document.createElement("canvas").getContext("2d"); } catch (_) { mgMeasureCtx = null; } }
+      const str = String(t == null ? "" : t);
+      if (!mgMeasureCtx) return str.length * size * 0.95;
+      mgMeasureCtx.font = (weight || 800) + " " + size + "px 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif";
+      return mgMeasureCtx.measureText(str).width;
+    }
+    function mgHasEmoji(t) { return /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\uFE0F]/u.test(String(t || "")); }
+
+    /* ── 5개국 39개 도시 맞춤 준비물 카드 (도시별 교통카드·특이사항) ── */
+    const MG_CITY_PREP = {
+      seoul: { card: "티머니 · 후불교통카드 · 기후동행카드", note: "기후동행카드는 서울·수도권 승차에 유리 (공항철도 일부 제외)" },
+      busan: { card: "동백전 · 하나로카드 · 후불교통카드", note: "동백전은 부산 시내버스·도시철도 할인, 환승 30분" },
+      daegu: { card: "대경교통카드 · 후불교통카드", note: "도시철도 1·2·3호선 환승 30분" },
+      daejeon: { card: "티머니 · 후불교통카드", note: "도시철도 1호선 단일 노선, 버스 환승 할인" },
+      gwangju: { card: "광주교통카드 · 후불교통카드", note: "도시철도 1호선·버스 환승 30분" },
+      tokyo: { card: "Suica · PASMO · ICOCA (애플 지갑 충전 가능)", note: "JR·도쿄메트로·도에이 별도 운임, 야마노테 내·외선 확인" },
+      osaka: { card: "ICOCA · Suica (애플 지갑 충전 가능)", note: "오사카메트로·JR·한신/긴테쓰 별도 운임" },
+      kyoto: { card: "ICOCA · Suica (애플 지갑 충전 가능)", note: "지하철·버스 환승 정액 구간 확인" },
+      nagoya: { card: "manaca · Suica (애플 지갑 충전 가능)", note: "지하철·메이테쓰·JR 별도 운임" },
+      fukuoka: { card: "니모카 · Suica (애플 지갑 충전 가능)", note: "지하철 1~7정거장 구간 요금" },
+      sapporo: { card: "Kitaca · Suica (애플 지갑 충전 가능)", note: "지하철 3개 노선, 버스·트램 별도" },
+      yokohama: { card: "Suica · PASMO (애플 지갑 충전 가능)", note: "JR·메트로·도에이·미나토미라이 별도 운임" },
+      kobe: { card: "ICOCA · Suica (애플 지갑 충전 가능)", note: "지하철·JR·한신 별도 운임" },
+      sendai: { card: "Suica · 이쿠스카 (애플 지갑 충전 가능)", note: "지하철 2노선·버스 환승" },
+      nyc: { card: "OMNY 컨택트리스 · 애플페이", note: "지하철·버스 2시간 내 무료 환승, 주말 Weekender 공사 확인" },
+      chicago: { card: "Ventra 카드 · 컨택트리스", note: "CTA 'L'·버스 2시간 무료 환승" },
+      washingtondc: { card: "SmarTrip 카드 · 컨택트리스", note: "Metro·버스 환승 할인, 주말 트랙 작업 확인" },
+      boston: { card: "CharlieCard · CharlieTicket · 컨택트리스", note: "MBTA 지하철·버스 환승" },
+      sf: { card: "Clipper 카드 · 컨택트리스", note: "BART·Muni 별도 요금" },
+      la: { card: "TAP 카드 · 컨택트리스", note: "Metro 버스·지하철 2시간 무료 환승" },
+      philadelphia: { card: "SEPTA Key · 컨택트리스", note: "Market-Frankford·Broad St 지하철" },
+      atlanta: { card: "Breeze 카드 · 컨택트리스", note: "MARTA 지하철·버스 환승" },
+      miami: { card: "EASY 카드 · 컨택트리스", note: "Metrorail·Metromover 무료 환승" },
+      london: { card: "Oyster · 컨택트리스 카드 (Zone 요금 상한)", note: "Zone 1~9 일일·주간 상한 자동 적용, TfL 주말 휴무 확인" },
+      manchester: { card: "get me there · 컨택트리스", note: "Metrolink 트램·버스 별도 운임" },
+      glasgow: { card: "Subway Smartcard · 컨택트리스", note: "SPT 지하철 1개 순환선" },
+      newcastle: { card: "Pop card · 컨택트리스", note: "Tyne and Wear Metro Zone A~C" },
+      birminghammersey: { card: "Swift(버밍엄) / MetroCard(리버풀) · 컨택트리스", note: "버밍엄·리버풀 교통권 별도" },
+      sheffield: { card: "컨택트리스 · Stagecoach 앱", note: "수퍼트램(Sheffield Supertram) 요금" },
+      edinburgh: { card: "Ridacard · 컨택트리스", note: "에든버러 트램·버스 별도 운임" },
+      berlin: { card: "BVG AB/ABC 티켓 (탑승 전 Entwerten 펀칭)", note: "AB는 시내, ABC는 공항·외곽 포함" },
+      munich: { card: "MVV 티켓 (탑승 전 Entwerten 펀칭)", note: "U-Bahn·S-Bahn·트램 구역제" },
+      frankfurt: { card: "RMV 티켓 (탑승 전 Entwerten 펀칭)", note: "U-Bahn·S-Bahn·트램 구역제" },
+      hamburg: { card: "HVV 티켓 (탑승 전 Entwerten 펀칭)", note: "U-Bahn·S-Bahn·버스 구역제" },
+      cologne: { card: "KVB/VRS 티켓 (탑승 전 Entwerten 펀칭)", note: "U-Bahn·S-Bahn·트램 구역제" },
+      nuremberg: { card: "VGN 티켓 (탑승 전 Entwerten 펀칭)", note: "U-Bahn·S-Bahn·트램 구역제" },
+      stuttgart: { card: "VVS 티켓 (탑승 전 Entwerten 펀칭)", note: "S-Bahn·Stadtbahn 구역제" },
+      dusseldorf: { card: "VRR/Rheinbahn 티켓 (탑승 전 Entwerten 펀칭)", note: "U-Bahn·S-Bahn·트램 구역제" },
+      hannover: { card: "GVH 티켓 (탑승 전 Entwerten 펀칭)", note: "Stadtbahn·S-Bahn 구역제" }
+    };
+
+    /* ── 5개국 ⚠️ 주의할 점 (요금·노선 주의) ── */
+    const MG_COUNTRY_WARNS = {
+      kr: [
+        { id: "kw-kr-tag", ico: "💳", title: "하차 태그 안 찍으면 환승 할인 불가", detail: "하차 태그를 하지 않으면 30분 환승 할인이 적용되지 않고 추가 요금이 붙을 수 있어요." },
+        { id: "kw-kr-exp", ico: "⚡", title: "급행열차 미정차역 확인", detail: "급행 열차는 일부 역을 통과합니다 — 내릴 역이 정차역인지 미리 확인하세요." },
+        { id: "kw-kr-night", ico: "🌙", title: "심야 막차 시간대 확인", detail: "심야에는 막차·첫차 간격이 길어지거나 운행이 종료됩니다." },
+        { id: "kw-kr-bus", ico: "🚌", title: "버스 만차 시 무정차 통과 주의", detail: "출퇴근 시간대 만차 버스는 정류장을 그냥 지나칠 수 있어요." }
+      ],
+      jp: [
+        { id: "kw-jp-fare", ico: "🚉", title: "운영사가 다르면 개찰구 통과·운임 별도 부과 가능", detail: "JR·도쿄메트로·도에이 등 운영사가 다르면 개찰구를 나갔다가 다시 들어가야 하며 운임이 별도로 부과될 수 있어요." },
+        { id: "kw-jp-midnight", ico: "🕛", title: "첫차·막차 시간 빠름 (대부분 00시 전후 종료)", detail: "일본 열차는 막차가 빠른 편이니 00시 전후 운행 종료 시간을 확인하세요." },
+        { id: "kw-jp-ladies", ico: "👩", title: "출근 시간 여성전용칸·승강장 방향(내선/외선) 확인", detail: "출근 시간대에는 여성전용칸이 운영되며, 순환선은 내선/외선 방향을 확인해야 해요." }
+      ],
+      us: [
+        { id: "kw-us-express", ico: "🚆", title: "급행(Express)은 완행(Local) 역을 그냥 지나침", detail: "Express 열차는 Local 역을 통과합니다 — 탑승 전 정차역을 확인하세요." },
+        { id: "kw-us-weekend", ico: "🚧", title: "주말/심야 공사 시 구간 우회·셔틀버스 전환 잦음", detail: "주말·심야에는 트랙 공사로 구간 운행 중단이나 무료 셔틀버스로 바뀌는 경우가 잦아요." },
+        { id: "kw-us-card", ico: "💳", title: "개찰 전 카드 잔액/컨택트리스 정상 인식 확인", detail: "개찰구 통과 전에 카드 잔액과 컨택트리스·애플페이 인식 여부를 확인하세요." }
+      ],
+      uk: [
+        { id: "kw-uk-weekend", ico: "🚧", title: "주말 공사·운휴(W&C 등) 사전 확인 필수", detail: "주말에는 노선 운휴·공사(예: W&C선 주말 운행 없음)가 잦으니 출발 전 TfL 안내를 확인하세요." },
+        { id: "kw-uk-zone", ico: "📍", title: "Zone 경계 넘어가면 추가 요금 발생", detail: "Zone 1~9 경계를 넘으면 요금이 달라지거나 추가 요금이 발생할 수 있어요." },
+        { id: "kw-uk-esc", ico: "🛗", title: "에스컬레이터는 오른쪽 서기·왼쪽 이동", detail: "런던 지하철 에스컬레이터에서는 오른쪽에 서고 왼쪽은 비워 두세요." },
+        { id: "kw-uk-signal", ico: "📵", title: "지하 깊은 노선(일부 구간) 통신 끊김 주의", detail: "지하 깊은 구간에서는 통신이 끊길 수 있으니 승차 전 화면·경로를 미리 확인하세요." }
+      ],
+      de: [
+        { id: "kw-de-entw", ico: "🎫", title: "탑승 전 펀칭(Entwerten) 안 하면 무임승차 벌금(€60)", detail: "종이 티켓은 탑승 전 단말기에 펀칭하지 않으면 무임승차로 간주되어 €60 벌금이 부과될 수 있어요." },
+        { id: "kw-de-open", ico: "🚉", title: "S-Bahn/U-Bahn 개찰구 없는 오픈형 승강장 — 미검표 탑승 주의", detail: "개찰구가 없는 오픈형 승강장이라 실수로 미검표 상태로 타기 쉬워요." },
+        { id: "kw-de-zone", ico: "📍", title: "구간(AB/ABC) 잘못 끊으면 벌금", detail: "AB/ABC 등 요금 구간을 확인하고 목적지에 맞는 티켓을 구매하세요." }
+      ]
+    };
+
+    /* ── 기하 헬퍼 ─────────────────────────────────────────── */
+    function mgPolyD(pts, closed) {
+      if (!pts || !pts.length) return "";
+      let d = "M" + mgNum(pts[0][0]) + " " + mgNum(pts[0][1]);
+      for (let i = 1; i < pts.length; i++) d += " L" + mgNum(pts[i][0]) + " " + mgNum(pts[i][1]);
+      if (closed && pts.length > 2) d += " Z";
+      return d;
+    }
+    function mgPolyLen(pts) {
+      let n = 0;
+      for (let i = 1; i < (pts || []).length; i++) n += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      return n;
+    }
+    function mgPointAt(pts, d) {
+      if (!pts || !pts.length) return [0, 0];
+      let acc = 0;
+      for (let i = 1; i < pts.length; i++) {
+        const seg = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        if (acc + seg >= d) {
+          const t = seg ? (d - acc) / seg : 0;
+          return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t];
+        }
+        acc += seg;
+      }
+      return pts[pts.length - 1];
+    }
+    function mgMidOfPts(pts) {
+      if (!pts || !pts.length) return [0, 0];
+      return mgPointAt(pts, mgPolyLen(pts) / 2);
+    }
+    function mgCurveMeta(a, b, i) {
+      const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+      const bow = Math.min(74, len * 0.22) * (i % 2 ? -1 : 1);
+      return { cx: (a[0] + b[0]) / 2 + (-dy / len) * bow, cy: (a[1] + b[1]) / 2 + (dx / len) * bow };
+    }
+    function mgCurveD(a, b, i) {
+      const c = mgCurveMeta(a, b, i);
+      return "M" + mgNum(a[0]) + " " + mgNum(a[1]) + " Q" + mgNum(c.cx) + " " + mgNum(c.cy) + " " + mgNum(b[0]) + " " + mgNum(b[1]);
+    }
+    function mgCurvePts(a, b, i, n) {
+      const c = mgCurveMeta(a, b, i), out = [], N = n || 16;
+      for (let k = 0; k <= N; k++) {
+        const t = k / N, u = 1 - t;
+        out.push([u * u * a[0] + 2 * u * t * c.cx + t * t * b[0], u * u * a[1] + 2 * u * t * c.cy + t * t * b[1]]);
+      }
+      return out;
+    }
+    function mgBrightColor(hex) {
+      let h = String(hex || "").trim();
+      if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(h)) return h || "#8fd8ff";
+      if (h.length === 4) h = "#" + h[1] + h[1] + h[2] + h[2] + h[3] + h[3];
+      const r = parseInt(h.slice(1, 3), 16), g = parseInt(h.slice(3, 5), 16), b = parseInt(h.slice(5, 7), 16);
+      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      if (lum >= 0.3) return h;
+      const tt = mgClamp(0.74 - lum * 0.62, 0.45, 0.8);
+      const m = c => Math.round(c + (255 - c) * tt);
+      return "#" + [m(r), m(g), m(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+    }
+    function mgBusPack(city) { return (BUS && BUS.packs && BUS.packs[BUS_KEY[city] || city]) || null; }
+    function mgStopLLMap(city) {
+      const pack = mgBusPack(city), out = {};
+      if (pack && pack.stops) for (const st of pack.stops) if (st && st.n) out[st.n] = (st.ll && st.ll.length === 2) ? st.ll : null;
+      return out;
+    }
+    /* 노선 순서열에서 from → to 구간(양방향·순환선 지원, 짧은 쪽) */
+    function mgLineSeq(cs, lk, from, to) {
+      const line = cs.lines && cs.lines[lk];
+      if (!line || !line.stations) return [from, to];
+      const seq = line.stations, i = seq.indexOf(from), j = seq.indexOf(to);
+      if (i < 0 || j < 0) return [from, to];
+      let fwd = null, bwd = null;
+      if (i <= j) fwd = seq.slice(i, j + 1);
+      else if (line.loop) fwd = seq.slice(i).concat(seq.slice(0, j + 1));
+      if (i >= j) bwd = seq.slice(j, i + 1).reverse();
+      else if (line.loop) bwd = seq.slice(0, i + 1).reverse().concat(seq.slice(j).reverse());
+      const cands = [fwd, bwd].filter(Boolean);
+      if (!cands.length) return [from, to];
+      cands.sort((a, b) => a.length - b.length);
+      return cands[0];
+    }
+
+    /* ── 경로 모델 (투영 · 배경 노선 · 강조 구간 · 핀 · 라벨 · 주행) ── */
+    function mgBuildModel(route, plan, cs, from, to) {
+      const city = cs.city, geo = cs.geo;
+      const llMap = mgStopLLMap(city);
+      const stopByRaw = {};
+      for (const st of cs.busStops) stopByRaw[st.raw] = st;
+      const stopLL = (raw) => {
+        if (llMap[raw] && llMap[raw].length === 2) return llMap[raw];
+        const st = stopByRaw[raw];
+        if (st && geo[st.anchor]) return geo[st.anchor];
+        if (geo[raw]) return geo[raw];
+        return null;
+      };
+      const llList = [];
+      for (const s of cs.stations) if (geo[s]) llList.push(geo[s]);
+      for (const lg of route.legs) {
+        if (lg.type === "bus") { const a = stopLL(lg.from), b = stopLL(lg.to); if (a) llList.push(a); if (b) llList.push(b); }
+        if (lg.type === "walk" && lg.stop) { const s = stopLL(lg.stop.raw); if (s) llList.push(s); }
+      }
+      let latMin = Infinity, latMax = -Infinity, lonMin = Infinity, lonMax = -Infinity;
+      for (const ll of llList) { if (ll[0] < latMin) latMin = ll[0]; if (ll[0] > latMax) latMax = ll[0]; if (ll[1] < lonMin) lonMin = ll[1]; if (ll[1] > lonMax) lonMax = ll[1]; }
+      if (!isFinite(latMin)) { latMin = 0; latMax = 0.01; lonMin = 0; lonMax = 0.01; }
+      const lat0 = (latMin + latMax) / 2, lon0 = (lonMin + lonMax) / 2, cos0 = Math.cos(lat0 * Math.PI / 180);
+      const rawXY = ll => [(ll[1] - lon0) * cos0, -(ll[0] - lat0)];
+      let xMin = Infinity, xMax = -Infinity, yMin = Infinity, yMax = -Infinity;
+      for (const ll of llList) { const q = rawXY(ll); if (q[0] < xMin) xMin = q[0]; if (q[0] > xMax) xMax = q[0]; if (q[1] < yMin) yMin = q[1]; if (q[1] > yMax) yMax = q[1]; }
+      const spanX = Math.max(1e-6, xMax - xMin), spanY = Math.max(1e-6, yMax - yMin);
+      const scale = 860 / Math.max(spanX, spanY);
+      const M = 92;
+      const W = Math.round(spanX * scale + M * 2), H = Math.round(spanY * scale + M * 2);
+      const project = ll => { const q = rawXY(ll); return [M + (q[0] - xMin) * scale, M + (q[1] - yMin) * scale]; };
+      const pts = {};
+      for (const s of cs.stations) if (geo[s]) pts[s] = project(geo[s]);
+      const stopPts = {};
+      const stopPoint = (raw) => {
+        if (stopPts[raw]) return stopPts[raw];
+        const ll = llMap[raw];
+        let p = null;
+        if (ll && ll.length === 2) p = project(ll);
+        else {
+          const st = stopByRaw[raw];
+          if (st && pts[st.anchor]) p = pts[st.anchor];
+          else if (pts[raw]) p = pts[raw];
+        }
+        if (p) stopPts[raw] = p;
+        return p;
+      };
+      const pointForWalk = (lg, isFrom) => {
+        const nm = isFrom ? lg.from : lg.to, stopRaw = lg.stop && lg.stop.raw;
+        if (stopRaw && nm === stopRaw) return stopPoint(stopRaw);
+        if (pts[nm]) return pts[nm];
+        return stopPoint(nm) || pts[nm] || null;
+      };
+
+      // 배경: 도시 전체 노선
+      const bg = [];
+      for (const lk of Object.keys(cs.lines || {})) {
+        const ln = cs.lines[lk];
+        const sp = ln.stations.map(s => pts[s]).filter(Boolean);
+        if (sp.length < 2) continue;
+        bg.push({ lk, d: mgPolyD(sp, !!ln.loop), color: lineMeta(city, lk).color });
+      }
+      const bgDots = cs.stations.filter(s => pts[s]).map(s => ({ x: pts[s][0], y: pts[s][1] }));
+
+      // 공지(우회 OFF) 라인
+      const noticeLines = new Set();
+      if (!state.detourAuto) {
+        for (const a of cityNotices(cs)) {
+          if (a.affectsRouting === false) continue;
+          for (const l of (a.lines || [])) if (cs.lines && cs.lines[l]) noticeLines.add(l);
+        }
+      }
+      const blockedCount = plan.blocked ? plan.blocked.size : 0;
+      const detourActive = blockedCount > 0 && route.kind !== "bus" && route.hasSubway;
+      const delayMaxRoute = route.legs.reduce((mx, l) => Math.max(mx, l.delayMin || 0), 0);
+
+      const legs = [], runnerSegs = [], labels = [], pins = [], routeDots = [], blocked = [], noticesUsed = [];
+      const dotSeen = new Map();
+      const addDot = (p, transfer, bus) => {
+        if (!p) return;
+        const key = bus ? "bus:" + mgNum(p[0]) + "," + mgNum(p[1]) : mgNum(p[0]) + "," + mgNum(p[1]);
+        if (dotSeen.has(key)) { dotSeen.get(key).count++; return; }
+        const d = { x: p[0], y: p[1], count: 1, transfer: !!transfer, bus: !!bus };
+        dotSeen.set(key, d); routeDots.push(d);
+      };
+
+      for (let ri = 0; ri < route.legs.length; ri++) {
+        const lg = route.legs[ri];
+        if (lg.type === "subway") {
+          const seq = mgLineSeq(cs, lg.line, lg.from, lg.to);
+          const sp = seq.map(s => pts[s]).filter(Boolean);
+          if (sp.length < 2) continue;
+          const m = lineMeta(city, lg.line);
+          const warn = noticeLines.has(lg.line) || detourActive;
+          const legColor = mgBrightColor(m.color);
+          const leg = { type: "subway", i: ri, lk: lg.line, name: m.text, full: m.full, color: legColor, pts: sp, d: mgPolyD(sp, false),
+            seq, minutes: lg.minutes, stops: lg.stops, from: lg.from, to: lg.to, express: !!lg.express, delayMin: lg.delayMin || 0,
+            warn, warnBadge: noticeLines.has(lg.line) && !detourActive ? "⚠ 공사 구간" : "" };
+          legs.push(leg);
+          runnerSegs.push({ type: "subway", pts: sp, color: legColor, ico: "🚆", legIndex: ri });
+          if (noticeLines.has(lg.line)) noticesUsed.push(lg.line);
+          for (const s of seq) addDot(pts[s], (cs.stationLines[s] || []).length > 1, false);
+        } else if (lg.type === "transfer") {
+          const p = pts[lg.station];
+          if (!p) continue;
+          legs.push({ type: "transfer", i: ri, station: lg.station, p, minutes: lg.minutes, fromLine: lg.fromLine, toLine: lg.toLine });
+          addDot(p, true, false);
+        } else if (lg.type === "walk") {
+          const a = pointForWalk(lg, true), b = pointForWalk(lg, false);
+          if (!a || !b) continue;
+          legs.push({ type: "walk", i: ri, pts: [a, b], minutes: lg.minutes, label: lg.label, from: lg.from, to: lg.to,
+            fromBi: lg.fromBi, toBi: lg.toBi, distKm: lg.distKm, stopRaw: (lg.stop && lg.stop.raw) || "" });
+          runnerSegs.push({ type: "walk", pts: [a, b], color: "#cfe6ff", ico: "🚶", legIndex: ri });
+        } else if (lg.type === "bus") {
+          const a = stopPoint(lg.from), b = stopPoint(lg.to);
+          if (!a || !b) continue;
+          const curve = mgCurvePts(a, b, ri, 16);
+          legs.push({ type: "bus", i: ri, pts: [a, b], curve, d: mgCurveD(a, b, ri), minutes: lg.minutes, bus: busRouteInfo(lg.route),
+            route: lg.route, from: lg.from, to: lg.to, fromBi: lg.fromBi, toBi: lg.toBi, distKm: lg.distKm || 0,
+            delayMin: lg.delayMin || 0, anchorFrom: lg.anchorFrom, anchorTo: lg.anchorTo });
+          runnerSegs.push({ type: "bus", pts: curve, color: "#6dffb0", ico: "🚌", legIndex: ri });
+          addDot(a, false, true); addDot(b, false, true);
+        }
+      }
+      for (const d of routeDots) { d.rPx = d.bus ? 4.8 : (d.count > 1 || d.transfer) ? 5.6 : 4.0; d.r = d.rPx; }
+
+      // 공사로 막힌 노선(운행 중단) — 붉은 경고 펄스
+      if (plan.blocked && plan.blocked.size) {
+        for (const lk of Array.from(plan.blocked)) {
+          const ln = cs.lines && cs.lines[lk];
+          if (!ln) continue;
+          const sp = ln.stations.map(s => pts[s]).filter(Boolean);
+          if (sp.length < 2) continue;
+          const m = lineMeta(city, lk);
+          blocked.push({ lk, d: mgPolyD(sp, !!ln.loop), name: m.text, mid: mgMidOfPts(sp) });
+        }
+      }
+
+      // 전체 경유역 라벨(중간역) 준비
+      const seenSt = new Set();
+      const stationLabelList = [];
+      for (const leg of legs) if (leg.type === "subway") {
+        for (const s of leg.seq) {
+          if (s === leg.from || s === leg.to || seenSt.has(s)) continue;
+          seenSt.add(s);
+          const b = stationBi(city, s);
+          if (!b || !b.ko) continue;
+          stationLabelList.push({ kind: "station", anchor: pts[s], lines: mgStationLines(b), ko: b.ko, nat: b.native || "", priority: 30, optional: true, pad: 1 });
+        }
+      }
+
+      // 핀 & 주요 배지
+      const pinSeen = new Set();
+      const addPin = (p, key, color, badge, b, extra, kind, prio) => {
+        if (!p || pinSeen.has(key)) return;
+        pinSeen.add(key);
+        pins.push({ x: p[0], y: p[1], color, kind });
+        labels.push({ kind: "pin", anchor: [p[0], p[1]], color, priority: prio || 90, lines: mgPinLines(badge, b, color, extra), ko: b ? (b.ko || "") : "", nat: b ? (b.native || "") : "", gap: 18 });
+      };
+      if (pts[from]) addPin(pts[from], "start", "#6dffb0", "🟢 출발", stationBi(city, from), "", "start", 100);
+      if (pts[to]) addPin(pts[to], "end", "#ff4567", "🔴 도착", stationBi(city, to), "", "end", 99);
+
+      for (const leg of legs) {
+        if (leg.type === "transfer") {
+          addPin(leg.p, "tr:" + leg.station, "#b597ff", "🔄 환승", stationBi(city, leg.station),
+            lineMeta(city, leg.fromLine).text + " → " + lineMeta(city, leg.toLine).text, "transfer", 95);
+        }
+        if (leg.type === "bus") {
+          const sb = leg.fromBi || busStopBi(city, leg.from);
+          const numTxt = leg.bus && leg.bus.number ? "🚌 " + leg.bus.badge : "🚌 버스";
+          addPin(leg.pts[0], "bus:" + leg.from + ":" + leg.i, "#ffd23c", "🔄 버스 탑승", sb, numTxt, "bus", 93);
+        }
+        if (leg.type === "walk") {
+          const before = route.legs[leg.i - 1], after = route.legs[leg.i + 1];
+          const stopRaw = leg.stopRaw;
+          const station = (stopRaw && leg.to === stopRaw) ? leg.from : (stopRaw && leg.from === stopRaw) ? leg.to : (pts[leg.from] ? leg.from : leg.to);
+          const adjSub = (before && before.type === "subway") || (after && after.type === "subway");
+          if (adjSub && station && station !== from && station !== to && pts[station]) {
+            addPin(pts[station], "tr:" + station, "#b597ff", "🔄 환승", stationBi(city, station), "", "transfer", 94);
+          }
+        }
+      }
+      // 환승역: 도보 → 지하철 (버스 하차 후) 도 pin 보장
+      for (const leg of legs) {
+        if (leg.type === "subway" && leg.i > 0) {
+          const prev = route.legs[leg.i - 1], prev2 = route.legs[leg.i - 2];
+          if (prev && prev.type === "walk" && prev2 && prev2.type === "bus") {
+            addPin(pts[leg.from], "tr:" + leg.from, "#b597ff", "🔄 환승", stationBi(city, leg.from), lineMeta(city, leg.line).text + " 탑승", "transfer", 94);
+          }
+        }
+      }
+
+      // 구간 배지(버스 번호 · 도보 분 · 지연 · 공사 · 우회)
+      let detourDone = false;
+      const detourTarget = detourActive ? legs.filter(l => l.type === "subway").sort((a, b) => mgPolyLen(b.pts) - mgPolyLen(a.pts))[0] : null;
+      for (const leg of legs) {
+        if (leg.type === "walk") {
+          const mid = [(leg.pts[0][0] + leg.pts[1][0]) / 2, (leg.pts[0][1] + leg.pts[1][1]) / 2];
+          labels.push({ kind: "badge", anchor: mid, color: "#b9d6ef", priority: 78,
+            lines: [{ t: "🚶 도보 " + leg.minutes + "분", size: 10.5, weight: 900, color: "#eaf6ff" }], gap: 10 });
+        } else if (leg.type === "bus") {
+          const cm = mgPointAt(leg.curve, mgPolyLen(leg.curve) / 2);
+          labels.push({ kind: "badge", anchor: cm, color: "#6dffb0", priority: 80,
+            lines: [{ t: "🚌 " + (leg.bus.number ? leg.bus.badge : "버스") + " · " + leg.minutes + "분", size: 11, weight: 900, color: "#c9ffe4" }], gap: 10 });
+          if (leg.delayMin > 0) labels.push({ kind: "badge", anchor: mgPointAt(leg.curve, mgPolyLen(leg.curve) * 0.3), color: "#ffb020", priority: 82,
+            lines: [{ t: "⚠ 지연 +" + leg.delayMin + "분", size: 10, weight: 900, color: "#ffe2a0" }], gap: 10 });
+        } else if (leg.type === "subway") {
+          const mid = mgMidOfPts(leg.pts);
+          if (leg.delayMin > 0) labels.push({ kind: "badge", anchor: mid, color: "#ffb020", priority: 82,
+            lines: [{ t: "⚠ 지연 +" + leg.delayMin + "분", size: 10, weight: 900, color: "#ffe2a0" }], gap: 10 });
+          if (leg.warnBadge) labels.push({ kind: "badge", anchor: mgPointAt(leg.pts, mgPolyLen(leg.pts) * 0.3), color: "#ff7a3c", priority: 80,
+            lines: [{ t: leg.warnBadge, size: 10, weight: 900, color: "#ffd0a0" }], gap: 10 });
+          if (detourActive && !detourDone && leg === detourTarget) {
+            detourDone = true;
+            let extraMin = 0;
+            if (typeof plan.baseline === "number" && plan.baseline > 0) extraMin = Math.max(0, route.totalMin - plan.baseline);
+            if (!extraMin) extraMin = Math.max(1, delayMaxRoute);
+            if (!extraMin) extraMin = 5;
+            route._mgExtraMin = extraMin;
+            labels.push({ kind: "badge", anchor: mid, color: "#ff8a3c", priority: 86,
+              lines: [{ t: "🚧 우회", size: 12, weight: 900, color: "#ffd0a0" }, { t: "+" + extraMin + "분 여유", size: 9.5, weight: 800, color: "#ffb98a" }], gap: 12 });
+          }
+        }
+      }
+      for (const b of blocked) {
+        labels.push({ kind: "badge", anchor: b.mid, color: "#ff6b4a", priority: 84,
+          lines: [{ t: "🚧 운행 중단", size: 10.5, weight: 900, color: "#ffd0d0" }, { t: b.name, size: 8.5, weight: 800, color: "#ff9f8a" }], gap: 10 });
+      }
+      for (const lb of stationLabelList) labels.push(lb);
+
+      let extraMin = 0;
+      if (detourActive) {
+        extraMin = typeof route._mgExtraMin === "number" ? route._mgExtraMin : 0;
+        if (!extraMin) extraMin = Math.max(1, delayMaxRoute) || 5;
+      } else if (blockedCount > 0 || delayMaxRoute > 0 || noticesUsed.length) {
+        extraMin = Math.max(1, delayMaxRoute || 5);
+      }
+      // blockedCount>0 & bus 등도 extraMin
+      if (!extraMin && (blockedCount > 0 || noticesUsed.length)) extraMin = 5;
+
+      return { city, from, to, W, H, pts, bg, bgDots, blocked, legs, runnerSegs, labels, pins, routeDots,
+        detourActive, extraMin: extraMin || 0, delayMax: delayMaxRoute, blockedCount, noticeLines: Array.from(noticeLines),
+        noticesUsed: Array.from(new Set(noticesUsed)) };
+    }
+
+    function mgPinLines(badge, b, color, extra) {
+      const lines = [{ t: badge, size: 11, weight: 900, color: color }];
+      if (b && b.ko) lines.push({ t: b.ko, size: 14, weight: 900, color: "#f4fbff" });
+      if (b && b.native && b.native !== b.ko) lines.push({ t: b.native, size: 10.5, weight: 700, color: "#9fc7e6" });
+      if (extra) lines.push({ t: extra, size: 9.5, weight: 800, color: color });
+      return lines;
+    }
+    function mgStationLines(b) {
+      const lines = [{ t: b.ko, size: 11, weight: 800, color: "#eaf6ff" }];
+      if (b.native && b.native !== b.ko) lines.push({ t: b.native, size: 9, weight: 700, color: "#9fc7e6" });
+      return lines;
+    }
+    function mgBadgeLines(badge, b) {
+      const lines = [{ t: badge, size: 10, weight: 900, color: "#9dffc8" }, { t: b.ko, size: 10.5, weight: 800, color: "#eaf6ff" }];
+      if (b.native && b.native !== b.ko) lines.push({ t: b.native, size: 8.5, weight: 700, color: "#9fc7e6" });
+      return lines;
+    }
+
+    /* ── 라벨 측정/배치/렌더 ───────────────────────────────── */
+    function mgMeasureLabel(lb, u) {
+      const padX = (lb.kind === "station" ? 7 : 10) * u;
+      const padY = (lb.kind === "station" ? 4 : 5) * u;
+      let w = 0, y = padY;
+      const items = [];
+      for (const ln of lb.lines) {
+        const emoji = mgHasEmoji(ln.t) ? ln.size * 1.15 * u : 0;
+        const tw = mgTextW(ln.t, ln.size, ln.weight) * u + emoji;
+        if (tw > w) w = tw;
+        const sz = ln.size * u;
+        items.push({ t: ln.t, size: sz, weight: ln.weight, color: ln.color, y: y });
+        y += sz * 1.22;
+      }
+      return { w: Math.ceil(w + padX * 2 + 3 * u), h: Math.ceil(y + padY), padX, padY, items };
+    }
+    function mgPlaceLabels(model) {
+      const W = model.W, H = model.H, u = model.u || 1;
+      const vw = model.view || { x1: 0, y1: 0, x2: W, y2: H };
+      const inView = r => r.x >= vw.x1 && r.y >= vw.y1 && r.x + r.w <= vw.x2 && r.y + r.h <= vw.y2;
+      const placed = [];
+      for (const p of model.pins) placed.push({ x: p.x - 11 * u, y: p.y - 11 * u, w: 22 * u, h: 22 * u });
+      for (const d of model.routeDots) placed.push({ x: d.x - d.rPx * u, y: d.y - d.rPx * u, w: d.rPx * u * 2, h: d.rPx * u * 2 });
+      model.labels.forEach((lb, idx) => { lb._order = idx; });
+      const order = model.labels.slice().sort((a, b) => (b.priority - a.priority) || (a._order - b._order));
+      const PAD = 2 * u, EPS = 2 * u;
+      for (const lb of order) {
+        const m = mgMeasureLabel(lb, u);
+        lb._m = m;
+        lb.w = m.w; lb.h = m.h;
+        const ax = lb.anchor[0], ay = lb.anchor[1], gap = (lb.gap || 12) * u;
+        const cands = lb.kind === "pin" ? [
+          [ax + gap, ay - m.h / 2], [ax - gap - m.w, ay - m.h / 2],
+          [ax - m.w / 2, ay - gap - m.h], [ax - m.w / 2, ay + gap],
+          [ax + gap * 0.72, ay - gap * 0.72 - m.h], [ax + gap * 0.72, ay + gap * 0.72],
+          [ax - gap * 0.72 - m.w, ay - gap * 0.72 - m.h], [ax - gap * 0.72 - m.w, ay + gap * 0.72],
+          [ax - m.w / 2, ay - m.h / 2]
+        ] : [
+          [ax + 9 * u, ay - m.h / 2], [ax - 9 * u - m.w, ay - m.h / 2],
+          [ax - m.w / 2, ay - 9 * u - m.h], [ax - m.w / 2, ay + 9 * u],
+          [ax + 7 * u, ay - 7 * u - m.h], [ax + 7 * u, ay + 7 * u],
+          [ax - 7 * u - m.w, ay - 7 * u - m.h], [ax - 7 * u - m.w, ay + 7 * u],
+          [ax - m.w / 2, ay - m.h / 2]
+        ];
+        let best = null;
+        const free = (r) => {
+          for (const p of placed) {
+            if (!(r.x + p.w + PAD < p.x || r.x > p.x + p.w + PAD || r.y + p.h + PAD < p.y || r.y > p.y + p.h + PAD)) return false;
+          }
+          return true;
+        };
+        // 1차: 초기 화면(view) 안 + 겹침 없음 → 2차: 전체 씬 안 + 겹침 없음 → 3차: 키 라벨은 겹침 허용
+        for (const c of cands) {
+          const r = { x: c[0], y: c[1], w: m.w, h: m.h };
+          if (!inView(r) || !free(r)) continue;
+          best = r; break;
+        }
+        if (!best) for (const c of cands) {
+          const r = { x: c[0], y: c[1], w: m.w, h: m.h };
+          if (r.x < EPS || r.y < EPS || r.x + r.w > W - EPS || r.y + r.h > H - EPS) continue;
+          if (!free(r)) continue;
+          best = r; break;
+        }
+        if (!best) {
+          if (lb.optional) { lb.skip = true; continue; }
+          for (const c of cands) {
+            const r = { x: c[0], y: c[1], w: m.w, h: m.h };
+            if (inView(r)) { best = r; break; }
+          }
+          if (!best) for (const c of cands) {
+            const r = { x: c[0], y: c[1], w: m.w, h: m.h };
+            if (r.x >= EPS && r.y >= EPS && r.x + r.w <= W - EPS && r.y + r.h <= H - EPS) { best = r; break; }
+          }
+          if (!best) best = { x: mgClamp(ax + gap, EPS, Math.max(EPS, W - m.w - EPS)), y: mgClamp(ay - m.h / 2, EPS, Math.max(EPS, H - m.h - EPS)), w: m.w, h: m.h };
+        }
+        lb.rect = best;
+        placed.push(best);
+      }
+    }
+    function mgLabelSvg(lb) {
+      if (lb.skip || !lb.rect) return "";
+      const r = lb.rect, m = lb._m;
+      const rx = lb.kind === "pin" ? 7 : lb.kind === "station" ? 5 : 6.5;
+      let stroke = lb.color || "rgba(140,190,240,.42)", fill = "rgba(4,10,20,.93)", sw = lb.kind === "pin" ? 2 : lb.kind === "badge" ? 1.7 : 1;
+      if (lb.kind === "station") { fill = "rgba(4,10,22,.86)"; stroke = "rgba(140,190,240,.42)"; }
+      let out = `<g class="mg-lab mg-lab-${lb.kind}" data-kind="${lb.kind}" data-order="${lb._order}" data-ko="${esc(lb.ko || "")}" data-nat="${esc(lb.nat || "")}">`;
+      if (lb.kind === "pin") {
+        const ax = lb.anchor[0], ay = lb.anchor[1];
+        const cx = mgClamp(ax, r.x, r.x + r.w), cy = mgClamp(ay, r.y, r.y + r.h);
+        if (Math.hypot(cx - ax, cy - ay) > 14) {
+          out += `<line class="mg-leader" x1="${mgNum(ax)}" y1="${mgNum(ay)}" x2="${mgNum(cx)}" y2="${mgNum(cy)}" stroke="${esc(lb.color)}" stroke-width="1.3" stroke-dasharray="2 4" opacity=".6" vector-effect="non-scaling-stroke"/>`;
+        }
+      }
+      out += `<rect x="${mgNum(r.x)}" y="${mgNum(r.y)}" width="${mgNum(r.w)}" height="${mgNum(r.h)}" rx="${mgNum(rx)}" fill="${fill}" stroke="${esc(stroke)}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+      for (const it of m.items) {
+        out += `<text class="mg-l-text" x="${mgNum(r.x + m.padX)}" y="${mgNum(r.y + it.y + it.size * 0.86)}" font-size="${mgNum(it.size)}" font-weight="${it.weight}" fill="${esc(it.color)}">${esc(it.t)}</text>`;
+      }
+      out += "</g>";
+      return out;
+    }
+
+    /* ── SVG 씬 조립 ─────────────────────────────────────── */
+    function mgBuildSvg(model) {
+      mgPlaceLabels(model);
+      const u = model.u || 1;
+      const NV = ' vector-effect="non-scaling-stroke"';
+      let s = "";
+      // 배경 노선
+      s += '<g class="mg-bg-lines">' + model.bg.map(l =>
+        `<path d="${l.d}" stroke="${esc(l.color)}" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".22"${NV}/>`).join("") + "</g>";
+      // 배경 역 점
+      s += '<g class="mg-bg-dots">' + model.bgDots.map(d =>
+        `<circle cx="${mgNum(d.x)}" cy="${mgNum(d.y)}" r="${mgNum(2.2 * u)}" fill="#0a1522" stroke="rgba(160,210,255,.42)" stroke-width="1"${NV}/>`).join("") + "</g>";
+      // 공사 운행 중단 노선
+      if (model.blocked.length) {
+        s += '<g class="mg-blocked-group">' + model.blocked.map(b =>
+          `<path class="mg-blocked" data-line="${esc(b.lk)}" d="${b.d}" stroke="#ff6b4a" stroke-width="5.5" stroke-dasharray="9 8" stroke-linecap="round" stroke-linejoin="round"${NV}/>`).join("") + "</g>";
+      }
+      // 도보 → 지하철 → 버스 순서로 강조
+      for (const leg of model.legs) if (leg.type === "walk") {
+        const d = mgPolyD(leg.pts, false);
+        s += `<g class="mg-leg mg-route-walk-g" data-leg="${leg.i}">` +
+          `<path d="${d}" stroke="#dff1ff" stroke-width="9" opacity=".12" fill="none" stroke-linecap="round"${NV}/>` +
+          `<path class="mg-route-walk" data-leg="${leg.i}" d="${d}" stroke="#dff1ff" stroke-width="3" stroke-dasharray="1.5 7" opacity=".95"${NV}/></g>`;
+      }
+      for (const leg of model.legs) if (leg.type === "subway") {
+        const c = esc(leg.color);
+        let g = `<g class="mg-leg mg-route-subway" data-leg="${leg.i}" data-line="${esc(leg.lk)}">`;
+        g += `<path class="mg-glow" d="${leg.d}" stroke="${c}" stroke-width="18" opacity=".16" fill="none" stroke-linecap="round" stroke-linejoin="round"${NV}/>`;
+        g += `<path class="mg-halo" d="${leg.d}" stroke="${c}" stroke-width="11" opacity=".4" fill="none" stroke-linecap="round" stroke-linejoin="round"${NV}/>`;
+        if (leg.warn) g += `<path class="mg-warn-halo" d="${leg.d}" stroke="#ff7a3c" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".5"${NV}/>`;
+        if (leg.delayMin > 0) g += `<path class="mg-delay-halo" d="${leg.d}" stroke="#ffb020" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".55"${NV}/>`;
+        g += `<path class="mg-core" d="${leg.d}" stroke="${c}" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-linejoin="round"${NV}/>`;
+        g += `<path class="mg-flow" d="${leg.d}" stroke="#ffffff" stroke-width="2.4" stroke-dasharray="5 11" stroke-linecap="round" opacity=".95"${NV}/>`;
+        g += "</g>";
+        s += g;
+      }
+      for (const leg of model.legs) if (leg.type === "bus") {
+        let g = `<g class="mg-leg mg-route-bus" data-leg="${leg.i}">`;
+        g += `<path d="${leg.d}" stroke="#6dffb0" stroke-width="18" opacity=".16" fill="none" stroke-linecap="round"${NV}/>`;
+        g += `<path d="${leg.d}" stroke="#6dffb0" stroke-width="11" opacity=".38" fill="none" stroke-linecap="round"${NV}/>`;
+        if (leg.delayMin > 0) g += `<path class="mg-delay-halo" d="${leg.d}" stroke="#ffb020" stroke-width="16" fill="none" stroke-linecap="round" opacity=".55"${NV}/>`;
+        g += `<path d="${leg.d}" stroke="#6dffb0" stroke-width="6.5" fill="none" stroke-linecap="round"${NV}/>`;
+        g += `<path class="mg-flow mg-route-bus-flow" d="${leg.d}" stroke="#ffffff" stroke-width="2.4" stroke-dasharray="5 11" fill="none" stroke-linecap="round"${NV}/>`;
+        g += "</g>";
+        s += g;
+      }
+      // 경유역 점
+      s += '<g class="mg-route-dots">' + model.routeDots.map(d => {
+        const bus = d.bus;
+        const fill = bus ? "#0c3b26" : d.transfer ? "#ffffff" : "#04101c";
+        const stroke = bus ? "#6dffb0" : d.transfer ? "#04101c" : "#eaf6ff";
+        const sw = d.transfer ? 2.4 : 1.8;
+        return `<circle class="mg-st-dot" cx="${mgNum(d.x)}" cy="${mgNum(d.y)}" r="${mgNum(d.rPx * u)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${NV}/>`;
+      }).join("") + "</g>";
+      // 핀
+      s += '<g class="mg-pins">' + model.pins.map(p =>
+        `<g class="mg-pin mg-pin-${p.kind}" data-pin="${p.kind}" transform="translate(${mgNum(p.x)} ${mgNum(p.y)})">` +
+        `<circle class="mg-pin-ring" r="${mgNum(15 * u)}" fill="none" stroke="${p.color}" stroke-width="1.8" opacity=".7"${NV}/>` +
+        `<circle r="${mgNum(9.5 * u)}" fill="${p.color}" stroke="#04101c" stroke-width="2.2"${NV}/><circle r="${mgNum(3.1 * u)}" fill="#04101c"/></g>`).join("") + "</g>";
+      // 주행 마커
+      s += '<g id="mgRunner" class="mg-runner" transform="translate(0 0)" data-type="" data-leg="">' +
+        `<circle class="mg-runner-halo" r="${mgNum(20 * u)}" fill="#6dffb0" opacity=".3"/>` +
+        `<circle class="mg-runner-core" r="${mgNum(10 * u)}" fill="#ffffff" stroke="#6dffb0" stroke-width="3.4"${NV}/>` +
+        `<text class="mg-runner-ico" y="${mgNum(4 * u)}" text-anchor="middle" font-size="${mgNum(11 * u)}">🚆</text></g>`;
+      // 라벨 (지도 위)
+      s += '<g class="mg-labels">' + model.labels.map(mgLabelSvg).join("") + "</g>";
+      return s;
+    }
+
+    /* ══════════════ 상황별 미니 애니메이션 SVG 5종 ══════════════ */
+    function mgAnimSvg(kind, ctx) {
+      if (kind === "tag") return `<svg class="mg-anim-svg anim-tag" viewBox="0 0 340 92" aria-hidden="true">` +
+        `<rect x="1" y="1" width="338" height="90" rx="14" fill="#040912" stroke="rgba(95,230,255,.25)"/>` +
+        `<line x1="14" y1="74" x2="326" y2="74" stroke="#1e3a56" stroke-width="1.4" stroke-dasharray="4 6"/>` +
+        `<rect class="tg-gl" x="252" y="20" width="12" height="52" rx="4" fill="#1a3350" stroke="#4d8fc4" stroke-width="1.5"/>` +
+        `<rect class="tg-gr" x="282" y="20" width="12" height="52" rx="4" fill="#1a3350" stroke="#4d8fc4" stroke-width="1.5"/>` +
+        `<rect x="232" y="34" width="18" height="34" rx="5" fill="#0d2237" stroke="#5fe6ff" stroke-width="1.6"/>` +
+        `<circle class="tg-led" cx="241" cy="45" r="4.4" fill="#ff5964"/>` +
+        `<circle class="tg-wave w1" cx="230" cy="51" r="8" fill="none" stroke="#6dffb0" stroke-width="2"/>` +
+        `<circle class="tg-wave w2" cx="230" cy="51" r="8" fill="none" stroke="#6dffb0" stroke-width="2"/>` +
+        `<g class="tg-card"><rect x="42" y="26" width="52" height="42" rx="9" fill="#15315b" stroke="#8fd8ff" stroke-width="2"/>` +
+        `<rect x="50" y="35" width="30" height="7" rx="2" fill="#5fe6ff" opacity=".75"/>` +
+        `<text x="68" y="59" text-anchor="middle" font-size="12" font-weight="900" fill="#eaf7ff">IC</text></g>` +
+        `<text x="164" y="30" text-anchor="middle" font-size="10" font-weight="800" fill="#8fb1cf">카드 · 애플페이 · 컨택트리스</text>` +
+        `<text class="tg-ok" x="164" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#6dffb0">✓ 태그 완료 · 개찰구 열림</text></svg>`;
+      if (kind === "entwerten") return `<svg class="mg-anim-svg anim-ent" viewBox="0 0 340 92" aria-hidden="true">` +
+        `<rect x="1" y="1" width="338" height="90" rx="14" fill="#040912" stroke="rgba(255,176,32,.25)"/>` +
+        `<g class="ent-ticket"><rect x="58" y="34" width="132" height="44" rx="6" fill="#f4e6b8" stroke="#caa64e" stroke-width="1.6"/>` +
+        `<text x="68" y="49" font-size="10.5" font-weight="900" fill="#4a3712">Fahrschein · TICKET</text>` +
+        `<line x1="68" y1="57" x2="162" y2="57" stroke="#a3813a" stroke-width="1.4" stroke-dasharray="3 4"/>` +
+        `<line x1="68" y1="66" x2="142" y2="66" stroke="#a3813a" stroke-width="1.4" stroke-dasharray="3 4"/>` +
+        `<circle class="ent-hole" cx="177" cy="46" r="5" fill="#040912" stroke="#caa64e" stroke-width="1.2"/></g>` +
+        `<g class="ent-punch"><rect x="160" y="4" width="34" height="22" rx="5" fill="#27384d" stroke="#9ab6d3" stroke-width="1.6"/>` +
+        `<rect x="168" y="26" width="18" height="10" rx="2" fill="#5a7594"/></g>` +
+        `<text class="ent-stamp" x="268" y="44" text-anchor="middle" font-size="15" font-weight="900" fill="#ff8e6a">ENTWERTEN</text>` +
+        `<text x="268" y="62" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffd0a0">탑승 전 펀칭 ✓</text>` +
+        `<text x="170" y="86" text-anchor="middle" font-size="9.5" font-weight="800" fill="#8fb1cf">펀칭 안 하면 부정승차 벌금</text></svg>`;
+      if (kind === "normal" || kind === "express") {
+        const express = kind === "express";
+        const color = express ? "#ffb020" : "#5fe6ff";
+        const stX = [56, 124, 192, 260];
+        let st = "";
+        stX.forEach((x, i) => {
+          const skip = express && (i === 1 || i === 2);
+          st += `<circle class="tr-st s${i} ${skip ? "skip" : "keep"}" cx="${x}" cy="56" r="5.5" fill="#0a1522" stroke="#9fd2ff" stroke-width="2"/>`;
+          if (skip) st += `<g class="tr-sk"><line x1="${x - 10}" y1="40" x2="${x + 10}" y2="40" stroke="#ffb020" stroke-width="2" stroke-linecap="round"/>` +
+            `<line x1="${x - 14}" y1="34" x2="${x + 2}" y2="34" stroke="#ffb020" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>` +
+            `<text x="${x}" y="26" text-anchor="middle" font-size="9" font-weight="800" fill="#ffd27a">통과</text></g>`;
+        });
+        return `<svg class="mg-anim-svg anim-train ${kind}" viewBox="0 0 340 92" aria-hidden="true">` +
+          `<rect x="1" y="1" width="338" height="90" rx="14" fill="#040912" stroke="rgba(95,230,255,.25)"/>` +
+          `<line x1="24" y1="56" x2="316" y2="56" stroke="#274a6e" stroke-width="4" stroke-linecap="round"/>` + st +
+          `<g transform="translate(14, 56)"><g class="tr-train">` +
+          `<rect x="-26" y="-15" width="52" height="30" rx="10" fill="${color}" stroke="#ffffff" stroke-width="2"/>` +
+          `<rect x="-19" y="-8" width="15" height="12" rx="2" fill="#04101c" opacity=".75"/>` +
+          `<rect x="4" y="-8" width="15" height="12" rx="2" fill="#04101c" opacity=".75"/>` +
+          `<circle cx="-14" cy="-11" r="2" fill="#ffd23c"/><circle cx="14" cy="-11" r="2" fill="#ffd23c"/></g></g>` +
+          `<text x="170" y="82" text-anchor="middle" font-size="9.5" font-weight="800" fill="${express ? "#ffd27a" : "#8fb1cf"}">${express ? "급행은 통과역을 건너뜁니다" : "정차역 순서대로 탑승"}</text></svg>`;
+      }
+      if (kind === "yama") return `<svg class="mg-anim-svg anim-yama" viewBox="0 0 340 92" aria-hidden="true">` +
+        `<rect x="1" y="1" width="338" height="90" rx="14" fill="#040912" stroke="rgba(154,205,50,.3)"/>` +
+        `<circle cx="88" cy="48" r="28" fill="none" stroke="#9acd32" stroke-width="6" opacity=".85"/>` +
+        `<path class="ym-dash" d="M88 14 A34 34 0 0 1 122 48" fill="none" stroke="#6dffb0" stroke-width="3.4" stroke-dasharray="6 8" stroke-linecap="round"/>` +
+        `<path class="ym-dash" d="M88 82 A34 34 0 0 1 54 48" fill="none" stroke="#8fd8ff" stroke-width="3.4" stroke-dasharray="6 8" stroke-linecap="round"/>` +
+        `<g transform="translate(88 48)"><g class="ym-rot"><circle cx="0" cy="-28" r="5" fill="#6dffb0" stroke="#04201a" stroke-width="1.5"/></g></g>` +
+        `<g transform="translate(88 48)"><g class="ym-rot rev"><circle cx="0" cy="28" r="5" fill="#8fd8ff" stroke="#04201a" stroke-width="1.5"/></g></g>` +
+        `<text x="186" y="30" font-size="13" font-weight="900" fill="#dff4ff">야마노테선</text>` +
+        `<text x="186" y="50" font-size="10.5" font-weight="800" fill="#6dffb0">내선순환 ↻ 시계방향</text>` +
+        `<text x="186" y="68" font-size="10.5" font-weight="800" fill="#8fd8ff">외선순환 ↺ 반시계방향</text></svg>`;
+      if (kind === "transfer") return `<svg class="mg-anim-svg anim-xfer" viewBox="0 0 340 92" aria-hidden="true">` +
+        `<rect x="1" y="1" width="338" height="90" rx="14" fill="#040912" stroke="rgba(95,230,255,.25)"/>` +
+        `<path class="xf-path" d="M64 56 C 120 22, 220 22, 276 56" fill="none" stroke="#9fd2ff" stroke-width="3.2" stroke-dasharray="3 9" stroke-linecap="round"/>` +
+        `<circle class="xf-node" cx="50" cy="58" r="9" fill="#0a1522" stroke="#5fe6ff" stroke-width="3"/>` +
+        `<circle class="xf-node end" cx="290" cy="58" r="9" fill="#0a1522" stroke="#ff6ad5" stroke-width="3"/>` +
+        `<polygon class="xf-arrow" points="266,48 286,58 266,68" fill="#ff6ad5"/>` +
+        `<circle r="5" fill="#6dffb0"><animateMotion dur="3s" repeatCount="indefinite" path="M64 56 C 120 22, 220 22, 276 56"/></circle>` +
+        `<circle r="4" fill="#9df4ff" opacity=".85"><animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M64 56 C 120 22, 220 22, 276 56"/></circle>` +
+        `<circle r="4" fill="#ffd23c" opacity=".85"><animateMotion dur="3s" begin="2s" repeatCount="indefinite" path="M64 56 C 120 22, 220 22, 276 56"/></circle>` +
+        `<text x="170" y="19" text-anchor="middle" font-size="9.5" font-weight="800" fill="#8fb1cf">환승 · 도보 이동</text>` +
+        `<text x="170" y="84" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9fd2ff">점선 화살표 방향으로 이동</text></svg>`;
+      if (kind === "bus") return `<svg class="mg-anim-svg anim-bus" viewBox="0 0 340 92" aria-hidden="true">` +
+        `<rect x="1" y="1" width="338" height="90" rx="14" fill="#040912" stroke="rgba(109,255,176,.25)"/>` +
+        `<line x1="12" y1="78" x2="328" y2="78" stroke="#1e3a56" stroke-width="1.6" stroke-dasharray="5 6"/>` +
+        `<rect x="92" y="14" width="156" height="52" rx="13" fill="#0d3a26" stroke="#6dffb0" stroke-width="2"/>` +
+        `<rect x="139" y="18" width="62" height="10" rx="3" fill="#04101c"/><text x="170" y="26" text-anchor="middle" font-size="7.5" font-weight="900" fill="#ffd23c">BUS</text>` +
+        `<rect x="118" y="28" width="34" height="16" rx="3" fill="#04101c" stroke="#2f7a5a"/>` +
+        `<rect x="160" y="28" width="34" height="16" rx="3" fill="#04101c" stroke="#2f7a5a"/>` +
+        `<rect class="bs-door-rear" x="98" y="28" width="15" height="38" rx="3" fill="#031a10" stroke="#6dffb0" stroke-width="1.5"/>` +
+        `<rect class="bs-door-front" x="228" y="28" width="15" height="38" rx="3" fill="#031a10" stroke="#6dffb0" stroke-width="1.5"/>` +
+        `<circle cx="124" cy="68" r="8" fill="#071019" stroke="#6dffb0" stroke-width="2"/>` +
+        `<circle cx="216" cy="68" r="8" fill="#071019" stroke="#6dffb0" stroke-width="2"/>` +
+        `<g transform="translate(178 3)"><g class="bs-bell"><text x="0" y="14" text-anchor="middle" font-size="15">🔔</text></g></g>` +
+        `<circle class="bs-ring" cx="178" cy="12" r="9" fill="none" stroke="#ffd23c" stroke-width="2"/>` +
+        `<circle class="bs-ring r2" cx="178" cy="12" r="9" fill="none" stroke="#ffd23c" stroke-width="2"/>` +
+        `<g class="bs-pax"><circle cx="40" cy="60" r="6" fill="#ffffff" stroke="#5fe6ff" stroke-width="1.6"/></g>` +
+        `<text x="236" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#6dffb0">앞문 승차</text>` +
+        `<text x="105" y="88" text-anchor="middle" font-size="9" font-weight="800" fill="#8fd8ff">뒷문 하차</text>` +
+        `<text class="bs-tag" x="42" y="88" text-anchor="middle" font-size="8.5" font-weight="800" fill="#6dffb0">✓ 하차 태그</text></svg>`;
+      // detour
+      return `<svg class="mg-anim-svg anim-detour" viewBox="0 0 340 92" aria-hidden="true">` +
+        `<rect x="1" y="1" width="338" height="90" rx="14" fill="#040912" stroke="rgba(255,138,60,.3)"/>` +
+        `<line x1="18" y1="62" x2="322" y2="62" stroke="#5b2230" stroke-width="6" stroke-linecap="round"/>` +
+        `<path class="dt-path" d="M18 62 C 70 -6, 270 -6, 322 62" fill="none" stroke="#6dffb0" stroke-width="4" stroke-dasharray="8 10" stroke-linecap="round"/>` +
+        `<polygon class="dt-arrow" points="306,48 328,62 306,76" fill="#6dffb0"/>` +
+        `<g transform="translate(170 0)"><g class="dt-bar">` +
+        `<rect x="-30" y="46" width="60" height="20" rx="4" fill="#ff8a3c" stroke="#fff0c2" stroke-width="1.6"/>` +
+        `<line x1="-20" y1="48" x2="-8" y2="64" stroke="#fff" stroke-width="3" opacity=".8"/>` +
+        `<line x1="-2" y1="48" x2="10" y2="64" stroke="#fff" stroke-width="3" opacity=".8"/>` +
+        `<line x1="16" y1="48" x2="28" y2="64" stroke="#fff" stroke-width="3" opacity=".8"/>` +
+        `<line x1="-26" y1="66" x2="-26" y2="76" stroke="#ff8a3c" stroke-width="3"/>` +
+        `<line x1="26" y1="66" x2="26" y2="76" stroke="#ff8a3c" stroke-width="3"/></g></g>` +
+        `<circle class="dt-lamp" cx="132" cy="39" r="5.2" fill="#ff4567" stroke="#ffe0a6" stroke-width="1.4"/>` +
+        `<text x="190" y="43" text-anchor="middle" font-size="9.5" font-weight="900" fill="#ffd0a0">🚧 공사 구간</text>` +
+        `<text x="170" y="86" text-anchor="middle" font-size="9.5" font-weight="800" fill="#9dffc8">대체 노선으로 우회 · +${ctx && ctx.extraMin ? ctx.extraMin : 5}분 여유</text></svg>`;
+    }
+
+
+    /* ── 준비물/주의/애니메이션 컨텍스트 ───────────────────── */
+    function mgPrepContext() {
+      const route = MG.route, plan = MG.plan, cs = MG.cs, model = MG.model, city = cs.city, country = cs.country;
+      const rLegs = route.legs || [];
+      const busLegs = rLegs.filter(l => l.type === "bus");
+      const subwayLegs = rLegs.filter(l => l.type === "subway");
+      const walkLegs = rLegs.filter(l => l.type === "walk");
+      const transferLegs = rLegs.filter(l => l.type === "transfer");
+      const transferLike = walkLegs.length > 0 || transferLegs.length > 0 || route.transfers > 0;
+      const delayMax = rLegs.reduce((mx, l) => Math.max(mx, l.delayMin || 0), 0);
+      const blockedCount = plan.blocked ? plan.blocked.size : 0;
+      const detourRoute = blockedCount > 0 && route.kind !== "bus" && route.hasSubway;
+      const extraMin = model.extraMin || 0;
+      const detourSitu = detourRoute || delayMax > 0 || (model.noticesUsed && model.noticesUsed.length > 0);
+      const isNight = !!(plan.prof && plan.prof.night);
+      const busBadge = busLegs.length ? (busLegs[0].bus && busLegs[0].bus.number ? busLegs[0].bus.badge : "버스") : "";
+      const expressText = subwayLegs.filter(l => l.express).map(l => lineMeta(city, l.line).text).join(" · ");
+      const yamanote = city === "tokyo" && subwayLegs.some(l => String(l.line).includes("야마노테"));
+      const blockedNames = (model.blocked || []).map(b => b.name).join(" · ");
+      return { route, plan, cs, model, city, country, busLegs, subwayLegs, walkLegs, transferLegs, transferLike,
+        delayMax, blockedCount, detourRoute, detourSitu, extraMin, isNight, busBadge, expressText, yamanote, blockedNames,
+        hasBus: !!route.hasBus, hasSubway: !!route.hasSubway, hasExpress: !!route.hasExpress };
+    }
+
+    /* ── ⚠️ 주의할 점 (경로 맞춤 하이라이트 + 국가별 + 교통수단별) ── */
+    function mgWarnings(ctx) {
+      const list = [];
+      if (ctx.detourRoute) {
+        list.push({ id: "w-detour", hot: true, ico: "🚧", title: "공사·우회 구간",
+          detail: (ctx.blockedNames ? ctx.blockedNames + " 운행 중단 — " : "") + "대체 노선을 이용합니다. 정상 경로보다 +" + ctx.extraMin + "분 여유를 두고 우회 안내 표지를 확인하세요." });
+      } else if (ctx.detourSitu && ctx.delayMax > 0) {
+        list.push({ id: "w-delay", hot: true, ico: "🚧", title: "지연·우회 구간",
+          detail: "버스·노선 지연/우회가 반영되어 있습니다 — +" + ctx.extraMin + "분 여유를 두고 탑승하세요." });
+      }
+      if (ctx.isNight) {
+        list.push({ id: "w-night", hot: true, ico: "🌙", title: "심야 막차 시간대",
+          detail: "막차 시간이 임박했거나 운행이 끝났을 수 있습니다 — 막차·야간 버스 시간을 확인하세요." });
+      }
+      if (ctx.hasBus) {
+        list.push({ id: "w-bus", hot: true, ico: "🚌", title: "버스 구간 주의",
+          detail: "만차 시 무정차 통과할 수 있으니 정류장에서 손을 들어 탑승 의사를 표시하세요. 하차 1정거장 전 하차 벨을 누르세요." });
+      }
+      if (ctx.hasExpress) {
+        list.push({ id: "w-express", hot: true, ico: "⚡", title: "급행 미정차역 주의",
+          detail: (ctx.expressText || "급행") + " 급행은 일부 역을 통과합니다 — 내릴 역이 정차역인지 확인하세요." });
+      }
+      if (ctx.hasSubway) {
+        const items = [
+          "내리는 사람 먼저 양보한 뒤 탑승하세요.",
+          "스크린도어·출입문 닫힘 경고음이 울리면 무리하게 타지 마세요.",
+          "혼잡할 때는 백팩을 앞으로 메고, 노약자·임산부석을 배려하세요.",
+          "이어폰 볼륨을 낮춰 안내방송과 위험 상황을 인지하세요."
+        ];
+        if (ctx.country === "jp") items.push("일본 열차에서는 통화를 자제하고 휴대폰을 진동 모드로 두세요.");
+        list.push({ id: "w-mode-sub", hot: true, mode: true, ico: "🚇", title: "지하철 탑승 시 주의", items });
+      }
+      if (ctx.hasBus) {
+        list.push({ id: "w-mode-bus", hot: true, mode: true, ico: "🚌", title: "버스 탑승 시 주의", items: [
+          "버스가 완전히 정차한 뒤 자리에서 이동하세요.",
+          "서 있을 때는 반드시 손잡이·기둥을 잡으세요.",
+          "내리기 1정거장 전에 하차 벨을 누르세요.",
+          "앞문 승차·뒷문 하차, 교통카드 하차 태그를 잊지 마세요.",
+          "정류장에서 손을 들어 탑승 의사를 표시하세요(특히 영국·독일·미국·한국 외곽)."
+        ] });
+      }
+      if (ctx.walkLegs.length > 0 || ctx.transferLike) {
+        list.push({ id: "w-mode-walk", hot: true, mode: true, ico: "🚶", title: "도보 환승 시 주의", items: [
+          "계단·횡단보도에서 스마트폰을 보며 걷지 마세요.",
+          "밤늦은 시간에는 밝은 길과 안내표지를 확인하세요."
+        ] });
+      }
+      const base = MG_COUNTRY_WARNS[ctx.country] || [];
+      for (const b of base) list.push({ hot: false, ...b });
+      return list;
+    }
+    function mgWarnsHTML(ctx) {
+      return mgWarnings(ctx).map(w => {
+        const cls = "mg-warn-card" + (w.mode ? " mode" : "") + (w.hot ? " hot" : "");
+        const tag = w.hot ? '<span class="mg-hot-tag">이 경로 해당</span>' : "";
+        const body = w.items ? "<ul>" + w.items.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul>"
+          : '<div class="mg-warn-text">' + esc(w.detail || "") + "</div>";
+        const ico = w.mode ? "" : (w.ico ? w.ico + " " : "");
+        return '<div class="' + cls + '" data-warn="' + esc(w.id) + '"><div class="mg-warn-top"><b>' + esc(ico + w.title) + "</b>" + tag + "</div>" + body + "</div>";
+      }).join("");
+    }
+
+    /* ── 🧳 준비물 체크리스트 ─────────────────────────────── */
+    function mgChecksData(ctx) {
+      const city = ctx.city, country = ctx.country;
+      const cp = MG_CITY_PREP[city] || { card: cityLabel(city) + " 교통카드", note: "" };
+      const dyn = [];
+      if (ctx.detourSitu) {
+        dyn.push({ id: "dyn-detour", title: "🚧 대체 노선 시간 여유 +" + ctx.extraMin + "분",
+          detail: (ctx.detourRoute ? "공사·우회로 대체 노선을 이용합니다" : "지연·우회 구간이 반영되어 있습니다") + " — 정상 경로보다 +" + ctx.extraMin + "분 여유를 두세요." });
+      }
+      if (ctx.hasBus) {
+        const bl = ctx.busLegs[0]; const fb = bl.fromBi || {}; const tb = bl.toBi || {};
+        const bnum = bl.bus && bl.bus.number ? bl.bus.badge + " 버스" : "버스";
+        dyn.push({ id: "dyn-bus", title: "🚌 버스 탑승/하차 팁",
+          detail: bnum + " (" + (bl.bus ? bl.bus.raw : bl.route) + ") — " + (fb.ko || bl.from) + " 앞문 승차 → " + (tb.ko || bl.to) + " 하차 벨 → 뒷문 하차 태그" });
+      }
+      if (ctx.hasExpress) {
+        dyn.push({ id: "dyn-express", title: "⚡ 급행 정차역 확인",
+          detail: (ctx.expressText || "급행") + " — 일부 역을 통과합니다. 탑승 전 정차역을 확인하세요." });
+      }
+      if (ctx.transferLike) {
+        dyn.push({ id: "dyn-transfer", title: "🔄 환승·도보 이동",
+          detail: "환승 " + ctx.route.transfers + "회" + (ctx.route.walkMin ? " · 도보 " + ctx.route.walkMin + "분" : "") + " — 개찰구·출구·정류장 위치를 미리 확인하세요." });
+      }
+      if (ctx.isNight) {
+        dyn.push({ id: "dyn-night", title: "🌙 심야 막차 주의",
+          detail: "심야 시간대(" + (ctx.plan.prof && ctx.plan.prof.timeStr) + ") — 막차·야간 버스 운행 시간을 확인하세요." });
+      }
+      const base = [];
+      if (country === "kr") {
+        base.push({ id: "kr-ic", title: "🎫 교통카드 준비", detail: cp.card + " — " + cp.note });
+        base.push({ id: "kr-tag", title: "🚪 하차 태그 (30분 환승)", detail: "하차 시 반드시 태그 — 30분 이내 환승 할인이 적용됩니다." });
+        base.push({ id: "kr-exp", title: "⚡ 급행·일반 정차 확인", detail: "같은 노선도 급행·일반 정차역이 달라요. 탑승 전 행선지와 정차역을 확인하세요." });
+        base.push({ id: "kr-bus", title: "🚌 버스 앞문 승차·뒷문 하차 태그", detail: "버스는 앞문 승차, 뒷문 하차 시 태그 — 하차 태그를 잊지 마세요." });
+      } else if (country === "jp") {
+        base.push({ id: "jp-ic", title: "🎫 " + cp.card, detail: cp.note });
+        base.push({ id: "jp-fare", title: "🚉 JR·메트로·도에이 별도 운임", detail: "운영사가 다르면 개찰구 밖 환승·별도 운임 — 환승 안내를 확인하세요." });
+        base.push({ id: "jp-yama", title: city === "tokyo" ? "🧭 야마노테선 내·외선 방향 확인" : "🧭 순환선·열차 방향 확인",
+          detail: city === "tokyo" ? "내선순환(시계방향) / 외선순환(반시계방향) — 목적지 방향을 확인하세요." : "도쿄 야마노테선은 내·외선순환 방향 확인 — 다른 도시도 행선지 방향을 확인하세요." });
+      } else if (country === "us") {
+        base.push({ id: "us-ic", title: "🎫 " + cp.card, detail: cp.note });
+        base.push({ id: "us-express", title: "🚆 Express(급행) / Local(완행) 정차역 확인", detail: "같은 노선도 급행·완행 정차역이 달라요. 탑승 전 정차역을 확인하세요." });
+        base.push({ id: "us-weekend", title: "🚧 주말 공사 안내 확인", detail: "주말 트랙 공사·운행 변경(MTA Weekender 등)을 확인하세요." });
+      } else if (country === "uk") {
+        base.push({ id: "uk-ic", title: "🎫 " + cp.card, detail: cp.note });
+        base.push({ id: "uk-weekend", title: "🗓 주말 휴무·우회 노선 확인", detail: "주말 운휴·공사 우회 노선(TfL 안내)을 확인하세요." });
+      } else if (country === "de") {
+        base.push({ id: "de-ic", title: "🎫 " + cp.card, detail: cp.note });
+        base.push({ id: "de-entw", title: "🎫 탑승 전 펀칭(Entwerten) 필수", detail: "펀칭하지 않으면 부정승차 벌금 — 승강장 입구 단말기에서 펀칭하세요." });
+        base.push({ id: "de-transfer", title: "🔄 U-Bahn/S-Bahn 환승", detail: "U-Bahn·S-Bahn·트램 환승 시 승강장·개찰 안내를 확인하세요." });
+      }
+      return dyn.concat(base);
+    }
+    function mgChecksHTML(ctx) {
+      return mgChecksData(ctx).map(it =>
+        '<label class="mg-check" data-check-id="' + esc(it.id) + '"><input type="checkbox" aria-label="' + esc(it.title) + '"><span class="mg-box" aria-hidden="true">✓</span>' +
+        '<span class="mg-ck-body"><b>' + esc(it.title) + "</b><span>" + esc(it.detail) + "</span></span></label>").join("");
+    }
+    function mgRestoreChecks(ctx) {
+      const key = "xcv.mg.chk." + ctx.city + "." + String(ctx.route.sig || MG.idx).slice(0, 120);
+      MG.chkKey = key;
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem(key) || "[]") || []; } catch (_) { saved = []; }
+      const set = new Set(Array.isArray(saved) ? saved : []);
+      document.querySelectorAll("#mgChecks .mg-check").forEach(el => {
+        const cb = el.querySelector("input[type=checkbox]"); if (!cb) return;
+        cb.checked = set.has(el.dataset.checkId);
+        el.classList.toggle("done", cb.checked);
+      });
+    }
+    function mgSaveChecks() {
+      try {
+        const ids = Array.from(document.querySelectorAll("#mgChecks input[type=checkbox]:checked")).map(x => x.closest(".mg-check").dataset.checkId);
+        if (MG.chkKey) localStorage.setItem(MG.chkKey, JSON.stringify(ids));
+      } catch (_) {}
+    }
+    function mgUpdateProgress() {
+      const all = document.querySelectorAll("#mgChecks input[type=checkbox]");
+      const n = all.length, done = Array.from(all).filter(x => x.checked).length;
+      const el = mgEl("mgPrepProgress"); if (el) el.textContent = "준비 " + done + "/" + n + " 완료";
+      const bar = mgEl("mgProgressBar"); if (bar) bar.style.width = n ? Math.round(done / n * 100) + "%" : "0%";
+    }
+
+    /* ── 🎬 상황별 미니 애니메이션 목록 (해당 상황 먼저) ────── */
+    function mgBuildAnims(ctx) {
+      const list = [];
+      const push = (title, caption, kind, type) => list.push({ type: type || kind, hit: true, title, caption, svg: mgAnimSvg(kind, ctx) });
+      if (ctx.detourSitu) push("🚧 공사·우회", "대체 노선으로 이동 — +" + ctx.extraMin + "분 여유", "detour");
+      if (ctx.hasBus) push("🚌 버스 승·하차", ctx.busBadge + " 버스 — 앞문 승차 → 하차 벨 → 뒷문 하차 태그", "bus");
+      if (ctx.transferLike) push("🔄 환승·도보 이동", "도보 " + (ctx.route.walkMin || 0) + "분 포함 — 점선 화살표 방향으로 이동", "transfer");
+      if (ctx.hasSubway) {
+        if (ctx.hasExpress) push("🚇 급행·완행 구분", (ctx.expressText || "급행") + " 급행은 일부 역을 통과 — 정차역 확인", "express", "train-express");
+        else if (ctx.yamanote) push("🚇 야마노테선 내·외선", "내선순환 ↻ / 외선순환 ↺ 방향 확인", "yama", "train-yama");
+        else push("🚇 열차 탑승", "정차역 순서대로 안전하게 탑승", "normal", "train");
+      }
+      if (ctx.country === "de") push("🎫 티켓 펀칭 (Entwerten)", "탑승 전 펀칭 스탬프 — 안 찍으면 벌금", "entwerten", "entwerten");
+      else push("🎫 카드 태그 · 개찰", "IC카드·애플페이 태그 → 초록 불빛 확인 후 통과", "tag", "tag");
+      return list;
+    }
+
+    /* ── 렌더: 범례 · 구간 칩 · 준비물 패널 ───────────────── */
+    function mgRenderLegend() {
+      const m = MG.model, cs = MG.cs;
+      let h = routeBadgesHTML(MG.route, MG.plan, cs);
+      h += '<span class="mg-lg-sep"></span>';
+      const seen = new Set();
+      for (const leg of m.legs) {
+        if (leg.type === "subway" && !seen.has("L:" + leg.lk)) {
+          seen.add("L:" + leg.lk);
+          h += '<span class="mg-lg-item"><span class="lg-dot" style="background:' + esc(leg.color) + ';color:' + esc(leg.color) + '"></span>' + esc(leg.full) + "</span>";
+        }
+        if (leg.type === "bus" && !seen.has("bus")) { seen.add("bus"); h += '<span class="mg-lg-item">🚌 버스' + (leg.bus.number ? " " + esc(leg.bus.badge) : "") + "</span>"; }
+        if (leg.type === "walk" && !seen.has("walk")) { seen.add("walk"); h += '<span class="mg-lg-item">🚶 도보</span>'; }
+        if (leg.type === "transfer" && !seen.has("transfer")) { seen.add("transfer"); h += '<span class="mg-lg-item">🔄 환승</span>'; }
+      }
+      if (m.detourActive) h += '<span class="mg-lg-item">🚧 우회</span>';
+      h += '<span class="mg-lg-item">🟢 출발</span><span class="mg-lg-item">🔴 도착</span>';
+      mgEl("mgLegend").innerHTML = h;
+    }
+    function mgRenderSteps() {
+      const m = MG.model, cs = MG.cs, city = cs.city;
+      mgEl("mapSteps").innerHTML = m.legs.map((leg, si) => {
+        let badge = "", route = "", meta = "", min = "";
+        if (leg.type === "subway") {
+          const lm = lineMeta(city, leg.lk);
+          badge = '<span class="line-badge" style="background:' + esc(lm.color) + '">' + esc(lm.text) + "</span>" +
+            (leg.express ? '<span class="led-badge amber">⚡ 급행</span>' : "") +
+            (leg.delayMin > 0 ? '<span class="led-badge amber">⚠ 지연 +' + leg.delayMin + "분</span>" : "");
+          route = stationBiHTML(city, leg.from) + '<span class="arrow">→</span>' + stationBiHTML(city, leg.to);
+          meta = leg.stops + "정거장 · 노선 " + esc(lm.full) + (leg.warnBadge ? " · " + esc(leg.warnBadge) : "");
+          min = leg.minutes + "분";
+        } else if (leg.type === "transfer") {
+          badge = '<span class="led-badge violet">🔄 환승</span>';
+          route = stationBiHTML(city, leg.station);
+          meta = esc(lineMeta(city, leg.fromLine).text) + " → " + esc(lineMeta(city, leg.toLine).text) + " · 도보 + 대기";
+          min = leg.minutes + "분";
+        } else if (leg.type === "walk") {
+          badge = '<span class="led-badge violet">🚶 도보</span>';
+          route = biHTML(leg.fromBi) + '<span class="arrow">→</span>' + biHTML(leg.toBi);
+          meta = esc(leg.label || "도보 이동") + " · 약 " + Math.max(0.1, leg.distKm || 0).toFixed(1) + "km";
+          min = leg.minutes + "분";
+        } else {
+          badge = '<span class="line-badge bus-badge' + (leg.bus.number ? "" : " bus-generic") + '" title="' + esc(leg.bus.detail) + '">' + esc(leg.bus.number ? "🚌 " + leg.bus.badge : "🚌 버스") + "</span>" +
+            (leg.delayMin > 0 ? '<span class="led-badge warn">우회/지연 +' + leg.delayMin + "분</span>" : "");
+          route = biHTML(leg.fromBi) + '<span class="arrow">→</span>' + biHTML(leg.toBi);
+          meta = esc(leg.bus.detail) + " · 약 " + Math.max(0.1, leg.distKm || 0).toFixed(1) + "km";
+          min = leg.minutes + "분";
+        }
+        return '<button type="button" class="mg-step" data-step="' + si + '" role="tab" aria-selected="false">' +
+          '<span class="ms-idx">' + (si + 1) + "</span>" +
+          '<span class="ms-body"><span class="ms-top">' + badge + '<span class="ms-route">' + route + "</span></span>" +
+          '<span class="ms-meta">' + meta + "</span></span>" +
+          '<span class="ms-min">' + min + "</span></button>";
+      }).join("");
+    }
+    function mgRenderPrep() {
+      const ctx = mgPrepContext();
+      MG.prepCtx = ctx;
+      mgEl("mgWarns").innerHTML = mgWarnsHTML(ctx);
+      mgEl("mgAnims").innerHTML = mgBuildAnims(ctx).map(a =>
+        '<div class="mg-anim' + (a.hit ? " hit" : "") + '" data-anim="' + a.type + '">' +
+        '<div class="mg-anim-top"><b>' + esc(a.title) + "</b>" + (a.hit ? '<span class="mg-hit">이 경로 해당</span>' : "") + "</div>" +
+        '<div class="mg-anim-cap">' + esc(a.caption) + "</div>" + a.svg + "</div>").join("");
+      mgEl("mgChecks").innerHTML = mgChecksHTML(ctx);
+      mgRestoreChecks(ctx);
+      mgUpdateProgress();
+      if (MG.reduceMotion) document.querySelectorAll("#mgAnims .mg-anim-svg").forEach(svg => { try { svg.pauseAnimations(); } catch (_) {} });
+    }
+    function mgSetTab(tab) {
+      MG.tab = tab;
+      const ov = mgEl("mapOverlay"); if (!ov) return;
+      ov.querySelectorAll(".mg-tab").forEach(b => {
+        const on = b.dataset.mgtab === tab;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      ov.querySelectorAll(".mg-panel").forEach(p => p.classList.toggle("active", p.dataset.mgpanel === tab));
+    }
+
+    /* ── 뷰(팬·줌) ───────────────────────────────────────── */
+    function mgStageSize() {
+      const st = mgEl("mapStage"); if (!st) return [MG.sw || 390, MG.sh || 400];
+      const w = st.clientWidth, h = st.clientHeight;
+      if (w > 0) MG.sw = w; if (h > 0) MG.sh = h;
+      MG.stageRect = null;
+      return [MG.sw || 390, MG.sh || 400];
+    }
+    function mgBaseK() {
+      const m = MG.model; if (!m) return 0.4;
+      if (!MG.sw) mgStageSize();
+      return Math.min((MG.sw || 390) / m.W, (MG.sh || 400) / m.H) || 0.4;
+    }
+    function mgApplyView() {
+      const m = MG.model; if (!m) return;
+      if (!MG.sw) mgStageSize();
+      const sw = MG.sw || 390, sh = MG.sh || 400;
+      const k = mgBaseK() * MG.zoom;
+      MG.k = k;
+      const offX = (sw - m.W * k) / 2 + MG.panX, offY = (sh - m.H * k) / 2 + MG.panY;
+      MG.offX = offX; MG.offY = offY;
+      const canvas = mgEl("mapCanvas"), svg = mgEl("mapSvg");
+      (canvas || svg).style.transform = "translate3d(" + mgNum(offX) + "px, " + mgNum(offY) + "px, 0) scale(" + (Math.round(k * 10000) / 10000) + ")";
+      const led = mgEl("mapZoomLed"); if (led) led.textContent = "×" + (Math.round(MG.zoom * 10) / 10).toFixed(1);
+    }
+    function mgClampPan() {
+      const m = MG.model; if (!m) return;
+      const sw = MG.sw || 390, sh = MG.sh || 400, k = mgBaseK() * MG.zoom;
+      /* 상·하·좌·우·대각선 어느 방향으로든 화면 중앙을 넘어 65%까지 여유롭게 팬 */
+      const maxX = Math.max(0, (m.W * k - sw) / 2) + sw * 0.65;
+      const maxY = Math.max(0, (m.H * k - sh) / 2) + sh * 0.65;
+      MG.panX = mgClamp(MG.panX, -maxX, maxX);
+      MG.panY = mgClamp(MG.panY, -maxY, maxY);
+    }
+    function mgSetMoving(on) {
+      const st = mgEl("mapStage"), svg = mgEl("mapSvg"); if (!st) return;
+      if (on) {
+        if (!MG.moving) { MG.moving = true; st.classList.add("is-moving"); if (svg) svg.classList.add("is-moving"); try { svg && svg.pauseAnimations(); } catch (_) {} }
+      } else if (MG.moving) {
+        MG.moving = false; st.classList.remove("is-moving"); if (svg) svg.classList.remove("is-moving"); try { svg && svg.unpauseAnimations(); } catch (_) {}
+      }
+    }
+    function mgSettle(delay) {
+      clearTimeout(MG.settleTimer);
+      MG.settleTimer = setTimeout(() => { if (!MG.open) return; mgSetMoving(false); }, delay == null ? 120 : delay);
+    }
+    function mgStopAnim() {
+      if (MG.animRaf) { cancelAnimationFrame(MG.animRaf); MG.animRaf = 0; }
+      MG.anim = null;
+    }
+    function mgAnimateTo(z, panX, panY, dur) {
+      mgStopAnim(); mgStopInertia();
+      const from = { z: MG.zoom, x: MG.panX, y: MG.panY };
+      const t0 = performance.now();
+      MG.anim = { to: { z, x: panX, y: panY }, t0, dur: dur || 440 };
+      const step = (now) => {
+        if (!MG.anim || !MG.open) return;
+        const p = Math.min(1, (now - t0) / MG.anim.dur);
+        const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        MG.zoom = from.z + (z - from.z) * e;
+        MG.panX = from.x + (panX - from.x) * e;
+        MG.panY = from.y + (panY - from.y) * e;
+        mgClampPan();
+        mgSetMoving(true);
+        mgApplyView();
+        if (p < 1) MG.animRaf = requestAnimationFrame(step);
+        else { MG.anim = null; MG.animRaf = 0; mgSettle(80); }
+      };
+      MG.animRaf = requestAnimationFrame(step);
+    }
+    function mgFitBox(box, animate, opt) {
+      const m = MG.model; if (!m) return;
+      mgStageSize();
+      const sw = MG.sw || 390, sh = MG.sh || 400, baseK = mgBaseK();
+      const o = opt || {};
+      const pad = o.pad == null ? 46 : o.pad;
+      const bw = Math.max(1, box.x2 - box.x1), bh = Math.max(1, box.y2 - box.y1);
+      const cx = (box.x1 + box.x2) / 2, cy = (box.y1 + box.y2) / 2;
+      let z = Math.min((sw - pad * 2) / bw, (sh - pad * 2) / bh) / baseK;
+      z = mgClamp(z, o.zMin == null ? 0.92 : o.zMin, o.zMax == null ? 12 : o.zMax);
+      if (o.kMax != null && baseK * z > o.kMax) z = Math.max(o.zMin == null ? 0.92 : o.zMin, o.kMax / baseK);
+      const k = baseK * z;
+      const panX = sw / 2 - cx * k - (sw - m.W * k) / 2;
+      const panY = sh / 2 - cy * k - (sh - m.H * k) / 2;
+      if (animate) { mgAnimateTo(z, panX, panY, o.dur || 460); return; }
+      mgStopAnim(); mgStopInertia();
+      MG.zoom = z; MG.panX = panX; MG.panY = panY;
+      mgClampPan();
+      mgSetMoving(false);
+      mgApplyView();
+    }
+    function mgRouteBox() {
+      const m = MG.model;
+      let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+      const add = p => { if (!p) return; if (p[0] < x1) x1 = p[0]; if (p[0] > x2) x2 = p[0]; if (p[1] < y1) y1 = p[1]; if (p[1] > y2) y2 = p[1]; };
+      for (const leg of m.legs) { if (leg.pts) leg.pts.forEach(add); if (leg.curve) leg.curve.forEach(add); }
+      if (!isFinite(x1)) { x1 = 0; y1 = 0; x2 = m.W; y2 = m.H; }
+      return { x1, y1, x2, y2 };
+    }
+    function mgFitRoute(animate) { if (!MG.model) return; mgFitBox(mgRouteBox(), !!animate, { zMin: 0.92, zMax: 12, kMax: 2.8, pad: 50 }); }
+    function mgFocusStep(si) {
+      const m = MG.model; if (!m) return;
+      const leg = m.legs[si]; if (!leg) return;
+      MG.activeStep = si;
+      document.querySelectorAll("#mapSteps .mg-step").forEach((b, i) => {
+        const on = i === si; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false");
+        if (on && b.scrollIntoView) { try { b.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (_) {} }
+      });
+      if (leg.type === "transfer") {
+        const p = leg.p;
+        mgFitBox({ x1: p[0] - 12, y1: p[1] - 12, x2: p[0] + 12, y2: p[1] + 12 }, true, { zMin: 1.6, zMax: 12, kMax: 3.6, pad: 74 });
+        return;
+      }
+      const pts = leg.type === "bus" ? leg.curve : leg.pts;
+      let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+      for (const p of pts) { if (p[0] < x1) x1 = p[0]; if (p[0] > x2) x2 = p[0]; if (p[1] < y1) y1 = p[1]; if (p[1] > y2) y2 = p[1]; }
+      mgFitBox({ x1, y1, x2, y2 }, true, { zMin: 1.1, zMax: 12, kMax: 3.3, pad: 58 });
+    }
+    function mgZoomAt(factor, cx, cy) {
+      const m = MG.model; if (!m) return;
+      mgStopInertia(); mgStopAnim();
+      mgStageSize();
+      const sw = MG.sw || 390, sh = MG.sh || 400, baseK = mgBaseK();
+      const oldK = baseK * MG.zoom;
+      const px = cx == null ? sw / 2 : cx, py = cy == null ? sh / 2 : cy;
+      const offX = (sw - m.W * oldK) / 2 + MG.panX, offY = (sh - m.H * oldK) / 2 + MG.panY;
+      const wx = (px - offX) / oldK, wy = (py - offY) / oldK;
+      MG.zoom = mgClamp(MG.zoom * factor, 1, 8.5);
+      const nk = baseK * MG.zoom;
+      MG.panX = px - wx * nk - (sw - m.W * nk) / 2;
+      MG.panY = py - wy * nk - (sh - m.H * nk) / 2;
+      mgClampPan();
+      mgSetMoving(true);
+      mgApplyView();
+      mgSettle(140);
+    }
+
+    /* ── 주행 마커 (선택 경로를 따라 쭉) ───────────────────── */
+    function mgRunnerSetup() {
+      const m = MG.model, segs = [];
+      for (const sg of m.runnerSegs) {
+        const pts = (sg.pts || []).filter(Boolean);
+        if (pts.length < 2) continue;
+        const len = mgPolyLen(pts);
+        if (len < 0.5) continue;
+        segs.push({ pts, len, color: sg.color, ico: sg.ico, type: sg.type, legIndex: sg.legIndex });
+      }
+      let acc = 0;
+      for (const sg of segs) { sg.start = acc; acc += sg.len; }
+      MG.runner = { segs, total: acc, dist: 0, playing: false, raf: 0, last: 0, durMs: mgClamp((acc / 85) * 1000, 6000, 18000) };
+      mgRunnerApply(0);
+    }
+    function mgRunnerApply(dist) {
+      const R = MG.runner; if (!R || !R.segs.length) return;
+      const el = mgEl("mgRunner"); if (!el) return;
+      const tot = R.total || 1;
+      const d = ((dist % tot) + tot) % tot;
+      let seg = R.segs[R.segs.length - 1];
+      for (const sg of R.segs) { if (d >= sg.start && d < sg.start + sg.len) { seg = sg; break; } }
+      const p = mgPointAt(seg.pts, d - seg.start);
+      el.setAttribute("transform", "translate(" + mgNum(p[0]) + " " + mgNum(p[1]) + ")");
+      el.setAttribute("data-type", seg.type || "");
+      el.setAttribute("data-leg", String(seg.legIndex));
+      const halo = el.querySelector(".mg-runner-halo"), core = el.querySelector(".mg-runner-core"), ico = el.querySelector(".mg-runner-ico");
+      if (halo) halo.setAttribute("fill", seg.color);
+      if (core) core.setAttribute("stroke", seg.color);
+      if (ico) ico.textContent = seg.ico || "🚆";
+    }
+    function mgRunnerPlay() {
+      const R = MG.runner; if (!R || !R.segs.length || R.playing || !MG.open) return;
+      R.playing = true; R.last = performance.now();
+      const btn = mgEl("mapPlay"); if (btn) { btn.textContent = "⏸ 정지"; btn.classList.add("playing"); btn.setAttribute("aria-pressed", "true"); }
+      const step = (now) => {
+        if (!R.playing || !MG.open) return;
+        const dt = Math.min(80, Math.max(0, now - R.last)); R.last = now;
+        R.dist = (R.dist + dt * (R.total / R.durMs)) % R.total;
+        mgRunnerApply(R.dist);
+        R.raf = requestAnimationFrame(step);
+      };
+      R.raf = requestAnimationFrame(step);
+    }
+    function mgRunnerPause() {
+      const R = MG.runner; if (!R) return;
+      R.playing = false; if (R.raf) { cancelAnimationFrame(R.raf); R.raf = 0; }
+      const btn = mgEl("mapPlay"); if (btn) { btn.textContent = "▶ 재생"; btn.classList.remove("playing"); btn.setAttribute("aria-pressed", "false"); }
+    }
+
+    /* ── 열기 / 닫기 ─────────────────────────────────────── */
+    function mgOpenRoute(route, idx, plan, cs, from, to, opener) {
+      MG.opener = opener || null;
+      MG.route = route; MG.idx = idx; MG.plan = plan; MG.cs = cs; MG.from = from; MG.to = to; MG.city = cs.city;
+      MG.model = mgBuildModel(route, plan, cs, from, to);
+      MG.activeStep = -1;
+      const rankSym = ["①", "②", "③"][idx] || String(idx + 1);
+      const rankEl = mgEl("mgRank");
+      rankEl.textContent = rankSym;
+      rankEl.className = "mg-rank" + (idx === 0 ? " r1" : idx === 2 ? " r3" : "");
+      mgEl("mgTitle").textContent = routeTitle(route, plan, cs);
+      const cn = cityNative(cs.city);
+      mgEl("mgSub").innerHTML = "<span>" + esc(cityLabel(cs.city)) + (cn && cn !== cityLabel(cs.city) ? " · " + esc(cn) : "") + "</span>" +
+        "<span>" + stationBiHTML(cs.city, from) + ' <span class="arrow">→</span> ' + stationBiHTML(cs.city, to) + "</span>" +
+        "<span>총 <b>" + route.totalMin + "</b>분</span>";
+      mgRenderLegend();
+      const m = MG.model, svg = mgEl("mapSvg");
+      mgEl("mapOverlay").hidden = false;
+      document.body.classList.add("mg-lock");
+      MG.open = true;
+      // 초기 '전체 경로 맞춤' 배율(k0)을 먼저 계산해 라벨·핀·점을 화면 px 기준으로 환산한다.
+      mgStageSize();
+      const box0 = mgRouteBox(), sw0 = MG.sw, sh0 = MG.sh, baseK0 = mgBaseK();
+      const pad0 = 50;
+      let z0 = Math.min((sw0 - pad0 * 2) / Math.max(1, box0.x2 - box0.x1), (sh0 - pad0 * 2) / Math.max(1, box0.y2 - box0.y1)) / baseK0;
+      z0 = mgClamp(z0, 0.92, 2.8 / baseK0);
+      m.u = 1 / (baseK0 * z0);
+      m.k0 = baseK0 * z0;
+      // 초기 화면에 보이는 씬 영역(라벨 배치가 화면 밖으로 나가지 않도록)
+      (function () {
+        const k = baseK0 * z0, cx = (box0.x1 + box0.x2) / 2, cy = (box0.y1 + box0.y2) / 2;
+        let panX = sw0 / 2 - cx * k - (sw0 - m.W * k) / 2, panY = sh0 / 2 - cy * k - (sh0 - m.H * k) / 2;
+        const maxX = Math.max(0, (m.W * k - sw0) / 2) + sw0 * 0.65, maxY = Math.max(0, (m.H * k - sh0) / 2) + sh0 * 0.65;
+        panX = mgClamp(panX, -maxX, maxX); panY = mgClamp(panY, -maxY, maxY);
+        const offX = (sw0 - m.W * k) / 2 + panX, offY = (sh0 - m.H * k) / 2 + panY;
+        m.view = { x1: (-offX) / k + 4, y1: (-offY) / k + 4, x2: (sw0 - offX) / k - 4, y2: (sh0 - offY) / k - 4 };
+      })();
+      svg.setAttribute("viewBox", "0 0 " + m.W + " " + m.H);
+      svg.style.width = m.W + "px"; svg.style.height = m.H + "px";
+      svg.innerHTML = mgBuildSvg(m);
+      mgSetTab("steps");
+      mgRenderSteps();
+      mgRenderPrep();
+      mgRunnerSetup();
+      mgFitRoute(false);
+      mgRunnerApply(0);
+      if (!MG.reduceMotion) mgRunnerPlay(); else mgRunnerPause();
+      requestAnimationFrame(() => {
+        if (!MG.open) return;
+        mgStageSize(); mgClampPan(); mgApplyView();
+      });
+      setTimeout(() => { if (MG.open) { mgStageSize(); mgClampPan(); mgApplyView(); } }, 280);
+      const closeBtn = mgEl("mapClose"); if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (_) {} }
+    }
+    function mgCloseMap() {
+      if (!MG.open) return;
+      mgRunnerPause();
+      mgStopAnim(); mgStopInertia();
+      clearTimeout(MG.settleTimer);
+      MG.open = false;
+      const ov = mgEl("mapOverlay"); if (ov) ov.hidden = true;
+      document.body.classList.remove("mg-lock");
+      mgSetMoving(false);
+      mgPtrs.clear();
+      MG.model = null; MG.route = null;
+      if (MG.opener && document.body.contains(MG.opener)) { try { MG.opener.focus({ preventScroll: true }); } catch (_) {} }
+    }
+
+    /* ── 포인터 · 터치 · 관성 · 휠 ────────────────────────── */
+    const mgPtrs = new Map();
+    let mgDrag = null, mgPinch = null, mgMoved = false, mgTouchBlock = false;
+    function mgPanIgnore(e) {
+      const t = e.target; if (!t || !t.closest) return false;
+      return !!t.closest(".mg-tools, button, a, input, textarea, select");
+    }
+    function mgLocalPoint(e) {
+      const r = MG.stageRect || (MG.stageRect = mgEl("mapStage").getBoundingClientRect());
+      return [e.clientX - r.left, e.clientY - r.top];
+    }
+    function mgStopInertia() {
+      if (MG.inertiaRaf) { cancelAnimationFrame(MG.inertiaRaf); MG.inertiaRaf = 0; }
+      MG.inertia = null;
+    }
+    function mgStartInertia(vx, vy) {
+      mgStopInertia();
+      if (Math.hypot(vx, vy) < 0.05) return;
+      clearTimeout(MG.settleTimer);
+      MG.inertia = { vx, vy, last: performance.now() };
+      mgSetMoving(true);
+      MG.inertiaRaf = requestAnimationFrame(mgInertiaStep);
+    }
+    function mgInertiaStep(now) {
+      const st = MG.inertia; if (!st) return;
+      const dt = Math.min(40, Math.max(1, now - st.last)); st.last = now;
+      const dec = Math.pow(0.93, dt / 16.67);
+      st.vx *= dec; st.vy *= dec;
+      const nx = MG.panX + st.vx * dt, ny = MG.panY + st.vy * dt;
+      MG.panX = nx; MG.panY = ny;
+      mgClampPan();
+      if (MG.panX !== nx) st.vx = 0;
+      if (MG.panY !== ny) st.vy = 0;
+      mgApplyView();
+      if (Math.hypot(st.vx, st.vy) < 0.02) { mgStopInertia(); mgSettle(140); return; }
+      MG.inertiaRaf = requestAnimationFrame(mgInertiaStep);
+    }
+    function mgDragVelocity() {
+      if (!mgDrag || !mgDrag.samples) return null;
+      const s = mgDrag.samples, n = s.length; if (n < 2) return null;
+      const now = performance.now(), last = s[n - 1];
+      if (now - last[2] > 85) return null;
+      let first = last;
+      for (let i = n - 2; i >= 0; i -= 1) { if (last[2] - s[i][2] > 100) break; first = s[i]; }
+      const dt = last[2] - first[2]; if (dt < 10) return null;
+      let vx = (last[0] - first[0]) / dt, vy = (last[1] - first[1]) / dt;
+      const sp = Math.hypot(vx, vy), cap = 5.5;
+      if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+      return [vx, vy];
+    }
+    function mgOnDown(e) {
+      if (!MG.open || !MG.model) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (mgPanIgnore(e)) return;
+      mgStopInertia(); mgStopAnim();
+      const stage = mgEl("mapStage");
+      if (mgPtrs.size === 0) MG.stageRect = stage.getBoundingClientRect();
+      if (stage.setPointerCapture) { try { stage.setPointerCapture(e.pointerId); } catch (_) {} }
+      const lp = mgLocalPoint(e);
+      mgPtrs.set(e.pointerId, lp);
+      mgMoved = false;
+      if (mgPtrs.size === 1) {
+        mgDrag = { p: lp, panX: MG.panX, panY: MG.panY, samples: [[lp[0], lp[1], performance.now()]] };
+        mgSetMoving(true);
+      } else if (mgPtrs.size === 2) {
+        const arr = Array.from(mgPtrs.values());
+        mgPinch = { d: Math.hypot(arr[0][0] - arr[1][0], arr[0][1] - arr[1][1]) || 1, zoom: MG.zoom, mid: [(arr[0][0] + arr[1][0]) / 2, (arr[0][1] + arr[1][1]) / 2] };
+      }
+    }
+    function mgOnMove(e) {
+      if (!mgPtrs.has(e.pointerId)) return;
+      const p = mgLocalPoint(e);
+      mgPtrs.set(e.pointerId, p);
+      if (mgPtrs.size === 2 && mgPinch) {
+        const arr = Array.from(mgPtrs.values());
+        const d = Math.hypot(arr[0][0] - arr[1][0], arr[0][1] - arr[1][1]) || 1;
+        const target = mgClamp(mgPinch.zoom * (d / mgPinch.d), 1, 8.5);
+        const factor = target / MG.zoom;
+        if (Math.abs(factor - 1) > 0.008) mgZoomAt(factor, mgPinch.mid[0], mgPinch.mid[1]);
+        mgMoved = true;
+        return;
+      }
+      if (mgPtrs.size === 1 && mgDrag) {
+        const now = performance.now();
+        if (mgDrag.samples) {
+          mgDrag.samples.push([p[0], p[1], now]);
+          while (mgDrag.samples.length > 8 || (mgDrag.samples.length > 2 && now - mgDrag.samples[0][2] > 140)) mgDrag.samples.shift();
+        }
+        const dx = p[0] - mgDrag.p[0], dy = p[1] - mgDrag.p[1];
+        if (Math.abs(dx) + Math.abs(dy) > 5) mgMoved = true;
+        if (mgMoved) {
+          MG.panX = mgDrag.panX + dx;
+          MG.panY = mgDrag.panY + dy;
+          mgClampPan();
+          mgSetMoving(true);
+          mgApplyView();
+          mgSettle(120);
+        }
+      }
+    }
+    function mgOnUp(e) {
+      const had = mgPtrs.has(e.pointerId);
+      mgPtrs.delete(e.pointerId);
+      if (mgPtrs.size < 2) mgPinch = null;
+      if (!had) return;
+      if (mgPtrs.size === 1) {
+        const rest = Array.from(mgPtrs.values())[0];
+        mgDrag = { p: rest, panX: MG.panX, panY: MG.panY, samples: [[rest[0], rest[1], performance.now()]] };
+        mgMoved = true;
+        return;
+      }
+      if (mgPtrs.size === 0) {
+        const wasDrag = mgMoved;
+        const vel = (wasDrag && e.type === "pointerup") ? mgDragVelocity() : null;
+        mgDrag = null; mgMoved = false;
+        if (vel && Math.hypot(vel[0], vel[1]) > 0.05) mgStartInertia(vel[0], vel[1]);
+        else if (wasDrag) mgSettle(120);
+        else mgSetMoving(false);
+      }
+    }
+    function mgOnWheel(e) {
+      if (!MG.open) return;
+      e.preventDefault();
+      if (!MG.stageRect) MG.stageRect = mgEl("mapStage").getBoundingClientRect();
+      const p = mgLocalPoint(e);
+      mgZoomAt(mgClamp(Math.pow(1.0016, -e.deltaY), 0.6, 1.6), p[0], p[1]);
+    }
+
+    function mgBindControls() {
+      if (MG.bound) return; MG.bound = true;
+      const ov = mgEl("mapOverlay"); if (!ov) return;
+      mgEl("mapClose").addEventListener("click", mgCloseMap);
+      mgEl("mapFit").addEventListener("click", () => {
+        MG.activeStep = -1;
+        document.querySelectorAll("#mapSteps .mg-step").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+        mgFitRoute(true);
+      });
+      mgEl("mapZoomIn").addEventListener("click", () => mgZoomAt(1.4));
+      mgEl("mapZoomOut").addEventListener("click", () => mgZoomAt(1 / 1.4));
+      mgEl("mapPlay").addEventListener("click", () => { if (MG.runner && MG.runner.playing) mgRunnerPause(); else mgRunnerPlay(); });
+      ov.querySelectorAll(".mg-tab").forEach(btn => btn.addEventListener("click", () => mgSetTab(btn.dataset.mgtab)));
+      mgEl("mapSteps").addEventListener("click", e => {
+        const b = e.target.closest(".mg-step"); if (!b) return;
+        mgFocusStep(parseInt(b.dataset.step, 10));
+      });
+      mgEl("mgChecks").addEventListener("change", e => {
+        const cb = e.target.closest("input[type=checkbox]"); if (!cb) return;
+        const row = cb.closest(".mg-check"); if (row) row.classList.toggle("done", cb.checked);
+        mgUpdateProgress(); mgSaveChecks();
+      });
+      ov.addEventListener("click", e => { if (e.target === ov) mgCloseMap(); });
+      const stage = mgEl("mapStage");
+      stage.addEventListener("pointerdown", mgOnDown);
+      stage.addEventListener("pointermove", mgOnMove);
+      stage.addEventListener("pointerup", mgOnUp);
+      stage.addEventListener("pointercancel", mgOnUp);
+      stage.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && mgPtrs.has(e.pointerId)) mgOnUp(e); });
+      stage.addEventListener("wheel", mgOnWheel, { passive: false });
+      stage.addEventListener("touchstart", e => { mgTouchBlock = !mgPanIgnore(e); }, { passive: true });
+      stage.addEventListener("touchmove", e => { if (mgTouchBlock && e.cancelable) e.preventDefault(); }, { passive: false });
+      stage.addEventListener("gesturestart", e => e.preventDefault());
+      stage.addEventListener("gesturechange", e => e.preventDefault());
+      stage.addEventListener("contextmenu", e => e.preventDefault());
+      document.addEventListener("keydown", e => { if (MG.open && e.key === "Escape") { e.preventDefault(); mgCloseMap(); } });
+      window.addEventListener("resize", () => { if (!MG.open) return; mgStageSize(); mgClampPan(); mgApplyView(); });
+      if (window.ResizeObserver) {
+        try { const ro = new ResizeObserver(() => { if (!MG.open) return; mgStageSize(); mgClampPan(); mgApplyView(); }); ro.observe(stage); } catch (_) {}
+      }
+      if (window.matchMedia) {
+        try {
+          const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+          const onchg = () => { MG.reduceMotion = !!mq.matches; if (MG.open) { if (MG.reduceMotion) mgRunnerPause(); else mgRunnerPlay(); } };
+          if (mq.addEventListener) mq.addEventListener("change", onchg); else if (mq.addListener) mq.addListener(onchg);
+        } catch (_) {}
+      }
+      window.__collabMapState = function () {
+        return { open: MG.open, zoom: MG.zoom, panX: MG.panX, panY: MG.panY, offX: MG.offX, offY: MG.offY, k: MG.k, sw: MG.sw, sh: MG.sh,
+          W: MG.model ? MG.model.W : 0, H: MG.model ? MG.model.H : 0, activeStep: MG.activeStep, tab: MG.tab,
+          playing: !!(MG.runner && MG.runner.playing), runnerDist: MG.runner ? MG.runner.dist : 0, runnerTotal: MG.runner ? MG.runner.total : 0,
+          reduceMotion: MG.reduceMotion };
+      };
+    }
+
     function routeCardHTML(route, idx, plan, cs) {
       const rank = idx + 1;
       const rankSym = ["①", "②", "③"][idx] || String(rank);
@@ -1322,6 +3123,7 @@
         '<div class="rc-badges">' + routeBadgesHTML(route, plan, cs) + '</div>' +
         '<div class="rc-stats"><span>환승 <b>' + route.transfers + '회</b></span>' + parts.map(p => '<span>' + esc(p) + '</span>').join("") +
         '<span>거리 <b>약 ' + route.distKm.toFixed(1) + 'km</b></span></div>' +
+        '<div class="rc-actions"><button type="button" class="map-btn" data-route-idx="' + idx + '" aria-label="' + esc(title) + ' 경로를 지도로 보기">🗺️ 지도로 보기</button></div>' +
         '<div class="rc-timeline">' + route.legs.map(lg => legHTML(cs, lg)).join("") + '</div>' +
         '</article>';
     }
@@ -1639,6 +3441,13 @@
         runSearch();
       });
       $("testReset").addEventListener("click", () => { state.test[state.city] = {}; renderTestLines(); runSearch(); });
+      $("results").addEventListener("click", e => {
+        const btn = e.target.closest(".map-btn"); if (!btn || !lastPlan) return;
+        const idx = parseInt(btn.dataset.routeIdx, 10);
+        const route = lastPlan.picked && lastPlan.picked[idx];
+        if (route) mgOpenRoute(route, idx, lastPlan, getCity(state.city), state.from, state.to, btn);
+      });
+      mgBindControls();
 
       // 초기 도시
       initTimeSelect();
@@ -1666,7 +3475,7 @@
     const Q_CRITERION_LABEL = { time: "⚡ 최단 시간", transfer: "🔄 최소 환승" };
     const Q_DAY_LABEL = { today: "📅 오늘", weekday: "📅 평일", sat: "📅 토요일", sun: "📅 일요일·공휴일" };
     const Q_TIME_LABEL = { "08:00": "🕗 출근 08:00", "13:00": "🕐 낮 13:00", "18:30": "🕕 퇴근 18:30", "23:40": "🕚 심야 23:40" };
-    const Q_EXAMPLES = ["시청에서 강남 급행", "워털루 → 뱅크", "신주쿠에서 시부야", "타임스퀘어 → 브루클린"];
+    const Q_EXAMPLES = ["시청 → 강남", "신주쿠 → 아키하바라", "워털루 → 뱅크", "강남역 버스"];
 
     const QCITY_ALIAS = {
       seoul: ["서울", "서울시", "서울특별시", "서울·경기", "서울경기", "수도권", "seoul"],
@@ -2216,12 +4025,175 @@
     function qExampleChips() {
       return Q_EXAMPLES.map(ex => ({
         label: "예: " + esc(ex),
-        onClick: () => { const inp = $("quickSearch"); if (inp) inp.value = ex; qRun(ex); }
+        onClick: () => { const inp = $("quickSearch"); if (inp) inp.value = ex; qCloseAc(); qRun(ex); }
       }));
     }
     function qResetHint() {
-      qSetHint("역·정류장·노선·옵션을 한 줄로 입력하세요. <b>예:</b> 시청에서 강남 급행 · 워털루 → 뱅크 · 신주쿠 시부야 · 타임스퀘어 → 브루클린<br><span style='color:#93b7d6'>🚌 버스 예: <b>강남역 버스</b> · <b>광화문에서 강남역 버스</b> · <b>세종대로 버스</b> · <b>9401</b> · <b>11번</b> · <b>M42</b></span>", "");
+      qSetHint("🔎 역·정류장·노선 또는 <b>출발 → 도착</b>을 입력하세요.", "");
       qSetChips(qExampleChips());
+    }
+    /* 매칭된 출발→도착 + 수단/기준/시간 + 공지 요약만 또렷하게 */
+    function qMetaLine(opt, autoBus, extraBits) {
+      const parts = [];
+      if (extraBits && extraBits.length) for (const b of extraBits) if (b) parts.push(b);
+      // 현재 적용된 수단 · 우선 기준 · 시간대를 항상 또렷하게 표시
+      const cur = [Q_VEHICLE_LABEL[state.vehicle] || state.vehicle];
+      if (autoBus && state.vehicle !== "bus") cur.push(Q_VEHICLE_LABEL.bus + " (자동)");
+      cur.push(Q_CRITERION_LABEL[state.criterion] || state.criterion);
+      cur.push(Q_TIME_LABEL[state.time] || ("🕐 " + state.time));
+      if (state.dayType && state.dayType !== "today") cur.push(Q_DAY_LABEL[state.dayType] || state.dayType);
+      const optExtra = qOptSummary(opt, autoBus).filter(s => !cur.includes(s));
+      parts.push(cur.concat(optExtra).join(" · "));
+      return ' <span class="qh-meta">' + esc(parts.join(" · ")) + "</span>";
+    }
+    function qAlertSummary(cs) {
+      const cn = cityNotices(cs); if (!cn.length) return "";
+      return ' <span class="qh-alert">📡 공지 ' + cn.length + "건: " + esc(cn[0].title) + (cn.length > 1 ? " 외 " + (cn.length - 1) + "건" : "") + "</span>";
+    }
+    function qSetResultsNotice(title, sub, kind) {
+      lastPlan = null;
+      const resEl = $("results"); if (!resEl) return;
+      resEl.innerHTML = '<div class="q-res-notice ' + (kind || "warn") + '"><b>' + title + "</b>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>";
+    }
+
+    /* ── ⚡ 실시간 타이핑 자동완성 드롭다운 (최대 6개 · 국기 + 한국어·모국어 병기) ── */
+    let QA = { items: [], active: -1, open: false, timer: 0 };
+    function qAcText(e) {
+      const city = e.city;
+      if (e.kind === "station") return stationText(city, e.raw);
+      if (e.kind === "busstop") return qStopText(e.stop);
+      if (e.kind === "line") return qLineName(city, e.raw);
+      if (e.kind === "city") return cityLabel(city);
+      return e.raw || "";
+    }
+    function qAcBuild(raw) {
+      const ex = qExtractOptions(raw);
+      const text = ex.text;
+      if (!text) return [];
+      const pair = qSplitPair(text);
+      let matchText = text, prefix = "", hintCity = null;
+      if (pair) {
+        matchText = pair.to; prefix = pair.from;
+        if (prefix) {
+          const pc = qMatchEntries(prefix, ex.opt).cands.filter(c => ["station", "busstop", "city"].includes(c.entry.kind) && c.score >= 500);
+          if (pc.length) hintCity = pc[0].entry.city;
+        }
+      }
+      if (!matchText || !matchText.trim()) return [];
+      const m = qMatchEntries(matchText, ex.opt);
+      const allowed = pair ? ["station", "busstop"] : ["station", "busstop", "line", "city"];
+      const out = [], seen = new Set();
+      for (const c of m.cands) {
+        const e = c.entry;
+        if (!allowed.includes(e.kind)) continue;
+        if (pair && hintCity && e.city !== hintCity) continue;
+        if (c.score < 470) break;
+        const key = e.kind + "|" + e.city + "|" + e.raw;
+        if (seen.has(key)) continue;
+        seen.add(key); out.push({ e, score: c.score, prefix });
+        if (out.length >= 6) break;
+      }
+      if (out.length < 6) {
+        const fz = qFuzzyEntries(matchText, ex.opt, allowed).filter(c => c.score >= 355);
+        for (const c of fz) {
+          const e = c.entry;
+          if (pair && hintCity && e.city !== hintCity) continue;
+          const key = e.kind + "|" + e.city + "|" + e.raw;
+          if (seen.has(key)) continue;
+          seen.add(key); out.push({ e, score: c.score, prefix, fuzzy: true });
+          if (out.length >= 6) break;
+        }
+      }
+      // 한 글자 입력(예: "시청 → 강")도 바로 뜨도록 접두/부분 일치 보충
+      if (out.length < 6) {
+        const qc = qcompact(matchText);
+        if (qc) {
+          const idx = qIndex(), exs = [];
+          for (const e of idx.entries) {
+            if (!allowed.includes(e.kind)) continue;
+            if (pair && hintCity && e.city !== hintCity) continue;
+            let sc = 0;
+            for (const nm of e.names) {
+              if (nm.tokenOnly || !nm.c) continue;
+              if (nm.c === qc) sc = Math.max(sc, 990);
+              else if (nm.c.indexOf(qc) === 0) sc = Math.max(sc, 830 - Math.min(120, (nm.c.length - qc.length) * 6));
+              else if (qc.length >= 2 && nm.c.indexOf(qc) > 0) sc = Math.max(sc, 730 - Math.min(120, (nm.c.length - qc.length) * 5));
+            }
+            if (sc > 0) exs.push({ e, score: sc, prefix });
+          }
+          exs.sort((a, b) => b.score - a.score || qKindRank(a.e.kind) - qKindRank(b.e.kind) || (idx.cityOrder[a.e.city] || 0) - (idx.cityOrder[b.e.city] || 0) || a.e._i - b.e._i);
+          for (const x of exs) {
+            const key = x.e.kind + "|" + x.e.city + "|" + x.e.raw;
+            if (seen.has(key)) continue;
+            seen.add(key); out.push(x);
+            if (out.length >= 6) break;
+          }
+        }
+      }
+      return out;
+    }
+    function qAcRowHTML(it, i) {
+      const e = it.e, city = e.city, flag = qFlag(city);
+      let ico = "🚇", body = "", sub = "";
+      if (e.kind === "station") { body = biHTML(stationBi(city, e.raw)); sub = "지하철역"; }
+      else if (e.kind === "busstop") { ico = "🚌"; body = qStopHTML(e.stop); sub = "버스 정류장 · " + qRouteShort(e.stop); }
+      else if (e.kind === "line") { ico = "🛤"; body = esc(qLineName(city, e.raw)); sub = "노선"; }
+      else { ico = "🌍"; const nat = cityNative(city); body = esc(cityLabel(city)) + (nat && nat !== cityLabel(city) ? ' <span class="bi-nat">' + esc(nat) + "</span>" : ""); sub = "도시 전체"; }
+      const kindTxt = (it.fuzzy ? "혹시 · " : "") + sub;
+      return '<button type="button" class="q-ac-item" role="option" id="qac-' + i + '" data-i="' + i + '" aria-selected="false">' +
+        '<span class="qac-ico">' + ico + '</span>' +
+        '<span class="qac-main"><span class="qac-top"><span class="qac-flag">' + flag + '</span><span class="qac-city">' + esc(cityLabel(city)) + '</span><span class="qac-kind">' + esc(kindTxt) + "</span></span>" +
+        '<span class="qac-name">' + body + "</span></span>" +
+        '<span class="qac-go">' + (it.prefix ? "도착 →" : "탐색 →") + "</span></button>";
+    }
+    function qAcOpen() {
+      const ac = $("quickAc"), inp = $("quickSearch"); if (!ac || !inp) return;
+      ac.innerHTML = QA.items.map(qAcRowHTML).join("");
+      ac.classList.add("open");
+      QA.open = true; QA.active = -1;
+      inp.setAttribute("aria-expanded", "true");
+      inp.removeAttribute("aria-activedescendant");
+    }
+    function qCloseAc() {
+      clearTimeout(QA.timer);
+      const ac = $("quickAc"), inp = $("quickSearch");
+      if (ac) { ac.classList.remove("open"); ac.innerHTML = ""; }
+      QA.items = []; QA.active = -1; QA.open = false;
+      if (inp) { inp.setAttribute("aria-expanded", "false"); inp.removeAttribute("aria-activedescendant"); }
+    }
+    function qAcHighlight() {
+      const ac = $("quickAc"), inp = $("quickSearch"); if (!ac || !inp) return;
+      ac.querySelectorAll(".q-ac-item").forEach((b, i) => {
+        const on = i === QA.active;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        if (on) { inp.setAttribute("aria-activedescendant", b.id); try { b.scrollIntoView({ block: "nearest" }); } catch (_) {} }
+      });
+      if (QA.active < 0) inp.removeAttribute("aria-activedescendant");
+    }
+    function qAcRender(raw) {
+      const ac = $("quickAc"); if (!ac) return;
+      const v = String(raw || "").trim();
+      if (!v) { qCloseAc(); return; }
+      QA.items = qAcBuild(v);
+      if (!QA.items.length) { qCloseAc(); return; }
+      qAcOpen();
+    }
+    function qAcSelect(i) {
+      const it = QA.items[i]; if (!it) return;
+      const inp = $("quickSearch"); if (!inp) return;
+      const ex = qExtractOptions(inp.value);
+      const e = it.e;
+      if (it.prefix) {
+        const name = qAcText(e);
+        qCloseAc();
+        inp.value = it.prefix + " → " + name;
+        qRun(inp.value);
+        return;
+      }
+      qCloseAc();
+      inp.value = qAcText(e);
+      qApplySingle({ entry: e, score: 1000 }, ex.opt);
     }
     function qSyncOptionUI() {
       const ti = $("timeInput");
@@ -2299,8 +4271,8 @@
       state.from = fromRaw; state.to = toRaw;
       runSearch(); qScrollResults();
       const cs = getCity(city);
-      qSetHint("🧭 " + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> · <b>" + biHTML(stationBi(city, fromRaw)) + "</b> → <b>" + biHTML(stationBi(city, toRaw)) + "</b> — 바로 탐색했습니다.", "ok");
-      qSetChips([]);
+      qSetHint("🧭 " + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> · <b>" + biHTML(stationBi(city, fromRaw)) + "</b> → <b>" + biHTML(stationBi(city, toRaw)) + "</b>" + qMetaLine(opt, autoBus) + qAlertSummary(cs), "ok");
+      qSetChips([]); qCloseAc();
     }
     function qApplySame(city, raw, opt) {
       const cs = getCity(city);
@@ -2331,18 +4303,14 @@
       state.from = fa; state.to = ta;
       runSearch(); qScrollResults();
       let msg = "🧭 " + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> · <b>" + biHTML(stationBi(city, fa)) + "</b> → <b>" + biHTML(stationBi(city, ta)) + "</b>";
-      if (fe.kind === "busstop") { const st = fe.stop; msg += "<br>🚌 출발 정류장 <b>" + qStopHTML(st) + "</b> · " + esc(busRouteText(st.route)) + " · 도보 " + st.walkMin + "분 → <b>" + biHTML(stationBi(city, st.anchor)) + "</b>역 기준"; }
-      if (te.kind === "busstop") { const st = te.stop; msg += "<br>🚌 도착 정류장 <b>" + qStopHTML(st) + "</b> · " + esc(busRouteText(st.route)) + " · 도보 " + st.walkMin + "분 ← <b>" + biHTML(stationBi(city, st.anchor)) + "</b>역 기준"; }
+      const extra = [];
+      if (fe.kind === "busstop") extra.push("🚌 출발 정류장 " + qStopText(fe.stop) + " · 도보 " + fe.stop.walkMin + "분");
+      if (te.kind === "busstop") extra.push("🚌 도착 정류장 " + qStopText(te.stop) + " · 도보 " + te.stop.walkMin + "분");
       const notes = [fe.note, te.note].filter(Boolean);
-      if (notes.length) msg += "<br><span style='color:#ffd98a'>ℹ " + esc(notes.join(" · ")) + "</span>";
-      const opts = qOptSummary(opt, autoBus);
-      if (opts.length) msg += "<br><span style='color:#ffe27a'>옵션: " + esc(opts.join(" · ")) + "</span>";
-      const cn = cityNotices(cs);
-      if (cn.length) msg += "<br>📡 공지 " + cn.length + "건 반영 중: “" + esc(cn[0].title) + "”" + (cn.length > 1 ? " 외 " + (cn.length - 1) + "건" : "");
-      const related = qNotices(cs, fa, null).concat(qNotices(cs, ta, null)).filter(a => !cn.includes(a))[0];
-      if (related) msg += "<br>📡 관련 공지: “" + esc(related.title) + "”";
+      if (notes.length) extra.push("ℹ " + notes.join(" · "));
+      msg += qMetaLine(opt, autoBus, extra) + qAlertSummary(cs);
       qSetHint(msg, "ok");
-      qSetChips([]);
+      qSetChips([]); qCloseAc();
     }
     function qApplyAlert(cand, opt) {
       const city = cand.entry.city, cs = getCity(city), al = cand.alert;
@@ -2352,9 +4320,9 @@
       const pair = defaultPair(cs);
       state.from = pair[0]; state.to = pair[1];
       runSearch(); qScrollResults();
-      const msg = "📡 오늘 공지에서 <b>" + esc(cand.hit.toUpperCase()) + "</b> 관련 소식을 찾았어요 — " + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> 전환 · 🚌 <b>버스</b> · 🚧 <b>우회 ON</b>으로 기본 경로(" + biHTML(stationBi(city, pair[0])) + " → " + biHTML(stationBi(city, pair[1])) + ")를 탐색했습니다.<br>📡 공지: “" + esc(al.title) + "”";
+      const msg = "📡 " + qFlag(city) + " <b>" + esc(cityLabel(city)) + "</b> · <b>" + biHTML(stationBi(city, pair[0])) + "</b> → <b>" + biHTML(stationBi(city, pair[1])) + "</b>" + qMetaLine(opt, false, ["🚌 버스", "🚧 우회 ON"]) + ' <span class="qh-alert">📡 ' + esc(al.title) + "</span>";
       qSetHint(msg, "warn");
-      qSetChips([]);
+      qSetChips([]); qCloseAc();
     }
     function qApplySingle(cand, opt) {
       const e = cand.entry, city = e.city, cs = getCity(city), flag = qFlag(city);
@@ -2364,13 +4332,11 @@
         if (state.city !== city) switchCity(city);
         state.from = raw; state.to = qDefaultTo(cs, raw);
         runSearch(); qScrollResults();
-        let msg = "📍 <b>" + biHTML(stationBi(city, raw)) + "</b> — " + flag + " <b>" + esc(cityLabel(city)) + "</b> 자동 전환 · <b>출발지</b>로 세팅했어요. 도착지는 <b>" + biHTML(stationBi(city, state.to)) + "</b> 기준으로 탐색합니다.";
-        if (e.note) msg += "<br><span style='color:#ffd98a'>ℹ " + esc(e.note) + "</span>";
-        const ns = qNotices(cs, raw, null);
-        if (ns.length) msg += "<br>📡 관련 공지: “" + esc(ns[0].title) + "”" + (ns.length > 1 ? " 외 " + (ns.length - 1) + "건" : "");
-        const opts = qOptSummary(opt, false);
-        if (opts.length) msg += "<br><span style='color:#ffe27a'>옵션: " + esc(opts.join(" · ")) + "</span>";
-        qSetHint(msg, "ok");
+        let msg = "📍 " + flag + " <b>" + esc(cityLabel(city)) + "</b> · <b>" + biHTML(stationBi(city, raw)) + "</b> → <b>" + biHTML(stationBi(city, state.to)) + "</b>";
+        const extraS = ["출발지 세팅"];
+        if (e.note) extraS.push("ℹ " + e.note);
+        msg += qMetaLine(opt, false, extraS) + qAlertSummary(cs);
+        qSetHint(msg, "ok"); qCloseAc();
         qSetChips(qNeighbors(cs, raw).slice(0, 4).map(s => ({ label: "→ " + esc(stationText(city, s)), onClick: () => qGoto(city, raw, s, opt, false) })));
         return;
       }
@@ -2381,13 +4347,11 @@
         if (state.city !== city) switchCity(city);
         state.from = anchor; state.to = qDefaultTo(cs, anchor);
         runSearch(); qScrollResults();
-        let msg = "🚌 <b>" + qStopHTML(st) + "</b> 정류장 — " + flag + " <b>" + esc(cityLabel(city)) + "</b> 자동 전환 · <b>" + biHTML(stationBi(city, anchor)) + "</b>역 기준(도보 " + st.walkMin + "분)으로 <b>출발지</b> 세팅 · 🚌 <b>버스</b> 자동 선택 → 도착지 <b>" + biHTML(stationBi(city, state.to)) + "</b> 탐색." +
-          "<br><span style='color:#cfe6ff'>" + esc(busRouteText(st.route)) + "</span>";
-        const opts = qOptSummary(opt, true);
-        if (opts.length) msg += "<br><span style='color:#ffe27a'>옵션: " + esc(opts.join(" · ")) + "</span>";
-        if (st.walkMin > 5) msg += "<br><span style='color:#ffd98a'>ℹ 이 정류장은 인근 역에서 도보 " + st.walkMin + "분 거리라 콜라보 자동 후보(도보 5분 이내)에는 포함되지 않아요.</span>";
+        const extraB = ["🚌 출발 정류장 " + qStopText(st), "도보 " + st.walkMin + "분 → " + stationText(city, anchor) + "역"];
+        if (st.walkMin > 5) extraB.push("ℹ 도보 5분 초과로 콜라보 자동 후보에서 제외");
+        const msg = "🚌 " + flag + " <b>" + esc(cityLabel(city)) + "</b> · <b>" + biHTML(stationBi(city, anchor)) + "</b> → <b>" + biHTML(stationBi(city, state.to)) + "</b>" + qMetaLine(opt, true, extraB) + qAlertSummary(cs);
         qSetHint(msg, "ok");
-        qSetChips([]);
+        qSetChips([]); qCloseAc();
         return;
       }
       if (e.kind === "line") {
@@ -2400,13 +4364,9 @@
         if (state.city !== city) switchCity(city);
         state.from = from; state.to = to;
         runSearch(); qScrollResults();
-        let msg = "🚇 <b>" + esc(qLineName(city, lk)) + "</b> 노선 — " + flag + " <b>" + esc(cityLabel(city)) + "</b> 자동 전환 · 출발지 <b>" + biHTML(stationBi(city, from)) + "</b> 세팅 · 도착지 <b>" + biHTML(stationBi(city, to)) + "</b> 기준으로 탐색합니다.";
-        const ns = qNotices(cs, null, lk);
-        if (ns.length) msg += "<br>📡 관련 공지: “" + esc(ns[0].title) + "”" + (ns.length > 1 ? " 외 " + (ns.length - 1) + "건" : "");
-        const opts = qOptSummary(opt, false);
-        if (opts.length) msg += "<br><span style='color:#ffe27a'>옵션: " + esc(opts.join(" · ")) + "</span>";
+        const msg = "🚇 " + flag + " <b>" + esc(cityLabel(city)) + "</b> · <b>" + esc(qLineName(city, lk)) + "</b> 노선 · <b>" + biHTML(stationBi(city, from)) + "</b> → <b>" + biHTML(stationBi(city, to)) + "</b>" + qMetaLine(opt, false, ["출발지 세팅"]) + qAlertSummary(cs);
         qSetHint(msg, "ok");
-        qSetChips([]);
+        qSetChips([]); qCloseAc();
         return;
       }
       if (e.kind === "city") {
@@ -2416,11 +4376,9 @@
         state.from = pair[0]; state.to = pair[1];
         runSearch(); qScrollResults();
         const nat = cityNative(city);
-        let msg = "🌍 <b>" + flag + " " + esc(cityLabel(city)) + (nat && nat !== cityLabel(city) ? " · " + esc(nat) : "") + "</b>으로 자동 전환 — 기본 경로 <b>" + biHTML(stationBi(city, pair[0])) + "</b> → <b>" + biHTML(stationBi(city, pair[1])) + "</b> 탐색. 출발지·도착지를 함께 입력하면 바로 다시 찾아요.";
-        const opts = qOptSummary(opt, false);
-        if (opts.length) msg += "<br><span style='color:#ffe27a'>옵션: " + esc(opts.join(" · ")) + "</span>";
+        const msg = "🌍 " + flag + " <b>" + esc(cityLabel(city)) + (nat && nat !== cityLabel(city) ? " · " + esc(nat) : "") + "</b> · <b>" + biHTML(stationBi(city, pair[0])) + "</b> → <b>" + biHTML(stationBi(city, pair[1])) + "</b>" + qMetaLine(opt, false, ["도시 전환"]) + qAlertSummary(cs);
         qSetHint(msg, "ok");
-        qSetChips([]);
+        qSetChips([]); qCloseAc();
         return;
       }
     }
@@ -2448,8 +4406,10 @@
     }
     function qFail(raw, opt, reason) {
       qApplyOptions(opt);
-      qSetHint("❌ " + (reason || "검색 결과를 찾지 못했어요.") + "<br>아래 <b>예시 검색</b>을 눌러 보거나, 다른 이름(한국어·모국어·영문)이나 형식(<b>출발 → 도착</b>, <b>출발에서 도착</b>)으로 다시 입력해 주세요.<br><span style='color:#93b7d6'>🚌 버스 예: 강남역 버스 · 광화문에서 강남역 버스 · 세종대로 버스 · 9401 · 11번 · M42</span>", "err");
+      qSetResultsNotice("❌ 검색 결과를 찾지 못했어요", "이전 검색 결과를 지웠습니다 — 다른 이름(한국어·모국어·영문)이나 <b>출발 → 도착</b> 형식으로 다시 입력해 주세요.", "err");
+      qSetHint("❌ " + (reason || "검색 결과를 찾지 못했어요.") + ' <span class="qh-meta">아래 예시를 눌러 보세요.</span>', "err");
       qSetChips(qExampleChips());
+      qCloseAc();
     }
     function qRun(rawInput) {
       const raw = String(rawInput == null ? "" : rawInput).trim();
@@ -2457,8 +4417,10 @@
       const res = qResolve(raw);
       if (res.error === "options-only") {
         qApplyOptions(res.opt);
-        qSetHint("옵션만 적용했어요 (<b>" + esc(qOptSummary(res.opt, false).join(" · ")) + "</b>). 출발지와 도착지를 함께 입력해 주세요 — 예: <b>시청에서 강남 심야</b>", "warn");
+        if (state.from && state.to) runSearch();
+        qSetHint("⚙ 옵션 적용: <b>" + esc(qOptSummary(res.opt, false).join(" · ")) + "</b>", "warn");
         qSetChips(qExampleChips());
+        qCloseAc();
         return { kind: "options-only", opt: res.opt };
       }
       if (res.error) { qResetHint(); return { kind: "empty" }; }
@@ -2474,8 +4436,10 @@
           }
           if (top.same) { qApplySame(top.city, top.fa, res.opt); return { kind: "same", combo: top }; }
           if (uniq.length === 1) { qApplyCombo(top, res.opt); return { kind: "combo", combo: top }; }
+          qSetResultsNotice("🤔 후보를 골라 주세요", "출발지·도착지 조합이 여러 개예요. 아래 후보 칩을 누르면 바로 경로를 계산합니다.", "info");
           qSetHint("🤔 출발지·도착지 후보가 여러 개예요 — 아래에서 하나를 고르면 바로 탐색합니다.", "");
           qSetChips(uniq.slice(0, 4).map(c => ({ label: qComboLabel(c, false), onClick: () => qApplyCombo(c, res.opt) })));
+          qCloseAc();
           return { kind: "combo-chips", combos: uniq.slice(0, 4) };
         }
         const fl = qLooseCands(res.fromText, res.opt), tl = qLooseCands(res.toText, res.opt);
@@ -2495,8 +4459,10 @@
             if (!u.some(x => x._k === key)) { c._k = key; u.push(c); }
             if (u.length >= 4) break;
           }
-          qSetHint("🤔 정확히 일치하는 이름이 없어요. <b>혹시 이걸 찾으셨나요?</b> 아래 후보를 눌러 바로 탐색해 보세요.", "warn");
+          qSetResultsNotice("🤔 혹시 이걸 찾으셨나요?", "정확히 일치하는 이름이 없어 이전 결과를 지웠습니다. 아래 후보 칩을 눌러 주세요.", "warn");
+          qSetHint("🤔 정확히 일치하는 이름이 없어요 — <b>혹시 이걸 찾으셨나요?</b>", "warn");
           qSetChips(u.map(c => ({ label: qComboLabel(c, true), onClick: () => c.same ? qApplySame(c.city, c.fa, res.opt) : qApplyCombo(c, res.opt) })));
+          qCloseAc();
           return { kind: "fuzzy-chips", combos: u };
         }
         qFail(raw, res.opt, "‘<b>" + esc(res.fromText) + "</b>’ 또는 ‘<b>" + esc(res.toText) + "</b>’에 맞는 역·정류장을 찾지 못했어요.");
@@ -2514,14 +4480,18 @@
           if (!uniq.some(u => u._k === key)) { c._k = key; uniq.push(c); }
           if (uniq.length >= 4) break;
         }
-        qSetHint("🤔 여러 후보가 있어요 — 하나를 고르면 해당 도시로 자동 전환해 바로 탐색합니다. <span style='color:#93b7d6'>(같은 이름이 여러 도시에 있을 수 있어요)</span>", "");
+        qSetResultsNotice("🤔 후보를 골라 주세요", "같은 이름이 여러 도시에 있을 수 있어요. 아래 후보 칩을 누르면 해당 도시로 전환해 바로 탐색합니다.", "info");
+        qSetHint("🤔 여러 후보가 있어요 — 하나를 고르면 바로 탐색합니다.", "");
         qSetChips(uniq.map(c => ({ label: qSingleLabel(c, false), onClick: () => qApplySingle(c, res.opt) })));
+        qCloseAc();
         return { kind: "single-chips", cands: uniq };
       }
       const am = qAlertMatches(raw);
       if (am.length) {
-        qSetHint("📡 노선 데이터에는 없지만 <b>오늘 알림(공지)</b>에서 ‘<b>" + esc((am[0].hit || "").toUpperCase()) + "</b>’ 관련 소식을 찾았어요 — 아래를 누르면 해당 도시로 전환해 공지를 반영합니다.", "warn");
+        qSetResultsNotice("📡 공지에서 찾았어요", "노선 데이터에는 없지만 오늘 공지에서 관련 소식을 찾았습니다. 아래 후보를 누르면 공지를 반영합니다.", "info");
+        qSetHint("📡 오늘 공지에서 ‘<b>" + esc((am[0].hit || "").toUpperCase()) + "</b>’ 관련 소식을 찾았어요 — 아래를 눌러 반영하세요.", "warn");
         qSetChips(am.slice(0, 4).map(c => ({ label: qSingleLabel(c, false), onClick: () => qApplyAlert(c, res.opt) })));
+        qCloseAc();
         return { kind: "alert-chips", alerts: am.slice(0, 4) };
       }
       const fz = qFuzzyEntries(res.text || raw, res.opt, ["station", "busstop"]).filter(c => c.score >= 350);
@@ -2534,8 +4504,10 @@
           if (!uniq.some(u => u._k === key)) { c._k = key; uniq.push(c); }
           if (uniq.length >= 4) break;
         }
-        qSetHint("🔍 ‘<b>" + esc(raw) + "</b>’와 정확히 일치하는 이름이 없어요. <b>혹시 이걸 찾으셨나요?</b>", "warn");
+        qSetResultsNotice("🔍 혹시 이걸 찾으셨나요?", "정확히 일치하는 이름이 없어 이전 결과를 지웠습니다. 아래 후보 칩을 눌러 주세요.", "warn");
+        qSetHint("🔍 ‘<b>" + esc(raw) + "</b>’와 정확히 일치하는 이름이 없어요 — <b>혹시 이걸 찾으셨나요?</b>", "warn");
         qSetChips(uniq.map(c => ({ label: qSingleLabel(c, true), onClick: () => qApplySingle(c, res.opt) })));
+        qCloseAc();
         return { kind: "fuzzy-chips", cands: uniq };
       }
       qFail(raw, res.opt, "‘<b>" + esc(raw) + "</b>’에 맞는 역·정류장·노선을 찾지 못했어요.");
@@ -2555,10 +4527,31 @@
     }
     function initQuickSearch() {
       const input = $("quickSearch"); if (!input) return;
-      const go = () => { const v = input.value.trim(); if (!v) { qResetHint(); return; } qRun(v); };
-      input.addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } });
+      const ac = $("quickAc");
+      const go = () => { const v = input.value.trim(); qCloseAc(); if (!v) { qResetHint(); return; } qRun(v); };
+      const scheduleAc = () => { clearTimeout(QA.timer); QA.timer = setTimeout(() => qAcRender(input.value), 70); };
+      input.addEventListener("input", () => { if (!MG.open) scheduleAc(); });
+      input.addEventListener("focus", () => { if (input.value.trim()) qAcRender(input.value); });
+      input.addEventListener("keydown", e => {
+        if (e.isComposing) return;
+        if (QA.open && QA.items.length) {
+          if (e.key === "ArrowDown") { e.preventDefault(); QA.active = (QA.active + 1) % QA.items.length; qAcHighlight(); return; }
+          if (e.key === "ArrowUp") { e.preventDefault(); QA.active = (QA.active - 1 + QA.items.length) % QA.items.length; qAcHighlight(); return; }
+          if (e.key === "Escape") { e.preventDefault(); qCloseAc(); return; }
+          if (e.key === "Enter") { e.preventDefault(); if (QA.active >= 0) qAcSelect(QA.active); else go(); return; }
+        } else if (e.key === "Enter") { e.preventDefault(); go(); }
+      });
+      if (ac) {
+        ac.addEventListener("mousedown", e => e.preventDefault());
+        ac.addEventListener("click", e => {
+          const b = e.target.closest(".q-ac-item"); if (!b) return;
+          qAcSelect(parseInt(b.dataset.i, 10));
+        });
+      }
+      input.addEventListener("blur", () => { setTimeout(() => { if (document.activeElement !== input) qCloseAc(); }, 120); });
+      document.addEventListener("click", e => { if (QA.open && !e.target.closest("#quickPanel")) qCloseAc(); });
       if ($("quickGo")) $("quickGo").addEventListener("click", go);
-      if ($("quickClear")) $("quickClear").addEventListener("click", () => { input.value = ""; qResetHint(); input.focus(); });
+      if ($("quickClear")) $("quickClear").addEventListener("click", () => { input.value = ""; qCloseAc(); qResetHint(); input.focus(); });
       qResetHint();
     }
 
