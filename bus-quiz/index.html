@@ -904,23 +904,28 @@
 </head>
 <body data-group="kr">
   <nav id="xcvHubNav" aria-label="게임 전환 및 허브">
-    <a class="hub" href="../" aria-label="허브로 돌아가기">⇄ 허브</a>
-    <a class="sub" href="../subway-quiz/?v=22" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
-    <a class="bus active" href="../bus-quiz/?v=22" aria-label="버스정류장 맞추기로 전환" aria-current="page">🚌 버스</a>
+    <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
+    <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=22" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
+    <a class="bus active" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=22" aria-label="버스정류장 맞추기로 전환" aria-current="page">🚌 버스</a>
     <span class="xcv-nav-spacer"></span>
     <span class="xcv-nav-title">BUS · STOP QUIZ</span>
   </nav>
   <script>
-    /* 웹·통합앱 공용 전환 바. 통합 앱에서 hub-nav.js가 주입돼도 #xcvHubNav 중복 렌더 없이 이 바 하나만 쓴다. */
+    /* 웹·통합앱 공용 전환 바. 통합 앱에서 hub-nav.js가 주입돼도 #xcvHubNav 중복 렌더 없이 이 바 하나만 쓴다.
+       기본 href는 절대 https 주소(피클 미니앱에서 탭하면 웹 버전이 열리도록) → 웹/통합앱 번들에서는 상대경로로 바꾼다. */
     (function () {
       if (document.getElementById("xcv-hubnav")) { var dup = document.getElementById("xcvHubNav"); if (dup) dup.remove(); window.__xcvHubNavReady = true; return; }
       window.__xcvHubNavReady = true;
       var p = String(location.pathname || "");
-      /* 통합 앱 번들(www/subway/index.html, www/bus/index.html)에서는 ../subway/index.html 구조 */
-      var bundle = !/quiz/.test(p) && /\/(subway|bus)(\/|$)/.test(p);
-      if (bundle) {
-        var nav = document.getElementById("xcvHubNav");
-        var a = nav ? nav.querySelectorAll("a") : [];
+      var nav = document.getElementById("xcvHubNav");
+      var a = nav ? nav.querySelectorAll("a") : [];
+      if (/subway-quiz|bus-quiz/.test(p)) {
+        /* 웹(GitHub Pages·로컬 미리보기) */
+        if (a[0]) a[0].setAttribute("href", "../");
+        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=22");
+        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=22");
+      } else if (/\/(subway|bus)(\/|$)/.test(p)) {
+        /* 통합 앱 번들(www/subway/index.html, www/bus/index.html) */
         if (a[0]) a[0].setAttribute("href", "../index.html");
         if (a[1]) a[1].setAttribute("href", "../subway/index.html");
         if (a[2]) a[2].setAttribute("href", "../bus/index.html");
