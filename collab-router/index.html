@@ -678,6 +678,161 @@
     .mg-progress i, .mg-anim-svg * { animation: none !important; }
   }
 
+/* __FM_CSS_START__ */
+  /* ═══════════ 🗺️ 전체 노선도 (지하철 · 버스 · 고속열차) ═══════════ */
+  .fm-entry { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .fm-open-btn { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; cursor: pointer; font-family: inherit;
+    padding: 9px 11px; border-radius: 14px; border: 1px solid rgba(255, 210, 60, .58);
+    background: linear-gradient(180deg, rgba(66, 48, 8, .78), rgba(20, 16, 32, .9));
+    box-shadow: 0 0 18px rgba(255, 210, 60, .24), inset 0 1px 0 rgba(255, 255, 255, .08); color: #fff; }
+  .fm-open-btn:active { transform: scale(.985); }
+  .fm-open-btn:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  .fm-open-ico { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 19px;
+    background: linear-gradient(180deg, #ffe89a, #ffb020); box-shadow: 0 0 14px rgba(255, 176, 32, .55); }
+  .fm-open-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .fm-open-txt b { font-size: 14px; font-weight: 900; letter-spacing: -.02em; color: #fff6d8; }
+  .fm-open-txt small { font-size: 10px; font-weight: 700; color: #d9b96a; line-height: 1.35; word-break: keep-all; }
+  .fm-open-arrow { flex: 0 0 auto; font-size: 21px; font-weight: 900; color: #ffd23c; line-height: 1; }
+  .fm-entry-modes { display: flex; gap: 5px; }
+  .fm-mini { flex: 1 1 0; min-width: 0; cursor: pointer; font-family: inherit; font-size: 11.5px; font-weight: 800; padding: 7px 4px; border-radius: 11px;
+    border: 1px solid rgba(140, 190, 240, .24); background: rgba(255, 255, 255, .04); color: #cfe4f7; white-space: nowrap; line-height: 1.2; }
+  .fm-mini:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  .fm-mini.active { border-color: #ffd23c; color: #fff; background: linear-gradient(180deg, rgba(255, 210, 60, .24), rgba(90, 60, 8, .3)); box-shadow: 0 0 12px rgba(255, 210, 60, .3); }
+
+  .fm-rank { background: linear-gradient(180deg, #ffe89a, #ffb020) !important; color: #2a1800 !important; font-size: 17px !important;
+    box-shadow: 0 0 14px rgba(255, 176, 32, .58) !important; }
+  .fm-tabs { flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 6px 8px; background: rgba(4, 9, 18, .78);
+    border-bottom: 1px solid rgba(110, 200, 255, .2); }
+  .fm-tab { min-height: 36px; cursor: pointer; border-radius: 11px; border: 1px solid rgba(140, 190, 240, .25); background: rgba(255, 255, 255, .04);
+    color: #cfe4f7; font-family: inherit; font-size: 12px; font-weight: 900; line-height: 1.2; white-space: nowrap; }
+  .fm-tab:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  .fm-tab.active[data-fmmode="subway"] { border-color: #6dffb0; background: linear-gradient(180deg, rgba(109, 255, 176, .26), rgba(10, 90, 60, .32)); color: #fff; box-shadow: 0 0 12px rgba(109, 255, 176, .35); }
+  .fm-tab.active[data-fmmode="bus"] { border-color: #5fb8ff; background: linear-gradient(180deg, rgba(95, 184, 255, .26), rgba(20, 70, 130, .34)); color: #fff; box-shadow: 0 0 12px rgba(95, 184, 255, .35); }
+  .fm-tab.active[data-fmmode="rail"] { border-color: #ffd23c; background: linear-gradient(180deg, rgba(255, 210, 60, .26), rgba(110, 76, 12, .34)); color: #fff; box-shadow: 0 0 12px rgba(255, 210, 60, .38); }
+
+  .fm-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .fm-mapcol { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  .fm-legend { flex: 0 0 auto; display: flex; align-items: center; gap: 4px 5px; padding: 6px 9px; overflow-x: auto; white-space: nowrap;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; background: rgba(4, 9, 18, .7); border-bottom: 1px solid rgba(110, 200, 255, .16);
+    font-size: 10px; font-weight: 800; }
+  .fm-legend::-webkit-scrollbar { display: none; }
+  .fm-lg-chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px;
+    border: 1px solid rgba(140, 190, 240, .25); color: #cfe4f7; background: rgba(255, 255, 255, .04); font-size: 9.5px; font-weight: 800; white-space: nowrap; }
+  .fm-lg-chip .lg-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 6px currentColor; flex: 0 0 auto; }
+  button.fm-lg-chip { cursor: pointer; font-family: inherit; }
+  button.fm-lg-chip:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  button.fm-lg-chip.active { border-color: #ffd23c; color: #fff; background: rgba(255, 210, 60, .18); box-shadow: 0 0 10px rgba(255, 210, 60, .3); }
+  .fm-stage { flex: 1 1 auto; min-height: 200px; }
+  .fm-empty { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    text-align: center; padding: 18px; background: rgba(4, 9, 18, .86); color: #cfe4f7; font-size: 12px; font-weight: 800; line-height: 1.5; }
+  .fm-empty[hidden] { display: none !important; }
+  .fm-empty b { font-size: 14px; color: #fff; }
+  .fm-empty small { font-size: 10.5px; color: var(--muted); font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-empty .fm-btn { max-width: 100%; }
+
+  .fm-lab rect { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .55)); }
+  .fm-lab text { paint-order: stroke; font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif; }
+  .fm-pin-ring { transform-box: fill-box; transform-origin: center; animation: mgPinPing 1.9s ease-out infinite; }
+  .sch-stage.is-moving .fm-pin-ring, .sch-stage.is-moving .fm-line-flow { animation-play-state: paused !important; }
+  .fm-st .fm-hit { pointer-events: all; }
+
+  /* 역·정류장 팝오버 (스테이지 하단 시트) */
+  .fm-pop { position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 9; max-height: 70%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain; padding: 10px 11px 11px; border-radius: 16px; border: 1px solid rgba(95, 217, 245, .46);
+    background: linear-gradient(180deg, rgba(11, 24, 42, .985), rgba(6, 13, 25, .985));
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .65), 0 0 20px rgba(34, 211, 238, .16); color: #eaf6ff; animation: fmPopIn .16s ease; }
+  .fm-pop[hidden] { display: none !important; }
+  @keyframes fmPopIn { from { transform: translateY(8px); opacity: .3; } to { transform: translateY(0); opacity: 1; } }
+  .fm-pop-head { display: flex; align-items: flex-start; gap: 8px; }
+  .fm-pop-title { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 900; line-height: 1.3; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-pop-title .bi { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; }
+  .fm-pop-title .bi-nat { font-size: 11.5px; font-weight: 800; color: #9fc7e6; }
+  .fm-pop-kind { display: inline-block; margin-right: 3px; padding: 1px 6px; border-radius: 999px; font-size: 9px; font-weight: 900;
+    color: #04202a; background: linear-gradient(180deg, #9df4ff, #44c8f2); vertical-align: 2px; white-space: nowrap; }
+  .fm-pop-x { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 9px; cursor: pointer; font-family: inherit; font-size: 12px; font-weight: 900;
+    color: #cfe4f7; background: rgba(255, 255, 255, .05); border: 1px solid rgba(140, 190, 240, .3); }
+  .fm-pop-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+  .fm-pop-badges .line-badge { font-size: 10.5px; min-height: 19px; padding: 2px 7px; }
+  .fm-alert-badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 900;
+    white-space: nowrap; border: 1px solid; line-height: 1.35; }
+  .fm-alert-badge.sev-high { color: #ffd0d0; border-color: rgba(255, 90, 90, .65); background: rgba(90, 14, 22, .65); }
+  .fm-alert-badge.sev-medium { color: #ffe6b8; border-color: rgba(255, 176, 32, .6); background: rgba(80, 50, 6, .55); }
+  .fm-alert-badge.sev-low { color: #cfe4f7; border-color: rgba(140, 190, 240, .4); background: rgba(255, 255, 255, .05); }
+  .fm-pop-note { margin-top: 6px; font-size: 10.5px; font-weight: 700; color: #a9c6de; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-pop-note b { color: #eaf6ff; }
+  .fm-pop-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 9px; }
+  .fm-btn { cursor: pointer; font-family: inherit; min-height: 38px; padding: 7px 8px; border-radius: 11px; font-size: 11.5px; font-weight: 900;
+    line-height: 1.25; border: 1px solid rgba(140, 190, 240, .4); color: #eaf6ff; background: rgba(255, 255, 255, .05); word-break: keep-all; }
+  .fm-btn:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  .fm-btn:active { transform: scale(.97); }
+  .fm-btn.from { border-color: rgba(109, 255, 176, .72); color: #d8ffe9; background: linear-gradient(180deg, rgba(16, 80, 50, .78), rgba(6, 36, 22, .82)); box-shadow: 0 0 12px rgba(109, 255, 176, .18); }
+  .fm-btn.to { border-color: rgba(255, 90, 120, .72); color: #ffdbe2; background: linear-gradient(180deg, rgba(90, 16, 32, .8), rgba(40, 8, 14, .84)); box-shadow: 0 0 12px rgba(255, 69, 103, .18); }
+  .fm-btn.notice { grid-column: 1 / -1; border-color: rgba(95, 230, 255, .55); color: #d6f6ff; background: linear-gradient(180deg, rgba(10, 52, 74, .72), rgba(5, 24, 36, .82)); }
+  .fm-btn.jump { grid-column: 1 / -1; border-color: rgba(255, 210, 60, .72); color: #fff3c4; background: linear-gradient(180deg, rgba(96, 70, 10, .8), rgba(36, 26, 4, .84)); box-shadow: 0 0 12px rgba(255, 210, 60, .2); }
+  .fm-btn.citymap { border-color: rgba(109, 255, 176, .62); color: #d8ffe9; background: linear-gradient(180deg, rgba(14, 74, 48, .76), rgba(6, 32, 20, .82)); }
+  .fm-pop-notices { margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+  .fm-pop-notices[hidden] { display: none !important; }
+  .fm-notice-card { border-radius: 11px; border: 1px solid rgba(255, 120, 100, .34); background: rgba(34, 14, 12, .55); padding: 7px 8px; }
+  .fm-notice-card.info { border-color: rgba(95, 200, 255, .3); background: rgba(6, 26, 42, .55); }
+  .fm-notice-top { display: flex; align-items: flex-start; gap: 5px; flex-wrap: wrap; }
+  .fm-notice-top b { flex: 1 1 auto; min-width: 120px; font-size: 10.5px; font-weight: 900; color: #ffe2c2; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-notice-card.info .fm-notice-top b { color: #d9f4ff; }
+  .fm-notice-detail { margin-top: 2px; font-size: 9.5px; font-weight: 700; color: #ffd2bd; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-notice-card.info .fm-notice-detail { color: #bfe2f6; }
+  .fm-pop-msg { margin-top: 7px; font-size: 10px; font-weight: 800; color: #ffe2a0; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-pop-msg:empty { display: none; }
+  .fm-est { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; padding: 6px 8px; border-radius: 10px;
+    border: 1px solid rgba(140, 190, 240, .22); background: rgba(255, 255, 255, .04); font-size: 10px; font-weight: 800; color: #d9ecff; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-est .line-badge { font-size: 10px; min-height: 18px; padding: 2px 6px; }
+  .fm-est-tag { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 8.5px; font-weight: 900; color: #2a1a00;
+    background: linear-gradient(180deg, #ffe48f, #ffb020); white-space: nowrap; }
+  .fm-est-row { flex: 1 1 100%; color: #cfe4f7; font-weight: 700; }
+  .fm-est-row b { color: #fff; }
+
+  /* 이벤트·테마 (수단별 전용 섹션) */
+  .fm-side { flex: 0 0 auto; height: 28dvh; max-height: 28dvh; min-height: 168px; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, rgba(8, 15, 29, .98), rgba(5, 10, 20, .98)); border-top: 1px solid rgba(110, 200, 255, .3); }
+  .fm-side-head { flex: 0 0 auto; display: flex; align-items: baseline; gap: 6px; padding: 8px 10px 6px; font-size: 12px; font-weight: 900; color: #ffe9a8;
+    border-bottom: 1px solid rgba(110, 200, 255, .16); }
+  .fm-side-head .fm-side-sub { margin-left: auto; font-size: 9px; font-weight: 700; color: var(--muted); text-align: right; line-height: 1.35; }
+  .fm-side-dot { width: 7px; height: 7px; border-radius: 50%; background: #ffd23c; box-shadow: 0 0 10px #ffd23c; align-self: center; flex: 0 0 auto; }
+  .fm-events { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    padding: 8px 9px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .fm-ev { border-radius: 12px; border: 1px solid rgba(140, 190, 240, .22); background: rgba(255, 255, 255, .035); padding: 7px 8px; }
+  .fm-ev-top { display: flex; align-items: flex-start; gap: 5px; flex-wrap: wrap; }
+  .fm-ev-top b { flex: 1 1 auto; font-size: 11.5px; font-weight: 900; color: #f0faff; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-ev-badge { flex: 0 0 auto; padding: 1px 6px; border-radius: 999px; font-size: 8.5px; font-weight: 900; white-space: nowrap; }
+  .fm-ev-badge.live { color: #052014; background: linear-gradient(180deg, #9dffcf, #3ddc8c); }
+  .fm-ev-badge.season { color: #2a1400; background: linear-gradient(180deg, #ffe48f, #ffb020); }
+  .fm-ev-badge.check { color: #04202a; background: linear-gradient(180deg, #9df4ff, #44c8f2); }
+  .fm-ev-badge.end { color: #ffd7de; background: rgba(90, 14, 30, .7); border: 1px solid rgba(255, 100, 130, .55); }
+  .fm-ev-nat { font-weight: 700; color: #bfe0f7; }
+  .fm-ev-route { margin-top: 2px; font-size: 10px; font-weight: 800; color: #ffd98a; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-ev-meta { font-size: 9.5px; font-weight: 700; color: #9fc7e6; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-ev-note { margin-top: 2px; font-size: 9.5px; font-weight: 700; color: #a9c6de; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-tip { border-radius: 12px; border: 1px solid rgba(255, 210, 60, .42); background: linear-gradient(180deg, rgba(60, 46, 10, .5), rgba(20, 16, 8, .5)); padding: 8px 9px; }
+  .fm-tip b { font-size: 11.5px; font-weight: 900; color: #ffe9a8; }
+  .fm-tip ul { margin: 4px 0 0; padding: 0 0 0 14px; display: flex; flex-direction: column; gap: 2px; }
+  .fm-tip li { font-size: 9.5px; font-weight: 700; color: #f0e0b8; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .fm-tip li::marker { color: #ffd23c; }
+
+  /* 역 설정 → 자동 닫힘 후 '🗺️ 지도로 보기' 강조 */
+  .map-btn.fm-hl { border-color: #ffe27a !important; animation: fmBtnGlow 1.1s ease-in-out infinite; }
+  @keyframes fmBtnGlow { 0%, 100% { box-shadow: 0 0 0 2px rgba(255, 226, 122, .35), 0 0 14px rgba(255, 210, 60, .4); } 50% { box-shadow: 0 0 0 3px rgba(255, 226, 122, .72), 0 0 26px rgba(255, 210, 60, .78); } }
+
+  @media (min-width: 760px) {
+    .fm-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 320px); grid-template-areas: "map side"; }
+    .fm-mapcol { grid-area: map; min-width: 0; min-height: 0; }
+    .fm-side { grid-area: side; height: auto; max-height: none; min-height: 0; border-top: 0; border-left: 1px solid rgba(110, 200, 255, .26); }
+    .fm-stage { min-height: 0; }
+    .fm-pop { left: 12px; right: 12px; bottom: 12px; max-height: 62%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fm-pop { animation: none; }
+    .map-btn.fm-hl { animation: none; }
+    .fm-pin-ring { animation: none; }
+  }
+/* __FM_CSS_END__ */
 </style>
 </head>
 <body>
@@ -685,13 +840,13 @@
     <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
     <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=26" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
     <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=26" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
-    <a class="route active" href="https://choxcv-alt.github.io/XCV/collab-router/?v=1" aria-label="통합 콜라보 길찾기" aria-current="page">🧭 통합길찾기</a>
+    <a class="route active" href="https://choxcv-alt.github.io/XCV/collab-router/?v=2" aria-label="통합 콜라보 길찾기" aria-current="page">🧭 통합길찾기</a>
     <span class="xcv-nav-spacer"></span>
     <span class="xcv-nav-title">SUBWAY×BUS · COLLAB</span>
   </nav>
   <script>
     /* 웹·통합앱 공용 전환 바. 통합 앱에서 hub-nav.js가 주입돼도 #xcvHubNav 중복 렌더 없이 이 바 하나만 쓴다.
-       웹(GitHub Pages·로컬 미리보기): ../ · ../subway-quiz/?v=26 · ../bus-quiz/?v=26 · ./?v=1
+       웹(GitHub Pages·로컬 미리보기): ../ · ../subway-quiz/?v=26 · ../bus-quiz/?v=26 · ./?v=2
        통합 앱 번들(www/router/index.html): ../index.html · ../subway/index.html · ../bus/index.html · ../router/index.html
        피클 미니앱(샌드박스 iframe): 절대 https 주소 + target="_blank" rel="noopener noreferrer" */
     (function () {
@@ -711,7 +866,7 @@
         if (a[0]) a[0].setAttribute("href", "../");
         if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=26");
         if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=26");
-        if (a[3]) a[3].setAttribute("href", "./?v=1");
+        if (a[3]) a[3].setAttribute("href", "./?v=2");
       } else {
         /* 피클 미니앱(샌드박스 iframe): 정적 https 주소를 새 창(앱 밖 브라우저)으로 연다. */
         for (var i = 0; i < a.length; i += 1) {
@@ -760,6 +915,21 @@
       <div class="nation-tabs" id="nationTabs" role="tablist" aria-label="국가"></div>
       <div class="city-chips" id="cityChips" role="tablist" aria-label="도시"></div>
       <div class="city-notice" id="cityNotice"><span class="cn-ico">📡</span><span id="cityNoticeText">공지 확인 중…</span></div>
+<!-- __FM_ENTRY_START__ -->
+      <!-- 🗺️ 전체 노선도 진입 (지하철 · 버스 · 고속열차 전환 탭 포함) -->
+      <div class="fm-entry" id="fmEntry" aria-label="전체 노선도 열기">
+        <button type="button" class="fm-open-btn" id="fmOpen" aria-label="전체 노선도 열기">
+          <span class="fm-open-ico" aria-hidden="true">🗺️</span>
+          <span class="fm-open-txt"><b>전체 노선도</b><small>지하철 · 버스 · 고속열차 한눈에 · 역을 눌러 출발/도착 설정</small></span>
+          <span class="fm-open-arrow" aria-hidden="true">›</span>
+        </button>
+        <div class="fm-entry-modes" role="group" aria-label="전체 노선도 수단 선택">
+          <button type="button" class="fm-mini active" data-fmquick="subway">🚇 지하철 노선도</button>
+          <button type="button" class="fm-mini" data-fmquick="bus">🚌 버스 노선도</button>
+          <button type="button" class="fm-mini" data-fmquick="rail">🚅 고속열차</button>
+        </div>
+      </div>
+<!-- __FM_ENTRY_END__ -->
     </section>
 
     <section class="panel" aria-label="경로 조건">
@@ -909,6 +1079,51 @@
       </div>
     </div>
   </div>
+
+<!-- __FM_OVERLAY_START__ -->
+  <!-- ═══════════ 🗺️ 전체 노선도 오버레이 — 지하철 · 버스 · 고속열차 (45° 도식화 · 360° 자유 팬/관성/줌 · 역 탭 팝오버 · 수단별 이벤트) ═══════════ -->
+  <div class="mg-overlay fm-overlay" id="fmOverlay" hidden>
+    <div class="mg-sheet fm-sheet" id="fmSheet" role="dialog" aria-modal="true" aria-labelledby="fmTitle">
+      <div class="mg-head fm-head">
+        <div class="mg-rank fm-rank" id="fmRank">🗺️</div>
+        <div class="mg-headtxt">
+          <div class="mg-title" id="fmTitle">전체 노선도</div>
+          <div class="mg-sub" id="fmSub"></div>
+        </div>
+        <button type="button" class="mg-close" id="fmClose" aria-label="전체 노선도 닫기">✕ 닫기</button>
+      </div>
+      <div class="fm-tabs" role="tablist" aria-label="전체 노선도 수단 전환">
+        <button type="button" class="fm-tab" data-fmmode="subway" role="tab" aria-selected="false">🚇 지하철 노선도</button>
+        <button type="button" class="fm-tab" data-fmmode="bus" role="tab" aria-selected="false">🚌 버스 노선도</button>
+        <button type="button" class="fm-tab" data-fmmode="rail" role="tab" aria-selected="false">🚅 고속열차</button>
+      </div>
+      <div class="mg-body fm-body">
+        <div class="fm-mapcol" id="fmMapcol">
+          <div class="fm-legend" id="fmLegend" aria-label="전체 노선도 범례"></div>
+          <div class="sch-stage fm-stage" id="fmStage" aria-label="전체 노선도 — 끌어서 이동, 두 손가락 확대, 역을 눌러 설정">
+            <div class="sch-canvas" id="fmCanvas"><svg class="sch-svg" id="fmSvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="전체 노선도"></svg></div>
+            <div class="mg-tools tl">
+              <button type="button" class="mg-tool" id="fmFit" aria-label="전체 노선도 맞춤">⤢ 전체 맞춤</button>
+            </div>
+            <div class="mg-tools tr">
+              <button type="button" class="mg-tool icon" id="fmZoomIn" aria-label="확대">＋</button>
+              <button type="button" class="mg-tool icon" id="fmZoomOut" aria-label="축소">−</button>
+            </div>
+            <div class="mg-hint" id="fmHint">역을 눌러 출발·도착 설정 · 끌어서 이동 · 두 손가락 확대</div>
+            <div class="mg-zoomled" id="fmZoomLed">×1.0</div>
+            <div class="fm-pop" id="fmPop" hidden></div>
+            <div class="fm-empty" id="fmEmpty" hidden></div>
+          </div>
+        </div>
+        <aside class="fm-side" id="fmSide" aria-label="이벤트 테마">
+          <div class="fm-side-head"><span class="fm-side-dot" aria-hidden="true"></span>🎉 <span id="fmEventTitle">이벤트·테마</span> <span class="fm-side-sub" id="fmEventSub"></span></div>
+          <div class="fm-events" id="fmEvents"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+<!-- __FM_OVERLAY_END__ -->
 
   <script src="../subway-quiz/sch-data.js"></script>
   <script src="../bus-quiz/sch-data.js"></script>
@@ -2475,6 +2690,12 @@
           "밤늦은 시간에는 밝은 길과 안내표지를 확인하세요."
         ] });
       }
+      list.push({ id: "w-rail-tip", hot: false, mode: true, ico: "🚅", title: "고속열차 탑승 팁", items: [
+        "지정석·자유석 구분 확인 — 한국 KTX/SRT는 지정석·입석, 일본 신칸센은 지정석(指定席)·자유석(自由席)으로 나뉩니다.",
+        "예매 앱: 코레일+ / SRT · EKINET(えきねっと) · Amtrak · Trainline·LNER · DB Navigator",
+        "탑승 전 플랫폼(홈) 번호 확인 — 출발 10~20분 전 안내판·전광판에 표시됩니다.",
+        "큰 캐리어는 선반·수하물 공간에 — 통로·좌석 앞을 막지 말고 귀중품은 몸 가까이 두세요."
+      ] });
       const base = MG_COUNTRY_WARNS[ctx.country] || [];
       for (const b of base) list.push({ hot: false, ...b });
       return list;
@@ -2540,6 +2761,8 @@
         base.push({ id: "de-entw", title: "🎫 탑승 전 펀칭(Entwerten) 필수", detail: "펀칭하지 않으면 부정승차 벌금 — 승강장 입구 단말기에서 펀칭하세요." });
         base.push({ id: "de-transfer", title: "🔄 U-Bahn/S-Bahn 환승", detail: "U-Bahn·S-Bahn·트램 환승 시 승강장·개찰 안내를 확인하세요." });
       }
+      base.push({ id: "rail-tip", title: "🚅 고속열차 탑승 팁 (KTX·신칸센·Acela·ICE)",
+        detail: "지정석·자유석 구분 · 예매 앱(코레일+·EKINET·Amtrak·Trainline·DB Navigator) · 플랫폼(홈) 번호 확인 · 큰 캐리어는 선반·수하물 공간에" });
       return dyn.concat(base);
     }
     function mgChecksHTML(ctx) {
@@ -3106,6 +3329,1391 @@
       };
     }
 
+// __FM_JS_START__
+    /* ══════════════════════════════════════════════════════════════════
+       🚅 5개국 고속열차 데이터 (KTX·SRT · 신칸센 · Acela · LNER/Avanti/Eurostar · ICE)
+       좌표는 대표 역 위치(약), 소요시간·요금은 노선 거리 기반 "참고 추정치" — 실제와 다를 수 있음
+       ══════════════════════════════════════════════════════════════════ */
+    const FM_RAIL = {
+      kr: {
+        flag: "🇰🇷", label: "한국", native: "Korea", hub: "seoul",
+        stations: {
+          seoul: { ko: "서울", nat: "", ll: [37.5547, 126.9707], city: "seoul", note: "KTX 경부·강릉선 · 서울역" },
+          yongsan: { ko: "용산", nat: "", ll: [37.5298, 126.9648], city: "seoul", note: "KTX 호남·전라선 출발역" },
+          gwangmyeong: { ko: "광명", nat: "", ll: [37.4163, 126.8845], city: "seoul", note: "KTX·SRT 일부 정차 · 서울 남부" },
+          suseo: { ko: "수서", nat: "", ll: [37.4874, 127.1014], city: "seoul", note: "SRT 출발역 (수서역)" },
+          dongtan: { ko: "동탄", nat: "", ll: [37.1995, 127.0966], city: "seoul", note: "SRT 정차 (경기 화성)" },
+          pyeongtaekjije: { ko: "평택지제", nat: "", ll: [36.9994, 127.1134], city: "seoul", note: "SRT 정차 (경기 평택)" },
+          cheonanasan: { ko: "천안아산", nat: "", ll: [36.7946, 127.1044], city: null, note: "KTX·SRT 정차" },
+          osong: { ko: "오송", nat: "", ll: [36.6203, 127.3259], city: null, note: "KTX 경부·호남선 분기" },
+          daejeon: { ko: "대전", nat: "", ll: [36.3320, 127.4344], city: "daejeon", note: "KTX·SRT 정차" },
+          dongdaegu: { ko: "동대구", nat: "", ll: [35.8796, 128.6286], city: "daegu", note: "KTX·SRT 정차" },
+          busan: { ko: "부산", nat: "", ll: [35.1152, 129.0422], city: "busan", note: "KTX·SRT 종착" },
+          iksan: { ko: "익산", nat: "", ll: [35.9404, 126.9454], city: null, note: "KTX 호남선 정차" },
+          gwangjusongjeong: { ko: "광주송정", nat: "", ll: [35.1376, 126.7913], city: "gwangju", note: "KTX·SRT 정차" },
+          gangneung: { ko: "강릉", nat: "", ll: [37.7652, 128.9006], city: null, note: "KTX 강릉선 종착" }
+        },
+        lines: [
+          { id: "KTX-경부", ko: "KTX 경부선", nat: "KTX Gyeongbu", color: "#38b6ff",
+            stations: ["seoul", "gwangmyeong", "cheonanasan", "osong", "daejeon", "dongdaegu", "busan"],
+            est: [["기점", "—"], ["약 15~20분", "약 8,000~10,000원"], ["약 35~45분", "약 12,000~16,000원"], ["약 50~65분", "약 17,000~23,000원"],
+              ["약 1시간~1시간 15분", "약 23,000~30,000원"], ["약 1시간 40분~2시간 5분", "약 42,000~55,000원"], ["약 2시간 15분~2시간 50분", "약 59,800~74,000원"]] },
+          { id: "SRT-경부", ko: "SRT 경부선", nat: "SRT Gyeongbu", color: "#a47bff",
+            stations: ["suseo", "dongtan", "pyeongtaekjije", "daejeon", "dongdaegu", "busan"],
+            est: [["기점", "—"], ["약 10~15분", "약 5,000~7,000원"], ["약 20~28분", "약 8,000~11,000원"], ["약 50~60분", "약 18,000~24,000원"],
+              ["약 1시간 30분~1시간 50분", "약 34,000~45,000원"], ["약 2시간~2시간 30분", "약 48,000~62,000원"]] },
+          { id: "KTX-호남", ko: "KTX 호남선", nat: "KTX Honam", color: "#2fd6c3",
+            stations: ["yongsan", "gwangmyeong", "cheonanasan", "osong", "iksan", "gwangjusongjeong"],
+            est: [["기점", "—"], ["약 10~15분", "약 7,000~9,000원"], ["약 30~38분", "약 11,000~15,000원"], ["약 45~55분", "약 17,000~22,000원"],
+              ["약 1시간 20분~1시간 40분", "약 27,000~36,000원"], ["약 1시간 35분~2시간", "약 33,000~44,000원"]] },
+          { id: "SRT-호남", ko: "SRT 호남선", nat: "SRT Honam", color: "#ff7ad9",
+            stations: ["suseo", "dongtan", "pyeongtaekjije", "gwangjusongjeong"],
+            est: [["기점", "—"], ["약 10~15분", "약 5,000~7,000원"], ["약 20~28분", "약 7,000~10,000원"], ["약 1시간 30분~1시간 55분", "약 30,000~42,000원"]] },
+          { id: "KTX-강릉", ko: "KTX 강릉선", nat: "KTX Gangneung", color: "#ffb020",
+            stations: ["seoul", "gangneung"],
+            est: [["기점", "—"], ["약 1시간 50분~2시간 20분", "약 23,000~32,000원"]] }
+        ]
+      },
+      jp: {
+        flag: "🇯🇵", label: "일본", native: "日本", hub: "tokyo",
+        stations: {
+          tokyo: { ko: "도쿄", nat: "東京", ll: [35.6812, 139.7671], city: "tokyo", note: "도카이도·도호쿠 신칸센 출발역" },
+          ueno: { ko: "우에노", nat: "上野", ll: [35.7138, 139.7773], city: "tokyo", note: "도호쿠 신칸센 정차" },
+          shinagawa: { ko: "시나가와", nat: "品川", ll: [35.6285, 139.7387], city: "tokyo", note: "도카이도 신칸센 정차" },
+          omiya: { ko: "오미야", nat: "大宮", ll: [35.9064, 139.6239], city: null, note: "도호쿠 신칸센 정차 (사이타마)" },
+          shinyokohama: { ko: "신요코하마", nat: "新横浜", ll: [35.5068, 139.6176], city: "yokohama", note: "도카이도 신칸센 정차" },
+          nagoya: { ko: "나고야", nat: "名古屋", ll: [35.1709, 136.8815], city: "nagoya", note: "도카이도 신칸센 정차" },
+          kyoto: { ko: "교토", nat: "京都", ll: [34.9858, 135.7588], city: "kyoto", note: "도카이도 신칸센 정차" },
+          shinosaka: { ko: "신오사카", nat: "新大阪", ll: [34.7335, 135.5001], city: "osaka", note: "도카이도·산요 신칸센 분기" },
+          shinkobe: { ko: "신고베", nat: "新神戸", ll: [34.7063, 135.1957], city: "kobe", note: "산요 신칸센 정차" },
+          hiroshima: { ko: "히로시마", nat: "広島", ll: [34.3974, 132.4756], city: null, note: "산요 신칸센 정차" },
+          kokura: { ko: "고쿠라", nat: "小倉", ll: [33.8866, 130.8825], city: null, note: "산요 신칸센 정차" },
+          hakata: { ko: "하카타", nat: "博多", ll: [33.5898, 130.4207], city: "fukuoka", note: "산요·규슈 신칸센 분기" },
+          kumamoto: { ko: "구마모토", nat: "熊本", ll: [32.7898, 130.6883], city: null, note: "규슈 신칸센 정차" },
+          kagoshimachuo: { ko: "가고시마추오", nat: "鹿児島中央", ll: [31.5835, 130.5413], city: null, note: "규슈 신칸센 종착" },
+          sendai: { ko: "센다이", nat: "仙台", ll: [38.2601, 140.8824], city: "sendai", note: "도호쿠 신칸센 정차" }
+        },
+        lines: [
+          { id: "도카이도", ko: "도카이도 신칸센", nat: "東海道新幹線", color: "#38b6ff",
+            stations: ["tokyo", "shinagawa", "shinyokohama", "nagoya", "kyoto", "shinosaka"],
+            est: [["기점", "—"], ["약 6~8분", "약 ¥1,000~1,600"], ["약 16~20분", "약 ¥2,600~3,200"], ["약 1시간 35분~1시간 55분", "약 ¥10,000~12,500"],
+              ["약 2시간 10분~2시간 30분", "약 ¥12,500~14,500"], ["약 2시간 20분~2시간 45분", "약 ¥13,000~15,000"]] },
+          { id: "산요", ko: "산요 신칸센", nat: "山陽新幹線", color: "#2f8bff",
+            stations: ["shinosaka", "shinkobe", "hiroshima", "kokura", "hakata"],
+            est: [["기점", "—"], ["약 12~15분", "약 ¥1,500~2,000"], ["약 1시간 25분~1시간 45분", "약 ¥8,300~10,000"],
+              ["약 2시간 10분~2시간 25분", "약 ¥12,000~14,000"], ["약 2시간 25분~2시간 45분", "약 ¥13,500~15,500"]] },
+          { id: "도호쿠", ko: "도호쿠 신칸센", nat: "東北新幹線", color: "#2bd67b",
+            stations: ["tokyo", "ueno", "omiya", "sendai"],
+            est: [["기점", "—"], ["약 5~7분", "약 ¥700~1,000"], ["약 25~30분", "약 ¥1,500~2,000"], ["약 1시간 30분~1시간 55분", "약 ¥10,500~12,000"]] },
+          { id: "규슈", ko: "규슈 신칸센", nat: "九州新幹線", color: "#ff5e57",
+            stations: ["hakata", "kumamoto", "kagoshimachuo"],
+            est: [["기점", "—"], ["약 33~45분", "약 ¥4,500~5,500"], ["약 1시간 15분~1시간 35분", "약 ¥9,500~11,000"]] }
+        ]
+      },
+      us: {
+        flag: "🇺🇸", label: "미국", native: "United States", hub: "nyc",
+        stations: {
+          boston: { ko: "보스턴", nat: "Boston", ll: [42.3519, -71.0552], city: "boston", note: "South Station" },
+          nyc: { ko: "뉴욕", nat: "New York", ll: [40.7506, -73.9935], city: "nyc", note: "Penn Station" },
+          philadelphia: { ko: "필라델피아", nat: "Philadelphia", ll: [39.9555, -75.1822], city: "philadelphia", note: "30th Street Station" },
+          baltimore: { ko: "볼티모어", nat: "Baltimore", ll: [39.3078, -76.6156], city: null, note: "Penn Station" },
+          washingtondc: { ko: "워싱턴 D.C.", nat: "Washington D.C.", ll: [38.8977, -77.0065], city: "washingtondc", note: "Union Station" }
+        },
+        lines: [
+          { id: "Acela", ko: "Amtrak Acela", nat: "Amtrak Acela", color: "#4f8bff",
+            stations: ["boston", "nyc", "philadelphia", "baltimore", "washingtondc"],
+            est: [["기점", "—"], ["약 3시간 40분~4시간 15분", "약 $100~$250"], ["약 5시간~5시간 40분", "약 $130~$300"],
+              ["약 6시간~6시간 40분", "약 $150~$330"], ["약 6시간 30분~7시간 10분", "약 $160~$350"]] }
+        ]
+      },
+      uk: {
+        flag: "🇬🇧", label: "영국", native: "United Kingdom", hub: "london",
+        stations: {
+          london: { ko: "런던", nat: "London", ll: [51.5320, -0.1233], city: "london", note: "LNER 킹스크로스 · Avanti 유스턴 · Eurostar 세인트판크라스" },
+          york: { ko: "요크", nat: "York", ll: [53.9583, -1.0935], city: null, note: "LNER 정차" },
+          newcastle: { ko: "뉴캐슬", nat: "Newcastle", ll: [54.9687, -1.6173], city: "newcastle", note: "LNER 정차" },
+          edinburgh: { ko: "에든버러", nat: "Edinburgh", ll: [55.9520, -3.1890], city: "edinburgh", note: "Waverley 역" },
+          birmingham: { ko: "버밍엄", nat: "Birmingham", ll: [52.4272, -1.7250], city: "birminghammersey", note: "Birmingham International 역" },
+          manchester: { ko: "맨체스터", nat: "Manchester", ll: [53.4774, -2.2309], city: "manchester", note: "Piccadilly 역" },
+          glasgow: { ko: "글래스고", nat: "Glasgow", ll: [55.8583, -4.2583], city: "glasgow", note: "Central 역" },
+          brussels: { ko: "브뤼셀", nat: "Brussels", ll: [50.8358, 4.3366], city: null, note: "Bruxelles-Midi 역" },
+          paris: { ko: "파리", nat: "Paris", ll: [48.8809, 2.3553], city: null, note: "Gare du Nord 역" }
+        },
+        lines: [
+          { id: "LNER", ko: "LNER 동해안선", nat: "LNER East Coast", color: "#ff5e57",
+            stations: ["london", "york", "newcastle", "edinburgh"],
+            est: [["기점", "—"], ["약 1시간 50분~2시간 20분", "약 £30~£90"], ["약 2시간 50분~3시간 20분", "약 £40~£120"], ["약 4시간 10분~4시간 50분", "약 £60~£150"]] },
+          { id: "Avanti", ko: "Avanti West Coast", nat: "Avanti West Coast", color: "#2bd6c3",
+            stations: ["london", "birmingham", "manchester", "glasgow"],
+            est: [["기점", "—"], ["약 1시간 10분~1시간 30분", "약 £15~£50"], ["약 2시간 5분~2시간 35분", "약 £35~£100"], ["약 4시간 30분~5시간 10분", "약 £50~£140"]] },
+          { id: "Eurostar", ko: "Eurostar", nat: "Eurostar", color: "#ffd23c",
+            stations: ["london", "brussels", "paris"],
+            est: [["기점", "—"], ["약 2시간~2시간 20분", "약 €35~€120"], ["약 2시간 15분~2시간 40분", "약 €45~€150"]] }
+        ]
+      },
+      de: {
+        flag: "🇩🇪", label: "독일", native: "Deutschland", hub: "berlin",
+        stations: {
+          berlin: { ko: "베를린", nat: "Berlin", ll: [52.5251, 13.3694], city: "berlin", note: "Hauptbahnhof" },
+          hamburg: { ko: "함부르크", nat: "Hamburg", ll: [53.5528, 10.0064], city: "hamburg", note: "Hauptbahnhof" },
+          hannover: { ko: "하노버", nat: "Hannover", ll: [52.3767, 9.7411], city: "hannover", note: "Hauptbahnhof" },
+          dusseldorf: { ko: "뒤셀도르프", nat: "Düsseldorf", ll: [51.2203, 6.7929], city: "dusseldorf", note: "Hauptbahnhof" },
+          cologne: { ko: "쾰른", nat: "Köln", ll: [50.9430, 6.9583], city: "cologne", note: "Hauptbahnhof" },
+          frankfurt: { ko: "프랑크푸르트", nat: "Frankfurt", ll: [50.1071, 8.6638], city: "frankfurt", note: "Hauptbahnhof" },
+          stuttgart: { ko: "슈투트가르트", nat: "Stuttgart", ll: [48.7841, 9.1816], city: "stuttgart", note: "Hauptbahnhof" },
+          munich: { ko: "뮌헨", nat: "München", ll: [48.1402, 11.5585], city: "munich", note: "Hauptbahnhof" },
+          nuremberg: { ko: "뉘른베르크", nat: "Nürnberg", ll: [49.4456, 11.0821], city: "nuremberg", note: "Hauptbahnhof" }
+        },
+        lines: [
+          { id: "ICE-BM", ko: "ICE 베를린–뮌헨", nat: "ICE Berlin–München", color: "#ff5964",
+            stations: ["berlin", "nuremberg", "munich"],
+            est: [["기점", "—"], ["약 3시간~3시간 30분", "약 €40~€110"], ["약 3시간 50분~4시간 30분", "약 €50~€140"]] },
+          { id: "ICE-HK", ko: "ICE 함부르크–쾰른", nat: "ICE Hamburg–Köln", color: "#38b6ff",
+            stations: ["hamburg", "hannover", "dusseldorf", "cologne"],
+            est: [["기점", "—"], ["약 1시간 10분~1시간 30분", "약 €20~€55"], ["약 3시간 20분~3시간 50분", "약 €45~€110"], ["약 3시간 40분~4시간 10분", "약 €50~€120"]] },
+          { id: "ICE-KM", ko: "ICE 쾰른–뮌헨", nat: "ICE Köln–München", color: "#2bd67b",
+            stations: ["cologne", "frankfurt", "stuttgart", "munich"],
+            est: [["기점", "—"], ["약 1시간~1시간 15분", "약 €25~€60"], ["약 2시간 10분~2시간 30분", "약 €40~€90"], ["약 3시간 10분~3시간 45분", "약 €50~€130"]] },
+          { id: "ICE-BF", ko: "ICE 베를린–프랑크푸르트", nat: "ICE Berlin–Frankfurt", color: "#ffb020",
+            stations: ["berlin", "hannover", "frankfurt"],
+            est: [["기점", "—"], ["약 1시간 35분~1시간 50분", "약 €30~€70"], ["약 3시간 50분~4시간 20분", "약 €50~€120"]] }
+        ]
+      }
+    };
+
+    /* ══════════════════════════════════════════════════════════════════
+       🎉 수단별 이벤트·테마 데이터 — 🚇 지하철 / 🚌 버스 / 🚅 고속열차 각각 전용 섹션
+       세부 운행일·요금은 반드시 운영사 공지 확인 (검증된 2026-12 기준 정보만 표기)
+       ══════════════════════════════════════════════════════════════════ */
+    const FM_EVENTS = {
+      subway: {
+        kr: [
+          { ko: "서울교통공사 문화테마열차 (해치 캐릭터)", nat: "", route: "서울 1~8호선 일부 순환", meta: "기간·편성 수시 변경", note: "세부 운행일·노선은 서울교통공사 운영사 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "서울 크리스마스·연말 테마 래핑 열차", nat: "", route: "서울 2호선 등 일부 편성", meta: "12월 연말 시즌 한정 가능", note: "운행 편성·시간은 운영사 공지 확인", badge: ["시즌", "season"] },
+          { ko: "부산 도시철도 캐릭터·시즌 래핑 열차", nat: "", route: "부산 1~4호선 일부 편성", meta: "기간 한정", note: "운영사(부산교통공사) 공지 확인", badge: ["공지 확인", "check"] }
+        ],
+        jp: [
+          { ko: "도쿄 야마노테선 기간한정 래핑 열차", nat: "山手線 ラッピング列車", route: "JR 야마노테선 山手線 전 구간", meta: "기간 한정 편성", note: "세부 운행 기간·편성은 JR 동일본 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "도쿄 메트로·도에이 캐릭터 래핑·테마 열차", nat: "東京メトロ・都営 キャラクターラッピング列車", route: "도쿄 도심 지하철 東京メトロ·都営線", meta: "기간·노선 수시 변경", note: "도쿄메트로·도에이 교통국 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "오사카 메트로 시즌 래핑 열차", nat: "大阪メトロ ラッピング列車", route: "오사카 메트로 大阪メトロ 각 노선", meta: "기간 한정", note: "오사카 메트로 공지 확인", badge: ["공지 확인", "check"] }
+        ],
+        us: [
+          { ko: "뉴욕 MTA 홀리데이 트레인 · 노스탤지아 쇼퍼스 스페셜", nat: "MTA Holiday Train · Nostalgia Shoppers' Special (New York City Subway)", route: "뉴욕 지하철 New York City Subway (빈티지 차량)", meta: "연말 주말 한정 운행", note: "운행일·구간은 MTA 공지 확인", badge: ["시즌", "season"] },
+          { ko: "시카고 CTA 홀리데이 트레인", nat: "CTA Holiday Train (Chicago 'L')", route: "시카고 'L' Chicago 'L' 각 노선", meta: "연말 시즌 한정", note: "운행일정은 CTA 공지 확인", badge: ["시즌", "season"] },
+          { ko: "워싱턴 메트로·보스턴 MBTA 특별·기념 열차", nat: "Washington Metro · MBTA Special/Commemorative Trains", route: "워싱턴 Metro Washington Metro · 보스턴 MBTA MBTA", meta: "기념일·행사 한정", note: "운영기관 공지 확인", badge: ["공지 확인", "check"] }
+        ],
+        uk: [
+          { ko: "런던 지하철 헤리티지 열차 · 스팀 온 더 메트", nat: "London Underground Heritage Train · Steam on the Met", route: "런던 지하철 London Underground 일부 구간", meta: "특별 운행일 한정", note: "운행일·승차권은 TfL 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "런던 지하철 기념 래핑·전시 열차", nat: "London Underground Commemorative Wrapped & Exhibition Trains", route: "런던 지하철 London Underground 각 노선", meta: "기념 행사 기간", note: "TfL 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "글래스고·뉴캐슬 메트로 기념 래핑", nat: "Glasgow Subway · Tyne and Wear Metro Wrapped Trains", route: "SPT 글래스고 지하철 Glasgow Subway · Tyne and Wear Metro", meta: "기간 한정", note: "운영사 공지 확인", badge: ["공지 확인", "check"] }
+        ],
+        de: [
+          { ko: "베를린 BVG 바이흐나흐츠만(산타) U-Bahn", nat: "BVG Weihnachtsmann U-Bahn (Berlin)", route: "베를린 U-Bahn U-Bahn Berlin 일부 노선", meta: "연말 시즌 한정", note: "운행일은 BVG 공지 확인", badge: ["시즌", "season"] },
+          { ko: "BVG 캐릭터·시즌 래핑 U-Bahn·S-Bahn", nat: "BVG Motiv- & Saison-U-Bahn/S-Bahn (Berlin)", route: "베를린 U-Bahn·S-Bahn U-Bahn & S-Bahn Berlin 일부", meta: "기간 한정", note: "BVG·S-Bahn 공지 확인", badge: ["공지 확인", "check"] }
+        ]
+      },
+      bus: {
+        kr: [
+          { ko: "서울 크리스마스 산타버스", nat: "", route: "서울 도심 일부 노선", meta: "연말 시즌 한정 운행", note: "운행 노선·시간은 서울시 공지 확인", badge: ["시즌", "season"] },
+          { ko: "타요버스 (타요 캐릭터 버스)", nat: "", route: "서울·경기 일부 노선", meta: "운행 기간·노선 수시 변경", note: "서울시·경기도 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "서울시티투어버스", nat: "", route: "도심·고궁·한강 코스 (예매 필요)", meta: "매일 운행 · 코스별 상이", note: "운행 코스·요금은 공식 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "올빼미버스 (심야 N26·N51 등)", nat: "", route: "서울 심야 전 노선", meta: "심야 시간대 운행", note: "운행 시간표는 서울시 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "부산 시티투어버스", nat: "", route: "부산 주요 관광지 순환", meta: "코스별 운행 상이", note: "부산시 공지 확인", badge: ["공지 확인", "check"] }
+        ],
+        jp: [
+          { ko: "하토버스 (도에이 관광 노선)", nat: "はとバス (都営観光路線)", route: "도쿄 東京 도심 순환", meta: "운행일 공지 확인", note: "도에이 교통국 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "공항 리무진버스 · 도쿄 스카이트리 셔틀", nat: "空港リムジンバス・東京スカイツリーシャトル", route: "도쿄 東京 주요 터미널 ↔ 공항 空港 · 스카이트리 東京スカイツリー", meta: "예매·운행 시간 공지 확인", note: "운영사 공식 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "교토시버스 관광 루트", nat: "京都市バス 観光ルート", route: "교토 京都 주요 사찰·명소", meta: "운행일 공지 확인", note: "교토시 교통국 공지 확인", badge: ["공지 확인", "check"] }
+        ],
+        us: [
+          { ko: "뉴욕 MTA Holiday Bus", nat: "MTA Holiday Bus (New York City)", route: "뉴욕 버스 New York City Bus 일부 노선", meta: "연말 한정", note: "운행일은 MTA 공지 확인", badge: ["시즌", "season"] },
+          { ko: "뉴욕 빅버스 · 시티사이트시잉 투어버스", nat: "Big Bus New York · CitySightseeing New York", route: "맨해튼 Manhattan · 브루클린 Brooklyn 관광 코스", meta: "예매 필요", note: "운행 코스·요금은 공식 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "샌프란시스코 케이블카 · 관광버스", nat: "San Francisco Cable Car & Sightseeing Bus", route: "샌프란시스코 San Francisco 주요 명소", meta: "예매·요금 공지 확인", note: "Muni 공식 공지 확인", badge: ["공지 확인", "check"] }
+        ],
+        uk: [
+          { ko: "런던 빨간 2층 투어버스 (빅버스·시티사이트시잉)", nat: "London Red Double-Decker Tour Bus (Big Bus · City Sightseeing)", route: "런던 London 도심 · 템스강 River Thames 코스", meta: "예매 필요", note: "운행 코스·요금은 공식 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "런던 헤리티지 라우트마스터 (15번 등)", nat: "Heritage Routemaster (Route 15, London)", route: "런던 London 일부 노선", meta: "특정 시간대 한정", note: "TfL 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "에든버러·맨체스터 시티투어버스", nat: "Edinburgh · Manchester City Tour Bus", route: "에든버러 Edinburgh · 맨체스터 Manchester 관광 순환", meta: "예매·운행 공지 확인", note: "운영사 공지 확인", badge: ["공지 확인", "check"] }
+        ],
+        de: [
+          { ko: "베를린 100번·200번 명소 시내버스", nat: "Berlin Bus 100 / 200 (Sightseeing Lines)", route: "베를린 Berlin 주요 명소 순환 (일상 노선)", meta: "매일 운행", note: "운행 시간표는 BVG 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "베를린 시티 서클 관광버스", nat: "Berlin City Circle Sightseeing Bus", route: "베를린 Berlin 도심 순환", meta: "예매 필요", note: "운행 코스·요금은 공식 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "뮌헨·프랑크푸르트 시티투어버스", nat: "München · Frankfurt City Tour Bus", route: "뮌헨 München · 프랑크푸르트 Frankfurt 관광 순환", meta: "예매·운행 공지 확인", note: "운영사 공지 확인", badge: ["공지 확인", "check"] }
+        ]
+      },
+      rail: {
+        kr: [
+          { ko: "동해산타열차", nat: "", route: "강릉 ↔ 분천 ↔ 영주", meta: "운행 목~일 · 예매 출발 2개월 전 오전 7시 (코레일+)", note: "운행일·객실은 코레일 공지 확인", badge: ["운행 중", "live"] },
+          { ko: "백두대간협곡열차 (V-train)", nat: "", route: "영주 ↔ 철암", meta: "운행 목~월 · 유리 전망실", note: "운행일·요금은 코레일 공지 확인", badge: ["운행 중", "live"] },
+          { ko: "서해금빛열차 (G-train)", nat: "", route: "용산 ↔ 익산", meta: "운행 목~월 · 한옥 온돌마루실", note: "운행일·요금은 코레일 공지 확인", badge: ["운행 중", "live"] },
+          { ko: "남도해양열차 (S-train)", nat: "", route: "전라선 서울 ↔ 여수엑스포 (목~월)", meta: "⚠ 경전선 부산 ↔ 목포는 2026.12.1~2027.1.31 점검 운휴", note: "운행 구간·일정은 코레일·SR 공지 확인", badge: ["운행 중", "live"] },
+          { ko: "정선아리랑열차 (A-train)", nat: "", route: "제천 ↔ 아우라지", meta: "토·일 + 2·7일 장날 운행", note: "운행일은 코레일 공지 확인", badge: ["운행 중", "live"] },
+          { ko: "DMZ 평화이음 열차", nat: "", route: "서울 ↔ 도라산 (여행상품)", meta: "신분증 필수 · 예약제", note: "출입 절차·운행일은 코레일 관광 공지 확인", badge: ["운행 중", "live"] },
+          { ko: "레일크루즈 해랑", nat: "", route: "숙박형 관광 열차 (전국 순환 코스)", meta: "예약제 · 코스별 출발일 상이", note: "운행 일정·요금은 코레일 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "바다열차", nat: "", route: "강릉 ↔ 삼척 (동해안)", meta: "2023.12 운행 종료", note: "종료된 열차 — 운행하지 않습니다", badge: ["종료", "end"] }
+        ],
+        jp: [
+          { ko: "원피스 신칸센", nat: "ONE PIECE 新幹線", route: "신오사카 新大阪 ↔ 하카타 博多 (고다마 こだま 3편성)", meta: "2027.2월 시간표 공개 예정", note: "운행 편성·시각은 JR 서일본 공지 확인", badge: ["운행 중", "live"] },
+          { ko: "디즈니 Magical Jubilee 신칸센", nat: "Disney Magical Jubilee 新幹線", route: "도쿄 東京 ↔ 신하코다테호쿠토 新函館北斗", meta: "~2027.3월 초", note: "운행일·지정석은 JR 동일본 공지 확인", badge: ["시즌", "season"] },
+          { ko: "디즈니 Sparkling Dreams 신칸센", nat: "Disney Sparkling Dreams 新幹線", route: "도쿄 東京 ↔ 신오사카 新大阪", meta: "~2027.3월 중순", note: "운행일·지정석은 JR 도카이·서일본 공지 확인", badge: ["시즌", "season"] },
+          { ko: "유후인노모리 · 이부스키노 타마테바코 · 아소보이! (JR 규슈 D&S)", nat: "ゆふいんの森 · 指宿のたまて箱 · あそぼーい! (JR九州 D&S)", route: "규슈 九州 각 관광 구간", meta: "운행일·좌석 지정제", note: "운행일·예매는 JR 규슈 공지 확인", badge: ["운행 중", "live"] },
+          { ko: "포켓몬 위드 유 트레인", nat: "Pokémon with YOU トレイン", route: "도호쿠 東北 지역 (지정석 指定席)", meta: "기간 한정 · 지정석", note: "운행일은 JR 동일본 공지 확인", badge: ["공지 확인", "check"] },
+          { ko: "헬로키티 신칸센", nat: "ハローキティ新幹線", route: "신오사카 新大阪 ↔ 하카타 博多 (고다마 こだま)", meta: "2026.5.17 운행 종료", note: "종료된 열차 — 운행하지 않습니다", badge: ["종료", "end"] }
+        ],
+        us: [
+          { ko: "그랜드 캐니언 레일웨이 (관광열차)", nat: "Grand Canyon Railway", route: "플래그스태프 Flagstaff ↔ 그랜드 캐니언 Grand Canyon", meta: "운행일·요금 공식 사이트 확인", note: "시즌별 운행 — 공식 사이트 확인", badge: ["공지 확인", "check"] },
+          { ko: "캘리포니아 제퍼 (장거리 관광 노선)", nat: "California Zephyr (Amtrak)", route: "시카고 Chicago ↔ 샌프란시스코 San Francisco", meta: "운행 스케줄·요금 공식 사이트 확인", note: "Amtrak 공식 사이트 확인", badge: ["공지 확인", "check"] }
+        ],
+        uk: [
+          { ko: "브리티시 풀먼 (관광열차)", nat: "British Pullman (Belmond)", route: "런던 빅토리아 London Victoria 출발 당일 코스", meta: "운행일·요금 공식 사이트 확인", note: "Belmond 공식 사이트 확인", badge: ["공지 확인", "check"] },
+          { ko: "제이코바이트 증기열차", nat: "Jacobite Steam Train", route: "포트윌리엄 Fort William ↔ 맬레이그 Mallaig (스코틀랜드 Scotland)", meta: "계절 운행 · 운행일 공식 사이트 확인", note: "West Coast Railways 공식 사이트 확인", badge: ["시즌", "season"] }
+        ],
+        de: [
+          { ko: "피히텔베르크 증기 협궤열차", nat: "Fichtelbergbahn", route: "예슈타트 Jöhstadt ↔ 오버비젠탈 Oberwiesenthal", meta: "운행일·요금 공식 사이트 확인", note: "SDG 공식 사이트 확인", badge: ["공지 확인", "check"] },
+          { ko: "하르츠 협궤 증기열차 (브로켄)", nat: "Harzer Schmalspurbahnen (Brockenbahn)", route: "베르니게로데 Wernigerode ↔ 브로켄 Brocken", meta: "운행일·요금 공식 사이트 확인", note: "HSB 공식 사이트 확인", badge: ["공지 확인", "check"] }
+        ]
+      }
+    };
+
+    const FM_RAIL_TIP = {
+      title: "🚅 고속열차 탑승 팁",
+      items: [
+        "지정석·자유석 구분 확인 — 한국 KTX/SRT는 지정석·입석, 일본 신칸센은 지정석(指定席)·자유석(自由席)으로 나뉩니다.",
+        "예매 앱: 코레일+ / SRT · EKINET(えきねっと) · Amtrak · Trainline·LNER · DB Navigator",
+        "탑승 전 플랫폼(홈) 번호 확인 — 출발 10~20분 전 안내판·전광판에 표시됩니다.",
+        "큰 캐리어는 선반·수하물 공간에 — 통로·좌석 앞을 막지 말고 귀중품은 몸 가까이 두세요."
+      ]
+    };
+
+    /* ══════════════════════════════════════════════════════════════════
+       🗺️ 전체 노선도 — 지하철 · 버스 · 고속열차 (45° 도식화 · 360° 자유 팬/관성/줌)
+       역·정류장 탭 팝오버 → 출발/도착 설정 → 자동 닫힘 + 즉시 길찾기 + 🗺️ 지도로 보기 강조
+       ══════════════════════════════════════════════════════════════════ */
+    const FM = {
+      open: false, bound: false, mode: "subway", entryMode: "subway",
+      city: "seoul", country: "kr", railCountry: "kr",
+      model: null, zoom: 1, panX: 0, panY: 0, sw: 0, sh: 0, k: 0, offX: 0, offY: 0, stageRect: null,
+      moving: false, settleTimer: 0, anim: null, animRaf: 0, inertia: null, inertiaRaf: 0,
+      sel: { from: null, to: null, fromSet: false, toSet: false }, popKey: null, popOpenedAt: 0, opener: null,
+      reduceMotion: !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    };
+    let fmHlTimer = 0;
+
+    function fmEl(id) { return document.getElementById(id); }
+    function fmNum(v) { return Math.round(v * 100) / 100; }
+    function fmClamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function fmTextW(t, size, weight) { return mgTextW(t, size, weight); }
+
+    /* ── 45° 도식화 기하 헬퍼 ─────────────────────────────── */
+    function fmOctiPoints(a, b) {
+      const dx = b[0] - a[0], dy = b[1] - a[1], adx = Math.abs(dx), ady = Math.abs(dy);
+      const out = [a];
+      if (adx > 9 && ady > 9) {
+        if (adx > ady) out.push([a[0] + Math.sign(dx) * ady, b[1]]);
+        else out.push([b[0], a[1] + Math.sign(dy) * adx]);
+      }
+      out.push(b);
+      return out;
+    }
+    function fmRoundPath(pts, r) {
+      if (!pts || pts.length < 2) return "";
+      let d = "M" + fmNum(pts[0][0]) + " " + fmNum(pts[0][1]);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
+        const v1 = [p0[0] - p1[0], p0[1] - p1[1]], v2 = [p2[0] - p1[0], p2[1] - p1[1]];
+        const l1 = Math.hypot(v1[0], v1[1]), l2 = Math.hypot(v2[0], v2[1]);
+        if (l1 < 0.6 || l2 < 0.6) { d += "L" + fmNum(p1[0]) + " " + fmNum(p1[1]); continue; }
+        const rr = Math.min(r, l1 / 2.2, l2 / 2.2);
+        const a1 = [p1[0] + (v1[0] / l1) * rr, p1[1] + (v1[1] / l1) * rr];
+        const a2 = [p1[0] + (v2[0] / l2) * rr, p1[1] + (v2[1] / l2) * rr];
+        d += "L" + fmNum(a1[0]) + " " + fmNum(a1[1]) + "Q" + fmNum(p1[0]) + " " + fmNum(p1[1]) + " " + fmNum(a2[0]) + " " + fmNum(a2[1]);
+      }
+      const last = pts[pts.length - 1];
+      d += "L" + fmNum(last[0]) + " " + fmNum(last[1]);
+      return d;
+    }
+    function fmLinePath(nodes, closed) {
+      if (!nodes || nodes.length < 2) return "";
+      const pts = [];
+      for (let i = 0; i < nodes.length - 1; i++) {
+        const seg = fmOctiPoints(nodes[i], nodes[i + 1]);
+        if (i === 0) pts.push(seg[0]);
+        for (let j = 1; j < seg.length; j++) pts.push(seg[j]);
+      }
+      if (closed && nodes.length > 2) {
+        const cs = fmOctiPoints(nodes[nodes.length - 1], nodes[0]);
+        for (let k = 1; k < cs.length; k++) pts.push(cs[k]);
+      }
+      return fmRoundPath(pts, 9);
+    }
+    function fmPairKey(a, b) { return a < b ? a + "§" + b : b + "§" + a; }
+    /* 노선 병렬 오프셋 + 45° 도식화 경로 (여러 노선이 같은 구간을 공유하면 나란히) */
+    function fmBuildLineGeo(linesArr, ptOf, gap) {
+      const pairLines = new Map();
+      linesArr.forEach(L => {
+        const seq = L.seq, n = seq.length, closed = L.loop && n > 2;
+        const segN = n - 1 + (closed ? 1 : 0);
+        for (let i = 0; i < segN; i++) {
+          const k = fmPairKey(seq[i], seq[(i + 1) % n]);
+          if (!pairLines.has(k)) pairLines.set(k, []);
+          if (!pairLines.get(k).includes(L.id)) pairLines.get(k).push(L.id);
+        }
+      });
+      const out = [];
+      for (const L of linesArr) {
+        const seq = L.seq, n = seq.length, closed = L.loop && n > 2;
+        const segN = n - 1 + (closed ? 1 : 0);
+        const offs = [];
+        for (let i = 0; i < segN; i++) {
+          const a = seq[i], b = seq[(i + 1) % n];
+          const pa = ptOf(a), pb = ptOf(b);
+          if (!pa || !pb) { offs.push([0, 0]); continue; }
+          const list = pairLines.get(fmPairKey(a, b)) || [L.id];
+          const idx = list.indexOf(L.id);
+          const amt = list.length > 1 ? (idx - (list.length - 1) / 2) * gap : 0;
+          const dx = pb[0] - pa[0], dy = pb[1] - pa[1], len = Math.hypot(dx, dy) || 1;
+          offs.push([(-dy / len) * amt, (dx / len) * amt]);
+        }
+        const nodes = [];
+        for (let i = 0; i < n; i++) {
+          const p = ptOf(seq[i]);
+          if (!p) continue;
+          let ox = 0, oy = 0;
+          if (closed) {
+            const b = offs[(i - 1 + segN) % segN] || [0, 0], a = offs[i] || [0, 0];
+            ox = (b[0] + a[0]) / 2; oy = (b[1] + a[1]) / 2;
+          } else {
+            const before = i > 0 ? offs[i - 1] : null, after = i < segN ? offs[i] : null;
+            if (before && after) { ox = (before[0] + after[0]) / 2; oy = (before[1] + after[1]) / 2; }
+            else if (before) { ox = before[0]; oy = before[1]; }
+            else if (after) { ox = after[0]; oy = after[1]; }
+          }
+          nodes.push([p[0] + ox, p[1] + oy]);
+        }
+        out.push({ id: L.id, nodes: nodes, d: fmLinePath(nodes, closed) });
+      }
+      return out;
+    }
+    /* 로그-방사형 압축 투영 (지하철 퀴즈 도식화와 동일 방식) — 도심 밀집 완화, 방향 보존 */
+    function fmProjectItems(items, opt) {
+      const o = opt || {};
+      const WMAX = o.w || 1000, PAD = o.pad || 46, HMAX = o.hMax || 1080;
+      const valid = items.filter(it => it && it.ll && it.ll.length === 2 && isFinite(it.ll[0]) && isFinite(it.ll[1]));
+      if (!valid.length) return { pts: {}, w: WMAX, h: Math.round(HMAX * 0.6) };
+      if (valid.length === 1) return { pts: { [valid[0].id]: [WMAX / 2, 400] }, w: WMAX, h: 600 };
+      const lats = valid.map(it => it.ll[0]).sort((a, b) => a - b);
+      const mLat = lats[Math.floor(lats.length / 2)] || 0;
+      const lonMean = valid.reduce((s, it) => s + it.ll[1], 0) / valid.length;
+      const kx = Math.cos(mLat * Math.PI / 180);
+      const raw = valid.map(it => [(it.ll[1] - lonMean) * kx, -(it.ll[0] - mLat)]);
+      const rad = raw.map(p => Math.hypot(p[0], p[1])).sort((a, b) => a - b);
+      const rmax = rad[rad.length - 1] || 1e-6;
+      const p80 = rad[Math.floor(rad.length * 0.8)] || rmax * 0.5;
+      const tau = Math.max(p80 * 0.42, rmax * 0.02);
+      const norm = Math.log1p(rmax / tau) || 1;
+      const pts0 = {};
+      valid.forEach((it, i) => {
+        const x = raw[i][0], y = raw[i][1], r = Math.hypot(x, y) || 1e-9;
+        const rr = (Math.log1p(r / tau) / norm) * rmax;
+        pts0[it.id] = [(x / r) * rr, (y / r) * rr];
+      });
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      valid.forEach(it => { const p = pts0[it.id]; if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0]; if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1]; });
+      const spanX = Math.max(maxX - minX, 1e-6), spanY = Math.max(maxY - minY, 1e-6);
+      const kk = Math.min((WMAX - PAD * 2) / spanX, (HMAX - PAD * 2) / spanY);
+      const cw = spanX * kk, ch = spanY * kk;
+      const w = Math.max(280, Math.round(cw + PAD * 2)), h = Math.max(280, Math.round(ch + PAD * 2));
+      const offX = (w - cw) / 2, offY = (h - ch) / 2;
+      const pts = {};
+      valid.forEach(it => { const p = pts0[it.id]; pts[it.id] = [offX + (p[0] - minX) * kk, offY + (p[1] - minY) * kk]; });
+      return { pts: pts, w: w, h: h };
+    }
+
+    /* ── 모델: 지하철 / 버스 / 고속열차 ───────────────────── */
+    function fmBuildSubwayModel(city) {
+      const cs = getCity(city);
+      if (!cs.lines || !Object.keys(cs.lines).length) return null;
+      const sGeo = cs.stations.filter(s => cs.geo[s]).map(s => ({ id: s, ll: cs.geo[s] }));
+      if (sGeo.length < 2) return null;
+      const proj = fmProjectItems(sGeo, { w: 1000, hMax: 1080, pad: 46 });
+      const W = proj.w, H = proj.h, pts = proj.pts;
+      const ptOf = s => pts[s] || null;
+      const linesArr = Object.keys(cs.lines).map(lk => ({ id: lk, seq: cs.lines[lk].stations, loop: !!cs.lines[lk].loop }));
+      const geo = fmBuildLineGeo(linesArr, ptOf, 6.2);
+      const lines = [];
+      for (const g of geo) {
+        if (!g.d) continue;
+        const lm = lineMeta(city, g.id);
+        lines.push({ id: g.id, ko: lm.text, full: lm.full, color: mgBrightColor(lm.color), d: g.d, nodes: g.nodes });
+      }
+      const stations = cs.stations.filter(s => pts[s]).map(raw => {
+        const b = stationBi(city, raw);
+        const lids = cs.stationLines[raw] || [];
+        return { key: raw, kind: "station", x: pts[raw][0], y: pts[raw][1], ko: b.ko || raw, nat: b.native || "", lines: lids, xfer: lids.length > 1 };
+      });
+      return { kind: "subway", city: city, country: cs.country, W: W, H: H, lines: lines, stations: stations, stationPts: pts };
+    }
+    function fmBusColor(name) {
+      const pal = ["#ffb020", "#5fe6ff", "#ff6ad5", "#6dffb0", "#b597ff", "#ff7a59", "#ffd23c", "#7df9ff", "#ff9de2", "#9dff5a", "#4fc3ff", "#ff5964"];
+      let h = 0; const s = String(name || "");
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      return pal[h % pal.length];
+    }
+    function fmBusStopLL(city, cs, name) {
+      const pack = mgBusPack(city); if (!pack || !pack.stops) return null;
+      const st = pack.stops.find(s => s && s.n === name);
+      if (st && st.ll && st.ll.length === 2) return st.ll;
+      const b = cs.busStops.find(x => x.raw === name);
+      if (b && cs.geo[b.anchor]) return cs.geo[b.anchor];
+      if (st) {
+        const ko = KOREA.includes(city) ? st.n : koReading(st.n);
+        const toks = String(ko).split(/[\s()&,·]+/).filter(t => t.length >= 2);
+        let best = null, bestScore = 0;
+        for (const sn of cs.stations) {
+          const sk = stationBi(city, sn).ko || sn;
+          let sc = 0;
+          if (sk === ko) sc = 100; else if (toks.includes(sk)) sc = 70 + sk.length;
+          else if (ko.indexOf(sk) >= 0) sc = 40 + sk.length; else if (sk.indexOf(ko) >= 0) sc = 30 + ko.length;
+          if (sc > bestScore) { bestScore = sc; best = sn; }
+        }
+        if (best && bestScore >= 40 && cs.geo[best]) return cs.geo[best];
+      }
+      return null;
+    }
+    function fmBuildBusModel(city) {
+      const pack = mgBusPack(city);
+      if (!pack || !pack.stops || !pack.stops.length) return null;
+      const cs = getCity(city);
+      const routesOf = {};
+      for (const r of (pack.routes || [])) for (const n of (r.stops || [])) { if (!routesOf[n]) routesOf[n] = []; if (!routesOf[n].includes(r.r)) routesOf[n].push(r.r); }
+      const items = [];
+      for (const st of pack.stops) {
+        if (!st || !st.n) continue;
+        const ll = fmBusStopLL(city, cs, st.n);
+        if (!ll) continue;
+        items.push({ id: "b:" + st.n, ll: ll });
+      }
+      if (!items.length) return null;
+      for (const s of cs.stations) { const g = cs.geo[s]; if (g) items.push({ id: "s:" + s, ll: g }); }
+      const proj = fmProjectItems(items, { w: 1000, hMax: 1080, pad: 46 });
+      const W = proj.w, H = proj.h;
+      const stopPts = {}, stationPts = {}, stationItemPts = {};
+      for (const st of pack.stops) if (st && st.n && proj.pts["b:" + st.n]) stopPts[st.n] = proj.pts["b:" + st.n];
+      for (const s of cs.stations) { if (proj.pts["s:" + s]) { stationPts[s] = proj.pts["s:" + s]; stationItemPts[s] = proj.pts["s:" + s]; } }
+      // 배경: 지하철 노선(은은한 유령선) — 같은 투영 좌표 사용
+      const ghost = [];
+      try {
+        const gArr = Object.keys(cs.lines || {}).map(lk => ({ id: lk, seq: cs.lines[lk].stations, loop: !!cs.lines[lk].loop }));
+        const gGeo = fmBuildLineGeo(gArr, s => stationItemPts[s] || null, 3.4);
+        for (const g of gGeo) if (g.d) ghost.push({ d: g.d, color: mgBrightColor(lineMeta(city, g.id).color) });
+      } catch (_) {}
+      // 버스 노선
+      const lines = [];
+      for (const r of (pack.routes || [])) {
+        const seq = (r.stops || []).filter(n => stopPts[n]);
+        if (seq.length < 2) continue;
+        const nodes = seq.map(n => stopPts[n]);
+        lines.push({ id: r.r, ko: r.r, color: fmBusColor(r.r), nodes: nodes, d: fmLinePath(nodes, false) });
+      }
+      const anchorByRaw = {};
+      for (const b of cs.busStops) anchorByRaw[b.raw] = b;
+      const stations = [];
+      for (const st of pack.stops) {
+        if (!st || !st.n || !stopPts[st.n]) continue;
+        const p = stopPts[st.n], bi = busStopBi(city, st.n), ab = anchorByRaw[st.n];
+        const rs = routesOf[st.n] || [st.r || "버스"];
+        stations.push({ key: st.n, kind: "stop", x: p[0], y: p[1], ko: bi.ko || st.n, nat: bi.native || "", lines: rs, r: st.r || "버스", routes: rs,
+          note: st.note || "", cat: st.cat || "", anchor: ab ? ab.anchor : null, walkMin: ab ? ab.walkMin : null, xfer: rs.length > 1 });
+      }
+      if (!stations.length) return null;
+      return { kind: "bus", city: city, country: cs.country, W: W, H: H, lines: lines, ghost: ghost, stations: stations, stationPts: stationPts, noCoord: pack.stops.length - stations.length };
+    }
+    function fmBuildRailModel(ccy) {
+      const R = FM_RAIL[ccy]; if (!R) return null;
+      const items = [], used = new Set();
+      R.lines.forEach(L => L.stations.forEach(id => { if (!used.has(id) && R.stations[id]) { used.add(id); items.push({ id: id, ll: R.stations[id].ll }); } }));
+      if (items.length < 2) return null;
+      const proj = fmProjectItems(items, { w: 1000, hMax: 860, pad: 60 });
+      const W = proj.w, H = proj.h, pts = proj.pts;
+      const ptOf = id => pts[id] || null;
+      const linesArr = R.lines.map(L => ({ id: L.id, seq: L.stations, loop: false }));
+      const geo = fmBuildLineGeo(linesArr, ptOf, 7.5);
+      const lines = [], lineById = {};
+      R.lines.forEach((L, i) => {
+        const g = geo[i];
+        const ln = { id: L.id, ko: L.ko, nat: L.nat, color: mgBrightColor(L.color), d: g ? g.d : "", nodes: g ? g.nodes : [], stations: L.stations, est: L.est };
+        lines.push(ln); lineById[L.id] = ln;
+      });
+      const stations = [];
+      used.forEach(id => {
+        const s = R.stations[id], p = pts[id]; if (!p) return;
+        const lids = R.lines.filter(L => L.stations.includes(id)).map(L => L.id);
+        stations.push({ key: id, kind: "rail", x: p[0], y: p[1], ko: s.ko, nat: s.nat || "", ll: s.ll, city: s.city || null, note: s.note || "", lines: lids, hub: id === R.hub, xfer: lids.length > 1 });
+      });
+      return { kind: "rail", rail: R, ccy: ccy, W: W, H: H, lines: lines, lineById: lineById, stations: stations, stationPts: pts };
+    }
+
+    /* ── 라벨 측정/배치/렌더 (화면 px 기준 — 줌하면 더 많은 역명이 드러남 · 말줄임 0) ── */
+    function fmStationR(model, st) {
+      if (model.kind === "rail") return st.hub ? 7.6 : 5.8;
+      if (st.kind === "stop") return st.xfer ? 6.6 : 5.0;
+      return st.xfer ? 6.3 : 4.1;
+    }
+    function fmMeasureLabel(lb, u) {
+      const padX = (lb.kind === "station" ? 6.5 : (lb.kind === "pin" ? 7 : 9)) * u;
+      const padY = (lb.kind === "station" ? 3.6 : (lb.kind === "pin" ? 4 : 4.5)) * u;
+      let w = 0, y = padY;
+      const items = [];
+      for (const ln of lb.lines) {
+        const emoji = mgHasEmoji(ln.t) ? ln.size * 1.2 * u : 0;
+        const tw = fmTextW(ln.t, ln.size, ln.weight) * u + emoji;
+        if (tw > w) w = tw;
+        const sz = ln.size * u;
+        items.push({ t: ln.t, size: sz, weight: ln.weight, color: ln.color, y: y });
+        y += sz * 1.22;
+      }
+      return { w: Math.ceil(w + padX * 2 + 2 * u), h: Math.ceil(y + padY), padX, padY, items };
+    }
+    function fmLabelSvg(lb, r, m, u) {
+      const rx = (lb.kind === "pin" ? 7 : 4.5) * u;
+      let stroke = lb.color || "rgba(140,190,240,.42)", fill = lb.kind === "station" ? "rgba(4,10,22,.86)" : "rgba(4,10,20,.93)", sw = lb.kind === "pin" ? 2 : 1;
+      let out = `<g class="fm-lab fm-lab-${lb.kind}" data-kind="${lb.kind}" data-key="${esc(lb.key || lb.pin || "")}" data-ko="${esc(lb.ko || "")}" data-nat="${esc(lb.nat || "")}">`;
+      if (lb.kind === "pin") {
+        const ax = lb.anchor[0], ay = lb.anchor[1];
+        const cx = fmClamp(ax, r.x, r.x + r.w), cy = fmClamp(ay, r.y, r.y + r.h);
+        if (Math.hypot(cx - ax, cy - ay) > 12 * u) {
+          out += `<line x1="${fmNum(ax)}" y1="${fmNum(ay)}" x2="${fmNum(cx)}" y2="${fmNum(cy)}" stroke="${esc(lb.color)}" stroke-width="1.3" stroke-dasharray="2 4" opacity=".6" vector-effect="non-scaling-stroke"/>`;
+        }
+      }
+      out += `<rect x="${fmNum(r.x)}" y="${fmNum(r.y)}" width="${fmNum(r.w)}" height="${fmNum(r.h)}" rx="${fmNum(rx)}" fill="${fill}" stroke="${esc(stroke)}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
+      for (const it of m.items) {
+        out += `<text x="${fmNum(r.x + m.padX)}" y="${fmNum(r.y + it.y + it.size * 0.86)}" font-size="${fmNum(it.size)}" font-weight="${it.weight}" fill="${esc(it.color)}">${esc(it.t)}</text>`;
+      }
+      out += "</g>";
+      return out;
+    }
+    function fmLayout(k) {
+      const m = FM.model, dyn = fmEl("fmDyn");
+      if (!m || !dyn) return;
+      if (!k) k = FM.k || fmBaseK();
+      const u = 1 / k, W = m.W, H = m.H;
+      const sw = FM.sw || 390, sh = FM.sh || 400;
+      const ox = FM.offX, oy = FM.offY;
+      /* 상단 도구 버튼(46px)·하단 힌트(28px) 영역은 라벨 배치에서 제외 */
+      const view = { x1: (-ox) / k, y1: (-oy + 46) / k, x2: (sw - ox) / k, y2: (sh - oy - 28) / k };
+      const placed = [];
+      for (const st of m.stations) { const r = fmStationR(m, st); placed.push({ x: st.x - r, y: st.y - r, w: r * 2, h: r * 2 }); }
+      const labels = [];
+      // 🟢 출발 / 🔴 도착 핀 (현재 선택된 역)
+      if (m.kind !== "rail") {
+        const addPin = (raw, which) => {
+          const p = m.stationPts && m.stationPts[raw]; if (!p) return;
+          const b = stationBi(m.city, raw), isFrom = which === "from";
+          const color = isFrom ? "#6dffb0" : "#ff4567";
+          const lines = [{ t: isFrom ? "🟢 출발" : "🔴 도착", size: 10.5, weight: 900, color: color }];
+          if (b && b.ko) lines.push({ t: b.ko, size: 13, weight: 900, color: "#f4fbff" });
+          if (b && b.native && b.native !== b.ko) lines.push({ t: b.native, size: 9.8, weight: 700, color: "#9fc7e6" });
+          labels.push({ kind: "pin", anchor: p, color: color, priority: isFrom ? 1000 : 999, optional: false, lines: lines, ko: b.ko || "", nat: b.native || "", gap: 12, pin: which });
+          placed.push({ x: p[0] - 9 * u, y: p[1] - 9 * u, w: 18 * u, h: 18 * u });
+        };
+        if (FM.sel.from) addPin(FM.sel.from, "from");
+        if (FM.sel.to && FM.sel.to !== FM.sel.from) addPin(FM.sel.to, "to");
+      }
+      // 역·정류장 라벨 — zoom 1에서는 환승·허브역 위주, 확대하면 일반역까지 드러남 (겹치면 생략, 잘림 0)
+      const zoom = FM.zoom || 1;
+      const showMinor = true;
+      for (const st of m.stations) {
+        if (!st.ko) continue;
+        const isKey = m.kind === "rail" ? (st.hub || st.xfer) : !!st.xfer;
+        if (!isKey && !showMinor) continue;
+        const lines = [{ t: st.ko, size: m.kind === "rail" ? 12 : (isKey ? 11.5 : 10.5), weight: isKey ? 900 : 800, color: "#eaf6ff" }];
+        if (st.nat && st.nat !== st.ko) lines.push({ t: st.nat, size: m.kind === "rail" ? 9.5 : 8.8, weight: 700, color: "#9fc7e6" });
+        const pr = (isKey ? 60 + (st.lines ? st.lines.length : 1) * 8 : 20) + (m.kind === "rail" ? 30 : 0);
+        labels.push({ kind: "station", anchor: [st.x, st.y], lines: lines, priority: pr, optional: true, ko: st.ko, nat: st.nat || "", key: st.key, gap: m.kind === "rail" ? 11 : 8 });
+      }
+      labels.sort((a, b) => (b.priority - a.priority));
+      const PAD = 2.5 * u, EPS = 1.5 * u;
+      const free = r => {
+        for (const p of placed) if (!(r.x + r.w + PAD < p.x || r.x > p.x + p.w + PAD || r.y + r.h + PAD < p.y || r.y > p.y + p.h + PAD)) return false;
+        return true;
+      };
+      const inView = r => r.x >= view.x1 && r.y >= view.y1 && r.x + r.w <= view.x2 && r.y + r.h <= view.y2;
+      const out = [];
+      for (const lb of labels) {
+        const m2 = fmMeasureLabel(lb, u);
+        const ax = lb.anchor[0], ay = lb.anchor[1], gap = (lb.gap || 9) * u;
+        let cands;
+        if (lb.kind === "pin") {
+          const g2 = gap * 1.42, g3 = gap * 1.85;
+          const ring = g => [[ax + g, ay - m2.h / 2], [ax - g - m2.w, ay - m2.h / 2], [ax - m2.w / 2, ay - g - m2.h], [ax - m2.w / 2, ay + g],
+            [ax + g * 0.72, ay - g * 0.72 - m2.h], [ax + g * 0.72, ay + g * 0.72], [ax - g * 0.72 - m2.w, ay - g * 0.72 - m2.h], [ax - g * 0.72 - m2.w, ay + g * 0.72]];
+          cands = ring(gap).concat(ring(g2), ring(g3), [[ax - m2.w / 2, ay - m2.h / 2]]);
+        } else {
+          cands = [[ax + 8 * u, ay - m2.h / 2], [ax - 8 * u - m2.w, ay - m2.h / 2], [ax - m2.w / 2, ay - 8 * u - m2.h], [ax - m2.w / 2, ay + 8 * u],
+            [ax + 6 * u, ay - 6 * u - m2.h], [ax + 6 * u, ay + 6 * u], [ax - 6 * u - m2.w, ay - 6 * u - m2.h], [ax - 6 * u - m2.w, ay + 6 * u], [ax - m2.w / 2, ay - m2.h / 2]];
+        }
+        let best = null;
+        // 1) 화면(view) 안 + 겹침 없음
+        for (const c of cands) { const r = { x: c[0], y: c[1], w: m2.w, h: m2.h }; if (inView(r) && free(r)) { best = r; break; } }
+        // 2) 핵심 라벨(핀)은 화면 안에서 겹침이 가장 적은 자리 선택
+        if (!best && !lb.optional) {
+          let bestPen = Infinity;
+          for (const c of cands) {
+            const r = { x: c[0], y: c[1], w: m2.w, h: m2.h };
+            if (!inView(r)) continue;
+            let ov = 0;
+            for (const p of placed) {
+              const ix = Math.min(r.x + r.w, p.x + p.w) - Math.max(r.x, p.x), iy = Math.min(r.y + r.h, p.y + p.h) - Math.max(r.y, p.y);
+              if (ix > 0 && iy > 0) ov += ix * iy;
+            }
+            if (ov < bestPen) { bestPen = ov; best = r; if (ov === 0) break; }
+          }
+        }
+        // 3) 화면 밖이라도 월드 안 + 겹침 없음
+        if (!best) {
+          for (const c of cands) { const r = { x: c[0], y: c[1], w: m2.w, h: m2.h }; if (r.x >= EPS && r.y >= EPS && r.x + r.w <= W - EPS && r.y + r.h <= H - EPS && free(r)) { best = r; break; } }
+        }
+        if (!best) {
+          if (lb.optional) continue;
+          for (const c of cands) { const r = { x: c[0], y: c[1], w: m2.w, h: m2.h }; if (r.x >= EPS && r.y >= EPS && r.x + r.w <= W - EPS && r.y + r.h <= H - EPS) { best = r; break; } }
+          if (!best) best = { x: fmClamp(ax + gap, EPS, Math.max(EPS, W - m2.w - EPS)), y: fmClamp(ay - m2.h / 2, EPS, Math.max(EPS, H - m2.h - EPS)), w: m2.w, h: m2.h };
+        }
+        placed.push(best);
+        out.push({ lb: lb, rect: best, m: m2 });
+      }
+      let s = "";
+      if (m.kind !== "rail") {
+        [["from", FM.sel.from, "#6dffb0"], ["to", (FM.sel.to === FM.sel.from ? null : FM.sel.to), "#ff4567"]].forEach(([which, raw, color]) => {
+          const p = raw && m.stationPts && m.stationPts[raw]; if (!p) return;
+          s += `<g class="fm-pin fm-pin-${which}" data-pin="${which}" transform="translate(${fmNum(p[0])} ${fmNum(p[1])})">` +
+            `<circle class="fm-pin-ring" r="${fmNum(11 * u)}" fill="none" stroke="${color}" stroke-width="1.8" opacity=".75" vector-effect="non-scaling-stroke"/>` +
+            `<circle r="${fmNum(6.4 * u)}" fill="${color}" stroke="#04101c" stroke-width="2" vector-effect="non-scaling-stroke"/>` +
+            `<circle r="${fmNum(2.1 * u)}" fill="#04101c"/></g>`;
+        });
+      }
+      if (FM.popKey) {
+        const st = m.stations.find(x => x.key === FM.popKey);
+        if (st) s += `<circle class="fm-selring" cx="${fmNum(st.x)}" cy="${fmNum(st.y)}" r="${fmNum((m.kind === "rail" ? 13 : 9.5) * u)}" fill="none" stroke="#ffd23c" stroke-width="2.2" vector-effect="non-scaling-stroke"/>`;
+      }
+      out.sort((a, b) => (a.lb.kind === "pin" ? 1 : 0) - (b.lb.kind === "pin" ? 1 : 0));
+      s += '<g class="fm-labels">' + out.map(o => fmLabelSvg(o.lb, o.rect, o.m, u)).join("") + "</g>";
+      dyn.innerHTML = s;
+    }
+
+    /* ── SVG 씬 조립 ───────────────────────────────────────── */
+    function fmBuildSvg(model) {
+      let s = "";
+      if (model.ghost && model.ghost.length) {
+        s += '<g class="fm-ghost-lines">' + model.ghost.map(g => `<path d="${g.d}" stroke="${esc(g.color)}" stroke-width="3.4" fill="none" opacity=".2" stroke-linecap="round" stroke-linejoin="round"/>`).join("") + "</g>";
+      }
+      s += '<g class="fm-lines">' + model.lines.map(l => {
+        const col = esc(l.color);
+        const wCore = model.kind === "rail" ? 5.8 : (model.kind === "bus" ? 6.2 : 7.0);
+        let g = `<g class="fm-line" data-line="${esc(l.id)}">` +
+          `<path d="${l.d}" stroke="${col}" stroke-width="${wCore + 5.5}" opacity=".2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+          `<path class="fm-line-core" d="${l.d}" stroke="${col}" stroke-width="${wCore}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+        if (model.kind === "rail") g += `<path class="fm-line-flow mg-flow" d="${l.d}" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="4 14" opacity=".8" fill="none" stroke-linecap="round"/>`;
+        g += "</g>";
+        return g;
+      }).join("") + "</g>";
+      s += '<g class="fm-stations">' + model.stations.map(st => {
+        const r = fmStationR(model, st);
+        const big = st.hub || st.xfer;
+        return `<g class="fm-st fm-st-${st.kind}${big ? " fm-st-xfer" : ""}" data-key="${esc(st.key)}">` +
+          `<circle cx="${fmNum(st.x)}" cy="${fmNum(st.y)}" r="${fmNum(r)}" fill="${big ? "#ffffff" : "#0a1522"}" stroke="${big ? "#08111c" : "#e8f6ff"}" stroke-width="${big ? 2.4 : 2.6}"/>` +
+          (big ? `<circle cx="${fmNum(st.x)}" cy="${fmNum(st.y)}" r="${fmNum(r * 0.48)}" fill="none" stroke="#08111c" stroke-width="1.5"/>` : "") +
+          "</g>";
+      }).join("") + "</g>";
+      s += '<g class="fm-dyn" id="fmDyn"></g>';
+      return s;
+    }
+
+    /* ── 뷰(360° 자유 팬 · 관성 · 줌) ─────────────────────── */
+    function fmStageSize() {
+      const st = fmEl("fmStage"); if (!st) return [FM.sw || 390, FM.sh || 400];
+      const w = st.clientWidth, h = st.clientHeight;
+      if (w > 0) FM.sw = w; if (h > 0) FM.sh = h;
+      FM.stageRect = null;
+      return [FM.sw || 390, FM.sh || 400];
+    }
+    function fmBaseK() {
+      const m = FM.model; if (!m) return 0.4;
+      if (!FM.sw) fmStageSize();
+      return Math.min((FM.sw || 390) / m.W, (FM.sh || 400) / m.H) || 0.4;
+    }
+    function fmApplyView() {
+      const m = FM.model; if (!m) return;
+      if (!FM.sw) fmStageSize();
+      const sw = FM.sw || 390, sh = FM.sh || 400;
+      const k = fmBaseK() * FM.zoom;
+      FM.k = k;
+      const offX = (sw - m.W * k) / 2 + FM.panX, offY = (sh - m.H * k) / 2 + FM.panY;
+      FM.offX = offX; FM.offY = offY;
+      const canvas = fmEl("fmCanvas"), svg = fmEl("fmSvg");
+      (canvas || svg).style.transform = "translate3d(" + fmNum(offX) + "px, " + fmNum(offY) + "px, 0) scale(" + (Math.round(k * 10000) / 10000) + ")";
+      const led = fmEl("fmZoomLed"); if (led) led.textContent = "×" + (Math.round(FM.zoom * 10) / 10).toFixed(1);
+    }
+    function fmClampPan() {
+      const m = FM.model; if (!m) return;
+      const sw = FM.sw || 390, sh = FM.sh || 400, k = fmBaseK() * FM.zoom;
+      /* 상·하·좌·우·대각선 어느 방향으로든 화면 중앙을 넘어 65%까지 여유롭게 팬 */
+      const maxX = Math.max(0, (m.W * k - sw) / 2) + sw * 0.65;
+      const maxY = Math.max(0, (m.H * k - sh) / 2) + sh * 0.65;
+      FM.panX = fmClamp(FM.panX, -maxX, maxX);
+      FM.panY = fmClamp(FM.panY, -maxY, maxY);
+    }
+    function fmSetMoving(on) {
+      const st = fmEl("fmStage"), svg = fmEl("fmSvg"); if (!st) return;
+      if (on) {
+        if (!FM.moving) { FM.moving = true; st.classList.add("is-moving"); if (svg) svg.classList.add("is-moving"); try { svg && svg.pauseAnimations(); } catch (_) {} }
+      } else if (FM.moving) {
+        FM.moving = false; st.classList.remove("is-moving"); if (svg) svg.classList.remove("is-moving"); try { svg && svg.unpauseAnimations(); } catch (_) {}
+      }
+    }
+    function fmSettle(delay) {
+      clearTimeout(FM.settleTimer);
+      FM.settleTimer = setTimeout(() => {
+        if (!FM.open) return;
+        fmSetMoving(false);
+        if (FM.model) fmLayout(FM.k);
+      }, delay == null ? 120 : delay);
+    }
+    function fmStopAnim() { if (FM.animRaf) { cancelAnimationFrame(FM.animRaf); FM.animRaf = 0; } FM.anim = null; }
+    function fmAnimateTo(z, panX, panY, dur) {
+      fmStopAnim(); fmStopInertia();
+      const from = { z: FM.zoom, x: FM.panX, y: FM.panY };
+      const t0 = performance.now();
+      FM.anim = { to: { z: z, x: panX, y: panY }, t0: t0, dur: dur || 420 };
+      const step = (now) => {
+        if (!FM.anim || !FM.open) return;
+        const p = Math.min(1, (now - t0) / FM.anim.dur);
+        const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        FM.zoom = from.z + (z - from.z) * e;
+        FM.panX = from.x + (panX - from.x) * e;
+        FM.panY = from.y + (panY - from.y) * e;
+        fmClampPan();
+        fmSetMoving(true);
+        fmApplyView();
+        if (p < 1) FM.animRaf = requestAnimationFrame(step);
+        else { FM.anim = null; FM.animRaf = 0; fmSettle(80); }
+      };
+      FM.animRaf = requestAnimationFrame(step);
+    }
+    function fmFitAll(animate) {
+      if (!FM.model) return;
+      if (animate) { fmAnimateTo(1, 0, 0, 420); return; }
+      fmStopAnim(); fmStopInertia();
+      FM.zoom = 1; FM.panX = 0; FM.panY = 0;
+      fmClampPan();
+      fmSetMoving(false);
+      fmApplyView();
+      fmLayout(FM.k);
+    }
+    function fmZoomAt(factor, cx, cy) {
+      const m = FM.model; if (!m) return;
+      fmStopInertia(); fmStopAnim();
+      fmStageSize();
+      const sw = FM.sw || 390, sh = FM.sh || 400, baseK = fmBaseK();
+      const oldK = baseK * FM.zoom;
+      const px = cx == null ? sw / 2 : cx, py = cy == null ? sh / 2 : cy;
+      const offX = (sw - m.W * oldK) / 2 + FM.panX, offY = (sh - m.H * oldK) / 2 + FM.panY;
+      const wx = (px - offX) / oldK, wy = (py - offY) / oldK;
+      FM.zoom = fmClamp(FM.zoom * factor, 1, 12);
+      const nk = baseK * FM.zoom;
+      FM.panX = px - wx * nk - (sw - m.W * nk) / 2;
+      FM.panY = py - wy * nk - (sh - m.H * nk) / 2;
+      fmClampPan();
+      fmSetMoving(true);
+      fmApplyView();
+      fmSettle(140);
+    }
+
+    /* ── 포인터 · 터치 · 관성 · 휠 ────────────────────────── */
+    const fmPtrs = new Map();
+    let fmDrag = null, fmPinch = null, fmMoved = false, fmTouchBlock = false;
+    function fmPanIgnore(e) {
+      const t = e.target; if (!t || !t.closest) return false;
+      return !!t.closest(".mg-tools, .fm-pop, .fm-empty, button, a, input, textarea, select");
+    }
+    function fmLocalPoint(e) {
+      const r = FM.stageRect || (FM.stageRect = fmEl("fmStage").getBoundingClientRect());
+      return [e.clientX - r.left, e.clientY - r.top];
+    }
+    function fmStopInertia() { if (FM.inertiaRaf) { cancelAnimationFrame(FM.inertiaRaf); FM.inertiaRaf = 0; } FM.inertia = null; }
+    function fmStartInertia(vx, vy) {
+      fmStopInertia();
+      if (Math.hypot(vx, vy) < 0.05) return;
+      clearTimeout(FM.settleTimer);
+      FM.inertia = { vx: vx, vy: vy, last: performance.now() };
+      fmSetMoving(true);
+      FM.inertiaRaf = requestAnimationFrame(fmInertiaStep);
+    }
+    function fmInertiaStep(now) {
+      const st = FM.inertia; if (!st) return;
+      const dt = Math.min(40, Math.max(1, now - st.last)); st.last = now;
+      const dec = Math.pow(0.93, dt / 16.67);
+      st.vx *= dec; st.vy *= dec;
+      const nx = FM.panX + st.vx * dt, ny = FM.panY + st.vy * dt;
+      FM.panX = nx; FM.panY = ny;
+      fmClampPan();
+      if (FM.panX !== nx) st.vx = 0;
+      if (FM.panY !== ny) st.vy = 0;
+      fmApplyView();
+      if (Math.hypot(st.vx, st.vy) < 0.02) { fmStopInertia(); fmSettle(140); return; }
+      FM.inertiaRaf = requestAnimationFrame(fmInertiaStep);
+    }
+    function fmDragVelocity() {
+      if (!fmDrag || !fmDrag.samples) return null;
+      const s = fmDrag.samples, n = s.length; if (n < 2) return null;
+      const now = performance.now(), last = s[n - 1];
+      if (now - last[2] > 85) return null;
+      let first = last;
+      for (let i = n - 2; i >= 0; i -= 1) { if (last[2] - s[i][2] > 100) break; first = s[i]; }
+      const dt = last[2] - first[2]; if (dt < 10) return null;
+      let vx = (last[0] - first[0]) / dt, vy = (last[1] - first[1]) / dt;
+      const sp = Math.hypot(vx, vy), cap = 5.5;
+      if (sp > cap) { vx *= cap / sp; vy *= cap / sp; }
+      return [vx, vy];
+    }
+    function fmOnDown(e) {
+      if (!FM.open || !FM.model) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (fmPanIgnore(e)) return;
+      fmStopInertia(); fmStopAnim();
+      const stage = fmEl("fmStage");
+      if (fmPtrs.size === 0) FM.stageRect = stage.getBoundingClientRect();
+      if (stage.setPointerCapture) { try { stage.setPointerCapture(e.pointerId); } catch (_) {} }
+      const lp = fmLocalPoint(e);
+      /* 터치 탭 뒤 브라우저가 합성 click을 쏘아, 방금 열린 팝오버 버튼을 잘못 누르는 것 방지 */
+      if (e.cancelable) { try { e.preventDefault(); } catch (_) {} }
+      fmPtrs.set(e.pointerId, lp);
+      fmMoved = false;
+      if (fmPtrs.size === 1) {
+        fmDrag = { p: lp, panX: FM.panX, panY: FM.panY, samples: [[lp[0], lp[1], performance.now()]] };
+        fmSetMoving(true);
+      } else if (fmPtrs.size === 2) {
+        const arr = Array.from(fmPtrs.values());
+        fmPinch = { d: Math.hypot(arr[0][0] - arr[1][0], arr[0][1] - arr[1][1]) || 1, zoom: FM.zoom, mid: [(arr[0][0] + arr[1][0]) / 2, (arr[0][1] + arr[1][1]) / 2] };
+      }
+    }
+    function fmOnMove(e) {
+      if (!fmPtrs.has(e.pointerId)) return;
+      const p = fmLocalPoint(e);
+      fmPtrs.set(e.pointerId, p);
+      if (fmPtrs.size === 2 && fmPinch) {
+        const arr = Array.from(fmPtrs.values());
+        const d = Math.hypot(arr[0][0] - arr[1][0], arr[0][1] - arr[1][1]) || 1;
+        const target = fmClamp(fmPinch.zoom * (d / fmPinch.d), 1, 12);
+        const factor = target / FM.zoom;
+        if (Math.abs(factor - 1) > 0.008) fmZoomAt(factor, fmPinch.mid[0], fmPinch.mid[1]);
+        fmMoved = true;
+        return;
+      }
+      if (fmPtrs.size === 1 && fmDrag) {
+        const now = performance.now();
+        if (fmDrag.samples) {
+          fmDrag.samples.push([p[0], p[1], now]);
+          while (fmDrag.samples.length > 8 || (fmDrag.samples.length > 2 && now - fmDrag.samples[0][2] > 140)) fmDrag.samples.shift();
+        }
+        const dx = p[0] - fmDrag.p[0], dy = p[1] - fmDrag.p[1];
+        if (Math.abs(dx) + Math.abs(dy) > 5) fmMoved = true;
+        if (fmMoved) {
+          FM.panX = fmDrag.panX + dx;
+          FM.panY = fmDrag.panY + dy;
+          fmClampPan();
+          fmSetMoving(true);
+          fmApplyView();
+          fmSettle(120);
+        }
+      }
+    }
+    function fmOnUp(e) {
+      const had = fmPtrs.has(e.pointerId);
+      let lp = null;
+      if (had && FM.stageRect) lp = [e.clientX - FM.stageRect.left, e.clientY - FM.stageRect.top];
+      fmPtrs.delete(e.pointerId);
+      if (fmPtrs.size < 2) fmPinch = null;
+      if (!had) return;
+      if (fmPtrs.size === 1) {
+        const rest = Array.from(fmPtrs.values())[0];
+        fmDrag = { p: rest, panX: FM.panX, panY: FM.panY, samples: [[rest[0], rest[1], performance.now()]] };
+        fmMoved = true;
+        return;
+      }
+      if (fmPtrs.size === 0) {
+        const wasDrag = fmMoved;
+        const vel = (wasDrag && e.type === "pointerup") ? fmDragVelocity() : null;
+        fmDrag = null; fmMoved = false;
+        if (vel && Math.hypot(vel[0], vel[1]) > 0.05) fmStartInertia(vel[0], vel[1]);
+        else if (wasDrag) fmSettle(120);
+        else { fmSetMoving(false); if (e.type === "pointerup" && lp) fmTap(lp); }
+      }
+    }
+    function fmOnWheel(e) {
+      if (!FM.open) return;
+      e.preventDefault();
+      if (!FM.stageRect) FM.stageRect = fmEl("fmStage").getBoundingClientRect();
+      const p = fmLocalPoint(e);
+      fmZoomAt(fmClamp(Math.pow(1.0016, -e.deltaY), 0.6, 1.6), p[0], p[1]);
+    }
+
+    /* ── 역·정류장 탭 → 팝오버 ─────────────────────────────── */
+    const FM_ALERT_MAP = {
+      construction: { ico: "🚧", lb: "공사" }, delay: { ico: "⚠", lb: "지연" }, suspension: { ico: "🚫", lb: "운휴" },
+      detour: { ico: "🧭", lb: "우회" }, info: { ico: "ℹ", lb: "안내" }
+    };
+    function fmAlertBadgeHTML(a) {
+      const sm = FM_ALERT_MAP[a.status] || FM_ALERT_MAP.info;
+      const dl = a.delayMin > 0 ? " +" + a.delayMin + "분" : "";
+      return '<span class="fm-alert-badge sev-' + esc(a.severity || "low") + '" title="' + esc(a.title || "") + '">' + sm.ico + " " + sm.lb + dl + "</span>";
+    }
+    function fmNoticeCardHTML(a) {
+      const sm = FM_ALERT_MAP[a.status] || FM_ALERT_MAP.info;
+      const extra = [];
+      if (a.lines && a.lines.length) extra.push("노선 " + a.lines.join(" · "));
+      if (a.validUntil) extra.push("~" + a.validUntil);
+      if (a.sourceName) extra.push(a.sourceName);
+      return '<div class="fm-notice-card' + (a.mode === "road" || !(a.lines && a.lines.length) ? " info" : "") + '" data-alert-status="' + esc(a.status) + '">' +
+        '<div class="fm-notice-top"><span class="fm-alert-badge sev-' + esc(a.severity || "low") + '">' + sm.ico + " " + sm.lb + (a.delayMin > 0 ? " +" + a.delayMin + "분" : "") + "</span><b>" + esc(a.title || "") + "</b></div>" +
+        ((a.detail || a.detour) ? '<div class="fm-notice-detail">' + esc(a.detail || "") + (a.detour ? " ↪ " + esc(a.detour) : "") + "</div>" : "") +
+        (extra.length ? '<div class="fm-notice-detail">' + esc(extra.join(" · ")) + "</div>" : "") + "</div>";
+    }
+    function fmAlertsFor(st) {
+      const m = FM.model, city = m.city, cs = getCity(city), isBus = st.kind === "stop";
+      const all = cityAlerts(cs).filter(a => a.status !== "normal");
+      const exact = [], line = [], wide = [];
+      for (const a of all) {
+        const sts = a.stations || [], lines = a.lines || [];
+        const hitSt = sts.includes(st.key) || (isBus && st.anchor && sts.includes(st.anchor));
+        if (hitSt) { exact.push(a); continue; }
+        if (!isBus && lines.some(l => (st.lines || []).includes(l))) { line.push(a); continue; }
+        if (isBus && (a.mode === "bus" || a.mode === "road")) {
+          if (lines.some(l => (st.routes || []).some(r => r === l || String(r).indexOf(l) >= 0))) { line.push(a); continue; }
+          if (!lines.length) { wide.push(a); continue; }
+        }
+      }
+      const list = [], seen = new Set();
+      for (const a of exact.concat(line, wide)) { const k = a.id || a.title || Math.random(); if (!seen.has(k)) { seen.add(k); list.push(a); } }
+      return { exact: exact, line: line, wide: wide, list: list };
+    }
+    function fmBuildPopHTML(st) {
+      const m = FM.model;
+      if (m.kind === "rail") return fmBuildRailPopHTML(st);
+      const city = m.city, isBus = st.kind === "stop";
+      const kindLabel = isBus ? "🚌 정류장" : "🚇 역";
+      let lineBadges = "";
+      if (!isBus) {
+        lineBadges = (st.lines || []).map(lk => { const lm = lineMeta(city, lk); return '<span class="line-badge" style="background:' + esc(lm.color) + '" title="' + esc(lm.full) + '">' + esc(lm.text) + "</span>"; }).join("");
+      } else {
+        lineBadges = (st.routes || [st.r]).map(r => '<span class="line-badge" style="background:' + esc(fmBusColor(r)) + '">🚌 ' + esc(r) + "</span>").join("");
+      }
+      const al = fmAlertsFor(st);
+      const alertBadges = al.list.slice(0, 4).map(fmAlertBadgeHTML).join("");
+      const notes = [];
+      if (isBus) {
+        if (st.anchor) notes.push("🚶 가까운 역: <b>" + esc(stationText(city, st.anchor)) + "</b>" + (st.walkMin != null ? " (도보 " + st.walkMin + "분)" : ""));
+        if (st.note) notes.push("ℹ " + esc(st.note));
+      } else {
+        notes.push("노선 " + (st.lines || []).length + "개 · " + ((st.lines || []).length > 1 ? "환승역" : "일반역"));
+      }
+      let noticesHtml;
+      if (al.list.length) noticesHtml = al.list.map(fmNoticeCardHTML).join("");
+      else {
+        const totalN = cityAlerts(getCity(city)).filter(a => a.status !== "normal").length;
+        noticesHtml = '<div class="fm-notice-card info"><div class="fm-notice-top"><b>📡 이 ' + (isBus ? "정류장" : "역") + '에 직접 해당하는 공지가 없어요</b></div><div class="fm-notice-detail">오늘은 정상 운행 기준으로 안내합니다 — 도시 전체 공지 ' + totalN + "건은 아래 공지 패널에서 확인할 수 있어요.</div></div>";
+      }
+      return '<div class="fm-pop-head"><div class="fm-pop-title"><span class="fm-pop-kind">' + kindLabel + "</span> " + biHTML({ ko: st.ko, native: st.nat }) +
+        '</div><button type="button" class="fm-pop-x" data-fmpopclose aria-label="닫기">✕</button></div>' +
+        '<div class="fm-pop-badges">' + lineBadges + alertBadges + "</div>" +
+        '<div class="fm-pop-note">' + notes.join("<br>") + "</div>" +
+        '<div class="fm-pop-btns">' +
+          '<button type="button" class="fm-btn from" data-fmset="from">🟢 출발지로 설정</button>' +
+          '<button type="button" class="fm-btn to" data-fmset="to">🔴 도착지로 설정</button>' +
+          '<button type="button" class="fm-btn notice" data-fmnotices="1" data-label="🗺️ 이 역 공지 보기">🗺️ 이 역 공지 보기</button>' +
+        "</div>" +
+        '<div class="fm-pop-notices" hidden>' + noticesHtml + "</div>" +
+        '<div class="fm-pop-msg"></div>';
+    }
+    function fmBuildRailPopHTML(st) {
+      const m = FM.model, R = m.rail;
+      const lines = (st.lines || []).map(id => m.lineById[id]).filter(Boolean);
+      const badges = lines.map(L => '<span class="line-badge" style="background:' + esc(L.color) + '">🚅 ' + esc(L.ko) + "</span>").join("");
+      let estHtml = "";
+      for (const L of lines) {
+        const idx = L.stations.indexOf(st.key);
+        const originS = R.stations[L.stations[0]] || {}, origin = originS.ko || L.stations[0];
+        if (idx === 0) {
+          const last = L.stations.length - 1, termS = R.stations[L.stations[last]] || {}, term = termS.ko || L.stations[last];
+          const e = L.est[last] || ["—", "—"];
+          estHtml += '<div class="fm-est" data-est-line="' + esc(L.id) + '"><span class="line-badge" style="background:' + esc(L.color) + '">' + esc(L.ko) + '</span><span class="fm-est-tag">참고 추정치</span>' +
+            '<span class="fm-est-row">기점 <b>' + esc(origin) + "</b> → <b>" + esc(term) + "</b> · " + esc(e[0]) + " · " + esc(e[1]) + "</span></div>";
+        } else {
+          const e = L.est[idx] || ["—", "—"];
+          estHtml += '<div class="fm-est" data-est-line="' + esc(L.id) + '"><span class="line-badge" style="background:' + esc(L.color) + '">' + esc(L.ko) + '</span><span class="fm-est-tag">참고 추정치</span>' +
+            '<span class="fm-est-row"><b>' + esc(origin) + "</b> → <b>" + esc(st.ko) + "</b> · " + esc(e[0]) + " · " + esc(e[1]) + "</span></div>";
+        }
+      }
+      let noticesHtml = "";
+      if (st.city) {
+        const cs = getCity(st.city);
+        const al = cityAlerts(cs).filter(a => a.status !== "normal");
+        noticesHtml = al.length ? al.slice(0, 8).map(fmNoticeCardHTML).join("")
+          : '<div class="fm-notice-card info"><div class="fm-notice-top"><b>📡 ' + esc(cityLabel(st.city)) + " 오늘 공지가 없어요</b></div><div class=\"fm-notice-detail\">정상 운행 기준으로 안내합니다.</div></div>";
+      }
+      const btns = st.city
+        ? '<button type="button" class="fm-btn jump" data-fmjump="' + esc(st.city) + '">🏙 ' + esc(cityLabel(st.city)) + " 길찾기로 이동</button>" +
+          '<button type="button" class="fm-btn citymap" data-fmcitymap="' + esc(st.city) + '">🚇 ' + esc(cityLabel(st.city)) + " 지하철 노선도</button>" +
+          '<button type="button" class="fm-btn notice" data-fmnotices="1" data-label="🗺️ 이 도시 공지 보기">🗺️ 이 도시 공지 보기</button>'
+        : '<div class="fm-pop-msg">이 역은 길찾기 도시 목록 밖이에요 — 지도 위 다른 주요 역을 눌러 도시로 이동할 수 있어요.</div>';
+      return '<div class="fm-pop-head"><div class="fm-pop-title"><span class="fm-pop-kind">🚅 고속열차역</span> ' + biHTML({ ko: st.ko, native: st.nat }) +
+        '</div><button type="button" class="fm-pop-x" data-fmpopclose aria-label="닫기">✕</button></div>' +
+        '<div class="fm-pop-badges">' + badges + "</div>" +
+        estHtml +
+        '<div class="fm-pop-note">※ 소요시간·요금은 노선 거리 기반 <b>참고 추정치</b>입니다 — 실제 시간·요금·운행일은 운영사 공식 안내를 확인하세요.</div>' +
+        (st.note ? '<div class="fm-pop-note">📍 ' + esc(st.note) + "</div>" : "") +
+        '<div class="fm-pop-btns">' + btns + "</div>" +
+        (st.city ? '<div class="fm-pop-notices" hidden>' + noticesHtml + "</div>" : "") +
+        '<div class="fm-pop-msg"></div>';
+    }
+    function fmTap(lp) {
+      const m = FM.model; if (!m) return;
+      const k = FM.k || fmBaseK();
+      const wx = (lp[0] - FM.offX) / k, wy = (lp[1] - FM.offY) / k;
+      let best = null, bd = Infinity;
+      for (const st of m.stations) {
+        const dpx = Math.hypot((st.x - wx) * k, (st.y - wy) * k);
+        if (dpx < bd) { bd = dpx; best = st; }
+      }
+      if (best && bd <= 26) fmOpenPop(best.key); else fmClosePop();
+    }
+    function fmOpenPop(key) {
+      const m = FM.model; if (!m) return;
+      const st = m.stations.find(s => s.key === key); if (!st) return;
+      FM.popKey = key;
+      FM.popOpenedAt = performance.now();
+      const pop = fmEl("fmPop");
+      pop.innerHTML = fmBuildPopHTML(st);
+      pop.hidden = false;
+      pop.scrollTop = 0;
+      fmLayout(FM.k);
+    }
+    function fmClosePop(silent) {
+      if (!FM.popKey && !silent) return;
+      FM.popKey = null;
+      const pop = fmEl("fmPop"); if (pop) { pop.hidden = true; pop.innerHTML = ""; }
+      if (!silent && FM.model) fmLayout(FM.k);
+    }
+    function fmPopMsg(text) {
+      const el = fmEl("fmPop"); if (!el) return;
+      const msg = el.querySelector(".fm-pop-msg"); if (msg) msg.textContent = text;
+    }
+    function fmSetPick(which) {
+      const m = FM.model; if (!m || m.kind === "rail") return;
+      const st = m.stations.find(x => x.key === FM.popKey); if (!st) return;
+      let raw = st.key;
+      if (st.kind === "stop") {
+        raw = st.anchor;
+        if (!raw) { fmPopMsg("⚠ 이 정류장은 가까운 역이 없어 출발/도착지로 설정할 수 없어요."); return; }
+      }
+      const cs = getCity(m.city);
+      if (!cs.stations.includes(raw)) { fmPopMsg("⚠ 라우팅 범위 밖 역이에요 — 다른 역을 선택해 주세요."); return; }
+      FM.sel[which] = raw; FM.sel[which + "Set"] = true;
+      fmLayout(FM.k);
+      const b = stationBi(m.city, raw);
+      const nm = (b.native && b.native !== b.ko) ? b.ko + " (" + b.native + ")" : b.ko;
+      if (FM.sel.fromSet && FM.sel.toSet) {
+        if (FM.sel.from === FM.sel.to) { FM.sel.toSet = false; fmPopMsg("⚠ 출발지와 도착지가 같습니다 — 다른 역을 선택해 주세요."); return; }
+        fmApplyPickAndClose();
+        return;
+      }
+      fmPopMsg((which === "from" ? "🟢 출발지: " : "🔴 도착지: ") + nm + (which === "from" ? " — 이제 도착지를 선택하세요." : " — 이제 출발지를 선택하세요."));
+    }
+    function fmHighlightMapBtn() {
+      document.querySelectorAll("#results .map-btn.fm-hl").forEach(b => b.classList.remove("fm-hl"));
+      const btn = document.querySelector("#results .route-card.rank-1 .map-btn") || document.querySelector("#results .map-btn");
+      if (!btn) return;
+      btn.classList.add("fm-hl");
+      try { btn.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (_) {}
+      clearTimeout(fmHlTimer);
+      fmHlTimer = setTimeout(() => btn.classList.remove("fm-hl"), 12000);
+    }
+    function fmApplyPickAndClose() {
+      const from = FM.sel.from, to = FM.sel.to, city = FM.city;
+      fmClose();
+      if (state.city !== city) switchCity(city);
+      state.from = from; state.to = to;
+      runSearch();
+      qScrollResults();
+      fmHighlightMapBtn();
+    }
+    function fmJumpCity(city) {
+      if (!city) return;
+      fmClose();
+      if (state.city !== city) switchCity(city);
+      runSearch();
+      qScrollResults();
+      fmHighlightMapBtn();
+    }
+    function fmJumpCityMap(city) {
+      if (!city) return;
+      if (state.city !== city) switchCity(city);
+      FM.city = state.city; FM.country = state.country;
+      FM.sel = { from: state.from, to: state.to, fromSet: false, toSet: false };
+      FM.popKey = null;
+      FM.mode = "subway";
+      const ov = fmEl("fmOverlay");
+      if (ov) ov.querySelectorAll(".fm-tab").forEach(b => { const on = b.dataset.fmmode === "subway"; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+      fmRender();
+    }
+
+    /* ── 헤더 · 범례 · 이벤트·테마 섹션 ───────────────────── */
+    function fmRenderHead(model) {
+      const city = state.city, cty = countryOf(city);
+      const title = fmEl("fmTitle"), sub = fmEl("fmSub");
+      if (FM.mode === "rail") {
+        const ccy = (model && model.ccy) || FM.railCountry || state.country;
+        const R = FM_RAIL[ccy] || FM_RAIL.kr;
+        title.textContent = "🚅 " + R.flag + " " + R.label + " 고속열차 노선도";
+        sub.innerHTML = "<span>도시 간 연결 · <b>" + (model ? model.stations.length : 0) + "</b>역 · <b>" + R.lines.length + "</b>노선</span><span>소요시간·요금은 <b>참고 추정치</b></span>";
+        return;
+      }
+      const lb = cityLabel(city), nat = cityNative(city);
+      const nSt = model ? model.stations.length : 0;
+      const nL = model ? model.lines.length : 0;
+      const natPart = nat && nat !== lb ? " · " + esc(nat) : "";
+      if (FM.mode === "subway") {
+        title.textContent = "🗺️ " + lb + " 지하철 전체 노선도";
+        sub.innerHTML = "<span>" + cty.flag + " " + esc(cty.label) + natPart + "</span><span><b>" + nSt + "</b>역 · <b>" + nL + "</b>노선 · 45° 도식화</span>";
+      } else {
+        title.textContent = "🗺️ " + lb + " 버스 전체 노선도";
+        if (!nSt) sub.innerHTML = "<span>" + cty.flag + " " + esc(cty.label) + natPart + "</span><span>버스 정류장 데이터 없음</span>";
+        else sub.innerHTML = "<span>" + cty.flag + " " + esc(cty.label) + natPart + "</span><span><b>" + nSt + "</b>정류장" + (nL ? " · <b>" + nL + "</b>노선" : "") + " · 45° 도식화</span>";
+      }
+    }
+    function fmRenderLegend(model) {
+      const el = fmEl("fmLegend"); if (!el) return;
+      let h = "";
+      if (FM.mode === "rail") {
+        h += ["kr", "jp", "us", "uk", "de"].map(k => {
+          const R = FM_RAIL[k];
+          return '<button type="button" class="fm-lg-chip' + (k === (FM.railCountry || "kr") ? " active" : "") + '" data-fmrailccy="' + k + '">' + R.flag + " " + esc(R.label) + " 고속열차</button>";
+        }).join("");
+        h += '<span class="fm-lg-chip">🚅 도시 간 연결</span><span class="fm-lg-chip">⏱ 소요·요금 = 참고 추정치</span>';
+      } else if (model) {
+        h += '<span class="fm-lg-chip">🟢 출발</span><span class="fm-lg-chip">🔴 도착</span><span class="fm-lg-chip">◎ 환승</span>';
+        if (FM.mode === "subway") {
+          h += model.lines.slice(0, 24).map(l => '<span class="fm-lg-chip"><span class="lg-dot" style="background:' + esc(l.color) + ';color:' + esc(l.color) + '"></span>' + esc(l.ko) + "</span>").join("");
+        } else {
+          h += model.lines.slice(0, 24).map(l => '<span class="fm-lg-chip"><span class="lg-dot" style="background:' + esc(l.color) + ';color:' + esc(l.color) + '"></span>🚌 ' + esc(l.ko) + "</span>").join("");
+        }
+      }
+      el.innerHTML = h;
+      try { el.scrollLeft = 0; } catch (_) {}
+    }
+    function fmRenderEvents(model) {
+      const titleEl = fmEl("fmEventTitle"), subEl = fmEl("fmEventSub"), box = fmEl("fmEvents");
+      if (!box) return;
+      let ccy, evs, label, modeName;
+      if (FM.mode === "rail") {
+        ccy = (model && model.ccy) || FM.railCountry || state.country;
+        const R = FM_RAIL[ccy] || FM_RAIL.kr;
+        evs = FM_EVENTS.rail[ccy] || [];
+        label = R.flag + " " + R.label; modeName = "고속열차·관광열차";
+      } else {
+        const city = state.city, cty = countryOf(city);
+        ccy = cty.id; evs = (FM_EVENTS[FM.mode] && FM_EVENTS[FM.mode][ccy]) || [];
+        label = cty.flag + " " + cty.label; modeName = FM.mode === "subway" ? "지하철" : "버스";
+      }
+      titleEl.textContent = label + " " + modeName + " 이벤트·테마";
+      subEl.textContent = FM.mode === "rail" ? "고속열차 탑승 팁 포함 · 운영사 공지 확인" : "세부 운행일·노선은 운영사 공지 확인";
+      let html = "";
+      if (FM.mode === "rail") {
+        html += '<div class="fm-tip" data-fmtip="rail"><b>' + esc(FM_RAIL_TIP.title) + "</b><ul>" + FM_RAIL_TIP.items.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></div>";
+      }
+      html += evs.map(ev => {
+        const badge = ev.badge ? '<span class="fm-ev-badge ' + esc(ev.badge[1]) + '">' + esc(ev.badge[0]) + "</span>" : "";
+        const nm = ev.ko || ev.name || "";
+        const nat = ev.nat ? ' <span class="fm-ev-nat">· ' + esc(ev.nat) + "</span>" : "";
+        const title = ev.nat ? (esc(nm) + nat) : esc(nm);
+        return '<article class="fm-ev" data-ev-ko="' + esc(nm) + '" data-ev-nat="' + esc(ev.nat || "") + '"><div class="fm-ev-top"><b>' + title + "</b>" + badge + "</div>" +
+          '<div class="fm-ev-route">📍 ' + esc(ev.route || "") + "</div>" +
+          '<div class="fm-ev-meta">🕒 ' + esc(ev.meta || "") + "</div>" +
+          '<div class="fm-ev-note">' + esc(ev.note || "") + "</div></article>";
+      }).join("");
+      box.innerHTML = html;
+      box.scrollTop = 0;
+    }
+    function fmRenderEmpty() {
+      const box = fmEl("fmEmpty"); if (!box) return;
+      const city = state.city, lb = cityLabel(city), cty = countryOf(city);
+      if (FM.mode === "bus") {
+        const others = cty.cities.filter(c => mgBusPack(c)).map(c => cityLabel(c));
+        box.innerHTML = "<b>🚌 " + esc(lb) + " 버스 정류장 데이터가 없어요</b>" +
+          "<small>이 도시는 지하철 노선도만 제공됩니다.</small>" +
+          '<button type="button" class="fm-btn citymap" data-fmsubmap="1">🚇 ' + esc(lb) + " 지하철 노선도 보기</button>" +
+          (others.length ? "<small>버스 데이터가 있는 같은 나라 도시: " + esc(others.join(" · ")) + "</small>" : "");
+      } else {
+        box.innerHTML = "<b>⚠ " + esc(lb) + " 노선도 데이터를 불러오지 못했어요</b><small>다른 탭을 선택해 보세요.</small>";
+      }
+      box.hidden = false;
+    }
+
+    /* ── 렌더 ─────────────────────────────────────────────── */
+    function fmRender() {
+      if (!FM.open) return;
+      fmClosePop(true);
+      fmEl("fmEmpty").hidden = true;
+      const city = state.city; FM.city = city; FM.country = state.country;
+      let model = null;
+      if (FM.mode === "subway") model = fmBuildSubwayModel(city);
+      else if (FM.mode === "bus") model = fmBuildBusModel(city);
+      else model = fmBuildRailModel(FM.railCountry || state.country);
+      FM.model = model;
+      FM.popKey = null;
+      fmRenderHead(model);
+      fmRenderLegend(model);
+      fmRenderEvents(model);
+      const svg = fmEl("fmSvg");
+      if (!model || !model.stations.length) {
+        svg.innerHTML = ""; svg.style.width = "0px"; svg.style.height = "0px";
+        const dyn = fmEl("fmDyn"); if (dyn) dyn.innerHTML = "";
+        fmRenderEmpty();
+        return;
+      }
+      svg.setAttribute("viewBox", "0 0 " + model.W + " " + model.H);
+      svg.style.width = model.W + "px"; svg.style.height = model.H + "px";
+      svg.setAttribute("aria-label", (FM.mode === "rail" ? "고속열차 노선도" : FM.mode === "bus" ? "버스 전체 노선도" : "지하철 전체 노선도"));
+      svg.innerHTML = fmBuildSvg(model);
+      FM.zoom = 1; FM.panX = 0; FM.panY = 0;
+      fmStageSize();
+      fmApplyView();
+      fmLayout(FM.k);
+      requestAnimationFrame(() => { if (!FM.open || FM.model !== model) return; fmStageSize(); fmClampPan(); fmApplyView(); fmLayout(FM.k); });
+      setTimeout(() => { if (!FM.open || FM.model !== model) return; fmStageSize(); fmClampPan(); fmApplyView(); fmLayout(FM.k); }, 230);
+    }
+    function fmSetMode(mode) {
+      FM.mode = mode;
+      const ov = fmEl("fmOverlay");
+      if (ov) ov.querySelectorAll(".fm-tab").forEach(b => { const on = b.dataset.fmmode === mode; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+      if (FM.open) fmRender();
+    }
+    function fmSyncEntry() {
+      document.querySelectorAll("#fmEntry [data-fmquick]").forEach(b => b.classList.toggle("active", b.dataset.fmquick === FM.entryMode));
+    }
+    function fmOpen(mode) {
+      FM.opener = document.activeElement;
+      FM.open = true;
+      if (mode) { FM.mode = mode; FM.entryMode = mode; fmSyncEntry(); }
+      FM.city = state.city; FM.country = state.country;
+      FM.railCountry = state.country;
+      FM.sel = { from: state.from, to: state.to, fromSet: false, toSet: false };
+      FM.popKey = null;
+      FM.zoom = 1; FM.panX = 0; FM.panY = 0;
+      const ov = fmEl("fmOverlay"); ov.hidden = false;
+      document.body.classList.add("mg-lock");
+      ov.querySelectorAll(".fm-tab").forEach(b => { const on = b.dataset.fmmode === FM.mode; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+      fmRender();
+      const cb = fmEl("fmClose"); if (cb) { try { cb.focus({ preventScroll: true }); } catch (_) {} }
+    }
+    function fmClose() {
+      if (!FM.open) return;
+      fmStopAnim(); fmStopInertia(); clearTimeout(FM.settleTimer);
+      FM.open = false;
+      const ov = fmEl("fmOverlay"); if (ov) ov.hidden = true;
+      document.body.classList.remove("mg-lock");
+      fmSetMoving(false);
+      fmPtrs.clear(); fmDrag = null; fmPinch = null; fmMoved = false;
+      FM.model = null; FM.popKey = null;
+      const pop = fmEl("fmPop"); if (pop) { pop.hidden = true; pop.innerHTML = ""; }
+      const dyn = fmEl("fmDyn"); if (dyn) dyn.innerHTML = "";
+      const svg = fmEl("fmSvg"); if (svg) svg.innerHTML = "";
+      if (FM.opener && document.body.contains(FM.opener)) { try { FM.opener.focus({ preventScroll: true }); } catch (_) {} }
+      FM.opener = null;
+    }
+
+    function fmBindControls() {
+      if (FM.bound) return;
+      const ov = fmEl("fmOverlay"); if (!ov) return;
+      FM.bound = true;
+      fmEl("fmClose").addEventListener("click", fmClose);
+      fmEl("fmFit").addEventListener("click", () => fmFitAll(true));
+      fmEl("fmZoomIn").addEventListener("click", () => fmZoomAt(1.45));
+      fmEl("fmZoomOut").addEventListener("click", () => fmZoomAt(1 / 1.45));
+      ov.querySelectorAll(".fm-tab").forEach(btn => btn.addEventListener("click", () => { if (btn.dataset.fmmode !== FM.mode) fmSetMode(btn.dataset.fmmode); }));
+      fmEl("fmLegend").addEventListener("click", e => {
+        const b = e.target.closest("[data-fmrailccy]"); if (!b) return;
+        FM.railCountry = b.dataset.fmrailccy; FM.popKey = null;
+        fmRender();
+      });
+      fmEl("fmPop").addEventListener("click", e => {
+        const btn = e.target.closest("[data-fmset],[data-fmnotices],[data-fmpopclose],[data-fmjump],[data-fmcitymap]");
+        if (!btn) return;
+        /* 팝오버가 막 열린 직후(터치 합성 click)의 오클릭 방지 */
+        if (!e.detail && performance.now() - FM.popOpenedAt < 380) return;
+        if (e.isTrusted && performance.now() - FM.popOpenedAt < 320) return;
+        if (btn.hasAttribute("data-fmpopclose")) { fmClosePop(); return; }
+        if (btn.hasAttribute("data-fmset")) { fmSetPick(btn.dataset.fmset); return; }
+        if (btn.hasAttribute("data-fmnotices")) {
+          const n = fmEl("fmPop").querySelector(".fm-pop-notices"); if (!n) return;
+          n.hidden = !n.hidden;
+          btn.textContent = n.hidden ? (btn.getAttribute("data-label") || "🗺️ 이 역 공지 보기") : "✕ 공지 접기";
+          return;
+        }
+        if (btn.hasAttribute("data-fmjump")) { fmJumpCity(btn.dataset.fmjump); return; }
+        if (btn.hasAttribute("data-fmcitymap")) { fmJumpCityMap(btn.dataset.fmcitymap); return; }
+      });
+      fmEl("fmEmpty").addEventListener("click", e => { if (e.target.closest("[data-fmsubmap]")) fmSetMode("subway"); });
+      ov.addEventListener("click", e => { if (e.target === ov) fmClose(); });
+      const stage = fmEl("fmStage");
+      stage.addEventListener("pointerdown", fmOnDown);
+      stage.addEventListener("pointermove", fmOnMove);
+      stage.addEventListener("pointerup", fmOnUp);
+      stage.addEventListener("pointercancel", fmOnUp);
+      stage.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && fmPtrs.has(e.pointerId)) fmOnUp(e); });
+      stage.addEventListener("wheel", fmOnWheel, { passive: false });
+      stage.addEventListener("touchstart", e => { fmTouchBlock = !fmPanIgnore(e); }, { passive: true });
+      stage.addEventListener("touchmove", e => { if (fmTouchBlock && e.cancelable) e.preventDefault(); }, { passive: false });
+      stage.addEventListener("gesturestart", e => e.preventDefault());
+      stage.addEventListener("gesturechange", e => e.preventDefault());
+      stage.addEventListener("contextmenu", e => e.preventDefault());
+      document.addEventListener("keydown", e => {
+        if (!FM.open) return;
+        if (e.key === "Escape") { e.preventDefault(); if (FM.popKey) fmClosePop(); else fmClose(); }
+      });
+      window.addEventListener("resize", () => { if (!FM.open) return; fmStageSize(); fmClampPan(); fmApplyView(); fmLayout(FM.k); });
+      if (window.ResizeObserver) {
+        try {
+          const ro = new ResizeObserver(() => { if (!FM.open) return; fmStageSize(); fmClampPan(); fmApplyView(); fmLayout(FM.k); });
+          ro.observe(stage);
+        } catch (_) {}
+      }
+      window.__collabFullMapState = function () {
+        const m = FM.model, k = FM.k || 1;
+        const vis = m ? m.stations.filter(st => { const sx = FM.offX + st.x * k, sy = FM.offY + st.y * k; return sx >= -4 && sy >= -4 && sx <= (FM.sw || 390) + 4 && sy <= (FM.sh || 400) + 4; }).length : 0;
+        return {
+          open: FM.open, mode: FM.mode, city: FM.city, country: FM.country, railCountry: FM.railCountry,
+          zoom: FM.zoom, panX: FM.panX, panY: FM.panY, offX: FM.offX, offY: FM.offY, k: FM.k, sw: FM.sw, sh: FM.sh,
+          W: m ? m.W : 0, H: m ? m.H : 0, kind: m ? m.kind : "", stations: m ? m.stations.length : 0, lines: m ? m.lines.length : 0, visibleStations: vis,
+          popKey: FM.popKey, sel: { from: FM.sel.from, to: FM.sel.to, fromSet: FM.sel.fromSet, toSet: FM.sel.toSet }, entryMode: FM.entryMode,
+          labels: document.querySelectorAll("#fmDyn .fm-lab").length
+        };
+      };
+      window.__collabFullMap = { open: fmOpen, close: fmClose, setMode: fmSetMode, state: () => window.__collabFullMapState(), openPop: fmOpenPop, tapAt: fmTap, model: () => FM.model };
+    }
+    function fmInit() {
+      const entry = fmEl("fmEntry");
+      if (entry) {
+        const openBtn = fmEl("fmOpen");
+        if (openBtn) openBtn.addEventListener("click", () => fmOpen(FM.entryMode));
+        entry.querySelectorAll("[data-fmquick]").forEach(b => b.addEventListener("click", () => {
+          FM.entryMode = b.dataset.fmquick; fmSyncEntry(); fmOpen(FM.entryMode);
+        }));
+        fmSyncEntry();
+      }
+      fmBindControls();
+    }
+// __FM_JS_END__
+
     function routeCardHTML(route, idx, plan, cs) {
       const rank = idx + 1;
       const rankSym = ["①", "②", "③"][idx] || String(rank);
@@ -3448,6 +5056,7 @@
         if (route) mgOpenRoute(route, idx, lastPlan, getCity(state.city), state.from, state.to, btn);
       });
       mgBindControls();
+      fmInit();
 
       // 초기 도시
       initTimeSelect();
@@ -4530,7 +6139,7 @@
       const ac = $("quickAc");
       const go = () => { const v = input.value.trim(); qCloseAc(); if (!v) { qResetHint(); return; } qRun(v); };
       const scheduleAc = () => { clearTimeout(QA.timer); QA.timer = setTimeout(() => qAcRender(input.value), 70); };
-      input.addEventListener("input", () => { if (!MG.open) scheduleAc(); });
+      input.addEventListener("input", () => { if (!MG.open && !FM.open) scheduleAc(); });
       input.addEventListener("focus", () => { if (input.value.trim()) qAcRender(input.value); });
       input.addEventListener("keydown", e => {
         if (e.isComposing) return;
