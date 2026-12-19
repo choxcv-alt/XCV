@@ -2138,7 +2138,7 @@
     .sch-station.sel .lab-ko { fill: #ffffff; }
     .sch-svg .sch-focus-ring { fill: none; stroke: #3df5b9; stroke-width: 3.4; opacity: 0.95; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: schPing 1.5s ease-out infinite; }
     @keyframes schPing { 0% { transform: scale(0.75); opacity: 0.95; } 70% { transform: scale(1.9); opacity: 0; } 100% { transform: scale(1.9); opacity: 0; } }
-    .sch-hint { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); padding: 4px 10px; border-radius: 999px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.01em; color: #a7d2ee; background: rgba(5, 12, 24, 0.72); border: 1px solid rgba(110, 180, 230, 0.22); white-space: nowrap; pointer-events: none; opacity: 0.92; transition: opacity 0.3s ease; }
+    .sch-hint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 4px 10px; border-radius: 999px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.01em; color: #a7d2ee; background: rgba(5, 12, 24, 0.72); border: 1px solid rgba(110, 180, 230, 0.22); white-space: nowrap; pointer-events: none; opacity: 0.92; transition: opacity 0.3s ease; }
     .sch-hint.gone { opacity: 0; }
     .sch-legend { display: none; position: absolute; left: 10px; bottom: 10px; pointer-events: none; display: flex; flex-direction: column; gap: 2px; padding: 6px 10px; border-radius: 10px; background: rgba(5, 12, 24, 0.66); border: 1px solid rgba(110, 180, 230, 0.18); font-size: 9.5px; font-weight: 700; color: #b9dcf5; line-height: 1.35; }
     .sch-legend b { color: #ffffff; }
@@ -6951,6 +6951,13 @@
       return pb - pa;
     });
 
+    // 현재 화면에 보이는 월드 영역 (팬·줌 반영) — 라벨이 화면 밖으로 잘리지 않게
+    var kVis = S.k || bk * S.zoom;
+    var offXv = (sw - sc.w * kVis) / 2 + S.panX;
+    var offYv = (sh - sc.h * kVis) / 2 + S.panY;
+    var visL = Math.max(0, (-offXv) / kVis), visT = Math.max(0, (-offYv) / kVis);
+    var visR = Math.min(sc.w, (sw - offXv) / kVis), visB = Math.min(sc.h, (sh - offYv) / kVis);
+
     var placed = [];
     S.stArr.forEach(function (s) {
       var r = s.isX ? 7.6 : 5.4;
@@ -7000,7 +7007,7 @@
         var top = d.dy < 0 ? s.p[1] + d.dy * (fKo * 0.9) - blockH * 0.42 : s.p[1] + d.dy * (fKo * 0.55);
         var padW = 2 + 2.4 / kNow;
         var box = [left - padW, top - fKo * 0.24 - padW * 0.4, left + w + padW, top + blockH + padW * 0.4];
-        if (box[0] < 4 || box[2] > sc.w - 4 || box[1] < fKo * 0.1 || box[3] > sc.h - fKo * 0.1) { DBG.bounds++; continue; }
+        if (box[0] < visL + 3 || box[2] > visR - 3 || box[1] < visT + fKo * 0.1 || box[3] > visB - fKo * 0.1) { DBG.bounds++; continue; }
         if (!isFocus && hits(box)) { DBG.hit++; continue; }
         var txt = g.querySelector("text");
         var koEl = g.querySelector(".lab-ko");
@@ -7176,6 +7183,7 @@
       dragStart = null;
       moved = false;
       if (!wasDrag && e.type === "pointerup") handleTap(e);
+      else if (wasDrag) { clearTimeout(S.layoutTimer); S.layoutTimer = setTimeout(layoutLabels, 90); }
     }
   }
   function onWheel(e) {
