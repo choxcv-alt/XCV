@@ -6752,10 +6752,10 @@
   });
   $('btnResSelect').addEventListener('click', function () { Audio.sfx('ui'); toSelect(); });
 
-  /* ── touch stick : 8-way tick teardown + neon flare ── */
+  /* ── touch stick : 8-way tick teardown + neon flare + anti-drift ── */
   var stickEl = $('stick'), knob = $('knob');
   var tickEls = stickEl.querySelectorAll('.tk');
-  var stickId = null, stickRect = null;
+  var stickId = null, stickRect = null, stickActiveAt = 0;
   function stickTicksReset() {
     for (var i = 0; i < tickEls.length; i++) tickEls[i].classList.remove('on');
     stickEl.style.setProperty('--tx', '50%');
@@ -6769,32 +6769,47 @@
     stickEl.style.setProperty('--tx', px.toFixed(1) + '%');
     stickEl.style.setProperty('--ty', py.toFixed(1) + '%');
   }
+  function stickClearInputs() {
+    human.left = human.right = human.up = human.down = false;
+    human.ax = 0; human.ay = 0;
+    buf.up = 0;
+  }
+  function forceStickReset() {
+    stickId = null;
+    stickRect = null;
+    stickEl.classList.remove('active');
+    knob.style.transform = 'translate(-50%, -50%)';
+    stickClearInputs();
+    stickTicksReset();
+  }
   function stickSet(dx, dy, max) {
-    knob.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px))';
     var m = max || 52;
     var len = Math.hypot(dx, dy);
-    var dead = m * .16;
+    var dead = m * .24;
     if (len < dead) {
-      human.left = human.right = human.up = human.down = false;
-      human.ax = 0; human.ay = 0;
+      knob.style.transform = 'translate(-50%, -50%)';
+      stickClearInputs();
       stickTicksReset();
       return;
     }
+    knob.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px))';
     var mag = Math.min(1, (len - dead) / (m - dead));
     var nx = (dx / len) * mag;
     var ny = (dy / len) * mag;
-    human.ax = nx;
-    human.ay = ny;
-    human.left  = nx < -0.22;
-    human.right = nx >  0.22;
-    human.up    = ny < -0.32;
-    human.down  = ny >  0.28;
+    human.ax = Math.abs(nx) < 0.08 ? 0 : nx;
+    human.ay = Math.abs(ny) < 0.08 ? 0 : ny;
+    human.left  = nx < -0.26;
+    human.right = nx >  0.26;
+    human.up    = ny < -0.38;
+    human.down  = ny >  0.34;
     if (human.up) buf.up = .12;
     stickTicks(dx, dy, m);
   }
   function stickMove(e) {
-    if (e.pointerId !== stickId) return;
+    if (stickId === null || e.pointerId !== stickId) return;
+    if (e.pointerType === 'mouse' && e.buttons === 0) { forceStickReset(); return; }
     if (e.cancelable) e.preventDefault();
+    if (!stickRect || !stickRect.width) stickRect = stickEl.getBoundingClientRect();
     var dx = e.clientX - (stickRect.left + stickRect.width / 2);
     var dy = e.clientY - (stickRect.top + stickRect.height / 2);
     var len = Math.hypot(dx, dy);
@@ -6804,8 +6819,13 @@
   }
   stickEl.addEventListener('pointerdown', function (e) {
     e.preventDefault();
-    if (stickId !== null) return;
+    if (stickId !== null && e.pointerId !== stickId) {
+      /* recover if a previous pointer was silently dropped by iOS */
+      if (Date.now() - stickActiveAt > 1200) forceStickReset();
+      else return;
+    }
     stickId = e.pointerId;
+    stickActiveAt = Date.now();
     stickEl.classList.add('active');
     try { stickEl.setPointerCapture(e.pointerId); } catch (err) { }
     stickRect = stickEl.getBoundingClientRect();
@@ -6814,16 +6834,27 @@
   }, { passive: false });
   stickEl.addEventListener('pointermove', stickMove, { passive: false });
   function stickEnd(e) {
-    if (e.pointerId !== stickId) return;
-    stickId = null;
-    stickEl.classList.remove('active');
-    stickSet(0, 0, 52);
-    human.left = human.right = human.up = human.down = false;
-    human.ax = 0; human.ay = 0;
+    if (stickId === null) return;
+    if (e && e.pointerId != null && e.pointerId !== stickId) return;
+    forceStickReset();
   }
   stickEl.addEventListener('pointerup', stickEnd);
   stickEl.addEventListener('pointercancel', stickEnd);
   stickEl.addEventListener('lostpointercapture', stickEnd);
+  window.addEventListener('pointerup', stickEnd);
+  window.addEventListener('pointercancel', stickEnd);
+  window.addEventListener('touchend', function (e) {
+    if (stickId !== null && (!e.touches || e.touches.length === 0)) forceStickReset();
+  }, { passive: true });
+  window.addEventListener('touchcancel', function () {
+    if (stickId !== null) forceStickReset();
+  }, { passive: true });
+  window.addEventListener('blur', forceStickReset);
+  window.addEventListener('resize', forceStickReset);
+  window.addEventListener('orientationchange', forceStickReset);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) forceStickReset();
+  });
   if (typeof tickEls.forEach !== 'function') { /* NodeList in old WebKit: plain index loop already used */ }
 
   /* ── touch buttons ─────────────────────────────── */
