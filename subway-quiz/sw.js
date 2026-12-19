@@ -1,8 +1,9 @@
-const CACHE = "subway-quiz-v9";
+const CACHE = "subway-quiz-v10";
+/* 버전 쿼리(?v=22)를 붙인 파일은 index.html의 <script src>와 같은 주소로 맞춰 미리 캐시한다 */
 const PRECACHE = [
   "./",
   "./index.html",
-  "./sch-data.js",
+  "./sch-data.js?v=22",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
@@ -57,23 +58,33 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-/* 페이지는 네트워크 먼저(새 버전 즉시 반영), 오프라인이면 캐시. 에셋은 캐시 먼저 */
+/* index.html · sch-data.js 는 항상 네트워크 먼저(옛 캐시가 남지 않게), 오프라인이면 캐시.
+   이미지 등 정적 에셋은 캐시 먼저. */
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   const isPage = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("index.html");
+  const isData = /\/(sch-data|packs)\.js$/.test(url.pathname);
 
-  if (isPage) {
+  if (isPage || isData) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: "no-store" })
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match("./index.html")))
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true }).then((cached) => {
+            if (cached) return cached;
+            if (isPage) return caches.match("./index.html");
+            return new Response("", { status: 504, statusText: "offline" });
+          })
+        )
     );
     return;
   }

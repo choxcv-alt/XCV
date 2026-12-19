@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide class="xcv-has-hubnav">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -83,6 +83,12 @@
       font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 800;
       padding: 5px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--border);
       color: var(--ink-sub); white-space: nowrap;
+    }
+    @media (max-width: 420px) {
+      header { row-gap: 5px; }
+      .header-right { gap: 4px; }
+      .icon-toggle { padding: 5px 8px; font-size: 11px; }
+      .best-pill { padding: 5px 7px; font-size: 10.5px; }
     }
 
     /* ══════════ 🗺️ 노선 지도 · 표지판 보드 ══════════ */
@@ -824,10 +830,38 @@
     .sch-pline b { font-size: 10px; font-weight: 900; }
     .sch-pop-note { margin: 7px 0 0; font-size: 11.5px; line-height: 1.45; color: #c4dff3; word-break: keep-all; }
     .sch-pop-tag { display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 6px; font-size: 9px; font-weight: 800; letter-spacing: 0.02em; background: rgba(61, 245, 185, 0.16); color: #5df5c0; border: 1px solid rgba(61, 245, 185, 0.35); vertical-align: 2px; }
-    .sch-open-top { border-color: rgba(34, 211, 238, 0.55) !important; background: linear-gradient(180deg, rgba(10, 60, 90, 0.9), rgba(6, 32, 52, 0.9)) !important; color: #8ceeff !important; box-shadow: 0 0 12px rgba(34, 211, 238, 0.25); }
-    .mh-sch { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(95, 217, 245, 0.55); background: rgba(34, 211, 238, 0.14); color: #9eeeff; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 0 10px rgba(34, 211, 238, 0.2); }
-    .mh-sch:active { background: rgba(34, 211, 238, 0.3); }
-    .pp-sch { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 4px 8px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .sch-open-top { border-color: #22d3ee !important; background: linear-gradient(180deg, #172a44, #0f172a) !important; color: #f2fdff !important; font-weight: 900 !important; box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.18), 0 0 14px rgba(34, 211, 238, 0.4), 0 2px 6px rgba(15, 23, 42, 0.35) !important; }
+    .sch-open-top:active { transform: translateY(1px); }
+    .mh-sch { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; padding: 5px 10px; border-radius: 999px; border: 1px solid #22d3ee; background: linear-gradient(180deg, #172a44, #0f172a); color: #f2fdff; font-size: 10.5px; font-weight: 900; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35), 0 0 0 2px rgba(34, 211, 238, 0.14); }
+    .mh-sch:active { transform: translateY(1px); }
+    .pp-sch { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid #22d3ee; background: linear-gradient(180deg, #172a44, #0f172a); color: #f2fdff; font-size: 11px; font-weight: 900; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.4), 0 0 0 2px rgba(34, 211, 238, 0.18); }
+    .pp-sch:active { transform: translateY(1px); }
+
+    /* ═══════════ ⇄ 허브 | 🚇 지하철 | 🚌 버스 — 웹·통합앱 공용 상단 전환 바 ═══════════ */
+    html.xcv-has-hubnav body { padding-top: calc(36px + env(safe-area-inset-top)) !important; }
+    #xcvHubNav { position: fixed; top: 0; left: 0; right: 0; z-index: 99990; box-sizing: border-box;
+      height: calc(36px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 8px 0;
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(7, 11, 20, 0.94); border-bottom: 1px solid rgba(120, 200, 255, 0.26);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+      color: #eaf6ff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    #xcvHubNav a { display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 25px; padding: 0 10px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+      font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1;
+      color: #cfe6ff; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.12s ease, background 0.2s ease; }
+    #xcvHubNav a:active { transform: scale(0.94); }
+    #xcvHubNav a.hub { color: #ffe27a; border-color: rgba(255, 210, 60, 0.5); background: rgba(255, 210, 60, 0.10); }
+    #xcvHubNav a.sub { color: #9dffc8; border-color: rgba(61, 255, 154, 0.35); background: rgba(0, 168, 77, 0.14); }
+    #xcvHubNav a.bus { color: #a9d8ff; border-color: rgba(79, 176, 255, 0.4); background: rgba(61, 91, 171, 0.22); }
+    #xcvHubNav a.sub.active { color: #03140a; background: linear-gradient(180deg, #6dffb0, #00c45e); border-color: #b9ffd8; box-shadow: 0 0 12px rgba(0, 200, 90, 0.6); }
+    #xcvHubNav a.bus.active { color: #04101f; background: linear-gradient(180deg, #a6dcff, #3f8cff); border-color: #c9e8ff; box-shadow: 0 0 12px rgba(63, 140, 255, 0.65); }
+    #xcvHubNav .xcv-nav-spacer { flex: 1 1 auto; }
+    #xcvHubNav .xcv-nav-title { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 9px;
+      letter-spacing: 0.12em; color: #8fb4d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }
+    #xcvHubNav a:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+    @media (max-width: 360px) { #xcvHubNav .xcv-nav-title { display: none; } }
     .sch-view-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin-top: 9px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(34, 211, 238, 0.55); background: linear-gradient(180deg, rgba(14, 70, 102, 0.95), rgba(8, 40, 64, 0.95)); color: #b8f2ff; font-size: 13px; font-weight: 900; letter-spacing: -0.01em; cursor: pointer; box-shadow: 0 0 16px rgba(34, 211, 238, 0.22); }
     .sch-view-btn:active { transform: translateY(1px); }
     .sch-view-btn.hidden { display: none; }
@@ -869,6 +903,30 @@
   </style>
 </head>
 <body data-group="kr">
+  <nav id="xcvHubNav" aria-label="게임 전환 및 허브">
+    <a class="hub" href="../" aria-label="허브로 돌아가기">⇄ 허브</a>
+    <a class="sub" href="../subway-quiz/?v=22" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
+    <a class="bus active" href="../bus-quiz/?v=22" aria-label="버스정류장 맞추기로 전환" aria-current="page">🚌 버스</a>
+    <span class="xcv-nav-spacer"></span>
+    <span class="xcv-nav-title">BUS · STOP QUIZ</span>
+  </nav>
+  <script>
+    /* 웹·통합앱 공용 전환 바. 통합 앱에서 hub-nav.js가 주입돼도 #xcvHubNav 중복 렌더 없이 이 바 하나만 쓴다. */
+    (function () {
+      if (document.getElementById("xcv-hubnav")) { var dup = document.getElementById("xcvHubNav"); if (dup) dup.remove(); window.__xcvHubNavReady = true; return; }
+      window.__xcvHubNavReady = true;
+      var p = String(location.pathname || "");
+      /* 통합 앱 번들(www/subway/index.html, www/bus/index.html)에서는 ../subway/index.html 구조 */
+      var bundle = !/quiz/.test(p) && /\/(subway|bus)(\/|$)/.test(p);
+      if (bundle) {
+        var nav = document.getElementById("xcvHubNav");
+        var a = nav ? nav.querySelectorAll("a") : [];
+        if (a[0]) a[0].setAttribute("href", "../index.html");
+        if (a[1]) a[1].setAttribute("href", "../subway/index.html");
+        if (a[2]) a[2].setAttribute("href", "../bus/index.html");
+      }
+    })();
+  </script>
   <div class="wrap">
     <header>
       <div class="brand">
@@ -1024,8 +1082,8 @@
 
   <div class="fever-burst" id="feverBurst" aria-hidden="true"></div>
 
-  <script src="sch-data.js"></script>
-  <script src="packs.js"></script>
+  <script src="sch-data.js?v=22"></script>
+  <script src="packs.js?v=22"></script>
   <script>
     "use strict";
     const PACKS = window.BUS_PACKS;
