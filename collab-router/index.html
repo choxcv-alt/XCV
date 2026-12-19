@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="ko" class="xcv-has-hubnav">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🚇×🚌 통합 콜라보 길찾기 — XCV</title>
+<meta name="theme-color" content="#070b14">
+<style>
+  :root {
+    --bg: #070b14;
+    --panel: rgba(11, 19, 35, 0.86);
+    --panel2: rgba(15, 27, 48, 0.92);
+    --line: rgba(110, 200, 255, 0.24);
+    --line2: rgba(110, 200, 255, 0.42);
+    --ink: #eaf6ff;
+    --muted: #8fb1cf;
+    --dim: #5d7b98;
+    --cyan: #5fe6ff;
+    --mint: #6dffb0;
+    --amber: #ffb020;
+    --pink: #ff6ad5;
+    --violet: #b597ff;
+    --red: #ff4567;
+    --gold: #ffd23c;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  html.xcv-has-hubnav body { padding-top: calc(36px + env(safe-area-inset-top)) !important; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(1100px 420px at 15% -8%, rgba(0, 190, 255, 0.20), transparent 62%),
+      radial-gradient(900px 380px at 100% 0%, rgba(255, 70, 190, 0.13), transparent 60%),
+      radial-gradient(800px 500px at 50% 110%, rgba(110, 80, 255, 0.14), transparent 65%),
+      repeating-linear-gradient(rgba(90, 160, 220, 0.045) 0 1px, transparent 1px 30px),
+      repeating-linear-gradient(90deg, rgba(90, 160, 220, 0.045) 0 1px, transparent 1px 30px);
+    background-attachment: fixed;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,0.16) 0 1px, transparent 1px 3px);
+    mix-blend-mode: multiply;
+  }
+
+  /* ═══════════ ⇄ 허브 | 🚇 지하철 | 🚌 버스 | 🧭 통합길찾기 — 공용 상단 전환 바 ═══════════ */
+  #xcvHubNav { position: fixed; top: 0; left: 0; right: 0; z-index: 99990; box-sizing: border-box;
+    height: calc(36px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 6px 0;
+    display: flex; align-items: center; gap: 5px;
+    background: rgba(7, 11, 20, 0.95); border-bottom: 1px solid rgba(120, 200, 255, 0.26);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+    color: #eaf6ff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  #xcvHubNav a { display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+    height: 25px; padding: 0 8px; border-radius: 999px; text-decoration: none; white-space: nowrap;
+    font-size: 11px; font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+    color: #cfe6ff; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+    transition: transform 0.12s ease, background 0.2s ease; }
+  #xcvHubNav a:active { transform: scale(0.94); }
+  #xcvHubNav a.hub { color: #ffe27a; border-color: rgba(255, 210, 60, 0.5); background: rgba(255, 210, 60, 0.10); }
+  #xcvHubNav a.sub { color: #9dffc8; border-color: rgba(61, 255, 154, 0.35); background: rgba(0, 168, 77, 0.14); }
+  #xcvHubNav a.bus { color: #a9d8ff; border-color: rgba(79, 176, 255, 0.4); background: rgba(61, 91, 171, 0.22); }
+  #xcvHubNav a.route { color: #d9c8ff; border-color: rgba(181, 151, 255, 0.45); background: rgba(124, 58, 237, 0.22); }
+  #xcvHubNav a.route.active { color: #10062a; background: linear-gradient(180deg, #d8c4ff, #8f5cff); border-color: #efe4ff; box-shadow: 0 0 12px rgba(150, 100, 255, 0.75); }
+  #xcvHubNav .xcv-nav-spacer { flex: 1 1 auto; }
+  #xcvHubNav .xcv-nav-title { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 8.5px;
+    letter-spacing: 0.1em; color: #8fb4d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 24vw; }
+  #xcvHubNav a:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
+  @media (max-width: 430px) { #xcvHubNav .xcv-nav-title { display: none; } }
+
+  .wrap { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 10px 12px 40px; }
+
+  /* ═══════════ HERO ═══════════ */
+  .hero { position: relative; padding: 10px 2px 6px; }
+  .hero-kicker { font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; letter-spacing: .22em; color: var(--cyan); font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .hero-kicker::before { content: ""; width: 18px; height: 2px; background: linear-gradient(90deg, var(--cyan), transparent); box-shadow: 0 0 8px var(--cyan); }
+  .hero h1 { margin: 4px 0 8px; font-size: 27px; font-weight: 900; letter-spacing: -0.045em; line-height: 1.12;
+    background: linear-gradient(92deg, #7df9ff 0%, #9ee7ff 30%, #c7aeff 62%, #ff7ad9 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 14px rgba(95, 230, 255, 0.35)); }
+  .hero h1 span { letter-spacing: -0.03em; }
+  .led-board { display: flex; gap: 8px; align-items: stretch; }
+  .led-cell { flex: 1; min-width: 0; padding: 7px 9px 6px; border-radius: 12px; background: #05080f; border: 1px solid rgba(255, 176, 32, 0.3);
+    box-shadow: inset 0 0 18px rgba(255, 176, 32, 0.10), 0 4px 14px rgba(0,0,0,.45); display: flex; flex-direction: column; gap: 2px; }
+  .led-cell .led-cap { font-family: ui-monospace, Menlo, monospace; font-size: 8px; letter-spacing: .16em; color: #9a7430; font-weight: 800; }
+  .led-cell .led-val { font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 900; color: var(--amber); text-shadow: 0 0 10px rgba(255, 176, 32, 0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .led-cell.cyan { border-color: rgba(95, 230, 255, 0.3); box-shadow: inset 0 0 18px rgba(95, 230, 255, 0.08), 0 4px 14px rgba(0,0,0,.45); }
+  .led-cell.cyan .led-cap { color: #3a7d93; }
+  .led-cell.cyan .led-val { color: var(--cyan); text-shadow: 0 0 10px rgba(95, 230, 255, 0.7); }
+  .ticker { margin-top: 8px; overflow: hidden; border-radius: 999px; border: 1px solid rgba(110, 200, 255, 0.22); background: rgba(5, 10, 20, 0.8); padding: 5px 0; }
+  .ticker-track { display: inline-block; white-space: nowrap; font-size: 11px; font-weight: 800; color: #a9d2f0; letter-spacing: .01em;
+    animation: tick 22s linear infinite; padding-left: 100%; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; padding-left: 10px; } }
+
+  /* ═══════════ PANELS ═══════════ */
+  .panel { position: relative; margin-top: 10px; padding: 12px; border-radius: 18px;
+    background: linear-gradient(180deg, rgba(14, 24, 44, 0.92), rgba(8, 14, 27, 0.92));
+    border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
+  .panel::before { content: ""; position: absolute; left: 14px; right: 14px; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, rgba(95, 230, 255, .65), transparent); }
+  .p-head { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+  .p-title { font-size: 13px; font-weight: 900; letter-spacing: -0.02em; color: #dff1ff; display: flex; align-items: center; gap: 6px; }
+  .p-title .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+  .p-sub { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-left: auto; text-align: right; }
+
+  /* 나라 탭 */
+  .nation-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .nation-tab { appearance: none; cursor: pointer; border-radius: 12px; padding: 7px 2px 6px; border: 1px solid rgba(140, 190, 240, 0.22);
+    background: rgba(255, 255, 255, 0.04); color: #cfe4f7; display: flex; flex-direction: column; align-items: center; gap: 1px; font-family: inherit; transition: all .15s ease; }
+  .nation-tab .nf { font-size: 17px; line-height: 1.1; }
+  .nation-tab .nl { font-size: 10.5px; font-weight: 900; letter-spacing: -0.02em; }
+  .nation-tab .nn { font-size: 8px; color: var(--dim); font-weight: 700; letter-spacing: -0.01em; }
+  .nation-tab.active { border-color: var(--cyan); background: linear-gradient(180deg, rgba(95, 230, 255, 0.28), rgba(40, 100, 160, 0.22)); color: #fff;
+    box-shadow: 0 0 14px rgba(95, 230, 255, 0.42); transform: translateY(-1px); }
+  .nation-tab.active .nn { color: #bfeaff; }
+
+  .city-chips { display: flex; gap: 6px; margin-top: 9px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+  .city-chips::-webkit-scrollbar { display: none; }
+  .city-chip { flex: 0 0 auto; cursor: pointer; border-radius: 999px; padding: 6px 11px; border: 1px solid rgba(140, 190, 240, 0.24);
+    background: rgba(255, 255, 255, 0.05); color: #cfe4f7; font-size: 11.5px; font-weight: 800; font-family: inherit; display: inline-flex; align-items: baseline; gap: 5px; white-space: nowrap; }
+  .city-chip .nat { font-size: 9.5px; color: var(--dim); font-weight: 700; }
+  .city-chip.active { border-color: var(--mint); background: linear-gradient(180deg, rgba(109, 255, 176, 0.26), rgba(0, 120, 70, 0.24)); color: #eafff5; box-shadow: 0 0 12px rgba(109, 255, 176, 0.4); }
+  .city-chip.active .nat { color: #b7ffdc; }
+  .city-notice { margin-top: 8px; font-size: 11px; font-weight: 700; color: #b9d6ef; display: flex; gap: 6px; align-items: flex-start; padding: 7px 9px; border-radius: 12px; background: rgba(5, 10, 20, 0.55); border: 1px dashed rgba(110, 200, 255, 0.25); }
+  .city-notice .cn-ico { flex: 0 0 auto; }
+  .city-notice.warn { border-color: rgba(255, 176, 32, 0.5); color: #ffe6b8; background: rgba(60, 38, 6, 0.35); }
+
+  /* 출발/도착 */
+  .dest-grid { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 6px; align-items: start; }
+  .dest-label { font-size: 10px; font-weight: 900; letter-spacing: .08em; color: var(--cyan); margin-bottom: 4px; display: flex; gap: 5px; align-items: center; }
+  .dest-label.to { color: var(--pink); }
+  .searchbox { position: relative; }
+  .searchbox .dest-value { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; min-height: 42px; padding: 8px 10px; border-radius: 12px; border: 1px solid rgba(110, 200, 255, 0.32);
+    background: rgba(4, 9, 18, 0.9); color: var(--ink); font-size: 12.5px; font-weight: 800; line-height: 1.3; cursor: text; word-break: keep-all; overflow-wrap: anywhere; }
+  .searchbox .dest-value .bi { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; }
+  .searchbox .dest-value .bi-ko { font-size: 13px; }
+  .searchbox .dest-value .bi-nat { font-size: 11px; }
+  .searchbox input { display: none; width: 100%; height: 42px; padding: 0 10px; border-radius: 12px; border: 1px solid rgba(110, 200, 255, 0.32);
+    background: rgba(4, 9, 18, 0.9); color: var(--ink); font-family: inherit; font-size: 12.5px; font-weight: 800; outline: none; }
+  .searchbox.editing input { display: block; }
+  .searchbox.editing .dest-value { display: none; }
+  .searchbox input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(95, 230, 255, 0.16), 0 0 14px rgba(95, 230, 255, 0.25); }
+  .searchbox input::placeholder { color: #58758f; font-weight: 700; }
+  .autolist { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 40; max-height: 240px; overflow-y: auto; border-radius: 14px; padding: 5px;
+    background: #0a1424; border: 1px solid var(--line2); box-shadow: 0 16px 34px rgba(0,0,0,.65), 0 0 0 3px rgba(95, 230, 255, 0.10); display: none; }
+  .autolist.open { display: block; }
+  .auto-item { display: block; width: 100%; text-align: left; cursor: pointer; border: 0; background: transparent; color: var(--ink); font-family: inherit; padding: 8px 8px; border-radius: 10px; }
+  .auto-item:hover, .auto-item:focus-visible, .auto-item.sel { background: rgba(95, 230, 255, 0.14); outline: none; }
+  .auto-item .ai-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; font-size: 13px; font-weight: 900; line-height: 1.3; }
+  .auto-item .ai-lines { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .auto-item .ai-none { font-size: 11px; color: var(--muted); font-weight: 700; padding: 8px; }
+  .line-dot { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 16px; padding: 0 5px; border-radius: 5px; font-size: 9px; font-weight: 900; color: #fff; letter-spacing: -0.02em; text-shadow: 0 1px 2px rgba(0,0,0,.55); }
+  .swap-btn { margin-top: 20px; width: 40px; height: 42px; border-radius: 12px; cursor: pointer; border: 1px solid rgba(181, 151, 255, 0.5);
+    background: linear-gradient(180deg, rgba(60, 40, 110, 0.9), rgba(30, 20, 60, 0.9)); color: #e6d8ff; font-size: 17px; font-weight: 900; box-shadow: 0 0 12px rgba(150, 100, 255, 0.25); }
+  .swap-btn:active { transform: scale(0.94); }
+
+  /* 칩 공통 */
+  .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip-row + .chip-row, .sub-label + .chip-row { margin-top: 6px; }
+  .sub-label { margin: 11px 0 4px; font-size: 10px; font-weight: 900; letter-spacing: .08em; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .sub-label b { color: var(--cyan); }
+  .chip { cursor: pointer; border-radius: 999px; padding: 6px 10px; border: 1px solid rgba(140, 190, 240, 0.24);
+    background: rgba(255, 255, 255, 0.05); color: #cfe4f7; font-size: 11px; font-weight: 800; font-family: inherit; white-space: nowrap; }
+  .chip.active { border-color: var(--cyan); background: linear-gradient(180deg, rgba(95, 230, 255, 0.3), rgba(30, 90, 140, 0.28)); color: #fff; box-shadow: 0 0 12px rgba(95, 230, 255, 0.4); }
+  .chip.mode.active { border-color: var(--gold); background: linear-gradient(180deg, rgba(255, 210, 60, 0.28), rgba(110, 80, 10, 0.3)); box-shadow: 0 0 12px rgba(255, 210, 60, 0.4); }
+  .chip.date.active { border-color: var(--mint); background: linear-gradient(180deg, rgba(109, 255, 176, 0.24), rgba(0, 110, 65, 0.26)); box-shadow: 0 0 12px rgba(109, 255, 176, 0.35); }
+  .chip.time.active { border-color: var(--violet); background: linear-gradient(180deg, rgba(181, 151, 255, 0.28), rgba(70, 45, 130, 0.28)); box-shadow: 0 0 12px rgba(181, 151, 255, 0.4); }
+  .time-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .time-row input[type="time"] { height: 34px; padding: 0 8px; border-radius: 10px; border: 1px solid rgba(181, 151, 255, 0.45); background: rgba(4, 9, 18, 0.9); color: #e6dbff; font-family: ui-monospace, Menlo, monospace; font-weight: 900; font-size: 12.5px; }
+  .toggle-row { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 13px;
+    background: rgba(4, 9, 18, 0.62); border: 1px solid rgba(255, 176, 32, 0.35); }
+  .toggle-row .tlabel { font-size: 12px; font-weight: 900; color: #ffe2ad; display: flex; align-items: center; gap: 6px; }
+  .toggle-row .tdesc { font-size: 9.5px; color: #b59a6c; font-weight: 700; margin-top: 1px; }
+  .switch { position: relative; flex: 0 0 auto; width: 48px; height: 27px; }
+  .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 2; }
+  .switch .track { position: absolute; inset: 0; border-radius: 999px; background: #1b2740; border: 1px solid rgba(140,190,240,.3); transition: background .18s ease; }
+  .switch .track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 21px; height: 21px; border-radius: 50%; background: #8ea7c0; transition: transform .18s ease, background .18s ease; box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+  .switch input:checked + .track { background: linear-gradient(180deg, #ffcf5a, #e08a00); border-color: #ffe9a6; box-shadow: 0 0 12px rgba(255, 176, 32, 0.55); }
+  .switch input:checked + .track::after { transform: translateX(21px); background: #fff8e1; }
+  .search-btn { margin-top: 11px; width: 100%; height: 48px; border-radius: 14px; cursor: pointer; border: 1px solid #bff4ff;
+    background: linear-gradient(180deg, #63f0ff 0%, #1e9bd8 55%, #1358a8 100%); color: #031222; font-family: inherit; font-size: 15px; font-weight: 900; letter-spacing: -0.02em;
+    box-shadow: 0 6px 20px rgba(30, 155, 216, 0.45), inset 0 1px 0 rgba(255,255,255,.55); }
+  .search-btn:active { transform: translateY(1px); }
+
+  /* 공사 테스트 */
+  .test-panel { border-color: rgba(255, 120, 100, 0.34); }
+  .test-panel::before { background: linear-gradient(90deg, transparent, rgba(255, 120, 100, .7), transparent); }
+  .test-lines { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+  .test-line { cursor: pointer; border-radius: 10px; padding: 5px 8px 5px 5px; border: 1px solid rgba(140, 190, 240, 0.25); background: rgba(255,255,255,.05);
+    display: inline-flex; align-items: center; gap: 6px; font-family: inherit; color: #d9ecff; font-size: 11px; font-weight: 900; }
+  .test-line .tl-mark { font-size: 10px; color: var(--dim); font-weight: 800; }
+  .test-line.block { border-color: var(--red); background: rgba(255, 69, 103, 0.18); box-shadow: 0 0 12px rgba(255, 69, 103, 0.35); color: #ffd5dd; }
+  .test-line.block .tl-mark { color: #ff9db0; }
+  .test-line.delay { border-color: var(--amber); background: rgba(255, 176, 32, 0.16); box-shadow: 0 0 12px rgba(255, 176, 32, 0.3); color: #ffe6b5; }
+  .test-line.delay .tl-mark { color: #ffd27a; }
+  .test-hint { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 7px; line-height: 1.5; }
+  .test-hint b { color: #ffb0a4; }
+  .test-reset { cursor: pointer; border-radius: 999px; padding: 4px 9px; border: 1px solid rgba(140,190,240,.3); background: rgba(255,255,255,.05); color: #cfe4f7; font-family: inherit; font-size: 10px; font-weight: 800; }
+  .test-active-banner { margin-top: 8px; padding: 7px 10px; border-radius: 11px; font-size: 11px; font-weight: 900; color: #ffd7de; background: rgba(70, 12, 26, 0.55); border: 1px solid rgba(255, 90, 120, 0.5); display: none; }
+  .test-active-banner.show { display: block; }
+
+  /* ═══════════ 결과 카드 ═══════════ */
+  #results { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .res-caption { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 900; color: #bfe2ff; padding: 0 3px; }
+  .res-caption .rc-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(110,200,255,.5), transparent); }
+  .route-card { position: relative; border-radius: 18px; padding: 12px 12px 11px; background: linear-gradient(180deg, rgba(14, 25, 46, 0.96), rgba(7, 13, 26, 0.96));
+    border: 1px solid var(--line2); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,.06); overflow: hidden; }
+  .route-card::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #5fe6ff, #8f5cff, #ff6ad5); opacity: .85; }
+  .route-card.rank-1 { border-color: rgba(255, 210, 60, 0.6); box-shadow: 0 0 22px rgba(255, 210, 60, 0.18), 0 12px 30px rgba(0,0,0,.55); }
+  .route-card.rank-1::after { background: linear-gradient(90deg, #ffd23c, #ff9a3c, #ff6a8a); }
+  .route-card.rank-2::after { background: linear-gradient(90deg, #5fe6ff, #4aa8ff); }
+  .route-card.rank-3::after { background: linear-gradient(90deg, #b597ff, #ff6ad5); }
+  .rc-head { display: flex; align-items: center; gap: 8px; }
+  .rc-rank { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-size: 17px; font-weight: 900; color: #06111f;
+    background: linear-gradient(180deg, #b9ecff, #5aa9e8); box-shadow: 0 0 12px rgba(95,230,255,.45); }
+  .route-card.rank-1 .rc-rank { background: linear-gradient(180deg, #ffe89a, #ffb020); box-shadow: 0 0 14px rgba(255, 176, 32, .6); }
+  .route-card.rank-3 .rc-rank { background: linear-gradient(180deg, #e3d5ff, #a47bff); box-shadow: 0 0 14px rgba(164, 123, 255, .55); }
+  .rc-title-wrap { flex: 1; min-width: 0; }
+  .rc-title { font-size: 14.5px; font-weight: 900; letter-spacing: -0.03em; color: #f2fbff; line-height: 1.25; }
+  .rc-sub { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 2px; line-height: 1.35; }
+  .rc-led { flex: 0 0 auto; text-align: right; }
+  .rc-led .rc-unit { font-size: 10px; font-weight: 900; color: var(--amber); margin-left: 3px; }
+
+  /* 7세그먼트 LED */
+  .seg7 { display: inline-flex; align-items: flex-end; gap: 3px; padding: 5px 7px 4px; border-radius: 9px; background: #04070d; border: 1px solid rgba(255, 176, 32, 0.35); box-shadow: inset 0 0 12px rgba(255, 176, 32, 0.12); }
+  .d7 { position: relative; width: 13px; height: 23px; }
+  .d7 i { position: absolute; display: block; background: rgba(255, 176, 32, 0.13); border-radius: 2px; }
+  .d7 i.on { background: #ffb020; box-shadow: 0 0 6px rgba(255, 176, 32, 0.85); }
+  .d7 .a { top: 0; left: 2px; width: 9px; height: 2.6px; }
+  .d7 .b { top: 2.2px; right: 0; width: 3px; height: 9px; }
+  .d7 .c { bottom: 2.2px; right: 0; width: 3px; height: 9px; }
+  .d7 .d { bottom: 0; left: 2px; width: 9px; height: 2.6px; }
+  .d7 .e { bottom: 2.2px; left: 0; width: 3px; height: 9px; }
+  .d7 .f { top: 2.2px; left: 0; width: 3px; height: 9px; }
+  .d7 .g { top: 10.2px; left: 2px; width: 9px; height: 2.6px; }
+  .seg7 .d7.colon { width: 5px; }
+  .seg7 .d7.colon i { left: 1px; width: 3px; height: 3px; border-radius: 50%; background: #ffb020; box-shadow: 0 0 6px rgba(255,176,32,.85); }
+  .seg7 .d7.colon .c1 { top: 6px; } .seg7 .d7.colon .c2 { bottom: 6px; }
+  .seg7.small .d7 { width: 10px; height: 18px; }
+  .seg7.small .d7 .a { width: 7px; left: 1.5px; height: 2.2px; } .seg7.small .d7 .d { width: 7px; left: 1.5px; height: 2.2px; }
+  .seg7.small .d7 .g { width: 7px; left: 1.5px; top: 8px; height: 2.2px; }
+  .seg7.small .d7 .b, .seg7.small .d7 .c, .seg7.small .d7 .e, .seg7.small .d7 .f { width: 2.4px; height: 7px; }
+  .seg7.small .d7 .b { right: 0; } .seg7.small .d7 .c { right: 0; } .seg7.small .d7 .e { left: 0; } .seg7.small .d7 .f { left: 0; }
+  .seg7.small .d7 .b { top: 1.6px; } .seg7.small .d7 .f { top: 1.6px; } .seg7.small .d7 .c { bottom: 1.6px; } .seg7.small .d7 .e { bottom: 1.6px; }
+  .seg7.cool { border-color: rgba(95, 230, 255, 0.4); box-shadow: inset 0 0 12px rgba(95, 230, 255, 0.12); }
+  .seg7.cool .d7 i.on { background: #5fe6ff; box-shadow: 0 0 6px rgba(95, 230, 255, 0.85); }
+
+  .rc-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .led-badge { display: inline-flex; align-items: center; gap: 4px; font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 9.5px; font-weight: 900; letter-spacing: .02em;
+    padding: 4px 7px; border-radius: 7px; border: 1px solid; line-height: 1.25; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; max-width: 100%; }
+  .led-badge.warn { color: #ffd7de; border-color: rgba(255, 90, 120, 0.75); background: rgba(120, 18, 38, 0.55); text-shadow: 0 0 8px rgba(255, 90, 120, 0.8); box-shadow: 0 0 10px rgba(255, 90, 120, 0.25); }
+  .led-badge.amber { color: #ffe6b0; border-color: rgba(255, 176, 32, 0.7); background: rgba(90, 56, 6, 0.55); text-shadow: 0 0 8px rgba(255, 176, 32, 0.8); }
+  .led-badge.mint { color: #c9ffe4; border-color: rgba(109, 255, 176, 0.6); background: rgba(6, 70, 42, 0.55); text-shadow: 0 0 8px rgba(109, 255, 176, 0.7); }
+  .led-badge.violet { color: #e5d8ff; border-color: rgba(181, 151, 255, 0.65); background: rgba(48, 28, 95, 0.6); text-shadow: 0 0 8px rgba(181, 151, 255, 0.7); }
+  .led-badge.blink { animation: ledblink 1.2s steps(2, start) infinite; }
+  @keyframes ledblink { 50% { opacity: .55; } }
+  @media (prefers-reduced-motion: reduce) { .led-badge.blink { animation: none; } }
+
+  .rc-stats { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; padding: 7px 9px; border-radius: 11px; background: rgba(4, 9, 18, 0.6); border: 1px solid rgba(110, 200, 255, 0.14); font-size: 11px; font-weight: 800; color: #cfe4f7; }
+  .rc-stats b { color: #fff; }
+
+  /* 타임라인 */
+  .rc-timeline { margin-top: 9px; display: flex; flex-direction: column; gap: 0; }
+  .leg { position: relative; padding: 7px 0 7px 24px; border-left: 2px dotted rgba(110, 200, 255, 0.25); margin-left: 9px; }
+  .leg:last-child { border-left-color: transparent; }
+  .leg::before { content: ""; position: absolute; left: -7px; top: 12px; width: 12px; height: 12px; border-radius: 50%; background: #0a1425; border: 2px solid var(--cyan); box-shadow: 0 0 8px rgba(95, 230, 255, 0.6); }
+  .leg.leg-subway::before { border-color: #ffd23c; box-shadow: 0 0 8px rgba(255,210,60,.6); }
+  .leg.leg-bus::before { border-color: #6dffb0; box-shadow: 0 0 8px rgba(109,255,176,.6); }
+  .leg.leg-walk::before { border-color: #8fb1cf; box-shadow: none; width: 9px; height: 9px; left: -5.5px; top: 14px; background: #15243a; }
+  .leg.leg-transfer::before { border-color: #b597ff; box-shadow: 0 0 8px rgba(181,151,255,.6); width: 10px; height: 10px; left: -6px; top: 14px; background: #1a1230; }
+  .leg-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; }
+  .line-badge { display: inline-flex; align-items: center; justify-content: center; min-height: 19px; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 900; color: #fff; letter-spacing: -0.02em; box-shadow: 0 2px 6px rgba(0,0,0,.45); text-shadow: 0 1px 2px rgba(0,0,0,.5); white-space: nowrap; }
+  .line-badge.bus-badge { background: linear-gradient(180deg, #1f7a4d, #12502f); border: 1px solid #6dffb0; color: #e9fff3; text-shadow: none; }
+  .leg-min { margin-left: auto; font-family: ui-monospace, Menlo, monospace; font-weight: 900; font-size: 12px; color: #ffe2a0; white-space: nowrap; }
+  .leg.leg-bus .leg-min { color: #a6ffd0; }
+  .leg.leg-walk .leg-min, .leg.leg-transfer .leg-min { color: #b9d6ef; }
+  .leg-route { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin-top: 4px; font-size: 12px; font-weight: 800; color: #e6f4ff; line-height: 1.45; }
+  .leg-route .arrow { color: var(--cyan); font-weight: 900; padding: 0 1px; }
+  .leg-meta { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+  .leg-line-native { font-size: 10px; color: var(--muted); font-weight: 700; }
+
+  .bi { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 5px; max-width: 100%; }
+  .bi-ko { font-weight: 900; }
+  .bi-nat { font-weight: 700; font-size: .84em; opacity: .8; letter-spacing: .005em; }
+
+  .no-route { padding: 16px 14px; border-radius: 16px; text-align: center; font-weight: 800; color: #ffd7de; background: rgba(70, 12, 26, 0.5); border: 1px solid rgba(255, 90, 120, 0.5); font-size: 13px; line-height: 1.6; }
+  .no-route small { display: block; font-weight: 700; color: #e6b9c2; font-size: 11px; margin-top: 4px; }
+
+  /* ═══════════ 공지 카드 ═══════════ */
+  .alerts-panel { border-color: rgba(110, 200, 255, 0.32); }
+  .alerts-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 8px; }
+  .al-badge { font-family: ui-monospace, Menlo, monospace; font-size: 9.5px; font-weight: 900; padding: 4px 7px; border-radius: 7px; border: 1px solid rgba(95, 230, 255, 0.45); color: #bff2ff; background: rgba(20, 70, 95, 0.4); }
+  .al-badge.gold { border-color: rgba(255, 210, 60, 0.55); color: #ffe9a8; background: rgba(80, 58, 6, 0.4); }
+  .al-badge.mint { border-color: rgba(109, 255, 176, 0.5); color: #c8ffe2; background: rgba(8, 70, 44, 0.4); }
+  .al-badge.warn { border-color: rgba(255, 176, 32, 0.55); color: #ffe0a6; background: rgba(80, 50, 6, 0.4); }
+  .alert-list { display: flex; flex-direction: column; gap: 7px; }
+  .alert-card { padding: 9px 10px; border-radius: 13px; background: rgba(5, 10, 20, 0.62); border: 1px solid rgba(110, 200, 255, 0.2); }
+  .alert-card.normal { opacity: .82; border-style: dashed; }
+  .alert-card.conf-high { border-color: rgba(255, 90, 120, 0.5); background: rgba(40, 10, 20, 0.5); }
+  .alert-card.conf-medium { border-color: rgba(255, 176, 32, 0.42); }
+  .al-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .al-city { font-size: 10px; font-weight: 900; color: #9fdcff; border-radius: 6px; padding: 2px 6px; background: rgba(30, 90, 140, 0.4); border: 1px solid rgba(110, 200, 255, 0.3); }
+  .al-status { font-size: 9.5px; font-weight: 900; border-radius: 6px; padding: 2px 6px; border: 1px solid; font-family: ui-monospace, Menlo, monospace; }
+  .al-status.construction { color: #ffe0a6; border-color: rgba(255, 176, 32, 0.6); background: rgba(80, 50, 6, 0.45); }
+  .al-status.delay { color: #ffe0a6; border-color: rgba(255, 176, 32, 0.6); background: rgba(80, 50, 6, 0.45); }
+  .al-status.suspension { color: #ffd3dc; border-color: rgba(255, 90, 120, 0.6); background: rgba(90, 14, 30, 0.5); }
+  .al-status.detour { color: #d6e2ff; border-color: rgba(140, 170, 255, 0.6); background: rgba(30, 40, 90, 0.5); }
+  .al-status.normal { color: #a9c6de; border-color: rgba(140, 180, 220, 0.3); background: rgba(30, 45, 65, 0.4); }
+  .al-title { font-size: 12px; font-weight: 900; color: #f0f9ff; margin-top: 5px; line-height: 1.4; }
+  .al-detail { font-size: 11px; color: #b7d1e8; font-weight: 600; margin-top: 3px; line-height: 1.55; }
+  .al-detour { font-size: 10.5px; color: #b8ffe0; font-weight: 700; margin-top: 3px; line-height: 1.5; }
+  .al-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin-top: 6px; font-size: 9.5px; font-weight: 800; color: var(--muted); }
+  .al-foot a { color: #8fdcff; text-decoration: none; border-bottom: 1px dotted rgba(143, 220, 255, 0.55); }
+  .al-foot .ok { color: #9dffc8; }
+  .al-foot .unv { color: #ffcf8a; }
+  .al-valid { font-family: ui-monospace, Menlo, monospace; }
+  .alerts-country-row { display: flex; gap: 5px; overflow-x: auto; margin-bottom: 8px; scrollbar-width: none; }
+  .alerts-country-row::-webkit-scrollbar { display: none; }
+  .al-country-chip { flex: 0 0 auto; border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 800; border: 1px solid rgba(140, 190, 240, 0.24); background: rgba(255,255,255,.04); color: #cfe4f7; cursor: pointer; font-family: inherit; }
+  .al-country-chip.active { border-color: var(--cyan); color: #fff; background: rgba(40, 110, 160, 0.35); }
+  .al-country-chip b { color: var(--gold); }
+
+  footer.foot { margin-top: 14px; text-align: center; font-size: 10px; color: var(--dim); font-weight: 700; line-height: 1.6; }
+  .data-warn { margin-top: 10px; padding: 10px 12px; border-radius: 14px; font-size: 12px; font-weight: 800; color: #ffd7de; background: rgba(70, 12, 26, 0.55); border: 1px solid rgba(255, 90, 120, 0.5); display: none; }
+  .data-warn.show { display: block; }
+</style>
+</head>
+<body>
+  <nav id="xcvHubNav" aria-label="게임 전환 및 허브">
+    <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
+    <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=24" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
+    <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=24" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
+    <a class="route active" href="https://choxcv-alt.github.io/XCV/collab-router/?v=1" aria-label="통합 콜라보 길찾기" aria-current="page">🧭 통합길찾기</a>
+    <span class="xcv-nav-spacer"></span>
+    <span class="xcv-nav-title">SUBWAY×BUS · COLLAB</span>
+  </nav>
+  <script>
+    /* 웹·통합앱 공용 전환 바. 통합 앱에서 hub-nav.js가 주입돼도 #xcvHubNav 중복 렌더 없이 이 바 하나만 쓴다. */
+    (function () {
+      if (document.getElementById("xcv-hubnav")) { var dup = document.getElementById("xcvHubNav"); if (dup) dup.remove(); window.__xcvHubNavReady = true; return; }
+      window.__xcvHubNavReady = true;
+      var p = String(location.pathname || "");
+      var nav = document.getElementById("xcvHubNav");
+      var a = nav ? nav.querySelectorAll("a") : [];
+      if (/collab-router/.test(p)) {
+        if (a[0]) a[0].setAttribute("href", "../");
+        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=24");
+        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=24");
+        if (a[3]) a[3].setAttribute("href", "./?v=1");
+      } else {
+        for (var i = 0; i < a.length; i += 1) {
+          a[i].setAttribute("target", "_blank");
+          a[i].setAttribute("rel", "noopener noreferrer");
+        }
+      }
+    })();
+  </script>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-kicker">XCV TRANSIT COLLAB · 5 NATIONS</div>
+      <h1>통합 콜라보 <span>길찾기</span></h1>
+      <div class="led-board">
+        <div class="led-cell cyan"><span class="led-cap">NATION</span><span class="led-val" id="ledNation">🇰🇷 한국</span></div>
+        <div class="led-cell cyan"><span class="led-cap">CITY</span><span class="led-val" id="ledCity">서울·경기</span></div>
+        <div class="led-cell"><span class="led-cap">ALERTS UPDATED</span><span class="led-val" id="ledUpdated">2026-12-19</span></div>
+      </div>
+      <div class="ticker"><div class="ticker-track">⚡ 지하철 급행 + 🚌 버스 콜라보 최단 경로 탐색 · 🚧 공사·지연 자동 우회 · 📡 alerts.json 매일 오전 10시 자동 업데이트 · 🌍 한국 · 日本 · USA · UK · Deutschland 39개 도시 · 100% 오프라인 라우팅 ·</div></div>
+    </header>
+
+    <div class="data-warn" id="dataWarn">⚠ 노선 데이터(../subway-quiz/sch-data.js)를 불러오지 못했습니다. XCV 서버(또는 같은 폴더 구조)에서 열어 주세요.</div>
+
+    <section class="panel" aria-label="구역 선택">
+      <div class="p-head">
+        <div class="p-title"><span class="dot"></span>노선권 선택</div>
+        <div class="p-sub" id="cityMeta">5개국 · 39개 도시</div>
+      </div>
+      <div class="nation-tabs" id="nationTabs" role="tablist" aria-label="국가"></div>
+      <div class="city-chips" id="cityChips" role="tablist" aria-label="도시"></div>
+      <div class="city-notice" id="cityNotice"><span class="cn-ico">📡</span><span id="cityNoticeText">공지 확인 중…</span></div>
+    </section>
+
+    <section class="panel" aria-label="경로 조건">
+      <div class="p-head">
+        <div class="p-title"><span class="dot"></span>출발 → 도착 · 날짜·시간 · 우선 옵션</div>
+      </div>
+      <div class="dest-grid">
+        <div>
+          <div class="dest-label">🟢 출발지</div>
+          <div class="searchbox" id="fromBox">
+            <div class="dest-value" id="fromValue" tabindex="0" role="button" aria-label="출발지 선택"></div>
+            <input id="fromInput" type="text" autocomplete="off" spellcheck="false" placeholder="역·정류장 검색" aria-label="출발지 검색">
+            <div class="autolist" id="fromList" role="listbox"></div>
+          </div>
+        </div>
+        <button class="swap-btn" id="swapBtn" type="button" aria-label="출발지와 도착지 바꾸기">⇅</button>
+        <div>
+          <div class="dest-label to">🔴 도착지</div>
+          <div class="searchbox" id="toBox">
+            <div class="dest-value" id="toValue" tabindex="0" role="button" aria-label="도착지 선택"></div>
+            <input id="toInput" type="text" autocomplete="off" spellcheck="false" placeholder="역·정류장 검색" aria-label="도착지 검색">
+            <div class="autolist" id="toList" role="listbox"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-label">📅 날짜 <b>(요일 가중치)</b></div>
+      <div class="chip-row" id="dateChips">
+        <button class="chip date active" type="button" data-day="today">오늘(토) 12.19</button>
+        <button class="chip date" type="button" data-day="weekday">평일</button>
+        <button class="chip date" type="button" data-day="sat">토요일</button>
+        <button class="chip date" type="button" data-day="sun">일요일·공휴일</button>
+      </div>
+
+      <div class="sub-label">⏰ 시간대 <b id="timeProfileLabel"></b></div>
+      <div class="time-row">
+        <div class="chip-row" id="timeChips">
+          <button class="chip time" type="button" data-time="08:00">출근 08:00</button>
+          <button class="chip time active" type="button" data-time="13:00">낮 13:00</button>
+          <button class="chip time" type="button" data-time="18:30">퇴근 18:30</button>
+          <button class="chip time" type="button" data-time="23:40">심야 23:40</button>
+        </div>
+        <input id="timeInput" type="time" value="13:00" aria-label="직접 시간 입력">
+      </div>
+
+      <div class="sub-label">⚡ 급행 · 우선 옵션</div>
+      <div class="chip-row" id="modeChips">
+        <button class="chip mode active" type="button" data-mode="time">⚡ 최단 시간</button>
+        <button class="chip mode" type="button" data-mode="transfer">🔄 최소 환승</button>
+        <button class="chip mode" type="button" data-mode="subway">🚇 지하철 우선</button>
+        <button class="chip mode" type="button" data-mode="bus">🚌 버스 직행 우선</button>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="tlabel">🚧 공사·지연 우회 자동 적용</div>
+          <div class="tdesc">alerts.json의 오늘 공지 + 테스트 공사를 경로에 반영</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="detourToggle" checked aria-label="공사·지연 우회 자동 적용"><span class="track"></span></label>
+      </div>
+      <button class="search-btn" id="searchBtn" type="button">🧭 콜라보 최적 경로 탐색</button>
+    </section>
+
+    <section class="panel test-panel" aria-label="공사 중 테스트">
+      <div class="p-head">
+        <div class="p-title"><span class="dot" style="background:#ff6b7f;box-shadow:0 0 10px #ff6b7f"></span>🚧 공사 중 테스트 토글</div>
+        <div class="p-sub"><button class="test-reset" id="testReset" type="button">초기화</button></div>
+      </div>
+      <div class="test-lines" id="testLines"></div>
+      <div class="test-hint">노선을 누르면 <b>🚧 운행 중단 → ⚠ 지연 +6분 → 해제</b> 순서로 바뀌고, 우회 경로가 어떻게 바뀌는지 바로 볼 수 있어요.</div>
+      <div class="test-active-banner" id="testBanner"></div>
+    </section>
+
+    <section id="results" aria-live="polite"></section>
+
+    <section class="panel alerts-panel" id="alertsPanel" aria-label="오늘의 공지">
+      <div class="p-head">
+        <div class="p-title"><span class="dot"></span>📡 오늘의 alerts.json 공지</div>
+      </div>
+      <div class="alerts-meta">
+        <span class="al-badge gold" id="alertsUpdated">UPDATED 2026-12-19</span>
+        <span class="al-badge mint">⏰ 매일 오전 10시 자동 업데이트</span>
+        <span class="al-badge" id="alertsSource">alerts.json 로딩 중…</span>
+      </div>
+      <div class="alerts-country-row" id="alertsCountryRow"></div>
+      <div class="alert-list" id="alertList"></div>
+    </section>
+
+    <footer class="foot">
+      🚇×🚌 통합 콜라보 길찾기 · 노선·역 데이터: ../subway-quiz/sch-data.js + ../bus-quiz/sch-data.js (오프라인) · 공지: ./alerts.json (매일 10:00 갱신)<br>
+      소요시간은 노선 거리·정차역·환승·시간대 가중치 기반 <b>예상치</b>이며, 실제 첫차·막차·운휴는 공식 안내를 확인하세요.
+    </footer>
+  </div>
+
+  <script src="../subway-quiz/sch-data.js"></script>
+  <script src="../bus-quiz/sch-data.js"></script>
+  <script>
+  /* ══════════════════════════════════════════════════════════════════════
+     🚇×🚌 통합 콜라보 길찾기 — 오프라인 라우팅 엔진 + alerts.json 라이브 폴백
+     ══════════════════════════════════════════════════════════════════════ */
+  window.COLLAB_DATA = {"LINE":{"seoul":{"label":"서울·경기","lines":{"1":{"c":"#0052A4","n":"1호선","name":"1호선"},"2":{"c":"#00A84D","n":"2호선","name":"2호선"},"3":{"c":"#EF7C1C","n":"3호선","name":"3호선"},"4":{"c":"#00A5DE","n":"4호선","name":"4호선"},"5":{"c":"#996CAC","n":"5호선","name":"5호선"},"6":{"c":"#CD7C2F","n":"6호선","name":"6호선"},"7":{"c":"#747F00","n":"7호선","name":"7호선"},"8":{"c":"#E6186C","n":"8호선","name":"8호선"},"9":{"c":"#BDB092","n":"9호선","name":"9호선"},"신분당":{"c":"#D4003B","n":"신분당선","name":"신분당선"},"수인분당":{"c":"#F5A200","n":"수인분당선","name":"수인분당선"},"경의중앙":{"c":"#77C4A3","n":"경의중앙선","name":"경의중앙선"},"공항":{"c":"#0090D2","n":"공항철도","name":"공항철도"},"김포골드":{"c":"#A17800","n":"김포골드","name":"김포골드"},"GTX-A":{"c":"#9A6292","n":"GTX-A","name":"GTX-A"},"경강":{"c":"#003DA5","n":"경강선","name":"경강선"},"인천1":{"c":"#7CA8D5","n":"인천1","name":"인천1"},"인천2":{"c":"#ED8B00","n":"인천2","name":"인천2"},"서해":{"c":"#81A914","n":"서해선","name":"서해선"},"경춘":{"c":"#0C8E72","n":"경춘선","name":"경춘선"},"우이신설":{"c":"#B0CE18","n":"우이신설선","name":"우이신설선"},"신림":{"c":"#6789CA","n":"신림선","name":"신림선"},"의정부경전철":{"c":"#FDA600","n":"의정부경전철","name":"의정부경전철"},"용인경전철":{"c":"#509F22","n":"용인경전철","name":"용인경전철"}}},"gwangju":{"label":"광주","lines":{"1":{"c":"#009088","n":"1호선","name":"1호선"},"호남":{"c":"#204080","n":"호남선","name":"호남선"}}},"tokyo":{"label":"도쿄","lines":{"야마노테":{"c":"#9ACD32","n":"야마노테선","name":"야마노테선"},"긴자":{"c":"#FF9500","n":"긴자선","name":"긴자선"},"마루노우치":{"c":"#F62E36","n":"마루노우치선","name":"마루노우치선"},"히비야":{"c":"#B5B5AC","n":"히비야선","name":"히비야선"},"한조몬":{"c":"#8F76D6","n":"한조몬선","name":"한조몬선"},"치요다":{"c":"#00BB85","n":"치요다선","name":"치요다선"},"도자이":{"c":"#009BBF","n":"도자이선","name":"도자이선"},"후쿠토신":{"c":"#9C5E31","n":"후쿠토신선","name":"후쿠토신선"},"오에도":{"c":"#B6007A","n":"오에도선","name":"오에도선"},"미타":{"c":"#006CB6","n":"미타선","name":"미타선"},"아사쿠사":{"c":"#EC6E65","n":"아사쿠사선","name":"아사쿠사선"},"신주쿠":{"c":"#B0C124","n":"신주쿠선","name":"신주쿠선"},"유라쿠초":{"c":"#C1A470","n":"유라쿠초선","name":"유라쿠초선"},"난보쿠":{"c":"#00AC9B","n":"난보쿠선","name":"난보쿠선"},"유리카모메":{"c":"#1662B8","n":"유리카모메","name":"유리카모메"},"린카이":{"c":"#00418E","n":"린카이선","name":"린카이선"},"도큐도요코":{"c":"#DA0442","n":"도큐 도요코선","name":"도큐 도요코선"},"오다큐":{"c":"#2683CE","n":"오다큐 오다와라선","name":"오다큐 오다와라선"},"세이부":{"c":"#ED772D","n":"세이부 이케부쿠로선","name":"세이부 이케부쿠로선"}}},"london":{"label":"런던","lines":{"Central":{"c":"#E32017","n":"센트럴","name":"Central"},"Piccadilly":{"c":"#003688","n":"피카딜리","name":"Piccadilly"},"Jubilee":{"c":"#A0A5A9","n":"주빌리","name":"Jubilee"},"Victoria":{"c":"#0098D4","n":"빅토리아","name":"Victoria"},"Northern":{"c":"#111111","n":"노던","name":"Northern"},"Bakerloo":{"c":"#B36305","n":"베이컬루","name":"Bakerloo"},"Circle":{"c":"#FFD300","n":"서클","name":"Circle"},"District":{"c":"#00782A","n":"디스트릭트","name":"District"},"W&C":{"c":"#95CDBA","n":"Waterloo & City","name":"Waterloo & City"},"Elizabeth":{"c":"#6950A1","n":"Elizabeth","name":"Elizabeth"},"Overground":{"c":"#EE7C0E","n":"Overground","name":"Overground"},"DLR":{"c":"#00A4A7","n":"DLR","name":"DLR"},"H&C":{"c":"#F3A9BB","n":"Hammersmith & City","name":"Hammersmith & City"},"Metropolitan":{"c":"#9B0056","n":"Metropolitan","name":"Metropolitan"}}},"nyc":{"label":"뉴욕","lines":{"1":{"c":"#EE352E","n":"1·2·3 (빨강)","name":"1·2·3 (빨강)"},"4":{"c":"#00933C","n":"4·5·6 (초록)","name":"4·5·6 (초록)"},"7":{"c":"#B933AD","n":"7 (보라)","name":"7 (보라)"},"A":{"c":"#0039A6","n":"에이·씨·이 (파랑)","name":"A·C·E (파랑)"},"N":{"c":"#FCCC0A","n":"엔·큐·알·더블유 (노랑)","name":"N·Q·R·W (노랑)"},"B":{"c":"#FF6319","n":"비·디·에프·엠 (주황)","name":"B·D·F·M (주황)"},"L":{"c":"#A7A9AC","n":"엘 (회색)","name":"L (회색)"},"G":{"c":"#6CBE45","n":"지 (연두)","name":"G (연두)"},"J":{"c":"#996633","n":"J·Z (갈색)","name":"J·Z (갈색)"},"S":{"c":"#808183","n":"S (셔틀)","name":"S (셔틀)"}}},"busan":{"label":"부산","lines":{"1":{"c":"#F06A00","n":"1호선","name":"1호선"},"2":{"c":"#81BF48","n":"2호선","name":"2호선"},"3":{"c":"#BB8C00","n":"3호선","name":"3호선"},"4":{"c":"#217DCB","n":"4호선","name":"4호선"},"김해":{"c":"#8451A0","n":"김해경전철","name":"김해경전철"},"동해":{"c":"#0066B3","n":"동해선","name":"동해선"}}},"daegu":{"label":"대구","lines":{"1":{"c":"#D93F5C","n":"1호선","name":"1호선"},"2":{"c":"#00AA80","n":"2호선","name":"2호선"},"3":{"c":"#FFB100","n":"3호선","name":"3호선"},"대경":{"c":"#003DA5","n":"대경선","name":"대경선"}}},"daejeon":{"label":"대전","lines":{"1":{"c":"#007448","n":"1호선","name":"1호선"},"경부":{"c":"#0052A4","n":"경부선","name":"경부선"},"경부고속":{"c":"#204080","n":"경부고속선","name":"경부고속선"}}},"osaka":{"label":"오사카","lines":{"M":{"c":"#E5171F","n":"미도스지선","name":"미도스지선"},"T":{"c":"#522886","n":"다니마치선","name":"다니마치선"},"Y":{"c":"#0078BE","n":"요쓰바시선","name":"요쓰바시선"},"C":{"c":"#019A66","n":"주오선","name":"주오선"},"S":{"c":"#E44D93","n":"센니치마에선","name":"센니치마에선"},"K":{"c":"#814721","n":"사카이스지선","name":"사카이스지선"},"JR":{"c":"#E80000","n":"오사카환상선","name":"오사카환상선"},"N":{"c":"#A9CC51","n":"나가호리쓰루미료쿠치선","name":"나가호리쓰루미료쿠치선"},"I":{"c":"#EE7B1A","n":"이마자토스지선","name":"이마자토스지선"}}},"kyoto":{"label":"교토","lines":{"K":{"c":"#3CB371","n":"가라스마선","name":"가라스마선"},"T":{"c":"#FF4500","n":"도자이선","name":"도자이선"},"JR":{"c":"#0072BC","n":"JR 교토선","name":"JR 교토선"}}},"nagoya":{"label":"나고야","lines":{"H":{"c":"#FAB123","n":"히가시야마선","name":"히가시야마선"},"M":{"c":"#B074D6","n":"메이조선","name":"메이조선"},"T":{"c":"#009BBF","n":"쓰루마이선","name":"쓰루마이선"},"S":{"c":"#C92F44","n":"사쿠라도리선","name":"사쿠라도리선"},"JR":{"c":"#F68B1E","n":"JR 도카이도선","name":"JR 도카이도선"}}},"fukuoka":{"label":"후쿠오카","lines":{"K":{"c":"#EE5511","n":"공항선","name":"공항선"},"H":{"c":"#0077CC","n":"하코자키선","name":"하코자키선"},"N":{"c":"#00936B","n":"나나쿠마선","name":"나나쿠마선"},"JR":{"c":"#E8000D","n":"JR 가고시마본선","name":"JR 가고시마본선"}}},"sapporo":{"label":"삿포로","lines":{"N":{"c":"#00947F","n":"난보쿠선","name":"난보쿠선"},"T":{"c":"#FF9100","n":"도자이선","name":"도자이선"},"H":{"c":"#0077DD","n":"도호선","name":"도호선"},"JR":{"c":"#00A650","n":"JR 하코다테본선","name":"JR 하코다테본선"}}},"chicago":{"label":"시카고","lines":{"Red":{"c":"#C60C30","n":"레드선","name":"Red Line"},"Blue":{"c":"#00A1DE","n":"블루선","name":"Blue Line"},"Brown":{"c":"#62361B","n":"브라운선","name":"Brown Line"},"Green":{"c":"#009B3A","n":"그린선","name":"Green Line"},"Orange":{"c":"#F9461C","n":"오렌지선","name":"Orange Line"},"Purple":{"c":"#522398","n":"퍼플선","name":"Purple Line"},"Pink":{"c":"#E27EA6","n":"핑크선","name":"Pink Line"},"Yellow":{"c":"#F9E300","n":"옐로선","name":"Yellow Line"}}},"washingtondc":{"label":"워싱턴DC","lines":{"Red":{"c":"#BF0D3E","n":"레드","name":"Red"},"Blue":{"c":"#009CDE","n":"블루","name":"Blue"},"Orange":{"c":"#ED8B00","n":"오렌지","name":"Orange"},"Silver":{"c":"#919D9D","n":"실버","name":"Silver"},"Yellow":{"c":"#FFD100","n":"옐로","name":"Yellow"},"Green":{"c":"#00B140","n":"그린","name":"Green"}}},"boston":{"label":"보스턴","lines":{"Red":{"c":"#DA291C","n":"레드","name":"Red"},"Orange":{"c":"#ED8B00","n":"오렌지","name":"Orange"},"Blue":{"c":"#003DA5","n":"블루","name":"Blue"},"Green":{"c":"#00843D","n":"그린","name":"Green"},"Silver":{"c":"#7C878E","n":"실버","name":"Silver"}}},"sf":{"label":"샌프란시스코","lines":{"Yellow":{"c":"#FFE800","n":"옐로","name":"Yellow"},"Red":{"c":"#ED1C24","n":"레드","name":"Red"},"Orange":{"c":"#FAA61A","n":"오렌지","name":"Orange"},"Green":{"c":"#4DB848","n":"그린","name":"Green"},"Blue":{"c":"#00AEEF","n":"블루","name":"Blue"}}},"la":{"label":"LA","lines":{"A":{"c":"#0072BC","n":"A선","name":"A Line"},"B":{"c":"#EB131B","n":"B선","name":"B Line"},"C":{"c":"#58A738","n":"C선","name":"C Line"},"D":{"c":"#A05DA5","n":"D선","name":"D Line"},"E":{"c":"#FDB913","n":"E선","name":"E Line"},"K":{"c":"#E56DB1","n":"K선","name":"K Line"}}},"manchester":{"label":"맨체스터","lines":{"pink":{"c":"#EF80B1","n":"핑크","name":"Pink"},"navy":{"c":"#1769B4","n":"네이비","name":"Navy"},"yellow":{"c":"#EDB600","n":"엘로","name":"Yellow"},"purple":{"c":"#711279","n":"퍼플","name":"Purple"},"blue":{"c":"#5FC9F3","n":"블루","name":"Blue"},"red":{"c":"#E20006","n":"레드","name":"Red"}}},"glasgow":{"label":"글래스고","lines":{"subway":{"c":"#F57C14","n":"글래스고 지하철","name":"Glasgow Subway"},"rail":{"c":"#005EB8","n":"스코틀랜드 철도","name":"ScotRail"}}},"newcastle":{"label":"뉴캐슬","lines":{"yellow":{"c":"#FEB300","n":"엘로","name":"Yellow"},"green":{"c":"#1B873B","n":"그린","name":"Green"}}},"birminghammersey":{"label":"버밍엄·리버풀","lines":{"wmm":{"c":"#0075C9","n":"웨스트미들랜즈 메트로","name":"West Midlands Metro"},"northern":{"c":"#0266B2","n":"머지레일 노던","name":"Merseyrail Northern"},"wirral":{"c":"#00A94F","n":"머지레일 위럴","name":"Merseyrail Wirral"}}},"berlin":{"label":"베를린","lines":{"U1":{"c":"#7DAD4C","n":"U1","name":"U1"},"U2":{"c":"#DA421E","n":"U2","name":"U2"},"U3":{"c":"#16683D","n":"U3","name":"U3"},"U4":{"c":"#F0D722","n":"U4","name":"U4"},"U5":{"c":"#7E5330","n":"U5","name":"U5"},"U6":{"c":"#8C6DAB","n":"U6","name":"U6"},"U7":{"c":"#009BD5","n":"U7","name":"U7"},"U8":{"c":"#224F86","n":"U8","name":"U8"},"U9":{"c":"#F3791D","n":"U9","name":"U9"},"S":{"c":"#008D4F","n":"S반","name":"S-Bahn"}}},"munich":{"label":"뮌헨","lines":{"U1":{"c":"#52822F","n":"U1","name":"U1"},"U2":{"c":"#C20831","n":"U2","name":"U2"},"U3":{"c":"#EC6725","n":"U3","name":"U3"},"U4":{"c":"#00A984","n":"U4","name":"U4"},"U5":{"c":"#BC7A00","n":"U5","name":"U5"},"U6":{"c":"#0065AE","n":"U6","name":"U6"},"U7":{"c":"#52822F","n":"U7","name":"U7"},"U8":{"c":"#C20831","n":"U8","name":"U8"},"S":{"c":"#008D4F","n":"S-Bahn","name":"S-Bahn"}}},"frankfurt":{"label":"프랑크푸르트","lines":{"U1":{"c":"#943439","n":"U1","name":"U1"},"U2":{"c":"#5AAA52","n":"U2","name":"U2"},"U3":{"c":"#635DA5","n":"U3","name":"U3"},"U4":{"c":"#D669A5","n":"U4","name":"U4"},"U5":{"c":"#4A794A","n":"U5","name":"U5"},"U6":{"c":"#5286C6","n":"U6","name":"U6"},"U7":{"c":"#D69A39","n":"U7","name":"U7"},"U8":{"c":"#C77EB6","n":"U8","name":"U8"},"U9":{"c":"#FFDD00","n":"U9","name":"U9"},"S":{"c":"#008D4F","n":"S-Bahn","name":"S-Bahn"}}},"hamburg":{"label":"함부르크","lines":{"U1":{"c":"#0072BC","n":"U1","name":"U1"},"U2":{"c":"#ED1C24","n":"U2","name":"U2"},"U3":{"c":"#FFDE00","n":"U3","name":"U3"},"U4":{"c":"#00AAAD","n":"U4","name":"U4"},"S":{"c":"#008D4F","n":"S-Bahn","name":"S-Bahn"}}},"cologne":{"label":"쾰른","lines":{"1":{"c":"#ED1C24","n":"1","name":"1"},"3":{"c":"#F49AC1","n":"3","name":"3"},"4":{"c":"#F172AC","n":"4","name":"4"},"5":{"c":"#9B95C9","n":"5","name":"5"},"7":{"c":"#F68C59","n":"7","name":"7"},"9":{"c":"#F58E84","n":"9","name":"9"},"12":{"c":"#8DC63F","n":"12","name":"12"},"13":{"c":"#A58470","n":"13","name":"13"},"15":{"c":"#4DB848","n":"15","name":"15"},"16":{"c":"#00B6AD","n":"16","name":"16"},"17":{"c":"#6ECFF6","n":"17","name":"17"},"18":{"c":"#00A1E4","n":"18","name":"18"}}},"yokohama":{"label":"요코하마","lines":{"blue":{"c":"#0068B7","n":"블루라인","name":"Blue Line"},"green":{"c":"#009944","n":"그린라인","name":"Green Line"},"mm":{"c":"#1D2088","n":"미나토미라이선","name":"Minatomirai"}}},"kobe":{"label":"고베","lines":{"s":{"c":"#009944","n":"세이신·야마테선","name":"Seishin-Yamate"},"k":{"c":"#0068B7","n":"가이간선","name":"Kaigan"},"pl":{"c":"#00A5DB","n":"포트라이너","name":"Port Liner"}}},"sendai":{"label":"센다이","lines":{"n":{"c":"#009944","n":"난보쿠선","name":"Namboku"},"t":{"c":"#0068B7","n":"도자이선","name":"Tozai"}}},"philadelphia":{"label":"필라델피아","lines":{"mfl":{"c":"#1B4E9C","n":"마켓-프랭크포드","name":"Market-Frankford"},"bsl":{"c":"#F26722","n":"브로드스트리트","name":"Broad Street"},"trolley":{"c":"#00843D","n":"트롤리","name":"Trolley"},"nhsl":{"c":"#7E2E8E","n":"노리스타운 고속선","name":"Norristown HSL"},"patco":{"c":"#CE2029","n":"패트코","name":"PATCO"}}},"atlanta":{"label":"애틀랜타","lines":{"Red":{"c":"#E51937","n":"레드","name":"Red"},"Gold":{"c":"#F2A900","n":"골드","name":"Gold"},"Blue":{"c":"#0072CE","n":"블루","name":"Blue"},"Green":{"c":"#00A651","n":"그린","name":"Green"}}},"miami":{"label":"마이애미","lines":{"Green":{"c":"#007A33","n":"그린","name":"Green"},"Orange":{"c":"#F26522","n":"오렌지","name":"Orange"}}},"sheffield":{"label":"셰필드","lines":{"blue":{"c":"#0057A8","n":"블루","name":"Blue"},"yellow":{"c":"#F5C400","n":"옐로","name":"Yellow"},"purple":{"c":"#6C2C8F","n":"퍼플","name":"Purple"},"tt":{"c":"#00843D","n":"트램트레인","name":"Tram-Train"}}},"edinburgh":{"label":"에든버러","lines":{"tram":{"c":"#7A1F3D","n":"에든버러 트램","name":"Edinburgh Trams"},"rail":{"c":"#005EB8","n":"스코틀랜드 철도","name":"ScotRail"}}},"nuremberg":{"label":"뉘른베르크","lines":{"U1":{"c":"#005D9C","n":"U1","name":"U1"},"U2":{"c":"#E1001A","n":"U2","name":"U2"},"U3":{"c":"#38B5B7","n":"U3","name":"U3"}}},"stuttgart":{"label":"슈투트가르트","lines":{"U1":{"c":"#E30613","n":"U1","name":"U1"},"U2":{"c":"#009FE3","n":"U2","name":"U2"},"U3":{"c":"#F7A600","n":"U3","name":"U3"},"U5":{"c":"#8CC63F","n":"U5","name":"U5"},"U6":{"c":"#92278F","n":"U6","name":"U6"},"U7":{"c":"#00A9A5","n":"U7","name":"U7"},"S":{"c":"#008D4F","n":"S-Bahn","name":"S-Bahn"}}},"dusseldorf":{"label":"뒤셀도르프","lines":{"U70":{"c":"#005EB8","n":"U70","name":"U70"},"U71":{"c":"#E3000F","n":"U71","name":"U71"},"U72":{"c":"#F7A500","n":"U72","name":"U72"},"U73":{"c":"#8A6D3B","n":"U73","name":"U73"},"U75":{"c":"#009640","n":"U75","name":"U75"},"U76":{"c":"#7E2E8E","n":"U76","name":"U76"},"U78":{"c":"#00A9E0","n":"U78","name":"U78"},"U79":{"c":"#E2007A","n":"U79","name":"U79"}}},"hannover":{"label":"하노버","lines":{"1":{"c":"#E30613","n":"1호선","name":"1"},"2":{"c":"#F7A500","n":"2호선","name":"2"},"3":{"c":"#009640","n":"3호선","name":"3"},"4":{"c":"#005EB8","n":"4호선","name":"4"},"5":{"c":"#7E2E8E","n":"5호선","name":"5"},"8":{"c":"#00A9A5","n":"8호선","name":"8"},"S":{"c":"#008D4F","n":"S-Bahn","name":"S-Bahn"}}}},"SKO":{"london":{"Oxford Circus":"옥스퍼드 서커스","Piccadilly Circus":"피카딜리 서커스","King's Cross St. Pancras":"킹스크로스","Westminster":"웨스트민스터","Waterloo":"워털루","Victoria":"빅토리아","Bond Street":"본드 스트리트","Green Park":"그린 파크","London Bridge":"런던 브리지","Leicester Square":"레스터 스퀘어","Liverpool Street":"리버풀 스트리트","Notting Hill Gate":"노팅힐 게이트","Embankment":"임뱅크먼트","Charing Cross":"채링 크로스","Euston":"유스턴","Bank":"뱅크","Paddington":"패딩턴","Earl's Court":"얼스 코트","South Kensington":"사우스 켄싱턴","Gloucester Road":"글로스터 로드","Tottenham Court Road":"토트넘 코트 로드","Holborn":"홀본","Baker Street":"베이커 스트리트","Stratford":"스트랫퍼드","Farringdon":"패링던","Whitechapel":"화이트채플","Canary Wharf":"카나리워프","Custom House":"커스텀하우스","Shadwell":"섀드웰","Clapham Junction":"클래펌정션","Greenwich":"그리니치","Woolwich":"울리치"},"nyc":{"Times Sq–42 St":"타임스 스퀘어","Grand Central–42 St":"그랜드 센트럴","34 St–Herald Sq":"헤럴드 스퀘어","14 St–Union Sq":"유니온 스퀘어","34 St–Penn Station":"펜 스테이션 (8번가)","59 St–Columbus Circle":"콜럼버스 서클","Fulton St":"풀턴 스트리트","Bedford Av":"베드포드 애비뉴","Court Sq":"코트 스퀘어","Atlantic Av–Barclays Ctr":"애틀랜틱 애비뉴","42 St–Bryant Park":"브라이언트 파크","W 4 St–Washington Sq":"워싱턴 스퀘어","14 St (8 Av)":"14가–8번가","Queensboro Plaza":"퀸즈보로 플라자","Jackson Hts–Roosevelt Av":"루스벨트 애비뉴","Broadway Junction":"브로드웨이 정션","Hoyt–Schermerhorn":"호이트 스켈머혼","59 St–Lexington Av":"59가–렉싱턴","Wall St":"월 스트리트","Essex St":"에식스스트리트","Marcy Av":"마시애비뉴","Jamaica Center":"자메이카센터","Broad St":"브로드스트리트","Coney Island–Stillwell Av":"코니아일랜드","Jay St–MetroTech":"제이스트리트"},"chicago":{"Clark/Lake":"클라크·레이크","Jackson":"잭슨","State/Lake":"스테이트·레이크","Adams/Wabash":"아담스·와바시","Roosevelt":"루즈벨트","Belmont":"벨몬트","Fullerton":"풀러턴","Howard":"하워드","O'Hare":"오헤어","Midway":"미드웨이","95th/Dan Ryan":"95가·댄 라이언","Harlem/Lake":"할렘·레이크","Kimball":"킴볼"},"washingtondc":{"Metro Center":"메트로 센터","Gallery Place":"갤러리 플레이스","L'Enfant Plaza":"랑팡 플라자","Union Station":"유니언 스테이션","Foggy Bottom":"포기 보텀","Rosslyn":"로슬린","Pentagon":"펜타곤","Navy Yard":"네이비 야드","Columbia Heights":"컬럼비아 하이츠","Dupont Circle":"뒤퐁 서클","Farragut West":"패러것 웨스트","Anacostia":"아나코스티아"},"boston":{"Park Street":"파크 스트리트","Downtown Crossing":"다운타운 크로싱","Government Center":"가번먼트 센터","North Station":"노스 스테이션","South Station":"사우스 스테이션","Back Bay":"백 베이","Harvard":"하버드","Alewife":"앨와이프","Braintree":"브레인트리","Forest Hills":"포레스트 힐스","Wonderland":"원덜랜드","Kenmore":"켄모어"},"sf":{"Embarcadero":"엠바카데로","Powell St":"파웰 스트리트","16th St Mission":"16가·미션","Daly City":"데일리 시티","SFO":"샌프란시스코 공항","Millbrae":"밀브레","Richmond":"리치먼드","El Cerrito del Norte":"엘 세리토 델 노르테","MacArthur":"맥아더","Dublin/Pleasanton":"더블린·플레전턴","Berryessa":"베리에사","Antioch":"안티오크"},"la":{"Union Station":"유니언 스테이션","7th St/Metro Center":"7가·메트로 센터","Pershing Square":"퍼싱 스퀘어","Wilshire/Vermont":"윌셔·버몬트","Hollywood/Vine":"할리우드·바인","Universal City/Studio City":"유니버설 시티","North Hollywood":"노스 할리우드","Downtown Santa Monica":"다운타운 산타모니카","Long Beach":"롱비치","Willowbrook/Rosa Parks":"윌로우브룩","Norwalk":"노워크","Redondo Beach":"레돈도 비치","Expo Park/USC":"엑스포 파크·USC","Crenshaw":"크렌쇼"},"manchester":{"Altrincham":"올트린첨","Sale":"세일","Stretford":"스트레트퍼드","Bury":"베리","Whitefield":"화이트필드","East Didsbury":"이스트 디즈베리","Didsbury Village":"디즈베리 빌리지","Manchester Airport":"맨체스터 공항","Eccles":"에클스","Ashton-under-Lyne":"애쉬튼 언더 라인","The Trafford Centre":"트래퍼드 센터","Cornbrook":"콘브룩"},"glasgow":{"Buchanan Street":"뷰캐넌 스트리트","St Enoch":"세인트 이녹","Kelvinhall":"켈빈홀","Hillhead":"힐헤드","Kelvinbridge":"켈빈브릿지","Partick":"파틱","Ibrox":"아이브록스","Glasgow Central":"글래스고 센트럴","Queen Street":"퀸 스트리트"},"newcastle":{"Monument":"모뉴먼트","Central":"센트럴","Gateshead":"게이츠헤드","Heworth":"휴워스","Pelaw":"펼로","Newcastle Airport":"뉴캐슬 공항","Regent Centre":"리젠트 센터","Sunderland":"선더랜드","Whitley Bay":"휘틀리 베이","Tynemouth":"타인머스","South Shields":"사우스 실즈","St James":"세인트 제임스"},"birminghammersey":{"Grand Central":"그랜드 센트럴","Bull Street":"불 스트리트","Jewellery Quarter":"질러리 쿼터","Edgbaston Village":"에지버스턴 빌리지","Wednesbury Great Western Street":"웨든즈버리","Wolverhampton St George's":"울버햄프턴","Liverpool Central":"리버풀 센트럴","Moorfields":"무어필즈","James Street":"제임스 스트리트","Lime Street":"라임 스트리트","Birkenhead Hamilton Square":"버컨헤드 해밀턴","Southport":"사우스포트","Hunts Cross":"헌츠 크로스","Chester":"체스터"},"berlin":{"Alexanderplatz":"알렉산더플라츠","Friedrichstraße":"프리드리히슈트라세","Hauptbahnhof":"중앙역","Kottbusser Tor":"코트부서 토어","Nollendorfplatz":"놀렌도르프플라츠","Hermannplatz":"헤르만플라츠","Warschauer Straße":"바르샤우어 슈트라세","Stadtmitte":"슈타트미테","Bismarckstraße":"비스마르크슈트라세","Zoologischer Garten":"동물원역","Wittenbergplatz":"비텐베르크플라츠","Mehringdamm":"메링담","Hallesches Tor":"할레셰스 토어","Leopoldplatz":"레오폴트플라츠"},"munich":{"Marienplatz":"마리엔플라츠","Hauptbahnhof":"중앙역","Sendlinger Tor":"젠틀링어 토어","Odeonsplatz":"오데온스플라츠","Karlsplatz (Stachus)":"칼스플라츠","Münchner Freiheit":"뮌헨 프라이하이트","Olympiazentrum":"올림피아첸트룸","Scheidplatz":"샤이트플라츠","Theresienwiese":"테레지엔비제","Ostbahnhof":"동역","Rotkreuzplatz":"로트크로이츠플라츠","Klinikum Großhadern":"그로스하데른병원","Olympia-Einkaufszentrum":"올림피아 아인카우프스첸트룸","Moosach":"모자흐","Feldmoching":"펠트모힝","Messestadt Ost":"메세슈타트 오스트","Neuperlach Zentrum":"노이퍼라흐 첸트룸","Garching-Forschungszentrum":"가르힝 포르슝스첸트룸","Westendstraße":"베스트엔트슈트라세","Arabellapark":"아라벨라파르크","Laimer Platz":"라이머 플라츠","Neuperlach Süd":"노이퍼라흐 쥐트","Pasing":"파징","Flughafen München":"뮌헨 공항","Donnersbergerbrücke":"도너스베르거브뤼케"},"frankfurt":{"Hauptwache":"하우프트바헤","Konstablerwache":"콘스타블러바헤","Willy-Brandt-Platz":"빌리브란트 광장","Hauptbahnhof":"중앙역","Südbahnhof":"남역","Dom/Römer":"대성당·뢰머","Bockenheimer Warte":"보켄하이머 바르테","Eschenheimer Tor":"에셴하이머 토어","Heddernheim":"헤더른하임","Nordwestzentrum":"북서센터","Riedberg":"리트베르크","Bornheim Mitte":"보른하임 미테","Flughafen Frankfurt":"프랑크푸르트 공항","Messe":"메세","Offenbach":"오펜바흐","Hanau":"하나우","Wiesbaden":"비스바덴"},"hamburg":{"Hauptbahnhof":"중앙역","Jungfernstieg":"융페른슈티히","Rathaus":"시청","Landungsbrücken":"란둥스브뤼켄","St. Pauli":"장파울리","Schlump":"슐룸프","Kellinghusenstraße":"켈링후젠슈트라세","Barmbek":"바름베크","Berliner Tor":"베를리너 토어","Wandsbek Markt":"반츠베크 마르크트","HafenCity Universität":"하펜시티 대학","Elbbrücken":"엘베 다리","Altona":"알토나","Hamburg Airport":"함부르크 공항","Sternschanze":"슈테른샨체","Harburg":"하르부르크","Landwehr":"란트베어"},"cologne":{"Dom/Hauptbahnhof":"대성당·중앙역","Appellhofplatz":"아펠호프플라츠","Friesenplatz":"프리젠플라츠","Ebertplatz":"에베르트플라츠","Barbarossaplatz":"바르바로사플라츠","Heumarkt":"호이마르크트","Chlodwigplatz":"클로드비히플라츠","Bf Deutz/Messe":"도이츠·메세역","Deutzer Freiheit":"도이처 프라이하이트","Bf Mülheim":"뮐하임역","Christophstraße/Mediapark":"미디어파크","Aachener Straße/Gürtel":"아헨거리","Hansaring":"한자링"},"yokohama":{"湘南台":"쇼난다이","立場":"타테바","戸塚":"도쓰카","上大岡":"가미오오카","伊勢佐木長者町":"이세자키초자마치","関内":"간나이","桜木町":"사쿠라기초","新横浜":"신요코하마","あざみ野":"아자미노","センター南":"센터미나미","センター北":"센터키타","中山":"나카야마","日吉":"히요시","新高島":"신타카시마","みなとみらい":"미나토미라이","馬車道":"바샤미치","元町・中華街":"모토마치·주카가이"},"kobe":{"新神戸":"신코베","三宮":"산노미야","県庁前":"겐초마에","大倉山":"오쿠라야마","湊川公園":"미나토가와코엔","長田":"나가타","新長田":"신나가타","板宿":"이타야도","名谷":"묘다니","西神中央":"세이신추오","三宮・花時計前":"산노미야 하나도케이마에","旧居留地・大丸前":"규쿄류치 다이마루마에","みなと元町":"미나토모토마치","ハーバーランド":"하버랜드","中央市場前":"추오시장마에","和田岬":"와다미사키","苅藻":"가루모","ポートターミナル":"포트터미널","みなとじま":"미나토지마","神戸空港":"고베공항"},"sendai":{"泉中央":"이즈미추오","八乙女":"야오토메","黒松":"구로마쓰","北仙台":"기타센다이","勾当台公園":"고토다이코엔","広瀬通":"히로세도리","仙台":"센다이","五橋":"이쓰쓰바시","長町":"나가마치","長町南":"나가마치미나미","富沢":"도미자와","八木山動物公園":"야기야마도부쓰코엔","青葉山":"아오바야마","川内":"가와우치","国際センター":"고쿠사이센터","大町西公園":"오마치니시코엔","青葉通一番町":"아오바도리이치반초","宮城野通":"미야기노도리","薬師堂":"야쿠시도","荒井":"아라이"},"philadelphia":{"69th Street TC":"69번가 터미널","15th Street":"15번가","13th Street":"13번가","11th Street":"11번가","8th Street":"8번가","5th Street":"5번가","Spring Garden":"스프링가든","Frankford TC":"프랭크포드 터미널","15-16th & Locust":"15-16번가·로커스트","9-10th & Locust":"9-10번가·로커스트","City Hall":"시청","Walnut-Locust":"월넛·로커스트","North Philadelphia":"노스필라델피아","Erie":"이리","Olney TC":"올니 터미널","Fern Rock TC":"펀록 터미널","NRG":"NRG 스테이션","30th Street":"30번가","40th Street":"40번가","Norristown TC":"노리스타운 터미널"},"atlanta":{"Airport":"애틀랜타 공항","College Park":"칼리지파크","East Point":"이스트포인트","Lakewood/Fort McPherson":"레이크우드","Oakland City":"오클랜드시티","West End":"웨스트엔드","Garnett":"가넷","Five Points":"파이브포인츠","Peachtree Center":"피치트리센터","Civic Center":"시빅센터","North Avenue":"노스애비뉴","Midtown":"미드타운","Arts Center":"아츠센터","Lindbergh Center":"린드버그센터","Buckhead":"벅헤드","Dunwoody":"던우디","North Springs":"노스스프링스","Lenox":"레녹스","Doraville":"도라빌","Georgia State":"조지아스테이트","King Memorial":"킹메모리얼","Inman Park/Reynoldstown":"인먼파크","Edgewood/Candler Park":"에지우드","East Lake":"이스트레이크","Decatur":"디케이터","Indian Creek":"인디언크리크","Hamilton E. Holmes":"해밀턴 홈스","Ashby":"애쉬비","Vine City":"바인시티","Bankhead":"뱅크헤드"},"miami":{"Dadeland South":"데이들랜드 사우스","Dadeland North":"데이들랜드 노스","South Miami":"사우스마이애미","University":"유니버시티","Douglas Road":"더글러스로드","Coconut Grove":"코코넛그로브","Vizcaya":"비스카야","Brickell":"브리컬","Government Center":"가번먼트센터","Historic Overtown":"오버타운","Culmer":"컬머","Allapattah":"알라파타","Earlington Heights":"얼링턴하이츠","Miami Airport":"마이애미 공항","Dr. Martin Luther King Jr. Plaza":"킹 플라자","Northside":"노스사이드","Tri-Rail/Metrorail Transfer":"트라이레일 환승","Hialeah":"하이얼리어","Palmetto":"팔메토"},"sheffield":{"Cathedral":"캐시드럴","Castle Square":"캐슬스퀘어","Fitzalan Square/Ponds Forge":"피츠앨런스퀘어","Sheffield Station":"셰필드 역","Granville Road":"그랜빌로드","Norfolk Park":"노퍽파크","Manor Top":"매너탑","Gleadless Townend":"글리들리스타운엔드","Crystal Peaks":"크리스털픽스","Halfway":"하프웨이","Malin Bridge":"말린브릿지","Hillsborough":"힐스버러","Meadowhall Interchange":"메도홀 환승역","Herdings Park":"허딩스파크","Leighton Road":"레이턴로드","Rotherham Parkgate":"로더럼 파크게이트"},"edinburgh":{"Edinburgh Airport":"에든버러 공항","Ingliston Park & Ride":"인글리스턴","Gogarburn":"고가번","Gyle Centre":"가일센터","Edinburgh Park Central":"에든버러파크센트럴","Saughton":"소턴","Murrayfield":"머레이필드","Haymarket":"헤이마켓","West End":"웨스트엔드","Princes Street":"프린시스스트리트","St Andrew Square":"세인트앤드루스퀘어","Picardy Place":"피커디플레이스","Foot of the Walk":"풋오브더워크","The Shore":"더쇼어","Ocean Terminal":"오션터미널","Newhaven":"뉴헤이번","Edinburgh Waverley":"웨이벌리"},"nuremberg":{"Langwasser Süd":"랑바서 쥐트","Messe":"메세","Aufseßplatz":"아우프제스플라츠","Lorenzkirche":"로렌츠키르헤","Weißer Turm":"바이서 투름","Gostenhof":"고스텐호프","Fürth Hauptbahnhof":"퓌르트 중앙역","Hardhöhe":"하르트회에","Hauptbahnhof":"중앙역","Flughafen":"공항","Ziegelstein":"치겔슈타인","Nordostbahnhof":"북동역","Rathenauplatz":"라테나우플라츠","Opernhaus":"오퍼른하우스","Kaulbachplatz":"카울바흐플라츠","Friedrich-Ebert-Platz":"프리드리히에베르트플라츠","Nordwestring":"노르트베스트링","Großreuth bei Schweinau":"그로스로이트","Sündersbühl":"쥔더스뷜"},"stuttgart":{"Vaihingen":"파이힝엔","Fellbach":"펠바흐","Botnang":"보트낭","Neugereut":"노이게로이트","Killesberg":"킬레스베르크","Leinfelden":"라인펠덴","Gerlingen":"게를링엔","Giebel":"기벨","Nellingen":"넬링엔","Ostfildern":"오스트필더른","Hauptbahnhof":"중앙역","Schlossplatz":"궁전광장","Stadtmitte":"슈타트미테","Schwabstraße":"슈바프슈트라세","Bad Cannstatt":"바트칸슈타트","Flughafen/Messe":"공항·전시장","Esslingen":"에슬링엔"},"dusseldorf":{"Merkur Spiel-Arena/Messe Nord":"메르쿠어 슈필아레나","Kennedydamm":"케네디담","Tonhalle/Ehrenhof":"톤할레","Heinrich-Heine-Allee":"하인리히하이네알레","Wehrhahn":"베어한","Graf-Adolf-Platz":"그라프아돌프플라츠","Kirchplatz":"키르히플라츠","Düsseldorf Hbf":"중앙역"},"hannover":{"Kröpcke":"크뢰프케","Hauptbahnhof":"중앙역","Aegidientorplatz":"에게디엔토어플라츠","Waterloo":"바테를로","Langenhagen Zentrum":"랑엔하겐 중심","Sarstedt":"자르슈테트","Altwarmbüchen":"알트바름뷔헨","Wettbergen":"베트베르겐","Garbsen":"가르프젠","Roderbruch":"로더브루흐","Stöcken":"슈퇴켄","Anderten":"안데르텐","Hannover Flughafen":"하노버 공항","Messe/Laatzen":"메세·라첸","Hameln":"하멜른","Hildesheim":"힐데스하임","Nienburg":"닌부르크"}},"BUSKO":{"JP_KO":{"バスタ新宿":"바스타 신주쿠","渋谷駅前":"시부야역 앞","浅草雷門":"아사쿠사 가미나리몬","T-CAT":"티캣","東京駅丸の内南口":"도쿄역 마루노우치 남쪽 출구","銀座四丁目":"긴자 4초메","上野公園":"우에노 공원","お台場海浜公園":"오다이바 해변공원","六本木ヒルズ":"롯폰기 힐즈","京都駅前":"교토역 앞","四条河原町":"시조 가와라마치","金閣寺道":"긴카쿠지 길","清水道":"기요미즈미치","嵐山":"아라시야마","銀閣寺前":"긴카쿠지 앞","大阪駅前":"오사카역 앞","なんば":"난바","通天閣前":"쓰텐카쿠 앞","大阪城公園":"오사카성 공원","梅田":"우메다","天王寺駅前":"덴노지역 앞","博多駅":"하카타역","天神":"텐진","キャナルシティ博多":"캐널시티 하카타","太宰府":"다자이후","福岡空港":"후쿠오카 공항","札幌駅":"삿포로역","大通公園":"오도리 공원","すすきの":"스스키노","円山公園":"마루야마 공원","白い恋人パーク":"시로이 코이비토 파크","名古屋駅":"나고야역","栄":"사카에","金山駅":"가나야마역","熱田神宮":"아쓰타 신궁","名古屋城":"나고야성","新宿駅西口":"신주쿠역 서쪽 출구","東京スカイツリー":"도쿄 스카이트리","羽田空港":"하네다 공항","池袋駅東口":"이케부쿠로역 동쪽 출구","横浜駅東口":"요코하마역 동쪽 출구","みなとみらい":"미나토미라이","中華街":"주카가이","山下公園前":"야마시타 공원 앞","赤レンガ倉庫":"아카렌가 창고","三渓園":"산케이엔","新横浜駅":"신요코하마역","本牧埠頭":"혼모쿠 부두","都営バス":"도에이버스","高速バス":"고속버스","リムジンバス":"리무진버스","京都市バス":"교토시버스","大阪シティバス":"오사카 시티버스","西鉄バス":"니시테쓰버스","中央バス":"주오버스","名古屋市バス":"나고야시버스","市営バス":"시영버스"},"KO_READ":[["Port Authority Bus Terminal","포트 오소리티 버스 터미널"],["Victoria Coach Station","빅토리아 코치 스테이션"],["Golden Gate Bridge Toll Plaza","금문교 톨게이트"],["Michigan Ave (Magnificent Mile)","미시간 애비뉴 (매그니피센트 마일)"],["Las Vegas Blvd & Flamingo","라스베가스 블러바드 & 플라밍고"],["White House (15th & Pennsylvania)","백악관 (15번가 & 펜실베이니아)"],["Grand Central (42 St & Lexington)","그랜드 센트럴 (42번가 & 렉싱턴가)"],["Times Square (42 St & 7 Av)","타임스 스퀘어 (42번가 & 7번가)"],["42 St & 6 Av (Bryant Park)","42번가 & 6번가 (브라이언트 파크)"],["Yankee Stadium (161 St)","양키 스타디움 (161번가)"],["Royal Mile (High Street)","로열 마일 (하이 스트리트)"],["High Street (Carfax)","하이 스트리트 (카팩스)"],["King's Cross St Pancras","킹스크로스 세인트 판크라스"],["Whitehall (Horse Guards)","화이트홀 (호스 가즈)"],["Georgetown (M St)","조지타운 (M 스트리트)"],["Zeil (Hauptwache)","차일 (하우프트바헤)"],["Flughafen Terminal 1","플루크하펜 제1터미널"],["British Airways i360","브라이턴 i360"],["LAX City Bus Center","LAX 버스 센터"],["Fremont Street Experience","프리몬트 스트리트"],["Brooklyn Bridge–City Hall","브루클린 브리지–시티홀"],["Central Park W & 72 St","센트럴파크 웨스트 & 72번가"],["34 St & Herald Sq","34번가 & 헤럴드 스퀘어"],["5 Av & 59 St","5번가 & 59번가"],["42 St & 8 Av","42번가 & 8번가"],["42 St & 7 Av","42번가 & 7번가"],["42 St & 5 Av","42번가 & 5번가"],["Harry Reid Airport","해리 리드 공항"],["Manchester Airport","맨체스터 공항"],["Piccadilly Gardens","피카딜리 가든"],["Etihad Stadium","에티하드 스타디움"],["Northern Quarter","노던 쿼터"],["Old Trafford","올드 트래퍼드"],["Princes Street","프린시스 스트리트"],["Waverley Station","웨이벌리 역"],["Liverpool Lime Street","리버풀 라임 스트리트"],["Albert Dock","앨버트 도크"],["Penny Lane","펜니 레인"],["Oxford Station","옥스퍼드 역"],["Christ Church","크라이스트 처치"],["Broad Street","브로드 스트리트"],["Brighton Station","브라이턴 역"],["Palace Pier","팰리스 피어"],["The Lanes","더 레인스"],["Leith","리스"],["Anfield","안필드"],["Trafalgar Square","트라팔가 광장"],["Oxford Street","옥스퍼드 스트리트"],["Tottenham Court Road","토트넘 코트 로드"],["Westminster Station","웨스트민스터 역"],["Tower Hill","타워 힐"],["Camden Town","캠든 타운"],["Victoria Station","빅토리아 역"],["Times Square","타임스 스퀘어"],["Grand Central","그랜드 센트럴"],["Bryant Park","브라이언트 파크"],["Union Station","유니언 스테이션"],["Penn Station","펜역"],["Hollywood & Highland","할리우드 & 하이랜드"],["Santa Monica Pier","산타모니카 피어"],["Venice Beach","베니스 비치"],["Ferry Building","페리 빌딩"],["Union Square","유니언 스퀘어"],["Fisherman's Wharf","피셔먼스 워프"],["Alamo Square","앨라모 스퀘어"],["Castro & Market","카스트로 & 마켓"],["Millennium Park","밀레니엄 파크"],["Navy Pier","네이비 피어"],["Wrigley Field","리글리 필드"],["Lincoln Memorial","링컨 기념관"],["Capitol South","캐피톨 사우스"],["South Station","사우스 스테이션"],["Harvard Square","하버드 스퀘어"],["Copley Square","코플리 스퀘어"],["Faneuil Hall","파넬 홀"],["Fenway Park","펜웨이 파크"],["Alexanderplatz","알렉산더플라츠"],["Brandenburger Tor","브란덴부르거 토어"],["Zoologischer Garten","초올로기셔 가르텐"],["Potsdamer Platz","포츠다머 플라츠"],["Hauptbahnhof","하우프트반호프"],["East Side Gallery","이스트 사이드 갤러리"],["Tempelhofer Feld","템펠호퍼 펠트"],["Reichstag","라이히스탁"],["Bundestag","분데스탁"],["Marienplatz","마리엔플라츠"],["Olympiapark","올림피아파크"],["Englischer Garten","엥글리셔 가르텐"],["Fröttmaning","프뢰트마닝"],["Römer","뢰머"],["Main Tower","마인 타워"],["Jungfernstieg","융페른슈티크"],["Reeperbahn","레퍼반"],["Landungsbrücken","랑둥스브뤼켄"],["Speicherstadt","슈파이허슈타트"],["Bismarckplatz","비스마르크플라츠"],["Marktplatz","마르크트플라츠"],["Schloss","슐로스"],["Allianz Arena","알리안츠 아레나"],["Kurfürstendamm","쿠르퓌르스텐담"],["Unter den Linden","운터 덴 린덴"],["Hamburg","함부르크"],["Berlin","베를린"],["Munich","뮌헨"],["Frankfurt","프랑크푸르트"],["Heidelberg","하이델베르크"],["London","런던"],["Boston","보스턴"],["Chicago","시카고"],["Georgetown","조지타운"],["Brooklyn","브루클린"],["Yankee Stadium","양키 스타디움"],["Soho","소호"],["Night","나이트"],["Taxi","택시"],["LaGuardia Airport","라과디아 공항"],["King's Cross","킹스크로스"],["Heathrow Airport","히스로 공항"],["3rd Ave & Pine St","3번가 & 파인 스트리트"],["Pike Place Market","파이크 플레이스 마켓"],["Space Needle","스페이스 니들"],["University of Washington","워싱턴 대학교"],["Westlake Station","웨스트레이크역"],["Sea-Tac Airport","시택 공항"],["Bellevue Transit Center","벨뷰 트랜짓 센터"],["Ballard","발라드"],["City Hall","시청"],["Liberty Bell","자유의 종"],["South Street","사우스 스트리트"],["30th Street Station","30번가 역"],["Philadelphia Museum of Art","필라델피아 미술관"],["Penn's Landing","펜스 랜딩"],["University of Pennsylvania","펜실베이니아 대학교"],["Italian Market","이탈리안 마켓"],["Buchanan Bus Station","뷰캐넌 버스 스테이션"],["Kelvingrove Art Gallery","켈빙그로브 미술관"],["George Square","조지 스퀘어"],["University of Glasgow","글래스고 대학교"],["Hampden Park","햄프던 파크"],["SEC Centre","SEC 센터"],["Glasgow Airport","글래스고 공항"],["Merchant City","머천트 시티"],["Bristol Bus Station","브리스톨 버스 스테이션"],["Clifton Suspension Bridge","클리프턴 현수교"],["Temple Meads","템플 미즈"],["Cabot Circus","캐벗 서커스"],["SS Great Britain","SS 그레이트 브리튼"],["University of Bristol","브리스톨 대학교"],["Bristol Airport","브리스톨 공항"],["Gloucester Road","글로스터 로드"],["Heumarkt","호이마르크트"],["Rheinauhafen","라이나우하펜"],["Köln Messe","쾰른 메세"],["Zoo/Flora","쾰른 동물원/플로라"],["Schokoladenmuseum","쇼콜라덴 박물관"],["Neumarkt","노이마르크트"],["Flughafen Köln/Bonn","쾰른/본 공항"],["Mercedes-Benz Museum","메르세데스-벤츠 박물관"],["Porsche Museum","포르쉐 박물관"],["Messe Stuttgart","슈투트가르트 메세"],["Flughafen/Messe","공항/메세"],["Bad Cannstatt","바트 칸슈타트"],["Fernsehturm","슈투트가르트 TV타워"]]},"ALERTS":{"schema":"xcv-collab-alerts/v1","updatedAt":"2026-12-19","updatedAtKST":"2026-12-19T21:45:00+09:00","schedule":"매일 오전 10시 자동 업데이트","note":"매일 오전 10시 스케줄이 웹 검색으로 실제 공지·운행정보를 확인해 갱신합니다. 확인되지 않은 도시는 지어내지 않고 status:normal(공지 미확인 / 정상 기준 시뮬레이션)으로 둡니다.","countries":{"kr":{"flag":"🇰🇷","label":"한국","native":"대한민국","status":"alerts","note":"서울: 12.19(토) 여의도·강남 집회로 버스 정류소 폐쇄·무정차, 한강 다리 도로열선 공사 통제. 지하철은 12.18 2호선 신호장애 복구 후 정상. 남부터미널역 4-1·4-2 출구 폐쇄(~12.31).","alerts":[{"id":"kr-seoul-yeouido-rally-bus","city":"seoul","cityLabel":"서울","status":"detour","mode":"bus","severity":"high","lines":[],"stations":["여의도"],"delayMin":12,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-12-19","validUntil":"2026-12-19","title":"12.19.(토) 여의도 집회 — 버스정류소 폐쇄·노선 우회","detail":"여의도 집회로 의사당대로 국회앞교차로→글래드호텔 앞 3개차로 통제(16:00~17:00 의사당역 5번출구 앞 3개차로, 13:30~18:00 의사당역 3번출구 앞 2개차로). 버스정류장 19-133 폐쇄, 5615·5618·162·경기10·70-2번은 국회→KBS 방면 무정차·우회, 463·10·영등포10번은 삼희R→의사당대로 진입 불가.","detour":"의사당역 3·5번 출구 대신 인근 정류장 이용, 보조도로 우회. 서울시 TOPIS 실시간 확인.","source":"https://www.wheretrain.com/alerts/543","sourceName":"어디GO (서울시 TOPIS·서울교통공사 운행정보)","verified":true,"checkedAt":"2026-12-19"},{"id":"kr-seoul-gangnam-rally-bus","city":"seoul","cityLabel":"서울","status":"detour","mode":"bus","severity":"medium","lines":[],"stations":[],"delayMin":6,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-12-19","validUntil":"2026-12-19","title":"12.19.(토) 강남구 집회 대비 시내버스 정류소 무정차","detail":"강남구 관내 집회로 일부 시내버스 정류소 무정차 운행(12.18 09:07 서울 버스 공지). 신논현역·강남역·교대역 일대 집회 행진(14:00~17:00).","detour":"해당 정류소 대신 인근 정류소 이용, 서울시 TOPIS 우회 정보 확인.","source":"https://www.wheretrain.com/alerts","sourceName":"어디GO 운행정보 목록 (서울시 TOPIS·서울교통공사)","verified":true,"checkedAt":"2026-12-19"},{"id":"kr-seoul-gayang-bridge-roadwork","city":"seoul","cityLabel":"서울","status":"delay","mode":"road","severity":"medium","lines":[],"stations":[],"delayMin":5,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-12-19","validUntil":"2026-12-20","title":"가양대교 도로열선 설치 공사 — 12.19~20 교통통제","detail":"12.19(토)~12.20(일) 가양대교 도로열선시스템 설치로 교통통제. 강서·마포 방면 버스 지연 예상. 잠실대교(12.17~20), 성수대교(12.20 정밀안전진단)도 통제.","detour":"가양대교·잠실대교·성수대교 대신 인근 교량·지하철 이용 권장.","source":"https://www.wheretrain.com/alerts","sourceName":"어디GO 운행정보 목록 (서울시 TOPIS)","verified":true,"checkedAt":"2026-12-19"},{"id":"kr-seoul-nambu-exit-closure","city":"seoul","cityLabel":"서울","status":"construction","mode":"subway","severity":"low","lines":["3"],"stations":["남부터미널"],"delayMin":0,"blocksLine":false,"affectsRouting":false,"validFrom":"2026-10-21","validUntil":"2026-12-31","title":"3호선 남부터미널역 4-1·4-2번 출구 폐쇄 (~12.31)","detail":"스마트팜 운영 중지 및 내부 공사로 남부터미널역 4-1·4-2번 출입구 폐쇄. 열차 운행은 정상이며 4·5번 출구를 이용.","detour":"4번·5번 출입구 이용. 문의 서울교통공사 1577-1234.","source":"https://seoulzine.com/12623","sourceName":"서울진 (Seoul Zine)","verified":true,"checkedAt":"2026-12-19"},{"id":"kr-seoul-note-recovered","city":"seoul","cityLabel":"서울","status":"info","mode":"subway","severity":"low","lines":["2"],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"validFrom":"2026-12-18","validUntil":"2026-12-18","title":"2호선 신호장애(12.18 18:15~18:37) 복구 완료 — 정상 운행","detail":"12.18 18:15 신대방~합정 신호장애가 18:37 복구됨(일부 지연 잔여). 12.19 21:30 기준 서울 지하철 운행 중단·지연 공지 없음. 12.14 1호선 창동~의정부 중단도 12.15 06:00 정상화.","detour":"","source":"https://www.yna.co.kr/view/AKR20261218166600004","sourceName":"연합뉴스","verified":true,"checkedAt":"2026-12-19"},{"id":"kr-busan-normal","city":"busan","cityLabel":"부산","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","detail":"2026-12-19 기준 확인된 운휴·지연 공지 없음. 부산교통공사 11~12월 열차서행정보(선로공사)는 12.2 종료 확인.","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"kr-daegu-normal","city":"daegu","cityLabel":"대구","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"kr-daejeon-normal","city":"daejeon","cityLabel":"대전","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"kr-gwangju-normal","city":"gwangju","cityLabel":"광주","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null}]},"jp":{"flag":"🇯🇵","label":"일본","native":"日本","status":"alerts","note":"도쿄: 도쿄메트로 9개 노선·도에이 지하철 전 노선 정상 운행(12.19 21:30). JR 중앙선(쾌속)은 西八王子 인신사고로 운전 중지. 신주쿠역 서쪽 지하 연락통로 공사(12.19 첫차~). 오사카 등은 노선 운휴 공지 미확인.","alerts":[{"id":"jp-tokyo-jr-chuo-suspension","city":"tokyo","cityLabel":"도쿄","status":"suspension","mode":"rail","severity":"high","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"validFrom":"2026-12-19","validUntil":"2026-12-19","title":"JR 중앙선(쾌속) 운전 중지 — 西八王子 인신사고 (21:30 기준)","detail":"12.19 21:30 기준: JR 중앙선(쾌속) 도쿄~다카오 구간 운전 중지(西八王子역 인신사고 여파), 중앙본선(다카오~오메)·오메선 지연. 도쿄메트로 9개 노선과 도에이 지하철(아사쿠사·미타·신주쿠·오에도)은 평소 운행.","detour":"JR 중앙선 대신 도쿄메트로 마루노우치선·신주쿠선 또는 오다큐·세이부 이용.","source":"https://transit.yahoo.co.jp/diainfo/pref/13","sourceName":"Yahoo!路線情報 도쿄 운행정보 (12.19 21:30)","verified":true,"checkedAt":"2026-12-19"},{"id":"jp-tokyo-shinjuku-west-passage","city":"tokyo","cityLabel":"도쿄","status":"construction","mode":"subway","severity":"low","lines":["마루노우치","오에도"],"stations":["신주쿠 (新宿)"],"delayMin":0,"blocksLine":false,"affectsRouting":false,"validFrom":"2026-12-19","validUntil":"2027-01-31","title":"신주쿠역 서쪽 지하 연락통로 일부 폐쇄 (12/19 첫차부터)","detail":"신주쿠역 공사로 서쪽 지하 연락통로 일부가 12/19 첫차부터 변경. 마루노우치선·오에도선 서쪽 개찰과 JR선을 잇는 통로가 닫히고 서측 신설 임시통로를 이용(계단 3곳·경사로).","detour":"서측 신설 임시통로 이용. 열차 운행은 정상.","source":"https://www.watch.impress.co.jp/docs/news/2157859.html","sourceName":"Impress Watch (2026-11-19)","verified":true,"checkedAt":"2026-12-19"},{"id":"jp-osaka-normal","city":"osaka","cityLabel":"오사카","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","detail":"2026-12-19 기준 노선 운휴 공지 없음(오사카 메트로 12월 엘리베이터 점검·출입구 폐쇄 안내만 확인).","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"jp-kyoto-normal","city":"kyoto","cityLabel":"교토","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"jp-nagoya-normal","city":"nagoya","cityLabel":"나고야","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"jp-fukuoka-normal","city":"fukuoka","cityLabel":"후쿠오카","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"jp-sapporo-normal","city":"sapporo","cityLabel":"삿포로","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"jp-yokohama-normal","city":"yokohama","cityLabel":"요코하마","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"jp-kobe-normal","city":"kobe","cityLabel":"고베","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"jp-sendai-normal","city":"sendai","cityLabel":"센다이","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null}]},"us":{"flag":"🇺🇸","label":"미국","native":"United States","status":"alerts","note":"뉴욕(MTA Weekender 12.18~21): A·C 북부 맨해튼 트랙 교체, E W 4 St~WTC 구간 중단, L Broadway Junction~Canarsie 주말 중단. 1·2·3·7호선 주말 감속·무정차. 타 도시 공지 미확인.","alerts":[{"id":"us-nyc-a-track-replacement","city":"nyc","cityLabel":"뉴욕","status":"construction","mode":"subway","severity":"high","lines":["A"],"stations":["59 St–Columbus Circle"],"delayMin":6,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-12-18","validUntil":"2026-12-21","title":"A선 트랙 교체 — Inwood-207 St ↔ 168 St 운행 중단 (12/18 23:45 ~ 12/21 05:00)","detail":"MTA Weekender (Dec 18–21): A선 Inwood-207 St~168 St 및 168 St~145 St 구간 운행 중단(선로 교체). 무료 셔틀버스 T221(Broadway)·T220(Fort Washington Av) 운행. C선도 145 St~168 St 중단, A선은 168 St~Queens 구간만 운행.","detour":"무료 셔틀 T221/T220 또는 1호선·C선으로 대체. Washington Heights는 인근 역 이용.","source":"https://www.mta.info/article/mta-weekender-december-18-21-2026","sourceName":"MTA Weekender: December 18-21, 2026 (Updated Dec 18, 12:45pm)","verified":true,"checkedAt":"2026-12-19"},{"id":"us-nyc-l-brooklyn-suspension","city":"nyc","cityLabel":"뉴욕","status":"construction","mode":"subway","severity":"medium","lines":["L"],"stations":["Broadway Junction"],"delayMin":5,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-12-19","validUntil":"2026-12-20","title":"L선 Broadway Junction ↔ Canarsie-Rockaway Pkwy 운행 중단 (12/19 03:30 ~ 12/20 22:00)","detail":"주말 트랙 공사로 L선 Broadway Junction~Canarsie-Rockaway Pkwy 구간 운행 중단. 무료 셔틀버스 T426(로컬·논스톱) 운행. L선은 8 Av~Broadway Junction 구간만 운행(주간·저녁 약 8분, 심야 12분 간격).","detour":"무료 T426 셔틀버스 또는 A·J선으로 우회.","source":"https://www.mta.info/article/mta-weekender-december-18-21-2026","sourceName":"MTA Weekender: December 18-21, 2026","verified":true,"checkedAt":"2026-12-19"},{"id":"us-nyc-e-part-suspension","city":"nyc","cityLabel":"뉴욕","status":"construction","mode":"subway","severity":"medium","lines":["E"],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"validFrom":"2026-12-18","validUntil":"2026-12-21","title":"E선 W 4 St–Wash Sq ↔ World Trade Center 구간 운행 중단 (12/18 21:45 ~ 12/21 05:00)","detail":"트랙·구조물 공사로 E선 W 4 St–Wash Sq~World Trade Center 구간 중단. Jamaica Center 방면 E는 W 4 St–Wash Sq에서 F선(루스벨트 아일랜드) 경유 21 St–Queensbridge로 우회. Spring St는 로컬 열차 이용.","detour":"Spring St는 A·C 등 로컬, WTC·Chambers St는 4·5호선 등으로 우회.","source":"https://www.mta.info/article/mta-weekender-december-18-21-2026","sourceName":"MTA Weekender: December 18-21, 2026","verified":true,"checkedAt":"2026-12-19"},{"id":"us-nyc-weekend-slow","city":"nyc","cityLabel":"뉴욕","status":"delay","mode":"subway","severity":"low","lines":["1","7"],"stations":["Times Sq–42 St"],"delayMin":3,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-12-19","validUntil":"2026-12-21","title":"주말 1·2·3호선 감속 — 상행 2·3호선 Times Sq~96 St 로컬, 1호선 약 8분 간격","detail":"상행 2·3호선이 Times Sq–42 St~96 St 구간 로컬 운행, 주말 2·3호선 약 12분 간격. 하행 1호선 125 St 무정차(2027년 1분기까지 역 개선 공사). 7호선 Flushing 방면 52 St·69 St 무정차, Woodside-61 St는 Manhattan 방면 승강장 승차.","detour":"1호선·7호선 이용 시 정차역 변경 확인. 인근 역 도보 환승.","source":"https://www.westsiderag.com/2026/12/14/multiple-upcoming-changes-to-upper-west-side-train-service-to-know-about","sourceName":"West Side Rag (2026-12-14) · MTA Weekender","verified":true,"checkedAt":"2026-12-19"},{"id":"us-chicago-normal","city":"chicago","cityLabel":"시카고","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"us-washingtondc-normal","city":"washingtondc","cityLabel":"워싱턴DC","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"us-boston-normal","city":"boston","cityLabel":"보스턴","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"us-sf-normal","city":"sf","cityLabel":"샌프란시스코","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"us-la-normal","city":"la","cityLabel":"LA","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"us-philadelphia-normal","city":"philadelphia","cityLabel":"필라델피아","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"us-atlanta-normal","city":"atlanta","cityLabel":"애틀랜타","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"us-miami-normal","city":"miami","cityLabel":"마이애미","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null}]},"uk":{"flag":"🇬🇧","label":"영국","native":"United Kingdom","status":"alerts","note":"런던(TfL 실시간 12.19): Bakerloo 심각한 지연(Queen's Park~Harrow & Wealdstone 중단), District Earl's Court~Kensington 지연, Central 경미한 지연. Waterloo & City는 주말 휴무. Elizabeth 서부 구간 주말 감축.","alerts":[{"id":"uk-london-bakerloo-severe","city":"london","cityLabel":"런던","status":"delay","mode":"subway","severity":"high","lines":["Bakerloo"],"stations":["Paddington"],"delayMin":6,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-12-19","validUntil":"2026-12-20","title":"Bakerloo선 심각한 지연 — Queen's Park ↔ Harrow & Wealdstone 운행 중단","detail":"TfL 실시간(12.19): 고객 사고 여파로 Queen's Park~Harrow & Wealdstone 구간 운행 중단, 나머지 구간 심각한 지연. 승차권은 London Buses·Lioness line·London Northwestern에서 인정.","detour":"Paddington 이북은 London Overground(Lioness)·London Northwestern 또는 버스 이용.","source":"https://api.tfl.gov.uk/Line/bakerloo,central,circle,district,hammersmith-city,jubilee,metropolitan,northern,piccadilly,victoria,waterloo-city,elizabeth,overground,dlr/Status","sourceName":"TfL Live Line Status API (2026-12-19)","verified":true,"checkedAt":"2026-12-19"},{"id":"uk-london-district-severe","city":"london","cityLabel":"런던","status":"delay","mode":"subway","severity":"medium","lines":["District"],"stations":["Earl's Court"],"delayMin":5,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-12-19","validUntil":"2026-12-20","title":"District선 심각한 지연 — Earl's Court ↔ Kensington (Olympia) 열차 취소","detail":"TfL 실시간(12.19): 열차 취소 여파로 Earl's Court~Kensington (Olympia) 구간 심각한 지연, 나머지 구간 정상. London Buses 승차권 인정.","detour":"해당 구간은 버스 또는 Circle·Piccadilly선으로 우회.","source":"https://api.tfl.gov.uk/Line/bakerloo,central,circle,district,hammersmith-city,jubilee,metropolitan,northern,piccadilly,victoria,waterloo-city,elizabeth,overground,dlr/Status","sourceName":"TfL Live Line Status API (2026-12-19)","verified":true,"checkedAt":"2026-12-19"},{"id":"uk-london-central-minor","city":"london","cityLabel":"런던","status":"delay","mode":"subway","severity":"low","lines":["Central"],"stations":[],"delayMin":3,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-12-19","validUntil":"2026-12-20","title":"Central선 경미한 지연 — North Acton ↔ Ealing Broadway/West Ruislip, Leytonstone ↔ Epping/Hainault","detail":"TfL 실시간(12.19): 열차 취소로 North Acton~Ealing Broadway/West Ruislip 및 Leytonstone~Epping/Hainault 구간 경미한 지연. 나머지 구간 정상.","detour":"서부·동부 외곽 구간은 Elizabeth선·District선 또는 버스 이용.","source":"https://api.tfl.gov.uk/Line/bakerloo,central,circle,district,hammersmith-city,jubilee,metropolitan,northern,piccadilly,victoria,waterloo-city,elizabeth,overground,dlr/Status","sourceName":"TfL Live Line Status API (2026-12-19)","verified":true,"checkedAt":"2026-12-19"},{"id":"uk-london-wc-weekend-closure","city":"london","cityLabel":"런던","status":"suspension","mode":"subway","severity":"high","lines":["W&C"],"stations":["Waterloo","Bank"],"delayMin":0,"blocksLine":true,"affectsRouting":true,"validFrom":"2026-12-19","validUntil":"2026-12-20","title":"Waterloo & City선 주말 운행 없음 — 평일 06:00~00:30만 운행","detail":"TfL: W&C선은 토·일요일 및 공휴일에 운행하지 않음(평일 06:00~00:30). Waterloo~Bank 구간은 Jubilee·Northern선 등으로 우회.","detour":"Waterloo→Bank: Northern선(Waterloo→Bank 직행) 또는 Jubilee선(Bond St 환승).","source":"https://tfl.gov.uk/tube-dlr-overground/status/?dateTypeSelect=Future","sourceName":"TfL Line Status (Planned Closure)","verified":true,"checkedAt":"2026-12-19"},{"id":"uk-london-elizabeth-weekend","city":"london","cityLabel":"런던","status":"construction","mode":"subway","severity":"low","lines":["Elizabeth"],"stations":["Paddington"],"delayMin":1,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-12-19","validUntil":"2026-12-20","title":"Elizabeth선 주말 West Drayton ↔ Maidenhead 구간 감축 운행 (12/19~20)","detail":"TfL Planned Track Closures (Dec 14–20): 토·일 West Drayton~Maidenhead 구간 감축 운행. 참고: 12/24~1/3 Piccadilly Rayners Lane~Uxbridge 운휴, 12/25 전 노선 휴무, 12/28~1/3 Elizabeth Liverpool Street~Shenfield 운휴 예정.","detour":"서부 외곽은 GWR·Elizabeth 대체 계획 확인.","source":"https://tfl.gov.uk/api/document/plannedtrackclosures.pdf?id=accc98cf-e761-47b3-a43b-3de08a097b8f&type=document","sourceName":"TfL Planned Track Closures PDF (published 2026-12-17)","verified":true,"checkedAt":"2026-12-19"},{"id":"uk-manchester-normal","city":"manchester","cityLabel":"맨체스터","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"uk-glasgow-normal","city":"glasgow","cityLabel":"글래스고","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"uk-newcastle-normal","city":"newcastle","cityLabel":"뉴캐슬","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"uk-birminghammersey-normal","city":"birminghammersey","cityLabel":"버밍엄·리버풀","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"uk-sheffield-normal","city":"sheffield","cityLabel":"셰필드","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"uk-edinburgh-normal","city":"edinburgh","cityLabel":"에든버러","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null}]},"de":{"flag":"🇩🇪","label":"독일","native":"Deutschland","status":"alerts","note":"베를린(12.19): U-Bahn 운행 장애 없음·공사 4건. U6 Alt-Tegel~Kurt-Schumacher-Platz 운휴(~12.30), U2·U3 일부 무정차. 버스 M19·M29·N3 우회. 타 도시 공지 미확인.","alerts":[{"id":"de-berlin-u6-construction","city":"berlin","cityLabel":"베를린","status":"construction","mode":"subway","severity":"high","lines":["U6"],"stations":["Leopoldplatz"],"delayMin":4,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-07-01","validUntil":"2026-12-30","title":"U6 공사 — Alt-Tegel ↔ Kurt-Schumacher-Platz 운행 중단 (~12.30) · Seestraße 무정차 (~2027.01.31)","detail":"BVG: U6 Alt-Tegel~Kurt-Schumacher-Platz 구간 공사로 대체버스(Ersatzverkehr) 운행. Seestraße역은 Alt-Mariendorf 방면 무정차(Leopoldplatz에서 2정거장 되돌아가기). Rehberge~Leopoldplatz 공사도 2027.01.31까지.","detour":"Leopoldplatz 이북은 U6 대체버스, 또는 U9(Leopoldplatz)·S-Bahn 이용.","source":"https://bahnstoerung.de/linie/u6","sourceName":"Bahnstörung (VBB GTFS·BVG Störungsmeldungen, Stand 19.12.2026)","verified":true,"checkedAt":"2026-12-19"},{"id":"de-berlin-u3-podbielskiallee","city":"berlin","cityLabel":"베를린","status":"construction","mode":"subway","severity":"low","lines":["U3"],"stations":[],"delayMin":1.5,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-11-02","validUntil":"2026-12-21","title":"U3 공사 — Warschauer Straße 방면 Podbielskiallee 무정차 (~12.21 04:30)","detail":"공사로 Warschauer Straße 방면 U3가 Podbielskiallee역을 거치지 않음. 다음 역 Breitenbachplatz에서 되돌아가야 함.","detour":"Breitenbachplatz에서 반대 방향 열차로 되돌아가거나 버스 이용.","source":"https://bahnstoerung.de/u-bahn","sourceName":"Bahnstörung U-Bahn Berlin (Stand 19.12.2026)","verified":true,"checkedAt":"2026-12-19"},{"id":"de-berlin-u2-senefelderplatz","city":"berlin","cityLabel":"베를린","status":"construction","mode":"subway","severity":"low","lines":["U2"],"stations":[],"delayMin":1,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-11-03","validUntil":"2027-01-31","title":"U2 공사 — Pankow 방면 Senefelderplatz 무정차 (~2027.01.31)","detail":"Senefelderplatz역 Pankow 방면 무정차. Eberswalder Straße역에서 되돌아가야 함. (12.13~18 야간 Spittelmarkt~Senefelderplatz 운휴는 12.18 종료)","detour":"Eberswalder Straße에서 반대 방향 열차로 되돌아가기.","source":"https://www.inforadio.de/nachrichten/verkehr/berliner_nahverkehr.html","sourceName":"rbb24 Inforadio Berliner Nahverkehr","verified":true,"checkedAt":"2026-12-19"},{"id":"de-berlin-bus-m19-detour","city":"berlin","cityLabel":"베를린","status":"detour","mode":"bus","severity":"medium","lines":[],"stations":[],"delayMin":3,"blocksLine":false,"affectsRouting":true,"validFrom":"2026-12-19","validUntil":"2027-01-31","title":"베를린 버스 M19·M29·N3 우회 — Wittenbergplatz ↔ Kurfürstendamm (Breitscheidplatz 경유)","detail":"공사로 Kurfürstendamm 방면 M19·M29·N3가 Wittenbergplatz에서 Breitscheidplatz를 경유해 우회.","detour":"Breitscheidplatz 임시 정류장 이용 또는 U1·U9 지하철 이용.","source":"https://bahnstoerung.de/u-bahn","sourceName":"Bahnstörung U-Bahn Berlin (Stand 19.12.2026)","verified":true,"checkedAt":"2026-12-19"},{"id":"de-munich-normal","city":"munich","cityLabel":"뮌헨","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"de-frankfurt-normal","city":"frankfurt","cityLabel":"프랑크푸르트","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"de-hamburg-normal","city":"hamburg","cityLabel":"함부르크","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"de-cologne-normal","city":"cologne","cityLabel":"쾰른","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"de-nuremberg-normal","city":"nuremberg","cityLabel":"뉘른베르크","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"de-stuttgart-normal","city":"stuttgart","cityLabel":"슈투트가르트","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"de-dusseldorf-normal","city":"dusseldorf","cityLabel":"뒤셀도르프","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null},{"id":"de-hannover-normal","city":"hannover","cityLabel":"하노버","status":"normal","verified":false,"note":"공지 미확인 / 정상 기준 시뮬레이션","title":"정상 운행 기준 시뮬레이션","lines":[],"stations":[],"delayMin":0,"blocksLine":false,"affectsRouting":false,"checkedAt":"2026-12-19","source":null}]}}}};
+
+  (function () {
+    "use strict";
+
+    const D = window.COLLAB_DATA || {};
+    const SUB = window.SCH_SUBWAY || null;
+    const BUS = window.SCH_BUS || null;
+    const TODAY = { iso: "2026-12-19", dayClass: "sat", label: "오늘(토) 12.19" };
+
+    const COUNTRIES = [
+      { id: "kr", flag: "🇰🇷", label: "한국", native: "대한민국", cities: ["seoul", "busan", "daegu", "daejeon", "gwangju"] },
+      { id: "jp", flag: "🇯🇵", label: "일본", native: "日本", cities: ["tokyo", "osaka", "kyoto", "nagoya", "fukuoka", "sapporo", "yokohama", "kobe", "sendai"] },
+      { id: "us", flag: "🇺🇸", label: "미국", native: "United States", cities: ["nyc", "chicago", "washingtondc", "boston", "sf", "la", "philadelphia", "atlanta", "miami"] },
+      { id: "uk", flag: "🇬🇧", label: "영국", native: "United Kingdom", cities: ["london", "manchester", "glasgow", "newcastle", "birminghammersey", "sheffield", "edinburgh"] },
+      { id: "de", flag: "🇩🇪", label: "독일", native: "Deutschland", cities: ["berlin", "munich", "frankfurt", "hamburg", "cologne", "nuremberg", "stuttgart", "dusseldorf", "hannover"] }
+    ];
+    const CITY_INFO = {
+      seoul: { native: "서울·경기" }, busan: { native: "부산" }, daegu: { native: "대구" }, daejeon: { native: "대전" }, gwangju: { native: "광주" },
+      tokyo: { native: "東京" }, osaka: { native: "大阪" }, kyoto: { native: "京都" }, nagoya: { native: "名古屋" }, fukuoka: { native: "福岡" }, sapporo: { native: "札幌" }, yokohama: { native: "横浜" }, kobe: { native: "神戸" }, sendai: { native: "仙台" },
+      nyc: { native: "New York" }, chicago: { native: "Chicago" }, washingtondc: { native: "Washington DC" }, boston: { native: "Boston" }, sf: { native: "San Francisco" }, la: { native: "Los Angeles" }, philadelphia: { native: "Philadelphia" }, atlanta: { native: "Atlanta" }, miami: { native: "Miami" },
+      london: { native: "London" }, manchester: { native: "Manchester" }, glasgow: { native: "Glasgow" }, newcastle: { native: "Newcastle" }, birminghammersey: { native: "Birmingham · Liverpool" }, sheffield: { native: "Sheffield" }, edinburgh: { native: "Edinburgh" },
+      berlin: { native: "Berlin" }, munich: { native: "München" }, frankfurt: { native: "Frankfurt" }, hamburg: { native: "Hamburg" }, cologne: { native: "Köln" }, nuremberg: { native: "Nürnberg" }, stuttgart: { native: "Stuttgart" }, dusseldorf: { native: "Düsseldorf" }, hannover: { native: "Hannover" }
+    };
+    const KOREA = ["seoul", "busan", "daegu", "daejeon", "gwangju"];
+    const BUS_KEY = { washingtondc: "dc" };
+    const EXPRESS = { seoul: { "1": 1, "9": 1, "신분당": 1, "GTX-A": 1, "수인분당": 1 } };
+    const LIGHT = { "김포골드": 1, "우이신설": 1, "신림": 1, "의정부경전철": 1, "용인경전철": 1, "인천1": 1, "인천2": 1, "유리카모메": 1, "DLR": 1, "tram": 1 };
+    const REGIONAL = { "경의중앙": 1, "수인분당": 1, "경춘": 1, "경강": 1, "서해": 1, "공항": 1, "야마노테": 1, "린카이": 1, "도큐도요코": 1, "오다큐": 1, "세이부": 1, "Overground": 1, "Elizabeth": 1, "S": 1, "JR": 1, "rail": 1 };
+    const BUS_ANCHOR_OVERRIDE = {
+      tokyo: { "T-CAT": "니주바시 (日本橋)", "東京駅丸の内南口": "도쿄 (東京)", "銀座四丁目": "긴자 (銀座)", "六本木ヒルズ": "롯폰기 (六本木)", "東京スカイツリー": "아사쿠사 (浅草)", "バスタ新宿": "신주쿠 (新宿)", "新宿駅西口": "신주쿠 (新宿)" },
+      osaka: { "通天閣前": "도부쓰엔마에 (動物園前)", "大阪駅前": "우메다 (梅田)" },
+      nyc: { "5 Av & 59 St": "59 St–Columbus Circle", "42 St & 6 Av (Bryant Park)": "42 St–Bryant Park", "Times Square (42 St & 7 Av)": "Times Sq–42 St", "Grand Central (42 St & Lexington)": "Grand Central–42 St" }
+    };
+    const DEFAULT_PAIRS = {
+      seoul: ["시청", "강남"], busan: ["서면", "해운대"], tokyo: ["신주쿠 (新宿)", "아사쿠사 (浅草)"], osaka: ["우메다 (梅田)", "덴노지 (天王寺)"],
+      nyc: ["Times Sq–42 St", "Atlantic Av–Barclays Ctr"], london: ["Oxford Circus", "Canary Wharf"], berlin: ["Alexanderplatz", "Zoologischer Garten"]
+    };
+
+    /* ── 유틸 ─────────────────────────────────────────────── */
+    function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function hav(a, b) {
+      if (!a || !b) return 0;
+      const R = 6371, dLat = (b[0] - a[0]) * Math.PI / 180, dLon = (b[1] - a[1]) * Math.PI / 180;
+      const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * Math.PI / 180) * Math.cos(b[0] * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.asin(Math.sqrt(x));
+    }
+    function countryOf(city) { return COUNTRIES.find(c => c.cities.includes(city)) || COUNTRIES[0]; }
+    function cityLabel(city) { return (D.LINE && D.LINE[city] && D.LINE[city].label) || city; }
+    function cityNative(city) { return (CITY_INFO[city] && CITY_INFO[city].native) || ""; }
+
+    /* ── 7세그먼트 LED ───────────────────────────────────── */
+    const SEG_MAP = { "0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgecd", "7": "abc", "8": "abcdefg", "9": "abcdfg" };
+    function seg7(str, extraClass) {
+      let h = '<span class="seg7 ' + (extraClass || "") + '" role="img" aria-label="' + esc(str) + '">';
+      for (const ch of String(str)) {
+        if (ch === ":") { h += '<span class="d7 colon"><i class="c1"></i><i class="c2"></i></span>'; continue; }
+        if (ch === " ") { h += '<span style="width:4px"></span>'; continue; }
+        const on = SEG_MAP[ch] || "";
+        h += '<span class="d7">' + ["a", "b", "c", "d", "e", "f", "g"].map(s => '<i class="' + s + (on.includes(s) ? " on" : "") + '"></i>').join("") + '</span>';
+      }
+      return h + '</span>';
+    }
+
+    /* ── 이름 (한국어 + 모국어 병기) ─────────────────────── */
+    function stationBi(city, raw) {
+      if (KOREA.includes(city)) return { ko: raw, native: "" };
+      if (raw === "메이지진구마에 (하라주쿠)") return { ko: "메이지진구마에 (하라주쿠)", native: "明治神宮前" };
+      const sk = D.SKO && D.SKO[city] && D.SKO[city][raw];
+      if (sk && /[가-힣]/.test(sk) && sk !== raw) return { ko: sk, native: raw };
+      const m = String(raw).match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+      if (m && /[가-힣]/.test(m[1]) && /[\u3040-\u30ff\u3400-\u9fff]/.test(m[2]) && !/[가-힣]/.test(m[2])) {
+        if (raw === "메이지진구마에 (하라주쿠)") return { ko: "메이지진구마에 (하라주쿠)", native: "明治神宮前" };
+        return { ko: m[1].trim(), native: m[2].trim() };
+      }
+      return { ko: raw, native: "" };
+    }
+    function biHTML(b) {
+      if (!b) return "";
+      return b.native && b.native !== b.ko
+        ? '<span class="bi"><span class="bi-ko">' + esc(b.ko) + '</span><span class="bi-nat">' + esc(b.native) + '</span></span>'
+        : '<span class="bi"><span class="bi-ko">' + esc(b.ko) + '</span></span>';
+    }
+    function stationBiHTML(city, raw) { return biHTML(stationBi(city, raw)); }
+    function stationText(city, raw) { const b = stationBi(city, raw); return b.native && b.native !== b.ko ? b.ko + " · " + b.native : b.ko; }
+    function koReading(text) {
+      let out = String(text == null ? "" : text);
+      const jp = (D.BUSKO && (D.BUSKO.JP_KO || D.BUSKO.jp)) || {}, rd = (D.BUSKO && (D.BUSKO.KO_READ || D.BUSKO.read)) || [];
+      for (const k of Object.keys(jp)) if (out.indexOf(k) >= 0) out = out.split(k).join(jp[k]);
+      for (const pair of rd) if (out.indexOf(pair[0]) >= 0) out = out.split(pair[0]).join(pair[1]);
+      return out.replace(/\s+/g, " ").trim();
+    }
+    function busStopBi(city, raw) {
+      if (KOREA.includes(city)) return { ko: raw, native: "" };
+      const ko = koReading(raw);
+      return { ko: ko || raw, native: (ko && ko !== raw) ? raw : "" };
+    }
+
+    /* ── 노선 메타 ───────────────────────────────────────── */
+    function lineMeta(city, lk) {
+      const m = (D.LINE && D.LINE[city] && D.LINE[city].lines && D.LINE[city].lines[lk]) || { c: "#7d8ea3", n: lk, name: lk };
+      let text = m.n || lk;
+      if (!text || text.length > 6) text = lk;
+      return { color: m.c || "#7d8ea3", text: text, full: m.name && m.name !== text ? (text + " · " + m.name) : text, name: m.name || lk };
+    }
+    function lineBadgeHTML(city, lk) {
+      const m = lineMeta(city, lk);
+      return '<span class="line-badge" style="background:' + esc(m.color) + '" title="' + esc(m.full) + '">' + esc(m.text) + '</span>';
+    }
+    function lineSpeed(city, lk) {
+      if (lk === "GTX-A") return 70;
+      if ((EXPRESS[city] || {})[lk]) return 48;
+      if (LIGHT[lk]) return 22;
+      if (REGIONAL[lk]) return 40;
+      return 32;
+    }
+    function hopMinutes(city, lk, a, b) {
+      const ga = SUB.geo[city][a], gb = SUB.geo[city][b];
+      const d = hav(ga, gb);
+      return Math.max(1.4, d / lineSpeed(city, lk) * 60) + 0.4;
+    }
+
+    /* ── 도시 그래프 ─────────────────────────────────────── */
+    const cityCache = {};
+    function getCity(city) {
+      if (cityCache[city]) return cityCache[city];
+      const geo = (SUB && SUB.geo && SUB.geo[city]) || {};
+      const order = (SUB && SUB.order && SUB.order[city]) || {};
+      const loop = (SUB && SUB.loop && SUB.loop[city]) || [];
+      // 연결 요소(가장 큰 요소만 라우팅 대상)
+      const uf = {};
+      const find = x => { while (uf[x] !== x) { uf[x] = uf[uf[x]]; x = uf[x]; } return x; };
+      const uni = (a, b) => { if (!(a in uf)) uf[a] = a; if (!(b in uf)) uf[b] = b; const ra = find(a), rb = find(b); if (ra !== rb) uf[ra] = rb; };
+      for (const [lk, arr] of Object.entries(order)) {
+        const seq = arr.filter(s => geo[s]);
+        for (let i = 0; i < seq.length - 1; i++) uni(seq[i], seq[i + 1]);
+        if (loop.includes(lk) && seq.length > 2) uni(seq[seq.length - 1], seq[0]);
+      }
+      const comps = {};
+      for (const s of Object.keys(uf)) { const r = find(s); (comps[r] = comps[r] || []).push(s); }
+      const main = Object.values(comps).sort((a, b) => b.length - a.length)[0] || Object.keys(geo);
+      const allowed = new Set(main);
+      const stations = main.slice().sort((a, b) => stationText(city, a).localeCompare(stationText(city, b), "ko"));
+      const stationLines = {};
+      const adj = {};
+      const lines = {};
+      for (const [lk, arr] of Object.entries(order)) {
+        const seq = arr.filter(s => allowed.has(s));
+        if (seq.length < 2) continue;
+        lines[lk] = { key: lk, stations: seq, loop: loop.includes(lk) };
+        for (const s of seq) { if (!stationLines[s]) stationLines[s] = []; if (!stationLines[s].includes(lk)) stationLines[s].push(lk); }
+        for (let i = 0; i < seq.length - 1; i++) addEdge(city, adj, geo, lk, seq[i], seq[i + 1]);
+        if (loop.includes(lk) && seq.length > 2) addEdge(city, adj, geo, lk, seq[seq.length - 1], seq[0]);
+      }
+      // 버스 정류장 (지하철역 앵커에 연결)
+      const busStops = buildBusStops(city, stations, geo);
+      const cs = { city, country: countryOf(city).id, geo, stations, stationLines, adj, lines, busStops, hasBus: busStops.length > 0 };
+      cityCache[city] = cs;
+      return cs;
+    }
+    function addEdge(city, adj, geo, lk, a, b) {
+      if (a === b) return;
+      const run = hopMinutes(city, lk, a, b);
+      if (!adj[a]) adj[a] = [];
+      if (!adj[b]) adj[b] = [];
+      adj[a].push({ to: b, line: lk, run: run });
+      adj[b].push({ to: a, line: lk, run: run });
+    }
+    function buildBusStops(city, stations, geo) {
+      const pack = BUS && BUS.packs && BUS.packs[BUS_KEY[city] || city];
+      if (!pack || !pack.stops) return [];
+      const out = [];
+      const blockCoords = BUS && BUS.packs ? pack : null;
+      for (let i = 0; i < pack.stops.length; i++) {
+        const st = pack.stops[i];
+        if (!st || !st.n) continue;
+        let anchor = null, distKm = 0;
+        const ov = BUS_ANCHOR_OVERRIDE[city] && BUS_ANCHOR_OVERRIDE[city][st.n];
+        if (ov && stations.includes(ov)) { anchor = ov; distKm = 0.35; }
+        else if (st.ll && st.ll.length === 2) {
+          let best = null, bd = 1e9;
+          for (const sn of stations) { const g = geo[sn]; if (!g) continue; const d = hav(st.ll, g); if (d < bd) { bd = d; best = sn; } }
+          if (best && bd <= 2.6) { anchor = best; distKm = bd; }
+        }
+        if (!anchor) {
+          // null 좌표: 이름 매칭
+          const ko = KOREA.includes(city) ? st.n : koReading(st.n);
+          const toks = ko.split(/[\s()&,·]+/).filter(t => t.length >= 2);
+          let best = null, bestScore = 0;
+          for (const sn of stations) {
+            const b = stationBi(city, sn);
+            const sk = b.ko;
+            if (!sk) continue;
+            let sc = 0;
+            if (sk === ko) sc = 100;
+            else if (toks.includes(sk)) sc = 70 + sk.length;
+            else if (ko.indexOf(sk) >= 0) sc = 40 + sk.length;
+            else if (sk.indexOf(ko) >= 0) sc = 30 + ko.length;
+            if (sc > bestScore) { bestScore = sc; best = sn; }
+          }
+          if (best && bestScore >= 40) { anchor = best; distKm = 0.4; }
+        }
+        if (!anchor) continue;
+        const walkMin = Math.max(1, Math.round(distKm / 0.08 + 1));
+        const bi = busStopBi(city, st.n);
+        out.push({ id: city + "-bus-" + i, raw: st.n, ko: bi.ko, native: bi.native, r: st.r || "버스", route: String(st.r || "버스").trim(), anchor: anchor, distKm: distKm, walkMin: walkMin });
+      }
+      return out;
+    }
+
+    /* ── 프로파일 (요일·시간대 가중치) ────────────────────── */
+    function dayClassOf(dayType) {
+      if (dayType === "today") return TODAY.dayClass;
+      if (dayType === "weekday") return "weekday";
+      if (dayType === "sat") return "sat";
+      return "sun";
+    }
+    function getProfile(dayType, timeStr) {
+      const day = dayClassOf(dayType);
+      const parts = String(timeStr || "13:00").split(":");
+      const mins = (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+      const night = mins < 360 || mins >= 1410;
+      let kind = "mid";
+      let dayLabel = "평일";
+      if (day === "weekday") {
+        dayLabel = "평일";
+        if (night) kind = "night";
+        else if (mins >= 420 && mins < 570) kind = "rush_am";
+        else if (mins >= 1020 && mins < 1170) kind = "rush_pm";
+      } else if (day === "sat") {
+        dayLabel = "토요일";
+        kind = night ? "night" : "mid";
+      } else if (day === "sun") {
+        dayLabel = "일요일·공휴일";
+        kind = night ? "night" : "mid";
+      } else {
+        dayLabel = "오늘(토)";
+        kind = night ? "night" : "mid";
+      }
+      const base = {
+        weekday: {
+          rush_am: { runSub: 1.06, runBus: 1.35, waitSub: 2.5, waitBus: 4, busSpeed: 13, label: "평일 출근 러시", tag: "지하철 ×1.06 · 버스 ×1.35" },
+          rush_pm: { runSub: 1.12, runBus: 1.45, waitSub: 2.5, waitBus: 4, busSpeed: 12, label: "평일 퇴근 러시", tag: "지하철 ×1.12 · 버스 ×1.45" },
+          mid: { runSub: 1.0, runBus: 1.0, waitSub: 3.5, waitBus: 6, busSpeed: 18, label: "평일 낮", tag: "지하철 ×1.00 · 버스 ×1.00" },
+          night: { runSub: 0.98, runBus: 0.9, waitSub: 8, waitBus: 12, busSpeed: 20, label: "평일 심야 막차", tag: "지하철 ×0.98 · 막차 주의", night: true }
+        },
+        sat: {
+          mid: { runSub: 1.03, runBus: 1.05, waitSub: 4.5, waitBus: 8, busSpeed: 17, label: "토요일 주말", tag: "지하철 ×1.03 · 버스 ×1.05" },
+          night: { runSub: 1.0, runBus: 0.95, waitSub: 7, waitBus: 11, busSpeed: 19, label: "토요일 심야", tag: "지하철 ×1.00 · 막차 주의", night: true }
+        },
+        sun: {
+          mid: { runSub: 1.05, runBus: 1.1, waitSub: 5.5, waitBus: 9, busSpeed: 17, label: "일요일·공휴일", tag: "지하철 ×1.05 · 버스 ×1.10" },
+          night: { runSub: 1.02, runBus: 1.0, waitSub: 8, waitBus: 12, busSpeed: 19, label: "일요일·공휴일 심야", tag: "지하철 ×1.02 · 막차 주의", night: true }
+        }
+      };
+      const table = base[day] || base.sat;
+      const p = Object.assign({ dayClass: day, dayLabel: dayLabel, timeStr: timeStr, mins: mins }, table[kind] || table.mid);
+      p.summary = dayLabel + " " + timeStr + " · " + p.label + " (" + p.tag + ", 지하철 대기 " + p.waitSub + "분)";
+      return p;
+    }
+
+    /* ── 상태 ─────────────────────────────────────────────── */
+    const state = {
+      country: "kr",
+      city: "seoul",
+      from: null,
+      to: null,
+      dayType: "today",
+      time: "13:00",
+      mode: "time",
+      detourAuto: true,
+      alerts: D.ALERTS || null,
+      alertsLive: false,
+      alertsCountry: "kr",
+      test: {},
+      openList: null
+    };
+
+    /* ── Dijkstra ─────────────────────────────────────────── */
+    function key(s, l) { return s + "\u0001" + l; }
+    function splitKey(k) { const i = k.indexOf("\u0001"); return [k.slice(0, i), k.slice(i + 1)]; }
+    function dijkstra(cs, start, cfg) {
+      const dist = new Map();
+      const prev = new Map();
+      const heap = [];
+      function push(k, d) {
+        heap.push([d, k]);
+        let i = heap.length - 1;
+        while (i > 0) { const p = (i - 1) >> 1; if (heap[p][0] <= heap[i][0]) break; const t = heap[p]; heap[p] = heap[i]; heap[i] = t; i = p; }
+      }
+      function pop() {
+        const top = heap[0]; const last = heap.pop();
+        if (heap.length) {
+          heap[0] = last; let i = 0;
+          for (;;) {
+            let l = i * 2 + 1, r = l + 1, m = i;
+            if (l < heap.length && heap[l][0] < heap[m][0]) m = l;
+            if (r < heap.length && heap[r][0] < heap[m][0]) m = r;
+            if (m === i) break;
+            const t = heap[m]; heap[m] = heap[i]; heap[i] = t; i = m;
+          }
+        }
+        return top;
+      }
+      const blocked = cfg.blocked || new Set();
+      const lineDelay = cfg.lineDelay || {};
+      const prof = cfg.prof;
+      const boardPenalty = cfg.boardPenalty || {};
+      const transferExtra = cfg.transferExtra || 0;
+      for (const l of (cs.stationLines[start] || [])) {
+        if (blocked.has(l)) continue;
+        const d = prof.waitSub + (lineDelay[l] || 0) + (boardPenalty[l] || 0);
+        const k = key(start, l);
+        dist.set(k, d);
+        prev.set(k, { state: null, kind: "board", station: start, line: l });
+        push(k, d);
+      }
+      while (heap.length) {
+        const [d, k] = pop();
+        if (d > dist.get(k) + 1e-9) continue;
+        const [s, l] = splitKey(k);
+        for (const e of (cs.adj[s] || [])) {
+          if (e.line !== l) continue;
+          const nk = key(e.to, l);
+          const nd = d + e.run * prof.runSub;
+          if (nd < (dist.has(nk) ? dist.get(nk) : Infinity) - 1e-9) {
+            dist.set(nk, nd);
+            prev.set(nk, { state: k, kind: "run", from: s, to: e.to, line: l });
+            push(nk, nd);
+          }
+        }
+        if (cs.stationLines[s]) {
+          for (const l2 of cs.stationLines[s]) {
+            if (l2 === l || blocked.has(l2)) continue;
+            const nk = key(s, l2);
+            const nd = d + 3.5 + transferExtra + prof.waitSub + (lineDelay[l2] || 0) + (boardPenalty[l2] || 0);
+            if (nd < (dist.has(nk) ? dist.get(nk) : Infinity) - 1e-9) {
+              dist.set(nk, nd);
+              prev.set(nk, { state: k, kind: "transfer", station: s, fromLine: l, toLine: l2 });
+              push(nk, nd);
+            }
+          }
+        }
+      }
+      return { dist, prev };
+    }
+    function bestEnd(cs, res, end) {
+      let best = null, bd = Infinity;
+      for (const l of (cs.stationLines[end] || [])) {
+        const d = res.dist.get(key(end, l));
+        if (d !== undefined && d < bd) { bd = d; best = l; }
+      }
+      return best === null ? null : { line: best, cost: bd };
+    }
+    function reconstructSteps(prev, endKey) {
+      const steps = [];
+      let cur = endKey, guard = 0;
+      while (cur && prev.has(cur) && guard < 5000) {
+        const p = prev.get(cur);
+        steps.push(p);
+        cur = p.state;
+        guard += 1;
+      }
+      steps.reverse();
+      return steps;
+    }
+    /* steps → legs (앞방향). prof/lineDelay로 표시용 분 계산 */
+    function stepsToLegs(cs, steps, prof, lineDelay, opts) {
+      const legs = [];
+      let cur = null;
+      const runFactor = prof.runSub;
+      const o = opts || {};
+      for (const st of steps) {
+        if (st.kind === "board") {
+          cur = { type: "subway", line: st.line, from: st.station, to: st.station, stops: 0, runMin: 0, waitMin: prof.waitSub, delayMin: lineDelay[st.line] || 0 };
+          legs.push(cur);
+        } else if (st.kind === "transfer") {
+          legs.push({ type: "transfer", station: st.station, fromLine: st.fromLine, toLine: st.toLine, minutes: Math.round(3.5 + prof.waitSub) });
+          cur = { type: "subway", line: st.toLine, from: st.station, to: st.station, stops: 0, runMin: 0, waitMin: 0, delayMin: lineDelay[st.toLine] || 0 };
+          legs.push(cur);
+        } else if (st.kind === "run") {
+          if (!cur || cur.line !== st.line) {
+            cur = { type: "subway", line: st.line, from: st.from, to: st.from, stops: 0, runMin: 0, waitMin: 0, delayMin: lineDelay[st.line] || 0 };
+            legs.push(cur);
+          }
+          cur.to = st.to;
+          cur.stops += 1;
+          cur.runMin += hopMinutes(cs.city, st.line, st.from, st.to) * runFactor;
+          cur.km = (cur.km || 0) + hav(cs.geo[st.from], cs.geo[st.to]);
+        }
+      }
+      for (const lg of legs) {
+        if (lg.type === "subway") {
+          lg.minutes = Math.round(lg.runMin + lg.waitMin + lg.delayMin);
+          lg.express = !!(EXPRESS[cs.city] || {})[lg.line];
+        }
+      }
+      let out = legs.filter(lg => lg.type !== "subway" || lg.stops > 0);
+      while (out.length && out[out.length - 1].type === "transfer") out.pop();
+      while (out.length && out[0].type === "transfer") out.shift();
+      return out;
+    }
+    function findLegs(cs, start, end, cfg) {
+      const res = dijkstra(cs, start, cfg);
+      const be = bestEnd(cs, res, end);
+      if (!be) return null;
+      const steps = reconstructSteps(res.prev, key(end, be.line));
+      if (!steps.length || steps[0].kind !== "board") return null;
+      const legs = stepsToLegs(cs, steps, cfg.prof, cfg.lineDelay || {});
+      if (!legs.length) return null;
+      return { legs: legs, cost: be.cost };
+    }
+    function reverseLegs(legs) {
+      return legs.slice().reverse().map(lg => {
+        if (lg.type === "subway") return Object.assign({}, lg, { from: lg.to, to: lg.from });
+        if (lg.type === "transfer") return lg;
+        return lg;
+      });
+    }
+
+    /* ── 알림 → 라우팅 규칙 ───────────────────────────────── */
+    function countryAlerts(code) {
+      return (state.alerts && state.alerts.countries && state.alerts.countries[code]) || null;
+    }
+    function cityAlerts(cs) {
+      const ca = countryAlerts(cs.country);
+      const list = (ca && ca.alerts) || [];
+      return list.filter(a => a.city === cs.city);
+    }
+    function cityNotices(cs) { return cityAlerts(cs).filter(a => a.status !== "normal" && a.status !== "info"); }
+    function cityNormal(cs) { return cityAlerts(cs).find(a => a.status === "normal"); }
+    function busAlertInfo(cs, detourAuto, anchors) {
+      if (!detourAuto) return { delay: 0, title: "" };
+      let best = { delay: 0, title: "" };
+      for (const a of cityNotices(cs)) {
+        if (a.affectsRouting === false) continue;
+        if (a.mode !== "bus" && a.mode !== "road") continue;
+        const sts = a.stations || [];
+        let applies = false;
+        if (anchors && sts.some(st => anchors.includes(st))) applies = true;
+        else if (a.mode === "road") applies = true;
+        if (!applies) continue;
+        const d = (a.mode === "road" && !sts.length) ? Math.min(a.delayMin || 0, 4) : (a.delayMin || 0);
+        if (d > best.delay) best = { delay: d, title: a.title };
+      }
+      return best;
+    }
+    function effectiveBlocks(cs, opts) {
+      const blocked = new Set();
+      const lineDelay = {};
+      if (opts.detourAuto) {
+        for (const a of cityNotices(cs)) {
+          if (a.affectsRouting === false) continue;
+          for (const l of (a.lines || [])) {
+            if (!cs.lines[l]) continue;
+            if (a.blocksLine) blocked.add(l);
+            if (a.delayMin > 0) lineDelay[l] = Math.max(lineDelay[l] || 0, a.delayMin);
+          }
+        }
+      }
+      const t = state.test[cs.city] || {};
+      for (const [l, s] of Object.entries(t)) {
+        if (!cs.lines[l]) continue;
+        if (s === "block") blocked.add(l);
+        if (s === "delay") lineDelay[l] = Math.max(lineDelay[l] || 0, 6);
+      }
+      return { blocked, lineDelay };
+    }
+
+    /* ── 경로 오브젝트 만들기 ─────────────────────────────── */
+    function finalizeRoute(cs, legs, info) {
+      let subwayMin = 0, busMin = 0, walkMin = 0, transferMin = 0, distKm = 0;
+      let transfers = 0;
+      const usedLines = new Set();
+      for (const lg of legs) {
+        if (lg.type === "subway") {
+          subwayMin += lg.minutes; usedLines.add(lg.line);
+          distKm += (lg.km || 0);
+        } else if (lg.type === "bus") {
+          busMin += lg.minutes; distKm += lg.distKm || 0;
+        } else if (lg.type === "walk") {
+          walkMin += lg.minutes; distKm += lg.distKm || 0;
+        } else if (lg.type === "transfer") {
+          transferMin += lg.minutes; transfers += 1;
+        }
+      }
+      if (busMin > 0 && subwayMin > 0) transfers += 1;
+      const totalMin = legs.reduce((s, lg) => s + (lg.minutes || 0), 0);
+      const hasBus = busMin > 0, hasSubway = subwayMin > 0;
+      const hasExpress = legs.some(lg => lg.type === "subway" && lg.express);
+      let kind = hasBus && hasSubway ? "collab" : (hasBus ? "bus" : "subway");
+      const sig = legs.map(lg => lg.type === "subway" ? ("S:" + lg.line + ":" + lg.from + ">" + lg.to) : lg.type === "bus" ? ("B:" + lg.anchorFrom + ">" + lg.anchorTo) : lg.type === "transfer" ? ("T:" + lg.station + ":" + lg.fromLine + ">" + lg.toLine) : ("W:" + lg.from + ">" + lg.to)).join("|");
+      return Object.assign({
+        legs: legs, totalMin: totalMin, subwayMin: subwayMin, busMin: busMin, walkMin: walkMin, transferMin: transferMin,
+        transfers: transfers, distKm: distKm, hasBus: hasBus, hasSubway: hasSubway, hasExpress: hasExpress, kind: kind, sig: sig,
+        usedLines: Array.from(usedLines)
+      }, info || {});
+    }
+    function scoreRoute(route, mode) {
+      const t = route.totalMin, x = route.transfers;
+      if (mode === "transfer") return t + x * 15;
+      if (mode === "subway") return (route.hasBus ? 200 : 0) + t + x * 2;
+      if (mode === "bus") return (route.hasBus ? 0 : 200) + t + x * 2;
+      return t;
+    }
+
+    /* ── 계획 수립 ────────────────────────────────────────── */
+    function computePlan(cs, from, to, opts) {
+      const prof = getProfile(opts.dayType, opts.time);
+      const { blocked, lineDelay } = effectiveBlocks(cs, opts);
+      const baseCfg = { blocked: blocked, lineDelay: lineDelay, prof: prof };
+      const timeCfg = Object.assign({}, baseCfg);
+      const transferExtra = opts.mode === "transfer" ? 8.5 : 0;
+      const cfgT = Object.assign({}, baseCfg, { transferExtra: transferExtra });
+      const out = { prof: prof, blocked: blocked, lineDelay: lineDelay, routes: [], baseline: null, mode: opts.mode, noRoute: false };
+
+      // 1) 지하철 단독 (최단)
+      const subTime = findLegs(cs, from, to, cfgT);
+      if (subTime) out.routes.push(finalizeRoute(cs, subTime.legs, { origin: "subway-time" }));
+      // 2) 지하철 최소 환승
+      const subTr = findLegs(cs, from, to, Object.assign({}, baseCfg, { transferExtra: 12 }));
+      if (subTr) out.routes.push(finalizeRoute(cs, subTr.legs, { origin: "subway-transfer" }));
+      // 3) 대체 우회 (첫 지하철 경로가 쓰는 노선에 페널티)
+      if (subTime) {
+        const used = new Set();
+        for (const lg of subTime.legs) if (lg.type === "subway") used.add(lg.line);
+        const bp = {};
+        for (const l of used) bp[l] = 7;
+        const alt = findLegs(cs, from, to, Object.assign({}, baseCfg, { boardPenalty: bp, transferExtra: 1 }));
+        if (alt) out.routes.push(finalizeRoute(cs, alt.legs, { origin: "subway-alt" }));
+      }
+      // 4) 콜라보 (지하철 + 버스)
+      if (cs.busStops.length > 0) {
+        const dO = dijkstra(cs, from, cfgT);
+        const dD = dijkstra(cs, to, cfgT);
+        const bestO = {}, bestD = {};
+        for (const s of cs.stations) {
+          if (s === from) { bestO[s] = { cost: 0, line: null }; continue; }
+          const b = bestEnd(cs, dO, s);
+          if (b) bestO[s] = b;
+        }
+        for (const s of cs.stations) {
+          if (s === to) { bestD[s] = { cost: 0, line: null }; continue; }
+          const b = bestEnd(cs, dD, s);
+          if (b) bestD[s] = b;
+        }
+        // 역별 최적 정류장
+        const stopByAnchor = {};
+        for (const st of cs.busStops) { if (!stopByAnchor[st.anchor] || st.walkMin < stopByAnchor[st.anchor].walkMin) stopByAnchor[st.anchor] = st; }
+        const anchors = Object.keys(stopByAnchor);
+        const candsP = anchors.filter(a => bestO[a]).sort((a, b) => (bestO[a].cost + stopByAnchor[a].walkMin) - (bestO[b].cost + stopByAnchor[b].walkMin)).slice(0, 8);
+        const candsQ = anchors.filter(a => bestD[a]).sort((a, b) => (bestD[a].cost + stopByAnchor[a].walkMin) - (bestD[b].cost + stopByAnchor[b].walkMin)).slice(0, 8);
+        const busSpeed = prof.busSpeed;
+        let bestMixed = null, bestBusOnly = null;
+        for (const P of candsP) {
+          for (const Q of candsQ) {
+            if (P === Q) continue;
+            const stopA = stopByAnchor[P], stopB = stopByAnchor[Q];
+            const distKm = hav(cs.geo[P], cs.geo[Q]);
+            if (distKm < 0.6) continue;
+            const rideMin = Math.max(3, Math.round(distKm / busSpeed * 60 + 1));
+            const ba = busAlertInfo(cs, opts.detourAuto, [P, Q]);
+            const busMinutes = rideMin + Math.round(prof.waitBus) + ba.delay;
+            const legs = [];
+            if (P !== from) {
+              const stepsO = reconstructSteps(dO.prev, key(P, bestO[P].line));
+              if (!stepsO.length || stepsO[0].kind !== "board") continue;
+              legs.push(...stepsToLegs(cs, stepsO, prof, lineDelay));
+            }
+            const aBi = busStopBi(cs.city, stopA.raw), bBi = busStopBi(cs.city, stopB.raw);
+            legs.push({ type: "walk", from: P, to: stopA.raw, fromBi: stationBi(cs.city, P), toBi: aBi, minutes: stopA.walkMin, distKm: stopA.distKm, label: "정류장으로 도보", stop: stopA });
+            legs.push({ type: "bus", line: stopA.route, route: stopA.route, from: stopA.raw, to: stopB.raw, fromBi: aBi, toBi: bBi, minutes: busMinutes, distKm: distKm, anchorFrom: P, anchorTo: Q, stopFrom: stopA, stopTo: stopB, delayMin: ba.delay });
+            legs.push({ type: "walk", from: stopB.raw, to: Q, fromBi: bBi, toBi: stationBi(cs.city, Q), minutes: stopB.walkMin, distKm: stopB.distKm, label: "역으로 도보", stop: stopB });
+            if (Q !== to) {
+              const stepsD = reconstructSteps(dD.prev, key(Q, bestD[Q].line));
+              if (!stepsD.length || stepsD[0].kind !== "board") continue;
+              const legsD = reverseLegs(stepsToLegs(cs, stepsD, prof, lineDelay));
+              legs.push(...legsD);
+            }
+            const route = finalizeRoute(cs, legs, { origin: P === from && Q === to ? "bus-only" : "collab" });
+            route.busAnchorStations = [P, Q];
+            if (route.kind === "bus") {
+              if (!bestBusOnly || scoreRoute(route, opts.mode) < scoreRoute(bestBusOnly, opts.mode)) bestBusOnly = route;
+            } else {
+              if (!bestMixed || scoreRoute(route, opts.mode) < scoreRoute(bestMixed, opts.mode)) bestMixed = route;
+            }
+          }
+        }
+        if (bestMixed) out.routes.push(bestMixed);
+        if (bestBusOnly) out.routes.push(bestBusOnly);
+      }
+
+      // 공사 없을 때 기준선(비교용)
+      if (blocked.size > 0 || Object.keys(lineDelay).length > 0) {
+        const baseSub = findLegs(cs, from, to, { blocked: new Set(), lineDelay: {}, prof: prof });
+        if (baseSub) out.baseline = finalizeRoute(cs, baseSub.legs, { origin: "baseline" }).totalMin;
+      }
+
+      // 점수순 정렬 + 중복 제거
+      const scored = out.routes.map(r => ({ route: r, score: scoreRoute(r, opts.mode), sig: r.sig }));
+      scored.sort((a, b) => a.score - b.score || a.route.totalMin - b.route.totalMin);
+      const picked = [];
+      const seen = new Set();
+      const pushPick = (r) => { if (!r) return; if (seen.has(r.sig)) return; seen.add(r.sig); picked.push(r); };
+      for (const s of scored) { if (picked.length >= 3) break; pushPick(s.route); }
+      // 콜라보/지하철 단독 최소 1개씩은 보장
+      const hasCollab = () => picked.some(r => r.kind === "collab" || r.kind === "bus");
+      const hasSubwayOnly = () => picked.some(r => r.kind === "subway");
+      if (!hasCollab()) {
+        const bestCollab = scored.map(s => s.route).filter(r => r.kind === "collab" || r.kind === "bus")[0];
+        if (bestCollab) { if (picked.length >= 3) picked.pop(); pushPick(bestCollab); }
+      }
+      if (!hasSubwayOnly()) {
+        const bestSub = scored.map(s => s.route).filter(r => r.kind === "subway")[0];
+        if (bestSub) { if (picked.length >= 3) picked.pop(); pushPick(bestSub); }
+      }
+      // 공사 우회 대체 루트가 있고 자리가 없으면 3번째를 교체
+      if (blocked.size > 0 && out.routes.some(r => r.origin === "subway-alt")) {
+        const alt = out.routes.find(r => r.origin === "subway-alt" && r.kind === "subway");
+        if (alt && !picked.some(r => r.sig === alt.sig) && picked.length >= 3) { picked.pop(); pushPick(alt); }
+      }
+      out.picked = picked;
+      if (!picked.length) out.noRoute = true;
+      return out;
+    }
+
+    /* ── 카드 타이틀 · 배지 ──────────────────────────────── */
+    function routeTitle(route, plan, cs) {
+      let base;
+      if (route.kind === "collab") base = route.hasExpress ? "지하철 급행 + 버스 콜라보" : "지하철 + 버스 콜라보";
+      else if (route.kind === "bus") base = "버스 직행";
+      else base = route.hasExpress ? "지하철 급행 단독" : "지하철 단독";
+      const detour = plan.blocked.size > 0 && route.kind !== "bus";
+      if (route.origin === "subway-alt" && plan.blocked.size === 0) return "🔄 대체 우회 루트 · " + base;
+      if (route.origin === "subway-alt" && plan.blocked.size > 0) return "🚧 공사 우회 대체 루트";
+      if (detour) return "🚧 공사 우회 · " + base;
+      if (route.origin === "subway-transfer" && plan.mode === "transfer") return "🔄 최소 환승 · " + base;
+      return base;
+    }
+    function routeBadgesHTML(route, plan, cs) {
+      const b = [];
+      if (route.hasExpress) b.push('<span class="led-badge amber">⚡ 급행</span>');
+      if (plan.blocked.size > 0 && route.kind !== "bus") b.push('<span class="led-badge warn blink">🚧 공사 우회 적용</span>');
+      const delays = route.legs.filter(lg => lg.type === "subway" && lg.delayMin > 0).map(lg => lineMeta(cs.city, lg.line).text + " +" + lg.delayMin + "분");
+      if (delays.length) b.push('<span class="led-badge amber">⚠ 지연 ' + esc(delays.join(", ")) + '</span>');
+      if (route.legs.some(lg => lg.type === "bus" && lg.delayMin > 0)) b.push('<span class="led-badge warn">🚧 버스 우회/지연 +' + route.legs.filter(lg => lg.type === "bus").reduce((m, lg) => Math.max(m, lg.delayMin), 0) + '분</span>');
+      if (plan.blocked.size > 0 && typeof plan.baseline === "number") {
+        const diff = route.totalMin - plan.baseline;
+        b.push('<span class="led-badge violet">' + (diff > 0 ? "우회 +" + diff + "분" : diff < 0 ? "우회 " + diff + "분" : "우회 ±0분") + ' (정상 ' + plan.baseline + '분)</span>');
+      }
+      // 공지에는 있지만 우회 미적용(토글 OFF)인 노선 경고
+      if (!state.detourAuto) {
+        const warnLines = new Set();
+        if (plan.blocked.size === 0) {
+          for (const a of cityNotices(cs)) {
+            if (a.affectsRouting === false) continue;
+            for (const l of (a.lines || [])) if (route.legs.some(lg => lg.type === "subway" && lg.line === l)) warnLines.add(l);
+          }
+        }
+        if (warnLines.size) b.push('<span class="led-badge warn">⚠ 공사/지연 구간 포함 (' + esc(Array.from(warnLines).map(l => lineMeta(cs.city, l).text).join(", ")) + ') — 토글 켜면 우회</span>');
+      }
+      if (plan.mode === "transfer" && route.transfers <= 1) b.push('<span class="led-badge mint">🔄 최소 환승</span>');
+      if (route.kind === "collab") b.push('<span class="led-badge mint">🚌 버스 콜라보</span>');
+      if (route.kind === "bus") b.push('<span class="led-badge mint">🚌 버스 직행</span>');
+      if (plan.prof.night) b.push('<span class="led-badge violet">🌙 심야 막차 시간표</span>');
+      return b.join("");
+    }
+    function legHTML(cs, lg) {
+      if (lg.type === "subway") {
+        const m = lineMeta(cs.city, lg.line);
+        return '<div class="leg leg-subway">' +
+          '<div class="leg-top">' + lineBadgeHTML(cs.city, lg.line) +
+          (lg.express ? '<span class="led-badge amber">⚡ 급행</span>' : "") +
+          (lg.delayMin > 0 ? '<span class="led-badge amber">⚠ 지연 +' + lg.delayMin + '분</span>' : "") +
+          '<span class="leg-min">' + lg.minutes + '분</span></div>' +
+          '<div class="leg-route">' + stationBiHTML(cs.city, lg.from) + '<span class="arrow">→</span>' + stationBiHTML(cs.city, lg.to) + '</div>' +
+          '<div class="leg-meta">' + lg.stops + '정거장 · ' + (lg.waitMin > 0 ? "승차 대기 " + Math.round(lg.waitMin) + "분 · " : "") + "노선 " + esc(m.full) + '</div>' +
+          '</div>';
+      }
+      if (lg.type === "transfer") {
+        return '<div class="leg leg-transfer"><div class="leg-top"><span class="led-badge violet">◇ 환승</span>' +
+          '<span class="leg-route" style="margin-top:0">' + stationBiHTML(cs.city, lg.station) + '</span><span class="leg-min">' + lg.minutes + '분</span></div>' +
+          '<div class="leg-meta">' + esc(lineMeta(cs.city, lg.fromLine).text) + ' → ' + esc(lineMeta(cs.city, lg.toLine).text) + ' · 도보 + 대기</div></div>';
+      }
+      if (lg.type === "walk") {
+        return '<div class="leg leg-walk"><div class="leg-top"><span class="led-badge violet">🚶 도보</span>' +
+          '<span class="leg-route" style="margin-top:0">' + biHTML(lg.fromBi) + '<span class="arrow">→</span>' + biHTML(lg.toBi) + '</span>' +
+          '<span class="leg-min">' + lg.minutes + '분</span></div>' +
+          '<div class="leg-meta">' + esc(lg.label) + ' · 약 ' + Math.max(0.1, lg.distKm || 0).toFixed(1) + 'km</div></div>';
+      }
+      if (lg.type === "bus") {
+        return '<div class="leg leg-bus"><div class="leg-top"><span class="line-badge bus-badge">🚌 ' + esc(lg.route) + '</span>' +
+          (lg.delayMin > 0 ? '<span class="led-badge warn">우회/지연 +' + lg.delayMin + '분</span>' : "") +
+          '<span class="leg-min">' + lg.minutes + '분</span></div>' +
+          '<div class="leg-route">' + biHTML(lg.fromBi) + '<span class="arrow">→</span>' + biHTML(lg.toBi) + '</div>' +
+          '<div class="leg-meta">버스 ' + (lg.distKm || 0).toFixed(1) + 'km · 대기 포함 · 노선 ' + esc(lg.route) + '</div></div>';
+      }
+      return "";
+    }
+    function routeCardHTML(route, idx, plan, cs) {
+      const rank = idx + 1;
+      const rankSym = ["①", "②", "③"][idx] || String(rank);
+      const title = routeTitle(route, plan, cs);
+      const parts = [];
+      if (route.subwayMin > 0) parts.push("지하철 " + route.subwayMin + "분");
+      if (route.busMin > 0) parts.push("버스 " + route.busMin + "분");
+      if (route.walkMin > 0) parts.push("도보 " + route.walkMin + "분");
+      if (route.transferMin > 0) parts.push("환승 " + route.transferMin + "분");
+      return '<article class="route-card rank-' + rank + '" data-kind="' + esc(route.kind) + '" data-origin="' + esc(route.origin || "") + '" data-total="' + route.totalMin + '">' +
+        '<div class="rc-head"><div class="rc-rank">' + rankSym + '</div>' +
+        '<div class="rc-title-wrap"><div class="rc-title">' + esc(title) + '</div>' +
+        '<div class="rc-sub">' + esc(plan.prof.summary) + '</div></div>' +
+        '<div class="rc-led">' + seg7(String(route.totalMin)) + '<span class="rc-unit">분</span></div></div>' +
+        '<div class="rc-badges">' + routeBadgesHTML(route, plan, cs) + '</div>' +
+        '<div class="rc-stats"><span>환승 <b>' + route.transfers + '회</b></span>' + parts.map(p => '<span>' + esc(p) + '</span>').join("") +
+        '<span>거리 <b>약 ' + route.distKm.toFixed(1) + 'km</b></span></div>' +
+        '<div class="rc-timeline">' + route.legs.map(lg => legHTML(cs, lg)).join("") + '</div>' +
+        '</article>';
+    }
+
+    /* ── 렌더링: 나라/도시 ───────────────────────────────── */
+    const $ = id => document.getElementById(id);
+    function renderNationTabs() {
+      $("nationTabs").innerHTML = COUNTRIES.map(c =>
+        '<button type="button" class="nation-tab' + (c.id === state.country ? " active" : "") + '" data-country="' + c.id + '" role="tab" aria-selected="' + (c.id === state.country) + '">' +
+        '<span class="nf">' + c.flag + '</span><span class="nl">' + esc(c.label) + '</span><span class="nn">' + esc(c.native) + '</span></button>'
+      ).join("");
+    }
+    function renderCityChips() {
+      const c = COUNTRIES.find(x => x.id === state.country);
+      $("cityChips").innerHTML = c.cities.map(city =>
+        '<button type="button" class="city-chip' + (city === state.city ? " active" : "") + '" data-city="' + city + '" role="tab" aria-selected="' + (city === state.city) + '">' +
+        '<span class="ko">' + esc(cityLabel(city)) + '</span><span class="nat">' + esc(cityNative(city)) + '</span></button>'
+      ).join("");
+      const total = COUNTRIES.reduce((n, x) => n + x.cities.length, 0);
+      $("cityMeta").textContent = "5개국 · " + total + "개 도시 · alerts.json 실시간";
+      $("ledNation").textContent = c.flag + " " + c.label;
+      $("ledCity").textContent = cityLabel(state.city) + (cityNative(state.city) && cityNative(state.city) !== cityLabel(state.city) ? " · " + cityNative(state.city) : "");
+    }
+
+    /* ── 알림 카드 ───────────────────────────────────────── */
+    function renderAlertsMeta() {
+      const a = state.alerts || {};
+      $("ledUpdated").textContent = a.updatedAt || "-";
+      $("alertsUpdated").textContent = "UPDATED " + (a.updatedAt || "-");
+      $("alertsSource").textContent = state.alertsLive ? "📡 alerts.json 라이브 반영" : "💾 내장 기본값 (오프라인 폴백)";
+      $("alertsSource").className = "al-badge " + (state.alertsLive ? "mint" : "");
+    }
+    function renderAlertsPanel() {
+      const a = state.alerts || {};
+      const row = $("alertsCountryRow");
+      row.innerHTML = COUNTRIES.map(c => {
+        const ca = countryAlerts(c.id) || { alerts: [] };
+        const alerts = (ca.alerts || []);
+        const real = alerts.filter(x => x.status !== "normal").length;
+        const norm = alerts.filter(x => x.status === "normal").length;
+        return '<button type="button" class="al-country-chip' + (c.id === state.alertsCountry ? " active" : "") + '" data-alcountry="' + c.id + '">' +
+          c.flag + ' ' + esc(c.label) + ' <b>' + real + '</b>건' + (norm ? ' · 정상 ' + norm : '') + '</button>';
+      }).join("");
+      const ca = countryAlerts(state.alertsCountry);
+      const list = ((ca && ca.alerts) || []).slice().sort((x, y) => {
+        const w = s => s === "normal" ? 9 : (s === "suspension" ? 0 : s === "construction" ? 1 : s === "delay" ? 2 : 3);
+        return w(x.status) - w(y.status);
+      });
+      const statusLabel = { construction: "🚧 공사", delay: "⚠ 지연", suspension: "🚫 운휴", detour: "🧭 우회", normal: "✅ 정상", info: "ℹ️ 안내" };
+      $("alertList").innerHTML = list.map(x => {
+        const verified = x.verified === true;
+        const valid = x.validUntil ? '<span class="al-valid">~' + esc(x.validUntil) + '</span>' : "";
+        const lines = (x.lines && x.lines.length) ? '<span>노선 ' + esc(x.lines.join(" · ")) + '</span>' : "";
+        return '<div class="alert-card ' + (x.status === "normal" ? "normal" : "conf-" + (x.severity || "low")) + '" data-status="' + esc(x.status) + '" data-city="' + esc(x.city) + '">' +
+          '<div class="al-top"><span class="al-city">' + esc(x.cityLabel || x.city) + '</span>' +
+          '<span class="al-status ' + esc(x.status) + '">' + (statusLabel[x.status] || esc(x.status)) + '</span>' +
+          (x.delayMin > 0 && x.status !== "normal" ? '<span class="led-badge amber">+ ' + x.delayMin + '분</span>' : "") + lines + valid + '</div>' +
+          '<div class="al-title">' + esc(x.title || (x.status === "normal" ? "정상 운행 기준 시뮬레이션" : "")) + '</div>' +
+          (x.detail ? '<div class="al-detail">' + esc(x.detail) + '</div>' : "") +
+          (x.detour ? '<div class="al-detour">↪ ' + esc(x.detour) + '</div>' : "") +
+          '<div class="al-foot">' +
+          (x.status === "normal"
+            ? '<span class="unv">' + esc(x.note || "공지 미확인 / 정상 기준 시뮬레이션") + '</span>'
+            : (verified
+              ? '<span class="ok">✅ 출처 확인</span>' + (x.source ? '<a href="' + esc(x.source) + '" target="_blank" rel="noopener noreferrer">' + esc(x.sourceName || "출처 보기") + ' ↗</a>' : "")
+              : '<span class="unv">⚠ 미확인</span>')) +
+          (x.checkedAt ? '<span>확인 ' + esc(x.checkedAt) + '</span>' : "") +
+          '</div></div>';
+      }).join("") || '<div class="alert-card normal"><div class="al-title">공지 미확인 / 정상 기준 시뮬레이션</div></div>';
+      // 국가 요약 배지
+      const notice = $("cityNotice");
+      const cs = getCity(state.city);
+      const cnotes = cityNotices(cs);
+      if (cnotes.length) {
+        notice.className = "city-notice warn";
+        $("cityNoticeText").textContent = cityLabel(state.city) + " 공지 " + cnotes.length + "건 반영 중 · " + cnotes.slice(0, 2).map(x => x.title).join(" / ") + (cnotes.length > 2 ? " 외 " + (cnotes.length - 2) + "건" : "");
+      } else {
+        notice.className = "city-notice";
+        $("cityNoticeText").textContent = cityLabel(state.city) + " · 공지 미확인 / 정상 기준 시뮬레이션";
+      }
+    }
+
+    /* ── 역 선택기 ───────────────────────────────────────── */
+    function renderStationInputs() {
+      const cs = getCity(state.city);
+      $("fromInput").value = state.from ? stationText(state.city, state.from) : "";
+      $("toInput").value = state.to ? stationText(state.city, state.to) : "";
+      $("fromValue").innerHTML = state.from ? biHTML(stationBi(state.city, state.from)) : '<span style="color:#58758f">역·정류장 검색</span>';
+      $("toValue").innerHTML = state.to ? biHTML(stationBi(state.city, state.to)) : '<span style="color:#58758f">역·정류장 검색</span>';
+      $("fromValue").setAttribute("aria-label", "출발지: " + (state.from ? stationText(state.city, state.from) : ""));
+      $("toValue").setAttribute("aria-label", "도착지: " + (state.to ? stationText(state.city, state.to) : ""));
+    }
+    function setEditing(which, on) {
+      const box = $(which === "from" ? "fromBox" : "toBox");
+      if (box) box.classList.toggle("editing", !!on);
+    }
+    function openAutoList(which) {
+      closeAutoLists();
+      state.openList = which;
+      const cs = getCity(state.city);
+      const input = $(which === "from" ? "fromInput" : "toInput");
+      const list = $(which === "from" ? "fromList" : "toList");
+      const q = String(input.value || "").trim().toLowerCase();
+      const curVal = stationText(state.city, which === "from" ? state.from : state.to).toLowerCase();
+      const query = (input.dataset.edited === "1") ? q : "";
+      let items = cs.stations;
+      if (query) {
+        items = items.filter(raw => {
+          const b = stationBi(state.city, raw);
+          const linesTxt = (cs.stationLines[raw] || []).map(l => l + " " + lineMeta(state.city, l).text + " " + lineMeta(state.city, l).name).join(" ");
+          return (b.ko + " " + b.native + " " + raw + " " + linesTxt).toLowerCase().includes(query);
+        });
+      }
+      list.innerHTML = items.length
+        ? items.slice(0, 40).map(raw => {
+          const b = stationBi(state.city, raw);
+          const dots = (cs.stationLines[raw] || []).map(l => { const m = lineMeta(state.city, l); return '<span class="line-dot" style="background:' + esc(m.color) + '" title="' + esc(m.full) + '">' + esc(m.text) + '</span>'; }).join("");
+          return '<button type="button" class="auto-item' + (raw === (which === "from" ? state.from : state.to) ? " sel" : "") + '" data-raw="' + esc(raw) + '" role="option">' +
+            '<span class="ai-name">' + biHTML(b) + '</span><span class="ai-lines">' + dots + '</span></button>';
+        }).join("")
+        : '<div class="ai-none">검색 결과 없음 — 다른 이름(모국어 포함)으로 검색해 보세요.</div>';
+      list.classList.add("open");
+    }
+    function closeAutoLists() {
+      $("fromList").classList.remove("open");
+      $("toList").classList.remove("open");
+      state.openList = null;
+    }
+    function pickStation(which, raw) {
+      const cs = getCity(state.city);
+      if (!cs.stations.includes(raw)) return;
+      state[which] = raw;
+      const input = $(which === "from" ? "fromInput" : "toInput");
+      input.dataset.edited = "0";
+      input.value = stationText(state.city, raw);
+      setEditing(which, false);
+      closeAutoLists();
+      runSearch();
+    }
+
+    /* ── 공사 테스트 패널 ─────────────────────────────────── */
+    function renderTestLines() {
+      const cs = getCity(state.city);
+      const t = state.test[state.city] || {};
+      const lks = Object.keys(cs.lines);
+      $("testLines").innerHTML = lks.map(lk => {
+        const m = lineMeta(state.city, lk);
+        const st = t[lk] || "none";
+        const mark = st === "block" ? "🚧 중단" : st === "delay" ? "⚠ +6분" : "정상";
+        return '<button type="button" class="test-line ' + (st !== "none" ? st : "") + '" data-line="' + esc(lk) + '" aria-pressed="' + (st !== "none") + '">' +
+          '<span class="line-dot" style="background:' + esc(m.color) + '">' + esc(m.text) + '</span><span>' + esc(m.text) + '</span><span class="tl-mark">' + mark + '</span></button>';
+      }).join("");
+      const banner = $("testBanner");
+      const ent = Object.entries(t).filter(([, v]) => v !== "none");
+      if (ent.length) {
+        banner.classList.add("show");
+        banner.textContent = "🧪 테스트 공사 적용 중: " + ent.map(([l, v]) => lineMeta(state.city, l).text + (v === "block" ? " 운행 중단 🚧" : " 지연 +6분 ⚠")).join(" · ");
+      } else { banner.classList.remove("show"); banner.textContent = ""; }
+    }
+
+    /* ── 결과 렌더 ───────────────────────────────────────── */
+    let lastPlan = null;
+    function runSearch() {
+      if (!SUB || !SUB.geo || !SUB.order) { $("dataWarn").classList.add("show"); return; }
+      const cs = getCity(state.city);
+      if (!state.from || !state.to || !cs.stations.includes(state.from) || !cs.stations.includes(state.to)) {
+        const pair = defaultPair(cs);
+        if (!state.from || !cs.stations.includes(state.from)) state.from = pair[0];
+        if (!state.to || !cs.stations.includes(state.to)) state.to = pair[1];
+      }
+      renderStationInputs();
+      const resEl = $("results");
+      if (state.from === state.to) {
+        resEl.innerHTML = '<div class="no-route">출발지와 도착지가 같습니다. 🙂<small>다른 도착지를 선택해 주세요.</small></div>';
+        lastPlan = null;
+        return;
+      }
+      const opts = { dayType: state.dayType, time: state.time, mode: state.mode, detourAuto: state.detourAuto };
+      let plan;
+      try { plan = computePlan(cs, state.from, state.to, opts); }
+      catch (err) { resEl.innerHTML = '<div class="no-route">경로 계산 중 오류가 발생했습니다.<small>' + esc(err && err.message) + '</small></div>'; return; }
+      lastPlan = plan;
+      $("timeProfileLabel").textContent = plan.prof.dayLabel + " " + plan.prof.timeStr + " · " + plan.prof.label + " · " + plan.prof.tag;
+      if (plan.noRoute) {
+        resEl.innerHTML = '<div class="no-route">🚧 막힌 노선·구간 때문에 지금 조건으로는 경로를 찾을 수 없습니다.<small>공사 테스트를 해제하거나 우회 자동 적용을 끄고 다시 시도해 보세요.</small></div>';
+        return;
+      }
+      const head = '<div class="res-caption"><span>🧭 ' + stationBiHTML(cs.city, state.from) + ' <span class="arrow">→</span> ' + stationBiHTML(cs.city, state.to) + '</span><span class="rc-line"></span><span>' + cityLabel(state.city) + ' · ' + plan.prof.dayLabel + ' ' + plan.prof.timeStr + '</span></div>';
+      resEl.innerHTML = head + plan.picked.map((r, i) => routeCardHTML(r, i, plan, cs)).join("");
+    }
+    function defaultPair(cs) {
+      const curated = DEFAULT_PAIRS[cs.city];
+      if (curated && cs.stations.includes(curated[0]) && cs.stations.includes(curated[1])) return curated;
+      // 허브(환승 가장 많은 역) → 가장 먼 역
+      let hub = cs.stations[0], bestDeg = -1;
+      for (const s of cs.stations) { const d = (cs.stationLines[s] || []).length; if (d > bestDeg) { bestDeg = d; hub = s; } }
+      const prof = getProfile("today", state.time);
+      const res = dijkstra(cs, hub, { blocked: new Set(), lineDelay: {}, prof: prof });
+      let far = null, fd = -1;
+      for (const s of cs.stations) { const b = bestEnd(cs, res, s); if (b && s !== hub && b.cost > fd) { fd = b.cost; far = s; } }
+      return [hub, far || cs.stations[1] || hub];
+    }
+
+    /* ── 도시 전환 ───────────────────────────────────────── */
+    function switchCity(city, keepCountry) {
+      const c = countryOf(city);
+      state.country = c.id;
+      state.city = city;
+      state.alertsCountry = c.id;
+      const cs = getCity(city);
+      state.from = null; state.to = null;
+      state.test[city] = state.test[city] || {};
+      const pair = defaultPair(cs);
+      state.from = pair[0]; state.to = pair[1];
+      renderNationTabs();
+      renderCityChips();
+      renderTestLines();
+      renderAlertsPanel();
+      closeAutoLists();
+      runSearch();
+    }
+
+    /* ── 초기화 & 이벤트 ─────────────────────────────────── */
+    function init() {
+      if (!SUB || !SUB.geo || !SUB.order) { $("dataWarn").classList.add("show"); return; }
+      // 이벤트
+      $("nationTabs").addEventListener("click", e => {
+        const btn = e.target.closest("[data-country]"); if (!btn) return;
+        const c = COUNTRIES.find(x => x.id === btn.dataset.country); if (!c) return;
+        switchCity(c.cities.includes(state.city) ? state.city : c.cities[0]);
+      });
+      $("cityChips").addEventListener("click", e => {
+        const btn = e.target.closest("[data-city]"); if (!btn) return;
+        if (btn.dataset.city !== state.city) switchCity(btn.dataset.city);
+      });
+      $("alertsCountryRow").addEventListener("click", e => {
+        const btn = e.target.closest("[data-alcountry]"); if (!btn) return;
+        state.alertsCountry = btn.dataset.alcountry;
+        renderAlertsPanel();
+      });
+      $("dateChips").addEventListener("click", e => {
+        const btn = e.target.closest("[data-day]"); if (!btn) return;
+        state.dayType = btn.dataset.day;
+        document.querySelectorAll("#dateChips .chip").forEach(x => x.classList.toggle("active", x === btn));
+        runSearch();
+      });
+      $("timeChips").addEventListener("click", e => {
+        const btn = e.target.closest("[data-time]"); if (!btn) return;
+        state.time = btn.dataset.time;
+        $("timeInput").value = state.time;
+        document.querySelectorAll("#timeChips .chip").forEach(x => x.classList.toggle("active", x === btn));
+        runSearch();
+      });
+      $("timeInput").addEventListener("input", () => {
+        if (!$("timeInput").value) return;
+        state.time = $("timeInput").value;
+        document.querySelectorAll("#timeChips .chip").forEach(x => x.classList.toggle("active", x.dataset.time === state.time));
+        runSearch();
+      });
+      $("modeChips").addEventListener("click", e => {
+        const btn = e.target.closest("[data-mode]"); if (!btn) return;
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll("#modeChips .chip").forEach(x => x.classList.toggle("active", x === btn));
+        runSearch();
+      });
+      $("detourToggle").addEventListener("change", () => { state.detourAuto = $("detourToggle").checked; runSearch(); });
+      $("swapBtn").addEventListener("click", () => {
+        const t = state.from; state.from = state.to; state.to = t;
+        runSearch();
+      });
+      $("searchBtn").addEventListener("click", () => { runSearch(); const el = $("results"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); });
+      ["from", "to"].forEach(which => {
+        const input = $(which === "from" ? "fromInput" : "toInput");
+        const box = $(which === "from" ? "fromBox" : "toBox");
+        const valEl = $(which === "from" ? "fromValue" : "toValue");
+        valEl.addEventListener("click", () => { setEditing(which, true); input.dataset.edited = "0"; input.value = ""; input.focus(); openAutoList(which); });
+        valEl.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setEditing(which, true); input.dataset.edited = "0"; input.value = ""; input.focus(); openAutoList(which); } });
+        input.addEventListener("focus", () => { setEditing(which, true); input.dataset.edited = "0"; openAutoList(which); });
+        input.addEventListener("input", () => { input.dataset.edited = "1"; openAutoList(which); });
+        input.addEventListener("keydown", e => { if (e.key === "Escape") { closeAutoLists(); setEditing(which, false); renderStationInputs(); } if (e.key === "Enter") { const first = $(which === "from" ? "fromList" : "toList").querySelector(".auto-item"); if (first) { e.preventDefault(); pickStation(which, first.dataset.raw); } } });
+        input.addEventListener("blur", () => { setTimeout(() => { if (state.openList === which) { closeAutoLists(); input.dataset.edited = "0"; setEditing(which, false); renderStationInputs(); } }, 140); });
+      });
+      ["from", "to"].forEach(which => {
+        const list = $(which === "from" ? "fromList" : "toList");
+        list.addEventListener("mousedown", e => { e.preventDefault(); });
+        list.addEventListener("click", e => {
+          const btn = e.target.closest(".auto-item"); if (!btn) return;
+          pickStation(which, btn.dataset.raw);
+          const input = $(which === "from" ? "fromInput" : "toInput"); input.blur();
+        });
+      });
+      $("testLines").addEventListener("click", e => {
+        const btn = e.target.closest("[data-line]"); if (!btn) return;
+        const lk = btn.dataset.line;
+        state.test[state.city] = state.test[state.city] || {};
+        const cur = state.test[state.city][lk] || "none";
+        const next = cur === "none" ? "block" : cur === "block" ? "delay" : "none";
+        if (next === "none") delete state.test[state.city][lk]; else state.test[state.city][lk] = next;
+        renderTestLines();
+        runSearch();
+      });
+      $("testReset").addEventListener("click", () => { state.test[state.city] = {}; renderTestLines(); runSearch(); });
+
+      // 초기 도시
+      switchCity(state.city);
+      renderAlertsMeta();
+
+      // alerts.json 라이브 로드 (실패 시 내장 기본값)
+      fetch("./alerts.json", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(j => {
+          if (j && j.countries && j.updatedAt) {
+            state.alerts = j;
+            state.alertsLive = true;
+            renderAlertsMeta();
+            renderAlertsPanel();
+            runSearch();
+          }
+        }).catch(() => { state.alertsLive = false; renderAlertsMeta(); });
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+    window.__collabRouter = { state: state, getCity: getCity, computePlan: computePlan, getProfile: getProfile, defaultPair: defaultPair };
+  })();
+  </script>
+</body>
+</html>
