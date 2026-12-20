@@ -1303,6 +1303,136 @@
   @media (min-width: 1280px) {
     .v6-modal-card { padding: 18px 18px 20px; }
   }
+
+  /* ══════════════════════════════════════════════════════════════════
+     🎫 v6 — 표 뽑는 법 단계별 애니메이션 가이드 (5개국 × 4수단)
+     ══════════════════════════════════════════════════════════════════ */
+  .v6-modal-card.v6-ticket-card { width: min(860px, 100%); }
+  .v6-tg-modes { display: flex; flex-wrap: wrap; gap: 5px; margin: 2px 0 8px; }
+  .v6-tg-mode { flex: 1 1 92px; appearance: none; padding: 8px 8px; border-radius: 11px; border: 1px solid rgba(143, 216, 255, .3); background: rgba(12, 28, 48, .82); color: #cfe8ff; font: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+  .v6-tg-mode.active { border-color: #5fe6ff; background: linear-gradient(180deg, rgba(32, 96, 132, .85), rgba(10, 34, 58, .9)); color: #fff; box-shadow: 0 0 12px rgba(95, 230, 255, .28); }
+  .v6-tg-variants { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+  .v6-tg-variant { appearance: none; padding: 6px 10px; border-radius: 999px; border: 1px dashed rgba(255, 210, 60, .5); background: rgba(40, 30, 6, .55); color: #ffe9a0; font: inherit; font-size: 10.5px; font-weight: 900; cursor: pointer; }
+  .v6-tg-variant.active { border-style: solid; border-color: #ffd23c; background: rgba(70, 50, 8, .8); color: #fff3c4; }
+  .v6-tg-headline { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin: 2px 0 2px; }
+  .v6-tg-cur { font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(95, 230, 255, .4); background: rgba(8, 40, 58, .7); color: #c9f5ff; }
+  .v6-tg-topic { font-size: 12px; font-weight: 900; color: #fff; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-tg-stagewrap { width: 100%; max-width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid rgba(125, 249, 255, .35); background: radial-gradient(420px 180px at 80% 0%, rgba(95, 230, 255, .14), transparent 62%), radial-gradient(360px 160px at 10% 100%, rgba(255, 210, 60, .12), transparent 62%), #060f1c; box-shadow: inset 0 0 30px rgba(0, 0, 0, .55), 0 0 18px rgba(95, 230, 255, .08); margin: 6px 0 8px; box-sizing: border-box; }
+  .v6-tg-scene { position: relative; width: 100%; height: min(260px, 56vw); overflow: hidden; }
+  .v6-tg-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .v6-tg-scene * { will-change: transform, opacity; }
+  .v6-tg-screen { position: absolute; left: 19.5%; top: 11%; width: 61%; height: 16.5%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 8px; box-sizing: border-box; z-index: 2; font-size: clamp(10.5px, 2.8vw, 15px); font-weight: 900; color: #dff8ff; line-height: 1.22; word-break: keep-all; overflow-wrap: anywhere; text-shadow: 0 0 10px rgba(95, 230, 255, .6); }
+  .v6-tg-screen span { display: inline-block; animation: v6TgScreenFlick 2.4s ease-in-out infinite; }
+  .v6-tg-opts { position: absolute; left: 17%; top: 28.5%; width: 66%; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; z-index: 3; }
+  .v6-tg-opt { display: inline-flex; align-items: center; justify-content: center; padding: 3px 7px; border-radius: 999px; border: 1px solid rgba(143, 216, 255, .45); background: rgba(8, 26, 44, .92); color: #cfe8ff; font-size: clamp(9px, 2.3vw, 11px); font-weight: 900; line-height: 1.2; white-space: nowrap; max-width: 100%; box-sizing: border-box; }
+  .v6-tg-hit { position: relative; border-color: #7df9ff !important; color: #ffffff !important; background: linear-gradient(180deg, rgba(30, 104, 140, .96), rgba(10, 46, 74, .96)) !important; z-index: 4; }
+  .v6-tg-hit::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; box-shadow: 0 0 10px #7df9ff, 0 0 22px rgba(95, 230, 255, .75), inset 0 0 8px rgba(125, 249, 255, .5); opacity: .35; animation: v6TgPulse .95s ease-in-out infinite; pointer-events: none; }
+  @keyframes v6TgPulse { 0%, 100% { opacity: .22; } 50% { opacity: 1; } }
+  @keyframes v6TgScreenFlick { 0%, 100% { opacity: 1; } 48% { opacity: .82; } 52% { opacity: 1; } }
+  .v6-tg-machine-label { position: absolute; left: 22%; bottom: 3.5%; z-index: 2; font-size: 9px; font-weight: 900; letter-spacing: .06em; color: #7fb8d8; text-transform: uppercase; }
+  .v6-tg-prop { position: absolute; z-index: 5; pointer-events: none; box-sizing: border-box; }
+  .v6-tg-cardprop { right: 6%; bottom: 7%; width: 30%; padding: 6px 8px; border-radius: 9px; background: linear-gradient(135deg, #7df9ff, #2e9ce0); color: #04121e; box-shadow: 0 6px 16px rgba(95, 230, 255, .4); display: flex; flex-direction: column; gap: 1px; font-size: clamp(8.5px, 2.2vw, 11px); animation: v6TgCardIn 1.7s cubic-bezier(.4, 0, .2, 1) infinite; }
+  .v6-tg-cardprop b { font-size: clamp(10px, 2.5vw, 13px); font-weight: 900; }
+  .v6-tg-cardprop span { font-size: clamp(7.5px, 2vw, 9.5px); font-weight: 800; }
+  @keyframes v6TgCardIn { 0% { transform: translate(70%, 70%) rotate(14deg) scale(.85); opacity: 0; } 30%, 78% { transform: translate(0, 0) rotate(-4deg) scale(1); opacity: 1; } 100% { transform: translate(20%, -10%) rotate(0) scale(.95); opacity: .25; } }
+  .v6-tg-billprop { right: 10%; bottom: 9%; width: 27%; height: 22%; border-radius: 6px; background: linear-gradient(135deg, #bfe8a8, #5fae72); border: 1px solid #eaffdc; color: #0d2a14; display: flex; align-items: center; justify-content: center; font-size: clamp(9px, 2.4vw, 12px); font-weight: 900; box-shadow: 0 6px 14px rgba(0, 0, 0, .35); animation: v6TgBillIn 1.6s ease-in-out infinite; }
+  @keyframes v6TgBillIn { 0% { transform: translate(20%, -80%) rotate(-6deg); opacity: 0; } 28% { transform: translate(0, 0) rotate(0); opacity: 1; } 55% { transform: translate(-18%, 18%) scale(.82) rotate(4deg); opacity: 1; } 75%, 100% { transform: translate(-48%, 42%) scale(.4) rotate(8deg); opacity: 0; } }
+  .v6-tg-receiptprop { left: 31%; bottom: 8%; width: 20%; min-height: 16%; padding: 5px 6px; border-radius: 4px; background: #f6fbff; color: #16324a; box-shadow: 0 4px 12px rgba(0, 0, 0, .4); display: flex; flex-direction: column; gap: 2px; animation: v6TgReceiptOut 1.8s ease-in-out infinite; }
+  .v6-tg-receiptprop i { display: block; height: 2px; background: #9bb6cc; border-radius: 2px; }
+  .v6-tg-receiptprop i:nth-child(2) { width: 72%; }
+  .v6-tg-receiptprop i:nth-child(3) { width: 54%; }
+  .v6-tg-receiptprop b { font-size: clamp(7px, 1.9vw, 9px); font-weight: 900; text-align: center; margin-top: 1px; }
+  @keyframes v6TgReceiptOut { 0% { transform: translateY(90%) scaleY(.4); opacity: 0; } 30% { transform: translateY(18%) scaleY(.8); opacity: 1; } 65%, 88% { transform: translateY(-18%) scaleY(1); opacity: 1; } 100% { transform: translateY(-34%) scaleY(1); opacity: 0; } }
+  .v6-tg-finger { position: absolute; right: 19%; top: 52%; z-index: 6; font-size: clamp(20px, 5vw, 28px); animation: v6TgFinger 1.15s ease-in-out infinite; }
+  @keyframes v6TgFinger { 0%, 100% { transform: translateY(-8px) scale(1); opacity: .7; } 45% { transform: translateY(8px) scale(.92); opacity: 1; } }
+
+  .v6-tg-reader-waves { position: absolute; left: 50%; top: 42%; width: 0; height: 0; z-index: 3; }
+  .v6-tg-reader-waves i { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid rgba(255, 210, 60, .9); animation: v6TgWave 1.5s ease-out infinite; }
+  .v6-tg-reader-waves i:nth-child(2) { animation-delay: .4s; }
+  .v6-tg-reader-waves i:nth-child(3) { animation-delay: .8s; }
+  @keyframes v6TgWave { 0% { transform: scale(.5); opacity: .95; } 100% { transform: scale(3.4); opacity: 0; } }
+  .v6-tg-tapcard { left: 33%; top: 7%; width: 34%; padding: 7px 8px; border-radius: 11px; background: linear-gradient(135deg, #ffe27a, #f2a51a); color: #2a1500; box-shadow: 0 8px 18px rgba(0, 0, 0, .4); display: flex; flex-direction: column; gap: 2px; text-align: center; font-size: clamp(8px, 2.1vw, 10px); font-weight: 900; animation: v6TgTapCard 1.55s cubic-bezier(.4, 0, .2, 1) infinite; }
+  .v6-tg-tapcard b { font-size: clamp(10px, 2.6vw, 13px); }
+  @keyframes v6TgTapCard { 0% { transform: translateY(-46%) scale(1.06); opacity: 0; } 35% { transform: translateY(12%) scale(1); opacity: 1; } 58% { transform: translateY(96%) scale(.9); opacity: 1; } 78%, 100% { transform: translateY(70%) scale(.94); opacity: 0; } }
+  .v6-tg-reader-pill { position: absolute; left: 50%; bottom: 4.5%; transform: translateX(-50%); z-index: 6; padding: 5px 11px; border-radius: 999px; border: 1px solid #7df9ff; background: rgba(8, 34, 56, .94); color: #fff; font-size: clamp(10px, 2.6vw, 12.5px); font-weight: 900; white-space: normal; max-width: 86%; text-align: center; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-tg-capbadge { position: absolute; top: 8%; right: 5%; z-index: 6; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(95, 255, 200, .65); background: rgba(8, 52, 44, .92); color: #b8ffec; font-size: clamp(9px, 2.4vw, 11px); font-weight: 900; opacity: 0; transform: scale(.7) translateY(-6px); }
+  .v6-tg-capbadge.show { animation: v6TgPop .5s ease-out forwards, v6TgPulse 1.2s ease-in-out .5s infinite; }
+
+  .v6-tg-punchticket { left: 29%; top: 3%; width: 42%; padding: 6px 8px; border-radius: 5px; background: #fff8e6; border: 1px solid #d8c89a; box-shadow: 0 6px 14px rgba(0, 0, 0, .4); color: #2a1600; display: flex; flex-direction: column; gap: 1px; text-align: center; font-size: clamp(8px, 2.1vw, 10.5px); font-weight: 900; animation: v6TgTicketInsert 1.9s cubic-bezier(.45, 0, .2, 1) infinite; }
+  .v6-tg-punchticket i { font-style: normal; font-size: clamp(7px, 1.8vw, 9px); font-weight: 700; color: #5c4a2a; }
+  @keyframes v6TgTicketInsert { 0% { transform: translateY(-30%) rotate(-2deg); opacity: 0; } 22% { transform: translateY(4px) rotate(0); opacity: 1; } 46% { transform: translateY(34px) scale(.9); opacity: 1; } 55% { transform: translateY(40px) scale(.88); } 78% { transform: translateY(58%) scale(.7); opacity: 0; } 100% { transform: translateY(58%) scale(.7); opacity: 0; } }
+  .v6-tg-punchmark { position: absolute; left: 50%; top: 20%; z-index: 6; transform: translate(-50%, 0) rotate(-12deg) scale(0); padding: 2px 7px; border: 3px solid #ff5f7a; border-radius: 8px; background: rgba(255, 255, 255, .92); color: #e01b44; font-size: clamp(11px, 3.1vw, 16px); font-weight: 900; letter-spacing: .04em; white-space: nowrap; animation: v6TgStamp 1.9s ease-in-out infinite; }
+  @keyframes v6TgStamp { 0%, 50% { transform: translate(-50%, 0) rotate(-12deg) scale(0); opacity: 0; } 58% { transform: translate(-50%, 26px) rotate(-12deg) scale(1.18); opacity: 1; } 64% { transform: translate(-50%, 26px) rotate(-12deg) scale(.96); opacity: 1; } 92% { transform: translate(-50%, 26px) rotate(-12deg) scale(1); opacity: 1; } 100% { opacity: 0; } }
+  .v6-tg-punchpill { position: absolute; left: 50%; bottom: 3.5%; transform: translateX(-50%); z-index: 6; padding: 5px 12px; border-radius: 999px; border: 1px solid #ff6b6b; background: rgba(36, 8, 8, .94); color: #fff; font-size: clamp(10px, 2.7vw, 12.5px); font-weight: 900; white-space: nowrap; }
+  .v6-tg-punchnote { position: absolute; left: 50%; top: 54%; transform: translateX(-50%); width: 44%; z-index: 5; text-align: center; font-size: clamp(8px, 2.1vw, 10.5px); font-weight: 900; color: #2a1600; line-height: 1.25; word-break: keep-all; }
+
+  .scene-gate .tg-plap { transform-box: fill-box; }
+  .scene-gate .tg-plap.left { transform-origin: left center; }
+  .scene-gate .tg-plap.right { transform-origin: right center; }
+  .scene-gate.act-open .tg-plap.left, .scene-gate.act-cap .tg-plap.left, .scene-gate.act-insert .tg-plap.left { animation: v6TgFlapL 1.9s ease-in-out infinite; }
+  .scene-gate.act-open .tg-plap.right, .scene-gate.act-cap .tg-plap.right, .scene-gate.act-insert .tg-plap.right { animation: v6TgFlapR 1.9s ease-in-out infinite; }
+  @keyframes v6TgFlapL { 0%, 18%, 86%, 100% { transform: scaleX(1); } 36%, 68% { transform: scaleX(.12); } }
+  @keyframes v6TgFlapR { 0%, 18%, 86%, 100% { transform: scaleX(1); } 36%, 68% { transform: scaleX(.12); } }
+  .v6-tg-ticketprop { left: 12%; bottom: 11%; z-index: 6; padding: 5px 9px; border-radius: 5px; background: #fff8e6; border: 1px solid #d8c89a; color: #2a1600; font-size: clamp(8.5px, 2.2vw, 10.5px); font-weight: 900; white-space: nowrap; animation: v6TgTicketGate 1.9s ease-in-out infinite; }
+  @keyframes v6TgTicketGate { 0% { transform: translateX(-30%) rotate(-8deg); opacity: 0; } 22% { transform: translateX(0) rotate(0); opacity: 1; } 45% { transform: translateX(20%) scale(.85); opacity: 0; } 100% { opacity: 0; } }
+  .v6-tg-gatepill { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); z-index: 6; padding: 5px 12px; border-radius: 999px; font-size: clamp(10px, 2.6vw, 12px); font-weight: 900; white-space: nowrap; }
+  .v6-tg-gatesum { position: absolute; left: 50%; top: 6%; transform: translateX(-50%); z-index: 6; padding: 3px 9px; border-radius: 999px; background: rgba(6, 22, 38, .86); border: 1px solid rgba(125, 249, 255, .45); color: #dff8ff; font-size: clamp(9px, 2.3vw, 11px); font-weight: 900; white-space: normal; max-width: 90%; text-align: center; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .v6-tg-phone { position: absolute; left: 10%; top: 9%; width: 36%; height: 82%; z-index: 4; border-radius: 18px; border: 2px solid #7df9ff; background: linear-gradient(180deg, #0d2238, #06101c); box-shadow: 0 10px 24px rgba(0, 0, 0, .5), 0 0 16px rgba(95, 230, 255, .25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 7px; box-sizing: border-box; }
+  .v6-tg-phone-bar { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 30%; height: 4px; border-radius: 4px; background: #2d5a80; }
+  .v6-tg-qrbox { position: relative; width: 66%; aspect-ratio: 1; padding: 5px; border-radius: 8px; background: #f4fbff; overflow: hidden; box-sizing: border-box; }
+  .v6-tg-qr-svg { display: block; width: 100%; height: 100%; fill: #07131f; }
+  .v6-tg-scanline { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #5fe6ff; box-shadow: 0 0 10px #5fe6ff, 0 0 20px rgba(95, 230, 255, .8); animation: v6TgScan 1.35s ease-in-out infinite alternate; }
+  @keyframes v6TgScan { from { transform: translateY(0); } to { transform: translateY(calc(100% + 0px)); } }
+  .v6-tg-phone-cap { font-size: clamp(8px, 2.1vw, 10px); font-weight: 900; color: #cfe8ff; text-align: center; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; max-width: 100%; }
+  .v6-tg-qrside { position: absolute; right: 5%; top: 15%; width: 44%; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .v6-tg-qrbtn { padding: 6px 10px; border-radius: 999px; border: 1px solid #7df9ff; background: rgba(8, 34, 56, .94); color: #fff; font-size: clamp(9.5px, 2.4vw, 12px); font-weight: 900; text-align: center; max-width: 100%; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-tg-qrstatus { padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(95, 255, 200, .65); background: rgba(8, 52, 44, .92); color: #b8ffec; font-size: clamp(9px, 2.4vw, 11px); font-weight: 900; opacity: 0; transform: scale(.8); }
+  .v6-tg-qrstatus.show { animation: v6TgPop .45s ease-out forwards; }
+  @keyframes v6TgPop { from { transform: scale(.65); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .v6-tg-qrdeco { width: 86%; height: 4px; border-radius: 4px; background: linear-gradient(90deg, transparent, rgba(95, 230, 255, .55), transparent); animation: v6TgPulse 1.4s ease-in-out infinite; }
+
+  .scene-bus .tg-bdoor { transform-box: fill-box; transform-origin: left center; }
+  .scene-bus.act-stop .tg-bdoor { animation: v6TgDoor 1.6s ease-in-out infinite; }
+  @keyframes v6TgDoor { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.25); } }
+  .scene-bus .tg-bfare { animation: v6TgPulse 1.2s ease-in-out infinite; }
+  .v6-tg-busdisplay { position: absolute; left: 10.5%; top: 21%; width: 44%; z-index: 3; text-align: center; font-size: clamp(9px, 2.3vw, 12px); font-weight: 900; color: #dff8ff; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; text-shadow: 0 0 8px rgba(0, 0, 0, .8); }
+  .v6-tg-buspill { position: absolute; left: 50%; bottom: 5%; transform: translateX(-50%); z-index: 6; padding: 5px 12px; border-radius: 999px; font-size: clamp(10px, 2.6vw, 12.5px); font-weight: 900; white-space: nowrap; }
+  .v6-tg-cticket { top: 7%; right: 6%; z-index: 6; padding: 4px 9px; border-radius: 8px; background: #fff8e6; border: 1px solid #d8c89a; color: #2a1600; font-size: clamp(9px, 2.4vw, 11px); font-weight: 900; white-space: nowrap; animation: v6TgPop .5s ease-out both; }
+  .v6-tg-busdoorlight { position: absolute; right: 13%; top: 44%; width: 6px; height: 6px; border-radius: 50%; background: #5fe6ff; box-shadow: 0 0 12px #5fe6ff; animation: v6TgPulse 1s ease-in-out infinite; }
+
+  .v6-tg-info { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .v6-tg-stephead { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .v6-tg-count { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 900; padding: 3px 7px; border-radius: 7px; background: rgba(95, 230, 255, .18); border: 1px solid rgba(95, 230, 255, .45); color: #bdf4ff; white-space: nowrap; }
+  .v6-tg-title { font-size: 14px; font-weight: 900; color: #fff; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-tg-btnpill { align-self: flex-start; max-width: 100%; padding: 6px 10px; border-radius: 11px; border: 1px solid #7df9ff; background: rgba(8, 40, 62, .85); color: #d7f7ff; font-size: 11.5px; font-weight: 900; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-tg-btnpill b { color: #fff3c4; }
+  .v6-tg-tip { padding: 8px 10px; border-radius: 12px; border: 1px solid rgba(255, 210, 60, .35); background: rgba(40, 30, 6, .58); color: #ffe9b8; font-size: 11px; font-weight: 800; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-tg-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .v6-tg-chip { appearance: none; padding: 5px 8px; border-radius: 9px; border: 1px solid rgba(143, 216, 255, .28); background: rgba(12, 28, 48, .82); color: #bdd8ee; font: inherit; font-size: 9.5px; font-weight: 800; cursor: pointer; text-align: left; line-height: 1.3; max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-tg-chip b { color: #8fe3ff; font-weight: 900; margin-right: 2px; }
+  .v6-tg-chip.active { border-color: #ffd23c; background: linear-gradient(180deg, rgba(255, 220, 100, .22), rgba(90, 58, 8, .55)); color: #fff3c4; box-shadow: 0 0 10px rgba(255, 210, 60, .22); }
+  .v6-tg-chip.active b { color: #ffe27a; }
+  .v6-tg-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+  .v6-tg-controls .v6-btn { flex: 0 1 auto; min-height: 40px; }
+  .v6-tg-progress { flex: 1 1 100%; display: block; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+  .v6-tg-progress i { display: block; width: 100%; height: 100%; transform-origin: left center; background: linear-gradient(90deg, #5fe6ff, #ffd23c); animation: v6TgProg 2.4s linear infinite; will-change: transform; }
+  @keyframes v6TgProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .v6-tg-root.paused .v6-tg-progress i,
+  .v6-tg-root.paused .v6-tg-scene *,
+  .v6-tg-root.paused .v6-tg-scene *::after { animation-play-state: paused !important; }
+  @media (max-width: 480px) {
+    .v6-tg-scene { height: 54vw; min-height: 190px; max-height: 240px; }
+    .v6-tg-mode { flex: 1 1 44%; }
+    .v6-tg-controls .v6-btn { flex: 1 1 auto; }
+    .v6-tg-chips { gap: 3px; }
+    .v6-tg-chip { flex: 1 1 46%; }
+  }
+
+  .v6-fare-quick { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+  .v6-fare-quick .v6-btn { width: 100%; min-height: 40px; }
+  .v6-ticket-hero { border-color: rgba(95, 255, 200, .55) !important; color: #d5fff4 !important; }
+  .v6-ticket-hero:hover, .v6-ticket-hero:focus-visible { border-color: #7dffd9 !important; background: linear-gradient(180deg, rgba(10, 62, 52, .96), rgba(6, 30, 26, .96)) !important; }
 /* __V6_CSS_END__ */
 </style>
 </head>
@@ -1358,7 +1488,7 @@
         <div class="led-cell"><span class="led-cap">ALERTS UPDATED</span><span class="led-val" id="ledUpdated">2026-12-19</span></div>
       </div>
       <div class="ticker"><div class="ticker-track">⚡ 지하철 급행 + 🚌 버스 콜라보 최단 경로 탐색 · 🚧 공사·지연 자동 우회 · 📡 alerts.json 매일 오전 10시 자동 업데이트 · 🌍 한국 · 日本 · USA · UK · Deutschland 39개 도시 · 100% 오프라인 라우팅 ·</div></div>
-      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 요금·패스</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
+      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 요금·패스</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
     </header>
 
     <div class="data-warn" id="dataWarn">⚠ 도시 노선 데이터(./data/서울.json)를 불러오지 못했습니다. XCV 서버·오프라인 번들에서 data 폴더를 확인해 주세요.</div>
@@ -7627,6 +7757,7 @@
       const card = $("v6ModalCard"); if (!card) return;
       let h = '<div class="v6-modal-head"><div class="v6-modal-title" id="v6ModalTitle">💳 요금 비교 & 패스 본전 계산기</div><button type="button" class="v6-modal-x" data-v6close aria-label="요금 계산기 닫기">✕</button></div>';
       h += '<div class="v6-notice">📅 <b>2026.12 기준 안내, 최신 요금은 공식 페이지 확인</b> · 해외 4개국(일본·미국·영국·독일) 외국인 혜택 원본 링크 포함</div>';
+      h += '<div class="v6-fare-quick"><button type="button" class="v6-btn gold" data-v6open="ticket">🎫 표 뽑는 법 — 5개국 단계별 애니메이션 가이드</button></div>';
       h += '<div class="v6-tabs" role="tablist" aria-label="국가 선택">' + V6_FARE_TABS.map(t => '<button type="button" class="v6-tab' + (t[0] === V6.fareCountry ? " active" : "") + '" data-v6faretab="' + t[0] + '" role="tab" aria-selected="' + (t[0] === V6.fareCountry) + '">' + t[1] + '</button>').join("") + '</div>';
       h += '<div id="v6FareControls">' + v6FareControlsHTML() + '</div>';
       h += '<div id="v6FareResult">' + v6FareResultHTML() + '</div>';
@@ -7690,13 +7821,23 @@
       const modal = $("v6Modal"), card = $("v6ModalCard");
       if (!modal || !card) return;
       V6.modal = type;
+      card.classList.remove("v6-ticket-card");
       if (type === "fares") v6RenderFareModal();
       else if (type === "support") { if (!V6.supportCountry) V6.supportCountry = state.country || "kr"; v6RenderSupportModal(); }
+      else if (type === "ticket") {
+        if (typeof v6TgRender === "function") {
+          V6_TG.playing = true; V6_TG.step = 0; V6_TG.variant = 0; V6_TG.mode = "subway";
+          V6_TG.cc = V6_TG_DATA[state.country] ? state.country : "kr";
+          v6TgRender();
+        }
+      }
       modal.hidden = false;
       document.body.classList.add("v6-modal-lock");
     }
     function v6CloseModal() {
+      if (typeof v6TgStop === "function") v6TgStop();
       const modal = $("v6Modal"); if (modal) modal.hidden = true;
+      const card = $("v6ModalCard"); if (card) card.classList.remove("v6-ticket-card");
       document.body.classList.remove("v6-modal-lock");
       V6.modal = null;
     }
@@ -7915,6 +8056,7 @@
       if (V6.timer) clearInterval(V6.timer);
       V6.timer = setInterval(v6TickLastTrain, 30000);
       v6TickLastTrain();
+      if (typeof v6TgInit === "function") v6TgInit();
     }
     window.__collabV6 = {
       state: V6, lastTrainInfo: v6LastTrainInfo, expressInfo: v6ExpressInfo,
@@ -7923,6 +8065,406 @@
       undergroundFor: v6UndergroundFor, support: V6_SUPPORT, setAccess: v6SetAccess,
       tickLastTrain: v6TickLastTrain
     };
+
+    /* ══════════════════════════════════════════════════════════════════
+       🎫 v6 — 표 뽑는 법 상세 단계별 애니메이션 가이드 (5개국 × 4수단)
+       한국 · 일본 · 미국 · 영국 · 독일 / 지하철 · 버스 · 고속열차 · 고속버스
+       SVG/CSS 60fps(transform·opacity) 단계 애니메이션 · 자동 재생 · 이전/다음 · 단계 칩 점프
+       ══════════════════════════════════════════════════════════════════ */
+    const V6_TG = { bound: false, cc: "kr", mode: "subway", variant: 0, step: 0, playing: true, timer: 0, DUR: 2400 };
+
+    const V6_TG_DATA = {
+      kr: { name: "🇰🇷 한국", modes: {
+        subway: { label: "🚇 지하철", title: "T-money · 기후동행카드 충전 / 1회권 발매", steps: [
+          { scene: "machine", act: "lang", btn: "한국어 / English", s: "언어 선택", t: "무인충전기에서 언어 선택", tip: "역사 무인충전기·편의점에서 T-money·기후동행카드를 충전합니다. 화면의 '한국어'를 누르세요." },
+          { scene: "machine", act: "select", btn: "충전 / 1회권", s: "충전 · 1회권 · 교통카드", t: "충전 또는 1회권 선택", tip: "카드 충전은 '충전', 현금 승차권은 '1회권'을 누릅니다. 기후동행패스·단기권은 별도 안내를 확인하세요." },
+          { scene: "machine", act: "card", btn: "카드 올리기", s: "카드를 올려 주세요", t: "카드 인식대에 카드 올리기", tip: "T-money·기후동행카드를 카드 인식대에 올리고 결제가 끝날 때까지 내리지 않습니다." },
+          { scene: "machine", act: "pay", btn: "현금 / 카드 결제", s: "결제 금액 확인", t: "현금 또는 카드로 결제", tip: "무인충전기는 보통 1,000원 단위 충전 · 1회권은 보증금 500원 포함(하차 후 반납 시 환급)." },
+          { scene: "machine", act: "receipt", btn: "영수증 받기", s: "충전 완료 · 잔액", t: "영수증·잔액 확인 후 수령", tip: "영수증과 카드 잔액을 확인하고 카드를 챙깁니다." }
+        ] },
+        bus: { label: "🚏 버스", title: "시내버스 T-money · 기후동행카드 태그", steps: [
+          { scene: "machine", act: "select", btn: "잔액 확인", s: "카드 잔액", t: "T-money·기후동행카드 잔액 확인", tip: "잔액이 부족하면 승차 전에 충전하세요 — 시내버스는 현금 거스름돈이 없습니다." },
+          { scene: "bus", act: "stop", btn: "정류장 번호 확인", s: "정류장 · 노선 번호", t: "정류장 번호와 방향 확인", tip: "정류장 번호·행선지와 버스 앞면 노선 번호를 확인하고 줄을 섭니다." },
+          { scene: "reader", act: "tap", btn: "앞문 승차 태그", s: "승차 태그 ₩1,550", t: "앞문 승차 시 단말기에 카드 태그", tip: "앞문으로 타면서 교통카드 단말기에 카드를 대면 1,550원이 차감됩니다(2026.12 기준)." },
+          { scene: "reader", act: "tap2", btn: "하차 태그 (환승)", s: "하차 태그 · 환승", t: "하차 시 뒷문 단말기에도 태그", tip: "환승 할인은 하차 태그 시점부터 적용됩니다 — 내릴 때 꼭 태그하세요." },
+          { scene: "qr", act: "done", btn: "승차 완료", s: "이용 완료", t: "이용 내역·잔액 확인", tip: "티머니GO·모두의카드 앱에서 이용 내역과 잔액을 확인할 수 있습니다." }
+        ] },
+        rail: { label: "🚄 고속열차", title: "KTX · SRT 고속열차 승차권", steps: [
+          { scene: "qr", act: "app", btn: "코레일톡 / SRT 앱", s: "앱 예매 또는 역 창구·발매기", t: "앱 또는 역 발매기에서 예매", tip: "코레일톡·SRT 앱, 역 무인발매기, 창구에서 예매합니다(사전 예매 시 좌석 선택 가능)." },
+          { scene: "machine", act: "select", btn: "날짜 · 시간 · 좌석", s: "열차 선택", t: "날짜·출발역·도착역·좌석 선택", tip: "출발 시각과 좌석 등급(일반실/특실)을 선택합니다." },
+          { scene: "machine", act: "pay", btn: "카드 결제", s: "결제", t: "신용카드·간편결제로 결제", tip: "앱은 등록 카드·간편결제, 발매기는 카드 결제를 사용합니다." },
+          { scene: "qr", act: "qr", btn: "모바일 승차권 QR", s: "승차권 QR 표시", t: "모바일 승차권·QR 확인", tip: "앱 승차권은 QR로 개찰구를 통과하고, 종이 승차권은 개찰구에 넣습니다." },
+          { scene: "gate", act: "insert", btn: "개찰구 통과", s: "승차권 확인", t: "개찰구 통과 후 승강장 이동", tip: "KTX는 전용 개찰구, SRT는 수서역 전용 승강장을 확인하세요." }
+        ] },
+        coach: { label: "🚌 고속버스", title: "고속버스 코버스 · 티머니GO QR", steps: [
+          { scene: "qr", act: "app", btn: "코버스 / 티머니GO", s: "노선·터미널 선택", t: "코버스·티머니GO에서 예매", tip: "고속버스는 코버스·티머니GO·버스타고에서 노선·시간·좌석을 예매합니다." },
+          { scene: "qr", act: "qr", btn: "예약 조회 · QR", s: "예약번호 · QR", t: "예약번호·모바일 승차권 QR 열기", tip: "탑승 전 모바일 승차권 QR 또는 예약번호를 화면에 띄워 둡니다." },
+          { scene: "bus", act: "gate", btn: "승차홈 확인", s: "승차홈 안내", t: "터미널 승차홈·플랫폼 확인", tip: "터미널 전광판·안내 방송에서 승차홈과 차량 번호를 확인합니다." },
+          { scene: "bus", act: "seat", btn: "짐 싣기", s: "수하물 적재", t: "수하물은 기사님께 맡기고 탑승", tip: "큰 짐은 승무원·기사님이 짐칸에 실어 주고 번호표(짐표)를 챙깁니다." },
+          { scene: "qr", act: "scan", btn: "QR 스캔 · 탑승", s: "탑승 확인", t: "기사님이 QR·예약번호 확인 후 탑승", tip: "QR을 보여 주고 지정 좌석에 앉습니다 — 출발 10분 전까지 탑승하세요." }
+        ] }
+      } },
+      jp: { name: "🇯🇵 일본", modes: {
+        subway: { label: "🚇 지하철", title: "JR·도쿄메트로 자동발매기", steps: [
+          { scene: "machine", act: "lang", btn: "한국어 / 日本語", s: "言語選択 / 언어 선택", t: "자동발매기에서 한국어 버튼 선택", tip: "도쿄메트로·JR 자동발매기 화면에서 '한국어'를 누르면 한국어 안내로 바뀝니다." },
+          { scene: "machine", act: "select", btn: "ICカード / きっぷ", s: "きっぷ · ICカード", t: "IC카드(Suica/PASMO) 또는 1회권 선택", tip: "IC카드는 충전, 종이 1회권은 'きっぷ'를 눌러 목적지까지 운임을 선택합니다." },
+          { scene: "machine", act: "select", btn: "인원 · 금액 선택", s: "枚数・運賃", t: "인원·금액(목적지) 선택", tip: "어른·어린이 인원과 목적지 운임(¥180~)을 선택합니다." },
+          { scene: "machine", act: "pay", btn: "지폐/동전 투입 · IC", s: "お金を入れる / カードをタッチ", t: "지폐·동전 투입 또는 IC카드 터치", tip: "발매기는 지폐·동전을 투입하고, IC카드는 카드 리더에 터치합니다." },
+          { scene: "machine", act: "receipt", btn: "카드·표 수령", s: "取り忘れ注意!", t: "카드와 승차권·거스름돈 수령", tip: "거스름돈·승차권·IC카드를 모두 챙깁니다 — 기기 앞부분에 남겨 두기 쉽습니다." }
+        ] },
+        bus: { label: "🚏 버스", title: "도쿄 버스 정리권 (뒷문 승차 → 앞문 정산)", steps: [
+          { scene: "bus", act: "rear", btn: "뒷문 승차", s: "後乗り · 整理券", t: "뒷문으로 타서 정리권 뽑기", tip: "외곽 노선은 뒷문 승차·앞문 하차가 기본 — 문 옆 정리권 발급기에서 번호권을 뽑습니다." },
+          { scene: "bus", act: "monitor", btn: "정리권 번호 확인", s: "整理券 12", t: "정리권 번호와 운임 표시판 확인", tip: "버스 앞 전광판에서 내릴 정류장의 번호와 내 운임을 확인합니다." },
+          { scene: "bus", act: "stop", btn: "내릴 정류장 버튼", s: "次は〇〇", t: "목적지 정류장 버튼 누르기", tip: "내릴 정류장을 지나기 전에 좌석 옆 버튼을 누릅니다." },
+          { scene: "bus", act: "pay", btn: "정리권 + 현금/IC", s: "運賃箱", t: "앞문에서 정리권과 운임(현금/IC) 정산", tip: "현금은 정리권+운임 동전을 함께, IC카드는 단말기에 터치합니다." },
+          { scene: "qr", act: "done", btn: "거스름돈·영수증", s: "乗車証明書", t: "거스름돈·영수증(또는 IC 기록) 확인", tip: "현금은 잔돈을, IC는 이용 내역을 확인한 뒤 내립니다." }
+        ] },
+        rail: { label: "🚄 고속열차", title: "신칸센 지정석 발매기 · SmartEX QR", steps: [
+          { scene: "machine", act: "lang", btn: "한국어 / English", s: "言語選択", t: "지정석 발매기·SmartEX에서 언어 선택", tip: "JR 발매기에서 '한국어/English'를 선택하거나 스마트폰 SmartEX 앱을 사용합니다." },
+          { scene: "machine", act: "select", btn: "新幹線 · 指定席", s: "新幹線 指定席", t: "신칸센·지정석 선택", tip: "노조미·히카리가·노조미 등 열차 종류와 지정석/그린차를 선택합니다." },
+          { scene: "machine", act: "select", btn: "구간 · 날짜 · 좌석", s: "区間・日時・座席", t: "구간·날짜·시간·좌석 선택", tip: "도쿄→신오사카 등 구간과 출발 시각, 창가(E석)·좌석을 고릅니다." },
+          { scene: "machine", act: "pay", btn: "카드 결제 / SmartEX", s: "お支払い", t: "신용카드 또는 SmartEX QR 결제", tip: "SmartEX는 앱 결제 후 QR을 개찰구에 태그합니다(Mastercard·Visa·Amex 등)." },
+          { scene: "qr", act: "qr", btn: "승차권 · QR 수령", s: "発券完了 · QR", t: "종이 승차권·QR 수령 후 개찰구 통과", tip: "종이 지정석권은 1·2장 모두 챙기고, SmartEX는 QR로 개찰구를 통과합니다." }
+        ] },
+        coach: { label: "🚌 고속버스", title: "고속버스 · 공항리무진 승차권", steps: [
+          { scene: "machine", act: "select", btn: "발매기 / バス会社窓口", s: "高速バス・リムジンバス", t: "버스터미널 발매기·창구 또는 웹 예약", tip: "하루하루·윌러·JR버스 등은 웹 예약 후 터미널 발매기에서 발권하거나 QR로 탑승합니다." },
+          { scene: "machine", act: "select", btn: "날짜 · 시간 · 좌석", s: "便・座席選択", t: "노선·날짜·시간·좌석 선택", tip: "노선과 출발 시각, 1인 좌석/2인 좌석 등 좌석 타입을 선택합니다." },
+          { scene: "machine", act: "pay", btn: "결제", s: "お支払い", t: "카드·편의점 결제 후 예약번호/QR 수령", tip: "예약 후 결제 마감 시간을 지키고 예약 메일의 QR·예약번호를 저장합니다." },
+          { scene: "bus", act: "gate", btn: "버스터미널 승차장", s: "バスのりば", t: "터미널 승차장·차량 확인", tip: "바스타 신주쿠·도쿄역 등 대형 터미널에서 승차장 번호와 차량을 확인합니다." },
+          { scene: "qr", act: "scan", btn: "QR · 예약번호 제시", s: "乗車確認", t: "기사에게 QR·예약번호 제시 후 탑승", tip: "출발 10~15분 전까지 도착해 QR을 보여 주고 탑승합니다." }
+        ] }
+      } },
+      us: { name: "🇺🇸 미국", modes: {
+        subway: { label: "🚇 지하철", title: "뉴욕 OMNY vs MetroCard 발권기", variants: [
+          { label: "OMNY (카드·폰 직접 탭)", steps: [
+            { scene: "reader", act: "prepare", btn: "카드·폰 준비", s: "OMNY", t: "OMNY(옴니) 카드·폰 준비 — 표를 뽑을 필요 없음", tip: "뉴욕 지하철·로컬버스는 OMNY 리더기에 신용·체크카드·Apple/Google Pay를 직접 태그합니다." },
+            { scene: "reader", act: "tap", btn: "파란 리더기 태그", s: "Tap here · $3.00", t: "개찰구 OMNY 리더기에 카드·폰 태그", tip: "개찰구 위 파란 OMNY 리더기에 카드·폰을 대면 'GO' 표시와 함께 문이 열립니다." },
+            { scene: "gate", act: "open", btn: "개찰구 통과", s: "GO · 2시간 무료 환승", t: "문이 열리면 통과 (2시간 무료 환승)", tip: "탭 후 2시간 이내 지하철·버스 환승은 1회 요금으로 계산됩니다." },
+            { scene: "gate", act: "cap", btn: "요금 상한 확인", s: "$3.00 → $35 cap", t: "회당 $3.00 · 7일 캡 $35 자동 적용", tip: "같은 카드·기기로 탭하면 7일간 $35(Express 포함 $67)에서 더 청구되지 않습니다 (2026.1.4 개정)." },
+            { scene: "qr", act: "done", btn: "내역 확인", s: "OMNY account", t: "OMNY 웹사이트에서 이용 내역·상한 확인", tip: "OMNY 카드($1)도 살 수 있고, 은행 카드·모바일 탭은 카드비가 없습니다." }
+          ] },
+          { label: "MetroCard 발권기", steps: [
+            { scene: "machine", act: "lang", btn: "Buy ticket / English", s: "Language", t: "역 발권기에서 언어 선택", tip: "발권기 화면에서 English를 선택합니다(일부 기기 한국어 지원)." },
+            { scene: "machine", act: "select", btn: "MetroCard · Single Ride", s: "MetroCard", t: "MetroCard 구매($1) 또는 Single Ride 선택", tip: "MetroCard는 카드값 $1 별도, Single Ride Ticket은 $3.50(환승 불가)입니다." },
+            { scene: "machine", act: "select", btn: "금액 · 충전", s: "Add value", t: "충전 금액 선택 (MetroCard)", tip: "MetroCard에 $5.50 이상(스와이프 1회 $3.00 기준) 충전하거나 7일 캡 대신 사용합니다." },
+            { scene: "machine", act: "pay", btn: "현금 / 카드 결제", s: "Payment", t: "현금(거스름돈 지폐) 또는 카드 결제", tip: "기기는 동전·지폐를 받고 카드 결제도 가능합니다." },
+            { scene: "machine", act: "receipt", btn: "카드 수령 · 스와이프", s: "Take card", t: "카드 수령 후 개찰구 스와이프", tip: "개찰구 카드 슬롯에 긁어 통과합니다 — 2026년부터 선불 무제한 패스는 판매하지 않습니다." }
+          ] }
+        ] },
+        bus: { label: "🚏 버스", title: "뉴욕 버스 OMNY · Single Ride", steps: [
+          { scene: "reader", act: "tap", btn: "OMNY 리더기 태그", s: "Tap to pay · $3.00", t: "버스 앞문 OMNY 리더기에 카드·폰 태그", tip: "뉴욕 버스도 OMNY 리더기에 직접 태그 — 표를 뽑을 필요 없습니다." },
+          { scene: "bus", act: "stop", btn: "방향·노선 확인", s: "MTA Bus · Uptown", t: "노선 번호와 진행 방향 확인", tip: "같은 번호도 Uptown/Downtown 방향이 다르니 표지판을 확인합니다." },
+          { scene: "bus", act: "stop", btn: "하차 벨", s: "Next stop · STOP", t: "하차 정류장 벨 누르기", tip: "다음 정류장 전 빨간 STOP 버튼/당김줄을 누릅니다." },
+          { scene: "gate", act: "cap", btn: "7일 캡 $35", s: "$35 cap", t: "지하철·로컬버스 합산 7일 $35 상한", tip: "OMNY 같은 카드·기기로 지하철·버스·SIR를 탭하면 합산 7일 $35에서 멈춥니다." },
+          { scene: "qr", act: "done", btn: "내역 확인", s: "OMNY", t: "하차 후 OMNY 이용 내역 확인", tip: "하차 태그는 필요 없습니다(버스는 승차 시 1회만 태그)." }
+        ] },
+        rail: { label: "🚄 고속열차", title: "Amtrak · 고속열차 승차권", steps: [
+          { scene: "qr", act: "app", btn: "Amtrak 앱 / 발권기", s: "Amtrak", t: "Amtrak 앱·역 발권기에서 예매", tip: "Amtrak 앱(Quik-Trak 발권기·창구)에서 노선·날짜·좌석을 예매합니다." },
+          { scene: "machine", act: "select", btn: "Class · 좌석 선택", s: "Coach · Business · First", t: "좌석 등급·좌석 선택", tip: "Coach 기본석 외 Business/First·Acela 좌석은 추가 요금이 있습니다." },
+          { scene: "machine", act: "pay", btn: "카드 결제", s: "Payment", t: "신용카드·모바일페이 결제", tip: "앱 결제 시 이메일로 eTicket QR이 발송됩니다." },
+          { scene: "qr", act: "qr", btn: "eTicket QR", s: "QR eTicket", t: "모바일 eTicket QR 열기", tip: "역 직원이 QR을 스캔하거나 스스로 앱에서 QR을 보여 줍니다." },
+          { scene: "qr", act: "scan", btn: "스캔 · 탑승", s: "Scan to board", t: "게이트/차내에서 QR 스캔 후 탑승", tip: "출발 20~30분 전 도착해 승강장·차량 번호를 확인합니다." }
+        ] },
+        coach: { label: "🚌 고속버스", title: "Greyhound · FlixBus · Megabus", steps: [
+          { scene: "qr", act: "app", btn: "앱/웹 예매", s: "Greyhound · FlixBus · Megabus", t: "앱·웹에서 예매", tip: "미국 시외버스는 온라인 예매가 저렴하고 eTicket QR로 탑승합니다." },
+          { scene: "qr", act: "qr", btn: "QR eTicket", s: "QR", t: "예약 QR·바코드 열기", tip: "탑승 전 이메일·앱의 QR 또는 예약번호를 화면에 띄웁니다." },
+          { scene: "bus", act: "gate", btn: "승차장 확인", s: "Gate / Bay", t: "터미널 승차장(Bay)·차량 확인", tip: "Port Authority 등 터미널 전광판에서 Bay 번호를 확인합니다." },
+          { scene: "bus", act: "seat", btn: "짐 태그", s: "Luggage tag", t: "수하물 태그 작성 후 짐 맡기기", tip: "짐에는 이름·전화번호 태그를 달고 기사에게 맡깁니다." },
+          { scene: "qr", act: "scan", btn: "QR 스캔 · 탑승", s: "Boarding", t: "기사가 QR 스캔 후 탑승", tip: "좌석은 자유석이 일반적 — 출발 15분 전 탑승을 권장합니다." }
+        ] }
+      } },
+      uk: { name: "🇬🇧 영국", modes: {
+        subway: { label: "🚇 지하철", title: "런던 Oyster · 컨택트리스 vs Tube 발권기", variants: [
+          { label: "Oyster/Contactless 노란 리더기", steps: [
+            { scene: "reader", act: "prepare", btn: "Oyster / 카드·폰", s: "Touch in", t: "Oyster 카드 또는 컨택트리스 카드·폰 준비", tip: "Tube·DLR·Elizabeth·버스는 Oyster 또는 컨택트리스(해외 카드 가능)로 노란 리더기에 태그합니다." },
+            { scene: "reader", act: "tap", btn: "노란 리더기 IN", s: "Touch in", t: "입구 개찰구 노란 리더기에 태그 (IN)", tip: "반드시 'IN' 태그 — 태그하지 않으면 최대 운임/벌금이 부과될 수 있습니다." },
+            { scene: "gate", act: "open", btn: "개찰구 통과", s: "Go · Tube 내 환승 자동", t: "개찰구 통과 (Tube 내 환승은 자동)", tip: "Tube 환승은 대개 추가 태그 없이 자동 연결되지만 National Rail·DLR 환승은 태그가 필요합니다." },
+            { scene: "reader", act: "tap2", btn: "출구 리더기 OUT", s: "Touch out", t: "출구에서 노란 리더기에 태그 (OUT)", tip: "출구 태그를 잊으면 최대 Zone 운임이 부과됩니다." },
+            { scene: "reader", act: "cap", btn: "일일 £8.90 상한", s: "Zone 1-2 cap £8.90", t: "일일·주간 상한 자동 적용 확인", tip: "Zone 1-2 일일 £8.90, 월~일 주간 £44.70 상한이 자동 적용됩니다 (2026)." }
+          ] },
+          { label: "Tube 발권기", steps: [
+            { scene: "machine", act: "lang", btn: "Language / 언어", s: "Buy tickets", t: "발권기에서 언어 선택", tip: "역 로비 발권기에서 한국어/English를 선택합니다." },
+            { scene: "machine", act: "select", btn: "목적지 · Zone", s: "Destination / Zones", t: "목적지·Zone 선택", tip: "목적지 역명 또는 Zone 1-2를 선택합니다." },
+            { scene: "machine", act: "pay", btn: "카드 / 현금 결제", s: "Payment", t: "카드·현금 결제 (거스름돈 지급)", tip: "영국 카드/현금 외 일부 기기는 해외 카드 결제를 지원합니다." },
+            { scene: "machine", act: "receipt", btn: "표·거스름돈 수령", s: "Collect", t: "종이 승차권·거스름돈 수령", tip: "표와 거스름돈을 챙기고, 발권기에는 보통 £10 동전까지만 거스름돈이 나옵니다." },
+            { scene: "gate", act: "insert", btn: "개찰구에 표 투입", s: "Ticket in", t: "개찰구에 종이 승차권 투입 후 통과", tip: "종이 표는 입구에서 넣고, 출구에서는 회수되는 경우가 많습니다." }
+          ] }
+        ] },
+        bus: { label: "🚏 버스", title: "런던 버스 Oyster·컨택트리스 1회 태그", steps: [
+          { scene: "reader", act: "prepare", btn: "Oyster / 카드·폰", s: "Bus fare £1.85", t: "Oyster·컨택트리스 카드/폰 준비", tip: "런던 버스는 현금을 받지 않습니다 — Oyster 또는 컨택트리스 필수." },
+          { scene: "reader", act: "tap", btn: "앞문 노란 리더기", s: "Touch once · £1.85", t: "앞문 승차 시 노란 리더기에 1회 태그", tip: "버스는 승차만 태그하면 됩니다(하차 태그 없음) — £1.85 차감." },
+          { scene: "gate", act: "cap", btn: "일일 £5.55 상한", s: "Bus cap £5.55", t: "일일 £5.55 · 주간 £26.10 상한 자동 적용", tip: "같은 카드·기기로 하루 £5.55, 월~일 £26.10을 넘지 않습니다 (2026.11.1 인상)." },
+          { scene: "bus", act: "stop", btn: "하차 벨", s: "Next stop", t: "하차 정류장에서 벨 누르기", tip: "다음 정류장 전에 빨간 벨을 누르고 앞문으로 내립니다." },
+          { scene: "qr", act: "done", btn: "하차", s: "Done", t: "하차 — 추가 태그 불필요", tip: "하차 시 태그가 없어도 요금이 추가되지 않습니다." }
+        ] },
+        rail: { label: "🚄 고속열차", title: "National Rail · Collect pre-paid 발권기", steps: [
+          { scene: "machine", act: "collect", btn: "Collect pre-paid", s: "Collect tickets", t: "National Rail 발권기에서 Collect pre-paid 선택", tip: "온라인 예약 승차권은 역 발권기에서 'Collect pre-paid'를 눌러 수령합니다." },
+          { scene: "machine", act: "select", btn: "예약번호 입력", s: "Booking reference", t: "예약번호(8자리)·신분증 챙기기", tip: "예약 확인 메일의 예약번호와 결제에 쓴 카드(또는 신분증)가 필요합니다." },
+          { scene: "machine", act: "card", btn: "결제 카드 삽입", s: "Insert card", t: "예약에 쓴 결제 카드/신분증 확인", tip: "카드가 없으면 신분증 또는 예약번호 수동 입력 절차를 따릅니다." },
+          { scene: "machine", act: "receipt", btn: "승차권 수령", s: "Take tickets", t: "승차권·좌석 예약증 수령", tip: "승차권과 좌석 예약증(Reservation)을 모두 챙깁니다." },
+          { scene: "gate", act: "insert", btn: "개찰구 통과", s: "Scan QR / ticket", t: "개찰구에서 QR·승차권 스캔 후 탑승", tip: "일부 역은 QR 개찰구, 일부는 종이 승차권 투입구를 사용합니다." }
+        ] },
+        coach: { label: "🚌 고속버스", title: "National Express · UK Coach", steps: [
+          { scene: "qr", act: "app", btn: "앱/웹 예매", s: "National Express · FlixBus", t: "앱·웹에서 예매", tip: "영국 시외버스는 온라인 예매 후 QR·예약번호로 탑승합니다." },
+          { scene: "qr", act: "qr", btn: "QR · 예약번호", s: "QR ticket", t: "QR·예약번호 화면 열기", tip: "예약 확인 메일의 QR을 오프라인에서도 볼 수 있게 저장하세요." },
+          { scene: "bus", act: "gate", btn: "Coach bay 확인", s: "Bay", t: "터미널 Coach bay·차량 확인", tip: "빅토리아 코치스테이션 등에서 bay 번호와 행선지를 확인합니다." },
+          { scene: "bus", act: "seat", btn: "짐 맡기기", s: "Luggage 20kg", t: "수하물 한도 확인 후 짐 맡기기", tip: "National Express 수하물은 1인 20kg 1개+손가방 1개가 기본입니다." },
+          { scene: "qr", act: "scan", btn: "QR 스캔 · 탑승", s: "Boarding", t: "기사가 QR 스캔 후 탑승", tip: "출발 15분 전까지 탑승하세요 — 좌석은 예약 좌석제입니다." }
+        ] }
+      } },
+      de: { name: "🇩🇪 독일", modes: {
+        subway: { label: "🚇 지하철", title: "BVG · DB 발매기 + Entwerten(도장)", steps: [
+          { scene: "machine", act: "lang", btn: "Deutsch / English", s: "Sprache / Language", t: "발매기에서 언어 선택", tip: "BVG·DB 발매기에서 Deutsch 또는 English를 선택합니다." },
+          { scene: "machine", act: "select", btn: "Einzelfahrschein", s: "Einzelfahrschein · Tageskarte", t: "'Einzelfahrschein'(단일권) 또는 일일권 선택", tip: "단일권(Einzelfahrschein)은 2시간 유효(방향 전환·환승 가능), AB 구역 €4.00." },
+          { scene: "machine", act: "select", btn: "AB / ABC 구역", s: "Tarifbereich AB · ABC", t: "구역 선택 (시내 AB / 공항·교외 ABC)", tip: "베를린 시내는 AB, BER 공항·포츠담은 ABC 구역을 선택합니다." },
+          { scene: "machine", act: "pay", btn: "결제 · 표 수령", s: "Zahlung", t: "현금·카드 결제 후 종이 표 수령", tip: "일부 기기는 카드만/현금만 받으니 잔돈과 표를 챙깁니다. Deutschlandticket은 앱 구독." },
+          { scene: "punch", act: "punch", btn: "Entwerten 펀칭!", s: "Entwerten nicht vergessen!", t: "노란·빨간 Entwerten 펀칭기에 표를 꽂아 도장 찍기!", tip: "구매한 종이 표는 반드시 Entwerten 펀칭기에 꽂아 유효 도장을 찍어야 합니다 — 안 찍으면 무임승차로 과태료!" }
+        ] },
+        bus: { label: "🚏 버스", title: "베를린 버스 BVG 발매기 · Entwerten", steps: [
+          { scene: "machine", act: "select", btn: "Einzelfahrschein", s: "Einzelfahrschein · Kurzstrecke", t: "차내·정류장 발매기에서 단일권 선택", tip: "버스 기사·차내 발매기에서 단일권(€4.00)·단거리권(Kurzstrecke)을 삽니다." },
+          { scene: "machine", act: "select", btn: "AB / ABC 구역", s: "Tarifbereich", t: "구역 선택 (AB/ABC)", tip: "시내 버스는 AB, 공항 버스는 ABC 구역입니다." },
+          { scene: "machine", act: "pay", btn: "현금 · 카드", s: "Zahlung", t: "현금(가능하면 잔돈 준비)·카드 결제", tip: "차내 기사 발매는 현금만 받는 경우가 많아 잔돈을 준비하세요." },
+          { scene: "punch", act: "punch", btn: "Entwerten 펀칭기", s: "Entwerten!", t: "탑승 전 Entwerten 펀칭기에 표 꽂아 도장 찍기", tip: "차내에 펀칭기가 없으면 탑승 전 정류장·역 펀칭기에서 미리 도장을 찍습니다." },
+          { scene: "qr", act: "done", btn: "도장 확인", s: "Gültig", t: "유효 도장·앱 표 확인 후 탑승", tip: "도장 찍힌 표(또는 앱 QR)를 검표 시 보여 줍니다." }
+        ] },
+        rail: { label: "🚄 고속열차", title: "DB ICE · 고속열차 승차권", steps: [
+          { scene: "machine", act: "select", btn: "Fernverkehr (ICE/IC)", s: "Fernverkehr", t: "DB 발매기·앱에서 'Fernverkehr' 선택", tip: "ICE·IC·EC는 'Fernverkehr'(장거리) 메뉴에서 예매합니다. 지역 열차는 Deutschlandticket·RE/RB." },
+          { scene: "machine", act: "select", btn: "날짜 · 시간 · 좌석", s: "Datum · Zeit · Sitzplatz", t: "날짜·열차·좌석(선택) 선택", tip: "Sitzplatzreservierung(좌석 예약)은 별도 €5.90 내외이며 없어도 탑승 가능." },
+          { scene: "machine", act: "pay", btn: "카드 · PayPal 결제", s: "Bezahlung", t: "카드·PayPal·즉시이체 결제", tip: "DB 앱은 신용카드·PayPal·SEPA, 발매기는 카드·현금을 지원합니다." },
+          { scene: "qr", act: "qr", btn: "QR · Fahrkarte", s: "Ticket QR", t: "모바일 QR·종이 승차권 수령", tip: "DB Navigator 앱의 QR 또는 종이 승차권을 준비합니다." },
+          { scene: "qr", act: "scan", btn: "Sitzplatz 확인 · 탑승", s: "Wagen · Platz", t: "호차(Wagen)·좌석 확인 후 탑승", tip: "ICE는 탑승 전 호차·좌석 번호를 확인하고, 승차권은 검표 시 제시합니다." }
+        ] },
+        coach: { label: "🚌 고속버스", title: "FlixBus · 독일 시외버스", steps: [
+          { scene: "qr", act: "app", btn: "FlixBus 앱 예매", s: "FlixBus", t: "FlixBus 앱·웹에서 예매", tip: "독일 시외버스는 FlixBus·BlaBlaCar Bus 등 앱 예매가 일반적입니다." },
+          { scene: "qr", act: "qr", btn: "QR Ticket", s: "QR", t: "QR 티켓 열기 (오프라인 저장)", tip: "탑승 전 QR 티켓을 다운로드해 두면 신호가 없어도 탑승 가능합니다." },
+          { scene: "bus", act: "gate", btn: "Steig · 승차장", s: "Steig", t: "ZOB 승차장(Steig) 번호 확인", tip: "베를린 ZOB·뮌헨 ZOB 전광판에서 Steig 번호와 차량을 확인합니다." },
+          { scene: "bus", act: "seat", btn: "수하물 적재", s: "Gepäck", t: "수하물 1개(짐칸)·기내 소지품 1개", tip: "큰 짐은 기사가 짐칸에 실어 주고, 귀중품은 가방에 둡니다." },
+          { scene: "qr", act: "scan", btn: "QR 스캔 · 탑승", s: "Boarding", t: "기사가 QR 스캔 후 탑승", tip: "출발 15분 전까지 승차장에 도착하세요." }
+        ] }
+      } }
+    };
+    const V6_TG_MODE_LIST = [["subway", "🚇 지하철"], ["bus", "🚏 버스"], ["rail", "🚄 고속열차"], ["coach", "🚌 고속버스"]];
+    const V6_TG_CC_LIST = [["kr", "🇰🇷 한국"], ["jp", "🇯🇵 일본"], ["us", "🇺🇸 미국"], ["uk", "🇬🇧 영국"], ["de", "🇩🇪 독일"]];
+
+    function v6TgCur() {
+      const c = V6_TG_DATA[V6_TG.cc] || V6_TG_DATA.kr;
+      const m = c.modes[V6_TG.mode] || c.modes.subway;
+      if (m.variants && m.variants.length) {
+        const vi = Math.min(Math.max(V6_TG.variant || 0, 0), m.variants.length - 1);
+        const v = m.variants[vi];
+        return { c: c, m: m, variants: m.variants, vi: vi, v: v, steps: v.steps };
+      }
+      return { c: c, m: m, variants: null, vi: 0, v: null, steps: m.steps };
+    }
+    function v6TgQR(seed) {
+      let cells = "";
+      for (let y = 0; y < 11; y++) for (let x = 0; x < 11; x++) {
+        const corner = (x < 3 && y < 3) || (x > 7 && y < 3) || (x < 3 && y > 7);
+        const on = corner ? ((x === 0 || x === 2 || x === 8 || x === 10 || y === 0 || y === 2 || y === 8 || y === 10 || (x === 1 && y === 1) || (x === 9 && y === 1) || (x === 1 && y === 9)) ? 1 : 0) : (((x * 7 + y * 13 + seed * 5) % 5) < 2 ? 1 : 0);
+        if (on) cells += '<rect x="' + (x * 7 + 1) + '" y="' + (y * 7 + 1) + '" width="6" height="6" rx="1"/>';
+      }
+      return '<svg class="v6-tg-qr-svg" viewBox="0 0 79 79" aria-hidden="true">' + cells + '</svg>';
+    }
+    function v6TgSceneHTML(st, idx) {
+      const scene = st.scene || "machine", act = st.act || "select";
+      const screen = esc(st.s || "");
+      if (scene === "machine" || scene === "collect") {
+        const opts = (st.act === "lang")
+          ? [["한국어", true], ["English", false], ["日本語", false], ["中文", false]]
+          : (idx % 2 === 0 ? [[st.btn, true], ["취소 / Cancel", false]] : [["이전", false], [st.btn, true]]);
+        const moving = (act === "card") ? '<div class="v6-tg-prop v6-tg-cardprop"><b>IC</b><span>T-money · Suica</span></div>'
+          : (act === "pay") ? '<div class="v6-tg-prop v6-tg-billprop"><b>₩ / ¥ / $</b></div>'
+          : (act === "receipt") ? '<div class="v6-tg-prop v6-tg-receiptprop"><i></i><i></i><i></i><b>RECEIPT</b></div>'
+          : (act === "card" ? "" : '<div class="v6-tg-finger">👆</div>');
+        return '<div class="v6-tg-scene scene-machine act-' + esc(act) + '">' +
+          '<svg viewBox="0 0 420 236" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+            '<defs><linearGradient id="tgmb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16385c"/><stop offset="1" stop-color="#081524"/></linearGradient><linearGradient id="tgsc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3a4e"/><stop offset="1" stop-color="#061a2a"/></linearGradient></defs>' +
+            '<rect x="58" y="12" width="304" height="214" rx="20" fill="url(#tgmb)" stroke="#5fe6ff" stroke-opacity=".55" stroke-width="2"/>' +
+            '<rect x="82" y="28" width="256" height="84" rx="10" fill="url(#tgsc)" stroke="#7df9ff" stroke-opacity=".7" stroke-width="2"/>' +
+            '<rect x="82" y="126" width="118" height="36" rx="9" fill="#0d2b46" stroke="#8fd8ff" stroke-opacity=".45" stroke-width="2"/>' +
+            '<rect x="220" y="126" width="118" height="36" rx="9" fill="#0d2b46" stroke="#8fd8ff" stroke-opacity=".45" stroke-width="2"/>' +
+            '<rect x="82" y="178" width="256" height="30" rx="8" fill="#061220" stroke="#5fe6ff" stroke-opacity=".35" stroke-width="2"/>' +
+            '<circle cx="366" cy="48" r="4" fill="#5fe6ff"/><circle cx="366" cy="62" r="4" fill="#ffd23c"/>' +
+            '<text x="141" y="150" text-anchor="middle" fill="#9bd6f5" font-size="11" font-weight="800">CARD / CASH</text>' +
+            '<text x="279" y="150" text-anchor="middle" fill="#9bd6f5" font-size="11" font-weight="800">' + (act === "collect" ? "COLLECT" : "RECEIPT") + '</text>' +
+          '</svg>' +
+          '<div class="v6-tg-screen"><span>' + screen + '</span></div>' +
+          '<div class="v6-tg-opts">' + opts.map(o => '<span class="v6-tg-opt' + (o[1] ? " v6-tg-hit" : "") + '">' + esc(o[0]) + '</span>').join("") + '</div>' +
+          moving +
+          '<div class="v6-tg-machine-label">' + esc(act === "collect" ? "National Rail" : "Ticket Machine") + '</div>' +
+        '</div>';
+      }
+      if (scene === "reader") {
+        const label = act === "cap" ? (st.s || "CAP") : (st.btn || "TAP");
+        return '<div class="v6-tg-scene scene-reader act-' + esc(act) + '">' +
+          '<svg viewBox="0 0 420 236" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+            '<defs><radialGradient id="tgy" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#b77908"/></radialGradient></defs>' +
+            '<rect x="30" y="88" width="360" height="118" rx="24" fill="#0c1c30" stroke="#5fe6ff" stroke-opacity=".45" stroke-width="2"/>' +
+            '<rect x="78" y="140" width="264" height="52" rx="16" fill="#102a45" stroke="#8fd8ff" stroke-opacity=".35" stroke-width="2"/>' +
+            '<circle cx="210" cy="103" r="34" fill="url(#tgy)" stroke="#fff0b8" stroke-width="3"/>' +
+            '<circle cx="210" cy="103" r="15" fill="#12202e" stroke="#ffe27a" stroke-width="2"/>' +
+            '<text x="210" y="130" text-anchor="middle" fill="#1a1200" font-size="12" font-weight="900">TAP</text>' +
+            '<rect x="56" y="176" width="310" height="12" rx="6" fill="#5fe6ff" fill-opacity=".25"/>' +
+          '</svg>' +
+          '<div class="v6-tg-reader-waves"><i></i><i></i><i></i></div>' +
+          '<div class="v6-tg-prop v6-tg-tapcard"><b>' + esc(act === "prepare" ? "CARD · PHONE" : "TAP") + '</b><span>' + screen + '</span></div>' +
+          '<div class="v6-tg-hit v6-tg-reader-pill">' + esc(label) + '</div>' +
+          '<div class="v6-tg-capbadge ' + (act === "cap" ? "show" : "") + '">✓ ' + screen + '</div>' +
+        '</div>';
+      }
+      if (scene === "punch") {
+        return '<div class="v6-tg-scene scene-punch act-' + esc(act) + '">' +
+          '<svg viewBox="0 0 420 236" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+            '<defs><linearGradient id="tgpy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23c"/><stop offset="1" stop-color="#d88700"/></linearGradient></defs>' +
+            '<rect x="112" y="24" width="196" height="190" rx="18" fill="url(#tgpy)" stroke="#fff0b0" stroke-width="3"/>' +
+            '<rect x="136" y="46" width="148" height="46" rx="9" fill="#2a1600" stroke="#ff6b6b" stroke-width="3"/>' +
+            '<text x="210" y="76" text-anchor="middle" fill="#ffe27a" font-size="17" font-weight="900">ENTWERTEN</text>' +
+            '<rect x="176" y="110" width="68" height="15" rx="5" fill="#160c00" stroke="#ff6b6b" stroke-width="2"/>' +
+            '<circle cx="210" cy="164" r="26" fill="#2a1600" stroke="#fff0b8" stroke-width="3"/>' +
+            '<text x="210" y="170" text-anchor="middle" fill="#ffe27a" font-size="11" font-weight="900">PUNCH</text>' +
+          '</svg>' +
+          '<div class="v6-tg-prop v6-tg-punchticket"><span>Fahrkarte · AB</span><i>Einzelfahrschein €4.00</i></div>' +
+          '<div class="v6-tg-punchmark">ENTWERTET ✓</div>' +
+          '<div class="v6-tg-hit v6-tg-punchpill">' + esc(st.btn || "Entwerten") + '</div>' +
+          '<div class="v6-tg-punchnote">' + screen + '</div>' +
+        '</div>';
+      }
+      if (scene === "gate") {
+        const cap = act === "cap";
+        return '<div class="v6-tg-scene scene-gate act-' + esc(act) + '">' +
+          '<svg viewBox="0 0 420 236" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+            '<rect x="26" y="58" width="368" height="152" rx="20" fill="#0a1a2e" stroke="#5fe6ff" stroke-opacity=".4" stroke-width="2"/>' +
+            '<rect x="72" y="88" width="56" height="102" rx="9" fill="#133454" stroke="#7df9ff" stroke-opacity=".7" stroke-width="2"/>' +
+            '<rect x="292" y="88" width="56" height="102" rx="9" fill="#133454" stroke="#7df9ff" stroke-opacity=".7" stroke-width="2"/>' +
+            '<rect class="tg-plap left" x="136" y="104" width="70" height="70" rx="6" fill="#ffd23c" fill-opacity=".85" stroke="#fff0b8" stroke-width="2"/>' +
+            '<rect class="tg-plap right" x="214" y="104" width="70" height="70" rx="6" fill="#ffd23c" fill-opacity=".85" stroke="#fff0b8" stroke-width="2"/>' +
+            '<rect x="96" y="112" width="18" height="52" rx="5" fill="#5fe6ff" fill-opacity=".8"/>' +
+            '<text x="210" y="196" text-anchor="middle" fill="#dff4ff" font-size="12" font-weight="900">' + (cap ? "FARE CAP ACTIVE" : "GATE") + '</text>' +
+          '</svg>' +
+          '<div class="v6-tg-prop v6-tg-ticketprop"><b>' + esc(st.btn || "TICKET") + '</b></div>' +
+          '<div class="v6-tg-hit v6-tg-gatepill">' + esc(st.btn || "GO") + '</div>' +
+          '<div class="v6-tg-gatesum">' + screen + '</div>' +
+        '</div>';
+      }
+      if (scene === "qr") {
+        const done = act === "done";
+        return '<div class="v6-tg-scene scene-qr act-' + esc(act) + '">' +
+          '<div class="v6-tg-phone"><div class="v6-tg-phone-bar"></div><div class="v6-tg-qrbox">' + v6TgQR(idx + 3) + '<div class="v6-tg-scanline"></div></div><div class="v6-tg-phone-cap">' + screen + '</div></div>' +
+          '<div class="v6-tg-qrside">' +
+            '<div class="v6-tg-hit v6-tg-qrbtn">' + esc(st.btn || "QR") + '</div>' +
+            '<div class="v6-tg-qrstatus ' + (done || act === "scan" ? "show" : "") + '">✓ ' + (done ? "DONE" : "SCANNED") + '</div>' +
+            '<div class="v6-tg-qrdeco"></div>' +
+          '</div>' +
+        '</div>';
+      }
+      /* bus */
+      return '<div class="v6-tg-scene scene-bus act-' + esc(act) + '">' +
+        '<svg viewBox="0 0 420 236" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' +
+          '<defs><linearGradient id="tgbb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b4a78"/><stop offset="1" stop-color="#0a2038"/></linearGradient></defs>' +
+          '<rect x="26" y="34" width="368" height="150" rx="26" fill="url(#tgbb)" stroke="#5fe6ff" stroke-opacity=".55" stroke-width="2"/>' +
+          '<rect x="48" y="54" width="94" height="54" rx="8" fill="#08263e" stroke="#7df9ff" stroke-opacity=".65" stroke-width="2"/>' +
+          '<rect x="154" y="54" width="94" height="54" rx="8" fill="#08263e" stroke="#7df9ff" stroke-opacity=".65" stroke-width="2"/>' +
+          '<rect class="tg-bdoor" x="270" y="50" width="88" height="132" rx="9" fill="#0a2b46" stroke="#ffd23c" stroke-width="3"/>' +
+          '<circle cx="96" cy="196" r="20" fill="#07111d" stroke="#5fe6ff" stroke-width="3"/>' +
+          '<circle cx="322" cy="196" r="20" fill="#07111d" stroke="#5fe6ff" stroke-width="3"/>' +
+          '<rect x="48" y="150" width="198" height="22" rx="8" fill="#082036" stroke="#5fe6ff" stroke-opacity=".35" stroke-width="2"/>' +
+          '<circle class="tg-bfare" cx="236" cy="136" r="16" fill="#ffd23c" stroke="#fff0b8" stroke-width="2"/>' +
+        '</svg>' +
+        '<div class="v6-tg-busdisplay">' + screen + '</div>' +
+        '<div class="v6-tg-hit v6-tg-buspill">' + esc(st.btn || "BUS") + '</div>' +
+        '<div class="v6-tg-prop v6-tg-cticket">' + esc(act === "rear" || act === "monitor" ? "整理券 12" : (act === "seat" ? "LUGGAGE" : (act === "stop" ? "STOP" : "✓"))) + '</div>' +
+        '<div class="v6-tg-busdoorlight"></div>' +
+      '</div>';
+    }
+    function v6TgRender() {
+      const card = $("v6ModalCard"); if (!card) return;
+      card.classList.add("v6-ticket-card");
+      const cur = v6TgCur(), steps = cur.steps;
+      if (V6_TG.step < 0 || V6_TG.step >= steps.length) V6_TG.step = 0;
+      const i = V6_TG.step, st = steps[i], n = steps.length;
+      let h = '<div class="v6-tg-root' + (V6_TG.playing ? "" : " paused") + '">';
+      h += '<div class="v6-modal-head"><div class="v6-modal-title" id="v6ModalTitle">🎫 표 뽑는 법 — 5개국 단계별 애니메이션 가이드</div><button type="button" class="v6-modal-x" data-v6close aria-label="표 뽑는 법 닫기">✕</button></div>';
+      h += '<div class="v6-notice">🎬 나라와 교통수단을 고르면 <b>1 → 2 → 3 → 4 → 5단계</b>가 자동 재생됩니다 · 버튼·카드·개찰구·Entwerten 펀칭기 동작을 그대로 따라 해 보세요.</div>';
+      h += '<div class="v6-tabs" role="tablist" aria-label="국가 선택">' + V6_TG_CC_LIST.map(t => '<button type="button" class="v6-tab' + (t[0] === V6_TG.cc ? " active" : "") + '" data-v6tgcountry="' + t[0] + '" role="tab" aria-selected="' + (t[0] === V6_TG.cc) + '">' + t[1] + '</button>').join("") + '</div>';
+      h += '<div class="v6-tg-modes" role="tablist" aria-label="교통수단 선택">' + V6_TG_MODE_LIST.map(m => '<button type="button" class="v6-tg-mode' + (m[0] === V6_TG.mode ? " active" : "") + '" data-v6tgmode="' + m[0] + '" role="tab" aria-selected="' + (m[0] === V6_TG.mode) + '">' + m[1] + '</button>').join("") + '</div>';
+      if (cur.variants) {
+        h += '<div class="v6-tg-variants" role="group" aria-label="방식 선택">' + cur.variants.map((v, vi) => '<button type="button" class="v6-tg-variant' + (vi === cur.vi ? " active" : "") + '" data-v6tgvariant="' + vi + '">' + esc(v.label) + '</button>').join("") + '</div>';
+      }
+      h += '<div class="v6-tg-headline"><span class="v6-tg-cur">' + esc(cur.c.name) + ' · ' + esc(cur.m.label) + '</span><span class="v6-tg-topic">' + esc(cur.m.title) + '</span></div>';
+      h += '<div class="v6-tg-stagewrap">' + v6TgSceneHTML(st, i) + '</div>';
+      h += '<div class="v6-tg-info">' +
+        '<div class="v6-tg-stephead"><span class="v6-tg-count">STEP ' + (i + 1) + ' / ' + n + '</span><span class="v6-tg-title">' + esc(st.t) + '</span></div>' +
+        '<div class="v6-tg-btnpill">👉 지금 누를 버튼: <b>' + esc(st.btn) + '</b></div>' +
+        '<div class="v6-tg-tip">💡 ' + esc(st.tip) + '</div>' +
+      '</div>';
+      h += '<div class="v6-tg-chips" role="group" aria-label="단계 선택">' + steps.map((s, si) => '<button type="button" class="v6-tg-chip' + (si === i ? " active" : "") + '" data-v6tgstep="' + si + '" aria-label="' + (si + 1) + '단계 ' + esc(s.t) + '"><b>' + (si + 1) + '</b> ' + esc(s.t) + '</button>').join("") + '</div>';
+      h += '<div class="v6-tg-controls">' +
+        '<button type="button" class="v6-btn" data-v6tgprev aria-label="이전 단계">← 이전</button>' +
+        '<button type="button" class="v6-btn gold" data-v6tgplay aria-label="자동 재생 또는 정지">' + (V6_TG.playing ? "⏸ 정지" : "▶ 재생") + '</button>' +
+        '<button type="button" class="v6-btn" data-v6tgnext aria-label="다음 단계">다음 →</button>' +
+        '<span class="v6-tg-progress" aria-hidden="true"><i></i></span>' +
+      '</div>';
+      h += '<div class="v6-fare-notes"><b>ℹ️ 꼭 확인하세요</b><ul>' +
+        '<li>요금·운임은 <b>2026.12 기준 안내</b>이며 최신 정보는 각 운영사 공식 페이지에서 확인하세요.</li>' +
+        '<li>발매기·개찰구 기종은 역·터미널마다 다를 수 있으니 화면의 버튼 라벨과 안내 방송을 함께 확인하세요.</li>' +
+      '</ul></div>';
+      h += '</div>';
+      card.innerHTML = h;
+      v6TgRestartTimer();
+    }
+    function v6TgUpdatePlayUI() {
+      const root = document.querySelector(".v6-tg-root"); if (!root) return;
+      root.classList.toggle("paused", !V6_TG.playing);
+      const btn = document.querySelector("[data-v6tgplay]");
+      if (btn) { btn.textContent = V6_TG.playing ? "⏸ 정지" : "▶ 재생"; btn.setAttribute("aria-pressed", V6_TG.playing ? "true" : "false"); }
+    }
+    function v6TgRestartTimer() {
+      if (V6_TG.timer) { clearInterval(V6_TG.timer); V6_TG.timer = 0; }
+      v6TgUpdatePlayUI();
+      if (!V6_TG.playing) return;
+      V6_TG.timer = setInterval(() => {
+        if (!$("v6Modal") || $("v6Modal").hidden) { v6TgStop(); return; }
+        const cur = v6TgCur(), n = cur.steps.length;
+        V6_TG.step = (V6_TG.step + 1) % n;
+        v6TgRender();
+      }, V6_TG.DUR);
+    }
+    function v6TgStop() {
+      if (V6_TG.timer) { clearInterval(V6_TG.timer); V6_TG.timer = 0; }
+    }
+    function v6TgSetStep(i) {
+      const cur = v6TgCur(), n = cur.steps.length;
+      V6_TG.step = ((i % n) + n) % n;
+      v6TgRender();
+    }
+    function v6TgSetCC(cc) { if (!V6_TG_DATA[cc]) return; V6_TG.cc = cc; V6_TG.mode = "subway"; V6_TG.variant = 0; V6_TG.step = 0; v6TgRender(); }
+    function v6TgSetMode(m) { if (!m) return; V6_TG.mode = m; V6_TG.variant = 0; V6_TG.step = 0; v6TgRender(); }
+    function v6TgSetVariant(vi) { V6_TG.variant = vi; V6_TG.step = 0; v6TgRender(); }
+    function v6TgTogglePlay() {
+      V6_TG.playing = !V6_TG.playing;
+      if (V6_TG.playing) v6TgRestartTimer();
+      else { v6TgStop(); v6TgUpdatePlayUI(); }
+    }
+    function v6TgInit() {
+      if (V6_TG.bound) return; V6_TG.bound = true;
+      document.addEventListener("click", e => {
+        const t = e.target; if (!t || !t.closest) return;
+        const cc = t.closest("[data-v6tgcountry]"); if (cc) { e.preventDefault(); v6TgSetCC(cc.getAttribute("data-v6tgcountry")); return; }
+        const md = t.closest("[data-v6tgmode]"); if (md) { e.preventDefault(); v6TgSetMode(md.getAttribute("data-v6tgmode")); return; }
+        const vr = t.closest("[data-v6tgvariant]"); if (vr) { e.preventDefault(); v6TgSetVariant(parseInt(vr.getAttribute("data-v6tgvariant"), 10) || 0); return; }
+        const ss = t.closest("[data-v6tgstep]"); if (ss) { e.preventDefault(); v6TgSetStep(parseInt(ss.getAttribute("data-v6tgstep"), 10) || 0); return; }
+        if (t.closest("[data-v6tgprev]")) { e.preventDefault(); v6TgSetStep(V6_TG.step - 1); return; }
+        if (t.closest("[data-v6tgnext]")) { e.preventDefault(); v6TgSetStep(V6_TG.step + 1); return; }
+        if (t.closest("[data-v6tgplay]")) { e.preventDefault(); v6TgTogglePlay(); return; }
+      });
+      document.addEventListener("keydown", e => {
+        if (!$("v6Modal") || $("v6Modal").hidden) return;
+        if (V6.modal !== "ticket") return;
+        if (e.key === "ArrowRight") { e.preventDefault(); v6TgSetStep(V6_TG.step + 1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); v6TgSetStep(V6_TG.step - 1); }
+        else if (e.key === " ") { const tag = (e.target && e.target.tagName) || ""; if (tag !== "BUTTON") { e.preventDefault(); v6TgTogglePlay(); } }
+      });
+    }
 // __V6_JS_END__
 
 
