@@ -6622,7 +6622,7 @@
       const proj = fmProjectItems(list.map(t => ({ id: t.id, ll: t.ll })), { w: 1000, hMax: 920, pad: 130 });
       const W = proj.w, H = proj.h, pts = proj.pts;
       (function spreadTermPts() {
-        const MIN = 112, MARGIN = 110;
+        const MIN = 126, MARGIN = 108;
         const ids = Object.keys(pts);
         for (let it = 0; it < 80; it++) {
           let moved = false;
