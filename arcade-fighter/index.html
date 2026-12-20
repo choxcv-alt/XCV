@@ -2045,7 +2045,7 @@
     if (this.hp <= 0) return;
     var wasAlive = this.hp > 0;
     if (!isBlock) {
-      var scale = GAME.comboScale(from);
+      var scale = GAME.comboScale(from, !!(mv && mv.superMove));
       var boost = (from && from.superMax) ? 1.35 : 1;
       var atkMul = NF.Buffs ? NF.Buffs.mul(from, 'dmg') : 1;
       var dmg = Math.round(ph.dmg * scale * boost * atkMul * (100 / (100 + (this.def.stats.def - 3) * 5)));
@@ -2142,6 +2142,7 @@
     flash: 0, flashColor: '#fff',
     speedlineT: 0, speedlineDur: .22, speedlineColor: '#ffffff',
     koFlash: 0,
+    koSlow: null,
     readyCalled: false, goCalled: false, winnerCalled: false,
     phaseT: 0,
     fx: [], projectiles: [], texts: [],
@@ -2204,7 +2205,7 @@
       p1.tapDir = p2.tapDir = 0; p1.tapT = p2.tapT = -9;
       p1.stun = p2.stun = 0; p1.stunT = p2.stunT = 0;
       p1.grabT = p2.grabT = 0;
-      this.speedlineT = 0; this.koFlash = 0;
+      this.speedlineT = 0; this.koFlash = 0; this.koSlow = null;
       this.readyCalled = false; this.goCalled = false; this.winnerCalled = false;
       this.timer = this.maxTimer;
       this.phase = 'intro'; this.phaseT = 0;
@@ -2230,21 +2231,30 @@
     },
 
     beginCine: function (f, mv) {
-      this.cine = { f: f, mv: mv, t: 0, dur: 1.25, side: f.side, max: !!f.superMax };
-      this.hitstop = 20;
-      this.flash = .9; this.flashColor = f.superMax ? '#ffd166' : f.def.accent2;
+      var isMax = !!f.superMax;
+      this.cine = { f: f, mv: mv, t: 0, dur: isMax ? 1.45 : 1.25, side: f.side, max: isMax, hitPulse: 0, cut: 0 };
+      /* MAX/EX cut-in: longer freeze, double flash and a golden burst ring */
+      this.hitstop = isMax ? 28 : 20;
+      this.flash = isMax ? 1.15 : .9; this.flashColor = isMax ? '#ffd166' : f.def.accent2;
       Audio.sfx('super');
-      if (f.superMax) Audio.sfx('meter');
+      if (isMax) { Audio.sfx('meter'); Audio.sfx('bell', { pitch: 1.42 }); }
       if (f.side === 0) Voice.say('fight');
-      this.shakeIt(f.superMax ? 16 : 10);
-      this.speedline(f.superMax ? .7 : .45, f.superMax ? '#ffd166' : f.def.accent);
-      this.shock(f.x, GROUND, f.def.accent, 300, .7);
-      GAME.text(f.superMax ? 'MAX ' + mv.name : mv.name, f.x, f.y - 210, f.def.accent, 26, 'super');
+      this.shakeIt(isMax ? 22 : 10);
+      this.speedline(isMax ? 1.0 : .45, isMax ? '#ffd166' : f.def.accent);
+      this.shock(f.x, GROUND, f.def.accent, isMax ? 420 : 300, .7);
+      this.ring(f.x, f.y - 110, isMax ? '#ffe08a' : f.def.accent, isMax ? 250 : 150, isMax ? .5 : .34);
+      if (isMax) {
+        this.shock(f.x, GROUND, '#ffd166', 520, .85);
+        this.spark(f.x, f.y - 118, f.facing, 'super', '#ffd166', 34);
+      }
+      GAME.text(isMax ? 'MAX ' + mv.name : mv.name, f.x, f.y - 210, isMax ? '#ffe08a' : f.def.accent, isMax ? 30 : 26, 'super');
     },
 
-    comboScale: function (att) {
+    comboScale: function (att, superFinisher) {
       var n = Math.max(1, att.combo + 1);
-      return clamp(1 - 0.055 * (n - 1), 0.42, 1);
+      /* stronger, more readable damage scaling: -6% per hit, floor 36% (65% on a super finisher) */
+      var floor = superFinisher ? 0.65 : 0.36;
+      return clamp(1 - 0.06 * (n - 1), floor, 1);
     },
 
     landHit: function (att, def, ph, mv, isLast) {
@@ -2319,6 +2329,36 @@
       this.hitstop = Math.max(this.hitstop, (ph.stop || 5) + (isCounter ? 3 : 0));
       this.shakeIt(ph.spark === 'super' ? 16 : (ph.spark === 'heavy' || ph.kd ? 12 : 6));
       if (ph.spark === 'super') { this.flash = .6; this.flashColor = att.def.accent; }
+      /* ── super / MAX super hit: heavier hitstop, golden bursts and cut-in pulse ── */
+      var superHit = !!(mv && mv.superMove);
+      var maxSuperHit = superHit && !!att.superMax;
+      if (superHit) {
+        att.cineHits = (att.cineHits || 0) + 1;
+        this.hitstop = Math.max(this.hitstop, (ph.stop || 5) + (maxSuperHit ? 9 : 5) + (isCounter ? 3 : 0));
+        this.speedline(maxSuperHit ? .85 : .55, maxSuperHit ? '#ffd166' : att.def.accent);
+        this.ring(pt.x, pt.y, maxSuperHit ? '#ffd166' : '#ffffff', maxSuperHit ? 210 : 150, .42);
+        this.shakeIt(maxSuperHit ? 22 : 14);
+        if (maxSuperHit) {
+          this.flash = Math.max(this.flash, .92); this.flashColor = '#ffe9a8';
+          this.shock(def.x, GROUND, '#ffd166', 340, .58);
+          this.spark(pt.x, pt.y, sign(def.x - att.x), 'super', '#ffd166', 26);
+          if (this.cine) this.cine.hitPulse = 1;
+          this.text('MAX BURST!', pt.x, pt.y - 78, '#ffe08a', 22, 'super');
+        } else if (this.cine) {
+          this.cine.hitPulse = Math.max(this.cine.hitPulse || 0, .45);
+        }
+      }
+      if (isLast && superHit && def.hp > 0) {
+        /* super finisher: extra freeze frame + gold flash + speedline sweep */
+        this.hitstop = Math.max(this.hitstop, maxSuperHit ? 26 : 16);
+        this.flash = Math.max(this.flash, maxSuperHit ? 1.0 : .78);
+        this.flashColor = maxSuperHit ? '#ffe08a' : att.def.accent2;
+        this.speedline(maxSuperHit ? 1.1 : .8, maxSuperHit ? '#ffd166' : att.def.accent);
+        this.shock(def.x, GROUND, maxSuperHit ? '#ffe08a' : att.def.accent, 380, .62);
+        this.ring(pt.x, pt.y, '#ffffff', 240, .46);
+        this.shakeIt(maxSuperHit ? 28 : 18);
+        this.text(maxSuperHit ? 'MAX FINISH!' : 'SUPER FINISH!', def.x, def.y - 190, maxSuperHit ? '#ffe08a' : att.def.accent2, maxSuperHit ? 24 : 20, 'super');
+      }
       try { if (navigator.vibrate) navigator.vibrate(big ? 24 : 10); } catch (e) {}
       Audio.sfx(ph.sfx || 'hitL', { pitch: rand(.94, 1.06) });
       if (def.hp <= 0) this.onKO(def, att);
@@ -2340,21 +2380,30 @@
       if (this.mode === 'trial') { this.reviveDummy(def, att); return; }
       this.phase = 'ko'; this.phaseT = 0;
       this.winnerSide = att.side;
-      this.slowT = 1.15; this.slowTo = .25;
-      this.hitstop = 16;
-      this.shakeIt(24);
-      this.flash = .75; this.flashColor = '#fff';
-      this.koFlash = .16;
-      this.speedline(1.0, '#ff2f6e');
-      this.shock(def.x, GROUND, '#ff2f6e', 320, .7);
+      /* deeper slow-motion + letterboxed final-blow overlay */
+      this.slowT = 1.9; this.slowTo = .14;
+      this.hitstop = 26;
+      this.shakeIt(30);
+      this.flash = .95; this.flashColor = '#fff';
+      this.koFlash = .24;
+      this.koSlow = { t: 0, dur: 1.85, color: att.def.accent, side: att.side, name: att.def.name, max: !!att.superMax };
+      this.speedline(1.5, '#ff2f6e');
+      this.speedline(1.1, att.def.accent);
+      this.shock(def.x, GROUND, '#ff2f6e', 420, .8);
+      this.shock(def.x, GROUND, att.def.accent, 320, .7);
+      this.ring(def.x, def.y - 110, '#ffffff', 240, .5);
+      this.ring(def.x, def.y - 110, att.def.accent, 180, .6);
+      this.spark(def.x, def.y - 110, sign(def.x - att.x) || 1, 'super', att.def.accent, 36);
       this.winnerCalled = false;
       Audio.sfx('ko');
+      if (att.superMax) Audio.sfx('meter');
       Voice.say('ko');
       this.say('K.O.', '', 1.0);
       def.koDir = sign(def.x - att.x) || 1;
       def.state = 'ko'; def.st = 0; def.move = null;
-      def.vy = -300; def.vx = (sign(def.x - att.x) || 1) * 200; def.onGround = false;
+      def.vy = -360; def.vx = (sign(def.x - att.x) || 1) * 240; def.onGround = false;
       att.combo = 0;
+      try { if (navigator.vibrate) navigator.vibrate([28, 36, 64]); } catch (e) { }
     },
 
     /* training/trial: the dummy never dies — it gets back up */
@@ -2593,7 +2642,12 @@
       /* cinematic overlay timer */
       if (this.cine) {
         this.cine.t += dt;
+        if (this.cine.hitPulse > 0) this.cine.hitPulse = Math.max(0, this.cine.hitPulse - dt * 3.6);
         if (this.cine.t > this.cine.dur) this.cine = null;
+      }
+      if (this.koSlow) {
+        this.koSlow.t += dt;
+        if (this.koSlow.t > this.koSlow.dur) this.koSlow = null;
       }
       if (this.announce) {
         this.announce.t += dt;
@@ -2754,6 +2808,13 @@
       var d = Math.abs(p1.x - p2.x);
       var zoomTarget = clamp(1.16 - d / 2400, .98, 1.14);
       if (this.cine) zoomTarget += .1;
+      /* K.O. slow-motion: punch the camera in toward the defeated fighter */
+      if (this.phase === 'ko' && this.koSlow) {
+        var kk = clamp(1 - this.koSlow.t / this.koSlow.dur, 0, 1);
+        var loser = this.winnerSide === 0 ? p2 : p1;
+        mid = lerp(mid, loser.x, .42 * kk);
+        zoomTarget += .17 * kk;
+      }
       this.camZoom = NF.damp(this.camZoom, zoomTarget, 3.2, dt);
       var viewW = Math.min(1200, NF.View.vw) / this.camZoom;
       var target = clamp(mid - viewW / 2, 0, WORLD_W - viewW);
@@ -2771,17 +2832,19 @@
 })();
 /* ══════════════════════════════════════════════════════════════════
    NEON FIST — CPU opponent
+   Day-4 AI: guard-crush pressure, timed anti-air, spacing backsteps,
+   adaptive habits and difficulty-scaled reaction delays.
    ══════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
   var NF = window.NF, GAME = NF.GAME, rand = NF.rand, sign = NF.sign, clamp = NF.clamp;
 
   var DIFFS = [
-    { name: '입문', en: 'ROOKIE', react: .40, block: .10, aggr: .26, sp: .10, superP: .12, jumpIn: .04, aa: .06, chain: .10, retreat: .18 },
-    { name: '초급', en: 'NOVICE', react: .30, block: .22, aggr: .40, sp: .18, superP: .28, jumpIn: .07, aa: .18, chain: .24, retreat: .14 },
-    { name: '중급', en: 'SKILLED', react: .21, block: .38, aggr: .55, sp: .28, superP: .45, jumpIn: .11, aa: .36, chain: .44, retreat: .10 },
-    { name: '고급', en: 'EXPERT', react: .14, block: .56, aggr: .70, sp: .38, superP: .66, jumpIn: .15, aa: .56, chain: .64, retreat: .08 },
-    { name: '마스터', en: 'MASTER', react: .085, block: .76, aggr: .86, sp: .48, superP: .86, jumpIn: .19, aa: .82, chain: .84, retreat: .06 }
+    { name: '입문', en: 'ROOKIE', react: .40, block: .10, aggr: .26, sp: .10, superP: .12, jumpIn: .04, aa: .06, chain: .10, retreat: .18, crush: .06, backstep: .04, adapt: .15, punish: .06 },
+    { name: '초급', en: 'NOVICE', react: .30, block: .22, aggr: .40, sp: .18, superP: .28, jumpIn: .07, aa: .18, chain: .24, retreat: .14, crush: .16, backstep: .08, adapt: .32, punish: .16 },
+    { name: '중급', en: 'SKILLED', react: .21, block: .38, aggr: .55, sp: .28, superP: .45, jumpIn: .11, aa: .36, chain: .44, retreat: .10, crush: .32, backstep: .14, adapt: .52, punish: .32 },
+    { name: '고급', en: 'EXPERT', react: .14, block: .56, aggr: .70, sp: .38, superP: .66, jumpIn: .15, aa: .56, chain: .64, retreat: .08, crush: .52, backstep: .20, adapt: .72, punish: .52 },
+    { name: '마스터', en: 'MASTER', react: .085, block: .76, aggr: .86, sp: .48, superP: .86, jumpIn: .19, aa: .82, chain: .84, retreat: .06, crush: .74, backstep: .26, adapt: .90, punish: .74 }
   ];
 
   function clearInput(f) {
@@ -2792,36 +2855,66 @@
     var cfg = DIFFS[clamp((level | 0) - 1, 0, 4)];
     var ai = {
       me: me, opp: opp, cfg: cfg, dummy: !!dummy,
-      thinkT: 0, mode: 'idle', modeT: 0, blockT: 0, pending: [], cool: 0, jumpCd: 0, lastDist: 300,
+      thinkT: 0, mode: 'idle', modeT: 0, blockT: 0, blockLow: false, pending: [], cool: 0, jumpCd: 0, lastDist: 300,
+      /* day-4 additions */
+      guardT: 0, jumpSeen: 0, projRef: null, readMove: null, reactQ: null,
+      aaArmed: false, aaRoll: false, aaAt: 0, superCd: 0, hopCd: 0,
+
       update: function (dt) {
         var me = this.me, opp = this.opp;
         if (me.hp <= 0 || GAME.phase !== 'fight' || GAME.paused) { clearInput(me); return; }
         clearInput(me);
         if (this.cool > 0) this.cool -= dt;
         if (this.jumpCd > 0) this.jumpCd -= dt;
+        if (this.superCd > 0) this.superCd -= dt;
+        if (this.hopCd > 0) this.hopCd -= dt;
         var d = Math.abs(opp.x - me.x);
         var dir = (opp.x >= me.x) ? 1 : -1;
 
-        /* pending follow-up inputs */
+        /* ── habit tracking (how much the opponent turtles / jumps) ── */
+        var oppTurtles = (opp.guard || opp.blockstunT > 0) && opp.onGround && d < 230;
+        this.guardT = oppTurtles ? Math.min(2, this.guardT + dt) : Math.max(0, this.guardT - dt * 1.6);
+        if (!opp.onGround) this.jumpSeen = Math.min(1, this.jumpSeen + dt * .9);
+        else this.jumpSeen = Math.max(0, this.jumpSeen - dt * .6);
+
+        /* ── pending follow-up inputs ── */
         for (var i = this.pending.length - 1; i >= 0; i--) {
           var p = this.pending[i];
           p.t -= dt;
           if (p.t <= 0) {
-            me.in[p.k] = true;
-            if (p.dir) { me.in.left = p.dir < 0; me.in.right = p.dir > 0; }
+            if (p.k === 'TAP') {
+              /* direction-only pulse: two of these close together = backstep */
+              if (p.dir) { me.in.left = p.dir < 0; me.in.right = p.dir > 0; }
+            } else {
+              me.in[p.k] = true;
+              if (p.dir) { me.in.left = p.dir < 0; me.in.right = p.dir > 0; }
+              if (p.down) me.in.down = true;
+            }
             this.pending.splice(i, 1);
           }
         }
 
         if (this.dummy) { this.dummyUpdate(dt, d, dir); return; }
 
+        /* ── delayed reaction: guard lands after a difficulty-scaled delay ── */
+        if (this.reactQ) {
+          this.reactQ.t -= dt;
+          if (this.reactQ.t <= 0) {
+            var rq = this.reactQ; this.reactQ = null;
+            this.blockT = rq.blockT; this.blockLow = rq.low;
+            me.in.left = rq.dir > 0; me.in.right = rq.dir < 0;
+            me.in.down = rq.low;
+            return;
+          }
+        }
+
         /* ── SUPER CANCEL from a connected special (higher levels) ── */
         if (me.cancelOK && me.specialHitOK && me.move && me.isSpecialMove(me.move) && me.meter >= 100) {
-          if (!this.scDecided) { this.scDecided = true; this.scGo = Math.random() < this.cfg.superP * .45; }
+          if (!this.scDecided) { this.scDecided = true; this.scGo = Math.random() < this.cfg.superP * .5; }
           if (this.scGo) { me.in.EX = true; return; }
         } else { this.scDecided = false; this.scGo = false; }
 
-        /* ── reactions ── */
+        /* ── guarding (blockstun hold) ── */
         if (this.blockT > 0) {
           this.blockT -= dt;
           me.in.left = dir > 0; me.in.right = dir < 0;
@@ -2830,19 +2923,20 @@
           return;
         }
 
-        /* incoming projectile */
+        /* ── incoming projectile: one read per projectile, then delayed guard ── */
         for (var pi = 0; pi < GAME.projectiles.length; pi++) {
           var pr = GAME.projectiles[pi];
           if (pr.owner === opp) {
             var coming = (pr.vx > 0 && me.x > pr.x) || (pr.vx < 0 && me.x < pr.x);
-            var near = Math.abs(pr.x - me.x) < 330;
-            if (coming && near) {
-              if (Math.random() < this.cfg.block * .9) {
-                this.blockT = .26 + rand(0, .1); this.blockLow = Math.random() < .35;
-                me.in.left = dir > 0; me.in.right = dir < 0; me.in.down = this.blockLow;
+            var near = Math.abs(pr.x - me.x) < 340;
+            if (coming && near && this.projRef !== pr) {
+              this.projRef = pr;
+              if (Math.random() < this.cfg.block * .95) {
+                var pDelay = clamp(this.cfg.react * .45, .04, .2);
+                this.reactQ = { t: pDelay, blockT: .3 + rand(0, .1), low: Math.random() < .35, dir: dir };
                 return;
-              } else if (Math.random() < this.cfg.aa * .7 && me.onGround && this.jumpCd <= 0) {
-                me.in.up = true; this.jumpCd = .8;
+              } else if (Math.random() < this.cfg.aa * .55 && me.onGround && this.jumpCd <= 0) {
+                me.in.up = true; this.jumpCd = .85;
                 me.in.left = dir < 0; me.in.right = dir > 0;
                 return;
               }
@@ -2850,48 +2944,61 @@
           }
         }
 
-        /* opponent attacking in range → guard */
-        if (opp.move && opp.state === 'attack' && d < 210) {
-          var phases = opp.move.phases;
-          var threat = false, lowish = false, highish = false;
-          for (var k = 0; k < phases.length; k++) {
-            var ph = phases[k];
-            if (ph.t0 - opp.moveT > -.06 && ph.t0 - opp.moveT < .18) {
-              threat = true;
-              if (ph.lvl === 'low') lowish = true;
-              if (ph.lvl === 'overhead') highish = true;
+        /* ── opponent attacking in range → read the move once, block after reaction delay ── */
+        if (opp.move && opp.state === 'attack' && d < 215) {
+          if (this.readMove !== opp.move) {
+            this.readMove = opp.move;
+            var phases = opp.move.phases;
+            var threat = false, lowish = false, highish = false;
+            for (var k = 0; k < phases.length; k++) {
+              var ph = phases[k];
+              if (ph.t0 - opp.moveT > -.08 && ph.t0 - opp.moveT < .2) {
+                threat = true;
+                if (ph.lvl === 'low') lowish = true;
+                if (ph.lvl === 'overhead') highish = true;
+              }
+            }
+            var blockChance = this.cfg.block;
+            if (opp.move.id === 'SP1' || opp.move.id === 'SP2' || opp.move.id === 'AIRSP') blockChance *= .9;
+            if (threat && Math.random() < blockChance) {
+              var dly = clamp(this.cfg.react * .52, .045, .22);
+              var lowRead;
+              if (lowish && !highish) lowRead = Math.random() < (.32 + .66 * this.cfg.block);
+              else if (highish && !lowish) lowRead = Math.random() < (.68 * (1 - this.cfg.block) + .08);
+              else lowRead = Math.random() < .34;
+              this.reactQ = { t: dly, blockT: .32, low: lowRead, dir: dir };
+              return;
             }
           }
-          if (threat && Math.random() < this.cfg.block) {
-            this.blockT = .3;
-            this.blockLow = lowish ? true : (highish ? false : Math.random() < .3);
-            me.in.left = dir > 0; me.in.right = dir < 0; me.in.down = this.blockLow;
+        } else if (!opp.move) {
+          this.readMove = null;
+        }
+
+        /* ── timed anti-air: one decision per jump, delay scales with difficulty ── */
+        if (!opp.onGround && opp.vy < 200 && d < 185 && me.onGround) {
+          if (!this.aaArmed) {
+            this.aaArmed = true;
+            var aaDelay = clamp(this.cfg.react * .55, .05, .25);
+            this.aaAt = GAME.time + aaDelay;
+            this.aaRoll = Math.random() < clamp(this.cfg.aa + this.jumpSeen * .32 * this.cfg.adapt, 0, .97);
+          } else if (this.aaRoll && GAME.time >= this.aaAt && this.cool <= 0) {
+            this.aaArmed = false; this.aaRoll = false;
+            var useSp = me.spCd <= 0 && me.def.id !== 'lynn' && Math.random() < .4 + this.cfg.aa * .45;
+            if (useSp) { me.in.SP = true; me.in.down = true; me.in.left = dir < 0; me.in.right = dir > 0; }
+            else { me.in.HP = true; me.in.left = dir < 0; me.in.right = dir > 0; }
+            this.cool = .55;
             return;
           }
-        }
-
-        /* anti-air */
-        if (!opp.onGround && opp.vy < 120 && d < 145 && me.onGround && Math.random() < this.cfg.aa && this.cool <= 0) {
-          this.doAttack(dir, 'SP', true);
-          this.cool = .5;
-          return;
-        }
-
-        /* super */
-        if (me.meter >= 100 && d < 210 && Math.random() < this.cfg.superP * .5) {
-          me.in.EX = true;
-          me.in.left = dir < 0; me.in.right = dir > 0;
-          this.cool = 1.2;
-          return;
-        }
+        } else { this.aaArmed = false; this.aaRoll = false; }
 
         this.thinkT -= dt;
-        if (this.thinkT <= 0) {
+        if (this.thinkT <= 0 && this.mode !== 'hop') {
           this.thinkT = this.cfg.react * rand(.65, 1.35);
           this.decide(d, dir);
         }
         this.act(dt, d, dir);
       },
+
       dummyUpdate: function (dt, d, dir) {
         var me = this.me, opp = this.opp;
         if (opp.state === 'attack' && d < 170) {
@@ -2901,33 +3008,55 @@
           me.in.down = false;
         }
       },
+
       decide: function (d, dir) {
         var me = this.me, opp = this.opp, c = this.cfg;
         var r = Math.random();
+
+        /* guard-crush pressure: opponent is turtling up close → mix low/overhead/throw */
+        if (d < 155 && (opp.guard || opp.blockstunT > 0) && r < c.crush * clamp(.55 + this.guardT, .55, 1.8)) {
+          this.mode = 'crush'; this.modeT = .3; return;
+        }
         if (me.hp / me.maxHp < .22 && r < c.retreat) { this.mode = 'retreat'; this.modeT = rand(.4, .9); return; }
         if (d > 300) {
-          if (r < c.jumpIn * 2 && this.jumpCd <= 0) { this.mode = 'jumpin'; this.modeT = .6; }
+          if (r < c.jumpIn * 2 * (1 - this.jumpSeen * c.adapt * .6) && this.jumpCd <= 0) { this.mode = 'jumpin'; this.modeT = .6; }
           else if (r > .82 && me.spCd <= 0 && me.meter < 100) { this.mode = 'zone'; this.modeT = .3; }
           else { this.mode = 'approach'; this.modeT = rand(.4, .8); }
           return;
         }
         if (d > 175) {
-          if (r < .3 && me.spCd <= 0) { this.mode = 'special'; this.modeT = .2; }
-          else if (r < .42 && this.jumpCd <= 0) { this.mode = 'jumpin'; this.modeT = .6; }
+          if (r < .26 && me.spCd <= 0) { this.mode = 'special'; this.modeT = .2; }
+          else if (r < .38 && this.jumpCd <= 0 && Math.random() > this.jumpSeen * c.adapt * .8) { this.mode = 'jumpin'; this.modeT = .6; }
+          else if (r > .9 && this.hopCd <= 0) { this.startBackstep(dir); return; }
           else { this.mode = 'approach'; this.modeT = rand(.3, .6); }
           return;
         }
         if (d > 105) {
-          if (r < .28) { this.mode = 'approach'; this.modeT = rand(.2, .4); }
-          else if (r < .5) { this.mode = 'special'; this.modeT = .2; }
-          else if (r < .62 && this.jumpCd <= 0) { this.mode = 'jumpin'; this.modeT = .5; }
-          else { this.mode = 'attack'; this.modeT = .3; }
+          if (r < .24) { this.mode = 'approach'; this.modeT = rand(.2, .4); }
+          else if (r < .44) { this.mode = 'special'; this.modeT = .2; }
+          else if (r < .55 && this.jumpCd <= 0) { this.mode = 'jumpin'; this.modeT = .5; }
+          else if (r < .68) { this.mode = 'attack'; this.modeT = .3; }
+          else if (r < .68 + c.backstep && this.hopCd <= 0) { this.startBackstep(dir); return; }
+          else { this.mode = 'approach'; this.modeT = rand(.2, .35); }
           return;
         }
+        /* close range */
         if (r < c.aggr) { this.mode = 'attack'; this.modeT = rand(.25, .5); }
-        else if (r < c.aggr + .14) { this.mode = 'retreat'; this.modeT = rand(.25, .5); }
+        else if (r < c.aggr + .14 + c.backstep * .5) { this.mode = 'retreat'; this.modeT = rand(.25, .45); }
+        else if (r < c.aggr + .24 + c.backstep * .5 && me.meter >= 100) { this.mode = 'super'; this.modeT = .14; return; }
         else { this.mode = 'idle'; this.modeT = rand(.16, .4); }
       },
+
+      /* double-tap back is queued as two short direction pulses */
+      startBackstep: function (dir) {
+        if (this.hopCd > 0) return;
+        this.hopCd = rand(.9, 1.9);
+        this.pending.length = 0;
+        this.thinkT = Math.max(this.thinkT, .36);
+        this.mode = 'hop'; this.modeT = .34;
+        this.queue([{ k: 'TAP', dir: -dir, gap: .07 }, { k: 'TAP', dir: -dir }], -dir);
+      },
+
       act: function (dt, d, dir) {
         var me = this.me, c = this.cfg;
         this.modeT -= dt;
@@ -2940,6 +3069,26 @@
           case 'retreat':
             me.in.left = dir > 0; me.in.right = dir < 0;
             if (this.modeT <= 0) this.mode = 'idle';
+            break;
+          case 'hop':
+            /* wait for the queued backstep taps; do not overwrite directions */
+            if (this.modeT <= 0) this.mode = 'idle';
+            break;
+          case 'crush':
+            if (d > 170) { this.mode = 'approach'; break; }
+            if (this.cool <= 0) {
+              this.crushAttack(dir);
+              this.cool = rand(.3, .62) * (1.45 - c.aggr);
+              this.mode = 'idle'; this.modeT = .16;
+            } else if (this.modeT <= 0) this.mode = 'idle';
+            break;
+          case 'super':
+            if (me.meter >= 100 && this.superCd <= 0) {
+              me.in.EX = true;
+              me.in.left = dir < 0; me.in.right = dir > 0;
+              this.superCd = rand(1.1, 2.2);
+            }
+            this.mode = 'idle'; this.modeT = .3;
             break;
           case 'jumpin':
             me.in.up = true;
@@ -2977,13 +3126,35 @@
             break;
         }
       },
+
+      /* guard-crush mixup: low sweep vs overhead lunge vs command throw */
+      crushAttack: function (dir) {
+        var opp = this.opp;
+        var close = Math.abs(opp.x - this.me.x) < 92;
+        var r = Math.random();
+        if (opp.guardLow) {
+          /* crouch-guarding: overhead fLP, or throw if point-blank */
+          if (close && r < .42) this.queue([{ k: 'HP', dir: dir }]);
+          else this.queue([{ k: 'LP', dir: dir }]);
+        } else {
+          if (r < .5) this.queue([{ k: 'HP', down: true }]);
+          else this.queue([{ k: 'LP', down: true }]);
+        }
+      },
+
       pickCombo: function () {
-        var me = this.me, c = this.cfg, r = Math.random();
-        if (me.meter >= 100 && r < c.superP) return ['EX'];
+        var me = this.me, opp = this.opp, c = this.cfg, r = Math.random();
+        if (me.meter >= 100 && r < c.superP && dSafe(me, opp, 190)) return ['EX'];
+        if (opp && (opp.guard || opp.blockstunT > 0) && r > c.crush) {
+          /* keep pressure on a guarding opponent with quick lows / overheads */
+          if (opp.guardLow) return [{ k: 'LP', dir: (opp.x >= me.x ? 1 : -1) }];
+          return [{ k: 'LP', down: true }, { k: 'HP', down: true }];
+        }
         if (r < c.chain * .55) {
           var seq = ['LP'];
           if (Math.random() < c.chain) seq.push('HP');
           if (Math.random() < c.chain * .7) seq.push('SP');
+          if (me.meter >= 100 && Math.random() < c.superP * .5) seq.push('EX');
           return seq;
         }
         if (r < c.chain * .75) return ['HP'];
@@ -2991,22 +3162,36 @@
         if (r < c.chain + .3) return ['cLP', 'cLP'];
         return ['LP', 'HP'];
       },
+
       queue: function (seq, dir) {
         var t = 0;
         for (var i = 0; i < seq.length; i++) {
-          this.pending.push({ t: t, k: seq[i], dir: dir });
-          t += seq[i] === 'LP' ? .17 : (seq[i] === 'cLP' ? .2 : .34);
+          var it = seq[i];
+          var k, down = false, dd = dir, step = .34;
+          if (it && typeof it === 'object') { k = it.k; down = !!it.down; dd = it.dir != null ? it.dir : dir; step = it.gap || .34; }
+          else if (it === 'cHP') { k = 'HP'; down = true; step = .34; }
+          else if (it === 'cLP') { k = 'LP'; down = true; step = .2; }
+          else if (it === 'fLP') { k = 'LP'; dd = dir; step = .3; }
+          else if (it === 'throw') { k = 'HP'; dd = dir; step = .34; }
+          else { k = it; step = it === 'LP' ? .17 : .34; }
+          this.pending.push({ t: t, k: k, dir: dd, down: down });
+          t += step;
         }
       },
-      doAttack: function (dir, key, low) {
+
+      doAttack: function (dir, key, down) {
         var me = this.me;
         if (key === 'SP' && me.spCd > 0) return;
         me.in[key] = true;
         me.in.left = dir < 0; me.in.right = dir > 0;
-        if (low) me.in.down = true;
+        if (down) me.in.down = true;
       }
     };
     return ai;
+  }
+
+  function dSafe(a, b, range) {
+    return Math.abs(a.x - b.x) < range;
   }
 
   NF.makeAI = makeAI;
@@ -4154,6 +4339,80 @@
     /* neon-noir rain over the whole stage */
     NF.drawRain(g, t + G.time * .35, kind === 'rooftop' ? .34 : .24,
       kind === 'subway' ? '#ffd6d6' : (kind === 'dome' ? '#d9c8ff' : '#cfe8ff'), WORLD_W + 40, 560);
+    /* day-4 neon ambient reinforcement: motes, sweeping bands, strobes, floor grid */
+    NF.drawNeonAmbient(g, G, kind, t);
+  };
+
+  /* ══════════ neon ambient layer ══════════ */
+  var AMBIENT_PALETTE = {
+    rooftop: ['#3fe8ff', '#ff2f6e', '#ffd166', '#b45cff'],
+    subway: ['#ff4d6d', '#ffd166', '#3fe8ff', '#ff8a5c'],
+    dome: ['#b45cff', '#3fe8ff', '#ffd166', '#ff5c8f']
+  };
+  NF.drawNeonAmbient = function (g, G, kind, t) {
+    var cols = AMBIENT_PALETTE[kind] || AMBIENT_PALETTE.rooftop;
+    var tsec = G.time || t;
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    /* 1) drifting neon motes / embers (each index follows its own loop) */
+    for (var i = 0; i < 26; i++) {
+      var seed = i * 12.9898;
+      var bx = ((i * 173.3 + Math.sin(tsec * .22 + seed) * 60 + tsec * (8 + (i % 5) * 4)) % (WORLD_W + 80));
+      if (bx < 0) bx += WORLD_W + 80;
+      bx -= 40;
+      var by = 380 - ((i * 97.7 + Math.cos(tsec * .31 + seed * 1.7) * 38 - tsec * (10 + (i % 4) * 6)) % 380);
+      if (by < 0) by += 380;
+      if (by < 20 || by > GROUND - 10) by = 50 + ((i * 53.1 + Math.sin(tsec * .4 + i) * 40 + 2000) % Math.max(60, GROUND - 110));
+      var tw = .35 + .35 * Math.sin(tsec * (1.6 + (i % 3) * .7) + seed);
+      var col = cols[i % cols.length];
+      var r = 1.1 + (i % 4) * .7;
+      g.globalAlpha = Math.max(.05, .14 + tw * .24);
+      g.fillStyle = col;
+      g.beginPath(); g.arc(bx, by, r, 0, TAU); g.fill();
+      if (i % 6 === 0) { g.globalAlpha *= .3; g.beginPath(); g.arc(bx, by, r * 4.8, 0, TAU); g.fill(); }
+    }
+    /* 2) sweeping horizontal neon light bands across the back wall */
+    g.globalAlpha = 1;
+    for (var b = 0; b < 2; b++) {
+      var rawsweep = (tsec * (b ? -54 : 72) + b * 620);
+      var bx2 = ((rawsweep % 1440) + 1440) % 1440 - 120;
+      var band = g.createLinearGradient(bx2 - 180, 0, bx2 + 180, 0);
+      var c = cols[b % cols.length];
+      band.addColorStop(0, rgba(c, 0));
+      band.addColorStop(.5, rgba(c, .15 + .05 * Math.sin(tsec * 2 + b)));
+      band.addColorStop(1, rgba(c, 0));
+      g.fillStyle = band;
+      g.fillRect(bx2 - 180, 140 + b * 112, 360, 52);
+    }
+    /* 3) distant camera flashes / warning strobes */
+    for (var f = 0; f < 4; f++) {
+      var ph = ((tsec * (.55 + f * .13) + f * 1.7) % 3.2 + 3.2) % 3.2;
+      if (ph < .14) {
+        var fx = 120 + ((f * 317.7) % (WORLD_W - 240));
+        var fy = 250 + ((f * 83.1) % 120);
+        var fk = 1 - ph / .14;
+        var fcol = f % 2 ? '#ffffff' : cols[f % cols.length];
+        g.fillStyle = rgba(fcol, .8 * fk);
+        g.beginPath(); g.arc(fx, fy, 2.2 + fk * 2.4, 0, TAU); g.fill();
+        var fg = g.createRadialGradient(fx, fy, 1, fx, fy, 44);
+        fg.addColorStop(0, rgba(fcol, .34 * fk));
+        fg.addColorStop(1, rgba(fcol, 0));
+        g.fillStyle = fg; g.beginPath(); g.arc(fx, fy, 44, 0, TAU); g.fill();
+      }
+    }
+    /* 4) pulsing perspective grid lines on the stage floor */
+    for (var l = 0; l < 5; l++) {
+      var ly = GROUND + 14 + l * 16;
+      var lc = cols[l % cols.length];
+      g.strokeStyle = rgba(lc, .10 + .05 * Math.sin(tsec * 2 + l));
+      g.lineWidth = 1.1;
+      g.beginPath(); g.moveTo(0, ly); g.lineTo(WORLD_W, ly); g.stroke();
+      var dash = ((tsec * 120 + l * 90) % 220 + 220) % 220;
+      g.fillStyle = rgba(lc, .30);
+      g.fillRect(dash, ly - 1, 70, 2);
+      g.fillRect(WORLD_W - dash - 70, ly - 1, 70, 2);
+    }
+    g.restore();
   };
   function drawBeam(g, x1, y1, x2, y2, color, w) {
     var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy);
@@ -4729,13 +4988,38 @@
     if (f.combo < 2) return;
     var x = side === 0 ? 34 : vw - 34;
     var al = side === 0 ? 'left' : 'right';
+    var sgn = side === 0 ? 1 : -1;
     var pop = clamp(f.comboT / 1.1, 0, 1);
-    var sc = 1 + .1 * Math.sin(pop * PI * 6) * pop;
+    var sc = 1 + .14 * Math.sin(pop * PI * 7) * Math.min(1, pop * 1.4) + (f.combo >= 10 ? .06 : 0);
+    var scale = clamp(1 - 0.06 * (Math.max(1, f.combo) - 1), 0.36, 1);
+    var heat = clamp(f.combo / 12, 0, 1);
+    var col = f.combo >= 10 ? '#ffe066' : (f.combo >= 6 ? '#ffb347' : '#ffffff');
     g.save();
-    g.translate(x, 352);
+    g.translate(x, 344);
+    /* slanted neon back-plate with heat meter */
+    g.save();
+    g.globalAlpha = .82;
+    g.beginPath();
+    g.moveTo(-sgn * 2, -36); g.lineTo(sgn * 152, -36); g.lineTo(sgn * 138, 48); g.lineTo(-sgn * 16, 48);
+    g.closePath();
+    var plate = g.createLinearGradient(side === 0 ? 0 : 152, 0, side === 0 ? 152 : 0, 0);
+    plate.addColorStop(0, 'rgba(4,8,18,.86)'); plate.addColorStop(1, rgba(f.def.accent, .10));
+    g.fillStyle = plate; g.fill();
+    g.strokeStyle = rgba(f.def.accent, .55 + .4 * heat); g.lineWidth = 1.5; g.stroke();
+    g.save(); g.globalCompositeOperation = 'lighter';
+    g.fillStyle = rgba(col, .85);
+    g.fillRect(side === 0 ? 0 : 152 - (12 + 84 * heat), -35.5, 12 + 84 * heat, 2.4);
+    g.restore();
+    g.restore();
+    g.save();
     g.scale(sc, sc);
-    textOut(g, f.combo + '', 0, 0, 46, '#fff', al, 900, true, f.def.accent);
-    text(g, 'HITS', side === 0 ? 3 : -3, 22, 14, f.def.accent, al, 900, true);
+    textOut(g, f.combo + '', 0, 0, 48, col, al, 900, true, f.combo >= 10 ? '#ffd166' : f.def.accent);
+    text(g, 'HITS', sgn * 6, 25, 13, f.def.accent, al, 900, true);
+    g.restore();
+    /* live damage scaling readout (matches GAME.comboScale) */
+    var scCol = scale <= .5 ? 'rgba(255,120,140,.95)' : 'rgba(190,225,255,.88)';
+    text(g, 'DMG ' + Math.round(scale * 100) + '%', sgn * 4, 40, 10, scCol, al, 800);
+    if (f.combo >= 10) textOut(g, 'MAX COMBO', sgn * 4, -40, 10, '#ffe066', al, 900, true, 'rgba(255,190,60,.8)');
     g.restore();
   }
 
@@ -4858,6 +5142,36 @@
     }
     g.restore();
 
+    /* MAX / EX cut-in flash: golden slash band sweeps across once */
+    if (c.max) {
+      var sweep = clamp(c.t / .32, 0, 1);
+      var bandX = -320 + NF.easeOut(sweep) * 1620;
+      g.save();
+      g.globalAlpha = a * (.9 - sweep * .45);
+      g.globalCompositeOperation = 'lighter';
+      g.translate(bandX, 270);
+      g.rotate(-.42);
+      var bgold = g.createLinearGradient(-130, 0, 130, 0);
+      bgold.addColorStop(0, 'rgba(255,209,102,0)');
+      bgold.addColorStop(.32, 'rgba(255,224,130,.52)');
+      bgold.addColorStop(.5, 'rgba(255,255,255,.96)');
+      bgold.addColorStop(.68, 'rgba(255,190,60,.52)');
+      bgold.addColorStop(1, 'rgba(255,209,102,0)');
+      g.fillStyle = bgold;
+      g.fillRect(-130, -440, 260, 880);
+      g.restore();
+      /* headline stamp on the cut-in */
+      var stamp = clamp((c.t - .06) / .18, 0, 1);
+      if (stamp > 0) {
+        g.save();
+        g.globalAlpha = a * clamp((c.dur - c.t) / .25, 0, 1) * stamp;
+        g.translate(884, 272);
+        g.rotate(-PI / 2);
+        textOut(g, 'M A X   A R T S', 0, 0, 20, '#ffe08a', 'center', 900, true, 'rgba(255,180,60,.8)');
+        g.restore();
+      }
+    }
+
     /* angled portrait panel on the left (fallback: victory sprite) */
     var slide = (1 - NF.easeOut(clamp(c.t / .32, 0, 1))) * -170;
     if (face) {
@@ -4979,22 +5293,41 @@
     var tx = 452 + (1 - NF.easeOut(clamp((c.t - .04) / .34, 0, 1))) * 90;
     g.save();
     g.globalAlpha = a;
-    text(g, 'SUPER ARTS', tx, 178, 12, rgba(accent, .95), 'left', 800);
+    text(g, c.max ? 'MAXIMUM SUPER ARTS' : 'SUPER ARTS', tx, 178, 12, rgba(c.max ? '#ffd166' : accent, .95), 'left', 800);
     text(g, f.def.name, tx, 214, 26, '#ffffff', 'left', 900, true);
     g.save();
     g.transform(1, 0, -.15, 1, 0, 0);
-    textOut(g, c.mv.name, tx, 296, c.mv.name.length > 7 ? 54 : 66, '#ffffff', 'left', 900, true, accent);
+    textOut(g, c.mv.name, tx, 296, c.mv.name.length > 7 ? 54 : 66, c.max ? '#ffe08a' : '#ffffff', 'left', 900, true, c.max ? '#ffb43c' : accent);
     g.restore();
     var en = (f.def.specials[2] && f.def.specials[2].en) || '';
     text(g, en, tx, 360, 17, 'rgba(215,232,255,.85)', 'left', 700);
     if (f.def.specials[2]) {
-      text(g, (c.max ? '파워 스톡 2 · 강화 초필 (데미지 1.35배)' : '파워 스톡 1 · 초필살기') + (c.sc ? ' · SUPER CANCEL' : ''), tx, 392, 12, rgba(accent, .85), 'left', 600);
+      text(g, (c.max ? '파워 스톡 2 · 강화 초필 (데미지 1.35배)' : '파워 스톡 1 · 초필살기') + (c.sc ? ' · SUPER CANCEL' : ''), tx, 392, 12, rgba(c.max ? '#ffd166' : accent, .85), 'left', 600);
     }
     g.restore();
 
+    /* entry flash + golden MAX wash + hit pulse (extra flash on MAX super hits) */
     if (c.t < .18) {
       g.fillStyle = 'rgba(255,255,255,' + (.62 * (1 - c.t / .18)) + ')';
       g.fillRect(0, 0, 960, 540);
+    }
+    if (c.max && c.t < .36) {
+      var ck = 1 - c.t / .36;
+      g.save(); g.globalCompositeOperation = 'lighter';
+      g.fillStyle = 'rgba(255,209,102,' + (.34 * ck * ck) + ')';
+      g.fillRect(0, 0, 960, 540);
+      g.restore();
+    }
+    if (c.hitPulse && c.hitPulse > 0) {
+      var hp = clamp(c.hitPulse, 0, 1);
+      g.save();
+      g.globalCompositeOperation = 'lighter';
+      g.fillStyle = 'rgba(255,224,130,' + (.42 * hp * hp) + ')';
+      g.fillRect(0, 0, 960, 540);
+      g.strokeStyle = 'rgba(255,255,255,' + (.82 * hp) + ')';
+      g.lineWidth = 9 * hp + 1;
+      g.beginPath(); g.ellipse(480, 270, 180 + (1 - hp) * 640, 110 + (1 - hp) * 390, 0, 0, TAU); g.stroke();
+      g.restore();
     }
     g.restore();
   }
@@ -5003,6 +5336,55 @@
     var c = G && G.cine; if (!c) return 0;
     return Math.min(clamp(c.t / .12, 0, 1), clamp((c.dur - c.t) / .22, 0, 1));
   };
+
+  /* ══════════ K.O. slow-motion cinematic overlay ══════════ */
+  function drawKOSlow(g, G, vw) {
+    var k = G.koSlow; if (!k) return;
+    var t = k.t, d = k.dur;
+    var inK = clamp(t / .14, 0, 1);
+    var outK = clamp((d - t) / .25, 0, 1);
+    var a = Math.min(inK, outK);
+    var sc = clamp(vw / 960, .5, 1);
+    var accent = k.color || '#ff2f6e';
+    g.save();
+    /* letterbox bars slide in */
+    g.fillStyle = 'rgba(2,4,10,' + (.92 * a) + ')';
+    g.fillRect(0, 0, vw, 44 * sc * a);
+    g.fillRect(0, 540 - 44 * sc * a, vw, 44 * sc * a);
+    /* cinematic vignette */
+    var vg = g.createRadialGradient(vw / 2, 270, 150, vw / 2, 270, 560);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(0,0,0,' + (.66 * a) + ')');
+    g.fillStyle = vg; g.fillRect(0, 0, vw, 540);
+    /* slow-motion streak lines */
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    g.globalAlpha = a * .55;
+    for (var i = 0; i < 12; i++) {
+      var yy = ((i * 53 + t * 95) % 540);
+      var grd = g.createLinearGradient(0, 0, vw, 0);
+      grd.addColorStop(0, 'rgba(255,255,255,0)');
+      grd.addColorStop(.5, rgba(i % 2 ? '#ff2f6e' : accent, .5));
+      grd.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = grd; g.fillRect(0, yy, vw, 1.6);
+    }
+    g.restore();
+    /* titles (960 layout) */
+    g.save();
+    g.translate(vw / 2, 270);
+    g.scale(sc, sc);
+    g.translate(-480, -270);
+    g.globalAlpha = a;
+    var slide = (1 - NF.easeOut(clamp(t / .2, 0, 1))) * 56;
+    g.save();
+    g.transform(1, 0, -.18, 1, 0, 0);
+    textOut(g, 'S L O W   M O T I O N', 480, 132 + slide, 15, 'rgba(255,255,255,.86)', 'center', 800, true, 'rgba(255,60,110,.7)');
+    textOut(g, 'FINAL BLOW', 480, 446 - slide, 52, '#ffffff', 'center', 900, true, accent);
+    g.restore();
+    text(g, 'K.O. · ' + k.name + (k.max ? ' · MAX FINISH' : ''), 480, 482 - slide * .5, 14, k.max ? '#ffe08a' : 'rgba(215,232,255,.9)', 'center', 800);
+    g.restore();
+    g.restore();
+  }
   function poseWinBust(t) {
     var P = {
       hipX: 0, hipDip: 2, lean: -.05, headTilt: -.06,
@@ -5398,6 +5780,7 @@
     var hs = clamp(VWID / 960, .5, 1);
     if (GAME.scene === 'fight') {
       drawHud(g, GAME, VWID);
+      if (GAME.koSlow) drawKOSlow(g, GAME, VWID);
       g.save();
       if (GAME.cine) {
         g.fillStyle = 'rgba(2,4,9,' + (.74 * NF.cineAlpha(GAME)) + ')';
