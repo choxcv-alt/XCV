@@ -1785,6 +1785,404 @@
     });
   }
 
+
+  /* ══════════════════════════════════════════════════════════════════════
+   *  v8 (2026-12-20) — ⚡ 실시간 레이더 · 🚋 칸별 혼잡도
+   *   · 베를린  : v6.bvg.transport.rest /radar (키 불필요, 브라우저 직접)
+   *   · 뉴욕    : MTA GTFS-RT VehiclePosition + TripUpdate (무키·CORS*, 브라우저에서 protobuf 직접 디코딩)
+   *   · 서울    : Worker /seoul/position (OA-12601, env.SEOUL_SUBWAY_KEY) · /seoul/crowding (env.DATA_GO_KR_KEY)
+   *   · 도쿄    : Worker /jp/radar (ODPT, env.ODPT_TOKEN)
+   *   · 런던    : TfL 지하철 위치 비공개 → 정직하게 unavailable 반환 (버스는 BODS 키 필요)
+   *  ※ 키가 필요한 소스는 Worker 프록시만 사용한다(키 노출 금지). 미설정 시 가짜 데이터를 만들지 않는다.
+   * ══════════════════════════════════════════════════════════════════════ */
+  var V8_CLIENT_VERSION = "1.8.0";
+  var MTA_SUBWAY_FEEDS = {
+    "1234567": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs",
+    "ace": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-ace",
+    "bdfm": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-bdfm",
+    "nqrw": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-nqrw",
+    "g": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-g",
+    "jz": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-jz",
+    "l": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-l",
+    "si": "https://api-endpoint.mta.info/Dataservice/mtagtfsfeeds/nyct%2Fgtfs-si"
+  };
+  var MTA_FEED_KEYS = ["1234567", "ace", "bdfm", "nqrw", "g", "jz", "l", "si"];
+
+  function pVarint(buf, pos) {
+    var result = 0, shift = 0, b = 0;
+    while (pos < buf.length) {
+      b = buf[pos++];
+      result += (b & 0x7f) * Math.pow(2, shift);
+      shift += 7;
+      if ((b & 0x80) === 0) return [result, pos];
+      if (shift > 63) break;
+    }
+    return [result, pos];
+  }
+  function pFields(buf) {
+    var fields = [], pos = 0, len = buf.length;
+    while (pos < len) {
+      var kr = pVarint(buf, pos), key = kr[0]; pos = kr[1];
+      if (key === 0) break;
+      var field = Math.floor(key / 8), wire = key % 8;
+      if (wire === 0) { var vr = pVarint(buf, pos); fields.push([field, wire, vr[0]]); pos = vr[1]; }
+      else if (wire === 2) {
+        var lr = pVarint(buf, pos), l = lr[0]; pos = lr[1];
+        if (pos + l > len) break;
+        fields.push([field, wire, buf.subarray(pos, pos + l)]); pos += l;
+      } else if (wire === 5) { if (pos + 4 > len) break; fields.push([field, wire, buf.subarray(pos, pos + 4)]); pos += 4; }
+      else if (wire === 1) { if (pos + 8 > len) break; fields.push([field, wire, buf.subarray(pos, pos + 8)]); pos += 8; }
+      else break;
+    }
+    return fields;
+  }
+  function pUtf8(u8) {
+    try {
+      if (typeof TextDecoder !== "undefined") return new TextDecoder("utf-8").decode(u8);
+    } catch (_) {}
+    var s = "";
+    try { for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); } catch (_) {}
+    return s;
+  }
+  function pF32(u8) {
+    try { return new DataView(u8.buffer, u8.byteOffset, 4).getFloat32(0, true); } catch (_) { return NaN; }
+  }
+  /** MTA GTFS-RT FeedMessage → { trips: {tripId:{route,tripId,stops:[{stopId,seq,arr,dep}]}}, vehicles: [{tripId,route,stopId,seq,status,ts}] } */
+  function decodeGtfsRt(u8) {
+    var out = { trips: {}, vehicles: [] };
+    var ff = pFields(u8);
+    for (var i = 0; i < ff.length; i++) {
+      var f = ff[i];
+      if (f[0] !== 2 || f[1] !== 2) continue;
+      var ef = pFields(f[2]);
+      var tuBuf = null, vpBuf = null;
+      for (var j = 0; j < ef.length; j++) {
+        if (ef[j][0] === 3 && ef[j][1] === 2) tuBuf = ef[j][2];
+        else if (ef[j][0] === 4 && ef[j][1] === 2) vpBuf = ef[j][2];
+      }
+      if (tuBuf) {
+        var tu = { tripId: "", route: "", stops: [] };
+        var tf = pFields(tuBuf);
+        for (var k = 0; k < tf.length; k++) {
+          var x = tf[k];
+          if (x[0] === 1 && x[1] === 2) {
+            var df = pFields(x[2]);
+            for (var d = 0; d < df.length; d++) {
+              if (df[d][0] === 1 && df[d][1] === 2) tu.tripId = pUtf8(df[d][2]);
+              else if (df[d][0] === 5 && df[d][1] === 2) tu.route = pUtf8(df[d][2]);
+            }
+          } else if (x[0] === 2 && x[1] === 2) {
+            var st = { stopId: "", seq: 0, arr: 0, dep: 0 };
+            var sf = pFields(x[2]);
+            for (var s = 0; s < sf.length; s++) {
+              var y = sf[s];
+              if (y[0] === 1 && y[1] === 0) st.seq = y[2];
+              else if (y[0] === 4 && y[1] === 2) st.stopId = pUtf8(y[2]);
+              else if ((y[0] === 2 || y[0] === 3) && y[1] === 2) {
+                var t = 0; var qf = pFields(y[2]);
+                for (var q = 0; q < qf.length; q++) if (qf[q][0] === 2 && qf[q][1] === 0) t = qf[q][2];
+                if (y[0] === 2) st.arr = t; else st.dep = t;
+              }
+            }
+            tu.stops.push(st);
+          }
+        }
+        if (tu.tripId) out.trips[tu.tripId] = tu;
+      }
+      if (vpBuf) {
+        var vp = { tripId: "", route: "", stopId: "", seq: 0, status: 0, ts: 0, lat: null, lng: null };
+        var vf = pFields(vpBuf);
+        for (var m = 0; m < vf.length; m++) {
+          var v = vf[m];
+          if (v[0] === 1 && v[1] === 2) {
+            var td = pFields(v[2]);
+            for (var a = 0; a < td.length; a++) {
+              if (td[a][0] === 1 && td[a][1] === 2) vp.tripId = pUtf8(td[a][2]);
+              else if (td[a][0] === 5 && td[a][1] === 2) vp.route = pUtf8(td[a][2]);
+            }
+          } else if (v[0] === 2 && v[1] === 2) {
+            var pf = pFields(v[2]);
+            for (var b = 0; b < pf.length; b++) {
+              if (pf[b][0] === 1 && pf[b][1] === 5) vp.lat = pF32(pf[b][2]);
+              else if (pf[b][0] === 2 && pf[b][1] === 5) vp.lng = pF32(pf[b][2]);
+            }
+          } else if (v[0] === 3 && v[1] === 0) vp.seq = v[2];
+          else if (v[0] === 4 && v[1] === 0) vp.status = v[2];
+          else if (v[0] === 5 && v[1] === 0) vp.ts = v[2];
+          else if (v[0] === 7 && v[1] === 2) vp.stopId = pUtf8(v[2]);
+        }
+        if (vp.tripId || vp.route) out.vehicles.push(vp);
+      }
+    }
+    return out;
+  }
+
+  function fetchBuffer(url, timeoutMs, extraHeaders) {
+    timeoutMs = timeoutMs || config.timeoutMs;
+    return new Promise(function (resolve, reject) {
+      if (typeof fetch !== "function") { reject(new Error("fetch unavailable")); return; }
+      var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) try { ctrl.abort(); } catch (_) {} reject(new Error("timeout")); }, timeoutMs);
+      var opts = { method: "GET", signal: ctrl ? ctrl.signal : undefined, cache: "no-store" };
+      if (extraHeaders) { opts.headers = extraHeaders; }
+      fetch(url, opts).then(function (res) {
+        if (!res.ok) { clearTimeout(timer); reject(new Error("HTTP " + res.status)); return; }
+        return res.arrayBuffer().then(function (ab) { clearTimeout(timer); resolve(new Uint8Array(ab)); });
+      }).catch(function (err) { clearTimeout(timer); reject(err); });
+    });
+  }
+
+  /* ── 베를린 BVG radar (브라우저 직접 · 키 불필요) ─────────────────── */
+  function fetchBerlinRadar(opts) {
+    opts = opts || {};
+    var bb = opts.bbox || { north: 52.76, west: 13.0, south: 52.28, east: 13.95 };
+    var results = Math.max(10, Math.min(300, Number(opts.results) || 150));
+    var url = BVG_BASE + "/radar?north=" + bb.north + "&west=" + bb.west + "&south=" + bb.south + "&east=" + bb.east + "&results=" + results;
+    return fetchJson(url).then(function (res) {
+      if (!res.ok || !res.body || !Array.isArray(res.body.movements)) {
+        return { ok: false, city: "berlin", reason: res.status === 429 ? "rate_limited" : "http_error", status: res.status, message: "BVG radar 응답 오류 (HTTP " + res.status + ")", badge: "none", vehicles: [] };
+      }
+      var nowMs = Date.now();
+      var list = res.body.movements, out = [];
+      for (var i = 0; i < list.length; i++) {
+        var m = list[i];
+        if (!m || !m.location || typeof m.location.latitude !== "number") continue;
+        var line = (m.line && m.line.name) || "";
+        if (!line) continue;
+        var nextStop = "", etaSec = null, nextLat = null, nextLng = null;
+        var so = m.nextStopovers || [];
+        for (var j = 0; j < so.length; j++) {
+          var s = so[j];
+          if (!s || !s.stop || !s.stop.name) continue;
+          var ts = s.departure || s.arrival || s.plannedDeparture || s.plannedArrival || "";
+          var tms = ts ? Date.parse(ts) : NaN;
+          if (s.stop.location && typeof s.stop.location.latitude === "number") { nextLat = s.stop.location.latitude; nextLng = s.stop.location.longitude; }
+          if (!nextStop) nextStop = String(s.stop.name).replace(/\s*\(Berlin\)\s*$/, "");
+          if (isFinite(tms) && tms >= nowMs - 30000) {
+            nextStop = String(s.stop.name).replace(/\s*\(Berlin\)\s*$/, "");
+            etaSec = Math.max(0, Math.round((tms - nowMs) / 1000));
+            break;
+          }
+        }
+        out.push({
+          id: "bvg|" + (m.tripId || (line + "|" + i)),
+          line: line, product: (m.line && m.line.product) || "", direction: m.direction || "",
+          lat: m.location.latitude, lng: m.location.longitude,
+          nextStop: nextStop, nextLat: nextLat, nextLng: nextLng, etaSec: etaSec,
+          badge: "live"
+        });
+      }
+      return { ok: true, city: "berlin", source: "BVG radar (v6.bvg.transport.rest)", badge: "live",
+        vehicles: out, count: out.length, fetchedAt: new Date().toISOString(),
+        realtimeDataUpdatedAt: res.body.realtimeDataUpdatedAt || null };
+    }).catch(function (err) {
+      return { ok: false, city: "berlin", reason: isAbortError(err) ? "timeout" : "network_error", message: String((err && err.message) || err), badge: "none", vehicles: [] };
+    });
+  }
+
+  /* ── 뉴욕 MTA GTFS-RT (브라우저 직접 · 무키 · protobuf 디코딩) ────── */
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function clamp01(t) { return t < 0 ? 0 : (t > 1 ? 1 : t); }
+  function fetchNycRadar(opts) {
+    opts = opts || {};
+    var stops = opts.stops || {};
+    var nowSec = Math.floor(Date.now() / 1000);
+    var keys = opts.feeds && opts.feeds.length ? opts.feeds : MTA_FEED_KEYS;
+    var jobs = keys.map(function (k) {
+      var url = MTA_SUBWAY_FEEDS[k];
+      if (!url) return Promise.resolve({ key: k, ok: false, err: "unknown feed" });
+      return fetchBuffer(url, opts.timeoutMs || 9000).then(function (u8) {
+        return { key: k, ok: true, data: decodeGtfsRt(u8) };
+      }).catch(function (err) { return { key: k, ok: false, err: String((err && err.message) || err) }; });
+    });
+    return Promise.all(jobs).then(function (rs) {
+      var trips = {}, vehicles = [], okFeeds = [], failFeeds = [];
+      for (var i = 0; i < rs.length; i++) {
+        if (!rs[i].ok) { failFeeds.push(rs[i].key); continue; }
+        okFeeds.push(rs[i].key);
+        var tr = rs[i].data.trips;
+        for (var t in tr) if (Object.prototype.hasOwnProperty.call(tr, t)) trips[t] = tr[t];
+        var vs = rs[i].data.vehicles;
+        for (var v = 0; v < vs.length; v++) vehicles.push(vs[v]);
+      }
+      var out = [];
+      for (var n = 0; n < vehicles.length; n++) {
+        var vp = vehicles[n];
+        if (!vp.route) continue;
+        var S = vp.stopId ? stops[vp.stopId] : null;
+        if (!S) continue; // 앱 NYC 데이터에 없는 역(예: 2·5호선)은 건너뜀 — 추정 금지
+        var lat = S[1], lng = S[2];
+        var etaSec = 0, nextStop = S[0], nextStopId = vp.stopId;
+        var trip = trips[vp.tripId];
+        if (vp.status !== 1 && trip && trip.stops && trip.stops.length > 1) {
+          var idx = -1;
+          for (var q = 0; q < trip.stops.length; q++) { if (trip.stops[q].stopId === vp.stopId) { idx = q; break; } }
+          if (idx === -1 && vp.seq) { for (var q2 = 0; q2 < trip.stops.length; q2++) { if (trip.stops[q2].seq === vp.seq) { idx = q2; break; } } }
+          if (idx >= 1) {
+            var cur = trip.stops[idx], prev = trip.stops[idx - 1];
+            var pS = stops[prev.stopId], cS = stops[cur.stopId];
+            var t0 = prev.dep || prev.arr, t1 = cur.arr || cur.dep;
+            if (pS && cS && t0 && t1 && t1 > t0) {
+              var prog = clamp01((nowSec - t0) / (t1 - t0));
+              if (vp.status === 0) prog = Math.max(prog, 0.88); // INCOMING_AT
+              lat = lerp(pS[1], cS[1], prog); lng = lerp(pS[2], cS[2], prog);
+              nextStop = cS[0]; nextStopId = cur.stopId;
+              etaSec = Math.max(0, t1 - nowSec);
+            }
+          }
+        }
+        var dest = "";
+        var last = trip && trip.stops && trip.stops.length ? trip.stops[trip.stops.length - 1].stopId : "";
+        if (last && stops[last]) dest = stops[last][0];
+        out.push({
+          id: "nyc|" + (vp.tripId || (vp.route + "|" + n)),
+          line: vp.route, product: "subway", direction: dest,
+          lat: lat, lng: lng, nextStop: nextStop, nextStopKey: nextStopId, etaSec: etaSec,
+          status: vp.status, ts: vp.ts, badge: "live"
+        });
+      }
+      return {
+        ok: out.length > 0 || okFeeds.length > 0, city: "nyc",
+        source: "MTA GTFS-RT (VehiclePosition + TripUpdate 예측 보간)", badge: "live",
+        vehicles: out, count: out.length, feedsOk: okFeeds, feedsFail: failFeeds,
+        note: "MTA 지하철은 차상 GPS가 없어 GTFS-RT VehiclePosition(정차역·상태) + TripUpdate(정차 시각)로 위치를 보간합니다.",
+        fetchedAt: new Date().toISOString()
+      };
+    });
+  }
+
+  /* ── 서울 OA-12601 실시간 열차 위치 (Worker 프록시 필수) ──────────── */
+  function fetchSeoulRadar(opts) {
+    opts = opts || {};
+    var workerBase = getWorkerBase();
+    if (!workerBase) {
+      return Promise.resolve({
+        ok: false, city: "seoul", reason: "worker_not_configured", requires: "SEOUL_SUBWAY_KEY", badge: "none", trains: [],
+        message: "서울 열차 실시간 위치는 서울 열린데이터광장 OA-12601 인증키가 필요합니다. 무료 Cloudflare Worker(apps/collab-realtime-worker)에 SEOUL_SUBWAY_KEY 를 등록하고 window.REALTIME_API_BASE 에 Worker URL 을 설정하세요."
+      });
+    }
+    var line = opts.line == null ? "2" : String(opts.line);
+    var url = workerBase + "/seoul/position?line=" + encodeURIComponent(line);
+    return fetchJson(url).then(function (res) {
+      if (!res.ok || !res.body || !res.body.ok) {
+        var b = res.body || {};
+        return { ok: false, city: "seoul", line: line, reason: b.reason || "http_error", status: res.status, message: b.message || ("Worker 응답 오류 (HTTP " + res.status + ")"), badge: "none", trains: [] };
+      }
+      return { ok: true, city: "seoul", line: line, source: res.body.source || "서울 열린데이터광장 OA-12601", badge: "live",
+        trains: res.body.trains || [], count: (res.body.trains || []).length, fetchedAt: new Date().toISOString() };
+    }).catch(function (err) {
+      return { ok: false, city: "seoul", line: line, reason: isAbortError(err) ? "timeout" : "network_error", message: String((err && err.message) || err), badge: "none", trains: [] };
+    });
+  }
+
+  /* ── 도쿄 ODPT 실시간 열차 (Worker + ODPT_TOKEN) ──────────────────── */
+  function fetchTokyoRadar(opts) {
+    opts = opts || {};
+    var workerBase = getWorkerBase();
+    if (!workerBase) {
+      return Promise.resolve({
+        ok: false, city: "japan", reason: "worker_not_configured", requires: "ODPT_TOKEN", badge: "none", vehicles: [],
+        message: "도쿄 실시간 열차 위치는 ODPT(도쿄 오픈데이터 센터) 무료 consumerKey 가 필요합니다. Worker 에 ODPT_TOKEN 을 등록하세요."
+      });
+    }
+    var line = opts.line || "Ginza";
+    return fetchJson(workerBase + "/jp/radar?line=" + encodeURIComponent(line)).then(function (res) {
+      var b = res.body || {};
+      if (!res.ok || !b.ok) return { ok: false, city: "japan", reason: b.reason || "http_error", message: b.message || ("Worker 응답 오류 (HTTP " + res.status + ")"), badge: "none", vehicles: [] };
+      return { ok: true, city: "japan", source: b.source || "ODPT odpt:Train", badge: "live", vehicles: b.vehicles || [], count: (b.vehicles || []).length, fetchedAt: new Date().toISOString() };
+    }).catch(function (err) {
+      return { ok: false, city: "japan", reason: isAbortError(err) ? "timeout" : "network_error", message: String((err && err.message) || err), badge: "none", vehicles: [] };
+    });
+  }
+
+  function fetchRadar(opts) {
+    opts = opts || {};
+    var city = normalizeCity(opts.city || "");
+    if (city === "berlin") return fetchBerlinRadar(opts);
+    if (city === "nyc") return fetchNycRadar(opts);
+    if (city === "seoul") return fetchSeoulRadar(opts);
+    if (city === "japan") return fetchTokyoRadar(opts);
+    if (city === "london") {
+      return Promise.resolve({
+        ok: false, city: "london", reason: "unavailable", requires: "BODS_API_KEY", badge: "none", vehicles: [],
+        message: "TfL 은 지하철 열차의 실시간 위치(위도·경도)를 공개하지 않습니다(지하철 위치 비공개). 버스 실시간 위치는 DfT Bus Open Data(SIRI-VM) 키가 필요해 아직 연동하지 않았습니다 — 데이터 없음."
+      });
+    }
+    return Promise.resolve({ ok: false, city: opts.city || "", reason: "unsupported_city", message: "이 도시는 실시간 열차 위치 데이터가 미확인입니다.", badge: "none", vehicles: [] });
+  }
+
+  /* ── 칸별 혼잡도 ──────────────────────────────────────────────────── */
+  function bvgOccupancyLevel(o) {
+    var s = String(o || "").toLowerCase();
+    if (s === "low") return 2;
+    if (s === "medium") return 4;
+    if (s === "high") return 6;
+    return null;
+  }
+  function fetchCrowding(opts) {
+    opts = opts || {};
+    var city = normalizeCity(opts.city || "");
+    if (city === "seoul") {
+      var workerBase = getWorkerBase();
+      if (!workerBase) {
+        return Promise.resolve({
+          ok: false, city: "seoul", reason: "worker_not_configured", requires: "DATA_GO_KR_KEY", badge: "none",
+          message: "서울 실시간 칸별 혼잡도(서울교통공사, data.go.kr 15179296 · 2026-12-03 개방 · 2·4·5·7호선)는 공공데이터포털 인증키가 필요합니다. Worker 에 DATA_GO_KR_KEY 를 등록하세요."
+        });
+      }
+      var line = opts.line == null ? "2" : String(opts.line);
+      var q = "/seoul/crowding?line=" + encodeURIComponent(line) + (opts.station ? "&station=" + encodeURIComponent(opts.station) : "");
+      return fetchJson(workerBase + q).then(function (res) {
+        var b = res.body || {};
+        if (!res.ok || !b.ok) return { ok: false, city: "seoul", line: line, reason: b.reason || "http_error", message: b.message || ("Worker 응답 오류 (HTTP " + res.status + ")"), badge: "none", trains: [] };
+        return { ok: true, city: "seoul", line: line, source: b.source || "서울교통공사 실시간 지하철 혼잡도", badge: "live", trains: b.trains || [], count: (b.trains || []).length, fetchedAt: new Date().toISOString() };
+      }).catch(function (err) {
+        return { ok: false, city: "seoul", line: line, reason: isAbortError(err) ? "timeout" : "network_error", message: String((err && err.message) || err), badge: "none", trains: [] };
+      });
+    }
+    if (city === "berlin") {
+      var found = resolveStation("berlin", opts.stationName || opts.station || "");
+      var stopId = opts.stopId || (found && found.entry && found.entry.id);
+      if (!stopId) return Promise.resolve({ ok: false, city: "berlin", reason: "unknown_station", message: "베를린 역 매핑 없음", badge: "none", departures: [] });
+      var url = BVG_BASE + "/stops/" + encodeURIComponent(stopId) + "/departures?duration=45&results=12";
+      return fetchJson(url).then(function (res) {
+        if (!res.ok || !res.body || !Array.isArray(res.body.departures)) {
+          return { ok: false, city: "berlin", station: found ? found.name : "", stopId: stopId, reason: "http_error", status: res.status, message: "BVG 응답 오류 (HTTP " + res.status + ")", badge: "none", departures: [] };
+        }
+        var nowMs = Date.now(), deps = [], raw = res.body.departures;
+        for (var i = 0; i < raw.length; i++) {
+          var d = raw[i]; if (!d) continue;
+          var t = d.when || d.plannedWhen || "";
+          var tms = t ? Date.parse(t) : NaN;
+          var min = isFinite(tms) ? Math.max(0, Math.ceil((tms - nowMs) / 60000)) : null;
+          deps.push({
+            line: (d.line && d.line.name) || "", product: (d.line && d.line.product) || "",
+            direction: d.direction || "", minutes: min,
+            occupancy: d.occupancy || null, level: bvgOccupancyLevel(d.occupancy),
+            platform: d.platform || "", delay: d.delay == null ? null : d.delay, badge: "live"
+          });
+        }
+        return { ok: true, city: "berlin", station: found ? found.name : (opts.stationName || ""), stopId: stopId,
+          source: "BVG 예상 혼잡도 (v6.bvg.transport.rest occupancy)", badge: "live", departures: deps, count: deps.length, fetchedAt: new Date().toISOString() };
+      }).catch(function (err) {
+        return { ok: false, city: "berlin", reason: isAbortError(err) ? "timeout" : "network_error", message: String((err && err.message) || err), badge: "none", departures: [] };
+      });
+    }
+    if (city === "japan") {
+      return Promise.resolve({ ok: false, city: "japan", reason: "static_stats_only", badge: "stats",
+        message: "도쿄는 실시간 칸별 혼잡 API 가 공개되지 않았습니다. 도쿄메트로 Metro CrowdNavi 통계 히트맵(최근 5일 평균)만 이용 가능합니다." });
+    }
+    if (city === "london") {
+      return Promise.resolve({ ok: false, city: "london", reason: "unavailable", badge: "none",
+        message: "TfL crowding 엔드포인트는 존재하나 현재 응답 상태 미확인(2026-01-26 TfL 피드 공지 미복구 목록) — ⏱ 배차 추정 폴백을 사용합니다." });
+    }
+    if (city === "nyc") {
+      return Promise.resolve({ ok: false, city: "nyc", reason: "unavailable", badge: "none",
+        message: "뉴욕 MTA 는 공개 혼잡도 API 가 없습니다 — ⏱ 배차 추정 폴백을 사용합니다." });
+    }
+    return Promise.resolve({ ok: false, city: opts.city || "", reason: "unsupported_city", message: "이 도시는 혼잡도 데이터가 미확인입니다 — ⏱ 배차 추정 폴백을 사용합니다.", badge: "none" });
+  }
+
   return {
     version: VERSION,
     fetchArrivals: fetchArrivals,
@@ -1800,6 +2198,10 @@
     normalizeBvg: normalizeBvg,
     normalizeTransitous: normalizeTransitous,
     japanFallback: japanFallback,
+    fetchRadar: fetchRadar,
+    fetchCrowding: fetchCrowding,
+    decodeGtfsRt: decodeGtfsRt,
+    v8: { version: V8_CLIENT_VERSION, fetchBerlinRadar: fetchBerlinRadar, fetchNycRadar: fetchNycRadar, fetchSeoulRadar: fetchSeoulRadar, fetchTokyoRadar: fetchTokyoRadar, mtaFeeds: MTA_SUBWAY_FEEDS },
     tables: {
       london: LONDON_STATIONS,
       berlin: BERLIN_STATIONS,

@@ -1434,6 +1434,328 @@
   .v6-ticket-hero { border-color: rgba(95, 255, 200, .55) !important; color: #d5fff4 !important; }
   .v6-ticket-hero:hover, .v6-ticket-hero:focus-visible { border-color: #7dffd9 !important; background: linear-gradient(180deg, rgba(10, 62, 52, .96), rgba(6, 30, 26, .96)) !important; }
 /* __V6_CSS_END__ */
+/* __V8_CSS_START__ */
+  /* ══════════════════════════════════════════════════════════════════
+     ⚡ v8 — 실시간 레이더 · 칸별 혼잡도 LED · 빠른 환승 문 배지 · GO 라이브 가이드
+     ══════════════════════════════════════════════════════════════════ */
+  .v8-body { display: flex; flex-direction: column; gap: 7px; }
+  .v8-cityrow, .v8-chiprow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .v8-chiplab { font-size: 10.5px; font-weight: 900; color: #9fc7e6; letter-spacing: .02em; }
+  .v8-chip { appearance: none; padding: 6px 9px; border-radius: 999px; border: 1px solid rgba(143, 216, 255, .32); background: rgba(10, 26, 44, .86); color: #d7ecff; font: inherit; font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap; touch-action: manipulation; }
+  .v8-chip.active { border-color: #ffd23c; background: linear-gradient(180deg, rgba(255, 220, 100, .24), rgba(90, 58, 8, .6)); color: #fff3c4; box-shadow: 0 0 10px rgba(255, 210, 60, .22); }
+  .v8-badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 7px; font-size: 10px; font-weight: 900; letter-spacing: .02em; border: 1px solid transparent; white-space: nowrap; }
+  .v8-badge.live { color: #052015; background: linear-gradient(180deg, #7dffcf, #35d69a); border-color: #b9ffe6; box-shadow: 0 0 10px rgba(95, 255, 200, .35); }
+  .v8-badge.stats { color: #201400; background: linear-gradient(180deg, #ffe9a0, #ffc043); border-color: #fff0c2; box-shadow: 0 0 10px rgba(255, 200, 70, .3); }
+  .v8-badge.none { color: #ffe0e6; background: rgba(80, 16, 30, .85); border-color: rgba(255, 110, 130, .55); }
+  .v8-badge.loading { color: #d7ecff; background: rgba(10, 30, 52, .9); border-color: rgba(143, 216, 255, .4); }
+  .v8-muted { font-size: 10.5px; font-weight: 700; color: #93b4d2; line-height: 1.4; word-break: keep-all; }
+  .v8-loading { padding: 14px 10px; text-align: center; font-size: 12px; font-weight: 800; color: #9fc7e6; }
+  .v8-select { appearance: auto; max-width: 100%; padding: 6px 8px; border-radius: 9px; border: 1px solid rgba(143, 216, 255, .4); background: #0b2138; color: #eaf6ff; font: inherit; font-size: 12px; font-weight: 800; }
+
+  /* ⚡ 레이더 */
+  .v8-radar-status { min-height: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .v8-radar-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .v8-radar-map { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid rgba(95, 230, 255, .35); background: #040810; box-shadow: inset 0 0 30px rgba(95, 230, 255, .08), 0 0 18px rgba(95, 230, 255, .1); }
+  .v8-radar-svg { display: block; width: 100%; height: auto; aspect-ratio: 720 / 468; touch-action: manipulation; }
+  .v8-radar-svg .v8-rl { filter: drop-shadow(0 0 2px rgba(95, 230, 255, .35)); }
+  .v8-veh-g { cursor: pointer; }
+  .v8-veh-dot { filter: drop-shadow(0 0 4px currentColor); }
+  .v8-veh-g.sel .v8-veh-ring { animation: v8pulse 1.1s ease-in-out infinite; }
+  @keyframes v8pulse { 0%, 100% { opacity: .35; r: 8px; } 50% { opacity: 1; r: 12px; } }
+  .v8-rinfo { padding: 9px 10px; border-radius: 13px; border: 1px solid rgba(95, 230, 255, .32); background: linear-gradient(180deg, rgba(8, 26, 44, .92), rgba(4, 12, 24, .95)); min-height: 66px; }
+  .v8-rinfo-empty { font-size: 11.5px; font-weight: 800; color: #8fb4d2; text-align: center; padding: 12px 4px; }
+  .v8-rinfo-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .v8-rinfo-dest { font-size: 12px; font-weight: 900; color: #eaf6ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v8-rinfo-ledwrap { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .v8-rinfo-cap { font-size: 11px; font-weight: 900; color: #ffd23c; letter-spacing: .04em; }
+  .v8-eta-na { font-size: 12px; font-weight: 900; color: #8fb4d2; padding: 6px 8px; border-radius: 8px; border: 1px dashed rgba(143, 216, 255, .35); }
+  .v8-rinfo-next { font-size: 11.5px; font-weight: 800; color: #cfe4f7; word-break: keep-all; overflow-wrap: anywhere; }
+  .v8-rinfo-note { margin-top: 3px; }
+  .v8-seg.d7, .seg7.v8-seg { padding: 4px 6px 3px; }
+  .seg7.v8-seg .d7 { width: 13px; height: 22px; }
+  .seg7.v8-seg .d7 .a, .seg7.v8-seg .d7 .d { width: 9px; left: 2px; height: 2.6px; }
+  .seg7.v8-seg .d7 .g { width: 9px; left: 2px; top: 9.6px; height: 2.6px; }
+  .seg7.v8-seg .d7 .b, .seg7.v8-seg .d7 .c, .seg7.v8-seg .d7 .e, .seg7.v8-seg .d7 .f { width: 2.8px; height: 8.4px; }
+  .seg7.v8-seg .d7 .b { right: 0; top: 2px; } .seg7.v8-seg .d7 .f { left: 0; top: 2px; }
+  .seg7.v8-seg .d7 .c { right: 0; bottom: 2px; } .seg7.v8-seg .d7 .e { left: 0; bottom: 2px; }
+  .v8-radar-note { font-size: 10.5px; font-weight: 700; color: #8fb4d2; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; padding: 7px 9px; border-radius: 11px; border: 1px dashed rgba(143, 216, 255, .28); background: rgba(6, 16, 30, .55); }
+
+  /* 🚋 혼잡도 */
+  .v8-crowd-list { display: flex; flex-direction: column; gap: 7px; }
+  .v8-train-card { padding: 9px 10px; border-radius: 13px; border: 1px solid rgba(143, 216, 255, .24); background: linear-gradient(180deg, rgba(10, 28, 48, .86), rgba(5, 14, 26, .92)); }
+  .v8-train-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11.5px; color: #eaf6ff; margin-bottom: 7px; }
+  .v8-train-head b { color: #ffe27a; }
+  .v8-bars { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; align-items: end; height: 86px; padding: 7px 6px 4px; border-radius: 10px; background: #040810; border: 1px solid rgba(255, 176, 32, .28); box-shadow: inset 0 0 12px rgba(255, 176, 32, .08); }
+  .v8-car { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; border-radius: 4px; background: rgba(20, 40, 62, .5); overflow: hidden; }
+  .v8-car.best { outline: 1.5px solid #7df9ff; box-shadow: 0 0 10px rgba(125, 249, 255, .55); }
+  .v8-car-bar { width: 100%; border-radius: 3px 3px 0 0; transition: height .3s ease; }
+  .v8-car-n { position: absolute; bottom: 1px; left: 0; right: 0; text-align: center; font-size: 8.5px; font-weight: 900; color: #eaf6ff; text-shadow: 0 1px 2px #000; }
+  .v8-car-star { position: absolute; top: 1px; left: 0; right: 0; text-align: center; font-size: 8px; color: #7df9ff; text-shadow: 0 0 6px #7df9ff; }
+  .v8-reco { margin-top: 6px; font-size: 11px; font-weight: 800; color: #cfe4f7; word-break: keep-all; }
+  .v8-reco b { color: #7df9ff; font-size: 12.5px; }
+  .v8-fallback-card { padding: 11px 12px; border-radius: 13px; border: 1px solid rgba(255, 210, 60, .38); background: linear-gradient(180deg, rgba(36, 28, 8, .78), rgba(8, 16, 28, .9)); display: flex; flex-direction: column; gap: 6px; }
+  .v8-fallback-t { font-size: 13px; font-weight: 900; color: #ffe9a0; word-break: keep-all; }
+  .v8-fallback-m { font-size: 11.5px; font-weight: 700; color: #d7ecff; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .v8-fallback-f { font-size: 11px; font-weight: 800; color: #9fe6ff; line-height: 1.5; word-break: keep-all; }
+  .v8-fallback-steps { font-size: 11px; font-weight: 700; color: #d7ecff; line-height: 1.6; }
+  .v8-fallback-steps ol { margin: 4px 0 0 16px; padding: 0; }
+  .v8-fallback-steps code { font-size: 10.5px; padding: 1px 4px; border-radius: 5px; background: rgba(4, 12, 22, .8); border: 1px solid rgba(143, 216, 255, .3); color: #9fe6ff; word-break: break-all; }
+  .v8-berlin-row { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 6px; padding: 7px 9px; border-radius: 11px; border: 1px solid rgba(143, 216, 255, .22); background: rgba(8, 22, 38, .78); font-size: 11.5px; font-weight: 800; color: #eaf6ff; }
+  .v8-berlin-line { padding: 2px 7px; border-radius: 7px; border: 1.5px solid #5fe6ff; color: #fff; font-weight: 900; font-size: 11px; background: rgba(6, 18, 30, .9); white-space: nowrap; }
+  .v8-berlin-dir { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #cfe4f7; }
+  .v8-berlin-min { color: #ffe27a; font-weight: 900; white-space: nowrap; }
+  .v8-berlin-occ { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .v8-berlin-occ em { font-style: normal; font-size: 10px; color: #9fc7e6; font-weight: 800; }
+  .v8-lvblocks { display: inline-flex; gap: 2px; }
+  .v8-lvblk { display: inline-block; width: 5px; height: 12px; border-radius: 2px; background: rgba(40, 62, 86, .8); }
+  .v8-stat-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 11px; border: 1px solid rgba(143, 216, 255, .22); background: rgba(6, 16, 30, .6); font-size: 10.5px; }
+  .v8-stat-bar b { color: #ffe27a; }
+  .v8-heat-scroll { overflow: auto; max-width: 100%; max-height: 56dvh; border-radius: 12px; border: 1px solid rgba(143, 216, 255, .3); background: #040810; -webkit-overflow-scrolling: touch; }
+  .v8-heat { border-collapse: separate; border-spacing: 1.5px; width: max-content; font-size: 9px; }
+  .v8-heat th { position: sticky; top: 0; z-index: 2; background: #08182a; color: #9fc7e6; font-weight: 900; font-size: 8.5px; padding: 3px 0; text-align: center; min-width: 17px; }
+  .v8-heat th.now { color: #fff3c4; background: #3a2c06; }
+  .v8-heat td { width: 17px; height: 18px; border-radius: 3px; padding: 0; }
+  .v8-heat td.now { outline: 1.5px solid #ffd23c; outline-offset: -1px; }
+  .v8-heat-st { position: sticky; left: 0; z-index: 3; background: #06121f; color: #eaf6ff; text-align: left; padding: 2px 6px 2px 4px !important; white-space: nowrap; min-width: 92px; width: auto !important; font-size: 9.5px; font-weight: 800; cursor: pointer; }
+  .v8-heat th.v8-heat-st { z-index: 4; }
+  .v8-heat-st span { color: #8fb4d2; font-size: 8.5px; margin-left: 3px; }
+  .v8-heat-row.sel .v8-heat-st { background: #10273f; box-shadow: inset 3px 0 0 #ffd23c; }
+  .v8-heat-row { cursor: pointer; }
+  .v8-tdetail { padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(255, 210, 60, .35); background: rgba(10, 24, 40, .86); }
+  .v8-tdetail-head { font-size: 11.5px; font-weight: 800; color: #eaf6ff; margin-bottom: 6px; word-break: keep-all; }
+  .v8-tbars { display: grid; grid-template-columns: repeat(39, 1fr); gap: 1.5px; align-items: end; height: 54px; padding: 4px; border-radius: 8px; background: #040810; }
+  .v8-tbar { display: flex; align-items: flex-end; height: 100%; border-radius: 2px; background: rgba(30, 50, 72, .5); }
+  .v8-tbar i { display: block; width: 100%; border-radius: 2px 2px 0 0; }
+  .v8-tbar.now { outline: 1px solid #ffd23c; }
+  .v8-tlegend { display: flex; justify-content: space-between; gap: 4px; margin-top: 4px; font-size: 8.5px; color: #8fb4d2; font-weight: 800; }
+
+  /* 🎯 빠른 환승 문 배지 */
+  .v8-door { margin-top: 6px; padding: 7px 8px; border-radius: 11px; border: 1px solid rgba(255, 210, 60, .45); background: linear-gradient(180deg, rgba(40, 30, 6, .82), rgba(10, 18, 30, .9)); box-shadow: 0 0 12px rgba(255, 210, 60, .1); display: flex; flex-direction: column; gap: 3px; }
+  .v8-door-none { border-style: dashed; border-color: rgba(143, 216, 255, .35); background: rgba(8, 20, 36, .7); color: #9fc7e6; font-size: 10.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
+  .v8-door-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .v8-door-tag { font-size: 10px; font-weight: 900; color: #ffe27a; letter-spacing: .02em; }
+  .v8-door-pair { font-size: 11px; font-weight: 800; color: #eaf6ff; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .v8-door-badge { display: inline-flex; align-items: center; justify-content: center; padding: 2px 7px; border-radius: 7px; font-size: 13px; font-weight: 900; letter-spacing: .01em; color: #1a0b00; background: linear-gradient(180deg, #ffe9a0, #ffb83c); border: 1px solid #fff0c2; box-shadow: 0 0 10px rgba(255, 190, 60, .45); font-variant-numeric: tabular-nums; }
+  .v8-door-badge.alt { color: #03201c; background: linear-gradient(180deg, #b9ffe6, #35d69a); border-color: #e0fff4; box-shadow: 0 0 10px rgba(95, 255, 200, .4); }
+  .v8-door-arrow { color: #ffd23c; font-weight: 900; }
+  .v8-door-meta { font-size: 10px; font-weight: 700; color: #b8d6ee; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .v8-tr-list { display: flex; flex-direction: column; gap: 4px; max-height: 50dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-right: 2px; }
+  .v8-tr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 6px 8px; border-radius: 10px; border: 1px solid rgba(143, 216, 255, .2); background: rgba(8, 22, 38, .78); font-size: 11px; font-weight: 800; color: #eaf6ff; }
+  .v8-tr-dir { font-size: 10px; color: #9fc7e6; }
+  .v8-tr-door { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; color: #cfe4f7; }
+  .v8-tr-door .v8-door-badge { font-size: 12px; padding: 1px 6px; }
+  .v8-tr-arrow { color: #ffd23c; font-weight: 900; }
+  .v8-tr-sec { margin-left: auto; font-size: 11px; font-weight: 900; color: #ffe27a; font-variant-numeric: tabular-nums; }
+
+  /* ⏰ GO 라이브 가이드 */
+  .v8-go { position: fixed; inset: 0; z-index: 100060; display: flex; align-items: stretch; justify-content: center; padding: 10px; background: radial-gradient(700px 360px at 50% 0%, rgba(255, 60, 100, .16), transparent 60%), rgba(2, 4, 9, .95); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-sizing: border-box; overflow-y: auto; }
+  .v8-go[hidden] { display: none !important; }
+  .v8-go-card { width: min(560px, 100%); margin: auto; padding: 12px 13px 14px; border-radius: 20px; border: 1px solid rgba(143, 216, 255, .4); background: linear-gradient(180deg, #0b1a30, #050c18); box-shadow: 0 24px 70px rgba(0, 0, 0, .7), 0 0 30px rgba(95, 230, 255, .12); color: #eaf6ff; position: relative; overflow: hidden; }
+  .v8-go.arrived .v8-go-card { animation: v8flash .4s ease-in-out 4; border-color: #ffd23c; }
+  @keyframes v8flash { 0%, 100% { box-shadow: 0 0 30px rgba(95, 230, 255, .12); } 50% { box-shadow: 0 0 60px rgba(255, 210, 60, .85), inset 0 0 30px rgba(255, 210, 60, .25); background: #22190a; } }
+  .v8-go-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 8px; }
+  .v8-go-title { flex: 1 1 auto; font-size: 13.5px; font-weight: 900; color: #fff; }
+  .v8-go-cutin { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 900; letter-spacing: -.02em; color: #fff; background: rgba(255, 60, 100, .88); text-shadow: 0 0 18px #fff, 0 3px 0 #7a0020; opacity: 0; pointer-events: none; transform: scale(1.3) rotate(-4deg); }
+  .v8-go-cutin.show { animation: v8cut .9s cubic-bezier(.2, .9, .2, 1) forwards; }
+  @keyframes v8cut { 0% { opacity: 0; transform: scale(1.6) rotate(-6deg); } 18% { opacity: 1; transform: scale(1) rotate(-3deg); } 75% { opacity: 1; } 100% { opacity: 0; transform: scale(1.04) rotate(-2deg); } }
+  .v8-go-ride { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 13px; font-weight: 900; }
+  .v8-go-to { color: #fff; }
+  .v8-go-ledwrap { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 8px 8px; border-radius: 14px; border: 1px solid rgba(255, 176, 32, .35); background: #04070d; box-shadow: inset 0 0 22px rgba(255, 176, 32, .1); margin-bottom: 8px; }
+  .v8-go-cap { font-size: 10.5px; font-weight: 900; color: #ffd23c; letter-spacing: .12em; }
+  .v8-go-led .seg7.v8-seg { padding: 8px 10px; gap: 4px; }
+  .v8-go-led .seg7.v8-seg .d7 { width: 30px; height: 48px; }
+  .v8-go-led .seg7.v8-seg .d7 .a, .v8-go-led .seg7.v8-seg .d7 .d { width: 20px; left: 5px; height: 5px; }
+  .v8-go-led .seg7.v8-seg .d7 .g { width: 20px; left: 5px; top: 21px; height: 5px; }
+  .v8-go-led .seg7.v8-seg .d7 .b, .v8-go-led .seg7.v8-seg .d7 .c, .v8-go-led .seg7.v8-seg .d7 .e, .v8-go-led .seg7.v8-seg .d7 .f { width: 5.5px; height: 19px; }
+  .v8-go-led .seg7.v8-seg .d7 .b { right: 0; top: 4px; } .v8-go-led .seg7.v8-seg .d7 .f { left: 0; top: 4px; }
+  .v8-go-led .seg7.v8-seg .d7 .c { right: 0; bottom: 4px; } .v8-go-led .seg7.v8-seg .d7 .e { left: 0; bottom: 4px; }
+  .v8-go-led .seg7.v8-seg .d7 i.on { background: #ff3c64; box-shadow: 0 0 10px rgba(255, 60, 100, .9); }
+  .v8-go-pips { display: flex; gap: 5px; }
+  .v8-go-pips span { min-width: 24px; text-align: center; padding: 2px 5px; border-radius: 6px; font-size: 11px; font-weight: 900; color: #456; background: #0b1626; border: 1px solid rgba(143, 216, 255, .18); }
+  .v8-go-pips span.on { color: #1a0508; background: linear-gradient(180deg, #ffd0d8, #ff3c64); border-color: #fff; box-shadow: 0 0 14px rgba(255, 60, 100, .75); animation: v8blink .6s steps(2, start) infinite; }
+  .v8-go-pips span.passed { color: #6d8aa6; background: #0a1422; }
+  @keyframes v8blink { 50% { filter: brightness(1.5); } }
+  .v8-go-next { font-size: 14px; font-weight: 900; color: #eaf6ff; margin-bottom: 4px; word-break: keep-all; }
+  .v8-go-cap2 { font-size: 10.5px; font-weight: 900; color: #7df9ff; margin-right: 4px; }
+  .v8-go-cur { font-size: 11.5px; font-weight: 800; color: #cfe4f7; margin-bottom: 6px; word-break: keep-all; }
+  .v8-go-nowarrive { padding: 9px 10px; border-radius: 12px; border: 1px solid #ffd23c; background: linear-gradient(180deg, rgba(80, 40, 6, .85), rgba(26, 12, 4, .9)); font-size: 13px; font-weight: 900; color: #fff3c4; margin-bottom: 6px; word-break: keep-all; }
+  .v8-go-nowarrive b { color: #ff3c64; }
+  .v8-go-door { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 7px 9px; border-radius: 11px; border: 1px solid rgba(255, 210, 60, .4); background: rgba(30, 24, 6, .72); margin-bottom: 7px; }
+  .v8-go-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .v8-go-actions .v6-btn { flex: 1 1 120px; min-height: 42px; font-size: 12.5px; }
+  .v8-go-note { font-size: 10px; font-weight: 700; color: #8fb4d2; line-height: 1.5; word-break: keep-all; }
+  .v8-go-done { padding: 22px 10px; text-align: center; font-size: 16px; font-weight: 900; color: #ffe27a; }
+  .v8-go-done b { color: #fff; }
+  .v8-go-btn { border-color: rgba(255, 210, 60, .65) !important; color: #ffe9a0 !important; }
+  @media (max-width: 720px) {
+    .v8-go { padding: 0; }
+    .v8-go-card { border-radius: 0; min-height: 100dvh; padding: calc(12px + env(safe-area-inset-top)) 13px calc(16px + env(safe-area-inset-bottom)); }
+    .v8-go-led .seg7.v8-seg .d7 { width: 26px; height: 42px; }
+    .v8-go-led .seg7.v8-seg .d7 .a, .v8-go-led .seg7.v8-seg .d7 .d { width: 17px; left: 4.5px; height: 4.5px; }
+    .v8-go-led .seg7.v8-seg .d7 .g { width: 17px; left: 4.5px; top: 18.5px; height: 4.5px; }
+    .v8-go-led .seg7.v8-seg .d7 .b, .v8-go-led .seg7.v8-seg .d7 .c, .v8-go-led .seg7.v8-seg .d7 .e, .v8-go-led .seg7.v8-seg .d7 .f { width: 5px; height: 16.5px; }
+    .v8-go-cutin { font-size: 34px; }
+  }
+
+  /* 🛂 여권 분실·긴급여권 가이드 */
+  .v8-pp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .v8-badge.gold { color: #1d1200; background: linear-gradient(180deg, #ffe9a0, #ffc043); border-color: #fff0c2; }
+  .v8-pp-src { margin-left: auto; display: inline-flex; align-items: center; padding: 7px 10px; border-radius: 10px; border: 1px solid rgba(255, 210, 60, .6); background: linear-gradient(180deg, rgba(70, 52, 8, .9), rgba(28, 18, 4, .95)); color: #ffe9a0; font-size: 11px; font-weight: 900; text-decoration: none; white-space: nowrap; }
+  .v8-pp-src:hover, .v8-pp-src:focus-visible { border-color: #fff0c2; background: linear-gradient(180deg, rgba(96, 70, 10, .95), rgba(40, 26, 4, .98)); outline: none; }
+  .v8-pp-warn { padding: 9px 11px; border-radius: 13px; border: 1px solid rgba(255, 110, 130, .6); background: linear-gradient(180deg, rgba(64, 10, 22, .82), rgba(20, 8, 12, .92)); color: #ffe0e6; font-size: 11.5px; font-weight: 700; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; box-shadow: 0 0 16px rgba(255, 60, 100, .14); }
+  .v8-pp-warn b { color: #fff; }
+  .v8-pp-warn b:first-child { display: block; font-size: 12.5px; color: #ff9aa8; margin-bottom: 3px; }
+  .v8-pp-warn ul { margin: 0 0 0 15px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .v8-pp-sec { padding: 10px 10px 9px; border-radius: 14px; border: 1px solid rgba(143, 216, 255, .28); background: linear-gradient(180deg, rgba(8, 24, 42, .88), rgba(4, 12, 24, .92)); display: flex; flex-direction: column; gap: 6px; }
+  .v8-pp-t { font-size: 13px; font-weight: 900; color: #fff; letter-spacing: -.01em; }
+  .v8-pp-tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid rgba(143, 216, 255, .25); background: #040810; }
+  .v8-pp-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 11px; color: #eaf6ff; }
+  .v8-pp-table th { position: sticky; top: 0; background: #0a1c30; color: #ffd23c; font-size: 10px; font-weight: 900; text-align: left; padding: 6px 7px; border-bottom: 1px solid rgba(255, 210, 60, .3); white-space: nowrap; }
+  .v8-pp-table td { padding: 6px 7px; border-bottom: 1px solid rgba(143, 216, 255, .12); vertical-align: top; font-weight: 700; line-height: 1.4; white-space: nowrap; }
+  .v8-pp-table td:first-child { white-space: normal; min-width: 150px; }
+  .v8-pp-table td b { color: #fff; font-weight: 900; }
+  .v8-pp-table td b + small { display: block; color: #8fb4d2; font-size: 9.5px; font-weight: 700; white-space: normal; line-height: 1.35; }
+  .v8-pp-table tr:last-child td { border-bottom: 0; }
+  .v8-pp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; }
+  .v8-pp-card { padding: 8px 9px; border-radius: 11px; border: 1px solid rgba(95, 230, 255, .28); background: rgba(4, 16, 30, .8); display: flex; flex-direction: column; gap: 3px; }
+  .v8-pp-cardtop { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
+  .v8-pp-cardtop b { font-size: 12px; color: #fff; font-weight: 900; word-break: keep-all; }
+  .v8-pp-tel { display: inline-flex; align-items: center; gap: 3px; padding: 3px 7px; border-radius: 8px; border: 1px solid rgba(95, 255, 200, .5); background: rgba(6, 40, 34, .88); color: #b9ffe6; font-size: 10.5px; font-weight: 900; text-decoration: none; white-space: nowrap; }
+  .v8-pp-loc { font-size: 11px; font-weight: 800; color: #cfe4f7; word-break: keep-all; }
+  .v8-pp-h { font-size: 10.5px; font-weight: 800; color: #ffe27a; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .v8-pp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; }
+  .v8-pp-mini { padding: 8px 9px; border-radius: 11px; border: 1px solid rgba(143, 216, 255, .22); background: rgba(6, 16, 30, .7); font-size: 11px; font-weight: 700; color: #d7ecff; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .v8-pp-mini b { display: block; font-size: 12px; color: #7df9ff; margin-bottom: 2px; }
+  .v8-pp-mini ul, .v8-pp-list { margin: 0 0 0 15px; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+  .v8-pp-list { font-size: 11px; font-weight: 700; color: #d7ecff; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .v8-pp-list b, .v8-pp-mini b b { color: #fff; }
+  .v8-pp-limit { padding: 7px 9px; border-radius: 10px; border: 1px dashed rgba(255, 110, 130, .5); background: rgba(40, 8, 16, .6); font-size: 10.5px; font-weight: 800; color: #ffd0d6; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .v8-pp-limit b { color: #ff9aa8; }
+  .v8-pp-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .v8-pp-chip { padding: 5px 8px; border-radius: 9px; border: 1px solid rgba(95, 255, 200, .4); background: rgba(6, 32, 28, .78); color: #c8fff0; font-size: 10.5px; font-weight: 900; }
+  .v8-pp-entry { margin-top: 9px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(255, 210, 60, .4); background: linear-gradient(180deg, rgba(36, 28, 8, .78), rgba(8, 16, 28, .9)); }
+  .v8-pp-entry .v6-btn { flex: 1 1 auto; }
+  .frag-passport-hero { border-color: rgba(255, 210, 60, .55) !important; color: #fff3c4 !important; }
+
+  /* 🛂 일본 외무성 · 대사관 · 4개국 24시간 긴급 핫라인 */
+  .v8-pp-src2 { color: #9fe6ff; font-weight: 900; text-decoration: underline; text-underline-offset: 2px; }
+  .v8-pp-mail { color: #9fe6ff; font-weight: 900; text-decoration: underline; word-break: break-all; }
+  .v8-pp-steps { margin: 0 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 700; color: #d7ecff; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .v8-emg-sub { font-size: 11.5px; font-weight: 900; color: #ffd23c; letter-spacing: .01em; }
+  .v8-emg-local, .v8-emg-emb { display: flex; flex-direction: column; gap: 4px; }
+  .v8-emg-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .v8-emg-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 6px; border-radius: 9px; border: 1px solid rgba(255, 110, 130, .45); background: rgba(44, 10, 18, .7); font-size: 10px; font-weight: 800; color: #ffd0d6; }
+  .v8-emg-chip b { color: #fff; }
+  .v8-emg-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 3px 8px; padding: 5px 7px; border-radius: 9px; border: 1px solid rgba(143, 216, 255, .16); background: rgba(4, 14, 26, .72); }
+  .v8-emg-row > b { font-size: 11px; font-weight: 900; color: #eaf6ff; word-break: keep-all; }
+  .v8-emg-nums { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 10.5px; }
+  .v8-emg-fee { color: #ffe27a; font-weight: 900; font-size: 11px; }
+  .v8-emg-panel { display: flex; flex-direction: column; gap: 6px; }
+  .v8-pp-common { padding: 8px 9px; border-radius: 11px; border: 1px solid rgba(95, 255, 200, .45); background: linear-gradient(180deg, rgba(6, 40, 34, .72), rgba(4, 16, 22, .86)); font-size: 11.5px; font-weight: 800; color: #d7ffee; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .v8-pp-common b:first-child { display: block; width: 100%; font-size: 12px; color: #b9ffe6; }
+  .v8-pp-common .v8-muted { width: 100%; }
+  .v8-pp-phish b:first-child { color: #ff9aa8; }
+  .v8-pp-phish { font-size: 11px; }
+
+  /* 🏥 119 응급의료상담 · 해외 의료비 가이드 · 무료 혜택 */
+  .v8-med119 { padding: 10px 11px; border-radius: 14px; border: 1px solid rgba(95, 255, 200, .6); background: linear-gradient(180deg, rgba(6, 46, 38, .85), rgba(4, 18, 24, .92)); box-shadow: 0 0 18px rgba(95, 255, 200, .14); display: flex; flex-direction: column; gap: 4px; }
+  .v8-med119-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+  .v8-med119-top b { font-size: 13px; font-weight: 900; color: #b9ffe6; }
+  .v8-med119-badge { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 7px; background: linear-gradient(180deg, #7dffcf, #35d69a); color: #052015; font-size: 10px; font-weight: 900; border: 1px solid #b9ffe6; }
+  .v8-med119-tel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .v8-med119-tel .v8-pp-tel { font-size: 13px; padding: 4px 9px; }
+  .v8-med-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 6px; }
+  .v8-med-card { padding: 8px 9px; border-radius: 11px; border: 1px solid rgba(143, 216, 255, .22); background: rgba(4, 14, 26, .78); font-size: 11px; font-weight: 700; color: #d7ecff; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .v8-med-card > b { display: block; font-size: 12px; font-weight: 900; color: #7df9ff; margin-bottom: 2px; }
+  .v8-med-card b { color: #fff; }
+  .v8-med-card .v8-pp-tel { font-size: 10.5px; padding: 2px 6px; vertical-align: middle; }
+  .v8-med-copy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 9px; border-radius: 11px; border: 1px solid rgba(255, 210, 60, .38); background: rgba(30, 24, 6, .7); }
+  .v8-med-copy-l { font-size: 11.5px; font-weight: 800; color: #eaf6ff; word-break: keep-all; overflow-wrap: anywhere; }
+  .v8-med-copy-l b { color: #ffe27a; font-size: 12.5px; }
+  .v8-med-copy .v6-btn.copied { background: linear-gradient(180deg, #7dffcf, #35d69a); color: #052015; border-color: #b9ffe6; }
+  .v8-emg-free { font-size: 10.5px; font-weight: 700; line-height: 1.5; color: #d7ecff; word-break: keep-all; overflow-wrap: anywhere; }
+  .v8-emg-row > b { flex: 0 0 auto; }
+
+  /* 🚨 비상비상 (SOS) 5탭 모달 · 플로팅 버튼 · 토스트 */
+  .v8-sos-fab { position: fixed; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 90000; padding: 10px 13px; border-radius: 999px; border: 1.5px solid #ffd0d6; background: linear-gradient(180deg, #ff4567, #c8102e); color: #fff; font: inherit; font-size: 12.5px; font-weight: 900; letter-spacing: -.01em; box-shadow: 0 6px 20px rgba(255, 40, 80, .5), 0 0 0 3px rgba(255, 60, 100, .18); cursor: pointer; touch-action: manipulation; }
+  .v8-sos-fab:active { transform: translateY(1px) scale(.98); }
+  .v8-toast { position: fixed; left: 50%; bottom: calc(78px + env(safe-area-inset-bottom)); transform: translate(-50%, 14px); z-index: 100080; padding: 9px 14px; border-radius: 999px; background: rgba(6, 18, 32, .97); border: 1px solid rgba(125, 249, 255, .6); color: #eaf6ff; font-size: 12px; font-weight: 900; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; max-width: 92vw; text-align: center; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+  .v8-toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .v8-sos { position: fixed; inset: 0; z-index: 100070; display: flex; align-items: center; justify-content: center; padding: 10px; background: rgba(2, 4, 9, .9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-sizing: border-box; }
+  .v8-sos[hidden] { display: none !important; }
+  .v8-sos-card { width: min(640px, 100%); max-height: 92dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 12px 12px 16px; border-radius: 20px; color: #eaf6ff; background: radial-gradient(520px 220px at 100% 0%, rgba(255, 60, 100, .16), transparent 62%), radial-gradient(480px 200px at 0% 100%, rgba(95, 230, 255, .1), transparent 62%), linear-gradient(180deg, #0d1728, #060b14); border: 1px solid rgba(255, 110, 130, .45); box-shadow: 0 24px 70px rgba(0, 0, 0, .7), 0 0 26px rgba(255, 60, 100, .14); box-sizing: border-box; }
+  .v8-sos-head { position: sticky; top: -12px; z-index: 6; display: flex; align-items: center; gap: 6px; margin: -12px -12px 6px; padding: 12px 12px 7px; background: linear-gradient(180deg, #12101c 70%, rgba(13, 23, 40, 0)); }
+  .v8-sos-title { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 900; color: #fff; letter-spacing: -.02em; white-space: nowrap; }
+  .v8-sos-cc { flex: 0 0 auto; max-width: 108px; padding: 6px 6px !important; font-size: 11.5px !important; border-color: rgba(255, 110, 130, .5) !important; background: rgba(40, 12, 18, .9) !important; color: #ffe0e6 !important; }
+  .v8-sos-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 8px; }
+  .v8-sos-tab { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; padding: 5px 2px; border-radius: 11px; border: 1px solid rgba(143, 216, 255, .24); background: rgba(10, 24, 42, .86); color: #cfe8ff; font: inherit; font-size: 10px; font-weight: 900; letter-spacing: -.03em; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+  .v8-sos-tab i { font-style: normal; font-size: 16px; line-height: 1; }
+  .v8-sos-tab.active { border-color: #ff6a85; background: linear-gradient(180deg, rgba(120, 18, 36, .9), rgba(46, 8, 16, .92)); color: #fff; box-shadow: 0 0 12px rgba(255, 60, 100, .28); }
+  .v8-sos-body { display: flex; flex-direction: column; gap: 7px; }
+  .v8-sos-tpls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .v8-sos-tpl { appearance: none; padding: 12px 8px; border-radius: 13px; border: 1.5px solid rgba(143, 216, 255, .25); background: rgba(10, 24, 42, .9); color: #eaf6ff; font: inherit; font-size: 13px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+  .v8-sos-tpl[data-v8sostpl="safe"].active { border-color: #7dffcf; background: linear-gradient(180deg, rgba(8, 62, 48, .92), rgba(6, 28, 24, .95)); color: #c8fff0; box-shadow: 0 0 14px rgba(95, 255, 200, .25); }
+  .v8-sos-tpl[data-v8sostpl="help"].active { border-color: #ffb35c; background: linear-gradient(180deg, rgba(78, 44, 8, .92), rgba(34, 18, 4, .95)); color: #ffe2b8; box-shadow: 0 0 14px rgba(255, 150, 60, .25); }
+  .v8-sos-tpl[data-v8sostpl="danger"].active { border-color: #ff5c78; background: linear-gradient(180deg, rgba(110, 14, 30, .95), rgba(44, 6, 12, .96)); color: #ffd8de; box-shadow: 0 0 16px rgba(255, 60, 100, .4); }
+  .v8-sos-tpl[data-v8sostpl="lost"].active { border-color: #ffd23c; background: linear-gradient(180deg, rgba(70, 54, 8, .92), rgba(30, 22, 4, .95)); color: #fff3c4; box-shadow: 0 0 14px rgba(255, 210, 60, .25); }
+  .v8-sos-chgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .v8-sos-chbig { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 52px; padding: 6px 2px; border-radius: 12px; border: 1px solid rgba(143, 216, 255, .3); background: linear-gradient(180deg, rgba(18, 42, 68, .95), rgba(8, 20, 36, .96)); color: #eaf6ff; font: inherit; font-size: 10.5px; font-weight: 900; text-decoration: none; cursor: pointer; touch-action: manipulation; text-align: center; }
+  .v8-sos-chbig b { font-size: 17px; line-height: 1; }
+  .v8-sos-chbig.share { border-color: rgba(255, 230, 60, .55); background: linear-gradient(180deg, rgba(64, 54, 6, .92), rgba(24, 20, 4, .95)); color: #fff3c4; }
+  .v8-sos-chbig.copy { border-color: rgba(125, 249, 255, .55); color: #d6fbff; }
+  .v8-sos-chbig.call { border-color: rgba(125, 255, 170, .5); }
+  .v8-sos-chbig.sms.gold, .v8-sos-chbig.sms { border-color: rgba(255, 210, 60, .5); }
+  .v8-sos-chbig.off { opacity: .42; }
+  .v8-sos-tgtrow { display: flex; align-items: center; gap: 6px; }
+  .v8-sos-tgtrow .v8-select { flex: 1 1 auto; min-width: 0; font-size: 11.5px; padding: 6px 8px; }
+  .v8-sos-tip { font-size: 10px; line-height: 1.5; }
+  .v8-sos-opts { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .v8-sos-opt { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 800; color: #d7ecff; padding: 4px 6px; border-radius: 8px; background: rgba(6, 18, 32, .6); border: 1px solid rgba(143, 216, 255, .2); }
+  .v8-sos-opt input { accent-color: #ff6a85; width: 15px; height: 15px; }
+  .v8-sos-memo-wrap { display: flex; flex-direction: column; gap: 3px; }
+  .v8-sos-memo { width: 100%; box-sizing: border-box; padding: 7px 8px; border-radius: 9px; border: 1px solid rgba(143, 216, 255, .35); background: #04101c; color: #eaf6ff; font: inherit; font-size: 11.5px; font-weight: 700; resize: vertical; }
+  .v8-sos-preview { margin: 0; padding: 8px 9px; border-radius: 10px; background: #040810; border: 1px solid rgba(125, 249, 255, .3); color: #d7ecff; font: 11px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; max-height: 150px; overflow-y: auto; }
+  .v8-sos-sec { padding: 9px 9px 8px; border-radius: 13px; border: 1px solid rgba(143, 216, 255, .24); background: linear-gradient(180deg, rgba(8, 22, 38, .82), rgba(4, 12, 24, .9)); display: flex; flex-direction: column; gap: 6px; }
+  .v8-sos-sech { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
+  .v8-sos-lockmini { font-size: 10px; font-weight: 800; color: #9fe6c8; }
+  .v8-sos-clist { display: flex; flex-direction: column; gap: 5px; }
+  .v8-sos-ccard { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 8px; padding: 7px 8px; border-radius: 11px; border: 1px solid rgba(143, 216, 255, .22); background: rgba(4, 14, 26, .78); }
+  .v8-sos-cinfo { flex: 1 1 150px; min-width: 0; font-size: 12px; }
+  .v8-sos-cinfo > b { font-size: 13px; font-weight: 900; color: #fff; }
+  .v8-sos-rel { padding: 1px 6px; font-size: 9.5px; }
+  .v8-sos-snsrow { margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .v8-sos-sns { display: inline-flex; align-items: center; gap: 3px; padding: 3px 7px; border-radius: 8px; border: 1px solid rgba(255, 120, 200, .45); background: rgba(40, 10, 36, .8); color: #ffd0f0; font: inherit; font-size: 10.5px; font-weight: 900; text-decoration: none; cursor: pointer; word-break: break-all; }
+  .v8-sos-cacts { display: flex; flex-wrap: wrap; gap: 4px; }
+  .v8-sos-cacts .v6-btn { min-height: 34px; padding: 5px 7px; font-size: 11px; }
+  .v8-sos-addbtn { width: 100%; min-height: 36px; }
+  .v8-sos-form { padding: 8px; border-radius: 12px; border: 1px dashed rgba(143, 216, 255, .4); background: rgba(4, 14, 26, .7); display: flex; flex-direction: column; gap: 6px; }
+  .v8-sos-frow { display: flex; align-items: center; justify-content: space-between; }
+  .v8-sos-fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .v8-sos-fgrid .v8-inp { min-width: 0; width: 100%; box-sizing: border-box; font-size: 11.5px; padding: 7px 7px; }
+  .v8-sos-fbtns { display: flex; gap: 5px; }
+  .v8-sos-fbtns .v6-btn { flex: 1 1 auto; min-height: 36px; }
+  .v8-sos-quickgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .v8-sos-qcall { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; padding: 6px 3px; border-radius: 13px; border: 1.5px solid #ff6a85; background: linear-gradient(180deg, rgba(116, 16, 34, .95), rgba(44, 6, 12, .96)); color: #fff; text-decoration: none; text-align: center; box-shadow: 0 0 14px rgba(255, 60, 100, .22); touch-action: manipulation; }
+  .v8-sos-qcall b { font-size: 10.5px; font-weight: 900; color: #ffe0e6; line-height: 1.25; word-break: keep-all; }
+  .v8-sos-qcall span { font-size: 10.5px; font-weight: 900; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .v8-pp-none { list-style: none; margin-left: -15px !important; }
+  .v8-pp-none b { color: #ff9aa8; }
+  .v8-acc { border: 1px solid rgba(143, 216, 255, .26); border-radius: 12px; background: rgba(8, 22, 38, .72); overflow: hidden; }
+  .v8-acc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 10px 11px; font-size: 12.5px; font-weight: 900; color: #eaf6ff; word-break: keep-all; touch-action: manipulation; }
+  .v8-acc > summary::-webkit-details-marker { display: none; }
+  .v8-acc-arrow { font-style: normal; font-size: 11px; color: #7df9ff; transition: transform .16s ease; }
+  .v8-acc[open] .v8-acc-arrow { transform: rotate(180deg); }
+  .v8-acc[open] > summary { background: rgba(14, 40, 66, .72); border-bottom: 1px solid rgba(143, 216, 255, .18); }
+  .v8-acc-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 6px; }
+  @media (max-width: 720px) {
+    .v8-sos { padding: 0; align-items: stretch; }
+    .v8-sos-card { width: 100%; max-height: 100dvh; min-height: 100dvh; border-radius: 0; border-left: 0; border-right: 0; padding: calc(12px + env(safe-area-inset-top)) 10px calc(16px + env(safe-area-inset-bottom)); }
+    .v8-sos-head { top: -12px; margin: -12px -10px 6px; padding: calc(12px + env(safe-area-inset-top)) 10px 7px; }
+    .v8-sos-chgrid { grid-template-columns: repeat(4, 1fr); }
+    .v8-sos-quickgrid { grid-template-columns: repeat(2, 1fr); }
+    .v8-sos-fgrid { grid-template-columns: 1fr 1fr; }
+  }
+/* __V8_CSS_END__ */
 </style>
 </head>
 <body>
@@ -1441,13 +1763,13 @@
     <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
     <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=26" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
     <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=26" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
-    <a class="route active" href="https://choxcv-alt.github.io/XCV/collab-router/?v=7" aria-label="통합 콜라보 길찾기" aria-current="page">🧭 통합길찾기</a>
+    <a class="route active" href="https://choxcv-alt.github.io/XCV/collab-router/?v=8" aria-label="통합 콜라보 길찾기" aria-current="page">🧭 통합길찾기</a>
     <span class="xcv-nav-spacer"></span>
     <span class="xcv-nav-title">SUBWAY×BUS · COLLAB</span>
   </nav>
   <script>
     /* 웹·통합앱 공용 전환 바. 통합 앱에서 hub-nav.js가 주입돼도 #xcvHubNav 중복 렌더 없이 이 바 하나만 쓴다.
-       웹(GitHub Pages·로컬 미리보기): ../ · ../subway-quiz/?v=26 · ../bus-quiz/?v=26 · ./?v=7
+       웹(GitHub Pages·로컬 미리보기): ../ · ../subway-quiz/?v=26 · ../bus-quiz/?v=26 · ./?v=8
        통합 앱 번들(www/router/index.html): ../index.html · ../subway/index.html · ../bus/index.html · ../router/index.html
        피클 미니앱(샌드박스 iframe): 절대 https 주소 + target="_blank" rel="noopener noreferrer" */
     (function () {
@@ -1467,7 +1789,7 @@
         if (a[0]) a[0].setAttribute("href", "../");
         if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=26");
         if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=26");
-        if (a[3]) a[3].setAttribute("href", "./?v=7");
+        if (a[3]) a[3].setAttribute("href", "./?v=8");
       } else {
         /* 피클 미니앱(샌드박스 iframe): 정적 https 주소를 새 창(앱 밖 브라우저)으로 연다. */
         for (var i = 0; i < a.length; i += 1) {
@@ -1488,7 +1810,7 @@
         <div class="led-cell"><span class="led-cap">ALERTS UPDATED</span><span class="led-val" id="ledUpdated">2026-12-19</span></div>
       </div>
       <div class="ticker"><div class="ticker-track">⚡ 지하철 급행 + 🚌 버스 콜라보 최단 경로 탐색 · 🚧 공사·지연 자동 우회 · 📡 alerts.json 매일 오전 10시 자동 업데이트 · 🌍 한국 · 日本 · USA · UK · Deutschland 39개 도시 · 100% 오프라인 라우팅 ·</div></div>
-      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 요금·패스</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
+      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 요금·패스</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="radar" aria-label="실시간 열차 레이더 열기">⚡ 실시간 레이더</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="crowd" aria-label="칸별 혼잡도 현황 열기">🚋 혼잡도</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v8-passport-hero" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기">🛂 여권 분실·긴급</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
     </header>
 
     <div class="data-warn" id="dataWarn">⚠ 도시 노선 데이터(./data/서울.json)를 불러오지 못했습니다. XCV 서버·오프라인 번들에서 data 폴더를 확인해 주세요.</div>
@@ -1716,6 +2038,21 @@
   <div class="v6-showcard" id="v6ShowCard" hidden>
     <div class="v6-showcard-inner" id="v6ShowCardInner" role="dialog" aria-modal="true" aria-label="현지인에게 보여 주기 큰 글씨 카드"></div>
   </div>
+
+  <!-- ═══════════ ⚡ v8 실시간 레이더 · 칸별 혼잡도 · 빠른 환승문 ═══════════ -->
+  <div class="v6-modal" id="v8Modal" hidden>
+    <div class="v6-modal-card v8-card" id="v8Card" role="dialog" aria-modal="true" aria-labelledby="v6ModalTitle"></div>
+  </div>
+  <!-- ═══════════ ⏰ v8 GO 라이브 승차 가이드 (LED 카운트다운 · 진동 · 플래시) ═══════════ -->
+  <div class="v8-go" id="v8Go" hidden>
+    <div class="v8-go-card" id="v8GoCard" role="dialog" aria-modal="true" aria-label="GO 라이브 승차 가이드"></div>
+  </div>
+  <!-- ═══════════ 🚨 v8 비상비상 (SOS) — 5탭 ═══════════ -->
+  <div class="v8-sos" id="v8Sos" hidden>
+    <div class="v8-sos-card" id="v8SosCard" role="dialog" aria-modal="true" aria-label="비상비상 SOS"></div>
+  </div>
+  <button type="button" class="v8-sos-fab" id="v8SosFab" data-v8sos="open" aria-label="비상비상 SOS — 가족·지인 연락처와 재난 대처">🚨 비상비상</button>
+  <div class="v8-toast" id="v8Toast" role="status" aria-live="polite"></div>
 
 <!-- __FM_OVERLAY_START__ -->
   <!-- ═══════════ 🗺️ 전체 노선도 오버레이 — 지하철 · 버스 · 고속열차 (45° 도식화 · 360° 자유 팬/관성/줌 · 역 탭 팝오버 · 수단별 이벤트) ═══════════ -->
@@ -7160,7 +7497,8 @@
         ["BVG / VBB — v6.bvg.transport.rest", "https://www.bvg.de/", "베를린 실시간 출발 정보"],
         ["Transitous (MOTIS) — 오픈 소스 대중교통 라우터", "https://transitous.org/", "독일 전국 DB/ICE 실시간 출발 정보"],
         ["각국 공식 운영사·터미널 안내", "https://www.kobus.co.kr/", "코레일·SRT·JR동일본·도쿄메트로·MTA·National Rail·DB·코버스·티머니GO·バスタ新宿·JRバス関東·PANYNJ·ZOB Berlin 등"],
-        ["2026 요금·패스·분실물·지연증명 안내 (2026-12-20 확인)", "https://www.seoulmetro.co.kr/", "기후동행패스(모두의카드)·Tokyo Subway Ticket·MTA OMNY·TfL caps·Deutschlandticket·WelcomeCard·각국 운영사 분실물/지연증명 공식 페이지"]
+        ["2026 요금·패스·분실물·지연증명 안내 (2026-12-20 확인)", "https://www.seoulmetro.co.kr/", "기후동행패스(모두의카드)·Tokyo Subway Ticket·MTA OMNY·TfL caps·Deutschlandticket·WelcomeCard·각국 운영사 분실물/지연증명 공식 페이지"],
+        ["⚡ 실시간 레이더 · 🚋 혼잡도 · 🎯 환승문 (v8 · 2026-12-20)", "https://www.data.go.kr/data/15098252/fileData.do", "서울 열린데이터광장 OA-12601 실시간 열차 위치 · 서울교통공사 실시간 지하철 혼잡도(data.go.kr 15179296, 2·4·5·7호선) · BVG radar(v6.bvg.transport.rest) · MTA GTFS-RT · ODPT odpt:Train · 東京メトロ Metro CrowdNavi 혼잡 통계 히트맵 · 서울교통공사 서울 도시철도 환승정보(OA-22521 미러)"]
       ];
       let h = '<div class="fm-detail-head"><span class="fm-detail-badge ex-badge">⚖️ 출처·안내</span><button type="button" class="fm-detail-x" data-fmdetailclose aria-label="닫기">✕</button></div>';
       h += '<h3 class="fm-detail-title" id="fmDetailTitle">⚖️ 출처 · 저작권 · 면책 안내</h3>';
@@ -7881,6 +8219,7 @@
       h += '<div class="v6-support-note">🎫 ' + esc(d.cityNote) + '</div>';
       h += '<div class="v6-support-list">' + d.items.map(it => '<div class="v6-support-item"><div class="v6-support-top"><b>' + esc(it.op) + '</b><span class="v6-chip ' + (it.type.indexOf("지연") >= 0 ? "amber" : "mint") + '">' + esc(it.type) + '</span></div><div class="v6-support-desc">' + esc(it.desc) + '</div><a class="v6-support-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.src) + ' 공식 페이지 열기 ↗</a></div>').join("") + '</div>';
       h += '<div class="v6-fare-notes"><b>⚠️ 안내</b><ul><li>링크는 2026-12-20 공식 페이지에서 확인한 주소입니다. 운영시간·전화번호는 운영사 사정으로 바뀔 수 있습니다.</li><li>미확인 도시·운영사는 임의 번호를 적지 않고 <b>공식 홈페이지 확인</b>으로 안내합니다.</li></ul></div>';
+      h += '<div class="v8-pp-entry"><button type="button" class="v6-btn gold" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기">🛂 여권 분실·긴급여권 가이드 보기</button><span class="v8-muted">외교부 passport.go.kr 2026 수수료 · 공항 발급처 · 최단 · 가성비</span></div>';
       card.innerHTML = h;
     }
     function v6OpenModal(type) {
@@ -8533,6 +8872,1702 @@
     }
 // __V6_JS_END__
 
+// __V8_JS_START__
+    /* ══════════════════════════════════════════════════════════════════
+       ⚡ v8 — 실시간 레이더 · 칸별 혼잡도 LED · 빠른 환승 문 배지 · GO 라이브 가이드
+       ══════════════════════════════════════════════════════════════════ */
+    const V8 = {
+      tab: "radar", city: null,
+      data: { transfer: null, tokyo: null, nycStops: null }, loading: {},
+      radar: { timer: 0, tick: 0, busy: false, status: "idle", res: null, vehicles: [], sel: -1, proj: null, mapsvg: "", line: "2", batches: 0, ts: 0 },
+      crowd: { timer: 0, pending: 0, line: "2", res: null, bstation: "Alexanderplatz", bres: null, tline: "긴자", tdir: "A", tday: "holiday", tsel: null },
+      tr: { station: "", query: "" },
+      pp: { cc: "jp", mc: "jp" },
+      sos: { open: false, tab: "send", tpl: "safe", contacts: null, memo: "", editing: null, formOpen: false, cc: null, medcc: "kr", emgcc: "jp", geo: null, geoErr: null, batt: null, battTried: false },
+      go: { on: false, city: "", cs: null, route: null, legs: [], gi: 0, curIdx: 0, watchId: null, manual: false, arrived: false, lastFix: null, timer: 0, progressTimer: 0 }
+    };
+
+    function v8Bi(city, raw) {
+      try { const b = stationBi(city, raw); return b && b.ko != null ? b : { ko: raw, native: "" }; } catch (_) { return { ko: raw, native: "" }; }
+    }
+    function v8LineColor(city, lk) {
+      const L = (D.LINE && D.LINE[city] && D.LINE[city].lines) || {};
+      const m = L[lk];
+      if (m && m.c) return m.c;
+      // palette fallback
+      const pal = ["#ffb020", "#5fe6ff", "#ff6ad5", "#6dffb0", "#b597ff", "#ff7a59", "#ffd23c"];
+      let h = 0; const s = String(lk || ""); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      return pal[h % pal.length];
+    }
+    function v8LineLabel(city, lk) { const lm = lineMeta(city, lk); return lm ? lm.text : lk; }
+    function v8Pad2(n) { n = Math.max(0, Math.floor(n)); return (n < 10 ? "0" : "") + n; }
+    function v8MMSS(sec) { sec = Math.max(0, Math.floor(sec)); return v8Pad2(Math.floor(sec / 60)) + ":" + v8Pad2(sec % 60); }
+    function v8FetchJson(url) {
+      return fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+    }
+    function v8EnsureData(name) {
+      if (V8.data[name]) return Promise.resolve(V8.data[name]);
+      if (V8.loading[name]) return V8.loading[name];
+      const file = { transfer: "./data/v8_transfer.json", tokyo: "./data/v8_tokyo_crowd.json", nycStops: "./data/v8_nyc_stops.json" }[name];
+      V8.loading[name] = v8FetchJson(file).then(d => { V8.data[name] = d; delete V8.loading[name]; return d; })
+        .catch(() => { delete V8.loading[name]; return null; });
+      return V8.loading[name];
+    }
+
+    /* ── 7세그먼트 LED 조각 ───────────────────────────────── */
+    function v8LED(str) { return seg7(String(str), "v8-seg"); }
+
+    /* ── 모달 열기/닫기 ──────────────────────────────────── */
+    function v8OpenModal(tab) {
+      V8.tab = tab || "radar";
+      const m = $("v8Modal"); if (!m) return;
+      m.hidden = false; document.body.classList.add("v6-modal-lock");
+      v8RenderModal();
+    }
+    function v8CloseModal() {
+      const m = $("v8Modal"); if (m) m.hidden = true;
+      document.body.classList.remove("v6-modal-lock");
+      v8RadarStop();
+      if (V8.crowd.timer) { clearInterval(V8.crowd.timer); V8.crowd.timer = 0; }
+    }
+    function v8ModalHeadHTML(title) {
+      return '<div class="v6-modal-head"><div class="v6-modal-title">' + title + '</div>' +
+        '<button type="button" class="v6-modal-x" data-v8close aria-label="닫기">✕</button></div>';
+    }
+    function v8RenderModal() {
+      const card = $("v8Card"); if (!card) return;
+      const tabs = [["radar", "⚡ 실시간 레이더"], ["crowd", "🚋 칸별 혼잡도"], ["transfer", "🎯 빠른 환승 문"], ["passport", "🛂 여권 분실·긴급"]];
+      let h = v8ModalHeadHTML('⚡ 실시간 레이더 · 🚋 혼잡도 · 🎯 환승문');
+      h += '<div class="v6-tabs" role="tablist" aria-label="v8 기능 탭">' + tabs.map(t =>
+        '<button type="button" class="v6-tab' + (V8.tab === t[0] ? " active" : "") + '" data-v8tab="' + t[0] + '" role="tab" aria-selected="' + (V8.tab === t[0]) + '">' + t[1] + '</button>').join("") + '</div>';
+      h += '<div id="v8Body" class="v8-body"></div>';
+      card.innerHTML = h;
+      if (V8.tab === "radar") v8RenderRadarTab();
+      else if (V8.tab === "crowd") v8RenderCrowdTab();
+      else if (V8.tab === "passport") v8RenderPassportTab();
+      else v8RenderTransferTab();
+    }
+    function v8SetTab(tab) {
+      if (!tab || tab === V8.tab) return;
+      v8RadarStop();
+      if (V8.crowd.timer) { clearInterval(V8.crowd.timer); V8.crowd.timer = 0; }
+      V8.tab = tab; v8RenderModal();
+    }
+
+    /* ══════════════════════════════════════════════════════════════════
+       ① ⚡ 실시간 레이더
+       ══════════════════════════════════════════════════════════════════ */
+    const V8_RADAR_SUPPORT = { seoul: 1, berlin: 1, nyc: 1, tokyo: 1, london: 1 };
+    const V8_SEOUL_LINES = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+    const V8_TOKYO_ODPT = { "긴자": "Ginza", "마루노우치": "Marunouchi", "히비야": "Hibiya", "도자이": "Tozai", "치요다": "Chiyoda", "유라쿠초": "Yurakucho", "한조몬": "Hanzomon", "난보쿠": "Namboku", "후쿠토신": "Fukutoshin" };
+
+    function v8RadarStop() {
+      if (V8.radar.timer) { clearInterval(V8.radar.timer); V8.radar.timer = 0; }
+      if (V8.radar.tick) { clearInterval(V8.radar.tick); V8.radar.tick = 0; }
+    }
+    function v8RenderRadarTab() {
+      const body = $("v8Body"); if (!body) return;
+      const city = state.city;
+      const supported = V8_RADAR_SUPPORT[city] || (city === "tokyo");
+      const q = city === "tokyo" ? "tokyo" : city;
+      let h = '';
+      h += '<div class="v8-cityrow">' + ["seoul", "tokyo", "berlin", "nyc", "london"].map(c =>
+        '<button type="button" class="v8-chip' + (city === c ? " active" : "") + '" data-v8radarcity="' + c + '">' + ({ seoul: "🇰🇷 서울", tokyo: "🇯🇵 도쿄", berlin: "🇩🇪 베를린", nyc: "🇺🇸 뉴욕", london: "🇬🇧 런던" }[c]) + '</button>').join("") + '</div>';
+      if (!supported) {
+        h += '<div class="v6-notice">현재 도시(' + esc(cityLabel(city)) + ')는 실시간 열차 위치 데이터가 확인되지 않았습니다. 위 도시 버튼으로 전환해 확인하세요.</div>';
+        body.innerHTML = h; return;
+      }
+      if (city === "seoul") {
+        h += '<div class="v8-chiprow"><span class="v8-chiplab">호선</span>' + V8_SEOUL_LINES.map(l =>
+          '<button type="button" class="v8-chip' + (V8.radar.line === l ? " active" : "") + '" data-v8radarline="' + l + '">' + l + '호선</button>').join("") + '</div>';
+      }
+      h += '<div class="v8-radar-status" id="v8RadarStatus"><span class="v8-badge loading">불러오는 중…</span></div>';
+      h += '<div class="v8-radar-wrap"><div id="v8RadarMap" class="v8-radar-map"></div><div id="v8RadarInfo" class="v8-rinfo"><div class="v8-rinfo-empty">노선 위 열차를 탭하면 <b>다음 역까지</b> LED가 표시됩니다.</div></div></div>';
+      h += '<div class="v8-radar-note" id="v8RadarNote"></div>';
+      body.innerHTML = h;
+      v8RadarInit();
+    }
+    function v8RadarBounds(cs) {
+      let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+      for (const s of Object.keys(cs.geo)) {
+        const g = cs.geo[s]; if (!g) continue;
+        if (g[0] < minLat) minLat = g[0]; if (g[0] > maxLat) maxLat = g[0];
+        if (g[1] < minLng) minLng = g[1]; if (g[1] > maxLng) maxLng = g[1];
+      }
+      return { minLat, maxLat, minLng, maxLng };
+    }
+    function v8MakeProj(geo, keys, W, H, pad) {
+      let minLat = Infinity, maxLat = -Infinity, minLng = Infinity, maxLng = -Infinity;
+      for (const k of keys) { const g = geo[k]; if (!g) continue; if (g[0] < minLat) minLat = g[0]; if (g[0] > maxLat) maxLat = g[0]; if (g[1] < minLng) minLng = g[1]; if (g[1] > maxLng) maxLng = g[1]; }
+      if (!isFinite(minLat)) { minLat = 0; maxLat = 1; minLng = 0; maxLng = 1; }
+      const lat0 = (minLat + maxLat) / 2;
+      const kx = Math.cos(lat0 * Math.PI / 180);
+      const spanX = Math.max(1e-6, (maxLng - minLng) * kx), spanY = Math.max(1e-6, (maxLat - minLat));
+      const sc = Math.min((W - pad * 2) / spanX, (H - pad * 2) / spanY);
+      const ox = (W - spanX * sc) / 2, oy = (H - spanY * sc) / 2;
+      return function (lat, lng) { return [ox + ((lng - minLng) * kx) * sc, oy + (maxLat - lat) * sc]; };
+    }
+    function v8RadarBuildMap(city, cs) {
+      const W = 720, H = 468, pad = 18;
+      const keys = cs.stations.filter(s => cs.geo[s]);
+      const proj = v8MakeProj(cs.geo, keys, W, H, pad);
+      let h = '<svg id="v8RadarSvg" viewBox="0 0 ' + W + ' ' + H + '" class="v8-radar-svg" role="img" aria-label="' + esc(cityLabel(city)) + ' 실시간 레이더 지도">';
+      h += '<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#040810"/>';
+      for (let gx = 60; gx < W; gx += 60) h += '<line x1="' + gx + '" y1="0" x2="' + gx + '" y2="' + H + '" stroke="#14304a" stroke-width="0.6" stroke-opacity="0.5"/>';
+      for (let gy = 60; gy < H; gy += 60) h += '<line x1="0" y1="' + gy + '" x2="' + W + '" y2="' + gy + '" stroke="#14304a" stroke-width="0.6" stroke-opacity="0.5"/>';
+      for (const lk of Object.keys(cs.lines)) {
+        const seq = cs.lines[lk].stations; if (!seq || seq.length < 2) continue;
+        const col = v8LineColor(city, lk);
+        let pts = [];
+        for (const s of seq) { const g = cs.geo[s]; if (!g) continue; const p = proj(g[0], g[1]); pts.push(p[0].toFixed(1) + "," + p[1].toFixed(1)); }
+        if (pts.length < 2) continue;
+        h += '<polyline class="v8-rl" points="' + pts.join(" ") + '" fill="none" stroke="' + col + '" stroke-width="1.9" stroke-opacity="' + (cs.lines[lk].loop ? "0.88" : "0.68") + '" stroke-linejoin="round" stroke-linecap="round"/>';
+      }
+      for (const s of keys) {
+        const g = cs.geo[s]; const p = proj(g[0], g[1]);
+        const xf = (cs.stationLines[s] || []).length > 1;
+        h += '<circle class="v8-st' + (xf ? " xf" : "") + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (xf ? 2.1 : 1.3) + '" fill="' + (xf ? "#ffffff" : "#9fc7e6") + '" fill-opacity="' + (xf ? "0.85" : "0.4") + '"/>';
+      }
+      h += '<g id="v8RadarVeh"></g></svg>';
+      return { svg: h, proj, W, H };
+    }
+    function v8RadarInit() {
+      const city = state.city, cs = getCity(city);
+      const map = $("v8RadarMap"); if (!map || !cs || !cs.lines) return;
+      const built = v8RadarBuildMap(city, cs);
+      map.innerHTML = built.svg;
+      V8.radar.proj = built.proj;
+      V8.radar.cs = cs; V8.radar.calcities = city;
+      V8.radar.vehicles = []; V8.radar.sel = -1; V8.radar.status = "idle"; V8.radar.res = null; V8.radar.busy = false;
+      V8.radar.mapsvg = built.svg;
+      v8RadarNote();
+      v8RenderRadarInfo();
+      v8RadarLoad();
+      v8RadarStop();
+      V8.radar.timer = setInterval(() => { if (!$("v8Modal") || $("v8Modal").hidden || V8.tab !== "radar") { v8RadarStop(); return; } v8RadarLoad(); }, 15000);
+      V8.radar.tick = setInterval(v8RadarTick, 100);
+    }
+    function v8RadarNote() {
+      const el = $("v8RadarNote"); if (!el) return;
+      const city = state.city;
+      const notes = {
+        seoul: "🇰🇷 출처: 서울 열린데이터광장 OA-12601 서울시 지하철 실시간 열차 위치정보(1~9호선). 🔑 인증키가 필요해 무료 Cloudflare Worker(apps/collab-realtime-worker) 프록시로만 호출합니다. Worker 미설정 시 가짜 데이터를 표시하지 않습니다.",
+        berlin: "🇩🇪 출처: BVG radar (v6.bvg.transport.rest · 키 불필요 · 브라우저 직접 호출 · 실시간). 지하철(U)·S-Bahn·지역열차 등 철도 차량을 노선 색으로 표시합니다.",
+        nyc: "🇺🇸 출처: MTA GTFS-RT VehiclePosition + TripUpdate (무료·키 없음 · 실시간). MTA 지하철은 차상 GPS 가 없어 정차역·상태와 정차 시각으로 위치를 보간합니다(추정 아님 · MTA 예측값 기반).",
+        tokyo: "🇯🇵 출처: ODPT (odpt:Train) — 무료 consumerKey 필요. Worker 에 ODPT_TOKEN 을 등록하면 실시간 열차 위치를 표시합니다. 도쿄메트로는 공개 실시간 위치 API 가 없어 미설정 시 표시하지 않습니다.",
+        london: "🇬🇧 TfL 은 지하철 열차의 실시간 위경도를 공개하지 않습니다(공식 답변). 버스 실시간 위치는 DfT Bus Open Data(SIRI-VM) 키가 필요하며 아직 연동하지 않았습니다 — 데이터 없음."
+      };
+      el.innerHTML = notes[city] || "";
+    }
+    function v8RadarStatusHTML(res) {
+      const el = $("v8RadarStatus"); if (!el) return;
+      if (!res) { el.innerHTML = '<span class="v8-badge loading">불러오는 중…</span>'; return; }
+      if (res.ok) {
+        el.innerHTML = '<span class="v8-badge live">🟢 실시간</span> <span class="v8-muted">' + esc(res.source || "") + ' · ' + (res.count || 0) + '대 · ' + new Date().toTimeString().slice(0, 8) + ' 갱신</span>';
+      } else {
+        const req = res.requires ? (' · 🔑 ' + esc(res.requires)) : '';
+        el.innerHTML = '<span class="v8-badge none">' + (res.reason === "worker_not_configured" ? "🔑 Worker 키 필요" : res.reason === "unavailable" ? "데이터 없음" : "불러오기 실패") + '</span> <span class="v8-muted">' + esc(res.message || res.reason || "") + req + '</span>';
+      }
+    }
+    function v8RadarLoad() {
+      const city = state.city, cs = V8.radar.cs;
+      if (!cs || (V8.radar.calcities !== city)) return;
+      const CR = window.CollabRealtime;
+      if (!CR || typeof CR.fetchRadar !== "function") { v8RadarStatusHTML({ ok: false, reason: "client_missing", message: "realtime-client.js v8 함수 없음" }); return; }
+      if (V8.radar.busy) return;
+      V8.radar.busy = true;
+      const finish = (res) => { V8.radar.busy = false; if (V8.radar.calcities !== city || !$("v8Modal") || V8.tab !== "radar") return; v8RadarApply(res); };
+      if (city === "berlin") {
+        const b = v8RadarBounds(cs);
+        const bbox = { north: +(b.maxLat + 0.02).toFixed(4), south: +(b.minLat - 0.02).toFixed(4), west: +(b.minLng - 0.02).toFixed(4), east: +(b.maxLng + 0.02).toFixed(4) };
+        CR.fetchRadar({ city: "berlin", bbox: bbox, results: 150 }).then(finish).catch(e => finish({ ok: false, reason: "network_error", message: String(e && e.message || e) }));
+      } else if (city === "nyc") {
+        v8EnsureData("nycStops").then(d => {
+          CR.fetchRadar({ city: "nyc", stops: d ? d.stops : {} }).then(finish).catch(e => finish({ ok: false, reason: "network_error", message: String(e && e.message || e) }));
+        });
+      } else if (city === "seoul") {
+        CR.fetchRadar({ city: "seoul", line: V8.radar.line }).then(finish).catch(e => finish({ ok: false, reason: "network_error", message: String(e && e.message || e) }));
+      } else if (city === "tokyo") {
+        CR.fetchRadar({ city: "tokyo", line: V8_TOKYO_ODPT[V8.radar.line] || V8.radar.line }).then(finish).catch(e => finish({ ok: false, reason: "network_error", message: String(e && e.message || e) }));
+      } else if (city === "london") {
+        CR.fetchRadar({ city: "london" }).then(finish);
+      } else { finish({ ok: false, reason: "unsupported_city", message: "지원하지 않는 도시" }); }
+    }
+    function v8Interp(ga, gb, t) { return [ga[0] + (gb[0] - ga[0]) * t, ga[1] + (gb[1] - ga[1]) * t]; }
+    function v8SeoulVehicles(cs, trains, lineKey) {
+      const seq = (cs.lines[lineKey] || {}).stations || [];
+      const idxOf = (nm) => {
+        if (idxOf.cache == null) {}
+        let i = seq.indexOf(nm);
+        if (i >= 0) return i;
+        const clean = String(nm || "").replace(/종착$/, "").trim();
+        return seq.findIndex(s => s === clean || s.startsWith(clean + " ") || v8Bi(cs.city, s).ko === clean);
+      };
+      const out = [];
+      for (const t of trains) {
+        const i = seq.indexOf(t.station) >= 0 ? seq.indexOf(t.station) : idxOf(t.station);
+        if (i < 0) continue;
+        const term = String(t.terminus || "").replace(/종착$/, "").trim();
+        let ti = seq.indexOf(term); if (ti < 0 && term) ti = seq.findIndex(s => v8Bi(cs.city, s).ko === term || v8Bi(cs.city, s).native === term);
+        let dir = (ti >= 0 && ti !== i) ? (ti > i ? 1 : -1) : (String(t.updn) === "1" ? 1 : -1);
+        const st = String(t.status);
+        let aI = i, bI = i + dir, prog = 0.3;
+        if (st === "1") { aI = i; bI = i; prog = 0; }
+        else if (st === "0") { aI = i - dir; bI = i; prog = 0.82; }
+        else if (st === "2") { aI = i; bI = i + dir; prog = 0.2; }
+        else if (st === "3") { aI = i; bI = i + dir; prog = 0.5; }
+        else if (st === "4") { aI = i; bI = i + dir; prog = 0.82; }
+        else if (st === "5") { aI = i; bI = i + dir; prog = 0.95; }
+        aI = Math.max(0, Math.min(seq.length - 1, aI)); bI = Math.max(0, Math.min(seq.length - 1, bI));
+        const ga = cs.geo[seq[aI]], gb = cs.geo[seq[bI]];
+        if (!ga || !gb) continue;
+        const ll = v8Interp(ga, gb, prog);
+        const nextStation = (bI !== aI) ? seq[bI] : (seq[i + dir] || seq[i]);
+        const next = v8Bi(cs.city, nextStation);
+        const dest = ti >= 0 ? v8Bi(cs.city, seq[ti]).ko : term;
+        out.push({
+          id: "seoul|" + lineKey + "|" + (t.trainNo || out.length), line: lineKey, product: "subway",
+          direction: dest + " 방면", lat: ll[0], lng: ll[1], nextStop: next.ko + (next.native ? " (" + next.native + ")" : ""),
+          etaSec: null, etaAt: null, badge: "live", station: t.station, trainNo: t.trainNo, status: st
+        });
+      }
+      return out;
+    }
+    function v8RadarApply(res) {
+      V8.radar.res = res; V8.radar.ts = Date.now();
+      v8RadarStatusHTML(res);
+      const city = state.city, cs = V8.radar.cs;
+      let vlist = [];
+      if (res.ok) {
+        if (city === "seoul") vlist = v8SeoulVehicles(cs, res.trains || [], V8.radar.line);
+        else if (city === "nyc") {
+          const valid = new Set(Object.keys(cs.lines));
+          vlist = (res.vehicles || []).filter(v => valid.has(v.line) || valid.has(v.line.replace(/-.*$/, ""))).map((v, i) => Object.assign({}, v, {
+            etaAt: v.etaSec != null ? Date.now() + v.etaSec * 1000 : null
+          }));
+        } else if (city === "berlin") {
+          const lineSet = new Set(Object.keys(cs.lines));
+          const rail = new Set(["subway", "suburban", "regional", "express"]);
+          vlist = (res.vehicles || []).filter(v => (lineSet.has(v.line)) || rail.has(v.product)).map(v => Object.assign({}, v, {
+            etaAt: v.etaSec != null ? Date.now() + v.etaSec * 1000 : null
+          }));
+        } else vlist = res.vehicles || [];
+      }
+      // merge with existing (lerp target)
+      const prev = {}; for (const v of V8.radar.vehicles) prev[v.id] = v;
+      V8.radar.vehicles = vlist.map(v => {
+        const old = prev[v.id];
+        const nv = Object.assign({}, v, { tlat: v.lat, tlng: v.lng, color: v8LineColor(city, v.line) });
+        if (old) { nv.lat = old.lat; nv.lng = old.lng; nv.etaAt = v.etaAt != null ? v.etaAt : old.etaAt; }
+        return nv;
+      });
+      V8.radar.batches++;
+      v8RadarDrawVeh();
+      v8RenderRadarInfo();
+    }
+    function v8RadarDrawVeh() {
+      const g = document.getElementById("v8RadarVeh"); if (!g) return;
+      const proj = V8.radar.proj; if (!proj) return;
+      let h = "";
+      V8.radar.vehicles.forEach((v, i) => {
+        const p = proj(v.lat, v.lng);
+        const sel = V8.radar.sel === i;
+        h += '<g class="v8-veh-g' + (sel ? " sel" : "") + '" data-v8veh="' + i + '" transform="translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')">' +
+          '<circle class="v8-veh-hit" r="12" fill="transparent"/>' +
+          (sel ? '<circle class="v8-veh-ring" r="10" fill="none" stroke="' + v.color + '" stroke-width="2"/>' : "") +
+          '<circle class="v8-veh-dot" r="' + (sel ? 6.2 : 4.8) + '" fill="' + v.color + '" stroke="#04070d" stroke-width="1.4"/></g>';
+      });
+      g.innerHTML = h;
+    }
+    function v8RadarTick() {
+      if (!$("v8Modal") || $("v8Modal").hidden || V8.tab !== "radar") return;
+      if (V8.radar.calcities !== state.city) { v8RadarInit(); return; }
+      const proj = V8.radar.proj; if (!proj) return;
+      const g = document.getElementById("v8RadarVeh"); if (!g) return;
+      let moved = false;
+      for (let i = 0; i < V8.radar.vehicles.length; i++) {
+        const v = V8.radar.vehicles[i];
+        const dlat = v.tlat - v.lat, dlng = v.tlng - v.lng;
+        if (Math.abs(dlat) > 1e-7 || Math.abs(dlng) > 1e-7) { v.lat += dlat * 0.08; v.lng += dlng * 0.08; moved = true; }
+        const p = proj(v.lat, v.lng);
+        const el = g.children[i];
+        if (el) el.setAttribute("transform", "translate(" + p[0].toFixed(1) + " " + p[1].toFixed(1) + ")");
+      }
+      if (V8.radar.sel >= 0) v8RadarUpdateInfoLive();
+    }
+    function v8RenderRadarInfo() {
+      const el = $("v8RadarInfo"); if (!el) return;
+      const i = V8.radar.sel;
+      if (i < 0 || !V8.radar.vehicles[i]) {
+        el.innerHTML = '<div class="v8-rinfo-empty">노선 위 열차를 탭하면 <b>다음 역까지</b> LED가 표시됩니다.</div>';
+        return;
+      }
+      const v = V8.radar.vehicles[i], city = state.city;
+      const b = v.nextStop ? { ko: v.nextStop.replace(/\s*\([^()]*\)\s*$/, ""), native: (v.nextStop.match(/\(([^()]*)\)\s*$/) || [])[1] || "" } : { ko: "—", native: "" };
+      el.innerHTML = '<div class="v8-rinfo-head"><span class="line-badge" style="background:' + v.color + '">' + esc(v8LineLabel(city, v.line)) + '</span>' +
+        '<span class="v8-rinfo-dest">' + esc(v.direction || "") + '</span></div>' +
+        '<div class="v8-rinfo-ledwrap"><span class="v8-rinfo-cap">다음 역까지</span><span id="v8RinfoLed">' + (v.etaAt != null ? v8LED(v8MMSS(Math.max(0, (v.etaAt - Date.now()) / 1000))) : '<span class="v8-eta-na">도착 시각 —</span>') + '</span></div>' +
+        '<div class="v8-rinfo-next">🚉 다음 역 <b>' + esc(b.ko) + '</b>' + (b.native && b.native !== b.ko ? ' <span class="v8-muted">(' + esc(b.native) + ')</span>' : '') + '</div>' +
+        (v.etaAt == null ? '<div class="v8-muted v8-rinfo-note">이 소스는 도착 시각을 제공하지 않습니다 — 실시간 도착 보드의 🟢 정보를 참고하세요.</div>' : '');
+    }
+    function v8RadarUpdateInfoLive() {
+      const i = V8.radar.sel; const v = V8.radar.vehicles[i]; if (!v) return;
+      const led = document.getElementById("v8RinfoLed");
+      if (led && v.etaAt != null) {
+        const left = Math.max(0, Math.round((v.etaAt - Date.now()) / 1000));
+        led.innerHTML = v8LED(v8MMSS(left));
+      }
+    }
+    function v8RadarPickVehicle(i) {
+      if (V8.radar.sel === i) return;
+      V8.radar.sel = i;
+      v8RadarDrawVeh();
+      v8RenderRadarInfo();
+    }
+
+    /* ══════════════════════════════════════════════════════════════════
+       ② 🚋 칸별 혼잡도 LED 바
+       ══════════════════════════════════════════════════════════════════ */
+    function v8LevelColor(lv) {
+      return ["#2b3a4a", "#3fd0ff", "#5dff9d", "#b6ff4d", "#ffd23c", "#ff9a3c", "#ff4567"][Math.max(0, Math.min(6, lv | 0))];
+    }
+    function v8LevelName(lv) {
+      return ["—", "여유(座席)", "여유", "보통", "혼잡", "매우 혼잡", "압박(최대)"][Math.max(0, Math.min(6, lv | 0))];
+    }
+    function v8RateColor(rate) {
+      if (rate == null) return "#2b3a4a";
+      if (rate < 50) return "#5dff9d"; if (rate < 80) return "#b6ff4d"; if (rate < 110) return "#ffd23c"; if (rate < 150) return "#ff9a3c"; return "#ff4567";
+    }
+    function v8GradeToLevel(g) {
+      if (g == null || g === "") return 0;
+      const s = String(g);
+      if (/^\d+$/.test(s)) return Math.max(0, Math.min(6, parseInt(s, 10)));
+      if (s.indexOf("매우") >= 0 || s.indexOf("최대") >= 0 || s.indexOf("혼잡도 높음") >= 0) return 6;
+      if (s.indexOf("혼잡") >= 0) return 4;
+      if (s.indexOf("보통") >= 0) return 3;
+      if (s.indexOf("여유") >= 0) return 2;
+      return 0;
+    }
+    function v8CrowdCityRow(city) {
+      return '<div class="v8-cityrow">' + ["seoul", "berlin", "tokyo", "london", "nyc"].map(c =>
+        '<button type="button" class="v8-chip' + (city === c ? " active" : "") + '" data-v8crowdcity="' + c + '">' + ({ seoul: "🇰🇷 서울", berlin: "🇩🇪 베를린", tokyo: "🇯🇵 도쿄", london: "🇬🇧 런던", nyc: "🇺🇸 뉴욕" }[c]) + '</button>').join("") + '</div>';
+    }
+    function v8RenderCrowdTab() {
+      const body = $("v8Body"); if (!body) return;
+      const city = state.city;
+      let h = v8CrowdCityRow(city);
+      if (city === "seoul") {
+        h += '<div class="v8-chiprow"><span class="v8-chiplab">실시간 지원</span>' + ["2", "4", "5", "7"].map(l =>
+          '<button type="button" class="v8-chip' + (V8.crowd.line === l ? " active" : "") + '" data-v8crowdline="' + l + '">' + l + '호선</button>').join("") +
+          '<span class="v8-badge live">🟢 실시간</span></div>';
+        h += '<div id="v8CrowdBody"><div class="v8-loading">서울교통공사 실시간 칸별 혼잡도를 불러오는 중…</div></div>';
+        h += '<div class="v8-radar-note">🇰🇷 출처: 서울교통공사_실시간 지하철 혼잡도 정보 (data.go.kr 15179296 · 2026-12-03 개방 · 무료 자동승인 · 2·4·5·7호선 · 1~10번째 칸별 혼잡도 등급·혼잡률). 🔑 공공데이터포털 인증키가 필요해 Worker 프록시로만 호출합니다.</div>';
+        body.innerHTML = h; v8CrowdLoadSeoul();
+      } else if (city === "berlin") {
+        const tbl = (window.CollabRealtime && window.CollabRealtime.tables && window.CollabRealtime.tables.berlin) || {};
+        const names = Object.keys(tbl);
+        if (names.indexOf(V8.crowd.bstation) < 0) V8.crowd.bstation = names.indexOf("Alexanderplatz") >= 0 ? "Alexanderplatz" : (names[0] || "");
+        h += '<div class="v8-chiprow"><span class="v8-chiplab">역</span><select id="v8CrowdBStation" class="v8-select" aria-label="베를린 역 선택">' +
+          names.map(n => '<option' + (n === V8.crowd.bstation ? " selected" : "") + '>' + esc(n) + '</option>').join("") + '</select>' +
+          '<span class="v8-badge live">🟢 실시간·BVG 예상</span></div>';
+        h += '<div id="v8CrowdBody"><div class="v8-loading">BVG 예상 혼잡도를 불러오는 중…</div></div>';
+        h += '<div class="v8-radar-note">🇩🇪 출처: BVG API occupancy (v6.bvg.transport.rest 노출 · 출발편별 예상 혼잡도 low/medium/high — 칸별이 아닌 열차 단위).</div>';
+        body.innerHTML = h; v8CrowdLoadBerlin();
+      } else if (city === "tokyo") {
+        v8EnsureData("tokyo").then(d => {
+          if (!$("v8Body")) return;
+          const body2 = $("v8Body"); if (!body2 || state.city !== "tokyo" || V8.tab !== "crowd") return;
+          body2.innerHTML = v8CrowdCityRow("tokyo") + v8TokyoCrowdHTML(d);
+          v8TokyoCrowdBind();
+        });
+        body.innerHTML = h + '<div class="v8-loading">도쿄메트로 Metro CrowdNavi 통계 히트맵을 불러오는 중…</div>';
+      } else if (city === "london") {
+        body.innerHTML = h + v8CrowdUnavailable("🇬🇧 런던", "TfL crowding 엔드포인트(/StopPoint/{id}/Crowding, /crowding/{Naptan}/Live)는 존재하나 TfL 데이터 피드 공지(2026-01-26)에 미복구 목록으로 남아 있어 현재 응답 상태가 미확인입니다.", true);
+      } else if (city === "nyc") {
+        body.innerHTML = h + v8CrowdUnavailable("🇺🇸 뉴욕", "MTA 는 공개 혼잡도 API 를 제공하지 않습니다(Google Maps 칸별 혼잡도는 비공개 기관 데이터).", false);
+      } else {
+        body.innerHTML = h + v8CrowdUnavailable("🌍 " + esc(cityLabel(city)), "이 도시는 칸별 혼잡도 공개 데이터가 확인되지 않았습니다.", false);
+      }
+    }
+    function v8CrowdUnavailable(label, msg, tfl) {
+      return '<div class="v8-fallback-card"><div class="v8-fallback-t">' + label + ' 혼잡도 — 데이터 미확인</div>' +
+        '<div class="v8-fallback-m">' + esc(msg) + '</div>' +
+        '<div class="v8-fallback-f">⏱ <b>배차 추정 폴백</b> — 실시간 도착 보드에서 평균 배차 기반 <b>⏱ 배차 추정</b>을 계속 사용합니다. 혼잡도를 추측해서 표시하지 않습니다.</div></div>';
+    }
+    function v8CrowdLoadSeoul() {
+      const CR = window.CollabRealtime, city = state.city;
+      const el = $("v8CrowdBody"); if (!el) return;
+      if (!CR || typeof CR.fetchCrowding !== "function") { el.innerHTML = '<div class="v8-fallback-card">realtime-client v8 없음</div>'; return; }
+      const line = V8.crowd.line;
+      el.innerHTML = '<div class="v8-loading">' + line + '호선 실시간 칸별 혼잡도를 불러오는 중…</div>';
+      CR.fetchCrowding({ city: "seoul", line: line }).then(res => {
+        if (state.city !== "seoul" || V8.tab !== "crowd" || V8.crowd.line !== line) return;
+        const el2 = $("v8CrowdBody"); if (!el2) return;
+        if (!res.ok) {
+          const needKey = res.reason === "worker_not_configured";
+          el2.innerHTML = '<div class="v8-fallback-card">' +
+            '<div class="v8-fallback-t">' + (needKey ? "🔑 서울 실시간 칸별 혼잡도 — Worker 키 필요" : "⚠ 불러오기 실패") + '</div>' +
+            '<div class="v8-fallback-m">' + esc(res.message || res.reason || "") + '</div>' +
+            (needKey ? '<div class="v8-fallback-steps"><b>켜는 방법 (무료)</b><ol>' +
+              '<li>공공데이터포털(data.go.kr) — <b>서울교통공사_실시간 지하철 혼잡도 정보(15179296)</b> 활용신청 (무료·자동승인)</li>' +
+              '<li>apps/collab-realtime-worker 에 <code>wrangler secret put DATA_GO_KR_KEY</code> 등록</li>' +
+              '<li><code>wrangler deploy</code> 후 페이지에 <code>window.REALTIME_API_BASE = "https://…workers.dev"</code> 설정</li></ol></div>' : '') +
+            '<div class="v8-fallback-f">⏱ 지금은 <b>배차 추정 폴백</b>으로 안내합니다 — 추측 혼잡도를 만들지 않습니다.</div></div>';
+          return;
+        }
+        el2.innerHTML = v8SeoulCrowdHTML(res);
+      }).catch(e => { const el2 = $("v8CrowdBody"); if (el2) el2.innerHTML = '<div class="v8-fallback-card">불러오기 실패: ' + esc(String(e && e.message || e)) + '</div>'; });
+    }
+    function v8SeoulCrowdHTML(res) {
+      if (!res.trains || !res.trains.length) {
+        return '<div class="v8-fallback-card"><div class="v8-fallback-t">🚋 ' + esc(res.line) + ' 지금 운행 중인 열차가 없습니다</div><div class="v8-fallback-m">운행 시간대가 아니거나 API 응답이 비어 있습니다. 잠시 후 다시 시도하세요.</div></div>';
+      }
+      let h = '<div class="v8-crowd-list">';
+      const list = res.trains.slice(0, 14);
+      list.forEach((t, i) => {
+        let minI = -1, minV = Infinity;
+        for (let c = 0; c < 10; c++) {
+          const rt = t.rates && t.rates[c] != null ? t.rates[c] : null;
+          const lv = v8GradeToLevel(t.grades && t.grades[c]);
+          const score = rt != null ? rt : (lv ? lv * 30 : Infinity);
+          if (score < minV) { minV = score; minI = c; }
+        }
+        let bars = '';
+        for (let c = 0; c < 10; c++) {
+          const rt = t.rates && t.rates[c] != null ? t.rates[c] : null;
+          const lv = v8GradeToLevel(t.grades && t.grades[c]);
+          const col = rt != null ? v8RateColor(rt) : v8LevelColor(lv || 0);
+          const height = rt != null ? Math.max(14, Math.min(100, 18 + rt * 0.62)) : (lv ? 16 + lv * 14 : 10);
+          const best = c === minI;
+          bars += '<div class="v8-car' + (best ? " best" : "") + '" title="' + (c + 1) + '번 칸 ' + (rt != null ? Math.round(rt) + '%' : '') + ' · ' + esc(t.grades && t.grades[c] != null ? t.grades[c] : '') + '">' +
+            '<div class="v8-car-bar" style="height:' + height.toFixed(0) + '%;background:' + col + ';box-shadow:0 0 8px ' + col + '99"></div>' +
+            '<span class="v8-car-n">' + (c + 1) + '</span>' + (best ? '<span class="v8-car-star">★</span>' : '') + '</div>';
+        }
+        const bestRate = t.rates && t.rates[minI] != null ? ' · 혼잡률 ' + Math.round(t.rates[minI]) + '%' : '';
+        h += '<div class="v8-train-card">' +
+          '<div class="v8-train-head"><span class="line-badge" style="background:' + v8LineColor("seoul", V8.crowd.line) + '">' + V8.crowd.line + '</span>' +
+          '<b>열차 ' + esc(t.trainNo) + '</b><span class="v8-muted">' + esc(t.nowStation || "") + ' → ' + esc(t.nextStation || "") + (t.dir ? ' · ' + esc(t.dir) : '') + '</span></div>' +
+          '<div class="v8-bars" role="img" aria-label="1~10번 칸 혼잡도">' + bars + '</div>' +
+          '<div class="v8-reco">⭐ 제일 한산한 칸: <b>' + (minI + 1) + '번 칸</b>' + esc(bestRate) + ' <span class="v8-muted">· 출입문은 그 칸 가운데 문 쪽</span></div>' +
+          '</div>';
+      });
+      h += '</div>';
+      return h;
+    }
+    function v8CrowdLoadBerlin() {
+      const CR = window.CollabRealtime, el = $("v8CrowdBody"); if (!el) return;
+      el.innerHTML = '<div class="v8-loading">BVG 예상 혼잡도를 불러오는 중…</div>';
+      CR.fetchCrowding({ city: "berlin", stationName: V8.crowd.bstation }).then(res => {
+        if (state.city !== "berlin" || V8.tab !== "crowd") return;
+        const e2 = $("v8CrowdBody"); if (!e2) return;
+        if (!res.ok) { e2.innerHTML = '<div class="v8-fallback-card"><div class="v8-fallback-t">⚠ ' + esc(res.message || res.reason) + '</div></div>'; return; }
+        const rows = (res.departures || []).map(d => {
+          const lv = d.level || 0;
+          const blocks = [1, 2, 3, 4, 5, 6].map(b => '<i class="v8-lvblk' + (b <= lv ? " on" : "") + '" style="' + (b <= lv ? 'background:' + v8LevelColor(lv) : '') + '"></i>').join("");
+          return '<div class="v8-berlin-row"><span class="v8-berlin-line" style="border-color:' + v8LineColor("berlin", d.line) + '">' + esc(d.line) + '</span>' +
+            '<span class="v8-berlin-dir">' + esc(d.direction || "") + '</span>' +
+            '<span class="v8-berlin-min">' + (d.minutes == null ? "—" : d.minutes + "분") + '</span>' +
+            '<span class="v8-berlin-occ"><span class="v8-lvblocks">' + blocks + '</span><em>' + (d.occupancy ? ({ low: "여유", medium: "보통", high: "혼잡" }[d.occupancy] || d.occupancy) : "정보 없음") + '</em></span></div>';
+        }).join("");
+        e2.innerHTML = '<div class="v8-crowd-list">' + (rows || '<div class="v8-loading">출발 정보 없음</div>') + '</div>' +
+          '<div class="v8-radar-note">열차 단위 예상 혼잡도입니다(칸별 아님). occupancy 가 없는 편은 "정보 없음"으로 표시합니다.</div>';
+      }).catch(e => { const e2 = $("v8CrowdBody"); if (e2) e2.innerHTML = '<div class="v8-fallback-card">불러오기 실패: ' + esc(String(e && e.message || e)) + '</div>'; });
+    }
+    function v8TokyoCrowdHTML(d) {
+      if (!d || !d.lines) return '<div class="v8-fallback-card">도쿄 통계 데이터를 불러오지 못했습니다.</div>';
+      const lines = Object.keys(d.lines);
+      if (!d.lines[V8.crowd.tline]) V8.crowd.tline = lines[0];
+      const ln = d.lines[V8.crowd.tline];
+      const dirs = Object.keys(ln.dirs);
+      if (!ln.dirs[V8.crowd.tdir]) V8.crowd.tdir = dirs[0];
+      const dd = ln.dirs[V8.crowd.tdir];
+      const dayObj = dd[V8.crowd.tday] || dd.holiday || dd.weekday;
+      const cs = getCity("tokyo");
+      const koOfJa = (ja) => {
+        if (!cs || !cs.stations) return ja;
+        if (!v8TokyoCrowdHTML.map) v8TokyoCrowdHTML.map = {};
+        if (!v8TokyoCrowdHTML.map.tokyo) {
+          const m = {};
+          for (const s of cs.stations) { const b = v8Bi("tokyo", s); if (b.native) m[b.native] = b.ko; }
+          v8TokyoCrowdHTML.map.tokyo = m;
+        }
+        return v8TokyoCrowdHTML.map.tokyo[ja] || ja;
+      };
+      let h = '<div class="v8-chiprow"><span class="v8-chiplab">노선</span>' + lines.map(k =>
+        '<button type="button" class="v8-chip' + (V8.crowd.tline === k ? " active" : "") + '" data-v8tline="' + esc(k) + '">' + esc(d.lines[k].ko) + '</button>').join("") + '</div>';
+      h += '<div class="v8-chiprow"><span class="v8-chiplab">방면</span>' + dirs.map(k =>
+        '<button type="button" class="v8-chip' + (V8.crowd.tdir === k ? " active" : "") + '" data-v8tdir="' + esc(k) + '">' + esc(dd[k] ? dd[k].ja : k) + ' <span class="v8-muted">' + esc(dd[k] ? dd[k].en : "") + '</span></button>').join("") +
+        '<span class="v8-chiplab" style="margin-left:6px">구분</span>' +
+        [["weekday", "平日"], ["holiday", "休日"]].map(x => '<button type="button" class="v8-chip' + (V8.crowd.tday === x[0] ? " active" : "") + '" data-v8tday="' + x[0] + '">' + x[1] + '</button>').join("") + '</div>';
+      h += '<div class="v8-stat-bar"><span class="v8-badge stats">📊 통계 (실시간 아님)</span> <span class="v8-muted">' + esc(ln.ja) + ' (' + esc(ln.ko) + ') · 최근 5일 평균 · ' + esc((dayObj.updated || "").replace(/-/g, ".")) + ' 기준 · 東京メトロ Metro CrowdNavi</span></div>';
+      const times = dayObj.times || [];
+      // current column
+      const now = new Date();
+      const curMin = now.getHours() * 60 + now.getMinutes();
+      let curCol = -1;
+      for (let i = 0; i < times.length; i++) {
+        const p = String(times[i]).split(":"); const mm = (+p[0]) * 60 + (+p[1]);
+        if (curMin >= mm - 15 && curMin < mm + 15) curCol = i;
+      }
+      h += '<div class="v8-heat-scroll"><table class="v8-heat" aria-label="도쿄메트로 혼잡 통계 히트맵"><thead><tr><th class="v8-heat-st">역 / 시간</th>' +
+        times.map((t, i) => '<th class="' + (i === curCol ? "now" : "") + '">' + esc(t.slice(0, 2)) + '</th>').join("") + '</tr></thead><tbody>';
+      (dayObj.rows || []).forEach((r, ri) => {
+        const ko = koOfJa(r[1]);
+        h += '<tr class="v8-heat-row' + (V8.crowd.tsel === r[1] ? " sel" : "") + '" data-v8trow="' + ri + '"><td class="v8-heat-st"><b>' + esc(ko) + '</b><span>' + esc(r[1]) + '</span></td>';
+        for (let i = 0; i < times.length; i++) {
+          const lv = parseInt(String(r[2]).charAt(i), 10) || 0;
+          h += '<td class="' + (i === curCol ? "now" : "") + '" style="background:' + v8LevelColor(lv) + '" title="' + esc(times[i]) + ' Lv ' + lv + '"></td>';
+        }
+        h += '</tr>';
+      });
+      h += '</tbody></table></div>';
+      // detail panel for selected station
+      if (V8.crowd.tsel) {
+        const row = (dayObj.rows || []).find(r => r[1] === V8.crowd.tsel);
+        if (row) {
+          const ko = koOfJa(row[1]);
+          let bars = '';
+          for (let i = 0; i < times.length; i++) {
+            const lv = parseInt(String(row[2]).charAt(i), 10) || 0;
+            bars += '<div class="v8-tbar' + (i === curCol ? " now" : "") + '" title="' + esc(times[i]) + ' Lv ' + lv + '"><i style="height:' + (lv ? lv * 15 : 4) + '%;background:' + v8LevelColor(lv) + '"></i></div>';
+          }
+          const curLv = curCol >= 0 ? (parseInt(String(row[2]).charAt(curCol), 10) || 0) : 0;
+          h += '<div class="v8-tdetail"><div class="v8-tdetail-head">🚉 <b>' + esc(ko) + '</b> <span class="v8-muted">(' + esc(row[1]) + ')</span>' +
+            (curCol >= 0 ? ' · 지금(' + esc(times[curCol]) + ') Level ' + curLv + ' — ' + esc(v8LevelName(curLv)) : '') + '</div>' +
+            '<div class="v8-tbars">' + bars + '</div>' +
+            '<div class="v8-tlegend"><span>Lv1 여유</span><span>Lv2</span><span>Lv3</span><span>Lv4</span><span>Lv5</span><span>Lv6 압박</span></div></div>';
+        }
+      }
+      h += '<div class="v8-radar-note">🇯🇵 출처: 東京メトロ Metro CrowdNavi 混雑統計情報(2026-06-16 공개)의 혼잡 히트맵을 수집한 <b>정적 통계</b>입니다. 최근 5일간 평균(직近5日間の平均値)이며 <b>실시간이 아닙니다</b> — 실시간 칸별 혼잡은 東京メトロmy!アプリ 전용입니다. 레벨 1 座席に座れる程度 ~ 6 圧迫感がある.</div>';
+      return h;
+    }
+    function v8TokyoCrowdBind() { /* 이벤트 위임으로 처리 (아래 document click) */ }
+
+    /* ══════════════════════════════════════════════════════════════════
+       ③ 🎯 빠른 환승·하차 문 배지 (서울 도시철도 환승정보)
+       ══════════════════════════════════════════════════════════════════ */
+    const V8_LINE_NORM = { "공항철도": "공항", "경의선": "경의중앙", "수인분당선": "수인분당", "신림선": "신림", "경춘선": "경춘", "신분당선": "신분당", "우이신설선": "우이신설", "경강선": "경강", "서해선": "서해" };
+    function v8NormLine(l) { l = String(l == null ? "" : l).trim(); return V8_LINE_NORM[l] || l; }
+    function v8TransferFind(cs, route, lg) {
+      const tr = V8.data.transfer; if (!tr || !tr.lines) return null;
+      const stMap = tr.lines[lg.station]; if (!stMap) return null;
+      const from = v8NormLine(lg.fromLine), to = v8NormLine(lg.toLine);
+      const arr = stMap[from] || [];
+      const cands = arr.filter(it => it[3] === to);
+      if (!cands.length) return null;
+      const seq = (cs.lines[lg.fromLine] || {}).stations || [];
+      const si = seq.indexOf(lg.station);
+      const li = route.legs.indexOf(lg);
+      const prev = route.legs[li - 1];
+      let pi = -1;
+      if (prev && prev.type === "subway" && prev.from) pi = seq.indexOf(prev.from);
+      let pick = null;
+      if (si >= 0 && pi >= 0) {
+        const wantDir = Math.sign(si - pi) || 1;
+        pick = cands.find(it => {
+          const dn = String(it[0]).replace(/\s*방면\s*$/, "").trim();
+          let di = seq.indexOf(dn);
+          if (di < 0) di = seq.findIndex(s => v8Bi(cs.city, s).ko === dn || v8Bi(cs.city, s).native === dn);
+          return di >= 0 && Math.sign(di - si) === wantDir;
+        }) || null;
+      }
+      return { item: pick || cands[0], count: cands.length, all: cands };
+    }
+    function v8DoorHTML(cs, route, lg) {
+      if (cs.city !== "seoul") {
+        return '<div class="v8-door v8-door-none">🚪 <b>빠른 환승 문 데이터 없음</b> — 해외(일본·미국·영국·독일)는 공개 데이터 미확인 · 현장 안내판을 확인하세요</div>';
+      }
+      const r = v8TransferFind(cs, route, lg);
+      if (!r) return '<div class="v8-door v8-door-none">🚪 <b>빠른 환승 문 데이터 없음</b> — 이 환승 조합은 서울 도시철도 환승정보(96역)에 없습니다</div>';
+      const it = r.item;
+      const sec = it[7];
+      const secTxt = sec == null ? "소요시간 정보 없음" : (Math.floor(sec / 60) > 0 ? Math.floor(sec / 60) + "분 " : "") + v8Pad2(sec % 60) + "초";
+      return '<div class="v8-door" data-v8door="' + esc(it[1]) + '-' + esc(it[2]) + '">' +
+        '<div class="v8-door-row"><span class="v8-door-tag">🎯 빠른 환승</span>' +
+        '<span class="v8-door-pair"><b class="v8-door-badge">' + esc(it[1]) + '-' + esc(it[2]) + '</b> 하차 <span class="v8-door-arrow">→</span> <b class="v8-door-badge alt">' + esc(it[5]) + '-' + esc(it[6]) + '</b> 승차</span></div>' +
+        '<div class="v8-door-meta">' + esc(v8LineLabel(cs.city, lg.fromLine)) + ' ' + esc(it[0]) + ' → ' + esc(v8LineLabel(cs.city, lg.toLine)) + ' ' + esc(it[4]) + ' · 환승 약 ' + esc(secTxt) + '</div></div>';
+    }
+    function v8OnSearchRendered(cs, plan) {
+      if (!plan || !plan.picked || !cs) return;
+      const cards = document.querySelectorAll("#results .route-card");
+      plan.picked.forEach((route, idx) => {
+        const card = cards[idx]; if (!card) return;
+        const act = card.querySelector(".rc-actions");
+        if (act && !act.querySelector("[data-v8go]")) {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "v6-btn v8-go-btn"; b.setAttribute("data-v8go", String(idx));
+          b.setAttribute("aria-label", "GO 라이브 승차 가이드 시작");
+          b.innerHTML = "⏰ GO 가이드";
+          act.appendChild(b);
+        }
+        const tLegs = route.legs.filter(l => l.type === "transfer");
+        const tEls = card.querySelectorAll(".leg.leg-transfer");
+        tLegs.forEach((lg, i) => {
+          const el = tEls[i]; if (!el || el.querySelector(".v8-door")) return;
+          el.insertAdjacentHTML("beforeend", v8DoorHTML(cs, route, lg));
+        });
+      });
+      V8.lastCs = cs; V8.lastPlan = plan;
+    }
+    function v8RenderTransferTab() {
+      const body = $("v8Body"); if (!body) return;
+      const city = state.city;
+      let h = '<div class="v8-cityrow"><span class="v8-chiplab">🎯 빠른 환승·하차 문</span>' +
+        '<span class="v8-badge ' + (city === "seoul" ? "live" : "none") + '">' + (city === "seoul" ? "🇰🇷 서울 지원" : "🌍 해외 데이터 없음") + '</span></div>';
+      if (city !== "seoul") {
+        body.innerHTML = h + '<div class="v8-fallback-card"><div class="v8-fallback-t">🌍 ' + esc(cityLabel(city)) + ' — 빠른 환승 문 데이터 없음</div><div class="v8-fallback-m">공개된 빠른 환승·칸-문 위치 데이터는 일본(ジョルダン 有料)·독일(DB Wagenreihung 제한 API)·미국·영국 모두 미확인/제한입니다. 서울로 전환하면 서울 도시철도 환승정보를 볼 수 있습니다.</div></div>';
+        return;
+      }
+      h += '<div id="v8TrBody"><div class="v8-loading">서울 도시철도 환승정보를 불러오는 중…</div></div>';
+      body.innerHTML = h;
+      v8EnsureData("transfer").then(d => {
+        if (V8.tab !== "transfer") return;
+        const b2 = $("v8TrBody"); if (!b2) return;
+        if (!d) { b2.innerHTML = '<div class="v8-fallback-card">환승정보 데이터(v8_transfer.json)를 불러오지 못했습니다.</div>'; return; }
+        const stations = Object.keys(d.lines).sort((a, b) => a.localeCompare(b, "ko"));
+        if (!V8.tr.station || !d.lines[V8.tr.station]) {
+          V8.tr.station = (state.from && d.lines[state.from.replace(/\s*\([^()]*\)$/, "").trim()]) ? state.from.replace(/\s*\([^()]*\)$/, "").trim() : (stations.indexOf("서울역") >= 0 ? "서울역" : stations[0]);
+        }
+        const st = d.stats || {};
+        let x = '<div class="v8-stat-bar"><span class="v8-badge live">🇰🇷 서울 도시철도 환승정보</span><span class="v8-muted">' + (st.rows || 0) + '건 · ' + (st.stations || 0) + '역 · 환승 소요 평균 <b>' + Math.floor((st.avgSec || 0) / 60) + '분 ' + v8Pad2(Math.round((st.avgSec || 0) % 60)) + '초</b> · 최장 ' + Math.floor((st.maxSec || 0) / 60) + '분 · 1~9호선 평균 ' + Math.floor((st.line1to9AvgSec || 0) / 60) + '분 ' + v8Pad2(Math.round((st.line1to9AvgSec || 0) % 60)) + '초</span></div>';
+        x += '<div class="v8-chiprow"><span class="v8-chiplab">역</span><select id="v8TrStation" class="v8-select" aria-label="환승역 선택">' +
+          stations.map(s => '<option' + (s === V8.tr.station ? " selected" : "") + '>' + esc(s) + '</option>').join("") + '</select>' +
+          '<span class="v8-muted">아무 문 대신 <b>최단 환승 문</b>에 서라는 안내입니다.</span></div>';
+        const list = d.lines[V8.tr.station] || {};
+        let rows = '';
+        Object.keys(list).forEach(fromLine => {
+          (list[fromLine] || []).forEach(it => {
+            const sec = it[7];
+            rows += '<div class="v8-tr-row">' +
+              '<span class="line-badge" style="background:' + v8LineColor("seoul", fromLine) + '">' + esc(v8LineLabel("seoul", fromLine)) + '</span>' +
+              '<span class="v8-tr-dir">' + esc(it[0]) + '</span>' +
+              '<span class="v8-tr-door"><b class="v8-door-badge">' + esc(it[1]) + '-' + esc(it[2]) + '</b> 하차</span>' +
+              '<span class="v8-tr-arrow">→</span>' +
+              '<span class="line-badge" style="background:' + v8LineColor("seoul", it[3]) + '">' + esc(v8LineLabel("seoul", it[3])) + '</span>' +
+              '<span class="v8-tr-dir">' + esc(it[4]) + '</span>' +
+              '<span class="v8-tr-door"><b class="v8-door-badge alt">' + esc(it[5]) + '-' + esc(it[6]) + '</b> 승차</span>' +
+              '<span class="v8-tr-sec">' + (sec == null ? "—" : Math.floor(sec / 60) + ":" + v8Pad2(sec % 60)) + '</span>' +
+              '</div>';
+          });
+        });
+        x += '<div class="v8-tr-list">' + (rows || '<div class="v8-loading">이 역의 환승 정보가 없습니다</div>') + '</div>';
+        x += '<div class="v8-radar-note">🇰🇷 출처: 서울교통공사_서울 도시철도 환승정보 (서울 열린데이터광장 OA-22521 미러 · ' + (st.rows || 0) + '행 ' + (st.stations || 0) + '역 · 공공누리 제1유형 상당 이용제한 없음). "7-2" 는 7호차 2번 문입니다. 소요시간은 개인 걸음걸이에 따라 달라질 수 있습니다(분:초).</div>';
+        b2.innerHTML = x;
+      });
+    }
+
+    /* ══════════════════════════════════════════════════════════════════
+       ④ ⏰ GO 라이브 승차 가이드 (LED 카운트다운 · 진동 · 플래시)
+       ══════════════════════════════════════════════════════════════════ */
+    function v8GoLegs(cs, route) {
+      const legs = [];
+      for (let i = 0; i < route.legs.length; i++) {
+        const lg = route.legs[i];
+        if (lg.type === "subway") {
+          const seqLine = (cs.lines[lg.line] || {}).stations || [];
+          let a = seqLine.indexOf(lg.from), b = seqLine.indexOf(lg.to);
+          let seq = [];
+          if (a >= 0 && b >= 0 && a !== b) seq = (b > a ? seqLine.slice(a, b + 1) : seqLine.slice(b, a + 1).reverse());
+          if (seq.length < 2) seq = [lg.from, lg.to].filter(Boolean);
+          legs.push({ kind: "subway", line: lg.line, seq: seq, from: lg.from, to: lg.to, minutes: lg.minutes, transferAfter: (route.legs[i + 1] && route.legs[i + 1].type === "transfer") ? route.legs[i + 1] : null });
+        } else if (lg.type === "transfer") {
+          legs.push({ kind: "transfer", station: lg.station, fromLine: lg.fromLine, toLine: lg.toLine, minutes: lg.minutes, lg: lg });
+        } else if (lg.type === "walk" || lg.type === "bus") {
+          legs.push({ kind: lg.type, from: lg.from || lg.anchorFrom || "", to: lg.to || lg.anchorTo || "", line: lg.line || lg.route || "", minutes: lg.minutes, lg: lg });
+        }
+      }
+      return legs;
+    }
+    function v8StartGo(idx) {
+      const plan = V8.lastPlan || lastPlan; const cs = V8.lastCs || getCity(state.city);
+      if (!plan || !plan.picked || !plan.picked[idx] || !cs) return;
+      if (V8.go.on) v8GoStop();
+      const route = plan.picked[idx];
+      const legs = v8GoLegs(cs, route).filter(l => l.kind === "subway" || l.kind === "bus" || l.kind === "transfer" || l.kind === "walk");
+      V8.go = Object.assign(V8.go, { on: true, city: state.city, cs: cs, route: route, plan: plan, legs: legs, gi: 0, curIdx: 0, manual: false, arrived: false, lastFix: null, cut: 0, geoErr: null });
+      // 첫 subway leg 로 이동
+      while (V8.go.gi < legs.length && legs[V8.go.gi].kind !== "subway" && legs[V8.go.gi].kind !== "bus") V8.go.gi++;
+      if (V8.go.gi >= legs.length) V8.go.gi = 0;
+      const goEl = $("v8Go"); if (!goEl) return;
+      goEl.hidden = false; document.body.classList.add("v6-modal-lock");
+      v8GoRender();
+      v8GoStartGeo();
+    }
+    function v8GoStop() {
+      if (V8.go.watchId != null && navigator.geolocation) { try { navigator.geolocation.clearWatch(V8.go.watchId); } catch (_) {} }
+      V8.go.watchId = null; V8.go.on = false;
+      const el = $("v8Go"); if (el) el.hidden = true;
+      document.body.classList.remove("v6-modal-lock");
+    }
+    function v8GoCurrentLeg() {
+      const g = V8.go; let i = g.gi;
+      while (i < g.legs.length && g.legs[i].kind !== "subway" && g.legs[i].kind !== "bus") i++;
+      return i < g.legs.length ? g.legs[i] : null;
+    }
+    function v8GoStartGeo() {
+      const g = V8.go;
+      if (g.watchId != null) { try { navigator.geolocation.clearWatch(g.watchId); } catch (_) {} g.watchId = null; }
+      if (!navigator.geolocation) { g.manual = true; v8GoRender(); return; }
+      try {
+        g.watchId = navigator.geolocation.watchPosition(v8GoOnPos, v8GoOnGeoErr, { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 });
+      } catch (_) { g.manual = true; }
+    }
+    function v8GoOnGeoErr(err) {
+      const g = V8.go; if (!g.on) return;
+      g.manual = true; g.geoErr = (err && err.code === 1) ? "denied" : "unavailable";
+      v8GoRender();
+    }
+    function v8GoOnPos(pos) {
+      const g = V8.go; if (!g.on) return;
+      g.manual = false; g.geoErr = null;
+      const ll = [pos.coords.latitude, pos.coords.longitude]; g.lastFix = { ll, acc: pos.coords.accuracy || 0, at: Date.now() };
+      const leg = v8GoCurrentLeg(); if (!leg) return;
+      if (leg.kind === "subway" && leg.seq && leg.seq.length) {
+        let best = -1, bestD = Infinity;
+        for (let i = 0; i < leg.seq.length; i++) {
+          const gg = g.cs.geo[leg.seq[i]]; if (!gg) continue;
+          const d = hav(ll, gg);
+          if (d < bestD) { bestD = d; best = i; }
+        }
+        if (best >= 0 && bestD <= 1.5) {
+          if (best > g.curIdx) g.curIdx = best;
+          g.arrived = false;
+        }
+        // "THIS STOP" trigger when reaching last stop of the leg (or within 250m)
+        const last = leg.seq.length - 1;
+        if (g.curIdx >= last) { g.curIdx = last; if (!g.arrived) v8GoArrive(); }
+      }
+      v8GoRender();
+    }
+    function v8GoArrive() {
+      const g = V8.go; g.arrived = true; g.cut = Date.now();
+      const el = $("v8Go"); if (el) el.classList.add("arrived");
+      try { if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 500]); } catch (_) {}
+      setTimeout(() => { const e2 = $("v8Go"); if (e2) e2.classList.remove("arrived"); }, 3200);
+    }
+    function v8GoRender() {
+      const g = V8.go; const box = $("v8GoCard"); if (!box || !g.on) return;
+      const leg = v8GoCurrentLeg();
+      if (!leg) { box.innerHTML = '<div class="v8-go-head"><b>⏰ GO 가이드</b><button type="button" class="v6-btn small" data-v8goclose>종료</button></div><div class="v8-go-done">도착! 여정을 마쳤습니다.</div>'; return; }
+      const city = g.city;
+      if (leg.kind === "subway") {
+        const last = leg.seq.length - 1;
+        const cur = Math.max(0, Math.min(last, g.curIdx));
+        const remain = Math.max(0, last - cur);
+        const curSt = leg.seq[cur], nextSt = leg.seq[Math.min(last, cur + 1)], alightSt = leg.seq[last];
+        const curB = v8Bi(city, curSt), nextB = v8Bi(city, nextSt), alightB = v8Bi(city, alightSt);
+        const tr = leg.transferAfter ? v8TransferFind(g.cs, g.route, leg.transferAfter) : null;
+        let h = '<div class="v8-go-head"><span class="v8-go-title">⏰ GO 라이브 가이드</span>' +
+          '<span class="v8-badge ' + (g.manual ? "none" : "live") + '">' + (g.manual ? (g.geoErr === "denied" ? "📍 위치 권한 없음 · 수동" : "📍 GPS 대기 · 수동") : "📍 GPS 추적 중") + '</span>' +
+          '<button type="button" class="v6-btn small" data-v8goretry>위치</button>' +
+          '<button type="button" class="v6-btn small" data-v8goclose>종료</button></div>';
+        h += '<div class="v8-go-cutin' + (g.cut && Date.now() - g.cut < 900 ? " show" : "") + '" aria-hidden="true">THIS STOP!</div>';
+        h += '<div class="v8-go-ride"><span class="line-badge" style="background:' + v8LineColor(city, leg.line) + '">' + esc(v8LineLabel(city, leg.line)) + '</span>' +
+          '<span class="v8-go-to">' + biHTML(alightB) + ' 에서 ' + (leg.transferAfter ? "환승" : "하차") + '</span></div>';
+        h += '<div class="v8-go-ledwrap"><div class="v8-go-cap">남은 정거장</div><div class="v8-go-led">' + v8LED(v8Pad2(remain)) + '</div>' +
+          '<div class="v8-go-pips">' + [5, 4, 3, 2, 1].map(n => '<span class="' + (remain === n ? "on" : (remain < n ? "passed" : "")) + '">' + n + '</span>').join("") + '</div></div>';
+        if (remain === 0) {
+          h += '<div class="v8-go-nowarrive"><b>THIS STOP!</b> ' + biHTML(alightB) + ' — 지금 내리세요!' + (leg.transferAfter ? (' · 환승: ' + esc(v8LineLabel(city, leg.transferAfter.toLine))) : '') + '</div>';
+        } else {
+          h += '<div class="v8-go-next"><span class="v8-go-cap2">' + (remain <= 1 ? "다음 역 — 내릴 준비!" : "다음 역") + '</span> ' + biHTML(nextB) + '</div>';
+        }
+        h += '<div class="v8-go-cur">현재 ' + biHTML(curB) + ' <span class="v8-muted">' + (g.lastFix ? ('· GPS 오차 ' + Math.round(g.lastFix.acc) + 'm') : '· 수동 단계') + '</span></div>';
+        if (leg.transferAfter) {
+          if (tr) {
+            const it = tr.item;
+            h += '<div class="v8-go-door"><span class="v8-door-tag">🎯 ' + esc(it[1]) + '-' + esc(it[2]) + ' 문에서 내리기</span>' +
+              '<span class="v8-door-pair">' + esc(v8LineLabel(city, leg.line)) + ' → <b class="v8-door-badge alt">' + esc(it[5]) + '-' + esc(it[6]) + '</b> ' + esc(v8LineLabel(city, leg.transferAfter.toLine)) + ' 승차 · 약 ' + (it[7] == null ? "—" : Math.floor(it[7] / 60) + "분 " + v8Pad2(it[7] % 60) + "초") + '</span></div>';
+          } else {
+            h += '<div class="v8-go-door v8-door-none">🚪 환승 문 정보 없음 — 현장 안내판 확인</div>';
+          }
+        }
+        h += '<div class="v8-go-actions">' +
+          '<button type="button" class="v6-btn" data-v8golet="-1">◀ 이전 역</button>' +
+          '<button type="button" class="v6-btn gold" data-v8golet="1">다음 역 ▶</button>' +
+          (remain === 0 ? '<button type="button" class="v6-btn mint" data-v8gonext>다음 안내 →</button>' : '') +
+          '</div>';
+        h += '<div class="v8-go-note">화면을 켜 둔 동안에만 작동합니다(미니앱 WebView 는 백그라운드 위치·푸시 불가). GPS 가 안 잡히면 <b>다음 역 ▶</b> 버튼으로 수동 진행하세요.</div>';
+        box.innerHTML = h;
+      } else if (leg.kind === "bus") {
+        const fromB = v8Bi(city, leg.from), toB = v8Bi(city, leg.to);
+        box.innerHTML = '<div class="v8-go-head"><span class="v8-go-title">⏰ GO 라이브 가이드</span><button type="button" class="v6-btn small" data-v8goclose>종료</button></div>' +
+          '<div class="v8-go-ride"><span class="line-badge bus-badge">🚌 ' + esc(leg.line || "버스") + '</span><span class="v8-go-to">' + biHTML(toB) + ' 하차</span></div>' +
+          '<div class="v8-go-cur">' + biHTML(fromB) + ' → ' + biHTML(toB) + ' <span class="v8-muted">정류장별 위치 데이터가 없어 수동으로 안내합니다.</span></div>' +
+          '<div class="v8-go-actions"><button type="button" class="v6-btn mint" data-v8gonext>다음 안내 →</button></div>';
+      } else {
+        box.innerHTML = '<div class="v8-go-head"><span class="v8-go-title">⏰ GO 라이브 가이드</span><button type="button" class="v6-btn small" data-v8goclose>종료</button></div>' +
+          '<div class="v8-go-actions"><button type="button" class="v6-btn mint" data-v8gonext>다음 안내 →</button></div>';
+      }
+    }
+    function v8GoAdvance() {
+      const g = V8.go;
+      let i = g.gi + 1;
+      while (i < g.legs.length && g.legs[i].kind !== "subway" && g.legs[i].kind !== "bus") i++;
+      if (i >= g.legs.length) {
+        const box = $("v8GoCard");
+        if (box) box.innerHTML = '<div class="v8-go-head"><span class="v8-go-title">⏰ GO 라이브 가이드</span><button type="button" class="v6-btn small" data-v8goclose>종료</button></div><div class="v8-go-done">🎉 도착! <b>' + esc(v8Bi(g.city, g.route.legs[g.route.legs.length - 1].to || "").ko) + '</b> 에 도착했습니다.</div>';
+        try { if (navigator.vibrate) navigator.vibrate([200, 80, 200]); } catch (_) {}
+        return;
+      }
+      g.gi = i; g.curIdx = 0; g.arrived = false; g.manual = false;
+      v8GoRender();
+    }
+
+    /* ══════════════════════════════════════════════════════════════════
+       ⑤ 🛂 여권 분실·긴급여권 가이드 — 외교부 passport.go.kr (2026 최신 수수료 기준)
+       ══════════════════════════════════════════════════════════════════ */
+    const V8_PP_SRC = "https://www.passport.go.kr/home/kor/contents.do?menuPos=15";
+    const V8_PP_FEES = [
+      ["긴급여권 (일반)", "당일", "50,000원", "$50", "비전자 단수여권 · 1년 이내 · 왕복 1회용"],
+      ["긴급여권 (친족 사망·위독 증빙)", "당일", "17,000원", "$17", "발급 후 6개월 내 증빙 시 33,000원 환불"],
+      ["여행증명서 (스티커 부착식)", "—", "25,000원", "$25", "긴급여권 대신 스티커식 여행증명서"],
+      ["남은 유효기간 부여 재발급", "약 8일(영업일)", "27,000원", "$27", "기존 여권에 남은 유효기간만큼 재발급 — 최저가"],
+      ["일반 전자 복수 10년 (26면)", "약 8일(영업일)", "49,000원", "$49", "58면보다 3,000원 저렴"],
+      ["일반 전자 복수 10년 (58면)", "약 8일(영업일)", "52,000원", "$52", "가장 비싼 일반 여권"]
+    ];
+    const V8_PP_OFFICES = [
+      { n: "인천공항 T1", loc: "3층 G 체크인카운터 근처", h: "09:00~18:00 · 토·일 정상근무, 법정공휴일 휴무", tel: "032-740-2777~8", href: "0327402777" },
+      { n: "인천공항 T2", loc: "2층 정부종합행정센터 내", h: "09:00~18:00 · 365일 연중무휴", tel: "032-740-2782~3", href: "0327402782" },
+      { n: "김해공항", loc: "국제선 확충터미널 1층 D1009호", h: "09:00~18:00 · 365일 운영", tel: "051-974-0525", href: "0519740525" },
+      { n: "서울 25개 구청 · 광역지자체 16곳", loc: "일부 경기·지방 시청 포함", h: "평일 근무시간", tel: "", href: "" },
+      { n: "해외 — 관할 대한민국 대사관·총영사관", loc: "현지 경찰서 분실신고서 지참 후 방문", h: "영사안전콜센터 24시간 +82-2-3210-0404 (국내 02-3210-0404)", tel: "+82-2-3210-0404", href: "+82232100404" }
+    ];
+    const V8_PP_MOFA_SRC = "https://www.mofa.go.jp/mofaj/ca/pss/pagew_000001_02493.html";
+    const V8_JP_MOFA_FEES = [
+      ["10년 (18세 이상)", "8,900엔", "9,300엔", "온라인(마이넘버카드+마이나포털)이 400엔 저렴 · 호적등본 생략"],
+      ["5년 (18세 미만 전용)", "4,400엔", "4,800엔", "18세 이상 5년·12세 미만 할인 폐지"],
+      ["잔존 유효기간 동일 (18세 이상)", "5,400엔", "5,800엔", "남은 유효기간만큼 재발급"],
+      ["귀국용 도항서 (渡航書)", "—", "3,700엔", "해외 공관 전용"]
+    ];
+    const V8_JP_KCONSUL = [
+      ["도쿄", "6,500엔", "현금 · 사진 무료 · 1~2일"],
+      ["오사카", "6,500엔", "현금 · 사진 500엔 · 가급적 당일"],
+      ["후쿠오카", "6,500엔", "사진 500엔 · 1~2일"],
+      ["요코하마", "6,240엔", "현금 · 1~2일"]
+    ];
+    const V8_EMG = {
+      jp: {
+        label: "🇯🇵 일본", local: [["경찰", "110"], ["구급·화재", "119"], ["JNTO 한국어 24시간 핫라인", "050-3816-2787"], ["도쿄 병원 안내(구급 통역)", "03-5285-8181"]],
+        note: "JNTO 핫라인은 해외에서 +81-50-3816-2787 · 3자 통역·예약 대행은 불가.",
+        emb: [
+          ["주일 한국대사관 (도쿄)", "주간 +81-3-3455-2601", "야간·휴일 +81-70-2153-5454"],
+          ["주오사카 한국총영사관", "주간 +81-6-4256-2345", "야간·휴일 +81-90-3050-0746"],
+          ["주후쿠오카 한국총영사관", "주간 +81-92-771-0461", "사건사고 +81-80-8588-2806 · 여권분실 +81-80-2956-6736"],
+          ["주삿포로 한국총영사관", "주간 +81-11-218-0288", "당직 +81-80-1971-0288"],
+          ["주요코하마 한국총영사관", "+81-45-621-4531", "—"]
+        ]
+      },
+      uk: {
+        label: "🇬🇧 영국", local: [["긴급", "999"], ["비응급 경찰", "101"], ["의료 상담", "111"]],
+        note: "긴급 999는 경찰·구급·소방 공통.",
+        emb: [
+          ["주영국 한국대사관 (런던)", "주간 +44-20-7227-5500", "긴급(24시간) +44-78-7650-6895"]
+        ]
+      },
+      us: {
+        label: "🇺🇸 미국", local: [["긴급", "911"]],
+        note: "911 에서 \"Korean\" 을 요청하면 한국어 통역을 시도합니다.",
+        emb: [
+          ["주미 한국대사관 (워싱턴 DC)", "24시간 긴급 +1-202-641-8761", ""],
+          ["주뉴욕 총영사관", "24시간 긴급 +1-646-965-3639", ""],
+          ["주LA 총영사관", "24시간 긴급 +1-213-700-1147", ""],
+          ["주샌프란시스코 총영사관", "24시간 긴급 +1-415-265-4859", ""],
+          ["주시애틀 총영사관", "24시간 긴급 +1-206-947-8293", ""],
+          ["주시카고 총영사관", "24시간 긴급 +1-312-405-4425", ""],
+          ["주애틀랜타 총영사관 (플로리다)", "24시간 긴급 +1-470-880-1986", ""],
+          ["주휴스턴 총영사관", "24시간 긴급 +1-281-785-4231", ""],
+          ["주보스턴 총영사관", "24시간 긴급 +1-617-264-0404", ""],
+          ["주호놀룰루 총영사관", "24시간 긴급 +1-808-265-9349", ""]
+        ]
+      },
+      de: {
+        label: "🇩🇪 독일", local: [["경찰", "110"], ["구급·소방", "112"], ["야간 의사협회", "116117"]],
+        note: "공식 앱: NINA · nora · 온라인 경찰신고 portal.onlinewache.polizei.de",
+        emb: [
+          ["주독일 한국대사관 (베를린)", "주간 +49-30-260-650", "야간·주말 +49-173-407-6943"],
+          ["주프랑크푸르트 총영사관", "주간 +49-69-9567-520", "야간·주말 +49-173-363-4854"],
+          ["주독일 대사관 본 분관 · 주함부르크 총영사관", "야간·주말 +82-2-3210-0404", "영사안전콜센터 연결"]
+        ]
+      }
+    };
+    function v8Tel(num) {
+      const href = "tel:" + String(num).replace(/[^0-9+]/g, "");
+      return '<a class="v8-pp-tel" href="' + esc(href) + '" aria-label="전화 걸기 ' + esc(num) + '">☎ ' + esc(num) + '</a>';
+    }
+    function v8TelFromText(txt) {
+      // 문자열 안의 모든 전화번호를 tel: 링크로 바꾸고 라벨은 유지 ("사건사고 +81-80-8588-2806 · 여권분실 +81-80-2956-6736")
+      const str = String(txt == null ? "" : txt);
+      const re = /(\+?[0-9][0-9\- ]{5,}[0-9])/g;
+      let out = "", last = 0, m;
+      while ((m = re.exec(str))) {
+        out += esc(str.slice(last, m.index)) + v8Tel(m[1].trim());
+        last = m.index + m[0].length;
+      }
+      out += esc(str.slice(last));
+      return out;
+    }
+    /* 🏥 해외 응급실 vs 저렴한 병원·보건소 & 비용 (2026 공식/실측 기준) */
+    const V8_MED_SRC = {
+      kr119: "https://www.korea.kr/multi/visualNewsView.do?newsId=148966506",
+      nhs: "https://www.nhs.uk/nhs-services/visiting-or-moving-to-england/visitors-from-outside-the-european-economic-area-eea/",
+      fqhc: "https://findahealthcenter.hrsa.gov"
+    };
+    const V8_MED = {
+      jp: {
+        label: "🇯🇵 일본",
+        cards: [
+          { t: "🚑 119 구급차 — 이송 무료", b: "이송은 <b>무료</b>지만 <b>병원 치료비는 본인 부담</b>. 일부 지자체는 비응급 이송 시 큰 병원 특별요금 <b>2,200~13,200엔</b>을 받습니다." },
+          { t: "🧭 비응급/애매할 때", b: "<b>#7119</b>(지역별 상이) 또는 JNTO 24시간 한국어 핫라인 " + v8Tel("050-3816-2787") + ". " + v8Tel("119") + " 구급 상담도 가능." },
+          { t: "💴 저렴하게 받는 법", b: "소개장 없이 대학병원에 가면 초진 특별요금 <b>7,000엔 이상</b> 추가 → <b>동네 의원(クリニック·診療所)</b> 또는 <b>휴일야간급환센터</b> 우선." },
+          { t: "⚠ 비용 주의 — 점수제(자유진료)", b: "무보험(자유진료)은 1점당 <b>10엔(일반) ~ 20·30엔(외국인 인증 병원)</b>. 접수 전에 물어보세요." }
+        ],
+        copy: { phrase: "1点あたり何円ですか？", ko: "1점당 몇 엔인가요?" }
+      },
+      uk: {
+        label: "🇬🇧 영국",
+        cards: [
+          { t: "🚑 생명 위험 — 999", b: "생명이 위험하면 " + v8Tel("999") + ". 경찰·구급·소방 공통." },
+          { t: "🏥 A&E(응급실) — 기본 진료 무료", b: "A&E 기본 진료는 <b>무료</b>. 단 <b>입원하면 NHS 표준 요금 150% 청구</b> — <b>£500 이상 2개월 미납 시 향후 영국 입국·비자 불이익</b>. <a class=\"v8-pp-src2\" href=\"" + V8_MED_SRC.nhs + "\" target=\"_blank\" rel=\"noopener noreferrer\">NHS 공식 안내 ↗</a>" },
+          { t: "💴 저렴하게 받는 법", b: "비응급은 <b>NHS 111</b> · 경미한 상처는 <b>Walk-in Centre / Urgent Treatment Centre</b> · 감기·두통은 <b>동네 약국</b>." }
+        ]
+      },
+      us: {
+        label: "🇺🇸 미국",
+        cards: [
+          { t: "🚑 생명 위험 — 911", b: "생명이 위험하면 " + v8Tel("911") + " (\"Korean\" 요청 시 통역 시도). 위기 상담 <b>988</b> 통화 무료." },
+          { t: "🏥 ER(응급실) — 무보험 기본 $1,000~$5,000+", b: "시설비+의사비 <b>이중 청구</b>, 검사·입원 시 수만 달러. 단 <b>EMTALA</b> 법상 지불능력과 무관하게 응급 선처치(청구서는 추후 발송)." },
+          { t: "💴 저렴하게 받는 법", b: "<b>Retail Clinic</b>(CVS MinuteClinic 등, 중위 <b>$104~$139</b>) · <b>Urgent Care</b>(예약 불필요, 중위 <b>$210~$255</b>, 무보험 $150~$400+) · <b>FQHC 연방 지원 보건소</b>(소득별 할인, 무보험 <b>$20~$40대</b> 가능, <a class=\"v8-pp-src2\" href=\"" + V8_MED_SRC.fqhc + "\" target=\"_blank\" rel=\"noopener noreferrer\">findahealthcenter.hrsa.gov ↗</a>)." },
+          { t: "💸 비용 깎기", b: "사전 견적(<b>Good Faith Estimate</b>) 요청 · 상세 명세서(<b>Itemized Bill</b>) 요청 · 일시불 할인(<b>Prompt Pay Discount</b>) · 자선감면(<b>Charity Care / Financial Assistance</b>) 신청." }
+        ]
+      },
+      de: {
+        label: "🇩🇪 독일",
+        cards: [
+          { t: "🚑 생명 위험 — 112", b: v8Tel("112") + " (구급·소방) · 경찰 " + v8Tel("110") + " · <b>Notaufnahme</b>(응급실)." },
+          { t: "💴 저렴하게 받는 법", b: "비응급 야간·주말은 " + v8Tel("116117") + " (당직의사·<b>Bereitschaftspraxis</b>) · 평일은 <b>Hausarzt</b>(동네 의원) · 약은 <b>Apotheke</b>(밤엔 당번 약국 <b>Notdienst-Apotheke</b>)." },
+          { t: "💳 보험 주의", b: "한국인은 <b>EHIC 비대상</b> → <b>선결제 후 여행자보험 청구</b>." }
+        ]
+      }
+    };
+    function v8MedPanelHTML(cc) {
+      const d = V8_MED[cc] || V8_MED.jp;
+      let h = '<div class="v8-med-cards">' + d.cards.map(c => '<div class="v8-med-card"><b>' + c.t + '</b><div>' + c.b + '</div></div>').join("") + '</div>';
+      if (d.copy) {
+        h += '<div class="v8-med-copy"><span class="v8-med-copy-l">🗣 접수 전 한 문장 <b>' + esc(d.copy.phrase) + '</b> <span class="v8-muted">(' + esc(d.copy.ko) + ')</span></span>' +
+          '<button type="button" class="v6-btn small" data-v8copy="' + esc(d.copy.phrase) + '" aria-label="일본어 문장 복사">📋 복사</button></div>';
+      }
+      return h;
+    }
+    function v8CopyText(txt, btn) {
+      const done = () => { if (btn) { const old = btn.innerHTML; btn.innerHTML = "✓ 복사됨"; btn.classList.add("copied"); setTimeout(() => { btn.innerHTML = old; btn.classList.remove("copied"); }, 1400); } };
+      const fallback = () => {
+        try {
+          const ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+        } catch (_) { done(); }
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fallback);
+        else fallback();
+      } catch (_) { fallback(); }
+    }
+    function v8EmgPanelHTML(cc) {
+      const d = V8_EMG[cc] || V8_EMG.jp;
+      let h = '<div class="v8-emg-local"><div class="v8-emg-sub">🚨 현지 긴급 번호</div><div class="v8-emg-chips">' +
+        d.local.map(x => '<span class="v8-emg-chip"><b>' + esc(x[0]) + '</b>' + v8Tel(x[1]) + '</span>').join("") + '</div>' +
+        (d.note ? '<div class="v8-muted">' + esc(d.note) + '</div>' : '') + '</div>';
+      h += '<div class="v8-emg-emb"><div class="v8-emg-sub">🏛 한국 공관 24시간·야간·휴일 직통</div>' +
+        d.emb.map(e => '<div class="v8-emg-row"><b>' + esc(e[0]) + '</b><span class="v8-emg-nums">' + (e[1] && e[1] !== "—" ? v8TelFromText(e[1]) : "") + (e[2] && e[2] !== "—" ? " " + v8TelFromText(e[2]) : "") + '</span></div>').join("") + '</div>';
+      return h;
+    }
+    function v8RenderPassportTab() {
+      const body = $("v8Body"); if (!body) return;
+      let h = '<div class="v8-pp-head"><span class="v8-badge gold">🛂 외교부 passport.go.kr</span><span class="v8-muted">2026년 최신 수수료 기준 · 여권 분실·긴급여권 발급 가이드</span>' +
+        '<a class="v8-pp-src" href="' + V8_PP_SRC + '" target="_blank" rel="noopener noreferrer">외교부 여권안내 공식 페이지 ↗</a></div>';
+      h += '<div class="v8-pp-warn"><b>⚠ 꼭 먼저 확인하세요</b><ul>' +
+        '<li><b>분실 신고된 여권은 인터폴(INTERPOL)에 공유</b>돼 나중에 찾아도 <b>절대 재사용할 수 없습니다.</b> 찾더라도 즉시 분실 취소·재발급 절차를 따라야 합니다.</li>' +
+        '<li><b>긴급여권</b>은 비전자 단수여권(1년 이내·왕복 1회용)입니다. <b>입국 국가가 비전자여권을 인정하는지 먼저 확인</b>하세요(국가별로 거부될 수 있음).</li></ul></div>';
+
+      // ── 📞 최우선 노출: 소방청 재외국민 119 응급의료상담서비스 ──
+      h += '<div class="v8-med119"><div class="v8-med119-top"><span class="v8-med119-badge">☎ 24시간 무료</span><b>소방청 재외국민 119 응급의료상담서비스</b></div>' +
+        '<div class="v8-med119-tel">' + v8Tel("+82-44-320-0119") + '<span class="v8-muted">365일 24시간 · 무료</span></div>' +
+        '<div class="v8-muted">한국 응급의학 전문의가 <b>응급실 방문 여부 · 복약 · 응급처치법</b>을 원격 상담합니다.<br>카카오톡 채널 <b>소방청 응급의료 상담서비스</b> · 이메일 <a class="v8-pp-mail" href="mailto:central119ems@korea.kr">central119ems@korea.kr</a> · <a class="v8-pp-src2" href="' + V8_MED_SRC.kr119 + '" target="_blank" rel="noopener noreferrer">출처: korea.kr ↗</a></div></div>';
+
+      h += '<div class="v8-pp-sec"><div class="v8-pp-t">📊 수수료·소요 비교</div>' +
+        '<div class="v8-pp-tablewrap"><table class="v8-pp-table" aria-label="여권 종류별 수수료와 소요"><thead><tr><th>종류</th><th>소요</th><th>국내</th><th>재외공관</th></tr></thead><tbody>' +
+        V8_PP_FEES.map(r => '<tr><td><b>' + esc(r[0]) + '</b><small>' + esc(r[4]) + '</small></td><td>' + esc(r[1]) + '</td><td><b>' + esc(r[2]) + '</b></td><td>' + esc(r[3]) + '</td></tr>').join("") +
+        '</tbody></table></div>' +
+        '<div class="v8-muted">※ 긴급여권(친족 사망·위독) 17,000원은 발급 후 6개월 내 증빙 시 33,000원 환불 · 해외 재외공관 수수료는 USD · 분실 재발급은 온라인(정부24) 불가, 반드시 방문 신청.</div></div>';
+
+      h += '<div class="v8-pp-sec"><div class="v8-pp-t">📍 임시(긴급)여권 발급처</div><div class="v8-pp-cards">' +
+        V8_PP_OFFICES.map(o => '<div class="v8-pp-card"><div class="v8-pp-cardtop"><b>' + esc(o.n) + '</b>' + (o.href ? '<a class="v8-pp-tel" href="tel:' + esc(o.href) + '" aria-label="전화 걸기 ' + esc(o.tel) + '">☎ ' + esc(o.tel) + '</a>' : '') + '</div>' +
+          '<div class="v8-pp-loc">' + esc(o.loc) + '</div><div class="v8-pp-h">🕒 ' + esc(o.h) + '</div></div>').join("") +
+        '</div></div>';
+
+      h += '<div class="v8-pp-sec"><div class="v8-pp-t">⚡ 최대한 빨리 받는 방법</div>' +
+        '<div class="v8-pp-two"><div class="v8-pp-mini"><b>🇰🇷 국내</b><ul>' +
+        '<li><b>출발 당일에 공항 여권민원센터가 최단</b> — 항공권 사본 필수. 18시 마감 직전은 당일 발급이 어려울 수 있어 전화 확인.</li>' +
+        '<li><b>공휴일에는 인천공항 T2</b>(365일 연중무휴)로 가세요.</li></ul></div>' +
+        '<div class="v8-pp-mini"><b>🌍 해외</b><ul>' +
+        '<li><b>현지 경찰서에서 분실신고서</b> 작성(출국심사 지연 방지 권장).</li>' +
+        '<li><b>관할 대한민국 대사관·총영사관 방문</b> — 신분증·귀국 항공권·6개월 이내 여권용 사진 1매(없으면 공관 촬영 가능). 신원 확인 후 당일~1~2일.</li></ul></div></div>' +
+        '<div class="v8-pp-limit"><b>🚫 발급 불가·제한</b> — 본인 확인 불가자 · 최근 5년 내 <b>3회 이상 분실자</b>(긴급여권 제한·유효기간 2년 제한) · 최근 5년 내 <b>2회 분실자는 5년 제한</b>.</div></div>';
+
+      h += '<div class="v8-pp-sec"><div class="v8-pp-t">💰 가성비 있게 받는 방법</div><ul class="v8-pp-list">' +
+        '<li>당장 출국할 게 아니면 <b>긴급여권(50,000원)은 건너뛰기</b> — 1회용이라 다녀오면 일반 여권 재발급까지 <b>최소 99,000원 이중 지출</b>.</li>' +
+        '<li>기존 유효기간이 많이 남았으면 <b>남은 유효기간 부여 재발급(27,000원)</b>이 최저가.</li>' +
+        '<li>만료 임박이면 <b>10년 복수 26면(49,000원)</b>이 58면(52,000원)보다 3,000원 저렴.</li>' +
+        '<li>친족 사망·위독은 <b>17,000원</b>(사후 6개월 내 증빙 시 33,000원 환불).</li>' +
+        '<li>분실 재발급은 온라인(정부24) 불가 — <b>반드시 방문 신청</b>만 가능.</li></ul></div>';
+
+      h += '<div class="v8-pp-sec"><div class="v8-pp-t">🎒 준비물 체크</div><div class="v8-pp-chips">' +
+        ['신분증', '여권용 사진 1매 (6개월 이내)', '공항·해외 접수 시 항공권 사본', '긴급여권 발급신청 사유서·분실신고서 (현장 비치)'].map(x => '<span class="v8-pp-chip">✓ ' + esc(x) + '</span>').join("") + '</div></div>';
+
+      // ── 🇯🇵 일본 외무성(外務省) 공식 기준 (2026.07.01 수수료 개편) + 주일 한국공관 ──
+      h += '<div class="v8-pp-sec"><div class="v8-pp-t">🇯🇵 일본에서 분실·긴급 — 외무성(外務省) 공식 기준 <span class="v8-badge stats">2026.07.01 개편</span></div>' +
+        '<div class="v8-muted">일본 여권 분실 시 재발급은 <b>신규와 동일 금액</b>입니다. <a class="v8-pp-src2" href="' + V8_PP_MOFA_SRC + '" target="_blank" rel="noopener noreferrer">일본 외무성 여권 안내(外務省) ↗</a></div>' +
+        '<div class="v8-pp-tablewrap"><table class="v8-pp-table" aria-label="일본 외무성 여권 수수료 2026-07-01"><thead><tr><th>종류</th><th>온라인</th><th>창구</th><th>비고</th></tr></thead><tbody>' +
+        V8_JP_MOFA_FEES.map(r => '<tr><td><b>' + esc(r[0]) + '</b></td><td><b>' + esc(r[1]) + '</b></td><td><b>' + esc(r[2]) + '</b></td><td>' + esc(r[3]) + '</td></tr>').join("") +
+        '</tbody></table></div>' +
+        '<div class="v8-muted">⏱ 발급 소요: 국내 약 <b>2주</b>(국립인쇄국 집중 제작) · 해외 공관 <b>2주~1개월</b>. 온라인(마이넘버카드+마이나포털)은 창구보다 400엔 저렴·호적등본 생략. 18세 이상 5년·12세 미만 할인은 폐지됐습니다.</div>' +
+        '<div class="v8-emg-sub">🇰🇷 일본 여행 중 <b>한국 여권</b> 분실 (주일 한국공관)</div>' +
+        '<ol class="v8-pp-steps"><li><b>파출소(交番)·경찰서</b>에서 분실신고 접수증 발급 — 출국심사에서 요구될 수 있음(충분히 찾은 뒤 신고).</li>' +
+        '<li><b>공관 방문(본인 필수)</b> — 신분증·귀국 항공권·사진 지참.</li></ol>' +
+        '<div class="v8-emg-emb">' + V8_JP_KCONSUL.map(c => '<div class="v8-emg-row"><b>주' + esc(c[0]) + ' 한국공관</b><span class="v8-emg-nums"><span class="v8-emg-fee">' + esc(c[1]) + '</span> <span class="v8-muted">' + esc(c[2]) + '</span></span></div>').join("") + '</div></div>';
+
+      // ── 🏛 한·일 대사관·총영사관 연락 팁 ──
+      h += '<div class="v8-pp-sec"><div class="v8-pp-t">🏛 주한 일본대사관·총영사관 연락처 (서울·부산·제주)</div>' +
+        '<div class="v8-pp-cards">' +
+        '<div class="v8-pp-card"><div class="v8-pp-cardtop"><b>주한 일본대사관 — 서울 영사부</b>' + v8Tel("02-739-7400") + '</div>' +
+        '<div class="v8-pp-loc">서울 종로구 율곡로 6 트윈트리타워 A동 8층</div>' +
+        '<div class="v8-pp-h">🕒 상담 09:30~12:15, 13:15~18:00 · 창구 09:30~12:00, 13:30~17:00<br>개인 비자 창구 중단 — 대리기관만 접수</div>' +
+        '<div class="v8-muted">📧 전화 연결이 어려워 <b>이메일 권장</b> — 비자 <a class="v8-pp-mail" href="mailto:visa@so.mofa.go.jp">visa@so.mofa.go.jp</a> · 일본인 보호·여권 <a class="v8-pp-mail" href="mailto:ryojisodan.seoul@so.mofa.go.jp">ryojisodan.seoul@so.mofa.go.jp</a><br>24시간 영어 비자 핫라인 ' + v8Tel("02-3498-5907") + '</div></div>' +
+        '<div class="v8-pp-card"><div class="v8-pp-cardtop"><b>주부산 일본총영사관</b>' + v8Tel("051-465-5101") + '</div><div class="v8-pp-loc">부산 동구 고관로 18</div><div class="v8-pp-h">☎ 051-465-5101~3</div></div>' +
+        '<div class="v8-pp-card"><div class="v8-pp-cardtop"><b>주제주 일본총영사관</b>' + v8Tel("064-710-9500") + '</div><div class="v8-pp-loc">제주시 1100로 3351, 9층</div><div class="v8-pp-h">☎ 064-710-9500</div></div>' +
+        '</div>' +
+        '<div class="v8-pp-limit"><b>ℹ 꼭 알아두세요</b> — 주한 일본대사관은 <b>일본 국적자 보호·비자 업무</b> 담당으로 <b>한국인의 여권을 대신 발급해 주지 않습니다.</b> 대사관 퇴근 후에는 아래 <b>24시간 공식 창구</b>로 즉시 연결하세요.</div></div>';
+
+      // ── 📞 4개국 24시간 긴급 핫라인 & 공관 야간·휴일 직통폰 ──
+      h += '<div class="v8-pp-sec"><div class="v8-pp-t">📞 4개국 24시간 긴급 핫라인 &amp; 한국 공관 야간·휴일 직통폰</div>' +
+        '<div class="v8-pp-common"><b>🇰🇷 공통 24시간 한국어 — 외교부 영사안전콜센터</b> ' + v8Tel("+82-2-3210-0404") +
+        '<div class="v8-muted">무료전화 앱 <b>영사안전콜센터</b>(와이파이 무료) · 카카오톡 <b>외교부 영사안전콜센터</b> · 오프라인 앱 <b>해외안전여행</b> — 경찰·병원·세관 앞 7개국어 통역, 사건접수, 신속해외송금 지원.</div></div>' +
+        '<div class="v8-chiprow" role="tablist" aria-label="국가 선택">' + Object.keys(V8_EMG).map(k => '<button type="button" class="v8-chip' + (V8.pp.cc === k ? " active" : "") + '" data-v8ppcc="' + k + '" role="tab" aria-selected="' + (V8.pp.cc === k) + '">' + V8_EMG[k].label + '</button>').join("") + '</div>' +
+        '<div id="v8EmgPanel" class="v8-emg-panel">' + v8EmgPanelHTML(V8.pp.cc) + '</div>' +
+        '<div class="v8-pp-warn v8-pp-phish"><b>⚠ 대사관·검찰 사칭 보이스피싱 주의</b>금전·개인정보를 요구하면 즉시 끊고, 위 <b>공식 번호</b>로 직접 재확인하세요.</div></div>';
+
+      // ── 🏥 해외 응급실 vs 저렴한 병원·보건소 & 비용 ──
+      h += '<div class="v8-pp-sec"><div class="v8-pp-t">🏥 해외 응급실 vs 저렴한 병원·보건소 &amp; 비용</div>' +
+        '<div class="v8-chiprow" role="tablist" aria-label="국가 선택 (의료)">' + ["jp", "uk", "us", "de"].map(k => '<button type="button" class="v8-chip' + (V8.pp.mc === k ? " active" : "") + '" data-v8medcc="' + k + '" role="tab" aria-selected="' + (V8.pp.mc === k) + '">' + V8_MED[k].label + '</button>').join("") + '</div>' +
+        '<div id="v8MedPanel" class="v8-emg-panel">' + v8MedPanelHTML(V8.pp.mc) + '</div></div>';
+
+      // ── 💰 공통 돈 아끼는 철칙 & 해외 무료 혜택 ──
+      h += '<div class="v8-pp-sec"><div class="v8-pp-t">💰 공통 돈 아끼는 철칙 &amp; 해외에서 실제 무료인 것</div>' +
+        '<ol class="v8-pp-steps"><li><b>병원 가기 전 여행자보험 24시간 센터에 먼저 연락</b> — 지불보증(Cashless) 가능한 곳을 안내받으세요.</li>' +
+        '<li><b>4종 세트 필수 보관</b>: 영수증 + 상세 진료내역서(Itemized Bill) + 진단서(영문) + 처방전.</li></ol>' +
+        '<div class="v8-emg-emb">' +
+        [["🇰🇷 한국", "소방청 재외국민 119 상담(무료) · 외교부 영사안전콜센터 무료전화 앱·카카오톡(7개 국어 현장 통역·신속해외송금 중개) · 해외안전여행 앱 — 단, <b>해외 병원비는 국민건강보험 적용 불가</b>"],
+         ["🇯🇵 일본", "119 구급차 이송 무료 · JNTO 핫라인 · Safety tips 재해경보 앱 · 도쿄 주일대사관 긴급여권 사진 무료"],
+         ["🇬🇧 영국", "NHS A&E 기본 처치 · NHS 111 · 일부 감염병 검사·치료 · 경찰 신고 시 한국어 통역 요청 무료"],
+         ["🇺🇸 미국", "911·988(위기 상담) 통화 무료 · EMTALA 응급 선치료(청구서는 별도) · Charity Care 감면 심사"],
+         ["🇩🇪 독일", "110·112·116117 통화 무료 · NINA·nora 공식 앱"],
+         ["💳 기타", "보유 신용카드 무료 여행자보험(질병·상해 치료비 포함 여부 출국 전 확인) · 항공사 무료 휠체어·이동 지원"]].map(r => '<div class="v8-emg-row"><b>' + r[0] + '</b><span class="v8-emg-nums v8-emg-free">' + r[1] + '</span></div>').join("") + '</div>' +
+        '<div class="v8-pp-warn v8-pp-phish"><b>⚠ "구급차 무료 = 병원비 무료"가 아닙니다</b>일본 119·영국 A&E 기본 처치 외 검사·입원·약값은 별도 청구됩니다.</div></div>';
+
+      h += '<div class="v8-radar-note">🛂 출처: 외교부 여권안내 <a href="' + V8_PP_SRC + '" target="_blank" rel="noopener noreferrer">passport.go.kr</a> (2026년 최신 수수료 기준) · 일본 외무성 <a href="' + V8_PP_MOFA_SRC + '" target="_blank" rel="noopener noreferrer">mofa.go.jp</a> (2026-07-01 수수료 개편) · 긴급여권은 입국 국가의 비전자여권 인정 여부를 먼저 확인하세요. 운영시간·전화번호는 변경될 수 있으니 방문 전 확인을 권장합니다.</div>';
+      body.innerHTML = h;
+    }
+
+    /* ══════════════════════════════════════════════════════════════════
+       ⑥ 🚨 비상비상 (SOS) — 5개 간편 탭
+          🆘 긴급 연락 · 🌍 지진·재난 · 🏥 병원·비용 · 🛂 여권·대사관 · 🎁 무료 혜택
+          가족·지인 연락처·비상 메모는 기기 내 localStorage 전용 (외부 서버 전송 금지)
+       ══════════════════════════════════════════════════════════════════ */
+    const V8_SOS_KEY = "collab_v8_sos_v1";
+    const V8_SOS_TPL = [
+      ["safe", "🟢 안전함", "🟢 안전함 (안부 알림)"],
+      ["help", "🟠 도움 필요", "🟠 도움 필요 (긴급 연락 요청)"],
+      ["danger", "🔴 위험·재난", "🔴 위험·재난 (지진/사고 발생, 위치 전송)"],
+      ["lost", "🟡 길 잃음", "🟡 길 잃음 / 연락 대기"]
+    ];
+    const V8_SNS = [
+      ["kakao", "카카오톡 ID"], ["insta", "인스타그램"], ["x", "X(트위터)"], ["line", "라인"],
+      ["wa", "WhatsApp"], ["tg", "텔레그램"], ["fb", "페이스북"], ["etc", "기타"]
+    ];
+    const V8_SOS_CC = { kr: "🇰🇷 한국", jp: "🇯🇵 일본", uk: "🇬🇧 영국", us: "🇺🇸 미국", de: "🇩🇪 독일" };
+    const V8_SOS_QUICK = {
+      kr: [["경찰", "112"], ["구급·소방", "119"]],
+      jp: [["경찰", "110"], ["구급·화재", "119"]],
+      uk: [["경찰·긴급", "999"], ["의료 상담", "111"]],
+      us: [["경찰·긴급", "911"], ["위기 상담", "988"]],
+      de: [["경찰", "110"], ["구급·소방", "112"]]
+    };
+    function ed(x) { return esc(x); }
+    function v8SnsTypeName(t) { const f = V8_SNS.find(x => x[0] === t); return f ? f[1] : t; }
+    function v8SnsLink(type, id) {
+      id = String(id == null ? "" : id).trim().replace(/^@/, "");
+      if (!id) return "";
+      if (type === "insta") return "https://instagram.com/" + encodeURIComponent(id);
+      if (type === "x") return "https://x.com/" + encodeURIComponent(id);
+      if (type === "line") return "https://line.me/ti/p/~" + encodeURIComponent(id);
+      if (type === "wa") { const d = id.replace(/[^0-9]/g, ""); return d ? "https://wa.me/" + d : ""; }
+      if (type === "tg") return "https://t.me/" + encodeURIComponent(id);
+      if (type === "fb") return "https://facebook.com/" + encodeURIComponent(id);
+      return "";
+    }
+    function v8SosLoad() {
+      let d = null;
+      try { d = JSON.parse(localStorage.getItem(V8_SOS_KEY) || "null"); } catch (_) { d = null; }
+      const contacts = (d && Array.isArray(d.contacts)) ? d.contacts.filter(c => c && c.phone).slice(0, 5) : [];
+      return { contacts: contacts, memo: (d && typeof d.memo === "string") ? d.memo : "" };
+    }
+    function v8SosSave() {
+      try { localStorage.setItem(V8_SOS_KEY, JSON.stringify({ contacts: V8.sos.contacts || [], memo: V8.sos.memo || "", v: 1 })); } catch (_) {}
+    }
+    function v8Toast(msg, ms) {
+      let el = document.getElementById("v8Toast");
+      if (!el) { el = document.createElement("div"); el.id = "v8Toast"; el.className = "v8-toast"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
+      el.textContent = msg; el.classList.add("show");
+      clearTimeout(v8Toast.timer);
+      v8Toast.timer = setTimeout(() => el.classList.remove("show"), ms || 2300);
+    }
+    function v8SosTplOf(key) { return V8_SOS_TPL.find(t => t[0] === key) || V8_SOS_TPL[0]; }
+    function v8SosCc() {
+      const s = state.country || "kr";
+      return V8.sos.cc || (V8_SOS_QUICK[s] ? s : "kr");
+    }
+    function v8SosAskGeo() {
+      if (!navigator.geolocation) { V8.sos.geoErr = "unsupported"; return; }
+      try {
+        navigator.geolocation.getCurrentPosition(pos => {
+          V8.sos.geo = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 0 };
+          V8.sos.geoErr = null; v8SosUpdatePreview();
+        }, err => {
+          V8.sos.geoErr = (err && err.code === 1) ? "denied" : "unavailable"; v8SosUpdatePreview();
+        }, { enableHighAccuracy: true, timeout: 9000, maximumAge: 30000 });
+      } catch (_) { V8.sos.geoErr = "unavailable"; }
+    }
+    function v8SosAskBattery() {
+      if (V8.sos.battTried) return; V8.sos.battTried = true;
+      try {
+        if (navigator.getBattery) navigator.getBattery().then(b => { V8.sos.batt = { level: b.level, charging: b.charging }; v8SosUpdatePreview(); }).catch(() => {});
+      } catch (_) {}
+    }
+    function v8SosOpen(tab) {
+      V8.sos.open = true; V8.sos.tab = tab || V8.sos.tab || "send";
+      if (!V8.sos.contacts) { const d = v8SosLoad(); V8.sos.contacts = d.contacts; V8.sos.memo = d.memo; }
+      v8SosAskGeo(); v8SosAskBattery();
+      const el = $("v8Sos"); if (el) el.hidden = false;
+      document.body.classList.add("v6-modal-lock");
+      v8SosRender();
+    }
+    function v8SosClose() {
+      V8.sos.open = false;
+      const el = $("v8Sos"); if (el) el.hidden = true;
+      if (!($("v8Modal") && !$("v8Modal").hidden) && !($("v8Go") && !$("v8Go").hidden)) document.body.classList.remove("v6-modal-lock");
+    }
+
+    function v8SosRender() {
+      const card = $("v8SosCard"); if (!card) return;
+      const cc = v8SosCc();
+      const tabs = [["send", "🆘", "긴급 연락"], ["disaster", "🌍", "지진·재난"], ["hospital", "🏥", "병원·비용"], ["passport", "🛂", "여권·대사관"], ["free", "🎁", "무료 혜택"]];
+      let h = '<div class="v8-sos-head"><div class="v8-sos-title">🚨 비상비상</div>' +
+        '<select id="v8SosCountry" class="v8-select v8-sos-cc" aria-label="국가 선택 (자동 연동, 변경 가능)">' +
+        Object.keys(V8_SOS_CC).map(k => '<option value="' + k + '"' + (k === cc ? " selected" : "") + '>' + V8_SOS_CC[k] + '</option>').join("") + '</select>' +
+        '<button type="button" class="v6-modal-x" data-v8sosclose aria-label="비상비상 닫기">✕</button></div>';
+      h += '<div class="v8-sos-tabs" role="tablist" aria-label="비상비상 5개 탭">' + tabs.map(t =>
+        '<button type="button" class="v8-sos-tab' + (V8.sos.tab === t[0] ? " active" : "") + '" data-v8sostab="' + t[0] + '" role="tab" aria-selected="' + (V8.sos.tab === t[0]) + '"><i>' + t[1] + '</i><span>' + t[2] + '</span></button>').join("") + '</div>';
+      h += '<div id="v8SosBody" class="v8-body v8-sos-body"></div>';
+      card.innerHTML = h;
+      v8SosRenderBody();
+    }
+    function v8SosRenderBody() {
+      const body = $("v8SosBody"); if (!body) return;
+      let html = "";
+      if (V8.sos.tab === "disaster") html = v8SosDisasterTabHTML();
+      else if (V8.sos.tab === "hospital") html = v8SosHospitalTabHTML();
+      else if (V8.sos.tab === "passport") html = v8SosPassportTabHTML();
+      else if (V8.sos.tab === "free") html = v8SosFreeTabHTML();
+      else html = v8SosSendTabHTML();
+      body.innerHTML = html;
+      if (V8.sos.tab === "send") v8SosUpdatePreview();
+    }
+    function v8SosAcc(id, title, bodyHTML, open) {
+      return '<details class="v8-acc"' + (open ? " open" : "") + (id ? ' id="' + id + '"' : "") + '><summary><span>' + title + '</span><i class="v8-acc-arrow" aria-hidden="true">▾</i></summary><div class="v8-acc-body">' + bodyHTML + '</div></details>';
+    }
+
+    /* ── 탭 1: 🆘 긴급 연락 ───────────────────────────── */
+    function v8SosSnsPartHTML(c, i) {
+      const type = c.snsType || "", id = String(c.snsId || "").trim();
+      if (!id) return "";
+      const link = v8SnsLink(type, id);
+      const label = v8SnsTypeName(type) + " · " + ed(id).replace(/^@/, "");
+      if (link) return '<a class="v8-sos-sns" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(v8SnsTypeName(type)) + ' 열기">🔗 ' + esc(label) + '</a>';
+      return '<button type="button" class="v8-sos-sns" data-v8soscopysns="' + i + '" aria-label="' + esc(v8SnsTypeName(type)) + ' 아이디 복사">📋 ' + esc(label) + ' <small>(복사)</small></button>';
+    }
+    function v8SosSendTabHTML() {
+      const contacts = V8.sos.contacts || [];
+      const cc = v8SosCc();
+      const quick = V8_SOS_QUICK[cc] || [];
+      let h = '<div class="v8-sos-tpls" role="group" aria-label="상황 선택">' +
+        V8_SOS_TPL.map(t => '<button type="button" class="v8-sos-tpl' + (V8.sos.tpl === t[0] ? " active" : "") + '" data-v8sostpl="' + t[0] + '" aria-pressed="' + (V8.sos.tpl === t[0]) + '">' + t[1] + '</button>').join("") + '</div>';
+
+      // 대상 선택 (전화·문자)
+      let tgt = '<div class="v8-sos-tgtrow"><span class="v8-muted">받는 사람</span><select id="v8SosTarget" class="v8-select" aria-label="전화·문자 받는 사람">' +
+        (contacts.length ? contacts.map((c, i) => '<option value="' + i + '">' + esc(c.name || "이름 없음") + (c.rel ? " (" + esc(c.rel) + ")" : "") + '</option>').join("") : '<option value="-1">연락처를 먼저 추가하세요</option>') + '</select></div>';
+
+      h += '<div class="v8-sos-chgrid" role="group" aria-label="메시지 보내기 채널">' +
+        '<a class="v8-sos-chbig call" id="v8SosCallBtn" data-v8sostarget="call" href="#" aria-label="전화"><b>📞</b><span>전화</span></a>' +
+        '<a class="v8-sos-chbig sms" id="v8SosSmsBtn" data-v8sostarget="sms" href="#" aria-label="문자"><b>💬</b><span>문자</span></a>' +
+        '<button type="button" class="v8-sos-chbig share" data-v8sosshare="1" aria-label="카톡·기타 앱 공유"><b>💛</b><span>카톡/공유</span></button>' +
+        '<a class="v8-sos-chbig wa" id="v8SosWa" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><b>💚</b><span>WhatsApp</span></a>' +
+        '<a class="v8-sos-chbig line" id="v8SosLine" href="#" target="_blank" rel="noopener noreferrer" aria-label="LINE"><b>🟢</b><span>LINE</span></a>' +
+        '<a class="v8-sos-chbig tg" id="v8SosTg" href="#" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><b>✈️</b><span>Telegram</span></a>' +
+        '<a class="v8-sos-chbig x" id="v8SosX" href="#" target="_blank" rel="noopener noreferrer" aria-label="X(트위터)"><b>𝕏</b><span>X</span></a>' +
+        '<a class="v8-sos-chbig mail" id="v8SosMail" href="#" aria-label="이메일"><b>📧</b><span>이메일</span></a>' +
+        '<button type="button" class="v8-sos-chbig copy" data-v8soscopy="1" aria-label="메시지 복사"><b>📋</b><span>복사</span></button>' +
+        '<button type="button" class="v8-sos-chbig insta" data-v8sosinsta="1" aria-label="인스타 DM"><b>📸</b><span>인스타 DM</span></button>' +
+        '<button type="button" class="v8-sos-chbig fb" data-v8sosfb="1" aria-label="페이스북 메신저"><b>💬</b><span>페북 메신저</span></button>' +
+        '</div>' + tgt;
+      h += '<div class="v8-muted v8-sos-tip">💡 인스타 DM·페북 메신저는 웹에서 본문 자동 입력이 막혀 있어 <b>복사 후 앱 열기</b> 안내를 띄웁니다. <b>복사</b>는 카톡·라인에도 붙여넣기 OK.</div>';
+
+      // 옵션 아코디언 (기본 접힘)
+      const optsHTML = '<div class="v8-sos-opts">' +
+        [["v8SosOptCity", "현재 도시·선택한 역"], ["v8SosOptTime", "시각"], ["v8SosOptGps", "GPS 좌표 + 지도 링크"], ["v8SosOptBatt", "배터리 잔량"], ["v8SosOptMemo", "내 비상 메모"]]
+          .map(o => '<label class="v8-sos-opt"><input type="checkbox" id="' + o[0] + '" checked> <span>' + o[1] + '</span></label>').join("") + '</div>' +
+        '<label class="v8-sos-memo-wrap"><span class="v8-muted">📝 내 비상 메모 (혈액형·지병/알레르기·숙소 주소·여행자보험사 번호 등)</span>' +
+        '<textarea id="v8SosMemoInput" class="v8-sos-memo" rows="2" maxlength="400" placeholder="예: A형 / 펜실린 알레르기 / 숙소: 도쿄 신주쿠 … / 보험사 24시간 02-000-0000">' + esc(V8.sos.memo || "") + '</textarea></label>' +
+        '<div class="v8-muted" style="margin-top:4px">📄 메시지 미리보기</div><pre id="v8SosPreview" class="v8-sos-preview" aria-live="polite"></pre>';
+      h += v8SosAcc("v8SosOptAcc", "⚙ 옵션 — 자동 포함 정보 (위치·시각·배터리·메모)", optsHTML, false);
+
+      // 저장된 가족·지인 카드
+      h += '<div class="v8-sos-sec"><div class="v8-sos-sech"><span class="v8-pp-t">👨‍👩‍👧 가족·지인 <small class="v8-badge none">' + contacts.length + '/5</small></span><span class="v8-sos-lockmini">🔒 내 폰에만 저장</span></div>';
+      if (!contacts.length) h += '<div class="v8-muted">등록된 연락처가 없습니다. 아래 <b>＋ 연락처 추가</b>에서 최대 5명까지 등록하세요 — 기기(브라우저 localStorage)에만 저장되고 외부 서버로 전송하지 않습니다.</div>';
+      else {
+        h += '<div class="v8-sos-clist">' + contacts.map((c, i) =>
+          '<div class="v8-sos-ccard"><div class="v8-sos-cinfo"><b>' + esc(c.name || "이름 없음") + '</b>' + (c.rel ? ' <span class="v8-chip v8-sos-rel">' + esc(c.rel) + '</span>' : '') +
+          '<div class="v8-muted">' + esc(c.phone) + (c.memo ? ' · ' + esc(c.memo) : '') + '</div>' + (c.snsId ? '<div class="v8-sos-snsrow">' + v8SosSnsPartHTML(c, i) + '</div>' : '') + '</div>' +
+          '<div class="v8-sos-cacts">' +
+          '<a class="v6-btn small v8-sos-call" data-v8sostel="' + i + '" href="#" aria-label="' + esc(c.name || "연락처") + '에게 전화">📞 전화</a>' +
+          '<a class="v6-btn small gold v8-sos-sms" data-v8sossms="' + i + '" href="#" aria-label="' + esc(c.name || "연락처") + '에게 문자">💬 문자</a>' +
+          '<button type="button" class="v6-btn small" data-v8sosedit="' + i + '" aria-label="연락처 수정">✏️</button>' +
+          '<button type="button" class="v6-btn small danger" data-v8sosdel="' + i + '" aria-label="연락처 삭제">🗑</button>' +
+          '</div></div>').join("") + '</div>';
+      }
+      h += '<button type="button" class="v6-btn v8-sos-addbtn" data-v8sostoggleform="1" aria-expanded="' + (V8.sos.formOpen || V8.sos.editing != null ? "true" : "false") + '">' + (V8.sos.formOpen || V8.sos.editing != null ? "− 접기" : "＋ 연락처 추가") + '</button>';
+      if (V8.sos.formOpen || V8.sos.editing != null) h += '<div class="v8-sos-form" id="v8SosForm">' + v8SosFormHTML() + '</div>';
+      h += '<div class="v8-muted" style="margin-top:4px">🔒 연락처·비상 메모는 이 기기의 브라우저 저장소(localStorage)에만 저장됩니다 — 외부 서버로 전송하지 않습니다.</div></div>';
+
+      // 하단 원터치 긴급 전화 4개
+      const q4 = [].concat(quick, [["24시간 영사안전콜센터", "+82-2-3210-0404"], ["재외국민 119 상담", "+82-44-320-0119"]]).slice(0, 4);
+      h += '<div class="v8-sos-quickgrid" role="group" aria-label="원터치 긴급 전화">' + q4.map(q =>
+        '<a class="v8-sos-qcall" href="tel:' + esc(String(q[1]).replace(/[^0-9+]/g, "")) + '" aria-label="' + esc(q[0] + " " + q[1]) + ' 전화 걸기"><b>' + esc(q[0]) + '</b><span>☎ ' + esc(q[1]) + '</span></a>').join("") + '</div>';
+      return h;
+    }
+    function v8SosFormHTML() {
+      const edt = V8.sos.editing;
+      const c = (edt != null && V8.sos.contacts[edt]) ? V8.sos.contacts[edt] : {};
+      const dis = (V8.sos.contacts || []).length >= 5 && edt == null;
+      return '<div class="v8-sos-frow"><span class="v8-pp-t" style="font-size:12px">' + (edt != null ? "✏️ 연락처 수정" : "➕ 연락처 추가") + ' <span class="v8-muted">(' + (V8.sos.contacts || []).length + '/5)</span></span></div>' +
+        '<div class="v8-sos-fgrid">' +
+        '<input id="v8SosFName" class="v8-select v8-inp" type="text" maxlength="20" placeholder="이름 (예: 엄마)" value="' + esc(c.name || "") + '" aria-label="이름">' +
+        '<input id="v8SosFRel" class="v8-select v8-inp" type="text" maxlength="12" placeholder="관계 (예: 가족)" value="' + esc(c.rel || "") + '" aria-label="관계">' +
+        '<input id="v8SosFPhone" class="v8-select v8-inp" type="tel" maxlength="24" inputmode="tel" placeholder="전화번호 (+82 10-… / +81 …)" value="' + esc(c.phone || "") + '" aria-label="전화번호">' +
+        '<input id="v8SosFMemo" class="v8-select v8-inp" type="text" maxlength="40" placeholder="메모 (예: 한국어만 가능)" value="' + esc(c.memo || "") + '" aria-label="메모">' +
+        '<select id="v8SosFSnsType" class="v8-select v8-inp" aria-label="SNS 종류">' + V8_SNS.map(x => '<option value="' + x[0] + '"' + ((c.snsType || "") === x[0] ? " selected" : "") + '>' + x[1] + '</option>').join("") + '</select>' +
+        '<input id="v8SosFSnsId" class="v8-select v8-inp" type="text" maxlength="40" placeholder="SNS 아이디·핸들 (선택)" value="' + esc(c.snsId || "") + '" aria-label="SNS 아이디 또는 핸들">' +
+        '</div>' +
+        '<div class="v8-sos-fbtns">' +
+        '<button type="button" class="v6-btn gold" data-v8sossavecontact="1"' + (dis ? " disabled" : "") + ' aria-label="연락처 저장">' + (edt != null ? "💾 수정 저장" : "💾 연락처 저장") + '</button>' +
+        (edt != null ? '<button type="button" class="v6-btn" data-v8soscancel="1">취소</button>' : "") +
+        '</div>' + (dis ? '<div class="v8-muted">최대 5명까지 등록할 수 있습니다 — 하나를 삭제하고 추가하세요.</div>' : '');
+    }
+    function v8SosTargetIdx() {
+      const el = document.getElementById("v8SosTarget");
+      const i = el ? parseInt(el.value, 10) : 0;
+      const cs = V8.sos.contacts || [];
+      return (i >= 0 && i < cs.length) ? i : -1;
+    }
+    function v8SosUpdatePreview() {
+      const msg = v8SosMessage();
+      const pre = document.getElementById("v8SosPreview"); if (pre) pre.textContent = msg;
+      (V8.sos.contacts || []).forEach((c, i) => {
+        const tel = document.querySelector('[data-v8sostel="' + i + '"]'); if (tel) tel.setAttribute("href", "tel:" + String(c.phone || "").replace(/[^0-9+]/g, ""));
+        const sms = document.querySelector('[data-v8sossms="' + i + '"]'); if (sms) sms.setAttribute("href", "sms:" + String(c.phone || "").replace(/[^0-9+]/g, "") + "?&body=" + encodeURIComponent(msg));
+      });
+      const ti = typeof v8SosTargetIdx === "function" ? v8SosTargetIdx() : -1;
+      const tc = (ti >= 0 && V8.sos.contacts[ti]) ? V8.sos.contacts[ti] : null;
+      const callBtn = document.getElementById("v8SosCallBtn");
+      if (callBtn) { if (tc) { callBtn.setAttribute("href", "tel:" + String(tc.phone || "").replace(/[^0-9+]/g, "")); callBtn.classList.remove("off"); } else { callBtn.setAttribute("href", "#"); callBtn.classList.add("off"); } }
+      const smsBtn = document.getElementById("v8SosSmsBtn");
+      if (smsBtn) { if (tc) { smsBtn.setAttribute("href", "sms:" + String(tc.phone || "").replace(/[^0-9+]/g, "") + "?&body=" + encodeURIComponent(msg)); smsBtn.classList.remove("off"); } else { smsBtn.setAttribute("href", "#"); smsBtn.classList.add("off"); } }
+      const enc = encodeURIComponent(msg);
+      let waNum = "";
+      const waC = (V8.sos.contacts || []).find(c => c.snsType === "wa" && String(c.snsId || "").replace(/[^0-9]/g, ""));
+      if (waC) waNum = String(waC.snsId).replace(/[^0-9]/g, ""); else if (tc) waNum = String(tc.phone || "").replace(/[^0-9]/g, "");
+      const wa = document.getElementById("v8SosWa"); if (wa) wa.setAttribute("href", "https://wa.me/" + waNum + "?text=" + enc);
+      const ln = document.getElementById("v8SosLine"); if (ln) ln.setAttribute("href", "https://line.me/R/msg/text/?" + enc);
+      const tg = document.getElementById("v8SosTg"); if (tg) tg.setAttribute("href", "https://t.me/share/url?url=&text=" + enc);
+      const x = document.getElementById("v8SosX"); if (x) x.setAttribute("href", "https://twitter.com/intent/tweet?text=" + enc);
+      const ml = document.getElementById("v8SosMail"); if (ml) ml.setAttribute("href", "mailto:?subject=" + encodeURIComponent("[비상비상] " + v8SosTplOf(V8.sos.tpl)[2]) + "&body=" + enc);
+    }
+    function v8SosMessage() {
+      const tpl = v8SosTplOf(V8.sos.tpl);
+      const on = id => { const el = document.getElementById(id); return !!(el && el.checked); };
+      const lines = ["🚨 [비상비상] " + tpl[2]];
+      if (on("v8SosOptTime")) {
+        const d = new Date();
+        lines.push("🕒 " + d.getFullYear() + "-" + v8Pad2(d.getMonth() + 1) + "-" + v8Pad2(d.getDate()) + " " + v8Pad2(d.getHours()) + ":" + v8Pad2(d.getMinutes()));
+      }
+      if (on("v8SosOptCity")) {
+        const st = state.from ? v8Bi(state.city, state.from) : null;
+        lines.push("📍 현재 지역: " + cityLabel(state.city) + (st ? " · " + st.ko : ""));
+      }
+      if (on("v8SosOptGps")) {
+        if (V8.sos.geo) lines.push("🗺 위치: " + V8.sos.geo.lat.toFixed(5) + ", " + V8.sos.geo.lng.toFixed(5) + " — https://www.google.com/maps?q=" + V8.sos.geo.lat.toFixed(5) + "," + V8.sos.geo.lng.toFixed(5));
+        else if (V8.sos.geoErr) lines.push("🗺 위치: (위치 권한 없음 — 생략)");
+        else lines.push("🗺 위치: 확인 중…");
+      }
+      if (on("v8SosOptBatt")) {
+        if (V8.sos.batt) lines.push("🔋 배터리: " + Math.round((V8.sos.batt.level || 0) * 100) + "%" + (V8.sos.batt.charging ? " (충전 중)" : ""));
+      }
+      if (on("v8SosOptMemo") && (V8.sos.memo || "").trim()) lines.push("📝 " + V8.sos.memo.trim());
+      return lines.join("\n");
+    }
+    function v8SosDoCopy(btn, msg) {
+      const finish = () => v8Toast("복사됨! 카톡/라인에 붙여넣으세요");
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(msg).then(finish).catch(() => { v8CopyText(msg, null); finish(); });
+        else { v8CopyText(msg, null); finish(); }
+      } catch (_) { try { v8CopyText(msg, null); } catch (_2) {} finish(); }
+    }
+    function v8SosShare() {
+      const msg = v8SosMessage();
+      try {
+        if (navigator.share) { navigator.share({ title: "비상비상", text: msg }).catch(() => {}); return; }
+      } catch (_) {}
+      v8CopyText(msg, null);
+      v8Toast("공유 시트 미지원 — 메시지를 복사했어요. 카톡/라인에 붙여넣으세요");
+    }
+
+    /* ── 탭 2: 🌍 지진·재난 ───────────────────────────── */
+    function v8SosDisasterTabHTML() {
+      const shake = '<div class="v8-med-cards">' +
+        '<div class="v8-med-card"><b>🫨 흔들리는 1~2분</b>튼튼한 <b>탁자 아래로 들어가 탁자 다리 잡기</b>(없으면 가방·방석으로 머리 보호) · 창문·유리·선반·외벽에서 이격.</div>' +
+        '<div class="v8-med-card"><b>⏸ 멈춘 직후</b>가스·전기 차단 · 문·창문 열어 출구 확보 · <b>신발 착용</b>(깨진 유리) · <b>계단 대피</b>(엘리베이터 금지).</div></div>';
+      const places = '<div class="v8-med-cards">' +
+        '<div class="v8-med-card"><b>🛗 엘리베이터</b><b>전 층 버튼을 눌러 첫 정차층에서 하차</b> · 갇히면 인터폰으로 구조 요청.</div>' +
+        '<div class="v8-med-card"><b>🚇 지하철</b>손잡이·기둥을 잡고 <b>안내방송 대기</b> — 함부로 문을 열지 말 것.</div>' +
+        '<div class="v8-med-card"><b>🏢 건물 밖</b>건물·담장·전봇대에서 멀어져 <b>공원·운동장</b>으로.</div>' +
+        '<div class="v8-med-card"><b>🌊 해안가 (쓰나미)</b><b>강하거나 길게 흔들리면 즉시 높은 곳으로</b> · <b>경보 해제 전 하산 금지</b>.</div>' +
+        '<div class="v8-med-card"><b>🚗 차량</b>비상등 · 도로 <b>오른쪽 정차</b> · 교량/고가 피함 · 대피 시 <b>열쇠 꽂고 문 잠그지 않기</b>.</div>' +
+        '<div class="v8-med-card"><b>🔥 화재</b>젖은 손수건으로 코·입 막고 <b>낮은 자세</b>로 대피.</div></div>';
+      const chaos = '<ul class="v8-pp-list">' +
+        '<li><b>소음·연기·인파와 반대 방향으로 즉시 이탈.</b></li>' +
+        '<li>여권·폰·지갑·보조배터리만 챙기기(큰 짐은 버리기).</li>' +
+        '<li>통화보다 <b>문자·메신저·와이파이</b> 우선 — 화면 밝기를 낮춰 <b>배터리 절약</b>.</li>' +
+        '<li><b>공식 재난 앱 · 대사관 공지</b> 확인 — Safety tips(일본 재해경보) · NINA · nora(독일) · <a class="v8-pp-src2" href="https://x.com/JapanSafeTravel" target="_blank" rel="noopener noreferrer">@JapanSafeTravel ↗</a></li></ul>' +
+        '<div class="v8-muted">공식 출처: <a class="v8-pp-src2" href="https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=earthQuake" target="_blank" rel="noopener noreferrer">행정안전부 국민재난안전포털 (지진 행동요령) ↗</a> · <a class="v8-pp-src2" href="https://www.jnto.go.jp/safety-tips/kor/index.html" target="_blank" rel="noopener noreferrer">일본 관광청 Safety tips (한국어) ↗</a></div>';
+      let h = v8SosAcc("v8AccShake", "🫨 흔들리는 1~2분 / 멈춘 직후", shake, true);
+      h += v8SosAcc("v8AccPlaces", "📍 장소별 (엘리베이터·지하철·해안가·차량·화재)", places, false);
+      h += v8SosAcc("v8AccChaos", "🚨 해외 대형 재난·테러·통신 마비 + 공식 앱·SNS", chaos, false);
+      return h;
+    }
+
+    /* ── 탭 3: 🏥 병원·비용 ───────────────────────────── */
+    function v8SosHospitalTabHTML() {
+      let h = '<div class="v8-med119"><div class="v8-med119-top"><span class="v8-med119-badge">☎ 24시간 무료</span><b>재외국민 119 무료 상담</b></div>' +
+        '<div class="v8-med119-tel">' + v8Tel("+82-44-320-0119") + '<span class="v8-muted">365일 24시간 · 소방청 응급의학 전문의</span></div>' +
+        '<div class="v8-muted">응급실 방문 여부·복약·응급처치법을 원격 상담합니다. 카카오톡 채널 <b>소방청 응급의료 상담서비스</b> · <a class="v8-pp-mail" href="mailto:central119ems@korea.kr">central119ems@korea.kr</a> · <a class="v8-pp-src2" href="' + V8_MED_SRC.kr119 + '" target="_blank" rel="noopener noreferrer">출처: korea.kr ↗</a></div></div>';
+      h += '<div class="v8-chiprow" role="tablist" aria-label="국가 선택 (병원·비용)">' + [["kr", "🇰🇷 공통 철칙"], ["jp", "🇯🇵 일본"], ["uk", "🇬🇧 영국"], ["us", "🇺🇸 미국"], ["de", "🇩🇪 독일"]].map(x =>
+        '<button type="button" class="v8-chip' + (V8.sos.medcc === x[0] ? " active" : "") + '" data-v8sosmed="' + x[0] + '" role="tab" aria-selected="' + (V8.sos.medcc === x[0]) + '">' + x[1] + '</button>').join("") + '</div>';
+      h += '<div id="v8SosMedPanel" class="v8-emg-panel">' + v8SosMedPanelHTML(V8.sos.medcc) + '</div>';
+      return h;
+    }
+    function v8SosMedPanelHTML(cc) {
+      if (cc === "kr") {
+        return '<div class="v8-med-cards">' +
+          '<div class="v8-med-card"><b>① 여행자보험 24시간 센터에 먼저 연락</b>병원 가기 전에 연락해 <b>지불보증(Cashless)</b> 가능한 병원을 안내받으세요.</div>' +
+          '<div class="v8-med-card"><b>② 4종 세트 필수 보관</b><b>영수증 + 상세 진료내역서(Itemized Bill) + 진단서(영문) + 처방전</b>.</div>' +
+          '<div class="v8-med-card"><b>🇰🇷 무료 상담</b>소방청 재외국민 119 <b>무료</b> 상담 · 외교부 영사안전콜센터 무료전화 앱·카카오톡(7개 국어 현장 통역·신속해외송금 중개) · 해외안전여행 앱.<br><b>단, 해외 병원비는 국민건강보험 적용 불가.</b></div></div>';
+      }
+      const d = V8_MED[cc]; if (!d) return "";
+      let h = '<div class="v8-med-cards">' + d.cards.map(c => '<div class="v8-med-card"><b>' + c.t + '</b><div>' + c.b + '</div></div>').join("") + '</div>';
+      if (d.copy) {
+        h += '<div class="v8-med-copy"><span class="v8-med-copy-l">🗣 접수 전 한 문장 <b>' + esc(d.copy.phrase) + '</b> <span class="v8-muted">(' + esc(d.copy.ko) + ')</span></span>' +
+          '<button type="button" class="v6-btn small" data-v8copy="' + esc(d.copy.phrase) + '" aria-label="일본어 문장 복사">📋 복사</button></div>';
+      }
+      return h;
+    }
+
+    /* ── 탭 4: 🛂 여권·대사관 ───────────────────────────── */
+    function v8SosKoreaPassportHTML() {
+      let h = '<div class="v8-pp-warn"><b>⚠ 꼭 먼저 확인하세요</b><ul>' +
+        '<li><b>분실 신고된 여권은 인터폴(INTERPOL)에 공유</b>돼 나중에 찾아도 <b>절대 재사용할 수 없습니다.</b> 찾더라도 즉시 분실 취소·재발급 절차를 따라야 합니다.</li>' +
+        '<li><b>긴급여권</b>은 비전자 단수여권(1년 이내·왕복 1회용)입니다. <b>입국 국가가 비전자여권을 인정하는지 먼저 확인</b>하세요(국가별로 거부될 수 있음).</li></ul></div>';
+      h += '<div class="v8-pp-tablewrap"><table class="v8-pp-table" aria-label="한국 여권 종류별 수수료와 소요"><thead><tr><th>종류</th><th>소요</th><th>국내</th><th>재외공관</th></tr></thead><tbody>' +
+        V8_PP_FEES.map(r => '<tr><td><b>' + esc(r[0]) + '</b><small>' + esc(r[4]) + '</small></td><td>' + esc(r[1]) + '</td><td><b>' + esc(r[2]) + '</b></td><td>' + esc(r[3]) + '</td></tr>').join("") +
+        '</tbody></table></div>' +
+        '<div class="v8-muted">※ 긴급여권(친족 사망·위독) 17,000원은 발급 후 6개월 내 증빙 시 33,000원 환불 · 해외 재외공관 수수료는 USD · 분실 재발급은 온라인(정부24) 불가, 반드시 방문 신청.</div>';
+      h += '<div class="v8-emg-sub" style="margin-top:6px">📍 임시(긴급)여권 발급처</div><div class="v8-pp-cards">' +
+        V8_PP_OFFICES.map(o => '<div class="v8-pp-card"><div class="v8-pp-cardtop"><b>' + esc(o.n) + '</b>' + (o.href ? '<a class="v8-pp-tel" href="tel:' + esc(o.href) + '" aria-label="전화 걸기 ' + esc(o.tel) + '">☎ ' + esc(o.tel) + '</a>' : '') + '</div>' +
+          '<div class="v8-pp-loc">' + esc(o.loc) + '</div><div class="v8-pp-h">🕒 ' + esc(o.h) + '</div></div>').join("") + '</div>';
+      h += '<div class="v8-emg-sub" style="margin-top:6px">⚡ 최대한 빨리 받는 방법</div>' +
+        '<div class="v8-pp-two"><div class="v8-pp-mini"><b>🇰🇷 국내</b><ul>' +
+        '<li><b>출발 당일에 공항 여권민원센터가 최단</b> — 항공권 사본 필수. 18시 마감 직전은 당일 발급이 어려울 수 있어 전화 확인.</li>' +
+        '<li><b>공휴일에는 인천공항 T2</b>(365일 연중무휴).</li></ul></div>' +
+        '<div class="v8-pp-mini"><b>🌍 해외</b><ul>' +
+        '<li><b>현지 경찰서에서 분실신고서</b> 작성(출국심사 지연 방지 권장).</li>' +
+        '<li><b>관할 대한민국 대사관·총영사관 방문</b> — 신분증·귀국 항공권·6개월 이내 여권용 사진 1매(없으면 공관 촬영 가능). 신원 확인 후 당일~1~2일.</li></ul></div></div>' +
+        '<div class="v8-pp-limit"><b>🚫 발급 불가·제한</b> — 본인 확인 불가자 · 최근 5년 내 <b>3회 이상 분실자</b>(긴급여권 제한·유효기간 2년 제한) · 최근 5년 내 <b>2회 분실자는 5년 제한</b>.</div>';
+      h += '<div class="v8-emg-sub" style="margin-top:6px">💰 가성비 있게 받는 방법</div><ul class="v8-pp-list">' +
+        '<li>당장 출국할 게 아니면 <b>긴급여권(50,000원)은 건너뛰기</b> — 1회용이라 다녀오면 일반 여권 재발급까지 <b>최소 99,000원 이중 지출</b>.</li>' +
+        '<li>기존 유효기간이 많이 남았으면 <b>남은 유효기간 부여 재발급(27,000원)</b>이 최저가.</li>' +
+        '<li>만료 임박이면 <b>10년 복수 26면(49,000원)</b>이 58면(52,000원)보다 3,000원 저렴.</li>' +
+        '<li>친족 사망·위독은 <b>17,000원</b>(사후 6개월 내 증빙 시 33,000원 환불).</li>' +
+        '<li>분실 재발급은 온라인(정부24) 불가 — <b>반드시 방문 신청</b>만 가능.</li></ul>';
+      h += '<div class="v8-emg-sub" style="margin-top:6px">🎒 준비물 체크</div><div class="v8-pp-chips">' +
+        ['신분증', '여권용 사진 1매 (6개월 이내)', '공항·해외 접수 시 항공권 사본', '긴급여권 발급신청 사유서·분실신고서 (현장 비치)'].map(x => '<span class="v8-pp-chip">✓ ' + esc(x) + '</span>').join("") + '</div>';
+      h += '<div class="v8-muted" style="margin-top:6px">출처: 외교부 여권안내 <a class="v8-pp-src2" href="' + V8_PP_SRC + '" target="_blank" rel="noopener noreferrer">passport.go.kr ↗</a> (2026년 최신 수수료 기준)</div>';
+      return h;
+    }
+    function v8SosJapanMofaHTML() {
+      let h = '<div class="v8-muted">일본 여권 분실 시 재발급은 <b>신규와 동일 금액</b>입니다. <a class="v8-pp-src2" href="' + V8_PP_MOFA_SRC + '" target="_blank" rel="noopener noreferrer">일본 외무성 여권 안내(外務省) ↗</a> <span class="v8-badge stats">2026.07.01 개편</span></div>';
+      h += '<div class="v8-pp-tablewrap"><table class="v8-pp-table" aria-label="일본 외무성 여권 수수료 2026-07-01"><thead><tr><th>종류</th><th>온라인</th><th>창구</th><th>비고</th></tr></thead><tbody>' +
+        V8_JP_MOFA_FEES.map(r => '<tr><td><b>' + esc(r[0]) + '</b></td><td><b>' + esc(r[1]) + '</b></td><td><b>' + esc(r[2]) + '</b></td><td>' + esc(r[3]) + '</td></tr>').join("") +
+        '</tbody></table></div>' +
+        '<div class="v8-muted">⏱ 발급 소요: 국내 약 <b>2주</b>(국립인쇄국 집중 제작) · 해외 공관 <b>2주~1개월</b>. 온라인(마이넘버카드+마이나포털)은 창구보다 400엔 저렴·호적등본 생략. 18세 이상 5년·12세 미만 할인은 폐지됐습니다.</div>';
+      h += '<div class="v8-emg-sub" style="margin-top:6px">🇰🇷 일본 여행 중 <b>한국 여권</b> 분실 (주일 한국공관)</div>' +
+        '<ol class="v8-pp-steps"><li><b>파출소(交番)·경찰서</b>에서 분실신고 접수증 발급 — 출국심사에서 요구될 수 있음(충분히 찾은 뒤 신고).</li>' +
+        '<li><b>공관 방문(본인 필수)</b> — 신분증·귀국 항공권·사진 지참.</li></ol>' +
+        '<div class="v8-emg-emb">' + V8_JP_KCONSUL.map(c => '<div class="v8-emg-row"><b>주' + esc(c[0]) + ' 한국공관</b><span class="v8-emg-nums"><span class="v8-emg-fee">' + esc(c[1]) + '</span> <span class="v8-muted">' + esc(c[2]) + '</span></span></div>').join("") + '</div>';
+      return h;
+    }
+    function v8SosEmbassyKRJPHTML() {
+      let h = '<div class="v8-pp-cards">' +
+        '<div class="v8-pp-card"><div class="v8-pp-cardtop"><b>주한 일본대사관 — 서울 영사부</b>' + v8Tel("02-739-7400") + '</div>' +
+        '<div class="v8-pp-loc">서울 종로구 율곡로 6 트윈트리타워 A동 8층</div>' +
+        '<div class="v8-pp-h">🕒 상담 09:30~12:15, 13:15~18:00 · 창구 09:30~12:00, 13:30~17:00<br>개인 비자 창구 중단 — 대리기관만 접수</div>' +
+        '<div class="v8-muted">📧 전화 연결이 어려워 <b>이메일 권장</b> — 비자 <a class="v8-pp-mail" href="mailto:visa@so.mofa.go.jp">visa@so.mofa.go.jp</a> · 일본인 보호·여권 <a class="v8-pp-mail" href="mailto:ryojisodan.seoul@so.mofa.go.jp">ryojisodan.seoul@so.mofa.go.jp</a><br>24시간 영어 비자 핫라인 ' + v8Tel("02-3498-5907") + '</div></div>' +
+        '<div class="v8-pp-card"><div class="v8-pp-cardtop"><b>주부산 일본총영사관</b>' + v8Tel("051-465-5101") + '</div><div class="v8-pp-loc">부산 동구 고관로 18</div><div class="v8-pp-h">☎ 051-465-5101~3</div></div>' +
+        '<div class="v8-pp-card"><div class="v8-pp-cardtop"><b>주제주 일본총영사관</b>' + v8Tel("064-710-9500") + '</div><div class="v8-pp-loc">제주시 1100로 3351, 9층</div><div class="v8-pp-h">☎ 064-710-9500</div></div>' +
+        '</div>' +
+        '<div class="v8-pp-limit"><b>ℹ 꼭 알아두세요</b> — 주한 일본대사관은 <b>일본 국적자 보호·비자 업무</b> 담당으로 <b>한국의 여권을 대신 발급해 주지 않습니다.</b> 대사관 퇴근 후에는 아래 <b>24시간 공식 창구</b>로 즉시 연결하세요.</div>';
+      return h;
+    }
+    function v8SosHotlinesHTML() {
+      let h = '<div class="v8-pp-common"><b>🇰🇷 공통 24시간 한국어 — 외교부 영사안전콜센터</b> ' + v8Tel("+82-2-3210-0404") +
+        '<div class="v8-muted">무료전화 앱 <b>영사안전콜센터</b>(와이파이 무료) · 카카오톡 <b>외교부 영사안전콜센터</b> · 오프라인 앱 <b>해외안전여행</b> — 경찰·병원·세관 앞 7개국어 통역, 사건접수, 신속해외송금 지원.</div></div>';
+      h += '<div class="v8-chiprow" role="tablist" aria-label="국가 선택 (핫라인)">' + Object.keys(V8_EMG).map(k => '<button type="button" class="v8-chip' + (V8.sos.emgcc === k ? " active" : "") + '" data-v8ppcc="' + k + '" role="tab" aria-selected="' + (V8.sos.emgcc === k) + '">' + V8_EMG[k].label + '</button>').join("") + '</div>' +
+        '<div id="v8EmgPanel" class="v8-emg-panel">' + v8EmgPanelHTML(V8.sos.emgcc) + '</div>' +
+        '<div class="v8-pp-warn v8-pp-phish"><b>⚠ 대사관·검찰 사칭 보이스피싱 주의</b>금전·개인정보를 요구하면 즉시 끊고, 위 <b>공식 번호</b>로 직접 재확인하세요.</div>';
+      return h;
+    }
+    function v8SosPassportTabHTML() {
+      let h = v8SosAcc("v8AccKrPassport", "🇰🇷 한국 여권 분실 (임시·최단·가성비 표)", v8SosKoreaPassportHTML(), true);
+      h += v8SosAcc("v8AccJpMofa", "🇯🇵 일본 외무성 (2026.07.01 개편)", v8SosJapanMofaHTML(), false);
+      h += v8SosAcc("v8AccEmbassy", "🏛 한·일 대사관·총영사관 (이메일 팁 포함)", v8SosEmbassyKRJPHTML(), false);
+      h += v8SosAcc("v8AccHotlines", "📞 4개국 야간·휴일 직통폰 (24시간 핫라인)", v8SosHotlinesHTML(), false);
+      return h;
+    }
+
+    /* ── 탭 5: 🎁 무료 혜택 ───────────────────────────── */
+    function v8SosFreeTabHTML() {
+      const kr = '<ul class="v8-pp-list">' +
+        '<li><b>소방청 재외국민 119 응급의료상담</b> — 365일 24시간 무료 (' + v8Tel("+82-44-320-0119") + ').</li>' +
+        '<li><b>외교부 영사안전콜센터</b> — 무료전화 앱·카카오톡(와이파이 무료) 7개 국어 현장 통역·신속해외송금 중개 (' + v8Tel("+82-2-3210-0404") + ').</li>' +
+        '<li><b>해외안전여행 앱</b> — 오프라인 안전 정보·연락처.</li>' +
+        '<li class="v8-pp-none"><b>단, 해외 병원비는 국민건강보험 적용 불가.</b></li></ul>';
+      const four = '<div class="v8-emg-emb">' +
+        [["🇯🇵 일본", "119 구급차 이송 무료 · JNTO 핫라인 · Safety tips 재해경보 앱 · 도쿄 주일대사관 긴급여권 사진 무료"],
+         ["🇬🇧 영국", "NHS A&E 기본 처치 · NHS 111 · 일부 감염병 검사·치료 · 경찰 신고 시 한국어 통역 요청 무료"],
+         ["🇺🇸 미국", "911·988(위기 상담) 통화 무료 · EMTALA 응급 선치료(청구서는 별도) · Charity Care 감면 심사"],
+         ["🇩🇪 독일", "110·112·116117 통화 무료 · NINA·nora 공식 앱"]].map(r => '<div class="v8-emg-row"><b>' + r[0] + '</b><span class="v8-emg-nums v8-emg-free">' + r[1] + '</span></div>').join("") + '</div>' +
+        '<div class="v8-pp-warn v8-pp-phish"><b>⚠ "구급차 무료 = 병원비 무료"가 아닙니다</b>일본 119·영국 A&E 기본 처치 외 검사·입원·약값은 별도 청구됩니다.</div>';
+      const extra = '<ul class="v8-pp-list">' +
+        '<li><b>보유 신용카드 무료 여행자보험</b> — 질병·상해 치료비 포함 여부를 <b>출국 전 확인</b>.</li>' +
+        '<li><b>항공사 무료 휠체어·이동 지원</b> — 예약 시 또는 공항 카운터에서 요청.</li></ul>';
+      let h = v8SosAcc("v8AccFreeKr", "🇰🇷 한국 정부 무료", kr, true);
+      h += v8SosAcc("v8AccFree4", "🌍 4개국 무료 항목 (구급차 무료 ≠ 병원비 무료)", four, false);
+      h += v8SosAcc("v8AccFreeCard", "💳 카드·항공사 숨은 혜택", extra, false);
+      return h;
+    }
+
+    function v8SosSaveContact() {
+      const gv = id => { const el = document.getElementById(id); return el ? String(el.value || "").trim() : ""; };
+      const name = gv("v8SosFName"), phone = gv("v8SosFPhone");
+      if (!phone) { v8Toast("전화번호를 입력하세요"); const el = document.getElementById("v8SosFPhone"); if (el) el.focus(); return; }
+      const rec = { id: "c" + Date.now(), name: name || "이름 없음", rel: gv("v8SosFRel"), phone: phone, memo: gv("v8SosFMemo"), snsType: gv("v8SosFSnsType") || "kakao", snsId: gv("v8SosFSnsId") };
+      V8.sos.contacts = V8.sos.contacts || [];
+      if (V8.sos.editing != null && V8.sos.contacts[V8.sos.editing]) {
+        rec.id = V8.sos.contacts[V8.sos.editing].id || rec.id;
+        V8.sos.contacts[V8.sos.editing] = rec; V8.sos.editing = null; v8Toast("연락처를 수정했습니다");
+      } else {
+        if (V8.sos.contacts.length >= 5) { v8Toast("최대 5명까지 등록할 수 있습니다"); return; }
+        V8.sos.contacts.push(rec); v8Toast("연락처를 저장했습니다 (이 폰에만 저장)");
+      }
+      V8.sos.formOpen = false;
+      v8SosSave(); v8SosRenderBody();
+    }
+
+    function v8AfterCitySwitch(c, fn) {
+      const t0 = Date.now();
+      const iv = setInterval(() => {
+        const okLoaded = (typeof isCityLoaded === "function") ? isCityLoaded(c) : true;
+        if (state.city === c && okLoaded) { clearInterval(iv); setTimeout(fn, 30); }
+        else if (Date.now() - t0 > 9000) clearInterval(iv);
+      }, 70);
+    }
+    /* ── 이벤트 바인딩 (위임) ─────────────────────────────── */
+    function v8Bind() {
+      if (V8.bound) return; V8.bound = true;
+      document.addEventListener("click", e => {
+        const t = e.target; if (!t || !t.closest) return;
+        if (t.closest("[data-v8sos]") || t.closest("#v8SosFab")) { e.preventDefault(); v8SosOpen("send"); return; }
+        if (t.closest("[data-v8sosclose]")) { e.preventDefault(); v8SosClose(); return; }
+        const sstab = t.closest("[data-v8sostab]");
+        if (sstab) { e.preventDefault(); V8.sos.tab = sstab.getAttribute("data-v8sostab"); v8SosRender(); return; }
+        const stpl = t.closest("[data-v8sostpl]");
+        if (stpl) { e.preventDefault(); V8.sos.tpl = stpl.getAttribute("data-v8sostpl"); document.querySelectorAll("#v8SosBody [data-v8sostpl]").forEach(b => { const on = b.getAttribute("data-v8sostpl") === V8.sos.tpl; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); v8SosUpdatePreview(); return; }
+        const smed = t.closest("[data-v8sosmed]");
+        if (smed) { e.preventDefault(); const k = smed.getAttribute("data-v8sosmed"); V8.sos.medcc = k; document.querySelectorAll("#v8SosBody [data-v8sosmed]").forEach(b => { const on = b.getAttribute("data-v8sosmed") === k; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); }); const mp = document.getElementById("v8SosMedPanel"); if (mp) mp.innerHTML = v8SosMedPanelHTML(k); return; }
+        if (t.closest("[data-v8sostoggleform]")) { e.preventDefault(); if (V8.sos.editing != null) { V8.sos.editing = null; V8.sos.formOpen = false; } else V8.sos.formOpen = !V8.sos.formOpen; v8SosRenderBody(); return; }
+        if (t.closest("[data-v8soscopy]")) { e.preventDefault(); v8SosDoCopy(t.closest("[data-v8soscopy]"), v8SosMessage()); return; }
+        if (t.closest("[data-v8sosshare]")) { e.preventDefault(); v8SosShare(); return; }
+        if (t.closest("[data-v8sosinsta]")) {
+          e.preventDefault(); v8SosDoCopy(null, v8SosMessage());
+          try { window.open("https://www.instagram.com/direct/inbox/", "_blank", "noopener,noreferrer"); } catch (_) {}
+          v8Toast("복사됨! 인스타 DM을 열어 붙여넣으세요"); return;
+        }
+        if (t.closest("[data-v8sosfb]")) {
+          e.preventDefault(); v8SosDoCopy(null, v8SosMessage());
+          try { window.open("https://www.messenger.com/", "_blank", "noopener,noreferrer"); } catch (_) {}
+          v8Toast("복사됨! 페이스북 메신저에 붙여넣으세요"); return;
+        }
+        const csn = t.closest("[data-v8soscopysns]");
+        if (csn) {
+          e.preventDefault(); const i = parseInt(csn.getAttribute("data-v8soscopysns"), 10); const c = (V8.sos.contacts || [])[i];
+          if (c) { v8CopyText(String(c.snsId || ""), csn); v8Toast(v8SnsTypeName(c.snsType) + " 아이디를 복사했어요: " + String(c.snsId || "")); }
+          return;
+        }
+        if (t.closest("[data-v8sossavecontact]")) { e.preventDefault(); v8SosSaveContact(); return; }
+        if (t.closest("[data-v8soscancel]")) { e.preventDefault(); V8.sos.editing = null; V8.sos.formOpen = false; v8SosRenderBody(); return; }
+        const sedit = t.closest("[data-v8sosedit]");
+        if (sedit) { e.preventDefault(); V8.sos.editing = parseInt(sedit.getAttribute("data-v8sosedit"), 10); V8.sos.formOpen = true; v8SosRenderBody(); const f = document.getElementById("v8SosFName"); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); } return; }
+        const sdel = t.closest("[data-v8sosdel]");
+        if (sdel) { e.preventDefault(); const i = parseInt(sdel.getAttribute("data-v8sosdel"), 10); if (V8.sos.contacts && V8.sos.contacts[i]) { V8.sos.contacts.splice(i, 1); if (V8.sos.editing === i) { V8.sos.editing = null; } v8SosSave(); v8Toast("연락처를 삭제했습니다"); v8SosRenderBody(); } return; }
+        const opn = t.closest("[data-v8open]");
+        if (opn) { e.preventDefault(); if (typeof v6CloseModal === "function" && $("v6Modal") && !$("v6Modal").hidden) v6CloseModal(); v8OpenModal(opn.getAttribute("data-v8open")); return; }
+        if (t.closest("[data-v8close]")) { e.preventDefault(); v8CloseModal(); return; }
+        const tab = t.closest("[data-v8tab]"); if (tab) { e.preventDefault(); v8SetTab(tab.getAttribute("data-v8tab")); return; }
+        const mcc = t.closest("[data-v8medcc]");
+        if (mcc) {
+          e.preventDefault(); const k = mcc.getAttribute("data-v8medcc"); if (!V8_MED[k]) return; V8.pp.mc = k;
+          document.querySelectorAll("#v8Body [data-v8medcc]").forEach(b => { const on = b.getAttribute("data-v8medcc") === k; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+          const mpnl = document.getElementById("v8MedPanel"); if (mpnl) mpnl.innerHTML = v8MedPanelHTML(k);
+          return;
+        }
+        const cp = t.closest("[data-v8copy]");
+        if (cp) { e.preventDefault(); v8CopyText(cp.getAttribute("data-v8copy"), cp); return; }
+        const pcc = t.closest("[data-v8ppcc]");
+        if (pcc) {
+          e.preventDefault(); const k = pcc.getAttribute("data-v8ppcc"); if (!V8_EMG[k]) return;
+          const inSos = !!t.closest("#v8Sos");
+          if (inSos) { V8.sos.emgcc = k; document.querySelectorAll("#v8SosBody [data-v8ppcc]").forEach(b => { const on = b.getAttribute("data-v8ppcc") === k; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); }); const pnl0 = document.getElementById("v8EmgPanel"); if (pnl0) pnl0.innerHTML = v8EmgPanelHTML(k); return; }
+          V8.pp.cc = k;
+          document.querySelectorAll("#v8Body [data-v8ppcc]").forEach(b => { const on = b.getAttribute("data-v8ppcc") === k; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+          const pnl = document.getElementById("v8EmgPanel"); if (pnl) pnl.innerHTML = v8EmgPanelHTML(k);
+          return;
+        }
+        // radar city quick switch
+        const rc = t.closest("[data-v8radarcity]"); if (rc) { e.preventDefault(); const c = rc.getAttribute("data-v8radarcity"); switchCity(c); v8AfterCitySwitch(c, () => { if (V8.tab === "radar" && $("v8Modal") && !$("v8Modal").hidden) v8RenderRadarTab(); }); return; }
+        const cc = t.closest("[data-v8crowdcity]"); if (cc) { e.preventDefault(); const c = cc.getAttribute("data-v8crowdcity"); switchCity(c); v8AfterCitySwitch(c, () => { if (V8.tab === "crowd" && $("v8Modal") && !$("v8Modal").hidden) v8RenderCrowdTab(); }); return; }
+        const rl = t.closest("[data-v8radarline]"); if (rl) { e.preventDefault(); V8.radar.line = rl.getAttribute("data-v8radarline"); V8.radar.sel = -1; v8RenderRadarTab(); return; }
+        const cl = t.closest("[data-v8crowdline]"); if (cl) { e.preventDefault(); V8.crowd.line = cl.getAttribute("data-v8crowdline"); v8RenderCrowdTab(); return; }
+        const tl = t.closest("[data-v8tline]"); if (tl) { e.preventDefault(); V8.crowd.tline = tl.getAttribute("data-v8tline"); V8.crowd.tsel = null; v8RenderCrowdTab(); return; }
+        const td = t.closest("[data-v8tdir]"); if (td) { e.preventDefault(); V8.crowd.tdir = td.getAttribute("data-v8tdir"); v8RenderCrowdTab(); return; }
+        const tday = t.closest("[data-v8tday]"); if (tday) { e.preventDefault(); V8.crowd.tday = tday.getAttribute("data-v8tday"); v8RenderCrowdTab(); return; }
+        const trow = t.closest("[data-v8trow]"); if (trow) {
+          const idx = parseInt(trow.getAttribute("data-v8trow"), 10);
+          const d = V8.data.tokyo; if (d) {
+            const ln = d.lines[V8.crowd.tline], dd = ln.dirs[V8.crowd.tdir], dayObj = dd[V8.crowd.tday] || dd.holiday;
+            const r = dayObj.rows[idx]; if (r) { V8.crowd.tsel = (V8.crowd.tsel === r[1]) ? null : r[1]; v8RenderCrowdTab(); }
+          }
+          return;
+        }
+        const vb = t.closest("[data-v8veh]"); if (vb) { e.preventDefault(); v8RadarPickVehicle(parseInt(vb.getAttribute("data-v8veh"), 10)); return; }
+        // svg click on vehicle circle
+        if (t.closest && t.closest("#v8RadarSvg")) {
+          const cur = t.closest("[data-v8veh]"); if (cur) v8RadarPickVehicle(parseInt(cur.getAttribute("data-v8veh"), 10));
+          return;
+        }
+        const go = t.closest("[data-v8go]"); if (go) { e.preventDefault(); v8StartGo(parseInt(go.getAttribute("data-v8go"), 10)); return; }
+        if (t.closest("[data-v8goclose]")) { e.preventDefault(); v8GoStop(); return; }
+        if (t.closest("[data-v8goretry]")) { e.preventDefault(); V8.go.manual = false; V8.go.geoErr = null; v8GoStartGeo(); v8GoRender(); return; }
+        const letg = t.closest("[data-v8golet]");
+        if (letg && V8.go.on) {
+          e.preventDefault();
+          const d = parseInt(letg.getAttribute("data-v8golet"), 10) || 0;
+          const leg = v8GoCurrentLeg();
+          if (leg && leg.kind === "subway") {
+            const last = leg.seq.length - 1;
+            V8.go.curIdx = Math.max(0, Math.min(last, V8.go.curIdx + d));
+            V8.go.arrived = V8.go.curIdx >= last;
+            if (V8.go.arrived) v8GoArrive();
+            v8GoRender();
+          }
+          return;
+        }
+        if (t.closest("[data-v8gonext]")) { e.preventDefault(); v8GoAdvance(); return; }
+      });
+      document.addEventListener("change", e => {
+        const t = e.target; if (!t) return;
+        if (t.id === "v8CrowdBStation") { V8.crowd.bstation = t.value; v8CrowdLoadBerlin(); }
+        if (t.id === "v8TrStation") { V8.tr.station = t.value; v8RenderTransferTab(); }
+        if (t.id === "v8SosMemoInput") { V8.sos.memo = t.value; v8SosSave(); v8SosUpdatePreview(); }
+        if (t.id && t.id.indexOf("v8SosOpt") === 0) v8SosUpdatePreview();
+        if (t.id === "v8SosCountry") { V8.sos.cc = t.value; v8SosRenderBody(); }
+        if (t.id === "v8SosTarget") v8SosUpdatePreview();
+      });
+      document.addEventListener("input", e => {
+        const t = e.target; if (!t) return;
+        if (t.id === "v8SosMemoInput") { V8.sos.memo = t.value; v8SosSave(); v8SosUpdatePreview(); }
+      });
+    }
+    function v8Boot() {
+      v8Bind();
+      v8EnsureData("transfer");
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", v8Boot); else v8Boot();
+
+    window.__collabV8 = {
+      state: () => ({ tab: V8.tab, city: state.city, radar: { status: V8.radar.status, count: V8.radar.vehicles.length, sel: V8.radar.sel, line: V8.radar.line, batches: V8.radar.batches, res: V8.radar.res ? { ok: V8.radar.res.ok, reason: V8.radar.res.reason || null, source: V8.radar.res.source || null } : null },
+        crowd: { line: V8.crowd.line, bstation: V8.crowd.bstation, tline: V8.crowd.tline, tdir: V8.crowd.tdir, tday: V8.crowd.tday, tsel: V8.crowd.tsel },
+        transferLoaded: !!(V8.data.transfer), tokyoLoaded: !!(V8.data.tokyo), nycStopsLoaded: !!(V8.data.nycStops),
+        go: { on: V8.go.on, gi: V8.go.gi, curIdx: V8.go.curIdx, manual: V8.go.manual, legs: V8.go.legs ? V8.go.legs.length : 0 } }),
+      open: v8OpenModal, close: v8CloseModal, setTab: v8SetTab,
+      radarVehicles: () => V8.radar.vehicles.map(v => ({ id: v.id, line: v.line, lat: v.lat, lng: v.lng, nextStop: v.nextStop, etaAt: v.etaAt, direction: v.direction })),
+      radarPick: v8RadarPickVehicle,
+      transferFor: (city, station, fromLine, toLine) => {
+        const cs = getCity(city); const fake = { legs: [{ type: "subway", line: fromLine, from: "", to: station }, { type: "transfer", station: station, fromLine: fromLine, toLine: toLine }] };
+        const r = v8TransferFind(cs, fake, fake.legs[1]); return r ? { item: r.item } : null;
+      },
+      tokyoCrowd: (line, dir, day, stationJa) => {
+        const d = V8.data.tokyo; if (!d || !d.lines[line]) return null;
+        const dd = d.lines[line].dirs[dir]; const dayObj = dd && dd[day]; if (!dayObj) return null;
+        if (!stationJa) return { updated: dayObj.updated, times: dayObj.times, rows: dayObj.rows.length };
+        const r = dayObj.rows.find(x => x[1] === stationJa); return r ? { id: r[0], ja: r[1], lv: r[2], updated: dayObj.updated } : null;
+      },
+      startGo: v8StartGo, goStop: v8GoStop, goState: () => Object.assign({}, V8.go, { cs: undefined, route: undefined, legs: V8.go.legs ? V8.go.legs.length : 0 }),
+      sosOpen: v8SosOpen, sosClose: v8SosClose,
+      sosState: () => ({ open: V8.sos.open, tab: V8.sos.tab, tpl: V8.sos.tpl, cc: v8SosCc(), contacts: (V8.sos.contacts || []).map(c => Object.assign({}, c)), memo: V8.sos.memo, message: (function () { try { return v8SosMessage(); } catch (_) { return ""; } })(), geo: V8.sos.geo, geoErr: V8.sos.geoErr, batt: V8.sos.batt, editing: V8.sos.editing }),
+      sosMessage: v8SosMessage,
+      goManual: (dir) => { const leg = v8GoCurrentLeg(); if (!leg || leg.kind !== "subway") return; const last = leg.seq.length - 1; V8.go.curIdx = Math.max(0, Math.min(last, V8.go.curIdx + dir)); V8.go.arrived = V8.go.curIdx >= last; if (V8.go.arrived) v8GoArrive(); v8GoRender(); },
+      goAdvance: v8GoAdvance,
+      data: V8.data
+    };
+
+// __V8_JS_END__
+
 
 
     function routeCardHTML(route, idx, plan, cs) {
@@ -8749,6 +10784,7 @@
       const head = '<div class="res-caption"><span>🧭 ' + stationBiHTML(cs.city, state.from) + ' <span class="arrow">→</span> ' + stationBiHTML(cs.city, state.to) + '</span><span class="rc-line"></span><span>' + cityLabel(state.city) + ' · ' + plan.prof.dayLabel + ' ' + plan.prof.timeStr + '</span></div>';
       resEl.innerHTML = head + plan.picked.map((r, i) => routeCardHTML(r, i, plan, cs)).join("");
       if (typeof v6OnSearchRendered === "function") v6OnSearchRendered(cs, plan);
+      if (typeof v8OnSearchRendered === "function") v8OnSearchRendered(cs, plan);
     }
     function defaultPair(cs) {
       const curated = DEFAULT_PAIRS[cs.city];
