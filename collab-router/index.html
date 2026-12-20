@@ -1127,6 +1127,183 @@
       .hero { position: relative; }
     }
 /* __V5_CSS_END__ */
+/* __V6_CSS_START__ */
+  /* ══════════════════════════════════════════════════════════════════
+     ✨ v6 — 8종 꿀기능 + 5개국 요금·패스·분실물·지연증명 UI
+     ══════════════════════════════════════════════════════════════════ */
+  .v6-hero-btn { border-color: rgba(255, 210, 60, .55) !important; color: #fff3c4 !important; }
+  .v6-hero-btn:hover, .v6-hero-btn:focus-visible { border-color: #ffe27a !important; background: linear-gradient(180deg, rgba(70, 52, 14, .96), rgba(30, 22, 8, .96)) !important; }
+  .rc-actions { flex-wrap: wrap; }
+  .rc-actions .map-btn { flex: 1 1 180px; }
+  .rc-actions .v6-btn { flex: 0 1 auto; }
+  .v6-btn { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 38px; padding: 8px 11px; border-radius: 11px; border: 1px solid rgba(143, 216, 255, .45); background: linear-gradient(180deg, rgba(20, 46, 72, .95), rgba(8, 22, 38, .95)); color: #dff4ff; font: inherit; font-size: 12px; font-weight: 900; letter-spacing: -.02em; cursor: pointer; touch-action: manipulation; box-sizing: border-box; max-width: 100%; word-break: keep-all; }
+  .v6-btn:hover, .v6-btn:focus-visible { border-color: #7df9ff; background: linear-gradient(180deg, rgba(26, 62, 96, .98), rgba(10, 28, 48, .98)); outline: none; }
+  .v6-btn:active { transform: translateY(1px) scale(.99); }
+  .v6-btn.gold { border-color: #ffe27a; background: linear-gradient(180deg, #ffe9a0, #ffb83c); color: #2a1500; box-shadow: 0 3px 12px rgba(255, 180, 40, .3); }
+  .v6-btn.mint { border-color: rgba(95, 255, 200, .6); color: #c8fff0; }
+  .v6-btn.danger { border-color: rgba(255, 110, 130, .55); color: #ffd0d6; }
+  .v6-btn.small { min-height: 32px; padding: 6px 9px; font-size: 11px; border-radius: 9px; }
+  .v6-map-show { white-space: nowrap; padding: 6px 8px !important; font-size: 10.5px !important; flex: 0 0 auto; }
+  .v6-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 900; line-height: 1.35; letter-spacing: -.01em; border: 1px solid rgba(143, 216, 255, .32); background: rgba(12, 30, 50, .8); color: #d7ecff; word-break: keep-all; overflow-wrap: anywhere; max-width: 100%; box-sizing: border-box; }
+  .v6-badge b.v6-last-line { color: #fff; font-weight: 900; }
+  .v6-badge.v6-ok { border-color: rgba(95, 255, 200, .45); background: rgba(10, 52, 46, .82); color: #b8ffec; }
+  .v6-badge.v6-urgent { border-color: #ff5f7a; background: rgba(86, 8, 24, .92); color: #ffd9e1; box-shadow: 0 0 14px rgba(255, 70, 110, .65), 0 0 26px rgba(255, 60, 100, .35); animation: v6Pulse 1.1s ease-in-out infinite; }
+  .v6-badge.v6-passed { border-color: rgba(255, 170, 70, .55); background: rgba(66, 36, 6, .88); color: #ffe1b8; }
+  .v6-badge.v6-allnight { border-color: rgba(181, 151, 255, .55); background: rgba(34, 20, 70, .88); color: #e9ddff; }
+  .v6-badge.v6-express { border-color: #ffd23c; background: rgba(64, 44, 6, .9); color: #ffe9a0; box-shadow: 0 0 10px rgba(255, 210, 60, .28); }
+  .v6-badge.v6-warn { border-color: rgba(255, 130, 90, .65); background: rgba(74, 20, 12, .88); color: #ffd7c8; }
+  .v6-badge.v6-plain { border-color: rgba(120, 150, 180, .35); background: rgba(18, 28, 44, .82); color: #b8c9da; }
+  .v6-badge.v6-info { border-color: rgba(95, 230, 255, .5); background: rgba(8, 40, 58, .86); color: #c9f5ff; }
+  @keyframes v6Pulse { 0%, 100% { box-shadow: 0 0 10px rgba(255, 70, 110, .45), 0 0 20px rgba(255, 60, 100, .2); } 50% { box-shadow: 0 0 20px rgba(255, 70, 110, .95), 0 0 36px rgba(255, 60, 100, .55); } }
+  @media (prefers-reduced-motion: reduce) { .v6-badge.v6-urgent { animation: none; } }
+
+  .v6-route-extra { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+  .v6-extra-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .v6-express-box { display: flex; flex-direction: column; gap: 4px; padding: 7px 8px; border-radius: 11px; border: 1px solid rgba(255, 210, 60, .22); background: rgba(36, 28, 8, .42); }
+  .v6-express-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .v6-express-note { font-size: 10px; font-weight: 700; line-height: 1.5; color: #d9c99e; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-src-link { color: #8fe3ff; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+  .v6-src-link:hover, .v6-src-link:focus-visible { color: #d7f7ff; outline: none; }
+
+  .v6-chip { display: inline-flex; align-items: center; gap: 3px; padding: 3px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1.35; border: 1px solid rgba(143, 216, 255, .28); background: rgba(14, 30, 48, .72); color: #cfe8ff; word-break: keep-all; overflow-wrap: anywhere; max-width: 100%; box-sizing: border-box; }
+  .v6-chip.mint { border-color: rgba(95, 255, 200, .42); background: rgba(8, 46, 40, .78); color: #b8ffec; }
+  .v6-chip.amber { border-color: rgba(255, 210, 60, .5); background: rgba(52, 36, 6, .82); color: #ffe9a0; }
+  .v6-chip.warn { border-color: rgba(255, 130, 90, .5); background: rgba(64, 18, 10, .8); color: #ffd7c8; }
+
+  .v6-last-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 2px; padding: 8px 10px; border-radius: 12px; border: 1px solid rgba(255, 210, 60, .35); background: linear-gradient(90deg, rgba(34, 28, 8, .86), rgba(10, 24, 40, .86)); color: #ffe9a0; font-size: 11px; font-weight: 800; line-height: 1.45; }
+  .v6-last-banner.v6-ok { border-color: rgba(95, 255, 200, .4); color: #c8fff0; }
+  .v6-last-banner.v6-urgent { border-color: #ff5f7a; color: #ffd9e1; box-shadow: 0 0 16px rgba(255, 70, 110, .5); }
+  .v6-last-banner.v6-passed { border-color: rgba(255, 170, 70, .55); color: #ffe1b8; }
+  .v6-last-banner.v6-allnight { border-color: rgba(181, 151, 255, .55); color: #e9ddff; }
+  .v6-last-banner-lb { display: inline-flex; align-items: center; gap: 5px; font-weight: 900; color: #fff; }
+  .v6-last-banner-lb i { font-style: normal; font-size: 9px; padding: 1px 5px; border-radius: 999px; background: rgba(255, 210, 60, .2); color: #ffe27a; }
+  .v6-last-text { flex: 1 1 200px; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .v6-access-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .v6-access-top { font-size: 11px; font-weight: 900; color: #c8fff0; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .v6-access-box { padding: 8px; border-radius: 12px; border: 1px solid rgba(95, 255, 200, .35); background: rgba(8, 36, 34, .62); display: flex; flex-direction: column; gap: 5px; }
+  .v6-access-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 900; color: #e8fff9; }
+  .v6-access-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  body.v6-access-on .ex-mini.ok { box-shadow: 0 0 10px rgba(95, 255, 200, .45); border-color: #7dffd9 !important; }
+  body.v6-access-on .ex-rs-tags .ex-mini.ok { background: rgba(10, 74, 60, .9) !important; }
+  body.v6-access-on #mgExitGuide .ex-guide-head { border-color: rgba(95, 255, 200, .5); }
+
+  .v6-underground-wrap { display: flex; flex-direction: column; gap: 5px; }
+  .v6-underground-title { font-size: 11px; font-weight: 900; color: #bdefff; }
+  .v6-underground-box { padding: 7px 8px; border-radius: 11px; border: 1px solid rgba(95, 230, 255, .32); background: rgba(7, 34, 48, .62); display: flex; flex-direction: column; gap: 3px; }
+  .v6-underground-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 11px; font-weight: 900; color: #dff8ff; }
+  .v6-underground-text { font-size: 10px; font-weight: 700; line-height: 1.5; color: #b7d6ea; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-card-links { display: flex; flex-wrap: wrap; gap: 5px; }
+  .v6-offline-banner { padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(255, 170, 70, .55); background: rgba(60, 32, 6, .82); color: #ffe1b8; font-size: 11px; font-weight: 800; line-height: 1.5; }
+
+  /* ⭐ 즐겨찾기 패널 */
+  .v6-fav-panel .p-title { gap: 6px; }
+  .v6-count { font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: rgba(255, 210, 60, .18); color: #ffe27a; border: 1px solid rgba(255, 210, 60, .35); }
+  .v6-fav-editor { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .v6-fav-editor[hidden] { display: none !important; }
+  .v6-fav-editor input { flex: 1 1 160px; min-width: 0; min-height: 38px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(143, 216, 255, .45); background: rgba(6, 18, 32, .9); color: #eaf6ff; font: inherit; font-size: 12px; font-weight: 800; }
+  .v6-fav-editor input:focus { outline: 2px solid #7df9ff; outline-offset: 1px; }
+  .v6-fav-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+  .v6-fav-empty { font-size: 11px; font-weight: 700; color: #9fbcd8; line-height: 1.55; padding: 8px 10px; border-radius: 10px; border: 1px dashed rgba(143, 216, 255, .28); }
+  .v6-fav-item { display: flex; align-items: stretch; gap: 5px; padding: 6px; border-radius: 12px; border: 1px solid rgba(143, 216, 255, .24); background: rgba(10, 26, 44, .7); }
+  .v6-fav-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: left; appearance: none; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; padding: 4px 5px; border-radius: 8px; }
+  .v6-fav-main:hover, .v6-fav-main:focus-visible { background: rgba(95, 230, 255, .12); outline: none; }
+  .v6-fav-label { font-size: 12px; font-weight: 900; color: #ffe9a0; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-fav-sub { font-size: 10px; font-weight: 700; color: #a9c8e2; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-fav-actions { display: flex; gap: 4px; align-items: center; flex: 0 0 auto; }
+  .v6-fav-hint { margin-top: 7px; font-size: 10.5px; font-weight: 700; color: #9fbcd8; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+
+  /* 모달 (요금 계산기 · 분실물/지연 링크) */
+  body.v6-modal-lock { overflow: hidden !important; }
+  .v6-modal { position: fixed; inset: 0; z-index: 100050; display: flex; align-items: center; justify-content: center; padding: 12px; background: rgba(2, 5, 11, .86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-sizing: border-box; }
+  .v6-modal[hidden] { display: none !important; }
+  .v6-modal-card { width: min(760px, 100%); max-height: 92dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 14px 13px 16px; border-radius: 20px; color: #eaf6ff; background: radial-gradient(700px 260px at 85% 0%, rgba(255, 190, 60, .14), transparent 62%), radial-gradient(560px 240px at 8% 100%, rgba(95, 230, 255, .12), transparent 62%), linear-gradient(180deg, #0c1830, #060d1a); border: 1px solid rgba(143, 216, 255, .38); box-shadow: 0 24px 70px rgba(0, 0, 0, .68), 0 0 30px rgba(95, 230, 255, .12); box-sizing: border-box; }
+  .v6-modal-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .v6-modal-title { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 900; color: #fff; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-modal-x { flex: 0 0 auto; appearance: none; width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(143, 216, 255, .4); background: rgba(10, 24, 42, .9); color: #eaf6ff; font-size: 15px; font-weight: 900; cursor: pointer; }
+  .v6-notice { padding: 8px 10px; border-radius: 11px; border: 1px solid rgba(255, 210, 60, .4); background: rgba(44, 32, 6, .72); color: #ffe9a0; font-size: 11px; font-weight: 800; line-height: 1.5; margin-bottom: 9px; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-tabs { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 3px; margin-bottom: 9px; scrollbar-width: thin; }
+  .v6-tab { flex: 0 0 auto; appearance: none; padding: 8px 11px; border-radius: 999px; border: 1px solid rgba(143, 216, 255, .3); background: rgba(12, 28, 48, .8); color: #cfe8ff; font: inherit; font-size: 11.5px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+  .v6-tab.active { border-color: #ffd23c; background: linear-gradient(180deg, rgba(255, 220, 100, .24), rgba(90, 58, 8, .55)); color: #fff3c4; box-shadow: 0 0 12px rgba(255, 210, 60, .25); }
+  .v6-calc-controls { display: flex; flex-direction: column; gap: 9px; padding: 10px; border-radius: 14px; border: 1px solid rgba(143, 216, 255, .26); background: rgba(8, 22, 38, .7); margin-bottom: 9px; }
+  .v6-slider { display: flex; flex-direction: column; gap: 5px; font-size: 11.5px; font-weight: 800; color: #d7ecff; }
+  .v6-slider > span { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .v6-slider b { color: #ffe27a; }
+  .v6-slider input[type="range"] { width: 100%; accent-color: #5fe6ff; height: 28px; cursor: pointer; }
+  .v6-presets { display: flex; flex-wrap: wrap; gap: 5px; }
+  .v6-preset { appearance: none; padding: 7px 10px; border-radius: 10px; border: 1px solid rgba(143, 216, 255, .32); background: rgba(14, 36, 60, .85); color: #dff4ff; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
+  .v6-preset:hover, .v6-preset:focus-visible { border-color: #7df9ff; outline: none; }
+  .v6-calc-sum { display: flex; flex-direction: column; gap: 3px; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(95, 230, 255, .32); background: rgba(6, 30, 46, .72); margin-bottom: 9px; font-size: 11.5px; font-weight: 800; line-height: 1.5; color: #d7ecff; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-calc-best { color: #ffe9a0; }
+  .v6-calc-best b { color: #fff; }
+  .v6-fare-rows { display: flex; flex-direction: column; gap: 7px; }
+  .v6-fare-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 7px; padding: 9px 10px; border-radius: 13px; border: 1px solid rgba(143, 216, 255, .22); background: rgba(10, 24, 42, .76); }
+  .v6-fare-row.save { border-color: rgba(95, 255, 200, .55); background: linear-gradient(180deg, rgba(8, 46, 40, .72), rgba(8, 24, 38, .78)); box-shadow: 0 0 14px rgba(95, 255, 200, .12); }
+  .v6-fare-row.loss { border-color: rgba(255, 130, 120, .28); }
+  .v6-fare-row.info { border-color: rgba(181, 151, 255, .35); }
+  .v6-fare-main { flex: 1 1 210px; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .v6-fare-name { font-size: 12px; font-weight: 900; color: #f3fbff; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-fare-sub { font-size: 10px; font-weight: 700; color: #a9c8e2; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-fare-be { font-size: 10px; font-weight: 800; color: #ffe27a; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-fare-side { flex: 0 1 150px; min-width: 112px; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 3px; text-align: right; }
+  .v6-fare-cost { font-family: ui-monospace, Menlo, monospace; font-size: 15px; font-weight: 900; color: #fff; white-space: nowrap; }
+  .v6-fare-row.save .v6-fare-cost { color: #9dffe6; }
+  .v6-fare-verdict { font-size: 10px; font-weight: 900; color: #cfe8ff; line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-fare-row.save .v6-fare-verdict { color: #9dffe6; }
+  .v6-fare-row.loss .v6-fare-verdict { color: #ffb8bf; }
+  .v6-fare-notes, .v6-fare-links { margin-top: 10px; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(143, 216, 255, .22); background: rgba(8, 20, 36, .68); font-size: 10.5px; font-weight: 700; line-height: 1.55; color: #b7d6ea; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-fare-notes b, .v6-fare-links b { display: block; color: #eaf6ff; font-size: 11.5px; margin-bottom: 4px; }
+  .v6-fare-notes ul, .v6-fare-links ul { margin: 0; padding-left: 17px; display: flex; flex-direction: column; gap: 4px; }
+  .v6-fare-links a { color: #8fe3ff; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+  .v6-fare-links a:hover, .v6-fare-links a:focus-visible { color: #d7f7ff; outline: none; }
+  .v6-support-note { font-size: 10.5px; font-weight: 800; color: #ffe1b8; line-height: 1.5; margin-bottom: 8px; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-support-list { display: flex; flex-direction: column; gap: 8px; }
+  .v6-support-item { padding: 10px; border-radius: 13px; border: 1px solid rgba(143, 216, 255, .26); background: rgba(10, 24, 42, .78); display: flex; flex-direction: column; gap: 4px; }
+  .v6-support-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 900; color: #f3fbff; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-support-desc { font-size: 10.5px; font-weight: 700; color: #b7d6ea; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-support-link { align-self: flex-start; display: inline-flex; padding: 7px 10px; border-radius: 9px; border: 1px solid rgba(95, 230, 255, .45); background: rgba(8, 40, 58, .85); color: #c9f5ff; font-size: 11px; font-weight: 900; text-decoration: none; max-width: 100%; overflow-wrap: anywhere; }
+  .v6-support-link:hover, .v6-support-link:focus-visible { border-color: #7df9ff; background: rgba(14, 58, 82, .95); outline: none; }
+
+  .v6-detail-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 4px; }
+  .v6-detail-tools .v6-btn { flex: 1 1 150px; }
+
+  /* 🗣️ 현지인에게 보여 주기 큰 글씨 카드 */
+  .v6-showcard { position: fixed; inset: 0; z-index: 100060; display: flex; align-items: center; justify-content: center; padding: 18px 14px; background: #05070c; color: #ffffff; overflow-y: auto; box-sizing: border-box; }
+  .v6-showcard[hidden] { display: none !important; }
+  .v6-showcard-inner { width: min(900px, 100%); min-height: 70dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(14px, 3vh, 26px); text-align: center; padding: 10px 4px; box-sizing: border-box; }
+  .v6-show-close { position: fixed; top: calc(10px + env(safe-area-inset-top)); right: 12px; z-index: 2; appearance: none; min-height: 44px; padding: 10px 16px; border-radius: 999px; border: 2px solid #ffe27a; background: #1b1404; color: #ffe27a; font: inherit; font-size: 15px; font-weight: 900; cursor: pointer; }
+  .v6-show-flag { font-size: clamp(15px, 4.2vw, 22px); font-weight: 900; color: #ffe27a; letter-spacing: .02em; }
+  .v6-show-route { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(10px, 3vw, 28px); width: 100%; }
+  .v6-show-route.single { flex-direction: column; }
+  .v6-show-station { flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 100%; }
+  .v6-show-dir { font-size: clamp(12px, 3.3vw, 18px); font-weight: 800; color: #9db7d4; letter-spacing: .04em; }
+  .v6-show-station b { font-size: clamp(30px, 9vw, 76px); font-weight: 900; line-height: 1.15; color: #ffffff; word-break: keep-all; overflow-wrap: anywhere; max-width: 100%; }
+  .v6-show-station small { font-size: clamp(13px, 3.6vw, 20px); font-weight: 800; color: #b9d4ea; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-show-arrow { flex: 0 0 auto; font-size: clamp(28px, 8vw, 62px); font-weight: 900; color: #5fe6ff; line-height: 1; }
+  .v6-show-phrase { width: 100%; padding: clamp(12px, 3vw, 22px) clamp(12px, 4vw, 26px); border-radius: 22px; border: 3px solid #ffe27a; background: rgba(255, 210, 60, .1); color: #fff7d6; font-size: clamp(24px, 7.6vw, 56px); font-weight: 900; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; box-sizing: border-box; }
+  .v6-show-ko { font-size: clamp(13px, 3.8vw, 22px); font-weight: 800; color: #b9d4ea; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+  .v6-show-note { font-size: clamp(11px, 3vw, 16px); font-weight: 700; color: #7f9bb8; }
+
+  /* 지도 오버레이 내 v6 배지 */
+  .v6-lg-exp { border-color: rgba(255, 210, 60, .5) !important; color: #ffe9a0 !important; }
+  .v6-lg-exp.v6-plain { border-color: rgba(120, 150, 180, .35) !important; color: #b8c9da !important; }
+  .v6-step-pass { color: #ffe27a !important; }
+  .v6-step-under { color: #bdefff !important; }
+  .v6-step-access { color: #c8fff0 !important; }
+
+  @media (max-width: 480px) {
+    .v6-modal { padding: 0; align-items: stretch; }
+    .v6-modal-card { width: 100%; max-height: 100dvh; min-height: 100dvh; border-radius: 0; padding: calc(12px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom)); border-left: 0; border-right: 0; }
+    .v6-fare-side { flex: 1 1 100%; align-items: flex-start; text-align: left; flex-direction: row; justify-content: space-between; flex-wrap: wrap; }
+    .v6-showcard { padding: calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom)); align-items: flex-start; }
+    .v6-showcard-inner { min-height: auto; padding-top: 46px; }
+    .v6-show-route { flex-direction: column; gap: 8px; }
+    .v6-show-arrow { transform: rotate(90deg); font-size: 30px; }
+  }
+  @media (min-width: 1280px) {
+    .v6-modal-card { padding: 18px 18px 20px; }
+  }
+/* __V6_CSS_END__ */
 </style>
 </head>
 <body>
@@ -1134,13 +1311,13 @@
     <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
     <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=26" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
     <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=26" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
-    <a class="route active" href="https://choxcv-alt.github.io/XCV/collab-router/?v=5" aria-label="통합 콜라보 길찾기" aria-current="page">🧭 통합길찾기</a>
+    <a class="route active" href="https://choxcv-alt.github.io/XCV/collab-router/?v=6" aria-label="통합 콜라보 길찾기" aria-current="page">🧭 통합길찾기</a>
     <span class="xcv-nav-spacer"></span>
     <span class="xcv-nav-title">SUBWAY×BUS · COLLAB</span>
   </nav>
   <script>
     /* 웹·통합앱 공용 전환 바. 통합 앱에서 hub-nav.js가 주입돼도 #xcvHubNav 중복 렌더 없이 이 바 하나만 쓴다.
-       웹(GitHub Pages·로컬 미리보기): ../ · ../subway-quiz/?v=26 · ../bus-quiz/?v=26 · ./?v=5
+       웹(GitHub Pages·로컬 미리보기): ../ · ../subway-quiz/?v=26 · ../bus-quiz/?v=26 · ./?v=6
        통합 앱 번들(www/router/index.html): ../index.html · ../subway/index.html · ../bus/index.html · ../router/index.html
        피클 미니앱(샌드박스 iframe): 절대 https 주소 + target="_blank" rel="noopener noreferrer" */
     (function () {
@@ -1160,7 +1337,7 @@
         if (a[0]) a[0].setAttribute("href", "../");
         if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=26");
         if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=26");
-        if (a[3]) a[3].setAttribute("href", "./?v=5");
+        if (a[3]) a[3].setAttribute("href", "./?v=6");
       } else {
         /* 피클 미니앱(샌드박스 iframe): 정적 https 주소를 새 창(앱 밖 브라우저)으로 연다. */
         for (var i = 0; i < a.length; i += 1) {
@@ -1181,7 +1358,7 @@
         <div class="led-cell"><span class="led-cap">ALERTS UPDATED</span><span class="led-val" id="ledUpdated">2026-12-19</span></div>
       </div>
       <div class="ticker"><div class="ticker-track">⚡ 지하철 급행 + 🚌 버스 콜라보 최단 경로 탐색 · 🚧 공사·지연 자동 우회 · 📡 alerts.json 매일 오전 10시 자동 업데이트 · 🌍 한국 · 日本 · USA · UK · Deutschland 39개 도시 · 100% 오프라인 라우팅 ·</div></div>
-      <div class="hero-tools"><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
+      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 요금·패스</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
     </header>
 
     <div class="data-warn" id="dataWarn">⚠ 도시 노선 데이터(./data/서울.json)를 불러오지 못했습니다. XCV 서버·오프라인 번들에서 data 폴더를 확인해 주세요.</div>
@@ -1200,6 +1377,22 @@
       </div>
       <div class="quick-hint" id="quickHint" aria-live="polite"></div>
       <div class="quick-chips" id="quickChips" role="group" aria-label="검색 후보 · 예시"></div>
+    </section>
+
+    <!-- ⭐ v6 오프라인 즐겨찾기 / 자주 가는 경로 -->
+    <section class="panel v6-fav-panel" id="v6FavPanel" aria-label="오프라인 즐겨찾기">
+      <div class="p-head">
+        <div class="p-title"><span class="dot" style="background:#ffd23c;box-shadow:0 0 10px #ffd23c"></span>⭐ 자주 가는 경로 <span class="v6-count" id="v6FavCount">0/20</span></div>
+        <div class="p-sub">오프라인(localStorage) 저장 · 인터넷 없이 1탭 재검색</div>
+      </div>
+      <div class="v6-fav-editor" id="v6FavEditor" hidden>
+        <input id="v6FavLabelInput" type="text" autocomplete="off" maxlength="40" placeholder="이름표 (예: 출근길, 공항→숙소)" aria-label="즐겨찾기 이름표">
+        <button type="button" class="v6-btn gold" data-v6favconfirm>⭐ 저장</button>
+        <button type="button" class="v6-btn" data-v6favcancel>취소</button>
+      </div>
+      <div class="v6-card-links" style="margin-top:8px"><button type="button" class="v6-btn gold" data-v6favopen>⭐ 현재 경로 저장</button></div>
+      <div class="v6-fav-list" id="v6FavList"></div>
+      <div class="v6-fav-hint" id="v6FavHint">⭐ 현재 경로를 저장하면 인터넷 없이도 1탭으로 다시 엽니다.</div>
     </section>
 
     <section class="panel" aria-label="구역 선택">
@@ -1289,6 +1482,13 @@
         </div>
         <label class="switch"><input type="checkbox" id="detourToggle" checked aria-label="공사·지연 우회 자동 적용"><span class="track"></span></label>
       </div>
+      <div class="toggle-row v6-access-row">
+        <div>
+          <div class="tlabel">♿ 엘리베이터·무장애 모드</div>
+          <div class="tdesc">장애인 화장실·기저귀 교환대·휠체어 출입구 등 공식 데이터 우선 강조 · 승강설비 현장 확인 권장</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="v6AccessToggle" aria-label="엘리베이터·무장애 모드"><span class="track"></span></label>
+      </div>
       <button class="search-btn" id="searchBtn" type="button">🧭 통합 최적 경로 탐색</button>
     </section>
 
@@ -1376,6 +1576,15 @@
         </div>
       </div>
     </div>
+  </div>
+
+<!-- ═══════════ ✨ v6 모달 — 요금 비교·패스 본전 계산기 / 분실물·지연 증명 빠른 링크 ═══════════ -->
+  <div class="v6-modal" id="v6Modal" hidden>
+    <div class="v6-modal-card" id="v6ModalCard" role="dialog" aria-modal="true" aria-labelledby="v6ModalTitle"></div>
+  </div>
+  <!-- ═══════════ 🗣️ v6 현지인에게 보여 주기 — 초대형 글씨 카드 ═══════════ -->
+  <div class="v6-showcard" id="v6ShowCard" hidden>
+    <div class="v6-showcard-inner" id="v6ShowCardInner" role="dialog" aria-modal="true" aria-label="현지인에게 보여 주기 큰 글씨 카드"></div>
   </div>
 
 <!-- __FM_OVERLAY_START__ -->
@@ -3153,6 +3362,7 @@
         if (leg.type === "transfer" && !seen.has("transfer")) { seen.add("transfer"); h += '<span class="mg-lg-item">🔄 환승</span>'; }
       }
       if (m.detourActive) h += '<span class="mg-lg-item">🚧 우회</span>';
+      h += (typeof v6MapLegendHTML === "function" ? v6MapLegendHTML(MG.route, cs) : "");
       h += '<span class="mg-lg-item">🟢 출발</span><span class="mg-lg-item">🔴 도착</span>';
       mgEl("mgLegend").innerHTML = h;
     }
@@ -3192,6 +3402,7 @@
           '<span class="ms-min">' + min + "</span></button>";
       }).join("");
       exRenderStepsExtra();
+      if (typeof v6EnhanceMapSteps === "function") v6EnhanceMapSteps();
     }
     function mgRenderPrep() {
       const ctx = mgPrepContext();
@@ -6116,7 +6327,8 @@
       if (expandTab != null) MG.exTab = expandTab;
       const tab = MG.exTab || "";
       const nm = stationText(city, raw);
-      let h = '<div class="ex-guide-head"><b>🚪 ' + esc(nm) + (info && info.badge ? ' <span class="ex-chip amber">' + esc(info.badge) + '</span>' : '') + '</b>' +
+      let h = (typeof v6GuideBannerHTML === "function" ? v6GuideBannerHTML(city, raw) : "") +
+        '<div class="ex-guide-head"><b>🚪 ' + esc(nm) + (info && info.badge ? ' <span class="ex-chip amber">' + esc(info.badge) + '</span>' : '') + '</b>' +
         '<button type="button" class="ex-guide-detail" data-exdetail="' + esc(raw) + '">📋 상세 모달 ↗</button></div>';
       h += '<div class="ex-guide-sum"><span class="ex-chip">🚪 ' + esc(info ? (exExitNums(info).length ? exExitNums(info).length + "개 출구" : "출구 미확인") : "출구 미확인") + '</span>' +
         '<span class="ex-chip">🏢 ' + esc(exFloorSummary(info)) + '</span>' +
@@ -6233,6 +6445,7 @@
         '<span class="ex-chip amber">🚪 ' + esc(exExitsSummary(info)) + '</span>' +
         '<span class="ex-chip">🏢 ' + esc(exFloorSummary(info)) + '</span>' +
         '<span class="ex-chip mint">🚻 ' + esc(exRestSummary(info, true)) + '</span>' + '</div>';
+      h += (typeof v6DetailExtraHTML === "function" ? v6DetailExtraHTML(city, raw) : "");
       if (!info) {
         h += '<div class="ex-unknown big">이 역은 출구·층별·화장실 공식 확인 데이터가 없어 미확인으로 표기합니다 — 역내 안내판을 확인하세요.</div>';
         return h + '<div class="fm-detail-foot">※ 거짓 출구 번호를 지어내지 않습니다. 확인된 자료만 수록합니다.</div>';
@@ -6753,7 +6966,8 @@
         ["TfL Open Data (Transport for London) — TfL Open Data Licence", "https://tfl.gov.uk/info-for/open-data-users/", "런던 실시간 도착(TfL Unified API) · Victoria Coach Station 안내"],
         ["BVG / VBB — v6.bvg.transport.rest", "https://www.bvg.de/", "베를린 실시간 출발 정보"],
         ["Transitous (MOTIS) — 오픈 소스 대중교통 라우터", "https://transitous.org/", "독일 전국 DB/ICE 실시간 출발 정보"],
-        ["각국 공식 운영사·터미널 안내", "https://www.kobus.co.kr/", "코레일·SRT·JR동일본·도쿄메트로·MTA·National Rail·DB·코버스·티머니GO·バスタ新宿·JRバス関東·PANYNJ·ZOB Berlin 등"]
+        ["각국 공식 운영사·터미널 안내", "https://www.kobus.co.kr/", "코레일·SRT·JR동일본·도쿄메트로·MTA·National Rail·DB·코버스·티머니GO·バスタ新宿·JRバス関東·PANYNJ·ZOB Berlin 등"],
+        ["2026 요금·패스·분실물·지연증명 안내 (2026-12-20 확인)", "https://www.seoulmetro.co.kr/", "기후동행패스(모두의카드)·Tokyo Subway Ticket·MTA OMNY·TfL caps·Deutschlandticket·WelcomeCard·각국 운영사 분실물/지연증명 공식 페이지"]
       ];
       let h = '<div class="fm-detail-head"><span class="fm-detail-badge ex-badge">⚖️ 출처·안내</span><button type="button" class="fm-detail-x" data-fmdetailclose aria-label="닫기">✕</button></div>';
       h += '<h3 class="fm-detail-title" id="fmDetailTitle">⚖️ 출처 · 저작권 · 면책 안내</h3>';
@@ -6803,6 +7017,914 @@
     }
 // __V5_JS_END__
 
+// __V6_JS_START__
+    /* ══════════════════════════════════════════════════════════════════
+       ✨ v6 — 8종 꿀기능 + 4개국(5개국) 외국인 혜택
+       1) 🌙 막차·첫차 카운트다운  2) ⚡ 급행/완행 통과역 시각화
+       3) 💳 요금 비교·패스 본전 계산기  4) ⭐ 오프라인 즐겨찾기
+       5) ♿ 무장애·짐 많은 여행자 모드  6) 🚶 지하 연결통로 안내
+       7) 🗣️ 현지인에게 보여 주기 큰 글씨 카드  8) 🧳 분실물·지연 증명 빠른 링크
+       ※ 모든 추정치·미확인 정보는 솔직하게 '참고 추정치'·'미확인 — 공식 안내 확인'으로 표기한다.
+       ══════════════════════════════════════════════════════════════════ */
+    const V6 = {
+      access: false, favStyle: "v1", modal: null, supportCountry: null,
+      fareCountry: "kr", fareDays: 3, fareRides: 4,
+      favPending: null, favRenameId: null, lastPlanV6: null, lastCsV6: null,
+      showCtx: null, bound: false, timer: 0
+    };
+    const V6_FAV_KEY = "collab_v6_favs_v1";
+    const V6_ACCESS_KEY = "collab_v6_access_v1";
+
+    function v6LSGet(key, fallback) {
+      try { const raw = localStorage.getItem(key); return raw == null ? fallback : JSON.parse(raw); }
+      catch (_) { return fallback; }
+    }
+    function v6LSSet(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (_) { return false; }
+    }
+    function v6HM(min) {
+      const m = ((Math.round(min) % 1440) + 1440) % 1440;
+      return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+    }
+    function v6Dur(mins) {
+      const m = Math.max(0, Math.round(mins));
+      const h = Math.floor(m / 60), mi = m % 60;
+      if (h <= 0) return mi + "분";
+      if (mi === 0) return h + "시간";
+      return h + "시간 " + mi + "분";
+    }
+    function v6Money(n, sym, dec) {
+      if (n == null || isNaN(n)) return "—";
+      if (dec === 0) return sym + Math.round(n).toLocaleString("ko-KR");
+      const v = Math.round(n * 100) / 100;
+      return sym + v.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function v6CityNowMinutes(city) {
+      try {
+        const tz = (typeof EX_TZ !== "undefined" && EX_TZ[city]) || "Asia/Seoul";
+        const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false });
+        let h = 0, m = 0;
+        fmt.formatToParts(new Date()).forEach(p => {
+          if (p.type === "hour") h = parseInt(p.value, 10) % 24;
+          if (p.type === "minute") m = parseInt(p.value, 10);
+        });
+        return h * 60 + m;
+      } catch (_) { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+    }
+
+    /* ── 1. 🌙 막차·첫차 카운트다운 (도시·노선별 참고 추정치) ─────── */
+    const V6_CITY_LAST = {
+      default: { last: 1425, first: 330 },
+      seoul: { last: 1425, first: 330 }, busan: { last: 1395, first: 330 }, daegu: { last: 1395, first: 330 },
+      daejeon: { last: 1380, first: 330 }, gwangju: { last: 1380, first: 330 },
+      tokyo: { last: 1440, first: 300 }, osaka: { last: 1430, first: 300 }, kyoto: { last: 1410, first: 330 },
+      nagoya: { last: 1420, first: 330 }, fukuoka: { last: 1410, first: 330 }, sapporo: { last: 1410, first: 360 },
+      yokohama: { last: 1420, first: 300 }, kobe: { last: 1420, first: 300 }, sendai: { last: 1410, first: 330 },
+      nyc: { allNight: true, last: 1440, first: 0 }, chicago: { last: 1500, first: 300 }, washingtondc: { last: 1410, first: 300 },
+      boston: { last: 1470, first: 300 }, sf: { last: 1440, first: 300 }, la: { last: 1410, first: 270 },
+      philadelphia: { last: 1440, first: 300 }, atlanta: { last: 1380, first: 300 }, miami: { last: 1440, first: 300 },
+      london: { last: 1470, first: 330 }, manchester: { last: 1410, first: 330 }, glasgow: { last: 1410, first: 330 },
+      newcastle: { last: 1410, first: 330 }, birminghammersey: { last: 1410, first: 330 }, sheffield: { last: 1410, first: 330 },
+      edinburgh: { last: 1410, first: 330 },
+      berlin: { last: 1500, first: 270 }, munich: { last: 1530, first: 270 }, frankfurt: { last: 1500, first: 270 },
+      hamburg: { last: 1500, first: 270 }, cologne: { last: 1500, first: 270 }, nuremberg: { last: 1500, first: 270 },
+      stuttgart: { last: 1500, first: 270 }, dusseldorf: { last: 1500, first: 270 }, hannover: { last: 1500, first: 270 }
+    };
+    const V6_LINE_LAST = {
+      seoul: { "1": 1425, "2": 1440, "3": 1430, "4": 1425, "5": 1420, "6": 1430, "7": 1425, "8": 1420, "9": 1435,
+        "신분당": 1440, "수인분당": 1410, "경의중앙": 1410, "공항": 1420, "GTX-A": 1430, "GTX-A-남부": 1430, "경춘": 1410, "서해": 1410 },
+      tokyo: { "도자이": 1440, "긴자": 1420, "마루노우치": 1440, "히비야": 1440, "치요다": 1440, "신주쿠": 1440, "야마노테": 1440 },
+      berlin: { "FEX": 1440, "S9공항": 1470 }
+    };
+    function v6LastTrainInfo(city, line, nowMin) {
+      const c = V6_CITY_LAST[city] || V6_CITY_LAST.default;
+      const rawNow = (nowMin == null) ? v6CityNowMinutes(city) : Math.round(nowMin);
+      const now = ((rawNow % 1440) + 1440) % 1440;
+      const tz = (typeof EX_TZ !== "undefined" && EX_TZ[city]) || "Asia/Seoul";
+      if (c.allNight) {
+        return { mode: "allnight", cls: "allnight", text: "🌙 24시간 운행(심야 감차) · 공식 시간표 확인", lastMin: null, firstMin: 0, tz: tz };
+      }
+      const lastMin = (line && V6_LINE_LAST[city] && V6_LINE_LAST[city][line] != null) ? V6_LINE_LAST[city][line] : c.last;
+      const firstMin = c.first != null ? c.first : 330;
+      const lastStr = v6HM(lastMin), firstStr = v6HM(firstMin);
+      /* 자정 이후 첫차 전: 마지막차가 24시를 넘기는 도시(베를린·뮌헨 등)는 이어진 운행으로 보고, 아니면 운행 종료로 본다. */
+      const nowCoord = (now < firstMin) ? (now + 1440) : now;
+      if (nowCoord <= lastMin) {
+        const diff = lastMin - nowCoord;
+        const urgent = diff <= 30;
+        return {
+          mode: urgent ? "urgent" : "ok", cls: urgent ? "urgent" : "ok", diff: diff,
+          text: urgent ? ("⚠ 막차 임박! " + v6Dur(diff) + " 후 (" + lastStr + " 추정) · 공식 시간표 확인")
+                       : ("⏱ 막차까지 " + v6Dur(diff) + " · " + lastStr + " 추정 · 공식 시간표 확인"),
+          lastMin: lastMin, firstMin: firstMin, lastStr: lastStr, firstStr: firstStr, tz: tz
+        };
+      }
+      const diff = (now < firstMin) ? (firstMin - now) : ((1440 - now) + firstMin);
+      return {
+        mode: "passed", cls: "passed", diff: diff,
+        text: (now < firstMin ? "🚫 운행 종료" : "🚫 오늘 막차 지남") + " (" + lastStr + " 추정) · 첫차까지 " + v6Dur(diff) + " (" + firstStr + ") · 공식 시간표 확인",
+        lastMin: lastMin, firstMin: firstMin, lastStr: lastStr, firstStr: firstStr, tz: tz
+      };
+    }
+    function v6LastBadgeHTML(city, line, label) {
+      const info = v6LastTrainInfo(city, line);
+      const pre = label ? '<b class="v6-last-line">' + esc(label) + '</b> ' : "";
+      return '<span class="v6-badge v6-last-badge v6-' + info.cls + '" data-v6lastcity="' + esc(city) + '" data-v6lastline="' + esc(line || "") + '" data-v6lastlabel="' + esc(label || "") + '">' + pre + esc(info.text) + '</span>';
+    }
+    function v6TickLastTrain() {
+      const list = document.querySelectorAll(".v6-last-badge, .v6-last-banner");
+      list.forEach(el => {
+        const city = el.dataset.v6lastcity; if (!city) return;
+        const line = el.dataset.v6lastline || "";
+        const info = v6LastTrainInfo(city, line);
+        const txt = el.querySelector(".v6-last-text");
+        if (txt) { txt.textContent = info.text; }
+        else { el.textContent = (el.dataset.v6lastlabel ? el.dataset.v6lastlabel + " " : "") + info.text; }
+        ["v6-ok", "v6-urgent", "v6-passed", "v6-allnight"].forEach(k => el.classList.remove(k));
+        el.classList.add("v6-" + info.cls);
+      });
+    }
+    function v6PrimaryLine(route) {
+      if (!route || !route.legs) return "";
+      for (const lg of route.legs) if (lg.type === "subway" && lg.line) return lg.line;
+      return "";
+    }
+
+    /* ── 2. ⚡ 급행 / 완행 통과역 데이터 (확인된 대표 구간만) ─────── */
+    const V6_EXPRESS = {
+      "seoul|9": {
+        name: "9호선 급행", kind: "express",
+        stops: ["김포공항","마곡나루","가양","염창","당산","여의도","노량진","동작","고속터미널","신논현","선정릉","봉은사","종합운동장","석촌","올림픽공원","중앙보훈병원"],
+        skipped: ["개화","공항시장","신방화","양천향교","증미","등촌","신목동","선유도","국회의사당","샛강","노들","흑석","구반포","신반포","사평","언주","삼성중앙","삼전","석촌고분","송파나루","한성백제","둔촌오륜"],
+        compare: "완행 38역 전 정차 · 급행 16역 정차 — 김포공항↔종합운동장 완행 약 50분 vs 급행 약 30분 (서울시메트로9호선 공식)",
+        source: "https://www.metro9.co.kr/kor/sub01_04.do", sourceName: "서울시메트로9호선 열차이용안내"
+      },
+      "tokyo|도자이": {
+        name: "도자이선 快速", kind: "express",
+        stops: ["다카다노바바 (高田馬場)","이이다바시 (飯田橋)","구단시타 (九段下)","오테마치 (大手町)","니주바시 (日本橋)"],
+        skipped: ["南砂町","西葛西","葛西","南行徳","行徳","妙典","原木中山"],
+        compare: "快速: 中野~東陽町 각역 + 浦安·西船橋 정차 · 南砂町·西葛西·葛西·南行徳·行徳·妙典·原木中山 통과 · 通勤快速는 평일 아침 상행만 운행 (東京メトロ 공식)",
+        source: "https://www.tokyometro.jp/station/line_tozai/index.html", sourceName: "東京メトロ 東西線 공식"
+      },
+      "nyc|7": {
+        name: "7호선 <7> 급행", kind: "note",
+        stops: ["Jackson Hts–Roosevelt Av","Queensboro Plaza","Court Sq","Grand Central–42 St","Times Sq–42 St"],
+        skipped: [],
+        compare: "MTA 2026 시간표: <7> 급행은 평일 출퇴근 피크 방향 Queens 구간(Mets–Willets Point↔74 St–Broadway 동쪽)만 운행 · 맨해튼 구간은 일반 정차 기준",
+        source: "https://www.mta.info/schedules/subway/7-train", sourceName: "MTA 7/7X timetable"
+      },
+      "berlin|FEX": {
+        name: "공항급행 FEX", kind: "express",
+        stops: ["Hauptbahnhof","Flughafen BER Terminal 1-2"], skipped: [],
+        compare: "FEX: Berlin Hbf ↔ Potsdamer Platz ↔ Südkreuz ↔ Flughafen BER (약 23분 · 15분 간격) — VBB/DB Regio 공식",
+        source: "https://www.vbb.de/unterwegs-im-vbb/regionalbahnlinien/fex/", sourceName: "VBB FEX 공식"
+      },
+      "london|Metropolitan": {
+        name: "Metropolitan 급행·세미패스트", kind: "note",
+        stops: ["Liverpool Street","Farringdon","King's Cross St. Pancras","Baker Street"], skipped: [],
+        compare: "Finchley Road↔Wembley Park 무정차(모든 Met 열차) · 급행/세미패스트는 평일 피크 운행 — 데이터 구간(중심부)은 일반 정차 기준",
+        source: "https://tfl.gov.uk/tube/timetable/metropolitan", sourceName: "TfL Metropolitan timetable"
+      },
+      "seoul|공항": {
+        name: "공항철도 일반/직통", kind: "note", stops: [], skipped: [],
+        compare: "이 노선도는 공항철도 일반열차(전 역 정차) 기준 · 직통열차는 서울역↔인천공항2터미널 무정차 별도 운임 (공항철도 공식)",
+        source: "https://www.airportrailroad.com/", sourceName: "공항철도 공식"
+      }
+    };
+    function v6ExBetween(city, line, from, to, ex) {
+      try {
+        const cs = getCity(city);
+        const seq = (cs.lines && cs.lines[line] && cs.lines[line].stations) || [];
+        let i = seq.indexOf(from), j = seq.indexOf(to);
+        if (i < 0 || j < 0) return { count: 0, list: [], ok: false };
+        if (i > j) { const t = i; i = j; j = t; }
+        const skipSet = ex.skipped || [];
+        const stopsSet = ex.stops || [];
+        const list = [];
+        for (let k = i + 1; k < j; k++) {
+          const s = seq[k];
+          if (skipSet.indexOf(s) >= 0 || (stopsSet.length && stopsSet.indexOf(s) < 0)) list.push(s);
+        }
+        return { count: list.length, list: list, ok: true };
+      } catch (_) { return { count: 0, list: [], ok: false }; }
+    }
+    function v6ExpressInfo(city, line, from, to) {
+      const ex = V6_EXPRESS[city + "|" + line];
+      if (!ex) return { known: false, badge: "🚏 일반 정차 기준 (급행 패턴 미확인)", cls: "plain", note: "확인된 급행 정차역 데이터가 없어 일반 정차 기준으로 안내합니다.", source: "", sourceName: "" };
+      if (ex.kind === "note") {
+        return { known: true, badge: "🚏 일반 정차 기준", cls: "plain", note: ex.compare, source: ex.source, sourceName: ex.sourceName };
+      }
+      if (!ex.stops || !ex.stops.length) {
+        return { known: true, badge: "🚏 일반 정차 기준", cls: "plain", note: ex.compare, source: ex.source, sourceName: ex.sourceName };
+      }
+      const fs = ex.stops.indexOf(from) >= 0, ts = ex.stops.indexOf(to) >= 0;
+      if (fs && ts) {
+        const bt = v6ExBetween(city, line, from, to, ex);
+        const skipN = bt.count;
+        return { known: true, badge: "⚡ 급행 정차역 기준" + (skipN > 0 ? " (통과 " + skipN + "역)" : ""), cls: "express",
+          note: ex.compare + (bt.list.length ? " — 이 구간 통과역: " + bt.list.slice(0, 8).join("·") + (bt.list.length > 8 ? " 외 " + (bt.list.length - 8) + "역" : "") : ""),
+          source: ex.source, sourceName: ex.sourceName, skipped: bt.list };
+      }
+      const miss = [];
+      if (!fs) miss.push(from);
+      if (!ts) miss.push(to);
+      return { known: true, badge: "🚏 완행(일반) 정차 필요", cls: "warn",
+        note: ex.compare + " — 급행 통과역(" + miss.join(" · ") + ")이 포함되어 일반열차를 타야 합니다.",
+        source: ex.source, sourceName: ex.sourceName };
+    }
+
+    /* ── 6. 🚶 지하 연결통로·실내 이동 (확인된 곳만) ─────────────── */
+    const V6_UNDERGROUND = {
+      seoul: {
+        "서울역": { title: "서울역 지하 환승통로", text: "1·4호선 ↔ 공항철도 지하 환승통로(무빙워크·엘리베이터·에스컬레이터) · KTX 서부 맞이방 방향 연결", src: "https://www.korea.kr/news/policyNewsView.do?newsId=148792948", srcName: "국토교통부 보도자료(2015 개통)" },
+        "시청": { title: "을지로 지하도상가 (약 2.8km)", text: "시청역 ↔ 서울광장 지하(시민청·서울도서관) ↔ 을지로입구·을지로3가·을지로4가·동대문역사문화공원까지 지하 이동", src: "https://sisul.or.kr/open_content/undershop/guide/euljiro/plaza.jsp", srcName: "서울시설공단 지하도상가" },
+        "을지로입구": { title: "을지로 지하도상가 (약 2.8km)", text: "시청·을지로입구·을지로3가·을지로4가·동대문역사문화공원까지 지하도상가로 연결 — 비·눈·폭염 피해 이동", src: "https://sisul.or.kr/open_content/undershop/guide/euljiro/euljiro.jsp", srcName: "서울시설공단 지하도상가" },
+        "을지로3가": { title: "을지로 지하도상가 (약 2.8km)", text: "2·3호선 을지로3가역 ↔ 을지로입구·을지로4가·동대문역사문화공원 지하 연결", src: "https://sisul.or.kr/open_content/undershop/guide/euljiro/euljiro.jsp", srcName: "서울시설공단 지하도상가" },
+        "을지로4가": { title: "을지로 지하도상가 (약 2.8km)", text: "2·5호선 을지로4가역 ↔ 을지로3가·동대문역사문화공원 지하 연결", src: "https://sisul.or.kr/open_content/undershop/guide/euljiro/euljiro.jsp", srcName: "서울시설공단 지하도상가" },
+        "동대문역사문화공원": { title: "을지로 지하도상가 (약 2.8km)", text: "2·4·5호선 동대문역사문화공원역 ↔ 을지로4가·을지로3가·을지로입구·시청 방향 지하 연결", src: "https://sisul.or.kr/open_content/undershop/guide/euljiro/euljiro.jsp", srcName: "서울시설공단 지하도상가" },
+        "여의도": { title: "여의도역 ↔ IFC몰 ↔ 더현대 서울", text: "3번 출구 방향 지하 연결통로·무빙워크로 IFC몰·파크원(더현대 서울 B2)까지 약 500m 실내 이동", src: "https://www.kmib.co.kr/article/20210106500202", srcName: "국민일보(여의도역~파크원 지하보도 개통)" },
+        "잠실": { title: "잠실역 지하쇼핑센터 ↔ 롯데월드몰", text: "2·8호선 잠실역 지하쇼핑센터(24시간 통로 개방) ↔ 롯데백화점·롯데월드몰·롯데월드타워 지하 연결", src: "https://www.sisul.or.kr/open_content/undershop/undershop/undershopDetail.do?menu_div=euljiro&page_div=01&shop_seq=31", srcName: "서울시설공단 지하도상가" },
+        "강남": { title: "강남역 지하쇼핑센터", text: "강남역 8번 출구 방향 지하쇼핑센터(24시간 통로 개방) — 신논현역까지 지하 직결 아님(지상 이동)", src: "https://www.sisul.or.kr/open_content/undershop/guide/gangnam/gangnam_station.jsp", srcName: "서울시설공단 지하도상가" }
+      },
+      tokyo: {
+        "도쿄 (東京)": { title: "도쿄역 지하통로·야에스地下街", text: "마루노에치 지하중앙출구 ↔ 행幸地下通路(약 220m) ↔ 니주바시마에 7번 출구·오테마치 D1/B1/A5 출구 · 야에스 지하중앙출구 ↔ 야에스地下街", src: "https://tokyo-marunouchi.jp/ja/facilities/225", srcName: "DMO TOKYO Marunouchi" },
+        "오테마치 (大手町)": { title: "행幸地下通路 ↔ 도쿄역", text: "오테마치역 D1/B1/A5 출구 ↔ 행幸地下通路(약 220m) ↔ 도쿄역 마루노에치 지하중앙출구·니주바시마에 7번 출구", src: "https://tokyo-marunouchi.jp/ja/facilities/225", srcName: "DMO TOKYO Marunouchi" },
+        "신주쿠 (新宿)": { title: "신주쿠역 지하상가·지하보행자 통로", text: "동구 루미네에스트·사브나드 ↔ 서구 오다큐에이스·남구 게이오몰 지하 연결 · 동구↔서구 지하보행자 전용도로", src: "https://www.soumu.go.jp/main_content/000413276.pdf", srcName: "총무성 지하공간 네트워크 조사(공공 PDF)" }
+      },
+      osaka: {
+        "우메다 (梅田)": { title: "우메다 지하상가 네트워크", text: "오사카메트로 우메다역 ↔ Whity 우메다 ↔ 히가시우메다·니시우메다 ↔ 디아몰 오사카·도지마 지하센터(도치카) 지하 연결", src: "https://umeda-connect.jp/", srcName: "우메다 커넥트 공식 지도(2026.2)" }
+      }
+    };
+    function v6UndergroundFor(city, raw) {
+      const m = V6_UNDERGROUND[city];
+      if (!m || !raw) return null;
+      if (m[raw]) return m[raw];
+      const base = String(raw).replace(/\s*\([^)]*\)\s*$/, "").trim();
+      for (const k of Object.keys(m)) {
+        const kb = k.replace(/\s*\([^)]*\)\s*$/, "").trim();
+        if (kb === raw || kb === base || k === raw) return m[k];
+      }
+      return null;
+    }
+    function v6UndergroundBadgeHTML(city, raw, compact) {
+      const u = v6UndergroundFor(city, raw);
+      if (!u) return "";
+      const src = u.src ? ' <a class="v6-src-link" href="' + esc(u.src) + '" target="_blank" rel="noopener noreferrer">' + esc(u.srcName || "출처") + ' ↗</a>' : "";
+      return '<div class="v6-underground-box"><div class="v6-underground-head">🚶 ' + esc(u.title) + ' <span class="v6-chip mint">지하 연결 확인</span></div>' +
+        '<div class="v6-underground-text">' + esc(u.text) + src + '</div></div>';
+    }
+
+    /* ── 5. ♿ 무장애·짐 많은 여행자 모드 ─────────────────────── */
+    function v6StationAccessBits(city, raw) {
+      const info = exInfo(city, raw);
+      const bits = [];
+      if (info) {
+        const r = info.restrooms || {};
+        const allRest = [].concat(r.men || [], r.women || []);
+        if (r.acc || allRest.some(x => x && x.acc)) bits.push("♿ 장애인 화장실 있음(공식 데이터)");
+        if (r.diaper || allRest.some(x => x && x.diaper === true)) bits.push("🍼 기저귀 교환대 있음(공식 데이터)");
+        const wc = (info.exits || []).filter(e => e && e.wc === "yes").map(e => e.n);
+        if (wc.length) bits.push("♿ 휠체어 접근 출구 " + wc.slice(0, 6).join("·") + "번" + (wc.length > 6 ? " 외" : ""));
+        const lim = (info.exits || []).filter(e => e && e.wc === "limited").map(e => e.n);
+        if (lim.length) bits.push("♿ 부분 접근 출구 " + lim.slice(0, 4).join("·") + "번");
+        (info.amenities || []).forEach(a => {
+          if (/엘리베이터|에스컬레이터|휠체어|장애인|유모차|수유|기저귀/.test(String(a)) && bits.length < 5) bits.push(String(a));
+        });
+        if (info.stepGuide && info.stepGuide.length && /엘리베이터|에스컬레이터/.test(info.stepGuide.join(" ")) && bits.length < 6) bits.push("🧭 단계별 동선에 승강설비 안내 있음 — 상세 모달 확인");
+      }
+      return bits;
+    }
+    function v6AccessSummaryHTML(city, raw) {
+      const bits = v6StationAccessBits(city, raw);
+      const shown = bits.length ? bits : ["♿ 엘리베이터·무장애 상세 데이터 미확인 — 현장 안내판·역무실 확인"];
+      return '<div class="v6-access-box"><div class="v6-access-head">♿ ' + esc(exStLb(city, raw)) + ' 무장애 안내 <span class="v6-badge v6-warn">엘리베이터·에스컬레이터 현장 확인 권장</span></div>' +
+        '<div class="v6-access-chips">' + shown.map(b => '<span class="v6-chip ' + (/미확인/.test(b) ? "warn" : "mint") + '">' + esc(b) + '</span>').join("") + '</div></div>';
+    }
+    function v6RouteStations(route, cs) {
+      const out = [];
+      const add = s => { if (s && cs.stations.includes(s) && !out.includes(s)) out.push(s); };
+      if (state.from) add(state.from);
+      (route.legs || []).forEach(lg => {
+        if (lg.type === "subway") { add(lg.from); add(lg.to); }
+        else if (lg.type === "transfer") add(lg.station);
+        else if (lg.type === "walk") { if (cs.stations.includes(lg.from)) add(lg.from); if (cs.stations.includes(lg.to)) add(lg.to); }
+        else if (lg.type === "bus") { add(lg.anchorFrom); add(lg.anchorTo); }
+      });
+      if (state.to) add(state.to);
+      return out;
+    }
+
+    /* ── 7. 🗣️ 현지인에게 보여 주기 (큰 글씨 카드) ─────────────── */
+    const V6_PHRASES = {
+      kr: { flag: "🇰🇷", lang: "한국어", phrase: "이 역까지 가려면 어디로 가야 하나요?", ko: "이 역까지 가려면 어디로 가야 하나요?" },
+      jp: { flag: "🇯🇵", lang: "日本語", phrase: "この駅へはどう行けばいいですか？", ko: "이 역까지 가려면 어디로 가야 하나요?" },
+      us: { flag: "🇺🇸", lang: "English", phrase: "How do I get to this station?", ko: "이 역까지 가려면 어디로 가야 하나요?" },
+      uk: { flag: "🇬🇧", lang: "English", phrase: "How do I get to this station?", ko: "이 역까지 가려면 어디로 가야 하나요?" },
+      de: { flag: "🇩🇪", lang: "Deutsch", phrase: "Wie komme ich zu dieser Station?", ko: "이 역까지 가려면 어디로 가야 하나요?" }
+    };
+    function v6LocalStation(city, raw) {
+      if (!raw) return "";
+      const b = stationBi(city, raw);
+      if (KOREA.includes(city)) return raw;
+      return (b.native && b.native !== b.ko) ? b.native : (b.ko || raw);
+    }
+    function v6OpenShowCard(city, from, to, opts) {
+      const box = $("v6ShowCard"), inner = $("v6ShowCardInner");
+      if (!box || !inner) return;
+      city = city || state.city;
+      const c = countryOf(city), ph = V6_PHRASES[c.id] || V6_PHRASES.us;
+      const showFrom = (opts && opts.mode === "station") ? null : from;
+      const target = to || state.to;
+      let h = '<button type="button" class="v6-show-close" data-v6showclose aria-label="큰 글씨 카드 닫기">✕ 닫기</button>';
+      h += '<div class="v6-show-flag">' + ph.flag + ' ' + esc(ph.lang) + ' · ' + esc(cityLabel(city)) + '</div>';
+      if (showFrom) {
+        h += '<div class="v6-show-route">' +
+          '<div class="v6-show-station"><span class="v6-show-dir">출발 · From</span><b>' + esc(v6LocalStation(city, showFrom)) + '</b><small>' + esc(stationText(city, showFrom)) + '</small></div>' +
+          '<div class="v6-show-arrow" aria-hidden="true">→</div>' +
+          '<div class="v6-show-station"><span class="v6-show-dir">도착 · To</span><b>' + esc(v6LocalStation(city, target)) + '</b><small>' + esc(stationText(city, target)) + '</small></div>' +
+          '</div>';
+      } else {
+        h += '<div class="v6-show-route single"><div class="v6-show-station"><span class="v6-show-dir">목적지 · Destination</span><b>' + esc(v6LocalStation(city, target)) + '</b><small>' + esc(stationText(city, target)) + '</small></div></div>';
+      }
+      h += '<div class="v6-show-phrase">' + esc(ph.phrase) + '</div>';
+      h += '<div class="v6-show-ko">한국어: ' + esc(ph.ko) + '</div>';
+      h += '<div class="v6-show-note">이 화면을 현지인·역무원에게 보여 주세요.</div>';
+      inner.innerHTML = h;
+      box.hidden = false;
+      V6.showCtx = { city: city, from: showFrom, to: target };
+    }
+    function v6CloseShowCard() {
+      const box = $("v6ShowCard"); if (box) box.hidden = true;
+      V6.showCtx = null;
+    }
+
+    /* ── 4. ⭐ 오프라인 즐겨찾기 (localStorage · 최대 20개) ─────── */
+    function v6Favs() {
+      const list = v6LSGet(V6_FAV_KEY, []);
+      return Array.isArray(list) ? list.filter(x => x && x.id && x.city && x.from && x.to) : [];
+    }
+    function v6SaveFavs(list) { V6_LS_OK = v6LSSet(V6_FAV_KEY, list.slice(0, 20)); }
+    let V6_LS_OK = true;
+    function v6FavLabelDefault(city, from, to) {
+      return stationText(city, from) + " → " + stationText(city, to);
+    }
+    function v6RenderFavs() {
+      const box = $("v6FavList"), cnt = $("v6FavCount");
+      if (!box) return;
+      const list = v6Favs();
+      if (cnt) cnt.textContent = list.length + "/20";
+      if (!list.length) {
+        box.innerHTML = '<div class="v6-fav-empty">저장된 경로가 없습니다 — 경로 카드의 <b>⭐ 저장</b> 또는 아래 <b>⭐ 현재 경로 저장</b>을 누르세요.</div>';
+      } else {
+        box.innerHTML = list.map(f => {
+          const city = f.city, fl = (countryOf(city) || {}).flag || "🌍";
+          return '<div class="v6-fav-item" data-v6fav="' + esc(f.id) + '">' +
+            '<button type="button" class="v6-fav-main" data-v6favgo="' + esc(f.id) + '" aria-label="' + esc(f.label) + ' 즐겨찾기 경로 열기">' +
+            '<span class="v6-fav-label">⭐ ' + esc(f.label) + '</span>' +
+            '<span class="v6-fav-sub">' + fl + ' ' + esc(cityLabel(city)) + ' · ' + esc(stationText(city, f.from)) + ' → ' + esc(stationText(city, f.to)) + '</span></button>' +
+            '<span class="v6-fav-actions">' +
+            '<button type="button" class="v6-btn small" data-v6favrename="' + esc(f.id) + '" aria-label="이름표 바꾸기">✏️</button>' +
+            '<button type="button" class="v6-btn small danger" data-v6favdel="' + esc(f.id) + '" aria-label="즐겨찾기 삭제">🗑️</button>' +
+            '</span></div>';
+        }).join("");
+      }
+      const hint = $("v6FavHint");
+      if (hint) hint.textContent = V6_LS_OK ? "⭐ localStorage 저장 — 인터넷 없이도 1탭으로 다시 검색합니다. (최대 20개 · 이름표 변경 가능)" : "⚠ 이 브라우저에서는 localStorage 저장을 쓸 수 없습니다.";
+    }
+    function v6OpenFavEditor(mode, id) {
+      const ed = $("v6FavEditor"), inp = $("v6FavLabelInput");
+      if (!ed || !inp) return;
+      if (mode === "rename") {
+        const f = v6Favs().find(x => x.id === id); if (!f) return;
+        V6.favPending = { renameId: id };
+        inp.value = f.label || "";
+      } else {
+        if (!state.from || !state.to) { v6SetFavHint("⚠ 먼저 출발지와 도착지를 선택해 주세요."); return; }
+        V6.favPending = { mode: "new" };
+        inp.value = v6FavLabelDefault(state.city, state.from, state.to);
+      }
+      ed.hidden = false;
+      try { inp.focus(); inp.select(); } catch (_) {}
+    }
+    function v6CloseFavEditor() {
+      const ed = $("v6FavEditor"); if (ed) ed.hidden = true;
+      V6.favPending = null;
+    }
+    function v6SetFavHint(msg) { const h = $("v6FavHint"); if (h) h.textContent = msg; }
+    function v6ConfirmFav() {
+      const inp = $("v6FavLabelInput");
+      const label = (inp && inp.value ? inp.value : "").trim();
+      const pending = V6.favPending;
+      if (!pending) { v6CloseFavEditor(); return; }
+      if (pending.renameId) {
+        const list = v6Favs();
+        const f = list.find(x => x.id === pending.renameId);
+        if (f) { f.label = label || v6FavLabelDefault(f.city, f.from, f.to); v6SaveFavs(list); }
+        v6CloseFavEditor(); v6RenderFavs();
+        v6SetFavHint("✏️ 이름표를 변경했습니다.");
+        return;
+      }
+      const list = v6Favs();
+      if (list.length >= 20) {
+        v6SetFavHint("⚠ 즐겨찾기는 최대 20개까지 저장할 수 있습니다 — 기존 항목을 삭제해 주세요.");
+        return;
+      }
+      const resEl = $("results");
+      const snap = resEl ? resEl.innerHTML.slice(0, 60000) : "";
+      const item = {
+        id: "fav_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        label: label || v6FavLabelDefault(state.city, state.from, state.to),
+        city: state.city, country: state.country,
+        from: state.from, to: state.to,
+        opt: { vehicle: state.vehicle, criterion: state.criterion, dayType: state.dayType, time: state.time, detourAuto: state.detourAuto },
+        created: new Date().toISOString(),
+        snap: snap
+      };
+      list.unshift(item);
+      v6SaveFavs(list);
+      v6CloseFavEditor(); v6RenderFavs();
+      v6SetFavHint("⭐ 저장 완료 — " + item.label + " (인터넷 없이도 1탭 재검색)");
+    }
+    function v6DeleteFav(id) {
+      const list = v6Favs().filter(x => x.id !== id);
+      v6SaveFavs(list); v6RenderFavs();
+      v6SetFavHint("🗑️ 즐겨찾기를 삭제했습니다.");
+    }
+    function v6ApplyFavOptions(opt) {
+      if (!opt) return;
+      if (opt.vehicle) state.vehicle = opt.vehicle;
+      if (opt.criterion) state.criterion = opt.criterion;
+      if (opt.dayType) state.dayType = opt.dayType;
+      if (opt.time) state.time = opt.time;
+      if (typeof opt.detourAuto === "boolean") state.detourAuto = opt.detourAuto;
+      if (typeof qSyncOptionUI === "function") qSyncOptionUI();
+    }
+    function v6ShowFavOffline(fav) {
+      const resEl = $("results"); if (!resEl) return;
+      const head = '<div class="res-caption"><span>🧭 ' + biHTML(stationBi(fav.city, fav.from)) + ' <span class="arrow">→</span> ' + biHTML(stationBi(fav.city, fav.to)) + '</span><span class="rc-line"></span><span>' + esc(cityLabel(fav.city)) + ' · 오프라인 저장 결과</span></div>';
+      const snap = (fav.snap || "").replace(/^<div class="res-caption">[\s\S]*?<\/div>/, "");
+      resEl.innerHTML = '<div class="v6-offline-banner">📴 오프라인 모드 — ' + esc(cityLabel(fav.city)) + ' 노선 데이터를 불러오지 못해 저장된 결과를 표시합니다. 온라인에서 다시 열면 최신 경로를 계산합니다.</div>' + head + snap;
+      v6SetFavHint("📴 오프라인 저장 결과를 열었습니다 — " + fav.label);
+    }
+    function v6GoFav(id) {
+      const fav = v6Favs().find(x => x.id === id);
+      if (!fav) return;
+      const finish = () => {
+        if (state.city !== fav.city && isCityLoaded(fav.city)) switchCity(fav.city);
+        state.country = fav.country || (countryOf(fav.city) || {}).id || state.country;
+        state.city = fav.city; state.from = fav.from; state.to = fav.to;
+        v6ApplyFavOptions(fav.opt);
+        if (typeof renderNationTabs === "function") renderNationTabs();
+        if (typeof renderCityChips === "function") renderCityChips();
+        if (typeof renderTestLines === "function") renderTestLines();
+        if (typeof renderAlertsPanel === "function") renderAlertsPanel();
+        if (typeof runSearch === "function") runSearch();
+        if (typeof qScrollResults === "function") qScrollResults();
+        v6SetFavHint("⭐ 즐겨찾기 열기 — " + fav.label);
+      };
+      if (isCityLoaded(fav.city)) { finish(); return; }
+      const resEl = $("results"); if (resEl) resEl.innerHTML = v5LoadingHTML(fav.city);
+      ensureCityData(fav.city).then(ok => {
+        if (ok) finish();
+        else { v6ShowFavOffline(fav); }
+      });
+    }
+
+    /* ── 3. 💳 요금 비교 & 패스 본전 계산기 ───────────────────── */
+    function v6Row(name, sub, cost, base, sym, dec, extra, noCompare) {
+      const diff = (cost == null) ? null : base - cost;
+      let cls = "same", verdict = "=";
+      if (cost != null && !noCompare) {
+        if (diff > 0.009) { cls = "save"; verdict = "✅ 본전 · " + v6Money(diff, sym, dec) + " 절약"; }
+        else if (diff < -0.009) { cls = "loss"; verdict = "❌ " + v6Money(-diff, sym, dec) + " 손해"; }
+        else { cls = "same"; verdict = "= 본전"; }
+      } else if (noCompare) { cls = "info"; verdict = extra && extra.verdict ? extra.verdict : "ℹ 참고"; }
+      return { name: name, sub: sub, cost: cost, diff: diff, cls: cls, verdict: verdict, extra: extra || {} };
+    }
+    function v6FareKR(days, rides) {
+      const sym = "₩", dec = 0, total = days * rides, rate = 1550, base = total * rate;
+      const passGen = Math.min(Math.round(base * 0.8), 62000);
+      const passYouth = Math.min(Math.round(base * 0.7), 55000);
+      const shortTable = { 1: 5000, 2: 8000, 3: 10000, 5: 15000, 7: 20000 };
+      let shortKey = null; [1, 2, 3, 5, 7].forEach(k => { if (shortKey == null && days <= k) shortKey = k; });
+      const rows = [];
+      rows.push(v6Row("일반 교통카드 1회 요금", "수도권 성인 ₩1,550 × " + total + "회 (10km 이내 기본요금 · 2025.6.28 인상)", base, base, sym, dec, {}, true));
+      rows.push(v6Row("기후동행패스 (모두의카드 결합 · 일반)", "월 교통비 20% 환급 또는 62,000원 정액 중 유리한 쪽 (2026.9.1 출시)", passGen, base, sym, dec, { breakEven: "월 50회(77,500원) 전후부터 62,000원 상한" }));
+      rows.push(v6Row("기후동행패스 (청년 만 19~39세)", "30% 환급 또는 55,000원 정액 중 유리한 쪽", passYouth, base, sym, dec, { breakEven: "월 50~55회부터 55,000원 상한" }));
+      rows.push(v6Row("기후동행카드 30일권 (2026.9.30 운영 종료 · 참고용)", "일반 62,000원 / 따릉이 포함 65,000원 · 청년 55,000원 / 따릉이 포함 58,000원", 62000, base, sym, dec, { breakEven: "일반 40회(62,000원)부터 본전", warn: true }));
+      if (shortKey != null) rows.push(v6Row("기후동행카드 단기권 (관광객 · 유지)", shortKey + "일권 ₩" + shortTable[shortKey].toLocaleString("ko-KR") + " · 따릉이 미포함 · 사전충전 불가", shortTable[shortKey], base, sym, dec, { breakEven: Math.ceil(shortTable[shortKey] / rate) + "회부터 본전" }));
+      return { sym: sym, dec: dec, base: base, rows: rows,
+        notes: ["기후동행카드 30일권은 2026.9.30 운영 종료 — 2026.9.1부터 기후동행패스(모두의카드 결합)로 전환, 관광객용 단기권(1·2·3·5·7일)은 유지됩니다.", "기후동행패스 환급·정액 혜택은 서울시민 대상(청년 만 19~39세 등)이며, 신분당선·광역버스·타 시도 면허버스는 일반형에서 제외됩니다. 별도 플러스 정액권은 월 100,000원입니다."],
+        links: [["서울시 기후동행카드 정책 아카이브", "https://www.seoul.go.kr/policy/view.do?id=1016&lan=KO"], ["서울시 기후동행카드 플러스(모두의카드 통합) 보도자료 2026-06-17", "https://www.seoul.go.kr/news/news_report.do?bbsNo=158&nttNo=459855"], ["모두의카드(K-패스) 공식 누리집", "https://korea-pass.kr/"], ["서울시 물가정보 — 지하철 운임", "https://sftc.seoul.go.kr/seoul/mulga/main/contents.do?menuNo=200021"]] };
+    }
+    function v6FareJP(days, rides) {
+      const sym = "¥", dec = 0, total = days * rides, rate = 180, base = total * rate;
+      const tst = days <= 1 ? 1000 : days <= 2 ? 1500 : days <= 3 ? 2000 : Math.ceil(days / 3) * 2000;
+      const tstLbl = days <= 1 ? "24시간권 ¥1,000" : days <= 2 ? "48시간권 ¥1,500" : days <= 3 ? "72시간권 ¥2,000" : "72시간권 × " + Math.ceil(days / 3) + "장 (¥2,000×" + Math.ceil(days / 3) + ")";
+      const sky = days <= 1 ? 3100 : days <= 2 ? 3600 : days <= 3 ? 4100 : null;
+      const rows = [];
+      rows.push(v6Row("도쿄 지하철 1회 요금 (성인 IC 기준)", "도쿄 메트로·도에이 지하철 기본운임 약 ¥180 × " + total + "회 (구간별 상이)", base, base, sym, dec, {}, true));
+      rows.push(v6Row("Tokyo Subway Ticket (도쿄 지하철 패스 · 東京メトロ・都営地下鉄)", tstLbl + " · 24/48/72시간 무제한 (2026.3.14 개정가)", tst, base, sym, dec, { breakEven: "24h 6회 · 48h 하루 5회 · 72h 하루 4회부터 본전" }));
+      if (sky != null) rows.push(v6Row("Keisei Skyliner & Tokyo Subway Ticket (게이세이 스카이라이너 · 京成スカイライナー) 편도", "스카이라이너 편도 + 지하철 24/48/72h 세트 ¥3,100 / ¥3,600 / ¥4,100 · 왕복 ¥5,100 / 5,600 / 6,100 (2026.3.14 개정가)", sky, base, sym, dec, { verdict: "ℹ 공항 이동 포함 세트" }, true));
+      rows.push(v6Row("Welcome Suica (웰컴 스이카 · ウェルカムスイカ)", "외국인 단기 IC 카드 · 보증금 0엔 · 유효기간 28일(구매일 포함) · 할인 없음(IC 운임 그대로)", base, base, sym, dec, { verdict: "ℹ 운임 할인 없음" }, true));
+      return { sym: sym, dec: dec, base: base, rows: rows,
+        notes: ["2026.3.14 Tokyo Subway Ticket 24/48/72h가 각각 ¥1,000 / ¥1,500 / ¥2,000으로 인상되었습니다(도쿄메트로·도쿄도교통국 공식).", "2026.3.14 JR동일본 운임 개정: 평균 약 7.1% 인상 · 최단 구간 승차권 ¥150→¥160, IC ¥155 · 도쿄↔신주쿠 ¥210→¥260 (JR동일본 공식·언론 보도).", "Welcome Suica는 JR동일본 역·공항에서 판매하며 잔액 환불이 되지 않고 28일 후 무효화됩니다. 도쿄 메트로 단독 이용은 별도 IC 카드(PASMO 등)도 가능합니다."],
+        links: [["Tokyo Subway Ticket · Keisei Skyliner 세트 (東京メトロ·도쿄도교통국 공식)", "https://www.kotsu.metro.tokyo.jp/subway/fare/otoku_skyliner_visit.html"], ["Tokyo Subway Ticket 가격 개정 안내 (2026-01-30)", "https://www.kotsu.metro.tokyo.jp/pickup_information/news/subway/2026/sub_p_2026013012379_h.html"], ["Welcome Suica 공식 (JR동일본)", "https://www.jreast.co.jp/en/multi/welcomesuica/purchase.html"], ["Keisei Skyliner & Tokyo Subway Ticket 공식", "https://www.keisei.co.jp/keisei/tetudou/skyliner/us/tickets/subway.php"]] };
+    }
+    function v6FareUS(days, rides) {
+      const sym = "$", dec = 2, total = days * rides, rate = 3.00, base = total * rate;
+      const weeks = Math.ceil(days / 7);
+      const omny = Math.min(base, 35 * weeks);
+      const expressBase = total * 7.25;
+      const omnyExp = Math.min(expressBase, 67 * weeks);
+      const rows = [];
+      rows.push(v6Row("지하철·로컬버스 1회 요금", "MTA OMNY(옴니) $3.00 × " + total + "회 (2026.1.4 개정)", base, base, sym, dec, {}, true));
+      rows.push(v6Row("OMNY 7일 요금 상한 (지하철·로컬버스)", "$35 / 7일 — 같은 카드·기기로 탭하면 7일간 $35 초과 청구 없음", omny, base, sym, dec, { breakEven: "12회($36)째부터 본전 · $35 상한" }));
+      rows.push(v6Row("OMNY 7일 상한 (Express 버스 포함)", "Express 버스 $7.25 · 지하철+로컬+Express 합산 7일 $67 상한", omnyExp, expressBase, sym, dec, { breakEven: "Express 약 10회($72.50)부터 $67 상한" }));
+      rows.push(v6Row("Single Ride Ticket (1회권)", "$3.50 × " + total + "회 — OMNY 미사용, 무료 환승 불가", total * 3.50, base, sym, dec, { breakEven: "OMNY $3.00보다 회당 $0.50 비쌈" }));
+      rows.push(v6Row("OMNY 카드 구입비 (최초 1회)", "OMNY 카드 $1 (판매점 $5 구매 시 $4·$3 크레딧) — 신용·체크·모바일 탭은 카드비 무료", 1.00, base, sym, dec, { verdict: "ℹ 카드 발급비" }, true));
+      return { sym: sym, dec: dec, base: base, rows: rows,
+        notes: ["2026.1.4부터 지하철·로컬버스 $3.00, Express $7.25, 7일 상한 $35(Express 포함 $67)가 적용됩니다. 선불 MetroCard 7일·30일·Express Bus Plus 무제한 패스는 종료되고 OMNY 자동 상한으로 대체되었습니다."],
+        links: [["MTA Subway and bus fares 공식", "https://www.mta.info/fares-tolls/subway-bus"], ["MTA Tap and ride (OMNY 7일 상한) 공식", "https://www.mta.info/fares-tolls/subway-bus/tap-and-ride"], ["MTA NYCTA Passenger Tariff (Effective January 4, 2026)", "https://www.mta.info/document/195636"]] };
+    }
+    function v6FareUK(days, rides) {
+      const sym = "£", dec = 2, total = days * rides, off = 3.10, peak = 3.60, dayCap = 8.90, weekCap = 44.70;
+      const base = total * off;
+      const daily = days * Math.min(rides * off, dayCap);
+      const weekly = days >= 7 ? Math.floor(days / 7) * weekCap + (days % 7) * Math.min(rides * off, dayCap) : null;
+      const bestPayg = weekly != null ? Math.min(daily, weekly) : daily;
+      const rows = [];
+      rows.push(v6Row("Tube·DLR·Elizabeth 1회 요금 (Zone 1-2)", "오프피크 £3.10 · 피크 £3.60 × " + total + "회 (2026 성인 요금)", base, base, sym, dec, {}, true));
+      rows.push(v6Row("Oyster(오이스터) / Contactless(컨택리스) 일일 상한 (Zone 1-2)", "£8.90 / 일 — 하루 탑승이 상한을 넘으면 추가 청구 없음", daily, base, sym, dec, { breakEven: "Zone 1-2 오프피크 3회(£9.30)째부터 상한" }));
+      if (weekly != null) rows.push(v6Row("Oyster(오이스터) / Contactless(컨택리스) 주간 상한 (Zone 1-2)", "£44.70 / 월~일 · 7일 단위 적용", weekly, base, sym, dec, { breakEven: "일일 상한 6일(£53.40) vs 주간 £44.70" }));
+      rows.push(v6Row("최저 PAYG 조합 (일일·주간 상한 적용)", "같은 카드·기기로 탭 · Tube·DLR·Elizabeth·Overground·대부분 National Rail 포함", bestPayg, base, sym, dec, { breakEven: "Zone 1-2 기준" }));
+      rows.push(v6Row("Oyster 카드 발급 수수료", "£10.50 (비환급 · 2026) vs Contactless 은행카드·휴대폰은 발급비 무료", 10.50, base, sym, dec, { verdict: "ℹ 카드 발급비" }, true));
+      return { sym: sym, dec: dec, base: base, rows: rows,
+        notes: ["Zone 1-2 일일 상한 £8.90, 주간 상한 £44.70(월~일), 오프피크 £3.10 / 피크 £3.60(2026 TfL Adult rate prices). 버스·트램은 2026.11.1부터 £1.85, 하루 £5.55 · 주간 £26.10입니다.", "National Rail Days Out Guide 2-for-1: 행사별 유효기간이 달라 일부는 2026.12.18 종료, 일부 명소는 12.19~31 제외입니다. Oyster·Contactless·지하철 단독 승차는 대개 대상 제외 — 공식 페이지에서 확인하세요."],
+        links: [["TfL Caps and Travelcard prices 공식", "https://tfl.gov.uk/fares/find-fares/caps-and-travelcard-prices"], ["TfL Adult rate prices 2026 (PDF)", "https://tfl.gov.uk/api/document/adultfares.pdf?id=52881dd2-686f-4ef9-aca0-c9a8c9ee658f&type=document"], ["National Rail Days Out Guide (2-for-1)", "https://www.nationalrail.co.uk/days-out-guide/"]] };
+    }
+    function v6FareDE(days, rides) {
+      const sym = "€", dec = 2, total = days * rides, rate = 4.00, base = total * rate;
+      const dayT = days * Math.min(rides * rate, 11.20);
+      const wcTable = { 2: 28.50, 3: 39.50, 4: 49.50, 5: 53.50, 6: 58.50 };
+      const wc = wcTable[days] != null ? wcTable[days] : null;
+      const rows = [];
+      rows.push(v6Row("BVG 단일 요금 (AB)", "€4.00 × " + total + "회 (120분 편도 · 2026.1.1 BVG 요금)", base, base, sym, dec, {}, true));
+      rows.push(v6Row("BVG 24시간권 (AB)", "€11.20 × " + days + "일 (성인 1명 + 어린이 최대 3명) — 하루 단일요금과 낮은 쪽 적용", dayT, base, sym, dec, { breakEven: "하루 3회(€12)부터 24시간권이 유리" }));
+      if (wc != null) rows.push(v6Row("Berlin WelcomeCard (베를린 웰컴카드) " + days + "일 (AB)", "€" + wc.toFixed(2) + " · 170+ 관광지 할인 포함 · 교통만 비교하면 24시간권보다 비쌀 수 있음", wc, base, sym, dec, { breakEven: "교통 본전: 단일 " + Math.ceil(wc / rate) + "회" }));
+      rows.push(v6Row("Deutschlandticket (독일 전국 정기권 · Deutschland-Ticket) 월 구독", "€63.00 / 월 (2026) · 2027.1.1부터 €66.80 · 전국 U/S-Bahn·버스·RE·RB (ICE/IC/EC 제외)", 63.00, base, sym, dec, { breakEven: "단일 16회(€64) 또는 24시간권 6일(€67.20)부터 본전" }));
+      return { sym: sym, dec: dec, base: base, rows: rows,
+        notes: ["Deutschlandticket은 2026년 €63/월이며 2027.1.1부터 €66.80으로 인상됩니다. 월 구독만 가능하고 매월 10일까지 해지해야 다음 달에 끝납니다.","Berlin WelcomeCard(AB): 48시간 €28.50 · 72시간 €39.50 · 4일 €49.50 · 5일 €53.50 · 6일 €58.50 (2026 확인)."],
+        links: [["Berlin WelcomeCard 공식", "https://www.berlin-welcomecard.de/en/berlin-welcomecard-visitberlin"], ["BVG Tickets 공식", "https://www.bvg.de/de/tickets"], ["Deutschlandticket 공식 안내", "https://www.deutschlandticket.de/"]] };
+    }
+    function v6FareCountryData(cc) {
+      const days = V6.fareDays, rides = V6.fareRides;
+      if (cc === "kr") return v6FareKR(days, rides);
+      if (cc === "jp") return v6FareJP(days, rides);
+      if (cc === "us") return v6FareUS(days, rides);
+      if (cc === "uk") return v6FareUK(days, rides);
+      return v6FareDE(days, rides);
+    }
+    const V6_FARE_TABS = [
+      ["kr", "🇰🇷 한국"], ["jp", "🇯🇵 일본"], ["us", "🇺🇸 미국"], ["uk", "🇬🇧 영국"], ["de", "🇩🇪 독일"]
+    ];
+    function v6FareResultHTML() {
+      const cc = V6.fareCountry, d = v6FareCountryData(cc), days = V6.fareDays, rides = V6.fareRides;
+      const total = days * rides;
+      const comparable = d.rows.filter(r => r.cost != null && r.cls !== "info" && r.name.indexOf("일반 교통카드") < 0 && r.name.indexOf("1회 요금") < 0);
+      let best = null;
+      comparable.forEach(r => { if (r.diff > 0.009 && (!best || r.cost < best.cost)) best = r; });
+      const bestTxt = best ? ('<b>' + esc(best.name) + '</b> — ' + esc(v6Money(best.cost, d.sym, d.dec)) + ' (' + esc(v6Money(best.diff, d.sym, d.dec)) + ' 절약)') : "선택 조건에서는 1회 요금이 가장 저렴합니다.";
+      let h = '<div class="v6-calc-sum"><div class="v6-calc-cond">📊 <b>' + days + '일</b> × 하루 <b>' + rides + '회</b> = 총 <b>' + total + '회</b> 탑승 기준</div>' +
+        '<div class="v6-calc-base">단일 요금 기준: <b>' + esc(v6Money(d.base, d.sym, d.dec)) + '</b></div>' +
+        '<div class="v6-calc-best">🏆 가장 유리: ' + bestTxt + '</div></div>';
+      h += '<div class="v6-fare-rows">';
+      d.rows.forEach(r => {
+        const cost = r.cost == null ? "—" : v6Money(r.cost, d.sym, d.dec);
+        h += '<div class="v6-fare-row ' + esc(r.cls) + '">' +
+          '<div class="v6-fare-main"><div class="v6-fare-name">' + esc(r.name) + '</div><div class="v6-fare-sub">' + esc(r.sub) + '</div>' +
+          (r.extra && r.extra.breakEven ? '<div class="v6-fare-be">🎯 본전: ' + esc(r.extra.breakEven) + '</div>' : "") + '</div>' +
+          '<div class="v6-fare-side"><div class="v6-fare-cost">' + esc(cost) + '</div><div class="v6-fare-verdict">' + esc(r.verdict) + '</div></div></div>';
+      });
+      h += '</div>';
+      h += '<div class="v6-fare-notes"><b>ℹ️ 꼭 확인하세요</b><ul>' + d.notes.map(n => '<li>' + esc(n) + '</li>').join("") + '</ul></div>';
+      h += '<div class="v6-fare-links"><b>🔗 원본 공식 링크</b><ul>' + d.links.map(l => '<li><a href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + ' ↗</a></li>').join("") + '</ul></div>';
+      return h;
+    }
+    function v6FareControlsHTML() {
+      const d = { kr: [1, 30], jp: [1, 14], us: [1, 14], uk: [1, 14], de: [1, 30] }[V6.fareCountry] || [1, 30];
+      if (V6.fareDays > d[1]) V6.fareDays = d[1];
+      return '<div class="v6-calc-controls">' +
+        '<label class="v6-slider"><span>📅 이용 일수 <b id="v6DaysVal">' + V6.fareDays + '일</b></span><input type="range" min="' + d[0] + '" max="' + d[1] + '" step="1" value="' + V6.fareDays + '" data-v6faredays aria-label="이용 일수"></label>' +
+        '<label class="v6-slider"><span>🔁 하루 탑승 횟수 <b id="v6RidesVal">' + V6.fareRides + '회</b></span><input type="range" min="1" max="12" step="1" value="' + V6.fareRides + '" data-v6farerides aria-label="하루 탑승 횟수"></label>' +
+        '<div class="v6-presets" role="group" aria-label="빠른 조건">' +
+        '<button type="button" class="v6-preset" data-v6preset="1,4">1일 관광</button>' +
+        '<button type="button" class="v6-preset" data-v6preset="3,4">3일 여행</button>' +
+        '<button type="button" class="v6-preset" data-v6preset="7,3">7일 체류</button>' +
+        '<button type="button" class="v6-preset" data-v6preset="' + (d[1] >= 30 ? "30,2" : "14,2") + '">한 달 출퇴근</button></div></div>';
+    }
+    function v6RenderFareModal() {
+      const card = $("v6ModalCard"); if (!card) return;
+      let h = '<div class="v6-modal-head"><div class="v6-modal-title" id="v6ModalTitle">💳 요금 비교 & 패스 본전 계산기</div><button type="button" class="v6-modal-x" data-v6close aria-label="요금 계산기 닫기">✕</button></div>';
+      h += '<div class="v6-notice">📅 <b>2026.12 기준 안내, 최신 요금은 공식 페이지 확인</b> · 해외 4개국(일본·미국·영국·독일) 외국인 혜택 원본 링크 포함</div>';
+      h += '<div class="v6-tabs" role="tablist" aria-label="국가 선택">' + V6_FARE_TABS.map(t => '<button type="button" class="v6-tab' + (t[0] === V6.fareCountry ? " active" : "") + '" data-v6faretab="' + t[0] + '" role="tab" aria-selected="' + (t[0] === V6.fareCountry) + '">' + t[1] + '</button>').join("") + '</div>';
+      h += '<div id="v6FareControls">' + v6FareControlsHTML() + '</div>';
+      h += '<div id="v6FareResult">' + v6FareResultHTML() + '</div>';
+      card.innerHTML = h;
+    }
+    function v6UpdateFareResult() {
+      const box = $("v6FareResult"); if (box) box.innerHTML = v6FareResultHTML();
+      const dv = $("v6DaysVal"); if (dv) dv.textContent = V6.fareDays + "일";
+      const rv = $("v6RidesVal"); if (rv) rv.textContent = V6.fareRides + "회";
+    }
+
+    /* ── 8. 🧳 분실물 센터 · 지연 증명 빠른 링크 ─────────────── */
+    const V6_SUPPORT = {
+      kr: { flag: "🇰🇷", name: "한국", cityNote: "서울·수도권: 서울교통공사·코레일 / 부산·대구·대전·광주: 각 도시철도 운영사 공식 홈페이지 확인",
+        items: [
+          { op: "서울교통공사 유실물센터", type: "분실물", desc: "1·2호선 시청(02-6110-1122) · 3·4호선 충무로(02-6110-3344) · 5·8호선 왕십리(02-6311-6765) · 6·7호선 태릉입구(02-6311-6766) · 평일 09:00~18:00 (토·일·공휴일 휴무)", url: "https://www.seoulmetro.co.kr/kr/page.do?menuIdx=730", src: "seoulmetro.co.kr" },
+          { op: "경찰민원24 습득물 검색", type: "분실물", desc: "2026.1.26 LOST112에서 통합 — 지하철 습득물 검색·온라인 분실신고 (로그인 없이 검색 가능)", url: "https://minwon24.police.go.kr/", src: "minwon24.police.go.kr" },
+          { op: "서울교통공사 간편지연증명서", type: "지연 증명", desc: "5분 이상 지연 시 홈페이지에서 무료 조회·출력 (이용정보 → 간편지연증명서) · 30분 이상 지연은 1577-1234 문의", url: "https://www.seoulmetro.co.kr/kr/delayProofList.do?menuIdx=543", src: "seoulmetro.co.kr" },
+          { op: "코레일 유실물센터", type: "분실물", desc: "철도고객센터 1588-7788 · 주요역 유실물센터 · 경찰민원24 습득물 조회", url: "https://www.korail.com/com/userMakeContents.do?menuCode=t33100", src: "korail.com" },
+          { op: "코레일 간편지연증명서", type: "지연 증명", desc: "코레일 광역철도 운영 구간 5분 이상 지연 게시 (최근 7일)", url: "https://info.korail.com/mbs/www/delay/delaylist.jsp", src: "info.korail.com" }
+        ] },
+      jp: { flag: "🇯🇵", name: "일본", cityNote: "도쿄: JR동일본·도쿄메트로 / 오사카·교토·나고야·후쿠오카 등: 각 운영사 공식 홈페이지 확인",
+        items: [
+          { op: "JR동일본 유실물 안내 (お忘れ物)", type: "분실물", desc: "온라인 find chat 또는 050-2016-1601 (8:00~20:00) · 도쿄역 유실물 창구 1F 니혼바시구치 (8:30~20:00)", url: "https://www.jreast.co.jp/info/lost.html", src: "jreast.co.jp" },
+          { op: "도쿄메트로 유실물 안내", type: "분실물", desc: "당일 역 사무실 → 다음날부터 4일째 이이다바시역 구내 유실물 종합취급소 (9:00~20:00 무휴) · 0570-033-555 (9:00~17:00)", url: "https://www.tokyometro.jp/support/lost/index.html", src: "tokyometro.jp" },
+          { op: "JR동일본 지연증명서", type: "지연 증명", desc: "대상 노선 5분 이상 지연 · 과거 45일분 웹 발행 (traininfo.jreast.co.jp)", url: "https://traininfo.jreast.co.jp/delay_certificate/", src: "traininfo.jreast.co.jp" },
+          { op: "도쿄메트로 지연증명서", type: "지연 증명", desc: "2026.4.1부터 웹 발행만 운영 — 노선 선택 후 확인", url: "https://www.tokyometro.jp/delay/list/index.html", src: "tokyometro.jp" }
+        ] },
+      us: { flag: "🇺🇸", name: "미국", cityNote: "뉴욕: MTA (지하철·버스·SIR·LIRR·Metro-North) / 시카고·워싱턴·보스턴·LA 등: 각 교통국 공식 홈페이지 확인",
+        items: [
+          { op: "MTA 유실물 센터 (Lost & Found)", type: "분실물", desc: "지하철·버스·Staten Island Railway — 온라인 클레임 또는 511 · 방문은 예약제 (최소 3개월 보관)", url: "https://www.mta.info/lost-and-found", src: "mta.info" },
+          { op: "MTA 지연 증명 (Subway & Bus Delay Verification)", type: "지연 증명", desc: "10분 이상 지연 · 최근 180일 이내 온라인 신청 · 보통 36시간~3영업일 내 회신", url: "https://delayverification.mta.info/", src: "delayverification.mta.info" }
+        ] },
+      uk: { flag: "🇬🇧", name: "영국", cityNote: "런던: TfL · National Rail / 맨체스터·글래스고·에든버러 등: 각 운영사 공식 홈페이지 확인",
+        items: [
+          { op: "TfL 유실물 센터 (Lost property)", type: "분실물", desc: "런던 Transport for London 유실물 조회·수령 절차 (수수료 있음)", url: "https://tfl.gov.uk/contact-us/lost-property", src: "tfl.gov.uk" },
+          { op: "TfL 지연 환불 (Service delay refund)", type: "지연 증명·환불", desc: "Tube·DLR 15분 이상, Overground·Elizabeth line 30분 이상 (운영사 통제 사유) · 28일 이내 신청", url: "https://tfl.gov.uk/how-to-pay/refunds/apply-for-service-delay-refund", src: "tfl.gov.uk" },
+          { op: "National Rail 지연 보상 (Compensation & Refunds · Delay Repay)", type: "지연 보상", desc: "National Rail 각 열차회사 Delay Repay·환불 안내", url: "https://www.nationalrail.co.uk/help-and-assistance/compensation-and-refunds/", src: "nationalrail.co.uk" }
+        ] },
+      de: { flag: "🇩🇪", name: "독일", cityNote: "베를린: BVG·S-Bahn·DB / 뮌헨·프랑크푸르트·함부르크 등: 해당 교통조합·DB 공식 홈페이지 확인",
+        items: [
+          { op: "BVG 유실물 센터 (Fundbüro)", type: "분실물", desc: "Rudolfstr. 1–8, 10245 Berlin (S+U Warschauer Straße) · 월·화·목·금 9:00~17:00 (수·주말 휴무) · 온라인 Verlustmeldung", url: "https://www.bvg.de/de/service-und-kontakt/fundbuero", src: "bvg.de" },
+          { op: "DB 유실물 서비스 (Fundservice)", type: "분실물", desc: "DB·S-Bahn 등 열차·역 분실물 온라인 신고·검색 (4주 추적, 15유로 초과 온라인 접수)", url: "https://www.bahn.de/service/ueber-uns/fundservice", src: "bahn.de" },
+          { op: "DB 승객 권리 (Fahrgastrechte · 지연 증명·보상)", type: "지연 증명·보상", desc: "ICE·IC·RE·RB·S-Bahn 지연·결항 시 승차권·지연 확인 및 보상 신청", url: "https://www.bahn.de/service/informationen-buchung/fahrgastrechte", src: "bahn.de" }
+        ] }
+    };
+    const V6_SUPPORT_TABS = [["kr", "🇰🇷 한국"], ["jp", "🇯🇵 일본"], ["us", "🇺🇸 미국"], ["uk", "🇬🇧 영국"], ["de", "🇩🇪 독일"]];
+    function v6RenderSupportModal() {
+      const card = $("v6ModalCard"); if (!card) return;
+      const cc = V6.supportCountry || state.country || "kr";
+      const d = V6_SUPPORT[cc];
+      let h = '<div class="v6-modal-head"><div class="v6-modal-title" id="v6ModalTitle">🧳 분실물 센터 & 지연 증명 빠른 링크</div><button type="button" class="v6-modal-x" data-v6close aria-label="분실물·지연 링크 닫기">✕</button></div>';
+      h += '<div class="v6-notice">📍 현재 도시: <b>' + esc(cityLabel(state.city)) + '</b> · 확인된 5개국 대표 운영사 공식 페이지만 수록 — 그 외 도시·운영사는 <b>공식 홈페이지 확인</b></div>';
+      h += '<div class="v6-tabs" role="tablist" aria-label="국가 선택">' + V6_SUPPORT_TABS.map(t => '<button type="button" class="v6-tab' + (t[0] === cc ? " active" : "") + '" data-v6supporttab="' + t[0] + '" role="tab" aria-selected="' + (t[0] === cc) + '">' + t[1] + '</button>').join("") + '</div>';
+      h += '<div class="v6-support-note">🎫 ' + esc(d.cityNote) + '</div>';
+      h += '<div class="v6-support-list">' + d.items.map(it => '<div class="v6-support-item"><div class="v6-support-top"><b>' + esc(it.op) + '</b><span class="v6-chip ' + (it.type.indexOf("지연") >= 0 ? "amber" : "mint") + '">' + esc(it.type) + '</span></div><div class="v6-support-desc">' + esc(it.desc) + '</div><a class="v6-support-link" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.src) + ' 공식 페이지 열기 ↗</a></div>').join("") + '</div>';
+      h += '<div class="v6-fare-notes"><b>⚠️ 안내</b><ul><li>링크는 2026-12-20 공식 페이지에서 확인한 주소입니다. 운영시간·전화번호는 운영사 사정으로 바뀔 수 있습니다.</li><li>미확인 도시·운영사는 임의 번호를 적지 않고 <b>공식 홈페이지 확인</b>으로 안내합니다.</li></ul></div>';
+      card.innerHTML = h;
+    }
+    function v6OpenModal(type) {
+      const modal = $("v6Modal"), card = $("v6ModalCard");
+      if (!modal || !card) return;
+      V6.modal = type;
+      if (type === "fares") v6RenderFareModal();
+      else if (type === "support") { if (!V6.supportCountry) V6.supportCountry = state.country || "kr"; v6RenderSupportModal(); }
+      modal.hidden = false;
+      document.body.classList.add("v6-modal-lock");
+    }
+    function v6CloseModal() {
+      const modal = $("v6Modal"); if (modal) modal.hidden = true;
+      document.body.classList.remove("v6-modal-lock");
+      V6.modal = null;
+    }
+
+    /* ── 경로 카드 · 결과 · 지도 훅 ─────────────────────────── */
+    function v6RouteCardExtras(route, idx, plan, cs) {
+      const city = cs.city;
+      const line = v6PrimaryLine(route);
+      const lm = line ? lineMeta(city, line) : null;
+      const lastLabel = lm ? lm.text : "버스·심야";
+      let h = "";
+      h += '<div class="v6-extra-row">' + v6LastBadgeHTML(city, line, lastLabel) + '</div>';
+      /* 급행/완행 */
+      const exList = [];
+      (route.legs || []).forEach(lg => {
+        if (lg.type !== "subway") return;
+        const ex = v6ExpressInfo(city, lg.line, lg.from, lg.to);
+        const key = lg.line + "|" + ex.badge + "|" + ex.note;
+        if (!exList.some(x => x.key === key)) exList.push({ key: key, line: lg.line, ex: ex });
+      });
+      if (exList.length) {
+        h += '<div class="v6-express-box"><div class="v6-express-chips">' + exList.map(x =>
+          '<span class="v6-badge v6-' + x.ex.cls + '">' + esc(lineMeta(city, x.line).text + " · " + x.ex.badge) + '</span>'
+        ).join("") + '</div>' +
+        exList.slice(0, 2).map(x => '<div class="v6-express-note">📊 완행 vs 급행: ' + esc(x.ex.note) + (x.ex.source ? ' <a class="v6-src-link" href="' + esc(x.ex.source) + '" target="_blank" rel="noopener noreferrer">' + esc(x.ex.sourceName || "공식") + ' ↗</a>' : "") + '</div>').join("") +
+        '</div>';
+      } else {
+        h += '<div class="v6-express-box"><span class="v6-badge v6-plain">🚏 일반 정차 기준</span></div>';
+      }
+      /* 무장애 모드 */
+      if (V6.access) {
+        const sts = v6RouteStations(route, cs);
+        const pick = [];
+        if (state.from) pick.push(state.from);
+        (route.legs || []).forEach(lg => { if (lg.type === "transfer" && !pick.includes(lg.station)) pick.push(lg.station); });
+        if (state.to && !pick.includes(state.to)) pick.push(state.to);
+        h += '<div class="v6-access-wrap"><div class="v6-access-top">♿ 무장애 모드 ON <span class="v6-badge v6-warn">엘리베이터·에스컬레이터 현장 확인 권장</span></div>' + pick.slice(0, 4).map(s => v6AccessSummaryHTML(city, s)).join("") + '</div>';
+      }
+      /* 지하 연결통로 */
+      const ug = [];
+      v6RouteStations(route, cs).forEach(s => { const u = v6UndergroundFor(city, s); if (u && !ug.some(x => x.title === u.title)) ug.push(u); });
+      if (ug.length) {
+        h += '<div class="v6-underground-wrap"><div class="v6-underground-title">🚶 지하 연결통로 · 실내 이동 (비·눈 오는 날)</div>' + ug.slice(0, 3).map(u => v6UndergroundBadgeHTML(city, Object.keys(V6_UNDERGROUND[city] || {}).find(k => V6_UNDERGROUND[city][k].title === u.title) || "", false)).join("") + '</div>';
+      }
+      h += '<div class="v6-card-links"><button type="button" class="v6-btn small" data-v6open="support" data-v6opencc="' + esc(cs.country || countryOf(city).id) + '">🧳 분실물·지연 증명</button></div>';
+      return h;
+    }
+    function v6OnSearchRendered(cs, plan) {
+      V6.lastCsV6 = cs; V6.lastPlanV6 = plan;
+      const cap = document.querySelector("#results .res-caption");
+      if (!cap) return;
+      const first = plan && plan.picked && plan.picked[0];
+      const line = first ? v6PrimaryLine(first) : "";
+      const lm = line ? lineMeta(cs.city, line) : null;
+      const label = lm ? lm.text : "시내버스·심야";
+      const old = $("v6LastBanner"); if (old) old.remove();
+      const div = document.createElement("div");
+      div.id = "v6LastBanner";
+      div.className = "v6-last-banner";
+      div.dataset.v6lastcity = cs.city;
+      div.dataset.v6lastline = line || "";
+      div.innerHTML = '<span class="v6-last-banner-lb">🌙 ' + esc(cityLabel(cs.city)) + ' 막차·첫차 <i>참고 추정치</i></span><span class="v6-last-text"></span>';
+      cap.insertAdjacentElement("afterend", div);
+      v6TickLastTrain();
+      v6RenderFavs();
+    }
+    function v6EnhanceMapSteps() {
+      if (typeof MG === "undefined" || !MG.model || !MG.cs) return;
+      const cs = MG.cs, city = cs.city;
+      document.querySelectorAll("#mapSteps .mg-step").forEach(btn => {
+        const si = parseInt(btn.dataset.step, 10);
+        const leg = MG.model.legs && MG.model.legs[si]; if (!leg) return;
+        const top = btn.querySelector(".ms-top"), meta = btn.querySelector(".ms-meta"), body = btn.querySelector(".ms-body");
+        if (!top || !body) return;
+        body.querySelectorAll(".v6-step-extra").forEach(x => x.remove());
+        if (leg.type === "subway") {
+          const lk = leg.lk || leg.line;
+          const ex = v6ExpressInfo(city, lk, leg.from, leg.to);
+          const sp = document.createElement("span");
+          sp.className = "v6-badge v6-step-extra v6-" + ex.cls;
+          sp.textContent = ex.badge;
+          top.appendChild(sp);
+          if (meta && ex.skipped && ex.skipped.length) {
+            const m2 = document.createElement("span"); m2.className = "ms-meta v6-step-extra v6-step-pass";
+            m2.textContent = "⚡ 급행 통과역: " + ex.skipped.slice(0, 6).join(" · ") + (ex.skipped.length > 6 ? " 외 " + (ex.skipped.length - 6) + "역" : "");
+            body.appendChild(m2);
+          }
+        } else if (leg.type === "bus" || leg.type === "walk") {
+          const sp = document.createElement("span"); sp.className = "v6-badge v6-step-extra v6-plain"; sp.textContent = "🚏 일반 정차 기준"; top.appendChild(sp);
+        }
+        const st = exLegStation(city, leg);
+        if (st) {
+          const u = v6UndergroundFor(city, st);
+          if (u) {
+            const ud = document.createElement("span"); ud.className = "ms-exit-tip v6-step-extra v6-step-under"; ud.textContent = "🚶 " + u.title + " — " + u.text;
+            body.appendChild(ud);
+          }
+          if (V6.access) {
+            const bits = v6StationAccessBits(city, st);
+            const ad = document.createElement("span"); ad.className = "ms-exit-tip v6-step-extra v6-step-access";
+            ad.textContent = "♿ " + exStLb(city, st) + " — " + (bits.length ? bits.slice(0, 3).join(" · ") : "무장애 상세 미확인 — 현장 안내판 확인");
+            body.appendChild(ad);
+          }
+        }
+      });
+      /* 지도 헤더에 보여 주기 버튼 */
+      const head = document.querySelector("#mapOverlay .mg-head");
+      if (head && !document.getElementById("v6MapShowBtn")) {
+        const b = document.createElement("button");
+        b.type = "button"; b.id = "v6MapShowBtn"; b.className = "v6-btn small gold v6-map-show"; b.textContent = "🗣️ 보여주기";
+        b.setAttribute("aria-label", "현지인에게 보여 주기 큰 글씨 카드");
+        const close = document.getElementById("mapClose");
+        if (close && close.parentNode) close.parentNode.insertBefore(b, close);
+      }
+    }
+    function v6MapLegendHTML(route, cs) {
+      if (!route || !cs) return "";
+      let h = "";
+      const seen = new Set();
+      (route.legs || []).forEach(lg => {
+        if (lg.type !== "subway") return;
+        const key = lg.line + "|" + lg.from + "|" + lg.to;
+        if (seen.has(key)) return; seen.add(key);
+        const ex = v6ExpressInfo(cs.city, lg.line, lg.from, lg.to);
+        h += '<span class="mg-lg-item v6-lg-exp v6-' + ex.cls + '">' + esc(lineMeta(cs.city, lg.line).text + " " + ex.badge) + '</span>';
+      });
+      return h;
+    }
+    function v6GuideBannerHTML(city, raw) {
+      let h = "";
+      if (V6.access) h += v6AccessSummaryHTML(city, raw);
+      const u = v6UndergroundFor(city, raw);
+      if (u) h += v6UndergroundBadgeHTML(city, raw, true);
+      return h;
+    }
+    function v6DetailExtraHTML(city, raw) {
+      let h = '<div class="v6-detail-tools"><button type="button" class="v6-btn gold" data-v6showstation="' + esc(raw) + '" data-v6showcity="' + esc(city) + '">🗣️ 보여 주기 (큰 글씨 카드)</button>' +
+        '<button type="button" class="v6-btn" data-v6open="support" data-v6opencc="' + esc((countryOf(city) || {}).id || "") + '">🧳 분실물·지연 증명</button></div>';
+      if (V6.access) h += v6AccessSummaryHTML(city, raw);
+      const u = v6UndergroundFor(city, raw);
+      if (u) h += v6UndergroundBadgeHTML(city, raw, true);
+      return h;
+    }
+
+    /* ── 초기화 & 이벤트 ─────────────────────────────────────── */
+    function v6SetAccess(on) {
+      V6.access = !!on;
+      document.body.classList.toggle("v6-access-on", V6.access);
+      const tg = $("v6AccessToggle"); if (tg) tg.checked = V6.access;
+      v6LSSet(V6_ACCESS_KEY, V6.access);
+      if (typeof runSearch === "function" && state.from && state.to) { try { runSearch(); } catch (_) {} }
+      if (typeof MG !== "undefined" && MG.open) { try { exRenderGuide(); mgRenderSteps(); } catch (_) {} }
+    }
+    function v6Init() {
+      if (V6.bound) return;
+      V6.bound = true;
+      V6.access = !!v6LSGet(V6_ACCESS_KEY, false);
+      document.body.classList.toggle("v6-access-on", V6.access);
+      const tg = $("v6AccessToggle"); if (tg) { tg.checked = V6.access; tg.addEventListener("change", () => v6SetAccess(tg.checked)); }
+      v6RenderFavs();
+      document.addEventListener("click", e => {
+        const t = e.target; if (!t || !t.closest) return;
+        const op = t.closest("[data-v6open]");
+        if (op) { e.preventDefault(); const ty = op.getAttribute("data-v6open"); const cc = op.getAttribute("data-v6opencc"); if (cc) V6.supportCountry = cc; v6OpenModal(ty); return; }
+        const cl = t.closest("[data-v6close]");
+        if (cl) { e.preventDefault(); v6CloseModal(); return; }
+        const ft = t.closest("[data-v6faretab]");
+        if (ft) { e.preventDefault(); V6.fareCountry = ft.getAttribute("data-v6faretab"); v6RenderFareModal(); return; }
+        const st = t.closest("[data-v6supporttab]");
+        if (st) { e.preventDefault(); V6.supportCountry = st.getAttribute("data-v6supporttab"); v6RenderSupportModal(); return; }
+        const pre = t.closest("[data-v6preset]");
+        if (pre) {
+          e.preventDefault(); const parts = pre.getAttribute("data-v6preset").split(",");
+          V6.fareDays = parseInt(parts[0], 10) || 3; V6.fareRides = parseInt(parts[1], 10) || 4;
+          const ctr = $("v6FareControls"); if (ctr) ctr.innerHTML = v6FareControlsHTML();
+          v6UpdateFareResult(); return;
+        }
+        const sh = t.closest("[data-v6show]");
+        if (sh) {
+          e.preventDefault(); const idx = parseInt(sh.getAttribute("data-v6show"), 10);
+          const plan = V6.lastPlanV6 || lastPlan; const route = plan && plan.picked && plan.picked[idx];
+          v6OpenShowCard(state.city, state.from, state.to, { mode: "route" }); return;
+        }
+        const stn = t.closest("[data-v6showstation]");
+        if (stn) { e.preventDefault(); v6OpenShowCard(stn.getAttribute("data-v6showcity") || state.city, null, stn.getAttribute("data-v6showstation"), { mode: "station" }); return; }
+        if (t.closest("#v6MapShowBtn")) { e.preventDefault(); if (typeof MG !== "undefined" && MG.open) v6OpenShowCard(MG.city || state.city, MG.from || state.from, MG.to || state.to, { mode: "route" }); return; }
+        if (t.closest("[data-v6showclose]")) { e.preventDefault(); v6CloseShowCard(); return; }
+        if (t.closest("#v6ShowCard")) { if (t.id === "v6ShowCard") { v6CloseShowCard(); return; } }
+        const fs = t.closest("[data-v6favsave], [data-v6favopen]");
+        if (fs) { e.preventDefault(); v6OpenFavEditor("new"); return; }
+        if (t.closest("[data-v6favconfirm]")) { e.preventDefault(); v6ConfirmFav(); return; }
+        if (t.closest("[data-v6favcancel]")) { e.preventDefault(); v6CloseFavEditor(); return; }
+        const fg = t.closest("[data-v6favgo]");
+        if (fg) { e.preventDefault(); v6GoFav(fg.getAttribute("data-v6favgo")); return; }
+        const fr = t.closest("[data-v6favrename]");
+        if (fr) { e.preventDefault(); v6OpenFavEditor("rename", fr.getAttribute("data-v6favrename")); return; }
+        const fd = t.closest("[data-v6favdel]");
+        if (fd) { e.preventDefault(); v6DeleteFav(fd.getAttribute("data-v6favdel")); return; }
+      });
+      document.addEventListener("input", e => {
+        const t = e.target; if (!t || !t.matches) return;
+        if (t.matches("[data-v6faredays]")) { V6.fareDays = parseInt(t.value, 10) || 1; v6UpdateFareResult(); }
+        else if (t.matches("[data-v6farerides]")) { V6.fareRides = parseInt(t.value, 10) || 1; v6UpdateFareResult(); }
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          const sc = $("v6ShowCard"); if (sc && !sc.hidden) { v6CloseShowCard(); return; }
+          if (V6.modal) { v6CloseModal(); return; }
+          if (V6.favPending) { v6CloseFavEditor(); return; }
+        }
+        if (e.key === "Enter") {
+          const t = e.target;
+          if (t && t.id === "v6FavLabelInput") { e.preventDefault(); v6ConfirmFav(); }
+        }
+      });
+      if (V6.timer) clearInterval(V6.timer);
+      V6.timer = setInterval(v6TickLastTrain, 30000);
+      v6TickLastTrain();
+    }
+    window.__collabV6 = {
+      state: V6, lastTrainInfo: v6LastTrainInfo, expressInfo: v6ExpressInfo,
+      fareData: v6FareCountryData, favs: v6Favs, renderFavs: v6RenderFavs,
+      openModal: v6OpenModal, closeModal: v6CloseModal, openShowCard: v6OpenShowCard, closeShowCard: v6CloseShowCard,
+      undergroundFor: v6UndergroundFor, support: V6_SUPPORT, setAccess: v6SetAccess,
+      tickLastTrain: v6TickLastTrain
+    };
+// __V6_JS_END__
+
 
 
     function routeCardHTML(route, idx, plan, cs) {
@@ -6823,7 +7945,10 @@
         '<div class="rc-exits">' + exRouteBadgesHTML(route, plan, cs) + '</div>' +
         '<div class="rc-stats"><span>환승 <b>' + route.transfers + '회</b></span>' + parts.map(p => '<span>' + esc(p) + '</span>').join("") +
         '<span>거리 <b>약 ' + route.distKm.toFixed(1) + 'km</b></span></div>' +
-        '<div class="rc-actions"><button type="button" class="map-btn" data-route-idx="' + idx + '" aria-label="' + esc(title) + ' 경로를 지도로 보기">🗺️ 지도로 보기</button></div>' +
+        '<div class="v6-route-extra">' + v6RouteCardExtras(route, idx, plan, cs) + '</div>' +
+        '<div class="rc-actions"><button type="button" class="map-btn" data-route-idx="' + idx + '" aria-label="' + esc(title) + ' 경로를 지도로 보기">🗺️ 지도로 보기</button>' +
+        '<button type="button" class="v6-btn gold" data-v6show="' + idx + '" aria-label="현지인에게 보여 주기 큰 글씨 카드 열기">🗣️ 보여 주기</button>' +
+        '<button type="button" class="v6-btn" data-v6favsave="' + idx + '" aria-label="이 경로를 즐겨찾기에 저장">⭐ 저장</button></div>' +
         '<div class="rc-timeline">' + route.legs.map(lg => legHTML(cs, lg)).join("") + '</div>' +
         '</article>';
     }
@@ -7015,6 +8140,7 @@
       }
       const head = '<div class="res-caption"><span>🧭 ' + stationBiHTML(cs.city, state.from) + ' <span class="arrow">→</span> ' + stationBiHTML(cs.city, state.to) + '</span><span class="rc-line"></span><span>' + cityLabel(state.city) + ' · ' + plan.prof.dayLabel + ' ' + plan.prof.timeStr + '</span></div>';
       resEl.innerHTML = head + plan.picked.map((r, i) => routeCardHTML(r, i, plan, cs)).join("");
+      if (typeof v6OnSearchRendered === "function") v6OnSearchRendered(cs, plan);
     }
     function defaultPair(cs) {
       const curated = DEFAULT_PAIRS[cs.city];
@@ -7165,6 +8291,7 @@
       fmInit();
       exInitExits();
       v5InitV5();
+      v6Init();
 
       // 초기 도시
       initTimeSelect();
