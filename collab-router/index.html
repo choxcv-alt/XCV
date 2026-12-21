@@ -9112,7 +9112,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       const routes = lines.map(L => "🚌 " + L.ko + " <span class='ex-live-sched'>" + esc((L.est && L.est[0]) || "소요시간 미확인") + "</span>").join("<br>");
       const _trd = (D.JP_READ && D.JP_READ.terms && D.JP_READ.terms[t.id]) || null;
       const _tlang = V12_CCY_LANG[t.ccy] || "en-US";
-      const _ttts = (t.ccy === "jp" && _trd) ? _trd[0] : (t.nat || t.ko);
+      const _ttts = (t.ccy === "jp" && _trd) ? _trd[0] : (t.ccy === "kr" ? t.ko : (t.nat || t.ko));
       const _tjpread = (t.ccy === "jp" && _trd) ? '<div class="v12-jpread"><span>🗣 한국어 일본 발음 <b>' + esc(t.ko) + '</b></span><span>· 원문 <b>' + esc(t.nat || "") + '</b></span><span class="v12-kana">· かな ' + esc(_trd[0]) + '</span><span class="v12-roma">· ' + esc(_trd[1]) + '</span></div>' : '';
       return '<div class="fm-pop-head"><div class="fm-pop-title"><span class="fm-pop-kind">🚌 고속버스 터미널</span> ' + esc(t.ko) + ' <span class="fm-pop-nat">' + esc(t.nat || "") + '</span></div>' +
         '<button type="button" class="fm-pop-x" data-fmpopclose aria-label="닫기">✕</button></div>' +
@@ -9151,7 +9151,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       h += '<div class="fm-detail-sub">' + esc(flag + " " + cl + " · " + (t.cityLabel || "") + " · " + (t.nat || "")) + '</div>';
       const _tdrd = (D.JP_READ && D.JP_READ.terms && D.JP_READ.terms[t.id]) || null;
       const _tdlang = V12_CCY_LANG[t.ccy] || "en-US";
-      const _tdtts = (t.ccy === "jp" && _tdrd) ? _tdrd[0] : (t.nat || t.ko);
+      const _tdtts = (t.ccy === "jp" && _tdrd) ? _tdrd[0] : (t.ccy === "kr" ? t.ko : (t.nat || t.ko));
       if (t.ccy === "jp" && _tdrd) h += '<div class="v12-jpread"><span>🗣 한국어 일본 발음 <b>' + esc(t.ko) + '</b></span><span>· 원문 <b>' + esc(t.nat || "") + '</b></span><span class="v12-kana">· かな ' + esc(_tdrd[0]) + '</span><span class="v12-roma">· ' + esc(_tdrd[1]) + '</span></div>';
       h += '<div class="v12-tts-row">' + v12TtsBtnHTML(_tdtts, _tdlang, "터미널 이름 발음 듣기") + '<span class="v8-muted">' + (V12_CCY_FLAG[t.ccy] || "") + ' ' + esc(_tdlang) + ' 음성으로 듣기</span></div>';
       h += '<div class="ex-detail-chips"><span class="ex-chip amber">🚏 ' + esc(t.badge || "고속버스") + '</span><span class="ex-chip">🎫 매표소</span><span class="ex-chip mint">🚻 남/여 화장실</span><span class="ex-chip">🚇 연계 지하철</span></div>';
