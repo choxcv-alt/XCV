@@ -10480,10 +10480,18 @@ html[data-theme="light"] .v6-slider input[type="range"] { color-scheme: light !i
       const CR = window.CollabRealtime;
       if (!CR || typeof CR.fetchRadar !== "function") { v8RadarStatusHTML({ ok: false, reason: "client_missing", message: "realtime-client.js v8 함수 없음" }); return; }
       if (V8.radar.busy) return;
+      /* 도시 데이터가 아직 로드되기 전(빈 껍데기)이면 베를린 bbox가 Infinity로 계산돼 잘못된 요청이 나간다 — 로드 후 재시도 */
+      if (!cs.geo || !cs.stations || !cs.stations.length) {
+        v8AfterCitySwitch(city, () => { if (V8.tab === "radar" && $("v8Modal") && !$("v8Modal").hidden) v8RenderRadarTab(); });
+        return;
+      }
       V8.radar.busy = true;
       const finish = (res) => { V8.radar.busy = false; if (V8.radar.calcities !== city || !$("v8Modal") || V8.tab !== "radar") return; v8RadarApply(res); };
       if (city === "berlin") {
-        const b = v8RadarBounds(cs);
+        let b = v8RadarBounds(cs);
+        if (!isFinite(b.minLat) || !isFinite(b.maxLat) || !isFinite(b.minLng) || !isFinite(b.maxLng) || b.maxLat <= b.minLat || b.maxLng <= b.minLng) {
+          b = { minLat: 52.28, maxLat: 52.76, minLng: 13.0, maxLng: 13.95 };
+        }
         const bbox = { north: +(b.maxLat + 0.02).toFixed(4), south: +(b.minLat - 0.02).toFixed(4), west: +(b.minLng - 0.02).toFixed(4), east: +(b.maxLng + 0.02).toFixed(4) };
         CR.fetchRadar({ city: "berlin", bbox: bbox, results: 150 }).then(finish).catch(e => finish({ ok: false, reason: "network_error", message: String(e && e.message || e) }));
       } else if (city === "nyc") {
