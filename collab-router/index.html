@@ -3302,7 +3302,32 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
   .res-caption { flex-wrap: wrap; row-gap: 3px; }
   .v6-tabs { scroll-snap-type: x proximity; }
   .v6-tab { scroll-snap-align: start; }
+  /* v13 — 모바일 전체 노선도: 이벤트 패널을 줄여 지도 스테이지를 키운다 (전체 맞춤이 화면을 꽉 채우도록) */
+  .fm-side { height: 16dvh; max-height: 16dvh; min-height: 120px; }
+  .fm-side-head { padding: 6px 10px 4px; }
+  .fm-events { padding: 6px 9px 8px; }
 }
+</style>
+<style id="v13-css">
+/* ══════════ v13 — 전체 노선도 15× · 전체 맞춤 꽉 찬 화면 · 고속열차/고속버스 출발 시간대 필터 ══════════ */
+.v13-timebar { flex: 0 0 auto; display: flex; flex-direction: column; gap: 5px; padding: 6px 9px; background: var(--v10-s1, #fff); border-bottom: 1px solid var(--v10-bd, #dfe6ef); }
+.v13-timebar[hidden] { display: none !important; }
+.v13-tb-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.v13-tb-title { font-size: 11px; font-weight: 900; color: var(--v10-tx, #111827); white-space: nowrap; }
+.v13-tb-sel { height: 32px; border-radius: 9px; border: 1px solid var(--v10-bd2, #c6d1df); background: var(--v10-s2, #f1f5f9); color: var(--v10-tx, #111827); font: inherit; font-size: 12px; font-weight: 800; padding: 0 5px; touch-action: manipulation; }
+.v13-tb-tilde { font-size: 12px; font-weight: 900; color: var(--v10-tx2, #334155); }
+.v13-tb-badge { margin-left: auto; font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--v10-bd2, #c6d1df); background: var(--v10-s2, #f1f5f9); color: var(--v10-tx, #111827); white-space: nowrap; }
+.v13-tb-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+.v13-chip { min-height: 30px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--v10-bd2, #c6d1df); background: var(--v10-s2, #f1f5f9); color: var(--v10-tx2, #334155); font: inherit; font-size: 10.5px; font-weight: 800; white-space: nowrap; cursor: pointer; touch-action: manipulation; }
+.v13-chip.active { border-color: var(--v11-btn-bg, #2563eb); background: var(--v11-btn-bg, #2563eb); color: var(--v11-btn-tx, #ffffff); }
+.v13-chip:focus-visible, .v13-tb-sel:focus-visible { outline: 2px solid var(--v11-btn-bg, #2563eb); outline-offset: 2px; }
+.v13-tb-meta { font-size: 10px; font-weight: 800; color: var(--v10-tx2, #334155); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.v13-honest { border-radius: 10px; border: 1px solid var(--v10-bd2, #c6d1df); background: var(--v10-s2, #f1f5f9); padding: 6px 8px; font-size: 10px; font-weight: 800; color: var(--v10-tx2, #334155); line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.v13-honest b { color: var(--v10-tx, #111827); }
+.v13-dep-badge { display: inline-block; margin-top: 3px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--v11-accent-bd, rgba(37,99,235,.45)); background: var(--v11-accent-soft, rgba(37,99,235,.09)); color: var(--v11-accent-text, #1d4ed8); font-size: 9.5px; font-weight: 900; line-height: 1.35; white-space: nowrap; }
+.v13-dep-badge.unk { border-color: var(--v10-bd2, #c6d1df); background: var(--v10-s2, #f1f5f9); color: var(--v10-tx2, #334155); white-space: normal; }
+.v13-dep-badge.match { border-color: var(--v11-ok-bd, rgba(5,150,105,.38)); background: var(--v11-ok-soft, rgba(5,150,105,.10)); color: var(--v11-ok-text, #047857); }
+@media (max-width: 759px) { .v13-timebar { padding: 5px 7px; gap: 4px; } .v13-tb-title { font-size: 10.5px; } .v13-chip { font-size: 10px; padding: 3px 7px; } }
 </style>
 </head>
 <body>
@@ -3622,6 +3647,24 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       <div class="mg-body fm-body">
         <div class="fm-mapcol" id="fmMapcol">
           <div class="fm-legend" id="fmLegend" aria-label="전체 노선도 범례"></div>
+          <!-- v13 — 🚅 고속열차 · 🚌 고속버스 출발 시간대 필터 (00:00~24:00 · 1시간 단위) -->
+          <div class="v13-timebar" id="v13TimeBar" hidden aria-label="출발 시간대 필터">
+            <div class="v13-tb-row">
+              <span class="v13-tb-title" id="v13TimeTitle">🕒 출발 시간대</span>
+              <select class="v13-tb-sel" id="v13TimeStart" aria-label="출발 시작 시각"></select>
+              <span class="v13-tb-tilde" aria-hidden="true">~</span>
+              <select class="v13-tb-sel" id="v13TimeEnd" aria-label="출발 종료 시각"></select>
+              <span class="v13-tb-badge" id="v13TimeBadge">00:00 ~ 24:00</span>
+            </div>
+            <div class="v13-tb-chips" id="v13TimeChips" role="group" aria-label="빠른 시간대">
+              <button type="button" class="v13-chip active" data-v13range="0-24">전체 (00~24)</button>
+              <button type="button" class="v13-chip" data-v13range="0-6">새벽 (00~06)</button>
+              <button type="button" class="v13-chip" data-v13range="6-12">오전 (06~12)</button>
+              <button type="button" class="v13-chip" data-v13range="12-18">오후 (12~18)</button>
+              <button type="button" class="v13-chip" data-v13range="18-24">야간 (18~24)</button>
+            </div>
+            <div class="v13-tb-meta" id="v13TimeMeta">표시 0건 · 출발 빠른순 · 실시간 시간표 미연동 · 공식 예매처 확인</div>
+          </div>
           <div class="v9-reach-bar" id="v9ReachBar" hidden>
             <div class="v9-rb-row">
               <span class="v9-rb-title">🗺️ 도달권 지도 <i>⏱ 추정</i></span>
@@ -3645,7 +3688,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
               <button type="button" class="mg-tool icon" id="fmZoomIn" aria-label="확대">＋</button>
               <button type="button" class="mg-tool icon" id="fmZoomOut" aria-label="축소">−</button>
             </div>
-            <div class="mg-hint" id="fmHint">역을 눌러 출발·도착 설정 · 끌어서 이동 · 두 손가락 확대</div>
+            <div class="mg-hint" id="fmHint">역을 눌러 출발·도착 설정 · 끌어서 이동 · 두 손가락·두 번 탭 확대</div>
             <div class="mg-zoomled" id="fmZoomLed">×1.0</div>
             <div class="fm-pop" id="fmPop" hidden></div>
             <div class="fm-empty" id="fmEmpty" hidden></div>
@@ -6243,6 +6286,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       open: false, bound: false, mode: "subway", entryMode: "subway",
       city: "seoul", country: "kr", railCountry: "kr", termCountry: "kr",
       model: null, zoom: 1, panX: 0, panY: 0, sw: 0, sh: 0, k: 0, offX: 0, offY: 0, stageRect: null,
+      initZoom: 0, initPt: null, moved: false, lastTap: null, tapTimer: 0,
       moving: false, settleTimer: 0, anim: null, animRaf: 0, inertia: null, inertiaRaf: 0,
       sel: { from: null, to: null, fromSet: false, toSet: false }, popKey: null, popOpenedAt: 0, opener: null,
       curEvents: [], curEventCtx: null,
@@ -6251,7 +6295,9 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
     let fmHlTimer = 0;
     /* 화면 안전 영역: 상단 도구 버튼(⤢ 전체 맞춤 · ＋/－)과 하단 힌트·배율 배지가 차지하는 띠를 라벨·지도 배치에서 제외한다 */
     const FM_SAFE = { top: 50, right: 6, bottom: 36, left: 6 };
-    const FM_MAX_ZOOM = 6;
+    const FM_MAX_ZOOM = 15;
+    /* v13 — 전체 맞춤(1.0×): 빈 캔버스 여백을 버리고 실제 노선 내용 바운딩 박스에 안전 여백 12px만 남긴다 */
+    const FM_FIT_PAD = 12;
 
     function fmEl(id) { return document.getElementById(id); }
     function fmNum(v) { return Math.round(v * 100) / 100; }
@@ -6930,6 +6976,33 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
             }
           }
         }
+        // 5) v13 — 밀집 도시(베를린·런던 등)에서 빈자리가 없을 때: 다른 라벨과는 겹치지 않는 선에서 역 점 겹침을 최소화하는 자리 선택
+        if (!best && lb.kind === "station") {
+          const allC = cands.slice();
+          const dirs2 = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [-1, -1], [1, 1], [-1, 1]];
+          for (const rpx of [24, 32, 42, 54]) {
+            const g = rpx * u;
+            for (const d of dirs2) {
+              const x = d[0] > 0 ? ax + g : (d[0] < 0 ? ax - g - m2.w : ax - m2.w / 2);
+              const y = d[1] > 0 ? ay + g : (d[1] < 0 ? ay - g - m2.h : ay - m2.h / 2);
+              allC.push([x, y]);
+            }
+          }
+          let pick = null, bestPen = Infinity;
+          for (const c of allC) {
+            const r = { x: fmClamp(c[0], vx1, Math.max(vx1, vx2 - m2.w)), y: fmClamp(c[1], vy1, Math.max(vy1, vy2 - m2.h)), w: m2.w, h: m2.h };
+            if (!inView(r)) continue;
+            let labOv = 0, dotOv = 0;
+            for (const p of placed) {
+              const ix = Math.min(r.x + r.w, p.x + p.w) - Math.max(r.x, p.x), iy = Math.min(r.y + r.h, p.y + p.h) - Math.max(r.y, p.y);
+              if (ix > 0 && iy > 0) { if (p.dot) dotOv += ix * iy; else labOv += ix * iy; }
+            }
+            if (labOv > 0.01) continue;
+            const pen = dotOv * 1000 + Math.hypot(r.x + r.w / 2 - ax, r.y + r.h / 2 - ay);
+            if (pen < bestPen) { bestPen = pen; pick = r; }
+          }
+          best = pick;
+        }
         if (!best) return;
         placed.push(best);
         shownKo[lb.ko] = 1;
@@ -7059,12 +7132,24 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       FM.stageRect = null;
       return [FM.sw || 390, FM.sh || 400];
     }
+    /* v13 — 실제 렌더 내용(역·노선 꼭짓점)의 유효 바운딩 박스. 캔버스 PAD(46/110/130)와 빈 여백은 제외한다 */
+    function fmContentBox(m) {
+      let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
+      const add = (x, y) => { if (!isFinite(x) || !isFinite(y)) return; if (x < x1) x1 = x; if (x > x2) x2 = x; if (y < y1) y1 = y; if (y > y2) y2 = y; };
+      for (const st of (m.stations || [])) add(st.x, st.y);
+      for (const l of (m.lines || [])) for (const p of (l.nodes || [])) add(p[0], p[1]);
+      if (!isFinite(x1)) return { x1: 0, y1: 0, x2: m.W, y2: m.H };
+      const pad = 8;
+      return { x1: Math.max(0, x1 - pad), y1: Math.max(0, y1 - pad), x2: Math.min(m.W, x2 + pad), y2: Math.min(m.H, y2 + pad) };
+    }
+    function fmBoxOf(m) { return (m && m.cb) ? m.cb : { x1: 0, y1: 0, x2: (m ? m.W : 1), y2: (m ? m.H : 1) }; }
     function fmBaseK() {
       const m = FM.model; if (!m) return 0.4;
       if (!FM.sw) fmStageSize();
       const sw = FM.sw || 390, sh = FM.sh || 400;
       const aw = Math.max(120, sw - FM_SAFE.left - FM_SAFE.right), ah = Math.max(120, sh - FM_SAFE.top - FM_SAFE.bottom);
-      return Math.min(aw / m.W, ah / m.H) || 0.4;
+      const b = fmBoxOf(m), cw = Math.max(1, b.x2 - b.x1), ch = Math.max(1, b.y2 - b.y1);
+      return Math.min(Math.max(40, aw - FM_FIT_PAD * 2) / cw, Math.max(40, ah - FM_FIT_PAD * 2) / ch) || 0.4;
     }
     function fmApplyZoomStyles(zoom) {
       const zf = 1 / Math.sqrt(Math.max(1, zoom || 1));
@@ -7080,8 +7165,9 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       const k = fmBaseK() * FM.zoom;
       FM.k = k;
       const aw = sw - FM_SAFE.left - FM_SAFE.right, ah = sh - FM_SAFE.top - FM_SAFE.bottom;
-      const offX = FM_SAFE.left + (aw - m.W * k) / 2 + FM.panX;
-      const offY = FM_SAFE.top + (ah - m.H * k) / 2 + FM.panY;
+      const b = fmBoxOf(m), cw = b.x2 - b.x1, ch = b.y2 - b.y1;
+      const offX = FM_SAFE.left + (aw - cw * k) / 2 - b.x1 * k + FM.panX;
+      const offY = FM_SAFE.top + (ah - ch * k) / 2 - b.y1 * k + FM.panY;
       FM.offX = offX; FM.offY = offY;
       const canvas = fmEl("fmCanvas"), svg = fmEl("fmSvg");
       (canvas || svg).style.transform = "translate3d(" + fmNum(offX) + "px, " + fmNum(offY) + "px, 0) scale(" + (Math.round(k * 10000) / 10000) + ")";
@@ -7092,9 +7178,10 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       const m = FM.model; if (!m) return;
       const sw = FM.sw || 390, sh = FM.sh || 400, k = fmBaseK() * FM.zoom;
       const aw = sw - FM_SAFE.left - FM_SAFE.right, ah = sh - FM_SAFE.top - FM_SAFE.bottom;
+      const b = fmBoxOf(m), cw = b.x2 - b.x1, ch = b.y2 - b.y1;
       /* 상·하·좌·우·대각선 어느 방향으로든 화면 중앙을 넘어 65%까지 여유롭게 팬 */
-      const maxX = Math.max(0, (m.W * k - aw) / 2) + aw * 0.65;
-      const maxY = Math.max(0, (m.H * k - ah) / 2) + ah * 0.65;
+      const maxX = Math.max(0, (cw * k - aw) / 2) + aw * 0.65;
+      const maxY = Math.max(0, (ch * k - ah) / 2) + ah * 0.65;
       FM.panX = fmClamp(FM.panX, -maxX, maxX);
       FM.panY = fmClamp(FM.panY, -maxY, maxY);
     }
@@ -7135,10 +7222,13 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       };
       FM.animRaf = requestAnimationFrame(step);
     }
+    function fmCancelTap() { if (FM.tapTimer) { clearTimeout(FM.tapTimer); FM.tapTimer = 0; } FM.lastTap = null; }
     function fmFitAll(animate) {
       if (!FM.model) return;
+      fmCancelTap();
       if (animate) { fmAnimateTo(1, 0, 0, 420); return; }
       fmStopAnim(); fmStopInertia();
+      FM.moved = true;
       FM.zoom = 1; FM.panX = 0; FM.panY = 0;
       fmClampPan();
       fmSetMoving(false);
@@ -7148,17 +7238,22 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
     function fmZoomAt(factor, cx, cy) {
       const m = FM.model; if (!m) return;
       fmStopInertia(); fmStopAnim();
+      if (FM.tapTimer) { clearTimeout(FM.tapTimer); FM.tapTimer = 0; }
+      FM.lastTap = null;
       fmStageSize();
       const sw = FM.sw || 390, sh = FM.sh || 400, baseK = fmBaseK();
       const aw = sw - FM_SAFE.left - FM_SAFE.right, ah = sh - FM_SAFE.top - FM_SAFE.bottom;
       const oldK = baseK * FM.zoom;
+      const b = fmBoxOf(m), cw = b.x2 - b.x1, ch = b.y2 - b.y1;
+      const offAt = kk => ({ x: FM_SAFE.left + (aw - cw * kk) / 2 - b.x1 * kk, y: FM_SAFE.top + (ah - ch * kk) / 2 - b.y1 * kk });
       const px = cx == null ? sw / 2 : cx, py = cy == null ? sh / 2 : cy;
-      const offX = FM_SAFE.left + (aw - m.W * oldK) / 2 + FM.panX, offY = FM_SAFE.top + (ah - m.H * oldK) / 2 + FM.panY;
-      const wx = (px - offX) / oldK, wy = (py - offY) / oldK;
+      const o0 = offAt(oldK);
+      const wx = (px - (o0.x + FM.panX)) / oldK, wy = (py - (o0.y + FM.panY)) / oldK;
       FM.zoom = fmClamp(FM.zoom * factor, 1, FM_MAX_ZOOM);
-      const nk = baseK * FM.zoom;
-      FM.panX = px - wx * nk - (FM_SAFE.left + (aw - m.W * nk) / 2);
-      FM.panY = py - wy * nk - (FM_SAFE.top + (ah - m.H * nk) / 2);
+      const nk = baseK * FM.zoom, o1 = offAt(nk);
+      FM.panX = px - wx * nk - o1.x;
+      FM.panY = py - wy * nk - o1.y;
+      FM.moved = true;
       fmClampPan();
       fmSetMoving(true);
       fmApplyView();
@@ -7215,8 +7310,26 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
     function fmOnDown(e) {
       if (!FM.open || !FM.model) return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
-      if (fmPanIgnore(e)) return;
+      if (fmPanIgnore(e)) {
+        /* 첫 탭이 연 역 팝오버가 화면 아래를 덮어 두 번째 탭이 팝오버에 닿아도, 같은 자리 빠른 두 번째 탭이면 더블탭 확대로 처리 */
+        if (FM.lastTap && e.target && e.target.closest && e.target.closest(".fm-pop")) {
+          const stage0 = fmEl("fmStage");
+          if (stage0) {
+            if (!FM.stageRect) FM.stageRect = stage0.getBoundingClientRect();
+            const lp0 = fmLocalPoint(e), now0 = performance.now();
+            if ((now0 - FM.lastTap.t) <= 320 && Math.hypot(lp0[0] - FM.lastTap.x, lp0[1] - FM.lastTap.y) <= 34) {
+              if (FM.tapTimer) { clearTimeout(FM.tapTimer); FM.tapTimer = 0; }
+              FM.lastTap = null; FM.moved = true; fmClosePop(true);
+              fmZoomAt(1.8, lp0[0], lp0[1]);
+              return;
+            }
+          }
+        }
+        return;
+      }
+      if (FM.tapTimer) { clearTimeout(FM.tapTimer); FM.tapTimer = 0; }
       fmStopInertia(); fmStopAnim();
+      FM.moved = true;
       const stage = fmEl("fmStage");
       if (fmPtrs.size === 0) FM.stageRect = stage.getBoundingClientRect();
       if (stage.setPointerCapture) { try { stage.setPointerCapture(e.pointerId); } catch (_) {} }
@@ -7255,6 +7368,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         const dx = p[0] - fmDrag.p[0], dy = p[1] - fmDrag.p[1];
         if (Math.abs(dx) + Math.abs(dy) > 5) fmMoved = true;
         if (fmMoved) {
+          FM.lastTap = null;
           FM.panX = fmDrag.panX + dx;
           FM.panY = fmDrag.panY + dy;
           fmClampPan();
@@ -7283,7 +7397,30 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         fmDrag = null; fmMoved = false;
         if (vel && Math.hypot(vel[0], vel[1]) > 0.05) fmStartInertia(vel[0], vel[1]);
         else if (wasDrag) fmSettle(120);
-        else { fmSetMoving(false); if (e.type === "pointerup" && lp) fmTap(lp); }
+        else {
+          fmSetMoving(false);
+          if (e.type === "pointerup" && lp) {
+            /* v13 — 한 번 탭은 240ms 기다렸다가 역 팝오버 · 같은 자리 빠른 두 번째 탭은 더블탭 확대 (최대 15×) */
+            const now = performance.now();
+            if (FM.tapTimer) { clearTimeout(FM.tapTimer); FM.tapTimer = 0; }
+            const dbl = FM.lastTap && (now - FM.lastTap.t) <= 320 && Math.hypot(lp[0] - FM.lastTap.x, lp[1] - FM.lastTap.y) <= 34;
+            if (dbl) {
+              FM.lastTap = null; FM.moved = true;
+              fmClosePop(true);
+              if (FM.zoom < FM_MAX_ZOOM - 0.02) fmZoomAt(1.8, lp[0], lp[1]);
+              else if (FM.model) fmLayout(FM.k);
+            } else {
+              const tap = { t: now, x: lp[0], y: lp[1] };
+              FM.lastTap = tap;
+              FM.tapTimer = setTimeout(() => {
+                FM.tapTimer = 0;
+                if (!FM.open || FM.lastTap !== tap) return;
+                FM.lastTap = null;
+                fmTap([tap.x, tap.y]);
+              }, 240);
+            }
+          }
+        }
       }
     }
     function fmOnWheel(e) {
@@ -7619,6 +7756,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         '<div class="fm-detail-rows">' +
           fmDetailRow("📍 구간", ev.route ? esc(ev.route) : "") +
           fmDetailRow("🕒 운행일·예매", ev.meta ? esc(ev.meta) : "") +
+          ((ctx && ctx.mode === "rail") ? fmDetailRow("🕘 선택 시간대", esc(v13RangeText()) + " 출발 기준 · 실시간 시간표 미연동 · 공식 예매처 확인") : "") +
         '</div>' +
         (ev.note ? '<div class="fm-detail-sec"><div class="fm-detail-h">📝 안내·주의사항</div><p>' + esc(ev.note) + '</p></div>' : "") +
         srcHtml + (sname ? '<div class="fm-detail-meta">출처: ' + sname + '</div>' : "") +
@@ -7691,6 +7829,66 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       el.innerHTML = h;
       try { el.scrollLeft = 0; } catch (_) {}
     }
+    /* ══════════ v13 — 출발 시간대 필터 (00:00~24:00 · 1시간 단위 드롭다운 · 빠른 칩) ══════════ */
+    const V13_TIME = { start: 0, end: 24 };
+    function v13Pad2(n) { return String(n).padStart(2, "0"); }
+    function v13RangeText(s, e) { s = s == null ? V13_TIME.start : s; e = e == null ? V13_TIME.end : e; return v13Pad2(s) + ":00 ~ " + v13Pad2(e) + ":00"; }
+    function v13Hm(min) { return v13Pad2(Math.floor(min / 60)) + ":" + v13Pad2(min % 60); }
+    function v13DepartMin(o) {
+      if (!o) return null;
+      const v = (o.departMin != null ? o.departMin : (o.depart != null ? o.depart : o.departure));
+      if (typeof v === "number" && isFinite(v)) return fmClamp(Math.round(v), 0, 1439);
+      if (typeof v === "string") { const m = v.match(/^(\d{1,2}):(\d{2})$/); if (m) { const h = +m[1], mm = +m[2]; if (h >= 0 && h <= 24 && mm >= 0 && mm < 60) return Math.min(1439, h * 60 + mm); } }
+      return null;
+    }
+    /* 24:00은 23:59까지 포함한다: start*60 <= 출발분 < end*60 */
+    function v13TimeFilter(items) {
+      const s = V13_TIME.start * 60, e = V13_TIME.end * 60;
+      const timed = [], untimed = [];
+      (items || []).forEach((it, i) => { const d = v13DepartMin(it); if (d == null) untimed.push({ it: it, i: i, dep: null }); else timed.push({ it: it, i: i, dep: d }); });
+      timed.sort((a, b) => (a.dep - b.dep) || (a.i - b.i));
+      const matched = timed.filter(x => x.dep >= s && x.dep < e);
+      return { matched: matched, untimed: untimed, timed: timed, outside: timed.length - matched.length, total: (items || []).length, shown: matched.length + untimed.length };
+    }
+    function v13InitTimeBar() {
+      const sSel = fmEl("v13TimeStart"), eSel = fmEl("v13TimeEnd");
+      if (!sSel || !eSel) return;
+      if (!sSel.options.length) for (let h = 0; h <= 23; h++) { const o = document.createElement("option"); o.value = String(h); o.textContent = v13Pad2(h) + ":00"; sSel.appendChild(o); }
+      if (!eSel.options.length) for (let h = 1; h <= 24; h++) { const o = document.createElement("option"); o.value = String(h); o.textContent = v13Pad2(h) + ":00"; eSel.appendChild(o); }
+      v13SyncTimeBar();
+    }
+    function v13SyncTimeBar() {
+      const sSel = fmEl("v13TimeStart"), eSel = fmEl("v13TimeEnd"), badge = fmEl("v13TimeBadge");
+      if (sSel) sSel.value = String(V13_TIME.start);
+      if (eSel) eSel.value = String(V13_TIME.end);
+      if (badge) badge.textContent = v13RangeText();
+      const wrap = fmEl("v13TimeChips");
+      if (wrap) wrap.querySelectorAll("[data-v13range]").forEach(b => { const p = b.getAttribute("data-v13range").split("-").map(Number); const on = p[0] === V13_TIME.start && p[1] === V13_TIME.end; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      const title = fmEl("v13TimeTitle"); if (title) title.textContent = FM.mode === "terminal" ? "🕒 고속버스 출발 시간대" : "🕒 고속열차 출발 시간대";
+    }
+    function v13SetTimeRange(s, e) {
+      s = fmClamp(Math.round(Number(s) || 0), 0, 23);
+      e = fmClamp(Math.round(Number(e) || 24), 1, 24);
+      if (e <= s) e = Math.min(24, s + 1);
+      V13_TIME.start = s; V13_TIME.end = e;
+      v13SyncTimeBar();
+      if (FM.open && (FM.mode === "rail" || FM.mode === "terminal")) fmRenderEvents(FM.model);
+    }
+    function v13UpdateTimeBar() {
+      const bar = fmEl("v13TimeBar"); if (!bar) return;
+      const show = FM.mode === "rail" || FM.mode === "terminal";
+      bar.hidden = !show;
+      if (show) v13SyncTimeBar();
+    }
+    function v13TimeMetaText(f, lead) {
+      const parts = [];
+      if (lead) parts.push(lead);
+      parts.push("표시 " + f.shown + "건 / 전체 " + f.total + "건", "↕ 출발 빠른순");
+      if (f.timed.length) parts.push("시간대 일치 " + f.matched.length + "건" + (f.outside ? " · 시간대 외 " + f.outside + "건" : ""));
+      else parts.push("출발 시각 확인 0건");
+      parts.push("실시간 시간표 미연동 · 공식 예매처 확인", "선택 시간대 " + v13RangeText());
+      return parts.join(" · ");
+    }
     function fmRenderEvents(model) {
       if (FM.mode === "terminal") { v5TermRenderEvents(model); return; }
       const titleEl = fmEl("fmEventTitle"), subEl = fmEl("fmEventSub"), box = fmEl("fmEvents");
@@ -7714,17 +7912,35 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       }
       FM.curEvents = evs;
       FM.curEventCtx = { mode: FM.mode, ccy: ccy, label: label };
-      html += evs.map((ev, ei) => {
+      const cardHTML = (ev, ei, dep) => {
         const badge = ev.badge ? '<span class="fm-ev-badge ' + esc(ev.badge[1]) + '">' + esc(ev.badge[0]) + "</span>" : "";
         const nm = ev.ko || ev.name || "";
         const nat = ev.nat ? ' <span class="fm-ev-nat">· ' + esc(ev.nat) + "</span>" : "";
         const title = ev.nat ? (esc(nm) + nat) : esc(nm);
-        return '<article class="fm-ev fm-clickable" data-ev-idx="' + ei + '" data-ev-ko="' + esc(nm) + '" data-ev-nat="' + esc(ev.nat || "") + '" data-ev-url="' + esc(ev.url || "") + '" role="button" tabindex="0"><div class="fm-ev-top"><b>' + title + "</b>" + badge + "</div>" +
+        let depHtml = "";
+        if (FM.mode === "rail") {
+          const range = v13RangeText();
+          depHtml = dep != null
+            ? '<span class="v13-dep-badge match">🕘 ' + v13Hm(dep) + ' 출발 · 선택 시간대 ' + esc(range) + '</span>'
+            : '<span class="v13-dep-badge unk">🕘 출발 시각 미확인 · ' + esc(range) + ' 시간대 기준</span>';
+        }
+        return '<article class="fm-ev fm-clickable" data-ev-idx="' + ei + '" data-v13dep="' + (dep != null ? dep : '') + '" data-ev-ko="' + esc(nm) + '" data-ev-nat="' + esc(ev.nat || "") + '" data-ev-url="' + esc(ev.url || "") + '" role="button" tabindex="0"><div class="fm-ev-top"><b>' + title + "</b>" + badge + "</div>" +
           '<div class="fm-ev-route">📍 ' + esc(ev.route || "") + "</div>" +
-          '<div class="fm-ev-meta">🕒 ' + esc(ev.meta || "") + "</div>" +
+          '<div class="fm-ev-meta">🕒 ' + esc(ev.meta || "") + "</div>" + depHtml +
           '<div class="fm-ev-note">' + esc(ev.note || "") + "</div>" +
           '<div class="fm-card-more">상세·원본 보기 <span>↗</span></div></article>';
-      }).join("");
+      };
+      if (FM.mode === "rail") {
+        const flt = v13TimeFilter(evs);
+        const metaEl = fmEl("v13TimeMeta"); if (metaEl) metaEl.textContent = v13TimeMetaText(flt);
+        const range = v13RangeText();
+        html += '<div class="v13-honest" id="v13HonestNote">🕘 선택 시간대 <b>' + esc(range) + '</b> — ' + (flt.timed.length ? ("출발 시각이 확인된 편성 " + flt.matched.length + "건을 출발 빠른순으로 먼저 표시합니다.") : "출발 시각 데이터가 없어 가짜 편명·시각을 만들지 않습니다.") + ' 실시간 시간표 미연동 · 공식 예매처 확인</div>';
+        const cards = flt.matched.concat(flt.untimed).map(x => cardHTML(x.it, x.i, x.dep)).join("");
+        html += cards || ('<div class="v13-honest" id="v13HonestNote">🕘 선택 시간대 <b>' + esc(range) + '</b>에 출발 시각이 확인된 편성 0건 — 실시간 시간표 미연동 · 공식 예매처 확인</div>');
+      } else {
+        const flt = v13TimeFilter(evs);
+        html += flt.matched.concat(flt.untimed).map(x => cardHTML(x.it, x.i, x.dep)).join("");
+      }
       box.innerHTML = html;
       box.scrollTop = 0;
     }
@@ -7750,7 +7966,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       if (!FM.open) return;
       fmClosePop(true);
       fmEl("fmEmpty").hidden = true;
-      const fh0 = fmEl("fmHint"); if (fh0) fh0.textContent = "역을 눌러 출발·도착 설정 · 끌어서 이동 · 두 손가락 확대";
+      const fh0 = fmEl("fmHint"); if (fh0) fh0.textContent = "역을 눌러 출발·도착 설정 · 끌어서 이동 · 두 손가락·두 번 탭 확대";
       const city = state.city; FM.city = city; FM.country = state.country;
       let model = null;
       if (FM.mode === "subway") model = fmBuildSubwayModel(city);
@@ -7758,9 +7974,11 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       else if (FM.mode === "terminal") model = fmBuildTerminalModel(FM.termCountry || state.country);
       else model = fmBuildRailModel(FM.railCountry || state.country);
       FM.model = model;
+      if (model) model.cb = fmContentBox(model);
       FM.popKey = null;
       fmRenderHead(model);
       fmRenderLegend(model);
+      v13UpdateTimeBar();
       fmRenderEvents(model);
       const svg = fmEl("fmSvg");
       if (!model || !model.stations.length) {
@@ -7774,12 +7992,61 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       svg.setAttribute("aria-label", (FM.mode === "rail" ? "고속열차 노선도" : FM.mode === "terminal" ? "고속버스 터미널 지도" : FM.mode === "bus" ? "버스 전체 노선도" : "지하철 전체 노선도"));
       svg.innerHTML = fmBuildSvg(model);
       try { if (typeof v9OnFmBuilt === "function") v9OnFmBuilt(); } catch (_) {}
-      FM.zoom = 1; FM.panX = 0; FM.panY = 0;
+      fmCancelTap();
+      FM.initZoom = 0; FM.initPt = null; FM.moved = false;
       fmStageSize();
+      fmApplyInitialView(model);
       fmApplyView();
       fmLayout(FM.k);
-      requestAnimationFrame(() => { if (!FM.open || FM.model !== model) return; fmStageSize(); fmClampPan(); fmApplyView(); fmLayout(FM.k); });
-      setTimeout(() => { if (!FM.open || FM.model !== model) return; fmStageSize(); fmClampPan(); fmApplyView(); fmLayout(FM.k); }, 230);
+      requestAnimationFrame(() => { if (!FM.open || FM.model !== model) return; fmStageSize(); fmApplyInitialView(model, true); fmClampPan(); fmApplyView(); fmLayout(FM.k); });
+      setTimeout(() => { if (!FM.open || FM.model !== model) return; fmStageSize(); fmApplyInitialView(model, true); fmClampPan(); fmApplyView(); fmLayout(FM.k); }, 230);
+    }
+    /* v13 — 초기 화면: 도시 규모·밀도에 따라 2.0×~3.2× 자동 산정, 선택 출발/도착(또는 대표 중심역) 기준 */
+    function fmInitialZoomFor(m) {
+      const n = m.stations.length;
+      if (m.kind === "rail") return n >= 60 ? 2.2 : (n >= 30 ? 1.9 : 1.7);
+      if (m.kind === "terminal") return 1.7;
+      const lo = m.kind === "bus" ? 2.0 : 2.05, span = m.kind === "bus" ? 0.85 : 0.95;
+      const z = lo + span * Math.log(Math.max(25, n) / 25) / Math.log(16);
+      return fmClamp(Math.round(z * 20) / 20, 2.0, 3.2);
+    }
+    function fmInitialFocus(m) {
+      if (m.kind === "subway" || m.kind === "bus") {
+        const sp = m.stationPts || {}, pf = FM.sel.from && sp[FM.sel.from], pt = FM.sel.to && sp[FM.sel.to];
+        const b = fmBoxOf(m), diag = Math.hypot(b.x2 - b.x1, b.y2 - b.y1) || 1;
+        if (pf && pt && FM.sel.from !== FM.sel.to && Math.hypot(pf[0] - pt[0], pf[1] - pt[1]) < diag * 0.55) return [(pf[0] + pt[0]) / 2, (pf[1] + pt[1]) / 2];
+        if (pf) return [pf[0], pf[1]];
+        if (pt) return [pt[0], pt[1]];
+      }
+      if (m.kind === "rail") { const h = m.stations.find(s => s.hub); if (h) return [h.x, h.y]; }
+      if (m.kind === "terminal") {
+        const inCity = m.stations.filter(s => s.city === FM.city);
+        const pool = inCity.length ? inCity : m.stations.filter(s => s.hub);
+        if (pool.length) {
+          let ws = 0, sx = 0, sy = 0;
+          pool.forEach(s => { const w = 1 + (s.lines ? s.lines.length : 0); ws += w; sx += s.x * w; sy += s.y * w; });
+          if (ws) return [sx / ws, sy / ws];
+        }
+      }
+      const hubs = m.stations.filter(s => s.xfer || s.hub);
+      const pool = hubs.length >= 3 ? hubs : m.stations;
+      let ws = 0, sx = 0, sy = 0;
+      pool.forEach(s => { const w = 1 + Math.min(6, s.lines ? s.lines.length : 0) + (s.hub ? 2 : 0); ws += w; sx += s.x * w; sy += s.y * w; });
+      if (ws) return [sx / ws, sy / ws];
+      const b = fmBoxOf(m); return [(b.x1 + b.x2) / 2, (b.y1 + b.y2) / 2];
+    }
+    function fmApplyInitialView(m, soft) {
+      if (!m || !m.cb) return;
+      if (soft && FM.moved) return;
+      const z = FM.initZoom || fmInitialZoomFor(m);
+      const pt = FM.initPt || fmInitialFocus(m);
+      FM.initZoom = z; FM.initPt = pt; FM.moved = false;
+      FM.zoom = z;
+      fmStageSize();
+      const k = fmBaseK() * z, b = m.cb, bcx = (b.x1 + b.x2) / 2, bcy = (b.y1 + b.y2) / 2;
+      FM.panX = pt ? (bcx - pt[0]) * k : 0;
+      FM.panY = pt ? (bcy - pt[1]) * k : 0;
+      fmClampPan();
     }
     function fmSetMode(mode) {
       FM.mode = mode;
@@ -7810,7 +8077,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
     function fmClose() {
       if (!FM.open) return;
       if (FM_DETAIL.open) fmDetailClose(true);
-      fmStopAnim(); fmStopInertia(); clearTimeout(FM.settleTimer);
+      fmStopAnim(); fmStopInertia(); clearTimeout(FM.settleTimer); fmCancelTap();
       FM.open = false;
       const ov = fmEl("fmOverlay"); if (ov) ov.hidden = true;
       document.body.classList.remove("mg-lock");
@@ -7830,8 +8097,24 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       FM.bound = true;
       fmEl("fmClose").addEventListener("click", fmClose);
       fmEl("fmFit").addEventListener("click", () => fmFitAll(true));
-      fmEl("fmZoomIn").addEventListener("click", () => fmZoomAt(1.45));
-      fmEl("fmZoomOut").addEventListener("click", () => fmZoomAt(1 / 1.45));
+      v13InitTimeBar();
+      const tbar = fmEl("v13TimeBar");
+      if (tbar) {
+        tbar.addEventListener("change", e => {
+          const t = e.target; if (!t || !t.id) return;
+          if (t.id === "v13TimeStart") v13SetTimeRange(t.value, V13_TIME.end);
+          else if (t.id === "v13TimeEnd") v13SetTimeRange(V13_TIME.start, t.value);
+        });
+        tbar.addEventListener("click", e => {
+          const b = e.target && e.target.closest ? e.target.closest("[data-v13range]") : null; if (!b) return;
+          const p = b.getAttribute("data-v13range").split("-").map(Number);
+          v13SetTimeRange(p[0], p[1]);
+        });
+      }
+      window.__collabV13 = { time: V13_TIME, setRange: v13SetTimeRange, rangeText: v13RangeText, filter: v13TimeFilter, departMin: v13DepartMin };
+      /* v13 — 1×~15× 구간을 적은 탭으로 오가는 적응형 스텝 (1→1.6→2.56→4.1→6.55→10.5→15 = 6탭) */
+      fmEl("fmZoomIn").addEventListener("click", () => fmZoomAt(FM.zoom >= 8 ? 1.45 : 1.6));
+      fmEl("fmZoomOut").addEventListener("click", () => fmZoomAt(1 / (FM.zoom > 8 ? 1.45 : 1.6)));
       ov.querySelectorAll(".fm-tab").forEach(btn => btn.addEventListener("click", () => { if (btn.dataset.fmmode !== FM.mode) fmSetMode(btn.dataset.fmmode); }));
       fmEl("fmLegend").addEventListener("click", e => {
         const bt = e.target.closest("[data-fmtermccy]"); if (bt) { FM.termCountry = bt.dataset.fmtermccy; FM.popKey = null; fmRender(); return; }
@@ -7915,13 +8198,14 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
           W: m ? m.W : 0, H: m ? m.H : 0, kind: m ? m.kind : "", stations: m ? m.stations.length : 0, lines: m ? m.lines.length : 0, visibleStations: vis,
           popKey: FM.popKey, sel: { from: FM.sel.from, to: FM.sel.to, fromSet: FM.sel.fromSet, toSet: FM.sel.toSet }, entryMode: FM.entryMode,
           labels: document.querySelectorAll("#fmDyn .fm-lab").length,
-          maxZoom: FM_MAX_ZOOM, safe: FM_SAFE, stopCount: m && m.stopCount != null ? m.stopCount : null, transferCount: m && m.transferCount != null ? m.transferCount : null,
+          maxZoom: FM_MAX_ZOOM, fitPad: FM_FIT_PAD, initZoom: FM.initZoom, cb: m && m.cb ? m.cb : null, safe: FM_SAFE, stopCount: m && m.stopCount != null ? m.stopCount : null, transferCount: m && m.transferCount != null ? m.transferCount : null,
           routeBadges: document.querySelectorAll("#fmDyn .fm-route-badge").length, detailOpen: FM_DETAIL.open
         };
       };
       window.__collabFullMap = { open: fmOpen, close: fmClose, setMode: fmSetMode, state: () => window.__collabFullMapState(), openPop: fmOpenPop, tapAt: fmTap, model: () => FM.model,
         zoomTo: (z) => { fmZoomAt(fmClamp(Number(z) || 1, 1, FM_MAX_ZOOM) / FM.zoom); },
-        panTo: (x, y) => { FM.panX = x; FM.panY = y; fmClampPan(); fmApplyView(); fmLayout(FM.k); },
+        panTo: (x, y) => { FM.moved = true; FM.panX = x; FM.panY = y; fmClampPan(); fmApplyView(); fmLayout(FM.k); },
+        fit: (animate) => fmFitAll(!!animate),
         detailOpen: () => fmDetailOpenHTML, detailState: () => ({ open: FM_DETAIL.open, id: (fmEl("fmDetailCard") || {}).querySelector ? ((fmEl("fmDetailCard").querySelector("a.fm-detail-src") || {}).getAttribute ? fmEl("fmDetailCard").querySelector("a.fm-detail-src").getAttribute("href") : "") : "" }) };
     }
     function fmInit() {
@@ -9088,15 +9372,26 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       if (titleEl) titleEl.textContent = label + " 고속버스 터미널 안내";
       if (subEl) subEl.textContent = "확인된 정보만 수록 · 미확인은 현장 안내판 확인";
       const list = T ? T.terminals.filter(t => t.ccy === ccy) : [];
+      const flt = v13TimeFilter(list);
+      const range = v13RangeText();
+      const metaEl = fmEl("v13TimeMeta");
+      if (metaEl) metaEl.textContent = v13TimeMetaText(flt, "터미널 " + list.length + "곳");
       let html = '<div class="fm-tip" data-fmtip="terminal"><b>' + esc(V5_TERM_TIP.title) + "</b><ul>" + V5_TERM_TIP.items.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></div>";
-      html += list.map(t => {
+      html += '<div class="v13-honest" id="v13HonestNote">🕘 선택 시간대 <b>' + esc(range) + '</b> — 고속버스 터미널별 실시간 출발 시간표는 미연동입니다. 가짜 편명·시각을 만들지 않으며 공식 예매처(코버스·티머니GO 등)에서 확인하세요.</div>';
+      const rows = flt.matched.concat(flt.untimed);
+      html += rows.map(x => {
+        const t = x.it, dep = x.dep;
         const badge = t.badge ? '<span class="fm-ev-badge live">' + esc(t.badge) + "</span>" : "";
-        return '<article class="fm-ev fm-clickable" data-v5term="' + esc(t.id) + '" role="button" tabindex="0"><div class="fm-ev-top"><b>' + esc(t.ko) + '</b>' + badge + '</div>' +
+        const depHtml = dep != null
+          ? '<span class="v13-dep-badge match">🕘 ' + v13Hm(dep) + ' 출발 · 선택 시간대 ' + esc(range) + '</span>'
+          : '<span class="v13-dep-badge unk">🕘 ' + esc(range) + ' 출발 기준 · 실시간 시간표 미연동</span>';
+        return '<article class="fm-ev fm-clickable" data-v5term="' + esc(t.id) + '" data-v13dep="' + (dep != null ? dep : '') + '" role="button" tabindex="0"><div class="fm-ev-top"><b>' + esc(t.ko) + '</b>' + badge + '</div>' +
           '<div class="fm-ev-route">📍 ' + esc(t.nat || "") + " · " + esc(t.cityLabel || "") + '</div>' +
-          '<div class="fm-ev-meta">🚪 ' + esc(t.subway && t.subway.length ? (t.subway[0].station + " 역 · " + t.subway[0].lines) : "연계 지하철 미확인") + '</div>' +
+          '<div class="fm-ev-meta">🚪 ' + esc(t.subway && t.subway.length ? (t.subway[0].station + " 역 · " + t.subway[0].lines) : "연계 지하철 미확인") + '</div>' + depHtml +
           '<div class="fm-ev-note">' + esc(t.addr || "") + '</div>' +
           '<div class="fm-card-more">터미널 상세 보기 <span>↗</span></div></article>';
       }).join("");
+      if (!rows.length) html += '<div class="v13-honest">🕘 선택 시간대 <b>' + esc(range) + '</b>에 해당하는 터미널이 없습니다 — 실시간 시간표 미연동 · 공식 예매처 확인</div>';
       FM.curEvents = []; FM.curEventCtx = { mode: "terminal", ccy: ccy, label: label };
       box.innerHTML = html;
       box.scrollTop = 0;
@@ -9159,7 +9454,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         '<li>🌐 좌표: ' + esc(t.ll ? t.ll[0].toFixed(5) + ", " + t.ll[1].toFixed(5) : "미확인") + '</li>' +
         (t.verifiedNote ? '<li>✅ ' + esc(t.verifiedNote) + '</li>' : "") + '</ul>';
       h += sec("📍 터미널 기본 정보", basic);
-      h += sec("🎫 매표소 · 발권", '<div class="ex-td-rows">' + row("🎫 매표소", t.ticket) + row("💳 예매", t.booking && t.booking.length ? t.booking.map(b => b.name).join(" · ") : "미확인 — 현장 안내판 확인") + '</div>');
+      h += sec("🎫 매표소 · 발권", '<div class="ex-td-rows">' + row("🎫 매표소", t.ticket) + row("💳 예매", t.booking && t.booking.length ? t.booking.map(b => b.name).join(" · ") : "미확인 — 현장 안내판 확인") + row("🕘 선택 출발 시간대", v13RangeText() + " 출발 기준 · 실시간 시간표 미연동 · 공식 예매처 확인") + '</div>');
       h += sec("🚏 승차홈 · 게이트", '<div class="ex-td-rows">' + row("🚏 승차홈", t.gates) + '</div>' + (t.floors && t.floors.length ? '<div class="ex-sub-h">층별 안내</div><div class="ex-floor-list">' + t.floors.map(f => '<div class="ex-floor-row"><span class="ex-floor-badge">' + esc(f.f) + '</span><span class="ex-floor-d">' + esc(f.d) + '</span></div>').join("") + '</div>' : '<div class="ex-unknown">🏢 층별 구조 미확인 — 현장 안내판 확인</div>'));
       const rest = t.restrooms || {};
       h += sec("🚻 화장실 — 🚹 남자 화장실 / 🚺 여자 화장실",
@@ -10711,7 +11006,8 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       return function (lat, lng) { return [ox + ((lng - minLng) * kx) * sc, oy + (maxLat - lat) * sc]; };
     }
     function v8RadarBuildMap(city, cs) {
-      const W = 720, H = 468, pad = 22;
+      /* v13 — 빈 여백 최소화: 투영 여백 12 (기존 22)로 선택 노선/네트워크가 캔버스를 꽉 채운다 */
+      const W = 720, H = 468, pad = 12;
       const focusLine = city === "seoul" ? V8.radar.line : "";
       const focusSts = focusLine && cs.lines[focusLine] ? (cs.lines[focusLine].stations || []) : [];
       const keys = cs.stations.filter(s => cs.geo[s] && (!focusLine || focusSts.indexOf(s) >= 0));
@@ -10733,14 +11029,14 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         const cls = focusLine ? (isFocus ? "v8-rl focus" : "v8-rl dim") : "v8-rl";
         const op = focusLine ? (isFocus ? "1" : "0.45") : (cs.lines[lk].loop ? "0.88" : "0.68");
         const sw = isFocus ? "3" : "1.9";
-        h += '<polyline class="' + cls + '" points="' + pts.join(" ") + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-opacity="' + op + '" stroke-linejoin="round" stroke-linecap="round"/>';
+        h += '<polyline class="' + cls + '" points="' + pts.join(" ") + '" data-v8sw="' + sw + '" fill="none" stroke="' + col + '" stroke-width="' + sw + '" stroke-opacity="' + op + '" stroke-linejoin="round" stroke-linecap="round"/>';
       }
       for (const s of keys) {
         const g = cs.geo[s]; const p = proj(g[0], g[1]);
         const sl = cs.stationLines[s] || [];
         if (focusLine && sl.indexOf(focusLine) < 0) continue;
         const xf = sl.length > 1;
-        h += '<circle class="v8-st' + (xf ? " xf" : "") + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (xf ? 2.4 : 1.4) + '"/>';
+        h += '<circle class="v8-st' + (xf ? " xf" : "") + '" data-v8r="' + (xf ? 2.4 : 1.4) + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (xf ? 2.4 : 1.4) + '"/>';
       }
       h += '<g id="v8RadarVeh"></g></g></svg>';
       return { svg: h, proj, W, H };
@@ -10752,6 +11048,27 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       const tag = document.getElementById("v8RadarTag"); if (tag) tag.textContent = v.k.toFixed(1) + "×" + (v.k > 1 ? " · 끌어서 이동" : "");
       const svg = document.getElementById("v8RadarSvg"); if (svg) svg.style.cursor = v.k > 1 ? "grab" : "default";
       const zo = document.querySelector("#v8RadarMap [data-v8rz='out']"); if (zo) zo.disabled = v.k <= 1;
+      v8RadarScaleStyles(false);
+    }
+    /* v13 — 15×까지 확대해도 선·역점·차량 마커가 거대해지지 않도록 k^-0.5로 역보정, 히트 영역은 화면 px 고정 */
+    function v8RadarScaleStyles(force) {
+      const svg = document.getElementById("v8RadarSvg"); if (!svg) return;
+      const v = V8.radar.view || { k: 1, tx: 0, ty: 0 };
+      if (!force && V8.radar.scaledK === v.k) return;
+      V8.radar.scaledK = v.k;
+      const zf = 1 / Math.sqrt(Math.max(1, v.k));
+      svg.querySelectorAll("[data-v8sw]").forEach(el => {
+        const w = parseFloat(el.getAttribute("data-v8sw")) || 1;
+        el.style.setProperty("stroke-width", String(Math.round(w * zf * 100) / 100), "important");
+      });
+      svg.querySelectorAll("[data-v8r]").forEach(el => {
+        const r = parseFloat(el.getAttribute("data-v8r")) || 1;
+        el.setAttribute("r", String(Math.round(r * zf * 100) / 100));
+      });
+      svg.querySelectorAll("[data-v8rhit]").forEach(el => {
+        const r = parseFloat(el.getAttribute("data-v8rhit")) || 22;
+        el.setAttribute("r", String(Math.round((r / Math.max(1, v.k)) * 100) / 100));
+      });
     }
     function v8RadarClampView() {
       const v = V8.radar.view; if (!v) return;
@@ -10762,7 +11079,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
     function v8RadarZoom(mult, cx, cy) {
       const v = V8.radar.view; if (!v) return;
       const W = V8.radar.W || 720, H = V8.radar.H || 468;
-      const k0 = v.k, k1 = Math.min(4, Math.max(1, +(k0 * mult).toFixed(3)));
+      const k0 = v.k, k1 = Math.min(15, Math.max(1, +(k0 * mult).toFixed(3)));
       if (k1 === k0) return;
       const px = cx == null ? W / 2 : cx, py = cy == null ? H / 2 : cy;
       v.tx = px - (px - v.tx) * (k1 / k0); v.ty = py - (py - v.ty) * (k1 / k0);
@@ -10801,6 +11118,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       const map = $("v8RadarMap"); if (!map || !cs || !cs.lines) return;
       const built = v8RadarBuildMap(city, cs);
       V8.radar.view = { k: 1, tx: 0, ty: 0 };
+      V8.radar.scaledK = null;
       V8.radar.W = built.W; V8.radar.H = built.H;
       map.innerHTML = built.svg +
         '<div class="v8-map-tag" id="v8RadarTag">1.0×</div>' +
@@ -10960,11 +11278,12 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         const p = proj(v.lat, v.lng);
         const sel = V8.radar.sel === i;
         h += '<g class="v8-veh-g' + (sel ? " sel" : "") + '" data-v8veh="' + i + '" transform="translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ')" role="button" aria-label="' + esc((v.line || "") + " " + (v.direction || "열차")) + '">' +
-          '<circle class="v8-veh-hit" r="22" fill="transparent"/>' +
-          (sel ? '<circle class="v8-veh-ring" r="13" fill="none" stroke="' + v.color + '" stroke-width="2.4"/>' : "") +
-          '<circle class="v8-veh-dot" r="' + (sel ? 7.4 : 6) + '" fill="' + v.color + '"/></g>';
+          '<circle class="v8-veh-hit" data-v8rhit="22" r="22" fill="transparent"/>' +
+          (sel ? '<circle class="v8-veh-ring" data-v8r="13" data-v8sw="2.4" r="13" fill="none" stroke="' + v.color + '" stroke-width="2.4"/>' : "") +
+          '<circle class="v8-veh-dot" data-v8r="' + (sel ? 7.4 : 6) + '" r="' + (sel ? 7.4 : 6) + '" fill="' + v.color + '"/></g>';
       });
       g.innerHTML = h;
+      try { v8RadarScaleStyles(true); } catch (_) {}
     }
     function v8RadarTick() {
       if (!$("v8Modal") || $("v8Modal").hidden || V8.tab !== "radar") return;
@@ -12358,7 +12677,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
           }
           return;
         }
-        const rz = t.closest("[data-v8rz]"); if (rz) { e.preventDefault(); const act = rz.getAttribute("data-v8rz"); if (act === "in") v8RadarZoom(1.5); else if (act === "out") v8RadarZoom(1 / 1.5); else { V8.radar.view = { k: 1, tx: 0, ty: 0 }; v8RadarApplyView(); } return; }
+        const rz = t.closest("[data-v8rz]"); if (rz) { e.preventDefault(); const act = rz.getAttribute("data-v8rz"); const rk = (V8.radar.view && V8.radar.view.k) || 1; const rstep = rk >= 8 ? 1.45 : 1.6; if (act === "in") v8RadarZoom(rstep); else if (act === "out") v8RadarZoom(1 / (rk > 8 ? 1.45 : 1.6)); else { V8.radar.view = { k: 1, tx: 0, ty: 0 }; v8RadarApplyView(); } return; }
         const vb = t.closest("[data-v8veh]"); if (vb) { e.preventDefault(); if (Date.now() - (V8.radar.draggedAt || 0) < 260) return; v8RadarPickVehicle(parseInt(vb.getAttribute("data-v8veh"), 10)); return; }
         // svg click on vehicle circle
         if (t.closest && t.closest("#v8RadarSvg")) {
