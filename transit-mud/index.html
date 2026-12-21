@@ -155,6 +155,16 @@
   .relic b{position:absolute;right:-2px;bottom:-4px;font-family:var(--mono);font-size:7.5px;font-weight:900;color:#ffe9a8;background:#070c16;border:1px solid rgba(255,220,140,.4);border-radius:4px;padding:0 2px;line-height:1.25;}
   .relic.r-rare{border-color:#c08bff;color:#d8b6ff;}
   .relic.r-epic{border-color:#ffb84d;color:#ffe0a0;box-shadow:0 0 8px rgba(255,170,60,.4);}
+  #relicBar{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  #relicBar::-webkit-scrollbar{display:none;}
+  #relicBar .rlabel{position:sticky;left:0;background:#060a13;padding-right:3px;z-index:1;}
+  .syn-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;height:17px;padding:0 5px;border-radius:5px;font-family:var(--mono);font-size:8px;font-weight:900;letter-spacing:.02em;white-space:nowrap;background:#0a1120;border:1px solid rgba(120,150,220,.22);color:#5f7394;opacity:.82;transition:background .15s,box-shadow .15s,color .15s;}
+  .syn-chip i{font-style:normal;font-size:9px;line-height:1;}
+  .syn-chip .cnt{font-size:7.5px;opacity:.85;}
+  .syn-chip.on{opacity:1;color:#06121a;background:var(--sc,#ffd166);border-color:#fff;box-shadow:0 0 10px var(--sc,#ffd166);}
+  .syn-chip.max{box-shadow:0 0 14px var(--sc,#ffd166),0 0 0 1px #fff inset;}
+  .syn-chip.pop{animation:synPop .45s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes synPop{0%{transform:scale(1.55);}100%{transform:scale(1);}}
 
   /* ══════════ STAGE ══════════ */
   #stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#04060a;touch-action:none;}
@@ -561,6 +571,10 @@
   .ebox span{display:block;font-size:8.5px;color:#9fb0cc;font-family:var(--mono);letter-spacing:.04em;}
   .ebox b{display:block;font-family:var(--mono);font-size:13px;color:#fff;margin-top:1px;}
   .ebox b.gold{color:#ffd166;}
+  .end-best{width:100%;padding:5px 8px;border-radius:8px;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.28);font-family:var(--mono);font-size:8.5px;letter-spacing:.02em;color:#ffe3a0;text-align:center;line-height:1.55;}
+  .end-best .nr{color:#7dffb2;text-shadow:0 0 8px rgba(125,255,178,.45);}
+  .nr-badge{display:inline-block;margin-left:4px;padding:1px 5px;border-radius:4px;background:linear-gradient(100deg,#ffe08a,#ff9d2e);color:#2a1400;font-weight:900;font-size:8px;letter-spacing:.06em;box-shadow:0 0 10px rgba(255,170,60,.6);}
+  .nr-mini{margin-left:2px;padding:0 3px;border-radius:3px;background:#7dffb2;color:#04241a;font-size:7px;font-weight:900;}
   .upg-list{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;}
   .upg-chip{display:inline-flex;align-items:center;gap:3px;padding:2px 5px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid rgba(150,190,255,.18);font-size:8.5px;color:#cfe2ff;}
   .upg-chip svg{width:11px;height:11px;color:#9fd6ff;}
@@ -842,6 +856,7 @@
       close: '닫기', back: '뒤로', confirm: '확인', yes: '예', no: '아니오',
       eliteRoomSub: 'ELITE ZONE', shopRoomSub: 'MAINTENANCE ROOM',
       eliteClearReward: '정예 격파 보상: 유물 카드 + 코인!', shopLeaveDone: '정비실을 나섭니다…',
+      enrageK: '광폭화', galeK: '질풍 일격', synergyToast: '{icon} {name} 시너지 {n}세트 발동!', bestRankFmt: '최고 랭크 {r}', bestComboFmt: '최고 콤보 {c}', newRecord: 'NEW RECORD',
       restGarble: '', bossIntroK: 'BOSS APPEAR', awakK: 'AWAKENING', skillK: 'SKILL'
     },
     en: {
@@ -882,6 +897,7 @@
       close: 'CLOSE', back: 'BACK', confirm: 'OK', yes: 'YES', no: 'NO',
       eliteRoomSub: 'ELITE ZONE', shopRoomSub: 'MAINTENANCE ROOM',
       eliteClearReward: 'Elite cleared: bonus relic + coins!', shopLeaveDone: 'Leaving maintenance room…',
+      enrageK: 'ENRAGE', galeK: 'GALE STRIKE', synergyToast: '{icon} {name} synergy {n}-set active!', bestRankFmt: 'BEST RANK {r}', bestComboFmt: 'BEST COMBO {c}', newRecord: 'NEW RECORD',
       restGarble: '', bossIntroK: 'BOSS APPEAR', awakK: 'AWAKENING', skillK: 'SKILL'
     },
     ja: {
@@ -922,6 +938,7 @@
       close: '閉じる', back: '戻る', confirm: '確認', yes: 'はい', no: 'いいえ',
       eliteRoomSub: 'ELITE ZONE', shopRoomSub: 'MAINTENANCE ROOM',
       eliteClearReward: 'エリート撃破報酬：レリックカード + コイン！', shopLeaveDone: '整備室を出ます…',
+      enrageK: '暴走', galeK: '疾風の一撃', synergyToast: '{icon} {name} シナジー{n}セット発動！', bestRankFmt: 'ベストランク {r}', bestComboFmt: 'ベストコンボ {c}', newRecord: 'NEW RECORD',
       restGarble: '', bossIntroK: 'BOSS APPEAR', awakK: 'AWAKENING', skillK: 'SKILL'
     }
   };
@@ -1344,7 +1361,8 @@
         en: ['This last train… is MINE to drive…!', 'Furnace overload! I will burn you all!', 'No one escapes my rails!'],
         ja: ['終電は…俺が最後まで運転する…！', '機関暴走！全員焼き尽くしてやる！', '線路の上からは誰も逃げられん！']
       },
-      patterns: ['conductor_rail', 'conductor_steam', 'conductor_slam', 'conductor_ember']
+      patterns: ['conductor_rail', 'conductor_steam', 'conductor_slam', 'conductor_ember'],
+      linked: 'conductor_steam_rail', linkFrom: 'conductor_rail'
     },
     chainsaw: {
       key: 'chainsaw', sp: 'boss_chainsaw', cutin: 'cutin_chainsaw.jpg', rim: '#7dff5b', accent: '#7dff5b',
@@ -1356,7 +1374,8 @@
         en: ['No entry. Don\'t blame me if you get sliced.', 'Feel the heat of my neon blade? Let\'s turn it up!', 'Run all you want — you\'re in my range!'],
         ja: ['立入禁止だ。切られても知らんな？', 'ネオンの刃は熱いだろ？もっと熱くしてやる！', '逃げても無駄だ、俺の間合いだぞ！']
       },
-      patterns: ['chainsaw_flurry', 'chainsaw_spin', 'chainsaw_dash']
+      patterns: ['chainsaw_flurry', 'chainsaw_spin', 'chainsaw_dash'],
+      linked: 'chainsaw_whirl', linkFrom: 'chainsaw_dash'
     },
     tesla: {
       key: 'tesla', sp: 'boss_tesla', cutin: 'cutin_tesla.jpg', rim: '#66d9ff', accent: '#66d9ff',
@@ -1368,7 +1387,8 @@
         en: ['23,000 volts. Do not touch.', 'Overload released. Beware of electrocution.', 'Watch the red warning zones beneath your feet.'],
         ja: ['電圧23,000V。接触禁止。', '過負荷開放。感電死に注意。', '足元の警告サークルを見ろ。']
       },
-      patterns: ['tesla_grid', 'tesla_drones', 'tesla_beam']
+      patterns: ['tesla_grid', 'tesla_drones', 'tesla_beam'],
+      linked: 'tesla_overload', linkFrom: 'tesla_beam'
     },
     phantom: {
       key: 'phantom', sp: 'boss_phantom', cutin: 'cutin_phantom.jpg', rim: '#a06bff', accent: '#a06bff',
@@ -1380,7 +1400,8 @@
         en: ['…Who are you? This is my station…', 'Shadows, take them.', 'Looking for me? I\'m right here.'],
         ja: ['…誰だ？ここは俺のホームだ…', '影よ、あいつを連れて行け。', 'どこを見ている？ここにいるぞ。']
       },
-      patterns: ['phantom_ambush', 'phantom_clones', 'phantom_crescent']
+      patterns: ['phantom_ambush', 'phantom_clones', 'phantom_crescent'],
+      linked: 'phantom_reap', linkFrom: 'phantom_crescent'
     },
     aegis: {
       key: 'aegis', sp: 'boss_aegis', cutin: 'cutin_aegis.jpg', rim: '#6ac8ff', accent: '#6ac8ff',
@@ -1392,7 +1413,8 @@
         en: ['Sealed zone. Turn back.', 'You think you can break this shield? Foolish.', 'The front is impenetrable. Strike the back.'],
         ja: ['封鎖区域だ。引き返せ。', '盾を破るだと？愚かだな。', '正面は突破できん。背後を狙え。']
       },
-      patterns: ['aegis_bash', 'aegis_quake', 'aegis_bulwark']
+      patterns: ['aegis_bash', 'aegis_quake', 'aegis_bulwark'],
+      linked: 'aegis_rampage', linkFrom: 'aegis_bash'
     }
   };
   LT.BOSS_KEYS = ['conductor', 'chainsaw', 'tesla', 'phantom', 'aegis'];
@@ -1441,29 +1463,29 @@
 
   /* ══════════ RELIC CARDS (3-choose-1 upgrades) ══════════ */
   LT.UPGRADES = [
-    { id: 'power', icon: 'ic-power', rarity: 'common', max: 5, name: { ko: '전력 증폭', en: 'Power Surge', ja: '電力増幅' }, desc: { ko: '모든 공격 피해 +18%', en: 'All attack damage +18%', ja: '全攻撃ダメージ +18%' } },
-    { id: 'skill', icon: 'ic-skill', rarity: 'rare', max: 5, name: { ko: '필살의 각인', en: 'Skill Sigil', ja: '必殺の刻印' }, desc: { ko: '스킬 피해 +28%', en: 'Skill damage +28%', ja: 'スキルダメージ +28%' } },
-    { id: 'combo', icon: 'ic-combo', rarity: 'common', max: 4, name: { ko: '연격의 달인', en: 'Combo Master', ja: '連撃の達人' }, desc: { ko: '평타 피해 +25%, 피니시 타격 +15%', en: 'Basic attack damage +25%, finisher +15%', ja: '通常攻撃ダメージ +25%、フィニッシュ +15%' } },
-    { id: 'chain', icon: 'ic-chain', rarity: 'rare', max: 4, name: { ko: '번개 연쇄', en: 'Chain Lightning', ja: '連鎖雷' }, desc: { ko: '명중 시 30% 확률로 가까운 적에게 연쇄 번개 (레벨당 대상·확률·피해 ↑)', en: '30% chance on hit to arc lightning to nearby foes (more targets/chance/damage per level)', ja: '命中時30%で近くの敵へ連鎖雷（レベルごとに対象・確率・ダメージ↑）' } },
-    { id: 'shock', icon: 'ic-shock', rarity: 'rare', max: 3, name: { ko: '감전 부여', en: 'Shock Infusion', ja: '感電付与' }, desc: { ko: '명중 시 25% 확률로 감전. 3중첩 폭발로 주변 번개 피해 + 기절!', en: '25% chance to shock. 3 stacks detonate for AoE lightning + stun!', ja: '命中時25%で感電。3スタックで爆発し周囲に雷ダメージ＋スタン！' } },
-    { id: 'burn', icon: 'ic-burn', rarity: 'rare', max: 3, name: { ko: '화상 부여', en: 'Burn Infusion', ja: '火傷付与' }, desc: { ko: '명중 시 30% 확률로 3초 화상. 불길이 주변 적에게 옮겨붙는다.', en: '30% chance to burn for 3s. Fire spreads to nearby enemies.', ja: '命中時30%で3秒火傷。炎が近くの敵に燃え移る。' } },
-    { id: 'bleed', icon: 'ic-bleed', rarity: 'common', max: 4, name: { ko: '출혈 부여', en: 'Bleed Infusion', ja: '出血付与' }, desc: { ko: '명중 시 35% 확률로 3초 출혈. 지속 피해가 점점 커진다.', en: '35% chance to bleed for 3s. Damage over time stacks up.', ja: '命中時35%で3秒出血。継続ダメージが積み重なる。' } },
-    { id: 'freeze', icon: 'ic-freeze', rarity: 'rare', max: 3, name: { ko: '빙결 부여', en: 'Freeze Infusion', ja: '氷結付与' }, desc: { ko: '15% 확률로 1.3초 빙결. 얼어붙은 적이 받는 피해 +25% (보스는 둔화)', en: '15% chance to freeze for 1.3s. Frozen foes take +25% damage (bosses slow instead)', ja: '15%で1.3秒氷結。氷結した敵の被ダメージ +25%（ボスは鈍化）' } },
-    { id: 'lifesteal', icon: 'ic-lifesteal', rarity: 'rare', max: 4, name: { ko: '흡혈', en: 'Blood Drain', ja: '吸血' }, desc: { ko: '가한 피해의 6%만큼 HP 회복', en: 'Heal for 6% of damage dealt', ja: '与えたダメージの6%をHP回復' } },
-    { id: 'cdr', icon: 'ic-cdr', rarity: 'rare', max: 4, name: { ko: '쿨타임 가속', en: 'Cool Acceleration', ja: 'CT加速' }, desc: { ko: '모든 스킬 쿨타임 -18%', en: 'All skill cooldowns -18%', ja: '全スキルのクールタイム -18%' } },
-    { id: 'air', icon: 'ic-air', rarity: 'rare', max: 4, name: { ko: '공중 지배', en: 'Aerial Dominion', ja: '空中支配' }, desc: { ko: '공중의 적에게 주는 피해 +35%', en: 'Damage to airborne enemies +35%', ja: '空中の敵へのダメージ +35%' } },
-    { id: 'dash2', icon: 'ic-dash2', rarity: 'epic', max: 2, name: { ko: '2단 대시', en: 'Double Dash', ja: '2段ダッシュ' }, desc: { ko: '대시 충전 +1, 대시 재사용 대기 -20%', en: 'Dash charges +1, dash recharge -20%', ja: 'ダッシュチャージ +1、再使用待ち -20%' } },
-    { id: 'crit', icon: 'ic-crit', rarity: 'rare', max: 4, name: { ko: '급소 포착', en: 'Weak Point', ja: '急所捕捉' }, desc: { ko: '치명타 확률 +15%, 치명타 피해 +20%', en: 'Crit chance +15%, crit damage +20%', ja: '会心率 +15%、会心ダメージ +20%' } },
-    { id: 'hp', icon: 'ic-hp', rarity: 'common', max: 4, name: { ko: '비상 발전기', en: 'Emergency Generator', ja: '非常発電機' }, desc: { ko: '최대 HP +50, 즉시 50 회복', en: 'Max HP +50, instantly heal 50', ja: '最大HP +50、即座に50回復' } },
-    { id: 'armor', icon: 'ic-armor', rarity: 'common', max: 4, name: { ko: '전술 방어', en: 'Tactical Guard', ja: '戦術防御' }, desc: { ko: '받는 피해 -12%', en: 'Damage taken -12%', ja: '受けるダメージ -12%' } },
-    { id: 'aoe', icon: 'ic-aoe', rarity: 'rare', max: 3, name: { ko: '충격 확산', en: 'Shock Spread', ja: '衝撃拡散' }, desc: { ko: '광역 스킬 범위 +25%, 광역 피해 +20%', en: 'AoE radius +25%, AoE damage +20%', ja: '範囲スキル半径 +25%、範囲ダメージ +20%' } },
-    { id: 'awak', icon: 'ic-awak', rarity: 'rare', max: 3, name: { ko: '각성 충전', en: 'Awakening Charge', ja: '覚醒充填' }, desc: { ko: '각성 게이지 획득 +40%', en: 'Awakening gauge gain +40%', ja: '覚醒ゲージ獲得 +40%' } },
-    { id: 'rage', icon: 'ic-rage', rarity: 'epic', max: 2, name: { ko: '역전의 투지', en: 'Fighting Spirit', ja: '逆転の闘志' }, desc: { ko: 'HP 40% 이하일 때 공격력 +30%', en: 'ATK +30% while at 40% HP or below', ja: 'HP40%以下で攻撃力 +30%' } },
-    { id: 'exec', icon: 'ic-exec', rarity: 'rare', max: 3, name: { ko: '연쇄 처형', en: 'Chain Execution', ja: '連鎖処刑' }, desc: { ko: '적 처치 시 모든 스킬 쿨타임 -1.2초, MP +6', en: 'On kill: all skill cooldowns -1.2s, MP +6', ja: '撃破時：全スキルCT -1.2秒、MP +6' } },
-    { id: 'time', icon: 'ic-time', rarity: 'rare', max: 2, name: { ko: '막차 연장', en: 'Last Train Delay', ja: '終電延長' }, desc: { ko: '남은 시간 +30초, 적 이동속도 -8%', en: 'Timer +30s, enemy speed -8%', ja: '残り時間 +30秒、敵移動速度 -8%' } },
-    { id: 'rush', icon: 'ic-rush', rarity: 'common', max: 3, name: { ko: '광속 연격', en: 'Flash Fists', ja: '光速連撃' }, desc: { ko: '평타 공격속도 +15%, 이동속도 +8%', en: 'Attack speed +15%, move speed +8%', ja: '攻撃速度 +15%、移動速度 +8%' } },
-    { id: 'coin', icon: 'ic-coin', rarity: 'common', max: 3, name: { ko: '행운의 동전', en: 'Lucky Coin', ja: '幸運のコイン' }, desc: { ko: '획득 코인 +30%, 구역 클리어 시 HP 8% 회복', en: 'Coins +30%, heal 8% HP on zone clear', ja: 'コイン +30%、エリアクリア時HP8%回復' } },
-    { id: 'kit', icon: 'ic-kit', rarity: 'rare', max: 2, name: { ko: '비상 키트', en: 'Emergency Kit', ja: '非常キット' }, desc: { ko: '구역 클리어 시 HP 15% 회복, HP 포션 +1 (최대 5)', en: 'Heal 15% HP on zone clear, HP potion +1 (max 5)', ja: 'エリアクリア時HP15%回復、HPポーション +1（最大5）' } }
+    { id: 'power', set: 'core', icon: 'ic-power', rarity: 'common', max: 5, name: { ko: '전력 증폭', en: 'Power Surge', ja: '電力増幅' }, desc: { ko: '모든 공격 피해 +18%', en: 'All attack damage +18%', ja: '全攻撃ダメージ +18%' } },
+    { id: 'skill', set: 'core', icon: 'ic-skill', rarity: 'rare', max: 5, name: { ko: '필살의 각인', en: 'Skill Sigil', ja: '必殺の刻印' }, desc: { ko: '스킬 피해 +28%', en: 'Skill damage +28%', ja: 'スキルダメージ +28%' } },
+    { id: 'combo', set: 'core', icon: 'ic-combo', rarity: 'common', max: 4, name: { ko: '연격의 달인', en: 'Combo Master', ja: '連撃の達人' }, desc: { ko: '평타 피해 +25%, 피니시 타격 +15%', en: 'Basic attack damage +25%, finisher +15%', ja: '通常攻撃ダメージ +25%、フィニッシュ +15%' } },
+    { id: 'chain', set: 'volt', icon: 'ic-chain', rarity: 'rare', max: 4, name: { ko: '번개 연쇄', en: 'Chain Lightning', ja: '連鎖雷' }, desc: { ko: '명중 시 30% 확률로 가까운 적에게 연쇄 번개 (레벨당 대상·확률·피해 ↑)', en: '30% chance on hit to arc lightning to nearby foes (more targets/chance/damage per level)', ja: '命中時30%で近くの敵へ連鎖雷（レベルごとに対象・確率・ダメージ↑）' } },
+    { id: 'shock', set: 'volt', icon: 'ic-shock', rarity: 'rare', max: 3, name: { ko: '감전 부여', en: 'Shock Infusion', ja: '感電付与' }, desc: { ko: '명중 시 25% 확률로 감전. 3중첩 폭발로 주변 번개 피해 + 기절!', en: '25% chance to shock. 3 stacks detonate for AoE lightning + stun!', ja: '命中時25%で感電。3スタックで爆発し周囲に雷ダメージ＋スタン！' } },
+    { id: 'burn', set: 'pyro', icon: 'ic-burn', rarity: 'rare', max: 3, name: { ko: '화상 부여', en: 'Burn Infusion', ja: '火傷付与' }, desc: { ko: '명중 시 30% 확률로 3초 화상. 불길이 주변 적에게 옮겨붙는다.', en: '30% chance to burn for 3s. Fire spreads to nearby enemies.', ja: '命中時30%で3秒火傷。炎が近くの敵に燃え移る。' } },
+    { id: 'bleed', set: 'hemo', icon: 'ic-bleed', rarity: 'common', max: 4, name: { ko: '출혈 부여', en: 'Bleed Infusion', ja: '出血付与' }, desc: { ko: '명중 시 35% 확률로 3초 출혈. 지속 피해가 점점 커진다.', en: '35% chance to bleed for 3s. Damage over time stacks up.', ja: '命中時35%で3秒出血。継続ダメージが積み重なる。' } },
+    { id: 'freeze', set: 'frost', icon: 'ic-freeze', rarity: 'rare', max: 3, name: { ko: '빙결 부여', en: 'Freeze Infusion', ja: '氷結付与' }, desc: { ko: '15% 확률로 1.3초 빙결. 얼어붙은 적이 받는 피해 +25% (보스는 둔화)', en: '15% chance to freeze for 1.3s. Frozen foes take +25% damage (bosses slow instead)', ja: '15%で1.3秒氷結。氷結した敵の被ダメージ +25%（ボスは鈍化）' } },
+    { id: 'lifesteal', set: 'vamp', icon: 'ic-lifesteal', rarity: 'rare', max: 4, name: { ko: '흡혈', en: 'Blood Drain', ja: '吸血' }, desc: { ko: '가한 피해의 6%만큼 HP 회복', en: 'Heal for 6% of damage dealt', ja: '与えたダメージの6%をHP回復' } },
+    { id: 'cdr', set: 'core', icon: 'ic-cdr', rarity: 'rare', max: 4, name: { ko: '쿨타임 가속', en: 'Cool Acceleration', ja: 'CT加速' }, desc: { ko: '모든 스킬 쿨타임 -18%', en: 'All skill cooldowns -18%', ja: '全スキルのクールタイム -18%' } },
+    { id: 'air', set: 'gale', icon: 'ic-air', rarity: 'rare', max: 4, name: { ko: '공중 지배', en: 'Aerial Dominion', ja: '空中支配' }, desc: { ko: '공중의 적에게 주는 피해 +35%', en: 'Damage to airborne enemies +35%', ja: '空中の敵へのダメージ +35%' } },
+    { id: 'dash2', set: 'gale', icon: 'ic-dash2', rarity: 'epic', max: 2, name: { ko: '2단 대시', en: 'Double Dash', ja: '2段ダッシュ' }, desc: { ko: '대시 충전 +1, 대시 재사용 대기 -20%', en: 'Dash charges +1, dash recharge -20%', ja: 'ダッシュチャージ +1、再使用待ち -20%' } },
+    { id: 'crit', set: 'hemo', icon: 'ic-crit', rarity: 'rare', max: 4, name: { ko: '급소 포착', en: 'Weak Point', ja: '急所捕捉' }, desc: { ko: '치명타 확률 +15%, 치명타 피해 +20%', en: 'Crit chance +15%, crit damage +20%', ja: '会心率 +15%、会心ダメージ +20%' } },
+    { id: 'hp', set: 'vamp', icon: 'ic-hp', rarity: 'common', max: 4, name: { ko: '비상 발전기', en: 'Emergency Generator', ja: '非常発電機' }, desc: { ko: '최대 HP +50, 즉시 50 회복', en: 'Max HP +50, instantly heal 50', ja: '最大HP +50、即座に50回復' } },
+    { id: 'armor', set: 'frost', icon: 'ic-armor', rarity: 'common', max: 4, name: { ko: '전술 방어', en: 'Tactical Guard', ja: '戦術防御' }, desc: { ko: '받는 피해 -12%', en: 'Damage taken -12%', ja: '受けるダメージ -12%' } },
+    { id: 'aoe', set: 'pyro', icon: 'ic-aoe', rarity: 'rare', max: 3, name: { ko: '충격 확산', en: 'Shock Spread', ja: '衝撃拡散' }, desc: { ko: '광역 스킬 범위 +25%, 광역 피해 +20%', en: 'AoE radius +25%, AoE damage +20%', ja: '範囲スキル半径 +25%、範囲ダメージ +20%' } },
+    { id: 'awak', set: 'volt', icon: 'ic-awak', rarity: 'rare', max: 3, name: { ko: '각성 충전', en: 'Awakening Charge', ja: '覚醒充填' }, desc: { ko: '각성 게이지 획득 +40%', en: 'Awakening gauge gain +40%', ja: '覚醒ゲージ獲得 +40%' } },
+    { id: 'rage', set: 'pyro', icon: 'ic-rage', rarity: 'epic', max: 2, name: { ko: '역전의 투지', en: 'Fighting Spirit', ja: '逆転の闘志' }, desc: { ko: 'HP 40% 이하일 때 공격력 +30%', en: 'ATK +30% while at 40% HP or below', ja: 'HP40%以下で攻撃力 +30%' } },
+    { id: 'exec', set: 'hemo', icon: 'ic-exec', rarity: 'rare', max: 3, name: { ko: '연쇄 처형', en: 'Chain Execution', ja: '連鎖処刑' }, desc: { ko: '적 처치 시 모든 스킬 쿨타임 -1.2초, MP +6', en: 'On kill: all skill cooldowns -1.2s, MP +6', ja: '撃破時：全スキルCT -1.2秒、MP +6' } },
+    { id: 'time', set: 'frost', icon: 'ic-time', rarity: 'rare', max: 2, name: { ko: '막차 연장', en: 'Last Train Delay', ja: '終電延長' }, desc: { ko: '남은 시간 +30초, 적 이동속도 -8%', en: 'Timer +30s, enemy speed -8%', ja: '残り時間 +30秒、敵移動速度 -8%' } },
+    { id: 'rush', set: 'gale', icon: 'ic-rush', rarity: 'common', max: 3, name: { ko: '광속 연격', en: 'Flash Fists', ja: '光速連撃' }, desc: { ko: '평타 공격속도 +15%, 이동속도 +8%', en: 'Attack speed +15%, move speed +8%', ja: '攻撃速度 +15%、移動速度 +8%' } },
+    { id: 'coin', set: 'vamp', icon: 'ic-coin', rarity: 'common', max: 3, name: { ko: '행운의 동전', en: 'Lucky Coin', ja: '幸運のコイン' }, desc: { ko: '획득 코인 +30%, 구역 클리어 시 HP 8% 회복', en: 'Coins +30%, heal 8% HP on zone clear', ja: 'コイン +30%、エリアクリア時HP8%回復' } },
+    { id: 'kit', set: 'vamp', icon: 'ic-kit', rarity: 'rare', max: 2, name: { ko: '비상 키트', en: 'Emergency Kit', ja: '非常キット' }, desc: { ko: '구역 클리어 시 HP 15% 회복, HP 포션 +1 (최대 5)', en: 'Heal 15% HP on zone clear, HP potion +1 (max 5)', ja: 'エリアクリア時HP15%回復、HPポーション +1（最大5）' } }
   ];
 
   /* ══════════ PERMANENT META UPGRADES (ticket shards) ══════════ */
@@ -1485,6 +1507,61 @@
     { id: 'maxhp', icon: 'ic-armor', price: 42, limit: 2, name: { ko: '장갑 보강', en: 'Armor Plating', ja: '装甲補強' }, desc: { ko: '최대 HP +25 및 25 회복', en: 'Max HP +25 and heal 25', ja: '最大HP +25、25回復' } },
     { id: 'atk', icon: 'ic-power', price: 48, limit: 1, name: { ko: '출력 강화', en: 'Output Boost', ja: '出力強化' }, desc: { ko: '공격력 +8% (중첩 가능)', en: 'ATK +8% (stacks)', ja: '攻撃力 +8%（重複可）' } }
   ];
+
+  /* ══════════ RELIC SYNERGY SETS (same-tag 2 / 3 piece bonuses) ══════════ */
+  LT.SYNERGY = [
+    {
+      id: 'volt', set: 'volt', icon: '⚡', color: '#9fe9ff',
+      name: { ko: '과전류', en: 'OVERCHARGE', ja: '過電流' },
+      tip: { ko: '감전 · 번개 연쇄 · 각성 충전', en: 'Shock · Chain Lightning · Awakening', ja: '感電・連鎖雷・覚醒充填' },
+      bonus2: { ko: '감전·번개 피해 +35%, 감전·연쇄 확률 +12%', en: 'Shock/Chain damage +35%, shock & chain chance +12%', ja: '感電・連鎖ダメージ +35%、感電・連鎖確率 +12%' },
+      bonus3: { ko: '감전 폭발 시 주변 3명에게 연쇄 번개 방출 (폭발 반경 확대)', en: 'Shock burst arcs lightning to 3 nearby foes (larger radius)', ja: '感電爆発で周囲3体へ連鎖雷（爆発範囲拡大）' }
+    },
+    {
+      id: 'pyro', set: 'pyro', icon: '🔥', color: '#ff9a3d',
+      name: { ko: '연옥', en: 'INFERNO', ja: '煉獄' },
+      tip: { ko: '화상 부여 · 충격 확산 · 역전의 투지', en: 'Burn · Shock Spread · Fighting Spirit', ja: '火傷付与・衝撃拡散・逆転の闘志' },
+      bonus2: { ko: '화상 지속 +1.5초, 화상 피해 +35%, 화상 확률 +12%', en: 'Burn lasts +1.5s, burn damage +35%, burn chance +12%', ja: '火傷持続 +1.5秒、火傷ダメージ +35%、確率 +12%' },
+      bonus3: { ko: '화상이 거의 항상 주변으로 전염, 불타는 적이 받는 피해 +20%', en: 'Burn spreads almost always, burning foes take +20% damage', ja: '火傷がほぼ常に周囲へ延焼、火傷の敵へのダメージ +20%' }
+    },
+    {
+      id: 'hemo', set: 'hemo', icon: '🩸', color: '#ff5b6e',
+      name: { ko: '출혈 폭주', en: 'HEMORRHAGE', ja: '出血暴走' },
+      tip: { ko: '출혈 부여 · 급소 포착 · 연쇄 처형', en: 'Bleed · Weak Point · Chain Execution', ja: '出血付与・急所捕捉・連鎖処刑' },
+      bonus2: { ko: '출혈 지속 +1.5초, 출혈 피해 +35%, 출혈 확률 +15%', en: 'Bleed lasts +1.5s, bleed damage +35%, bleed chance +15%', ja: '出血持続 +1.5秒、出血ダメージ +35%、確率 +15%' },
+      bonus3: { ko: '출혈 중인 적에게 치명타 확률 +25%, 치명타 시 출혈 폭발', en: '+25% crit chance vs bleeding foes; crits detonate bleeding', ja: '出血中の敵に会心確率 +25%、会心で出血爆発' }
+    },
+    {
+      id: 'frost', set: 'frost', icon: '❄️', color: '#bfe9ff',
+      name: { ko: '절대영도', en: 'ABSOLUTE ZERO', ja: '絶対零度' },
+      tip: { ko: '빙결 부여 · 전술 방어 · 막차 연장', en: 'Freeze · Tactical Guard · Last Train Delay', ja: '氷結付与・戦術防御・終電延長' },
+      bonus2: { ko: '빙결 확률 +10%, 지속 +0.4초, 얼어붙은 적 추가 피해 +15%', en: 'Freeze chance +10%, lasts +0.4s, frozen foes take +15% more', ja: '氷結確率 +10%、持続 +0.4秒、氷結の敵ダメージ +15%' },
+      bonus3: { ko: '얼어붙은 적 추가 피해 +15% 더, 빙결 시 서리 폭발', en: 'Frozen foes take another +15%, freezing triggers a frost nova', ja: '氷結の敵ダメージさらに +15%、氷結で霜爆発' }
+    },
+    {
+      id: 'gale', set: 'gale', icon: '💨', color: '#7dffb2',
+      name: { ko: '질풍', en: 'GALE', ja: '疾風' },
+      tip: { ko: '2단 대시 · 광속 연격 · 공중 지배', en: 'Double Dash · Flash Fists · Aerial Dominion', ja: '2段ダッシュ・光速連撃・空中支配' },
+      bonus2: { ko: '이동속도 +12%, 대시 재사용 대기 -15%', en: 'Move speed +12%, dash recharge -15%', ja: '移動速度 +12%、ダッシュ再使用 -15%' },
+      bonus3: { ko: '대시 직후 1.5초 안 첫 공격 피해 +45% (질풍 일격)', en: 'First hit within 1.5s after a dash deals +45%', ja: 'ダッシュ後1.5秒以内の初撃ダメージ +45%' }
+    },
+    {
+      id: 'vamp', set: 'vamp', icon: '🧛', color: '#ff6b9a',
+      name: { ko: '불사', en: 'UNDYING', ja: '不死' },
+      tip: { ko: '흡혈 · 비상 발전기 · 비상 키트 · 행운의 동전', en: 'Blood Drain · Generator · Kit · Lucky Coin', ja: '吸血・非常発電機・非常キット・幸運のコイン' },
+      bonus2: { ko: '흡혈 +3%, 구역 클리어 회복 +8%', en: 'Lifesteal +3%, zone-clear heal +8%', ja: '吸血 +3%、エリアクリア回復 +8%' },
+      bonus3: { ko: 'HP 35% 이하일 때 받는 피해 -20%, 초당 HP +2.5 회복', en: 'At ≤35% HP: damage taken -20%, heal 2.5 HP/s', ja: 'HP35%以下で被ダメージ -20%、毎秒HP +2.5回復' }
+    },
+    {
+      id: 'core', set: 'core', icon: '⚙️', color: '#ffd166',
+      name: { ko: '오버클럭', en: 'OVERCLOCK', ja: 'オーバークロック' },
+      tip: { ko: '쿨타임 가속 · 필살의 각인 · 전력 증폭 · 연격의 달인', en: 'Cool Acceleration · Skill Sigil · Power Surge · Combo Master', ja: 'CT加速・必殺の刻印・電力増幅・連撃の達人' },
+      bonus2: { ko: '스킬 피해 +15%, 쿨타임 -8%', en: 'Skill damage +15%, cooldowns -8%', ja: 'スキルダメージ +15%、CT -8%' },
+      bonus3: { ko: '스킬 발동 시 0.45초 무적 + 다른 스킬 쿨타임 0.8초 단축', en: 'Casting a skill grants 0.45s invulnerability and cuts other cooldowns by 0.8s', ja: 'スキル発動で0.45秒無敵＋他スキルCT 0.8秒短縮' }
+    }
+  ];
+  LT.SYN_MAP = {};
+  LT.SYNERGY.forEach(function (sy) { LT.SYN_MAP[sy.id] = sy; });
 
   /* helper to look up upgrade def by id */
   LT.UPG_MAP = {};
@@ -1514,7 +1591,7 @@
     cam: { x: 0, zoom: 1, zoomT: 1, zoomHold: 0, shake: 0, shx: 0, shy: 0 },
     hitstop: 0, slowmoT: 0, endTimer: 0, endType: null,
     timer: 420, score: 0, coins: 0, kills: 0, roomsCleared: 0,
-    upgrades: {}, mods: {}, meta: { shards: 0, upg: {} }, best: 0,
+    upgrades: {}, mods: {}, meta: { shards: 0, upg: {} }, best: 0, bestRank: '', bestCombo: 0, synergy: null, totalHits: 0,
     combo: 0, comboT: 0, maxCombo: 0, rank: 'D',
     flags: { aerialT: 0, counterT: 0, backT: 0 },
     roomStats: { hits: 0, dmgTaken: 0, startT: 0, maxCombo: 0, kills: 0, scoreStart: 0 },
@@ -1540,11 +1617,16 @@
       if (m.upg && typeof m.upg === 'object') G.meta.upg = m.upg;
     }
     G.best = LT.store.get('lt_best', 0) | 0;
+    G.bestRank = String(LT.store.get('lt_best_rank', '') || '');
+    G.bestCombo = LT.store.get('lt_best_combo', 0) | 0;
   };
   LT.saveMeta = function () {
     LT.store.set('lt_meta', G.meta);
     LT.store.set('lt_best', G.best);
+    LT.store.set('lt_best_rank', G.bestRank || '');
+    LT.store.set('lt_best_combo', G.bestCombo | 0);
   };
+  LT.rankOrder = function (r) { return ({ '': 0, 'C': 1, 'B': 2, 'A': 3, 'S': 4, 'SS': 5, 'SSS': 6 })[r] || 0; };
   LT.metaLv = function (id) { return (G.meta.upg && G.meta.upg[id]) || 0; };
   LT.upgLv = function (id) { return G.upgrades[id] || 0; };
 
@@ -1556,23 +1638,37 @@
     var def = G.player ? G.player.def : LT.CHARS[G.charId || 'kai'];
     var extraHp = 50 * Lv('hp') + 25 * (G.extraMaxHp || 0) + 20 * M('vit');
     var extraMp = 10 * M('mp');
+    /* relic synergy sets: count DISTINCT owned relics per tag */
+    var setCount = {};
+    LT.UPGRADES.forEach(function (u) { if (u.set && Lv(u.id) > 0) setCount[u.set] = (setCount[u.set] || 0) + 1; });
+    var synActive = {};
+    LT.SYNERGY.forEach(function (sy) { var cnt = setCount[sy.set] || 0; if (cnt >= 2) synActive[sy.set] = cnt >= 3 ? 3 : 2; });
+    G.synergy = { counts: setCount, active: synActive };
+    var sV = synActive.volt || 0, sP = synActive.pyro || 0, sH = synActive.hemo || 0,
+      sF = synActive.frost || 0, sG = synActive.gale || 0, sVamp = synActive.vamp || 0, sC = synActive.core || 0;
     G.mods = {
       atkMul: (1 + 0.06 * M('atk')) * (1 + 0.18 * Lv('power')) * (1 + 0.08 * (G.extraAtk || 0)),
-      skillDmgMul: 1 + 0.28 * Lv('skill'),
+      skillDmgMul: (1 + 0.28 * Lv('skill')) * (sC >= 2 ? 1.15 : 1),
       comboDmgMul: 1 + 0.25 * Lv('combo'),
       critChance: Math.min(0.85, 0.05 + 0.15 * Lv('crit')),
       critMul: 1.75 + 0.20 * Lv('crit'),
-      lifesteal: 0.06 * Lv('lifesteal'),
+      lifesteal: 0.06 * Lv('lifesteal') + (sVamp >= 2 ? 0.03 : 0),
       bleed: Lv('bleed'), burn: Lv('burn'), shock: Lv('shock'), freeze: Lv('freeze'),
+      bleedChance: 0.35 + (sH >= 2 ? 0.15 : 0), bleedDur: 3 + (sH >= 2 ? 1.5 : 0), bleedDpsMul: sH >= 2 ? 1.35 : 1,
+      burnChance: 0.30 + (sP >= 2 ? 0.12 : 0), burnDur: 3 + (sP >= 2 ? 1.5 : 0), burnDpsMul: sP >= 2 ? 1.35 : 1,
+      shockChance: 0.22 + 0.05 * Lv('shock') + (sV >= 2 ? 0.12 : 0), shockMul: sV >= 2 ? 1.35 : 1, shockRadius: 118 + (sV >= 3 ? 32 : 0),
+      freezeChance: 0.13 + 0.05 * Lv('freeze') + (sF >= 2 ? 0.10 : 0), freezeDur: 1.3 + (sF >= 2 ? 0.4 : 0),
+      frozenBonus: 1.25 + (sF >= 2 ? 0.15 : 0) + (sF >= 3 ? 0.15 : 0),
       chain: Lv('chain'),
-      chainChance: Lv('chain') ? Math.min(0.85, 0.28 + 0.10 * Lv('chain')) : 0,
-      chainTargets: Lv('chain') ? 1 + Lv('chain') : 0,
-      chainDmg: Lv('chain') ? 0.42 + 0.14 * (Lv('chain') - 1) : 0,
-      cdr: Math.max(0.35, (1 - 0.18 * Lv('cdr')) * (1 - 0.06 * M('cdr'))),
+      chainChance: Lv('chain') ? Math.min(0.90, 0.28 + 0.10 * Lv('chain') + (sV >= 2 ? 0.12 : 0)) : (sV >= 2 ? 0.15 : 0),
+      chainTargets: Lv('chain') ? 1 + Lv('chain') : (sV >= 2 ? 1 : 0),
+      chainDmg: (Lv('chain') ? 0.42 + 0.14 * (Lv('chain') - 1) : 0.30) * (sV >= 2 ? 1.35 : 1),
+      cdr: Math.max(0.35, (1 - 0.18 * Lv('cdr')) * (1 - 0.06 * M('cdr')) * (sC >= 2 ? 0.92 : 1)),
       airMul: 1 + 0.35 * Lv('air'),
       extraDash: Lv('dash2'),
       dashCdMul: 1 - 0.20 * Lv('dash2'),
-      dashRecharge: 1.25 * (1 - 0.20 * Lv('dash2')),
+      dashRecharge: 1.25 * (1 - 0.20 * Lv('dash2')) * (sG >= 2 ? 0.85 : 1),
+      galeStrike: sG >= 3 ? 1.45 : 1,
       maxHpBonus: extraHp, maxMpBonus: extraMp,
       dmgReduce: Math.min(0.65, 0.12 * Lv('armor')),
       aoeMul: 1 + 0.25 * Lv('aoe'),
@@ -1583,12 +1679,13 @@
       killMp: 6 * Lv('exec'),
       slowEnemy: 1 - 0.08 * Lv('time'),
       atkSpeed: 1 + 0.15 * Lv('rush'),
-      moveSpeed: 1 + 0.08 * Lv('rush'),
+      moveSpeed: 1 + 0.08 * Lv('rush') + (sG >= 2 ? 0.12 : 0),
       coinMul: 1 + 0.30 * Lv('coin'),
-      clearHeal: 0.08 * Lv('coin') + 0.15 * Lv('kit'),
+      clearHeal: 0.08 * Lv('coin') + 0.15 * Lv('kit') + (sVamp >= 2 ? 0.08 : 0),
       kitPot: Lv('kit'),
       mpRegen: 3.5 + 0.5 * M('mp'),
-      clearMp: 0.25
+      clearMp: 0.25,
+      synVolt: sV, synPyro: sP, synHemo: sH, synFrost: sF, synGale: sG, synVamp: sVamp, synCore: sC
     };
     if (G.player) {
       G.player.maxHp = def.stats.hp + extraHp;
@@ -1610,7 +1707,7 @@
       comboIdx: 0, chainT: 0, bufAtk: 0, bufJump: 0, bufDash: 0,
       airIdx: 0, airUsed: false,
       dashCharges: 1, dashMax: 1, dashRechT: 0, dashT: 0, dashDir: 1, dashAtkWin: 0, dashFxT: 0,
-      invulnT: 0, hurtT: 0, dead: false, deadT: 0,
+      invulnT: 0, hurtT: 0, dead: false, deadT: 0, galeT: 0,
       skills: def.skills.map(function (s) { return { cd: 0, max: 0, def: s }; }),
       gauge: 0, potions: { hp: pots, mp: 2 }, potionCd: 0,
       grab: null, grabT: 0, grabAtk: null,
@@ -1667,7 +1764,7 @@
     if (pl) {
       pl.x = 86; pl.d = 0.62; pl.z = 0; pl.vz = 0; pl.vx = 0; pl.state = 'idle'; pl.atk = null; pl.facing = 1;
       pl.invulnT = 0.9; pl.grab = null; pl.grabT = 0; pl.hurtT = 0; pl.comboIdx = 0; pl.chainT = 0;
-      pl.dashCharges = pl.dashMax; pl.dashRechT = 0; pl.dashT = 0; pl.bufAtk = pl.bufJump = pl.bufDash = 0;
+      pl.dashCharges = pl.dashMax; pl.dashRechT = 0; pl.dashT = 0; pl.bufAtk = pl.bufJump = pl.bufDash = 0; pl.galeT = 0;
       pl.airUsed = false; pl.airIdx = 0; pl.z = 0;
     }
     if (LT.UI && LT.UI.hideGo) LT.UI.hideGo();
@@ -1991,12 +2088,21 @@
     var shards = Math.floor(G.score / 400) + G.roomsCleared * 2 + (victory ? 15 : 0);
     if (shards < 1) shards = 1;
     G.meta.shards += shards;
-    if (G.score > G.best) G.best = G.score;
+    var endRank = computeEndRank(victory);
+    var newRec = {
+      score: G.score > G.best,
+      combo: G.maxCombo > (G.bestCombo || 0),
+      rank: LT.rankOrder(endRank) > LT.rankOrder(G.bestRank || '')
+    };
+    if (newRec.score) G.best = G.score;
+    if (newRec.combo) G.bestCombo = G.maxCombo;
+    if (newRec.rank) G.bestRank = endRank;
     LT.saveMeta();
     G.lastEnd = {
       victory: victory, reason: reason, score: G.score, maxCombo: G.maxCombo, kills: G.kills,
       roomsCleared: G.roomsCleared, time: G.t, hits: (G.roomStats ? 0 : 0), shards: shards,
-      rank: computeEndRank(victory), char: G.charId, upgrades: JSON.parse(JSON.stringify(G.upgrades)),
+      rank: endRank, char: G.charId, upgrades: JSON.parse(JSON.stringify(G.upgrades)),
+      newRecord: newRec, best: G.best, bestRank: G.bestRank, bestCombo: G.bestCombo,
       submitted: false
     };
     G.lastEnd.hits = G.totalHits || 0;
@@ -2247,6 +2353,7 @@
     pl.dashRechT = G.mods.dashRecharge;
     pl.invulnT = Math.max(pl.invulnT, 0.07);
     pl.dashAtkWin = 0.30; pl.dashFxT = 0;
+    if (G.mods.synGale >= 3) pl.galeT = 1.5;
     pl.atk = null;
     if (LT.Sfx) LT.Sfx.dash();
     addAfterimage(pl, pl.def.color);
@@ -2269,6 +2376,12 @@
     s.cd = s.max;
     pl.facing = inpFacing();
     startAttack(Object.assign({}, def), { skill: true });
+    if (G.mods.synCore >= 3) {
+      pl.invulnT = Math.max(pl.invulnT, 0.45);
+      pl.skills.forEach(function (o, i) { if (i !== idx && o.cd > 0) o.cd = Math.max(0, o.cd - 0.8); });
+      addPop(pl.x, pl.d, 126, 'OVERCLOCK', '#ffd166', 13);
+      addRing(pl.x, pl.d, 10, 74, '#ffd166', 0.3);
+    }
     if (def.cutin && LT.UI && LT.UI.cutin) LT.UI.cutin('cutin_' + pl.char + '.jpg', LT.L(def.name), LT.t('skillK'), def.color || '#22e6ff', 0.8);
     return true;
   }
@@ -2533,7 +2646,8 @@
     if (pl.hp / pl.maxHp <= 0.4) dmg *= mods.rageMul;
     var airborne = (e.z > 12) || !!atk.launch || !!atk.spike || !!atk.air;
     if (airborne) dmg *= mods.airMul;
-    if (e.frozenT > 0) dmg *= 1.25;
+    if (e.frozenT > 0) dmg *= (mods.frozenBonus || 1.25);
+    if (e.burnT > 0 && mods.synPyro >= 3) dmg *= 1.2;
     var behind = false;
     if (e.boss) behind = ((pl.x - e.x) * e.facing < 0);
     else if (e.state !== 'air' && e.state !== 'down' && e.state !== 'getup') behind = ((pl.x - e.x) * e.facing < 0) && Math.abs(pl.x - e.x) > 4;
@@ -2541,8 +2655,11 @@
     var counter = (e.state === 'windup' || e.state === 'tele');
     if (counter) dmg *= 1.25;
     if (e.state === 'down') dmg *= 1.25;
-    var crit = Math.random() < mods.critChance;
+    var critCh = mods.critChance + ((mods.synHemo >= 3 && e.bleedT > 0) ? 0.25 : 0);
+    var crit = Math.random() < Math.min(0.95, critCh);
     if (crit) dmg *= mods.critMul;
+    var galeHit = !!(mods.synGale >= 3 && pl.galeT > 0);
+    if (galeHit) { dmg *= (mods.galeStrike || 1.45); pl.galeT = 0; }
     // aegis front guard
     var guarded = false;
     if (e.boss && e.def.guard && e.guardUp && !atk.unblockable && atk.type !== 'grab' && e.state !== 'stagger') {
@@ -2550,7 +2667,7 @@
       if (front) { guarded = true; dmg *= 0.16; }
     }
     dmg = Math.max(1, Math.round(dmg));
-    applyHit(pl, e, atk, dmg, { crit: crit, counter: counter && !guarded, back: behind && !guarded, guarded: guarded, dir: dir, isSkill: isSkill, airborne: airborne, hitstop: atk.hitstop, shake: atk.shake });
+    applyHit(pl, e, atk, dmg, { crit: crit, counter: counter && !guarded, back: behind && !guarded, guarded: guarded, dir: dir, isSkill: isSkill, airborne: airborne, gale: galeHit, hitstop: atk.hitstop, shake: atk.shake });
   }
 
   function applyHit(pl, e, atk, dmg, o) {
@@ -2586,9 +2703,25 @@
       if (o.counter) addPop(e.x, e.d, e.z + 104, LT.t('counter'), '#ff8a9a', 13);
       if (o.back) addPop(e.x, e.d, e.z + 104, LT.t('backAttack'), '#c8a2ff', 13);
       if (o.crit) addPop(e.x, e.d, e.z + 118, LT.t('critical'), '#ffd166', 14);
+      if (o.gale) { addPop(e.x, e.d, e.z + 126, LT.t('galeK'), '#7dffb2', 14); addRing(e.x, e.d, 8, 70, '#7dffb2', 0.26); }
     }
     // elements (only on unguarded direct hits)
     if (!guarded) applyElements(e, dmg, atk, dir);
+    // hemo 3-set: critical hits on bleeding enemies detonate the bleed
+    if (!guarded && o.crit && mods.synHemo >= 3 && e.bleedT > 0) {
+      var bleedDps = e.bleedDps || 12;
+      e.bleedT = 0;
+      addRing(e.x, e.d, 8, 112, '#ff5b6e', 0.34);
+      addPop(e.x, e.d, e.z + 100, 'BLEED BURST', '#ff5b6e', 13);
+      for (var bi = 0; bi < G.enemies.length; bi++) {
+        var bo = G.enemies[bi];
+        if (bo === e || bo.dead || bo.invulnT > 0) continue;
+        if (Math.hypot(bo.x - e.x, (bo.d - e.d) * L().depthSpan) <= 112) {
+          impactDamage(bo, Math.round(bleedDps * 1.2 * mods.atkMul), { dir: dir, color: '#ff5b6e' });
+        }
+      }
+      if (LT.Sfx) LT.Sfx.crit();
+    }
     // death check
     if (e.hp <= 0) { killEnemy(e, { dir: dir, skill: o.isSkill }); return; }
     if (e.boss) {
@@ -2629,24 +2762,25 @@
   function applyElements(e, dmg, atk, dir) {
     var mods = G.mods;
     var ch = L().charH;
-    if (mods.bleed > 0 && Math.random() < 0.35) {
-      e.bleedT = 3; e.bleedDps = Math.max(e.bleedDps || 0, 4 + 3 * mods.bleed + dmg * 0.08);
+    if (mods.bleed > 0 && Math.random() < (mods.bleedChance || 0.35)) {
+      e.bleedT = mods.bleedDur || 3; e.bleedDps = Math.max(e.bleedDps || 0, (4 + 3 * mods.bleed + dmg * 0.08) * (mods.bleedDpsMul || 1));
       addFx({ type: 'bleed_mark', x: e.x, d: e.d, z: e.z + ch * 0.45, dir: dir, life: 0.5, seed: Math.random() * 50 });
     }
-    if (mods.burn > 0 && Math.random() < 0.30) {
-      e.burnT = 3; e.burnDps = Math.max(e.burnDps || 0, 5 + 3.5 * mods.burn + dmg * 0.08);
+    if (mods.burn > 0 && Math.random() < (mods.burnChance || 0.30)) {
+      e.burnT = mods.burnDur || 3; e.burnDps = Math.max(e.burnDps || 0, (5 + 3.5 * mods.burn + dmg * 0.08) * (mods.burnDpsMul || 1));
       if (!e._burnFxT || e._burnFxT < G.t) { e._burnFxT = G.t + 0.3; addFx({ type: 'flame', x: e.x, d: e.d, z: e.z, h: 0.62, life: 0.55, seed: Math.random() * 50 }); }
     }
-    if (mods.shock > 0 && Math.random() < 0.22 + 0.05 * mods.shock) {
+    if (mods.shock > 0 && Math.random() < (mods.shockChance || (0.22 + 0.05 * mods.shock))) {
       e.shockStacks = Math.min(3, (e.shockStacks || 0) + 1); e.shockT = 3;
       addFx({ type: 'shock_small', x: e.x, d: e.d, z: e.z + ch * 0.45, color: '#9fe9ff', life: 0.3, seed: Math.random() * 50 });
-      if (e.shockStacks >= 3) { e.shockStacks = 0; e.shockT = 0; shockBurst(e, 40 + 20 * mods.shock); }
+      if (e.shockStacks >= 3) { e.shockStacks = 0; e.shockT = 0; shockBurst(e, (40 + 20 * mods.shock) * (mods.shockMul || 1)); }
     }
-    if (mods.freeze > 0 && Math.random() < 0.13 + 0.05 * mods.freeze) {
-      if (e.boss) e.slowT = Math.max(e.slowT, 1.6);
+    if (mods.freeze > 0 && Math.random() < (mods.freezeChance || (0.13 + 0.05 * mods.freeze))) {
+      if (e.boss) e.slowT = Math.max(e.slowT, mods.synFrost >= 2 ? 2.3 : 1.6);
       else if (e.frozenT <= 0) {
-        e.frozenT = 1.3; addPop(e.x, e.d, e.z + 86, 'FREEZE', '#9fe9ff', 12); spawnBurst(e.x, e.d, 40, '#9fe9ff', 6);
+        e.frozenT = mods.freezeDur || 1.3; addPop(e.x, e.d, e.z + 86, 'FREEZE', '#9fe9ff', 12); spawnBurst(e.x, e.d, 40, '#9fe9ff', 6);
         addFx({ type: 'ice', x: e.x, d: e.d, z: e.z + ch * 0.45, color: '#9fe9ff', life: 0.62, seed: Math.random() * 50 });
+        if (mods.synFrost >= 3) frostNova(e, 10 + 3 * mods.freeze);
       }
     }
     if (mods.chain > 0 && G.chainCd <= 0 && Math.random() < mods.chainChance) {
@@ -2673,20 +2807,56 @@
   function shockBurst(src, dmg) {
     var L1 = L(), mods = G.mods;
     var d = Math.round(dmg * mods.atkMul);
-    addRing(src.x, src.d, 8, 118, '#9fe9ff', 0.36);
+    var rad = mods.shockRadius || 118;
+    var hitMap = {};
+    addRing(src.x, src.d, 8, rad, '#9fe9ff', 0.36);
     addFx({ type: 'shock_small', x: src.x, d: src.d, z: src.z + L1.charH * 0.45, color: '#9fe9ff', life: 0.36, seed: Math.random() * 50, big: true });
-    addPop(src.x, src.d, src.z + 108, 'SHOCK!', '#9fe9ff', 13);
+    addPop(src.x, src.d, src.z + 108, mods.synVolt >= 3 ? 'CHAIN SHOCK!' : 'SHOCK!', '#9fe9ff', 13);
     for (var i = 0; i < G.enemies.length; i++) {
       var o = G.enemies[i];
       if (o.dead || o.invulnT > 0) continue;
-      if (Math.hypot(o.x - src.x, (o.d - src.d) * L1.depthSpan) <= 118) {
+      if (Math.hypot(o.x - src.x, (o.d - src.d) * L1.depthSpan) <= rad) {
+        hitMap[o.id] = true;
         addBolt(src.x, src.d, src.z + 40, o.x, o.d, o.z + 40, '#9fe9ff');
         impactDamage(o, d, { dir: LT.sgn(o.x - src.x) || 1, stun: o.boss ? 0 : 0.9 });
         if (o.boss) o.slowT = Math.max(o.slowT, 0.8);
       }
     }
+    // volt 3-set: arc lightning from the burst to up to 3 nearby foes
+    if (mods.synVolt >= 3) {
+      var jumps = [];
+      for (var k = 0; k < G.enemies.length; k++) {
+        var o2 = G.enemies[k];
+        if (o2.dead || hitMap[o2.id] || o2.invulnT > 0) continue;
+        var dist = Math.hypot(o2.x - src.x, (o2.d - src.d) * L1.depthSpan);
+        if (dist <= 280) jumps.push({ e: o2, dist: dist });
+      }
+      jumps.sort(function (a, b) { return a.dist - b.dist; });
+      jumps.slice(0, 3).forEach(function (j) {
+        addBolt(src.x, src.d, src.z + 40, j.e.x, j.e.d, j.e.z + 40, '#bff4ff');
+        impactDamage(j.e, Math.round(d * 0.6), { dir: LT.sgn(j.e.x - src.x) || 1, stun: j.e.boss ? 0 : 0.6, color: '#bff4ff' });
+        if (j.e.boss) j.e.slowT = Math.max(j.e.slowT, 0.6);
+      });
+      if (jumps.length) addPop(src.x, src.d, src.z + 132, 'ARC x' + Math.min(3, jumps.length), '#9fe9ff', 12);
+    }
     if (LT.Sfx) LT.Sfx.thunder();
     shake(7);
+  }
+
+  function frostNova(src, dmg) {
+    var L1 = L(), mods = G.mods;
+    var d = Math.round(dmg * mods.atkMul);
+    addRing(src.x, src.d, 10, 100, '#bfe9ff', 0.3);
+    addPop(src.x, src.d, src.z + 100, 'FROST NOVA', '#bfe9ff', 12);
+    for (var i = 0; i < G.enemies.length; i++) {
+      var o = G.enemies[i];
+      if (o === src || o.dead || o.invulnT > 0) continue;
+      if (Math.hypot(o.x - src.x, (o.d - src.d) * L1.depthSpan) <= 100) {
+        impactDamage(o, d, { dir: LT.sgn(o.x - src.x) || 1, color: '#bfe9ff' });
+        if (!o.boss) o.slowT = Math.max(o.slowT, 0.9);
+      }
+    }
+    if (LT.Sfx) LT.Sfx.slash();
   }
 
   /* raw damage (no elements/chain recursion) used by DoT, chain, shock, throw impacts */
@@ -2940,9 +3110,10 @@
         if (e.bleedT > 0) { e.bleedT -= 0.5; impactDamage(e, (e.bleedDps || 0) * 0.5, { dot: 'bleed', color: '#ff5b6e' }); if (e.dead) return; }
         if (e.burnT > 0) {
           e.burnT -= 0.5; impactDamage(e, (e.burnDps || 0) * 0.5, { dot: 'burn', color: '#ff9a3d' }); if (e.dead) return;
-          if (G.mods.burn >= 2 && Math.random() < 0.35) {
-            var o = nearbyEnemy(e, 105);
-            if (o && o.burnT <= 0) { o.burnT = 1.5; o.burnDps = Math.max(o.burnDps || 0, (e.burnDps || 0) * 0.6); }
+          var spreadCh = G.mods.synPyro >= 3 ? 0.9 : (G.mods.burn >= 2 ? 0.35 : 0);
+          if (spreadCh > 0 && Math.random() < spreadCh) {
+            var o = nearbyEnemy(e, G.mods.synPyro >= 3 ? 135 : 105);
+            if (o && o.burnT <= 0) { o.burnT = G.mods.synPyro >= 3 ? 2.4 : 1.5; o.burnDps = Math.max(o.burnDps || 0, (e.burnDps || 0) * (G.mods.synPyro >= 3 ? 0.8 : 0.6)); }
           }
         }
       }
@@ -3097,6 +3268,9 @@
     if (name === e.lastPat) s -= 1.1;
     if (/ember/.test(name) && e.phase < 2) s -= 99;
     if (name.indexOf('_p2') >= 0 && e.phase < 2) s -= 99;
+    if (typeof BOSS_PATTERNS !== 'undefined' && BOSS_PATTERNS[name] && BOSS_PATTERNS[name].p2 && e.phase < 2) s -= 99;
+    if (/steam_rail|rampage|reap/.test(name)) s += far ? 1.5 : 0.5;
+    if (/whirl|overload/.test(name)) s += close ? 1.3 : 0.6;
     return s;
   }
   function bossNextPattern(e) {
@@ -3111,7 +3285,12 @@
   }
 
   function startBossPattern(e) {
-    var patName = bossNextPattern(e);
+    var patName = null;
+    if (e.forcedPat && BOSS_PATTERNS[e.forcedPat]) {
+      patName = e.forcedPat; e.forcedPat = null; e.lastPat = patName;
+    } else {
+      patName = bossNextPattern(e);
+    }
     var P = BOSS_PATTERNS[patName];
     if (!P) { e.attackCd = 1; return; }
     e.curPat = patName; e.patT = 0; e.patData = {};
@@ -3442,6 +3621,163 @@
         }
         if (LT.Sfx) LT.Sfx.skill2();
       }
+    },
+
+    /* ⑥ LINKED PHASE-2 PATTERNS — one per boss (p2: true) */
+    conductor_steam_rail: {
+      tele: 0.7, dur: 0.72, p2: true,
+      onTele: function (e) {
+        var pl = p();
+        var px2 = pl.x + (LT.Input.moveX || 0) * 90;
+        var dir = px2 >= e.x ? 1 : -1; e.patData.dir = dir; e.facing = dir;
+        var len = dir > 0 ? G.roomW - e.x : e.x;
+        e.patData.len = len;
+        var pts = [];
+        for (var i = 0; i < 4; i++) {
+          pts.push({ x: i === 0 ? pl.x : clamp(pl.x + LT.rand(-170, 170), 60, G.roomW - 60), d: i === 0 ? pl.d : clamp(pl.d + LT.rand(-0.22, 0.22), 0.12, 0.88), r: 50, delay: 0.7 + i * 0.05, persistent: true, life: 1.6, color: '#ffb347' });
+        }
+        e.patData.pts = pts;
+        circles(e, pts, { dmg: 14 });
+        addFx({ type: 'telegraph', shape: 'lane', x: e.x + dir * len / 2, d: e.d, hx: len / 2, w: 56, color: '#ff9a3d', life: 0.7 });
+        addPop(e.x, e.d, e.z + 150, 'STEAM RAIL', '#ff9a3d', 14);
+      },
+      onExec: function (e) { e.vx = (e.patData.dir || 1) * 840; e.patData.hit = false; if (LT.Sfx) LT.Sfx.skill2(); },
+      onTick: function (e, dt) {
+        e.x = clamp(e.x + e.vx * dt, 60, G.roomW - 60);
+        if (Math.random() < 0.6) addAfterimage(e, '#ff9a3d');
+        if (Math.random() < 0.5) spawnDust(e.x, e.d);
+        if (!e.patData.hit && Math.abs((p().d - e.d) * L().depthSpan) <= 48 && Math.abs(p().x - e.x) <= 60) { if (damagePlayer(28, e.x)) e.patData.hit = true; }
+      }
+    },
+    chainsaw_whirl: {
+      tele: 0.62, dur: 0.78, p2: true,
+      onTele: function (e) {
+        e.patData.t = 0; e.patData.hit = false;
+        addFx({ type: 'telegraph', shape: 'circle', x: e.x, d: e.d, r: 132, color: '#7dff5b', life: 0.62, follow: e });
+        addPop(e.x, e.d, e.z + 150, 'NEON WHIRL', '#7dff5b', 14);
+      },
+      onExec: function (e) {
+        e.patData.t = 0; e.patData.hit = false;
+        for (var i = 0; i < 8; i++) {
+          var a = (i / 8) * Math.PI * 2 + 0.39;
+          var spd = 300;
+          spawnProjectile({ x: e.x, d: e.d, z: 54, vx: Math.cos(a) * spd, vd: Math.sin(a) * spd / L().depthSpan, r: 16, dmg: 15, color: '#7dff5b', life: 2.2 });
+        }
+        if (LT.Sfx) LT.Sfx.skill2();
+      },
+      onTick: function (e, dt, t) {
+        addAfterimage(e, '#7dff5b');
+        addSlashFx(e.x, e.d, e.facing, 128, '#7dff5b', 'arc');
+        if (!e.patData.hit && Math.hypot(p().x - e.x, (p().d - e.d) * L().depthSpan) <= 132) {
+          if (damagePlayer(20, e.x)) e.patData.hit = true;
+        }
+      }
+    },
+    tesla_overload: {
+      tele: 0.8, dur: 0.46, p2: true,
+      onTele: function (e) {
+        var pl = p();
+        var lanes = [clamp(pl.d, 0.12, 0.88), clamp(pl.d - 0.28, 0.08, 0.92), clamp(pl.d + 0.28, 0.08, 0.92)];
+        e.patData.lanes = lanes;
+        lanes.forEach(function (ld) {
+          addFx({ type: 'telegraph', shape: 'lane', x: G.roomW / 2, d: ld, hx: G.roomW / 2, w: 34, color: '#66d9ff', life: 0.8 });
+          zoneAdd({ shape: 'lane', x: G.roomW / 2, d: ld, hx: G.roomW / 2, w: 30, dmg: 20, delay: 0.82, color: '#66d9ff', owner: 'enemy', sfx: 'thunder' });
+        });
+        addPop(e.x, e.d, e.z + 150, 'OVERLOAD', '#66d9ff', 14);
+      },
+      onExec: function (e) {
+        (e.patData.lanes || []).forEach(function (ld) {
+          for (var k = 0; k < 3; k++) {
+            var x1 = LT.rand(80, G.roomW - 80);
+            addBolt(x1, ld, 60, clamp(x1 + LT.rand(-240, 240), 40, G.roomW - 40), ld, 60, '#b8f0ff');
+          }
+        });
+        if (LT.Sfx) LT.Sfx.thunder();
+        shake(10);
+      }
+    },
+    phantom_reap: {
+      tele: 0.55, dur: 0.62, p2: true,
+      onTele: function (e) {
+        var pl = p();
+        var d0 = clamp(pl.d, 0.14, 0.86);
+        var spots = [
+          { x: clamp(pl.x - 105, 80, G.roomW - 80), d: d0, r: 70, delay: 0.95, color: '#a06bff' },
+          { x: clamp(pl.x + 105, 80, G.roomW - 80), d: clamp(d0 + (d0 > 0.5 ? -0.18 : 0.18), 0.12, 0.88), r: 70, delay: 1.25, color: '#a06bff' }
+        ];
+        e.patData.spots = spots; e.patData.phaseDone = false;
+        circles(e, spots, { dmg: 18 });
+        spots.forEach(function (sp) { addFx({ type: 'telegraph', shape: 'circle', x: sp.x, d: sp.d, r: sp.r, color: '#a06bff', life: sp.delay, ringOnly: true }); });
+        addPop(e.x, e.d, e.z + 150, 'SHADOW REAP', '#a06bff', 14);
+      },
+      onExec: function (e) {
+        var sp = e.patData.spots && e.patData.spots[0];
+        if (!sp) return;
+        addBurst(e.x, e.d, 50, '#a06bff', 14);
+        e.x = sp.x; e.d = sp.d; e.patData.phaseDone = false;
+        addBurst(e.x, e.d, 50, '#a06bff', 14);
+        if (LT.Sfx) LT.Sfx.skill1();
+        for (var dir = -1; dir <= 1; dir += 2) {
+          for (var k = -1; k <= 1; k++) {
+            spawnProjectile({ x: e.x + dir * 26, d: clamp(e.d + k * 0.2, 0.1, 0.9), z: 50, vx: dir * 380, vd: 0, r: 22, dmg: 15, color: '#b07bff', life: 2.0, crescent: true });
+          }
+        }
+        addSlashFx(e.x, e.d, 1, 150, '#c08bff', 'crescent');
+        addSlashFx(e.x, e.d, -1, 150, '#c08bff', 'crescent');
+      },
+      onTick: function (e, dt, t) {
+        if (!e.patData.phaseDone && t >= 0.28 && e.patData.spots && e.patData.spots[1]) {
+          e.patData.phaseDone = true;
+          var sp2 = e.patData.spots[1];
+          addBurst(e.x, e.d, 50, '#a06bff', 12);
+          e.x = sp2.x; e.d = sp2.d;
+          addBurst(e.x, e.d, 50, '#a06bff', 12);
+          for (var dir = -1; dir <= 1; dir += 2) {
+            spawnProjectile({ x: e.x + dir * 26, d: e.d, z: 50, vx: dir * 360, vd: 0, r: 20, dmg: 14, color: '#b07bff', life: 1.8, crescent: true });
+          }
+          if (LT.Sfx) LT.Sfx.slash();
+        }
+      }
+    },
+    aegis_rampage: {
+      tele: 0.72, dur: 0.95, p2: true,
+      onTele: function (e) {
+        var px2 = p().x + (LT.Input.moveX || 0) * 70;
+        var dir = px2 >= e.x ? 1 : -1; e.patData.dir = dir; e.facing = dir;
+        var dist = dir > 0 ? G.roomW - 60 - e.x : e.x - 60;
+        e.patData.len = Math.min(620, Math.max(220, dist + 80));
+        e.patData.maxDist = dist;
+        addFx({ type: 'telegraph', shape: 'lane', x: e.x + dir * Math.min(440, dist) / 2, d: e.d, hx: Math.min(440, dist) / 2, w: 60, color: '#6ac8ff', life: 0.72 });
+        addPop(e.x, e.d, e.z + 150, 'RAMPAGE', '#6ac8ff', 14);
+      },
+      onExec: function (e) { e.patData.hit = false; e.patData.travel = 0; e.patData.bounced = false; if (LT.Sfx) LT.Sfx.skill2(); },
+      onTick: function (e, dt) {
+        var dir = e.patData.dir || 1;
+        var dx = dir * 980 * dt;
+        var nx = e.x + dx;
+        e.patData.travel += Math.abs(dx);
+        if (nx <= 60 || nx >= G.roomW - 60) {
+          nx = clamp(nx, 60, G.roomW - 60);
+          e.x = nx;
+          if (!e.patData.bounced) {
+            e.patData.bounced = true;
+            addGroundBurst(e.x, e.d, 150, '#6ac8ff'); shake(18); flashScreen('#6ac8ff', 0.25);
+            var list = [{ x: e.x, d: e.d, r: 84, delay: 0.35 }, { x: e.x, d: e.d, r: 146, delay: 0.55 }, { x: e.x, d: e.d, r: 208, delay: 0.75 }];
+            list.forEach(function (c) { addFx({ type: 'telegraph', shape: 'circle', x: c.x, d: c.d, r: c.r, color: '#6ac8ff', life: c.delay, ringOnly: true }); });
+            circles(e, list, { dmg: 20, jumpAvoid: true });
+            if (LT.Sfx) LT.Sfx.skill3();
+            addPop(e.x, e.d, e.z + 140, 'WALL QUAKE', '#6ac8ff', 14);
+          }
+          e.stateT = 0;
+          return;
+        }
+        e.x = nx;
+        if (Math.random() < 0.6) addAfterimage(e, '#6ac8ff');
+        if (!e.patData.hit && Math.abs(p().x - e.x) <= 62 && Math.abs((p().d - e.d) * L().depthSpan) <= 50) {
+          if (damagePlayer(26, e.x)) { e.patData.hit = true; p().vx = dir * 340; }
+        }
+        if (e.patData.travel >= e.patData.len) e.stateT = 0;
+      }
     }
   };
 
@@ -3454,12 +3790,17 @@
     if (e.rowFlashT > 0) e.rowFlashT -= dt;
     if (e.bulwarkT > 0) e.bulwarkT -= dt;
     var slowMul = (e.slowT > 0 ? 0.55 : 1) * G.mods.slowEnemy;
-    // phase 2 trigger
+    // phase 2 trigger — enrage telegraph pause, then linked pattern
     if (e.phase === 1 && e.hp <= e.maxHp * 0.5) {
       e.phase = 2;
+      e.state = 'enrage'; e.stateT = 1.5; e.enrageFxT = 0; e.curPat = null; e.patData = {}; e.forcedPat = null; e.guardUp = false;
+      e.invulnT = Math.max(e.invulnT, 1.6);
       showBossLine(e, 1);
-      addPop(e.x, e.d, e.z + 150, 'PHASE 2', '#ff6b7e', 17);
-      shake(12); flashScreen('#ff2f4e', 0.3); G.slowmoT = 0.5;
+      addPop(e.x, e.d, e.z + 168, 'PHASE 2 · ' + LT.t('enrageK'), '#ff2f4e', 18);
+      addFx({ type: 'telegraph', shape: 'circle', x: e.x, d: e.d, r: 190, color: '#ff2f4e', life: 1.5, follow: e, ringOnly: true });
+      addRing(e.x, e.d, 20, 190, '#ff2f4e', 1.4);
+      if (LT.UI && LT.UI.flashCenter) LT.UI.flashCenter(LT.t('enrageK'), '#ff2f4e', 30);
+      shake(14); flashScreen('#ff2f4e', 0.34); G.slowmoT = 0.5;
       if (LT.Sfx) LT.Sfx.warn();
       if (e.bossKey === 'phantom') summonMinions(e, 'clone', 2);
       else if (e.bossKey === 'tesla') summonMinions(e, 'drone', 2);
@@ -3528,6 +3869,21 @@
         e.vx *= Math.pow(0.02, dt);
         if (e.stateT <= 0) { e.state = 'chase'; e.attackCd = Math.min(e.attackCd, e.phase === 2 ? 0.16 : 0.38); }
         break;
+      case 'enrage':
+        e.stateT -= dt;
+        e.enrageFxT = (e.enrageFxT || 0) - dt;
+        if (e.enrageFxT <= 0) {
+          e.enrageFxT = 0.34;
+          addRing(e.x, e.d, 14, 176, '#ff2f4e', 0.4);
+          spawnBurst(e.x, e.d, 70, '#ff4f6e', 6);
+        }
+        if (e.stateT <= 0) {
+          e.state = 'chase'; e.attackCd = 0.12;
+          if (def.guard) e.guardUp = true;
+          if (def.linked) e.forcedPat = def.linked;
+          addPop(e.x, e.d, e.z + 150, LT.t('enrageK') + '!', '#ff2f4e', 18);
+        }
+        break;
       case 'tele':
         e.stateT -= dt;
         if (e.stateT <= 0) execBossPattern(e);
@@ -3536,11 +3892,13 @@
         e.stateT -= dt; e.patT += dt;
         tickBossPattern(e, dt);
         if (e.stateT <= 0 && e.state === 'exec') {
-          // phase 2 combo AI: immediately chain a follow-up pattern
-          var chainNext = e.phase === 2 && e.curPat && Math.random() < 0.55;
+          // phase 2 combo AI: signature pattern → guaranteed linked pattern follow-up
+          var forcedLink = !!(e.phase === 2 && def.linked && e.curPat === def.linkFrom && e.forcedPat !== def.linked);
+          var chainNext = forcedLink || (e.phase === 2 && e.curPat && Math.random() < 0.55);
           if (chainNext) {
-            e.state = 'chase'; e.attackCd = 0.06; e.curPat = null;
-            addPop(e.x, e.d, e.z + L1.charH * 0.95, 'COMBO!', '#ffb347', 13);
+            e.state = 'chase'; e.attackCd = forcedLink ? 0.05 : 0.06; e.curPat = null;
+            if (forcedLink) { e.forcedPat = def.linked; addPop(e.x, e.d, e.z + L1.charH * 0.95, 'LINK!', '#ffb347', 14); }
+            else addPop(e.x, e.d, e.z + L1.charH * 0.95, 'COMBO!', '#ffb347', 13);
           } else {
             e.state = 'recover'; e.stateT = (def.recover || 0.8) * (e.phase === 2 ? 0.72 : 1);
             e.curPat = null;
@@ -3567,6 +3925,7 @@
     if (pl.invulnT > 0) return false;
     if (G.roomCleared) return false;
     var dmg = raw * (1 - G.mods.dmgReduce);
+    if (G.mods.synVamp >= 3 && pl.hp <= pl.maxHp * 0.35) dmg *= 0.8;
     dmg = Math.max(1, Math.round(dmg));
     pl.hp -= dmg;
     G.totalHits = (G.totalHits || 0) + 1;
@@ -3726,6 +4085,7 @@
     pl.invulnT = Math.max(0, pl.invulnT - dt);
     pl.hurtT = Math.max(0, pl.hurtT - dt);
     pl.dashAtkWin = Math.max(0, pl.dashAtkWin - dt);
+    pl.galeT = Math.max(0, (pl.galeT || 0) - dt);
     pl.bufAtk = Math.max(0, pl.bufAtk - dt);
     pl.bufJump = Math.max(0, pl.bufJump - dt);
     pl.bufDash = Math.max(0, pl.bufDash - dt);
@@ -3733,6 +4093,7 @@
     pl.potionCd = Math.max(0, pl.potionCd - dt);
     for (var i = 0; i < pl.skills.length; i++) pl.skills[i].cd = Math.max(0, pl.skills[i].cd - dt);
     if (pl.mp < pl.maxMp) pl.mp = Math.min(pl.maxMp, pl.mp + mods.mpRegen * dt);
+    if (mods.synVamp >= 3 && pl.hp > 0 && pl.hp <= pl.maxHp * 0.35) pl.hp = Math.min(pl.maxHp, pl.hp + 2.5 * dt);
     if (pl.dashCharges < pl.dashMax) {
       pl.dashRechT -= dt;
       if (pl.dashRechT <= 0) { pl.dashCharges++; pl.dashRechT = pl.dashCharges < pl.dashMax ? mods.dashRecharge : 0; }
@@ -3878,8 +4239,10 @@
       enemies: G.enemies.map(function (e) {
         return { id: e.id, kind: e.kind, boss: !!e.boss, elite: !!e.elite, x: +e.x.toFixed(1), d: +e.d.toFixed(2), z: +e.z.toFixed(1), hp: Math.round(e.hp), maxHp: Math.round(e.maxHp), state: e.state, frozenT: +(e.frozenT || 0).toFixed(2), invulnT: +e.invulnT.toFixed(2), dead: e.dead, rows: e.rows || 0, phase: e.phase || 0, guardUp: !!e.guardUp, aiFlank: e.ai ? e.ai.flank : 0, aiCounter: !!(e.ai && e.ai.counter) };
       }),
-      boss: G.bossRef ? { key: G.bossRef.bossKey, kind: G.bossRef.bossKind, name: LT.L(G.bossRef.def.name), hp: Math.round(G.bossRef.hp), maxHp: G.bossRef.maxHp, rows: G.bossRef.rows, rowH: G.bossRef.rowH, state: G.bossRef.state, phase: G.bossRef.phase, x: G.bossRef.x, d: G.bossRef.d } : null,
-      upgrades: JSON.parse(JSON.stringify(G.upgrades)), mods: { atkMul: +G.mods.atkMul.toFixed(2), crit: +G.mods.critChance.toFixed(2), cdr: +G.mods.cdr.toFixed(2), dashMax: 1 + G.mods.extraDash },
+      boss: G.bossRef ? { key: G.bossRef.bossKey, kind: G.bossRef.bossKind, name: LT.L(G.bossRef.def.name), hp: Math.round(G.bossRef.hp), maxHp: G.bossRef.maxHp, rows: G.bossRef.rows, rowH: G.bossRef.rowH, state: G.bossRef.state, phase: G.bossRef.phase, x: G.bossRef.x, d: G.bossRef.d, pat: G.bossRef.curPat || null, forcedPat: G.bossRef.forcedPat || null, enrage: G.bossRef.state === 'enrage' } : null,
+      upgrades: JSON.parse(JSON.stringify(G.upgrades)), mods: { atkMul: +G.mods.atkMul.toFixed(2), crit: +G.mods.critChance.toFixed(2), cdr: +G.mods.cdr.toFixed(2), dashMax: 1 + G.mods.extraDash, synVolt: G.mods.synVolt || 0, synPyro: G.mods.synPyro || 0, synHemo: G.mods.synHemo || 0, synFrost: G.mods.synFrost || 0, synGale: G.mods.synGale || 0, synVamp: G.mods.synVamp || 0, synCore: G.mods.synCore || 0 },
+      synergy: G.synergy ? { counts: JSON.parse(JSON.stringify(G.synergy.counts)), active: JSON.parse(JSON.stringify(G.synergy.active)) } : null,
+      bestRank: G.bestRank || '', bestCombo: G.bestCombo || 0, newRecord: G.lastEnd ? G.lastEnd.newRecord : null,
       cards: G.pendingCards.map(function (u) { return u.id; }),
       routeOptions: G.routeOptions.slice(),
       shopCounts: G.shopCounts,
@@ -3911,7 +4274,7 @@
       // E2E helper: pause wave flow and clear field for controlled combat tests
       G.roomActive = false; G.roomCleared = false; G.goOpen = false; G.waveIdx = -1; G.waveDelay = 999;
       G.enemies.length = 0; G.projectiles.length = 0; G.zones.length = 0;
-      if (G.player) { G.player.invulnT = 0; G.player.hurtT = 0; G.player.state = 'idle'; G.player.atk = null; G.player.vx = 0; G.player.z = 0; G.player.vz = 0; G.player.grab = null; G.player.dashCharges = G.player.dashMax; G.player.dashRechT = 0; G.player.dashT = 0; G.player.comboIdx = 0; G.player.bufAtk = 0; G.player.bufJump = 0; G.player.bufDash = 0; }
+      if (G.player) { G.player.invulnT = 0; G.player.hurtT = 0; G.player.state = 'idle'; G.player.atk = null; G.player.vx = 0; G.player.z = 0; G.player.vz = 0; G.player.grab = null; G.player.dashCharges = G.player.dashMax; G.player.dashRechT = 0; G.player.dashT = 0; G.player.comboIdx = 0; G.player.bufAtk = 0; G.player.bufJump = 0; G.player.bufDash = 0; G.player.galeT = 0; }
       G.bossRef = null; G.combo = 0; G.comboT = 0;
       if (LT.UI && LT.UI.hideGo) LT.UI.hideGo();
     },
@@ -3927,7 +4290,24 @@
     teleport: function (x, d) { if (p()) { p().x = clamp(x, 34, G.roomW - 34); if (d != null) p().d = clamp(d, 0.05, 0.95); } },
     clearFx: function () { G.fx.length = 0; },
     freeze: function (on) { G.__freeze = !!on; return G.__freeze; },
-    setChar: function (c) { G.charId = c; }
+    setChar: function (c) { G.charId = c; },
+    grantRelics: function (ids) {
+      (ids || []).forEach(function (id) { if (LT.UPG_MAP[id]) G.upgrades[id] = Math.max(1, G.upgrades[id] || 0); });
+      LT.recalcStats();
+      return G.synergy ? JSON.parse(JSON.stringify(G.synergy)) : null;
+    },
+    forcePattern: function (name) {
+      var b = G.bossRef;
+      if (!b || !BOSS_PATTERNS[name]) return false;
+      b.forcedPat = name; b.state = 'chase'; b.attackCd = 0.02; b.curPat = null;
+      return true;
+    },
+    enrageBoss: function () {
+      var b = G.bossRef;
+      if (!b) return false;
+      if (b.phase === 1) b.hp = Math.min(b.hp, b.maxHp * 0.5);
+      return true;
+    }
   };
 
   /* reset hooks used by UI restart */
@@ -5583,7 +5963,7 @@
 
   var UI = LT.UI = {
     selChar: 'kai', screen: null, bossId: 0, bossRowsN: -1, bossShown: false,
-    _relicHash: '', _rankShown: false, _lastRank: '', _toastT: 0, _bannerT: 0, _cutT: 0, _lineT: 0, _tickSec: -1,
+    _relicHash: '', _synPrev: {}, _lastSynToast: null, _rankShown: false, _lastRank: '', _toastT: 0, _bannerT: 0, _cutT: 0, _lineT: 0, _tickSec: -1,
     boardData: null, boardLoading: false, _lastStart: 0
   };
 
@@ -5734,7 +6114,7 @@
       '<button class="tbtn" id="btnBoard"><svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#ic-trophy"/></svg>' + esc(t('boardBtn')) + '</button>' +
       '</div>' +
       '<div class="title-hint">' + t('hint') + '<br>' + esc(t('hint2')) + '</div>' +
-      '<div class="title-best">' + (G().best ? esc(t('bestFmt', { s: G().best })) : '') + '</div>' +
+      '<div class="title-best">' + bestLineHtml() + '</div>' +
       '</div></div>'
     );
     UI.screen = 'title';
@@ -5783,6 +6163,23 @@
     document.getElementById('app').setAttribute('data-char', charId);
     if (el.hudPortrait) el.hudPortrait.src = def.cutin;
     if (el.hudChar) el.hudChar.textContent = def.name;
+  }
+
+  function bestLineHtml() {
+    var g = G(), parts = [];
+    if (g.best) parts.push(esc(t('bestFmt', { s: g.best })));
+    if (g.bestRank) parts.push(esc(t('bestRankFmt', { r: g.bestRank })));
+    if (g.bestCombo) parts.push(esc(t('bestComboFmt', { c: g.bestCombo })));
+    return parts.join(' · ');
+  }
+  function endBestHtml(end) {
+    var g = G(), parts = [];
+    var nr = (end && end.newRecord) || {};
+    if (g.best) parts.push('<span class="' + (nr.score ? 'nr' : '') + '">' + esc(t('bestFmt', { s: g.best })) + (nr.score ? '<span class="nr-mini">NEW</span>' : '') + '</span>');
+    if (g.bestRank) parts.push('<span class="' + (nr.rank ? 'nr' : '') + '">' + esc(t('bestRankFmt', { r: g.bestRank })) + (nr.rank ? '<span class="nr-mini">NEW</span>' : '') + '</span>');
+    if (g.bestCombo) parts.push('<span class="' + (nr.combo ? 'nr' : '') + '">' + esc(t('bestComboFmt', { c: g.bestCombo })) + (nr.combo ? '<span class="nr-mini">NEW</span>' : '') + '</span>');
+    var any = nr.score || nr.combo || nr.rank;
+    return '<div class="end-best" id="endBest">' + parts.join(' · ') + (any ? '<span class="nr-badge">' + esc(t('newRecord')) + '</span>' : '') + '</div>';
   }
 
   /* ══════════ clear settlement ══════════ */
@@ -5979,6 +6376,7 @@
       '<div class="ebox"><span>' + esc(t('endHits')) + '</span><b>' + (end.hits || 0) + '</b></div>' +
       '<div class="ebox"><span>' + esc(t('endShards')) + '</span><b class="gold">+' + end.shards + '</b></div>' +
       '</div>' +
+      endBestHtml(end) +
       (upgHtml ? '<div class="upg-list">' + upgHtml + '</div>' : '') +
       '<div class="lb-form"><input id="lbNick" maxlength="16" placeholder="' + esc(t('endNick')) + '" value="' + esc(LT.store.get('player_nick', '')) + '" /><button class="btn small gold" id="btnSubmit">' + esc(t('endSubmit')) + '</button></div>' +
       '<div class="lb-note" id="lbNote"></div>' +
@@ -6183,9 +6581,20 @@
   function syncRelicBar() {
     var g = G();
     var ids = Object.keys(g.upgrades || {}).filter(function (id) { return g.upgrades[id] > 0; });
-    var hash = ids.map(function (id) { return id + ':' + g.upgrades[id]; }).join(',');
+    var syn = g.synergy || { counts: {}, active: {} };
+    var synSig = LT.SYNERGY.map(function (sy) { return sy.id + ':' + (syn.counts[sy.id] || 0) + '>' + (syn.active[sy.id] || 0); }).join('|');
+    var hash = ids.map(function (id) { return id + ':' + g.upgrades[id]; }).join(',') + '#' + synSig;
     if (hash === UI._relicHash) return;
     UI._relicHash = hash;
+    // detect newly activated synergy tier → toast + center flash
+    var prev = UI._synPrev || {};
+    var gave = null;
+    LT.SYNERGY.forEach(function (sy) {
+      var now = syn.active[sy.id] || 0;
+      if (now >= 2 && now > (prev[sy.id] || 0)) gave = { s: sy, n: now };
+    });
+    UI._synPrev = {};
+    LT.SYNERGY.forEach(function (sy) { UI._synPrev[sy.id] = syn.active[sy.id] || 0; });
     var h = '';
     var n = 0;
     ids.forEach(function (id) {
@@ -6193,7 +6602,27 @@
       n += g.upgrades[id];
       h += '<span class="relic r-' + u.rarity + '" title="' + esc(L(u.name)) + '"><svg fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><use href="#' + u.icon + '"/></svg><b>' + g.upgrades[id] + '</b></span>';
     });
-    el.relicBar.innerHTML = '<span class="rlabel">' + esc(n ? t('relicsFmt', { n: n }) : t('relicNone')) + '</span>' + h;
+    var sh = '';
+    LT.SYNERGY.forEach(function (sy) {
+      var cnt = syn.counts[sy.id] || 0, tier = syn.active[sy.id] || 0;
+      if (cnt <= 0) return;
+      var tipTxt = L(tier >= 3 ? sy.bonus3 : tier >= 2 ? sy.bonus2 : sy.tip);
+      sh += '<span class="syn-chip' + (tier ? ' on' : '') + (tier >= 3 ? ' max' : '') + '" data-syn="' + sy.id + '" data-tier="' + tier + '" style="--sc:' + sy.color + '" title="' + esc(L(sy.name) + ' — ' + tipTxt) + '"><i>' + sy.icon + '</i>' + esc(L(sy.name)) + '<span class="cnt">' + cnt + '/3</span></span>';
+    });
+    el.relicBar.innerHTML = '<span class="rlabel">' + esc(n ? t('relicsFmt', { n: n }) : t('relicNone')) + '</span>' + h + sh;
+    if (gave) {
+      var msg = LT.fmt(t('synergyToast'), { icon: gave.s.icon, name: L(gave.s.name), n: gave.n });
+      UI.toast(msg);
+      if (UI.flashCenter) UI.flashCenter(gave.s.icon + ' ' + L(gave.s.name) + ' ' + gave.n + 'SET', gave.s.color, 22);
+      if (LT.Sfx) LT.Sfx.card();
+      UI._lastSynToast = { set: gave.s.id, tier: gave.n, text: msg };
+      var chips = el.relicBar.querySelectorAll('.syn-chip.on');
+      if (chips.length) {
+        var c = chips[chips.length - 1];
+        c.classList.add('pop');
+        setTimeout(function () { c.classList.remove('pop'); }, 500);
+      }
+    }
   }
 
   function syncRankPanel() {
