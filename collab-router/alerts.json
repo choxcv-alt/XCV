@@ -1,7 +1,7 @@
 {
   "schema": "xcv-collab-alerts/v1",
-  "updatedAt": "2026-12-20",
-  "updatedAtKST": "2026-12-20T10:15:00+09:00",
+  "updatedAt": "2026-12-21",
+  "updatedAtKST": "2026-12-21T10:15:00+09:00",
   "schedule": "매일 오전 10시 자동 업데이트",
   "note": "매일 오전 10시 스케줄이 웹 검색으로 실제 공지·운행정보를 확인해 갱신합니다. 확인되지 않은 도시는 지어내지 않고 status:normal(정상 운행 (공지 미확인))으로 둡니다.",
   "countries": {
@@ -10,34 +10,37 @@
       "label": "한국",
       "native": "대한민국",
       "status": "alerts",
-      "note": "서울: 12.20(일) 대한의사협회 등 여의도 집회로 국회의사당역 2번 출구 버스정류장(19-132·842) 09:00~14:00 폐쇄·임시정류장 운영, 의사당대로 하위 2개차로 통제(11:00~13:00), 14:00~17:00 의사당역→여야당사 행진(2개차로). 12.19~20 가양대교·잠실대교 도로열선 공사, 12.20 00:00~04:00 성수대교 정밀안전진단 통제. 서울 지하철은 10:15 기준 운행 장애 공지 없음. 남부터미널역 4-1·4-2 출구 폐쇄(~12.31). 부산·대구·대전·광주 공지 미확인.",
+      "note": "서울: 12.21(월) 을지로2가(IBK기업은행 본점 앞 11:30~12:30)·여의도 민주당사 앞(14:00~15:00)·서초동 정곡빌딩(13:00~15:00)·효자동 사랑채(17:00~19:00) 등 집회·행진 다수(서울경찰청 공지). 신논현역→교대역 행진 14:00~, 영등포역·홍대·광화문 일대 산발 집회. 월드컵대교 북단 F램프 도로열선 공사 20:00~06:00(~12.31), 3호선 남부터미널역 4-1·4-2 출구 폐쇄(~12.31). 서울 지하철은 10:00 기준 운행 장애 공지 없음. 12.20 여의도·성수대교·가양대교·잠실대교 통제는 종료. 부산·대구·대전·광주 공지 미확인.",
       "alerts": [
         {
-          "id": "kr-seoul-yeouido-assembly-1220",
+          "id": "kr-seoul-assemblies-1221",
           "city": "seoul",
           "cityLabel": "서울",
-          "status": "detour",
-          "mode": "bus",
-          "severity": "high",
+          "status": "delay",
+          "mode": "road",
+          "severity": "medium",
           "lines": [],
           "stations": [
-            "국회의사당"
+            "을지로2가",
+            "여의도",
+            "서초",
+            "효자동"
           ],
-          "delayMin": 8,
+          "delayMin": 4,
           "blocksLine": false,
           "affectsRouting": true,
-          "validFrom": "2026-12-20",
-          "validUntil": "2026-12-20",
-          "title": "12.20.(일) 여의도 집회 — 국회의사당역 2번 출구 버스정류장 폐쇄·임시정류장",
-          "detail": "대한의사협회 집회(11:00~13:00, 의사당대로 2번 출구 앞 2개차로·유동적). 무대 설치·철거로 국회의사당역 2번 출구 버스정류장(19-132, 842)이 09:00~14:00 폐쇄, 정류장을 지난 무대 뒤편에 임시정류장 운영. 의사당대로 국회앞지하차도→국회앞교차로 하위 2개차로 통제(상위 2개차로 소통). 경기버스 G7625 무정차(파주시 공지). 14:00~17:00 서울경찰청 집회·행진: 국회의사당역 2번출구앞→은행로→국회대로74길→국민의힘당사→더불어민주당사(2개차로).",
-          "detour": "임시정류장 또는 인근 정류장 이용. 의사당대로는 상위 차로·보조도로 이용, 9호선 국회의사당역 이용.",
-          "source": "https://www.wheretrain.com/alerts/537",
-          "sourceName": "어디GO (서울시 TOPIS·서울 버스 공지, 12.17)",
+          "validFrom": "2026-12-21",
+          "validUntil": "2026-12-21",
+          "title": "12.21(월) 서울 집회·행진 — 을지로2가·여의도·서초·효자동 등 교통 혼잡",
+          "detail": "서울경찰청 '오늘의 주요집회' 공지(12.21): 11:30~12:30 IBK기업은행 본점 앞(을지로2가) 2,000명, 13:00~15:00 정곡빌딩 남관 앞(서초동) 500명, 14:00~15:00 민주당사 앞(여의도) 2,000명, 17:00~19:00 사랑채 동측 건너편(효자동) 500명. 뉴시스 사회일정(12.21): 여의도 국회 1·2문·민주노총·KB국민은행 신관·금감원 앞 오전~오후 집회, 자유고교연합 신논현역 7출→교대역 7출 행진(14:00~15:00)·교대역 7출 집회(15:40), 영등포역 앞(17:00), 홍대 레드로드 R2 앞(18:00), 고궁박물관 남측(18:00), 남대문로 그레이츠숭례 앞(10:00~17:00), 청량리·잠실역·역삼역·노량진역·삼선동 등 산발 집회.",
+          "detour": "여의도·을지로·서초·광화문·영등포·홍대 방면 버스 지연·우회 가능, 지하철 이용 권장.",
+          "source": "https://ghmun.com/traffic",
+          "sourceName": "서울경찰청 교통정보 (GHMUN 집회·도로 통제 지도) · 뉴시스 사회일정 (12.21)",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
-          "id": "kr-seoul-other-assemblies-1220",
+          "id": "kr-seoul-worldcup-bridge-roadwork",
           "city": "seoul",
           "cityLabel": "서울",
           "status": "delay",
@@ -45,62 +48,18 @@
           "severity": "low",
           "lines": [],
           "stations": [],
-          "delayMin": 3,
+          "delayMin": 2,
           "blocksLine": false,
           "affectsRouting": true,
-          "validFrom": "2026-12-20",
-          "validUntil": "2026-12-20",
-          "title": "12.20.(일) 도심 집회·행진 — 청와대~대한문·한국은행앞 등 1개차로 통제",
-          "detail": "서울경찰청 12.20 집회정보: 11:00~13:00 동화면세점 앞(인도), 14:00~17:00 청와대 사랑채 동측→정부서울청사→광화문→세종대로사거리→덕수궁 대한문 행진(1개차로), 16:00~18:00 한국은행 앞(1개차로), 09:30~11:00 오류동 평강제일교회 앞(이면도로). 12.19(토) 여의도·강남 집회 관련 버스 공지는 12.19 종료.",
-          "detour": "광화문·세종대로 일대 버스 지연 가능, 지하철 이용 권장.",
-          "source": "https://pf.kakao.com/_xbxfxmgM",
-          "sourceName": "서울경찰청 교통정보 (서울경찰교통정보 채널, 12.20)",
+          "validFrom": "2026-12-14",
+          "validUntil": "2026-12-31",
+          "title": "월드컵대교 북단 F램프 도로열선 공사 — 매일 20:00~06:00 통제 (~12.31)",
+          "detail": "월드컵대교 북단 램프(F) 도로열선시스템 설치로 12.14~12.31 매일 20:00~06:00 통제. 증산로→월드컵대교 유턴 구간→증산로(마포경찰서) 부분적 통제, 내부순환로·강변북로→월드컵대교 북단 램프(F)→증산로(마포경찰서) 전면 통제.",
+          "detour": "야간 시간대 월드컵대교 북단 F램프 대신 성산대교·가양대교 또는 지하철 6호선 이용.",
+          "source": "https://www.wheretrain.com/alerts/532",
+          "sourceName": "어디GO (서울시 TOPIS·서울 도로 공지, 12.14)",
           "verified": true,
-          "checkedAt": "2026-12-20"
-        },
-        {
-          "id": "kr-seoul-gayang-jamsil-bridge-roadwork",
-          "city": "seoul",
-          "cityLabel": "서울",
-          "status": "delay",
-          "mode": "road",
-          "severity": "medium",
-          "lines": [],
-          "stations": [],
-          "delayMin": 5,
-          "blocksLine": false,
-          "affectsRouting": true,
-          "validFrom": "2026-12-19",
-          "validUntil": "2026-12-20",
-          "title": "가양대교·잠실대교 도로열선 공사 — 12.20까지 교통통제",
-          "detail": "12.19(토)~12.20(일) 가양대교 도로열선시스템 설치로 교통통제. 잠실대교도 12.17~12.20 매일 22:00~06:00 도로열선 공사로 강변북로 구리 방향→잠실대교 북단 연결로가 전면 통제. 강서·마포·송파 방면 버스 지연 예상.",
-          "detour": "가양대교·잠실대교 대신 인근 교량·지하철 이용 권장.",
-          "source": "https://www.bntnews.co.kr/article/view/bnt202612190010",
-          "sourceName": "bnt뉴스 (2026-12-19) · 서울시 TOPIS·어디GO 운행정보",
-          "verified": true,
-          "checkedAt": "2026-12-20"
-        },
-        {
-          "id": "kr-seoul-seongsu-bridge-inspection",
-          "city": "seoul",
-          "cityLabel": "서울",
-          "status": "delay",
-          "mode": "road",
-          "severity": "medium",
-          "lines": [],
-          "stations": [],
-          "delayMin": 3,
-          "blocksLine": false,
-          "affectsRouting": true,
-          "validFrom": "2026-12-20",
-          "validUntil": "2026-12-20",
-          "title": "12.20 성수대교 정밀안전진단(재하시험) — 00:00~04:00 교통통제",
-          "detail": "성수대교 정밀안전진단 및 실태조사 용역으로 12.20(일) 00:00~04:00 통제. 본선(성수동↔압구정동 양방향) 1·2차선 상시통제·3차선 부분통제(10분 차단/10분 통행), 북단 C·F램프 및 남단 B·D램프 부분적 전면통제.",
-          "detour": "심야 시간대 성수대교 대신 영동대교·동호대교·지하철 2호선 이용.",
-          "source": "https://www.wheretrain.com/alerts/539",
-          "sourceName": "어디GO (서울시 TOPIS·서울 도로 공지, 12.18)",
-          "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
           "id": "kr-seoul-nambu-exit-closure",
@@ -126,10 +85,10 @@
           "source": "https://seoulzine.com/12623",
           "sourceName": "서울진 (Seoul Zine, 2026-10-21)",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
-          "id": "kr-seoul-subway-normal-1220",
+          "id": "kr-seoul-subway-normal-1221",
           "city": "seoul",
           "cityLabel": "서울",
           "status": "info",
@@ -140,14 +99,14 @@
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "validFrom": "2026-12-20",
-          "validUntil": "2026-12-20",
-          "title": "서울 지하철 정상 운행 — 12.20 10:15 기준 운행 장애 공지 없음",
-          "detail": "12.20 10:15 기준 서울교통공사·TOPIS 운행정보에 지하철 지연·무정차·운휴 공지 없음(1~9호선·수인분당·신분당·경의중앙 등). 12.18 2호선 신대방~합정 신호장애는 복구 완료, 5호선 굽은다리역 무정차는 12.18 종료, 12.14 1호선 창동~의정부 중단도 정상화.",
+          "validFrom": "2026-12-21",
+          "validUntil": "2026-12-21",
+          "title": "서울 지하철 정상 운행 — 12.21 10:00 기준 운행 장애 공지 없음",
+          "detail": "12.21 10:00 기준 서울교통공사·TOPIS·코레일 운행정보에 지하철 지연·무정차·운휴 공지 없음. 실시간 노선 정보(1·2·6·9호선 등)도 지연 없음. 12.18 5호선 굽은다리역 무정차, 12.14 1호선 창동~의정부 운행 중지는 종료됨.",
           "source": "https://www.wheretrain.com/alerts",
-          "sourceName": "어디GO (서울교통공사·서울시 TOPIS 운행정보 목록)",
+          "sourceName": "어디GO (서울교통공사·서울시 TOPIS 운행정보 목록, 12.21)",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
           "id": "kr-busan-normal",
@@ -157,13 +116,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 부산교통공사 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 부산교통공사 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -174,13 +133,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 대구도시철도 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 대구도시철도 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -191,13 +150,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 대전교통공사 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 대전교통공사 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -208,13 +167,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 광주교통공사 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 광주교통공사 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         }
       ]
@@ -224,109 +183,117 @@
       "label": "일본",
       "native": "日本",
       "status": "alerts",
-      "note": "도쿄: 10:15 기준 도쿄메트로 9개 노선과 도에이 미타·신주쿠·오에도선 정상. 도에이 아사쿠사선은 07:47頃 京成本線내 인신사고로 押上 방면 다이어 지연. JR 青梅線(青梅~奥多摩)은 12/20 18:00頃부터 폭설 전망으로 운전 중지 예정. 치요다선 직통 특급 メトロはこね·えのしま 91·93호는 小田急선 인신사고로 운휴. 신주쿠역 서쪽 지하 연락통로 공사(~2027.01.31). 오사카·교토·나고야·후쿠오카·삿포로·요코하마·고베·센다이 10:16 기준 사고·지연 정보 없음.",
+      "note": "도쿄(12.21 10:00 JST): 도쿄메트로 히비야·도자이·유라쿠초·한조몬·난보쿠·후쿠토신선 일부 열차 지연, 치요다선은 06:51頃 小田急 오다와라선 開成駅 고객 구호 영향으로 다이어乱れ. 도에이 미타선은 高島平駅 안전확인으로 다이어乱れ, 아사쿠사선은 09:01 蔵前駅 급환자 구호 후 09:40 평상 복귀(신주쿠·오에도 정상). JR 주오쾌속·오메선·도카이도신칸센 등 대설·여파 지연, 도큐 메구로·이케가미선 등 연쇄 지연. 오사카·교토·나고야·후쿠오카·삿포로·요코하마·고베·센다이 공지 미확인.",
       "alerts": [
         {
-          "id": "jp-tokyo-asakusa-delay",
+          "id": "jp-tokyo-metro-delays-1221",
+          "city": "tokyo",
+          "cityLabel": "도쿄",
+          "status": "delay",
+          "mode": "subway",
+          "severity": "low",
+          "lines": [
+            "히비야",
+            "도자이",
+            "유라쿠초",
+            "한조몬",
+            "난보쿠",
+            "후쿠토신"
+          ],
+          "stations": [],
+          "delayMin": 3,
+          "blocksLine": false,
+          "affectsRouting": true,
+          "validFrom": "2026-12-21",
+          "validUntil": "2026-12-21",
+          "title": "도쿄메트로 6개 노선 일부 열차 지연 — 히비야·도자이·유라쿠초·한조몬·난보쿠·후쿠토신",
+          "detail": "12.21 10:00 JST 기준 도쿄메트로 히비야·도자이·유라쿠초·한조몬·난보쿠·후쿠토신선에 '일부의 열차에 일부 지연' 안내. 긴자·마루노우치선은 평시 운행. 치요다선 다이어乱れ는 별도 항목 참고.",
+          "detour": "해당 노선 이용 시 정차역·운행 간격 확인.",
+          "source": "https://transit.yucts.com/jp/status",
+          "sourceName": "YUCTS Transit (도쿄메트로·도에이 ODPT 운행정보, 12.21 10:00 JST) · Delayed Trains",
+          "verified": true,
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "id": "jp-tokyo-chiyoda-delay-1221",
           "city": "tokyo",
           "cityLabel": "도쿄",
           "status": "delay",
           "mode": "subway",
           "severity": "medium",
           "lines": [
-            "아사쿠사"
+            "치요다"
           ],
           "stations": [
-            "오시아게 (押上)"
+            "요요기우에하라",
+            "마치다"
           ],
           "delayMin": 5,
           "blocksLine": false,
           "affectsRouting": true,
-          "validFrom": "2026-12-20",
-          "validUntil": "2026-12-20",
-          "title": "도에이 아사쿠사선 다이어 지연 — 押上 방면 (07:47 京成本線내 인신사고)",
-          "detail": "12/20 07:47頃 京成本線(京成線)내 인신사고 영향으로 아사쿠사선 押上 방면 행 열차 다이어가 지연(09:55 갱신). 도쿄메트로 9개 노선과 도에이 미타·신주쿠·오에도선은 정상(15분 이상 지연 없음). 京成本線은 09:45頃 ほぼ平常運転, 京急線 09:50 平常運転.",
-          "detour": "押上·아사쿠사 방면은 도쿄메트로 긴자선·히비야선 또는 京成押上線 대체 경로 확인.",
-          "source": "https://transit.yahoo.co.jp/diainfo/pref/13",
-          "sourceName": "Yahoo!路線情報 도쿄 운행정보 (12.20 10:14) · NAVITIME·YUCTS",
+          "validFrom": "2026-12-21",
+          "validUntil": "2026-12-21",
+          "title": "치요다선 다이어乱れ — 06:51頃 小田急小田原線 開成駅 고객 구호 영향",
+          "detail": "06:51頃 小田急小田原線 開成駅でのお客様救護の影響で、치요다선 다이어乱れ(10:00 JST 기준 계속). 오다큐 오다와라선·다마선도 06:51頃 開成駅 구호 활동 영향으로 다이어乱れ, 常磐線(각停)·東急 메구로선 등에도 여파 지연.",
+          "detour": "오다큐 직통·요요기우에하라 환승 이용 시 지연 여유 확보, JR 주오선·도요코선 대체 검토.",
+          "source": "https://transit.yucts.com/jp/status",
+          "sourceName": "YUCTS Transit · YAHOO!路線情報 도쿄 운행정보 (12.21 10:00)",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
-          "id": "jp-tokyo-ome-line-suspension",
+          "id": "jp-tokyo-mita-delay-1221",
           "city": "tokyo",
           "cityLabel": "도쿄",
-          "status": "suspension",
-          "mode": "rail",
-          "severity": "high",
-          "lines": [],
-          "stations": [
-            "오메 (青梅)",
-            "오쿠타마 (奥多摩)"
+          "status": "delay",
+          "mode": "subway",
+          "severity": "medium",
+          "lines": [
+            "미타"
           ],
-          "delayMin": 0,
+          "stations": [
+            "다카시마다이라 (高島平)"
+          ],
+          "delayMin": 5,
+          "blocksLine": false,
+          "affectsRouting": true,
+          "validFrom": "2026-12-21",
+          "validUntil": "2026-12-21",
+          "title": "도에이 미타선 다이어乱れ — 高島平駅 안전확인 (08:57~)",
+          "detail": "08:57頃 高島平駅での安全確認のため 미타선 다이어乱れ(10:00 JST 기준 계속). 도큐 메구로선도 미타선 高島平駅 안전확인 영향으로 하행(히요시 방면) 일부 열차 지연, 도큐 신요코하마선도 여파 지연. 도에이 아사쿠사선은 09:01頃 蔵前駅 급환자 구호로 다이어乱れ 후 09:40 평상 운행 복귀. 신주쿠·오에도선은 지연 없음.",
+          "detour": "미타선 이용 시 여유 확보, 도큐 메구로선 하행 환승 시 지연 가능.",
+          "source": "https://www.kotsu.metro.tokyo.jp/eng/operation_status/",
+          "sourceName": "도에이 교통국 운행정보 (12.21 10:00) · ODPT TrainInformation",
+          "verified": true,
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "id": "jp-tokyo-jr-snow-delay-1221",
+          "city": "tokyo",
+          "cityLabel": "도쿄",
+          "status": "delay",
+          "mode": "rail",
+          "severity": "medium",
+          "lines": [
+            "주오 쾌속",
+            "오메"
+          ],
+          "stations": [
+            "立川",
+            "奥多摩"
+          ],
+          "delayMin": 5,
           "blocksLine": false,
           "affectsRouting": false,
           "validFrom": "2026-12-20",
           "validUntil": "2026-12-21",
-          "title": "JR 青梅線 青梅 ↔ 奥多摩 18:00頃부터 운전 중지 예정 — 폭설 전망",
-          "detail": "JR東日本: 大雪 예상으로 12/20(일) 18:00頃부터 青梅線 青梅~奥多摩 구간 운전 중지 예정(10:14 기준). 12/20~21 関東甲信·静岡 산간 중심 대설 전망으로 JR特急 あずさ·かいじ 등 운휴, 東武線 등도 지연·운휴 가능성 공지. 東京메트로·도에이 지하철 주요 노선은 현재 정상.",
-          "detour": "오쿠타마 방면은 대체 교통 확인, JR東日本 運行情報 최신 확인.",
-          "source": "https://transit.yahoo.co.jp/diainfo/pref/13",
-          "sourceName": "Yahoo!路線情報 도쿄 운행정보 · densha.tokyo · NHK (12.20)",
+          "title": "JR 주오쾌속·오메선 등 대설 영향 지연·일부 운휴 — 12.21 오전",
+          "detail": "12/20부터 이어진 간토 대설 영향으로 中央線(快速) 도쿄~다카오 구간 일부 열차 지연·운휴(09:50 갱신), 青梅線 立川~青梅 일부 지연(09:05), 青梅~奥多摩은 09:05 평상 운행 복귀. 常磐선(각停)·우쓰노미야선·쇼난신주쿠라인·사이쿄선·린카이선·도큐 이케가미선 등도 각종 여파로 지연. 도카이도신칸센 하행 일부 지연(산요 신호 고장 여파). 12/20~21 폭설 예보로 도부·세이부 등도 지연·운휴 가능성 안내.",
+          "detour": "JR 이용 전 運行情報 확인, 대설 구간은 대체 교통·시간 여유 확보.",
+          "source": "https://www.navitime.co.jp/traininfo/prefecture/result?address=13",
+          "sourceName": "NAVITIME 도쿄 운행정보 (12.21 09:55) · densha.tokyo",
           "verified": true,
-          "checkedAt": "2026-12-20"
-        },
-        {
-          "id": "jp-tokyo-chiyoda-through-express",
-          "city": "tokyo",
-          "cityLabel": "도쿄",
-          "status": "info",
-          "mode": "rail",
-          "severity": "low",
-          "lines": [
-            "치요다"
-          ],
-          "stations": [],
-          "delayMin": 0,
-          "blocksLine": false,
-          "affectsRouting": false,
-          "validFrom": "2026-12-20",
-          "validUntil": "2026-12-20",
-          "title": "치요다선 직통 특급 メトロはこね·えのしま 91·93호 운휴 (小田急선 인신사고)",
-          "detail": "06:37頃 小田急小田原線 足柄~小田原 간 인신사고로 치요다선 직통 특급 メトロはこね·えのしま 91·93호가 운휴(10:15 기준). 치요다선 보통 열차는 平常運転. 小田急線は 09:25頃 ほぼ平常運転.",
-          "detour": "하코네·에도 방면은 소다이선 대체편·버스 확인.",
-          "source": "https://densha.tokyo/ja/",
-          "sourceName": "densha.tokyo 도쿄 운행정보 (12.20 10:15) · Delayed Trains",
-          "verified": true,
-          "checkedAt": "2026-12-20"
-        },
-        {
-          "id": "jp-tokyo-shinjuku-west-passage",
-          "city": "tokyo",
-          "cityLabel": "도쿄",
-          "status": "construction",
-          "mode": "subway",
-          "severity": "low",
-          "lines": [
-            "마루노우치",
-            "오에도"
-          ],
-          "stations": [
-            "신주쿠 (新宿)"
-          ],
-          "delayMin": 0,
-          "blocksLine": false,
-          "affectsRouting": false,
-          "validFrom": "2026-12-19",
-          "validUntil": "2027-01-31",
-          "title": "신주쿠역 서쪽 지하 연락통로 일부 폐쇄 (12/19 첫차부터)",
-          "detail": "신주쿠역 공사로 서쪽 지하 연락통로 일부가 12/19 첫차부터 변경. 마루노우치선·오에도선 서쪽 개찰과 JR선을 잇는 통로가 닫히고 서측 신설 임시통로를 이용(계단 3곳·경사로). 열차 운행은 정상.",
-          "detour": "서측 신설 임시통로 이용.",
-          "source": "https://www.watch.impress.co.jp/docs/news/2157859.html",
-          "sourceName": "Impress Watch (2026-11-19)",
-          "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
           "id": "jp-osaka-normal",
@@ -336,13 +303,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 10:16 기준 오사카 메트로·JR西日本 등 平常運転, 확인된 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 10:00 기준 오사카 메트로·JR西日本 등 확인된 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -353,13 +320,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 10:16 기준 교토 시영지하철·JR西日本 등 平常運転, 확인된 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 교토 시영지하철 등 확인된 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -370,13 +337,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 나고야 시영지하철 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 나고야 시영지하철 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -387,13 +354,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 후쿠오카 시영지하철 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 후쿠오카 시영지하철 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -404,13 +371,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 10:16 기준 삿포로 시영지하철·JR北海道 札幌近郊 지연 정보 없음.",
+          "detail": "2026-12-21 기준 삿포로 시영지하철 확인된 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -421,13 +388,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 요코하마 시영지하철 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 요코하마 시영지하철 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -438,13 +405,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 10:16 기준 近畿 지역 사고·지연 정보 없음.",
+          "detail": "2026-12-21 기준 확인된 고베 시영지하철 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -455,13 +422,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 센다이 시영지하철 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 센다이 시영지하철 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         }
       ]
@@ -471,60 +438,36 @@
       "label": "미국",
       "native": "United States",
       "status": "alerts",
-      "note": "뉴욕(MTA Weekender 12.18~21, 12.20 일요일): A Inwood-207 St↔168 St·C 145 St↔168 St 운행 중단(12/18 23:45~12/21 05:00), E W 4 St↔WTC 중단(12/21 05:00까지), L Broadway Junction↔Canarsie-Rockaway Pkwy 중단(12/20 22:00까지). 7호선 도심행 111·103·90·82 St 무정차(~19:00), 브롱스 4호선 16분 간격(10:15~17:45), 상행 2·3호선 로컬. 타 도시 공지 미확인.",
+      "note": "뉴욕(MTA Weekender 12.18~21): 12/21(월) 05:00까지 A Inwood-207 St↔168 St·C 145 St↔168 St, E W 4 St↔WTC 중단, 주말 1·2·3·7호선 감속·F/G 정차 변경. L Broadway Junction↔Canarsie-Rockaway Pkwy는 12/20(일) 22:00 ET(= 12/21 12:00 KST)까지 중단. 12/21(월) 01:30·06:15 ET부터 7호선 Vernon Blvd·Hunters Point Av 승강장 변경·74 St-Broadway 정차 변경, 21:45 ET부터 F/G/A 야간 우회·무정차. 타 도시 공지 미확인.",
       "alerts": [
         {
-          "id": "us-nyc-a-track-replacement",
+          "id": "us-nyc-a-c-track-replacement",
           "city": "nyc",
           "cityLabel": "뉴욕",
           "status": "construction",
           "mode": "subway",
           "severity": "high",
           "lines": [
-            "A"
+            "A",
+            "C"
           ],
           "stations": [
-            "59 St–Columbus Circle",
-            "Inwood-207 St"
+            "Inwood-207 St",
+            "168 St",
+            "145 St"
           ],
           "delayMin": 6,
           "blocksLine": false,
           "affectsRouting": true,
           "validFrom": "2026-12-18",
           "validUntil": "2026-12-21",
-          "title": "A선 트랙 교체 — Inwood-207 St ↔ 168 St 운행 중단 (12/18 23:45 ~ 12/21 05:00)",
-          "detail": "MTA Weekender (Dec 18–21, 12/20 일요일): A선 Inwood-207 St~168 St, C선 145 St~168 St 구간 운행 중단(트랙 교체). A선은 168 St~Queens 구간 운행, C선은 145 St~Euclid Av 구간 운행. 12/20 22:00~23:30 상행 A는 135 St에 정차. 무료 셔틀버스 T221(Broadway)·T220(Fort Washington Av) 운행.",
-          "detour": "무료 셔틀 T221/T220 또는 1호선(168 St~207 St)·C선으로 대체. Washington Heights는 인근 역 이용.",
+          "title": "A·C선 트랙 교체 — 12/21(월) 05:00 ET까지 Inwood-207 St↔168 St·145 St↔168 St 중단",
+          "detail": "MTA Weekender(Dec 18–21): 12/18 23:45~12/21 05:00(현지) 트랙 교체로 A선 Inwood-207 St~168 St, C선 168 St~145 St 구간 운행 중단. A선은 168 St~Queens, C선은 145 St~Euclid Av 구간 운행. 무료 셔틀 T221(Broadway, Inwood-207 St~168 St)·T220(Fort Washington Av, 168 St~190 St) 운행. 상행 A·C는 59 St-Columbus Circle~125 St 로컬·감속, 12/20 22:00~23:30 상행 C는 135 St 무정차. 155·163 St-Amsterdam Av는 C 정차.",
+          "detour": "무료 셔틀 T221/T220 또는 1호선(168 St~207 St)·C선 이용. Washington Heights는 인근 역 이용.",
           "source": "https://www.mta.info/article/mta-weekender-december-18-21-2026",
-          "sourceName": "MTA Weekender: December 18-21, 2026 (Updated Dec 18, 12:45pm) · AP Transit 12-20 01:16",
+          "sourceName": "MTA Weekender: December 18-21, 2026 (Updated Dec 18 12:45pm)",
           "verified": true,
-          "checkedAt": "2026-12-20"
-        },
-        {
-          "id": "us-nyc-l-brooklyn-suspension",
-          "city": "nyc",
-          "cityLabel": "뉴욕",
-          "status": "construction",
-          "mode": "subway",
-          "severity": "medium",
-          "lines": [
-            "L"
-          ],
-          "stations": [
-            "Broadway Junction"
-          ],
-          "delayMin": 5,
-          "blocksLine": false,
-          "affectsRouting": true,
-          "validFrom": "2026-12-19",
-          "validUntil": "2026-12-20",
-          "title": "L선 Broadway Junction ↔ Canarsie-Rockaway Pkwy 운행 중단 (12/19 03:30 ~ 12/20 22:00)",
-          "detail": "주말 트랙 공사로 L선 Broadway Junction~Canarsie-Rockaway Pkwy 구간이 12/20(일) 22:00까지 운행 중단. 무료 셔틀버스 T426(로컬·논스톱) 운행. L선은 8 Av~Broadway Junction 구간만 운행(주간·저녁 약 8분, 심야 12분 간격).",
-          "detour": "무료 T426 셔틀버스 또는 A·J선으로 우회.",
-          "source": "https://www.mta.info/article/mta-weekender-december-18-21-2026",
-          "sourceName": "MTA Weekender: December 18-21, 2026 · AP Transit 12-20",
-          "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
           "id": "us-nyc-e-part-suspension",
@@ -538,24 +481,52 @@
             "C"
           ],
           "stations": [
-            "Spring St",
-            "World Trade Center"
+            "W 4 St–Wash Sq",
+            "World Trade Center",
+            "Spring St"
           ],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": true,
           "validFrom": "2026-12-18",
           "validUntil": "2026-12-21",
-          "title": "E선 W 4 St–Wash Sq ↔ World Trade Center 구간 운행 중단 (12/18 21:45 ~ 12/21 05:00)",
-          "detail": "트랙·구조물 공사로 E선 W 4 St–Wash Sq~World Trade Center 구간 중단. Jamaica Center 방면 E는 W 4 St–Wash Sq에서 F선(루스벨트 아일랜드) 경유 21 St–Queensbridge로 우회. 상행 C선은 Spring St·23 St·50 St 무정차(12/20 일요일 종일). Spring St·WTC/Chambers St는 A·C 등으로 우회.",
-          "detour": "Spring St는 하행 C·E, WTC·Chambers St는 A·C, 4·5호선 등으로 우회.",
-          "source": "https://aptransit.co/city/nyc/alerts",
-          "sourceName": "MTA Planned Service Changes (AP Transit, 2026-12-20 01:16)",
+          "title": "E선 W 4 St–Wash Sq ↔ World Trade Center 구간 운행 중단 (12/21 05:00 ET까지)",
+          "detail": "트랙·구조물 공사로 12/18 21:45~12/21 05:00(현지) E선 W 4 St–Wash Sq~World Trade Center 구간 중단. Manhattan-bound E는 Jamaica Center→W 4 St–Wash Sq 후 F선으로 2 Av 종착, Jamaica Center-bound E는 2 Av~21 St–Queensbridge 구간 F선(루스벨트 아일랜드) 경유. 상행 A·C는 Canal St~59 St-Columbus Circle 급행(Spring St 무정차) 운행.",
+          "detour": "Spring St는 하행 C·E, WTC·Chambers St는 A·C·4·5호선, 2 Av·Lexington Av/53 St는 인근 역·F선 이용.",
+          "source": "https://www.mta.info/article/mta-weekender-december-18-21-2026",
+          "sourceName": "MTA Weekender: December 18-21, 2026 · Mochi P.I. MTA alerts (12-20 20:00 ET)",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
-          "id": "us-nyc-weekend-slow",
+          "id": "us-nyc-l-brooklyn-suspension",
+          "city": "nyc",
+          "cityLabel": "뉴욕",
+          "status": "construction",
+          "mode": "subway",
+          "severity": "medium",
+          "lines": [
+            "L"
+          ],
+          "stations": [
+            "Broadway Junction",
+            "Canarsie-Rockaway Pkwy"
+          ],
+          "delayMin": 4,
+          "blocksLine": false,
+          "affectsRouting": true,
+          "validFrom": "2026-12-19",
+          "validUntil": "2026-12-21",
+          "title": "L선 Broadway Junction ↔ Canarsie-Rockaway Pkwy 운행 중단 (현지 12/20 22:00까지)",
+          "detail": "주말 트랙 공사로 L선 Broadway Junction~Canarsie-Rockaway Pkwy 구간이 현지 12/20(일) 22:00(= 12/21 12:00 KST)까지 운행 중단. 무료 셔틀버스 T426(로컬·논스톱) 운행. L선은 8 Av~Broadway Junction 구간만 운행(주간·저녁 약 8분, 심야 12분 간격).",
+          "detour": "무료 T426 셔틀버스 또는 A·J선으로 우회.",
+          "source": "https://www.mta.info/article/mta-weekender-december-18-21-2026",
+          "sourceName": "MTA Weekender: December 18-21, 2026",
+          "verified": true,
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "id": "us-nyc-weekend-changes-wrap",
           "city": "nyc",
           "cityLabel": "뉴욕",
           "status": "delay",
@@ -565,51 +536,120 @@
             "1",
             "2",
             "3",
-            "7"
+            "4",
+            "5",
+            "6",
+            "7",
+            "D",
+            "F",
+            "G"
           ],
-          "stations": [
-            "Times Sq–42 St"
-          ],
+          "stations": [],
           "delayMin": 3,
           "blocksLine": false,
           "affectsRouting": true,
-          "validFrom": "2026-12-19",
+          "validFrom": "2026-12-18",
           "validUntil": "2026-12-21",
-          "title": "주말 1·2·3·7호선 감속 — 상행 2·3호선 Times Sq~96 St 로컬, 7호선 4개 역 무정차(~19:00)",
-          "detail": "상행 2·3호선이 Times Sq–42 St~96 St 구간 로컬 운행(주말 2·3호선 약 12분 간격), A선도 상행 59 St–Columbus Circle~125 St 로컬·감속. 하행 1호선 125 St 무정차(2027년 1분기까지 역 개선 공사). 7호선 Manhattan 방면은 12/20(일) 19:00까지 111 St·103 St·90 St·82 St 무정차, Junction Blvd는 Flushing 방면 승강장 승차, Mets-Willets Point는 급행 승강장 승차.",
-          "detour": "1·2·3·7호선 이용 시 정차역 변경 확인. 인근 역 도보 환승.",
-          "source": "https://aptransit.co/city/nyc/alerts",
-          "sourceName": "MTA Planned Service Changes (AP Transit, 2026-12-20 01:16) · West Side Rag (12-14)",
+          "title": "주말 공사 잔여 변경 (12/21 05:00 ET까지) — 1·2·3호선 감속, 7호선 4역 무정차, F/G 일부 무정차",
+          "detail": "MTA Weekender(Dec 18–21) 중 12/21 05:00(현지)까지: 상행 2·3호선 Times Sq–42 St~96 St 로컬·약 12분 간격(서행 구간), 1호선 감속. 하행 1호선 125 St 무정차(2027년 1분기까지 역 개선). 7호선 Manhattan 방면은 12/20 19:00 이후 정상. Coney Island 방면 F는 Fort Hamilton Pkwy·50 St·55 St 무정차, Norwood 방면 D는 170 St·174-175 Sts·182-183 Sts 무정차. 브롱스 4호선 16분 간격·6호선 급행(12/20 17:45 종료).",
+          "detour": "1·2·3호선 이용 시 정차역·간격 확인, 인근 역 도보 환승.",
+          "source": "https://www.mta.info/article/mta-weekender-december-18-21-2026",
+          "sourceName": "MTA Weekender: December 18-21, 2026 · West Side Rag (12-14)",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
-          "id": "us-nyc-bronx-4-16min",
+          "id": "us-nyc-7-monday-changes",
+          "city": "nyc",
+          "cityLabel": "뉴욕",
+          "status": "info",
+          "mode": "subway",
+          "severity": "low",
+          "lines": [
+            "7"
+          ],
+          "stations": [
+            "Vernon Blvd-Jackson Av",
+            "Hunters Point Av",
+            "74 St-Broadway"
+          ],
+          "delayMin": 0,
+          "blocksLine": false,
+          "affectsRouting": true,
+          "validFrom": "2026-12-21",
+          "validUntil": "2026-12-21",
+          "title": "7호선 12/21(월) 승강장·정차 변경 — Vernon Blvd·Hunters Point Av, 74 St-Broadway",
+          "detail": "현지 12/21(월) 01:30~ Queens의 Vernon Blvd-Jackson Av·Hunters Point Av에서 모든 7호선은 Manhattan-bound 승강장에서 승차(Steinway Tunnel 신호 유지보수). 06:15~ Manhattan-bound 7·7X local/express는 74 St-Broadway 정차, Flushing-bound 7X 급행은 74 St-Broadway 무정차(Flushing-bound 7 local은 정차). 74 St-Broadway 환승은 Woodside-61 St에서 Flushing-bound 7 local 환승.",
+          "detour": "Flushing-bound 7X 이용 시 74 St-Broadway 대신 Junction Blvd에서 Manhattan-bound 7·7X로 환승.",
+          "source": "https://mochipi.com/agents/alerts",
+          "sourceName": "MTA Planned Service Changes (Mochi P.I. alerts, 12-20 20:00 ET)",
+          "verified": true,
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "id": "us-nyc-monday-night-fga-reroute",
+          "city": "nyc",
+          "cityLabel": "뉴욕",
+          "status": "delay",
+          "mode": "subway",
+          "severity": "medium",
+          "lines": [
+            "F",
+            "G",
+            "A"
+          ],
+          "stations": [
+            "4 Av-9 St",
+            "15 St-Prospect Park",
+            "Fort Hamilton Pkwy",
+            "Broadway-Lafayette St"
+          ],
+          "delayMin": 4,
+          "blocksLine": false,
+          "affectsRouting": true,
+          "validFrom": "2026-12-21",
+          "validUntil": "2026-12-22",
+          "title": "12/21(월) 야간 F·G Brooklyn 무정차·A·F 상호 우회 (현지 21:45~)",
+          "detail": "현지 12/21(월) 21:45~ 트랙 교체: Brooklyn에서 Coney Island 방면 F·Church Av 방면 G가 4 Av-9 St·15 St-Prospect Park·Fort Hamilton Pkwy 무정차. 22:45~ Jamaica 방면 F는 Jay St-MetroTech~W 4 St-Wash Sq 구간 A선 경유(York St·East Broadway·Delancey St-Essex St·2 Av·Broadway-Lafayette St 무정차), Queens 방면 A는 W 4 St-Wash Sq~Jay St-MetroTech 구간 F선 경유(Spring St·Canal St·Chambers St·Fulton St·High St 무정차). 12/21~24(월~목) 22:45~05:00.",
+          "detour": "York St는 High St A·C, East Broadway·2 Av는 Coney Island 방면 F, Delancey St-Essex St는 J, Broadway-Lafayette St는 D 또는 Coney Island 방면 F 이용.",
+          "source": "https://mochipi.com/agents/alerts",
+          "sourceName": "MTA Planned Service Changes (Mochi P.I. alerts, 12-20 20:00 ET)",
+          "verified": true,
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "id": "us-nyc-monday-night-other-works",
           "city": "nyc",
           "cityLabel": "뉴욕",
           "status": "delay",
           "mode": "subway",
           "severity": "low",
           "lines": [
-            "4",
+            "D",
             "5",
-            "6"
+            "2",
+            "E",
+            "F",
+            "SIR"
           ],
           "stations": [
-            "125 St"
+            "Norwood-205 St",
+            "Dyre Av",
+            "E 180 St",
+            "Briarwood"
           ],
-          "delayMin": 4,
+          "delayMin": 3,
           "blocksLine": false,
           "affectsRouting": true,
-          "validFrom": "2026-12-20",
-          "validUntil": "2026-12-20",
-          "title": "브롱스 4호선 16분 간격·5·6호선 급행 변경 (12/20 10:15~17:45)",
-          "detail": "12/20(일) 10:15~17:45 브롱스에서 4호선이 약 16분 간격으로 운행(일부 북행 4호선은 125 St 종착 후 3 Av/138 St 6호선역으로 우회, 125 St에서 Woodlawn 방면 4호선 환승). 6호선 Pelham Bay Park 방면은 3 Av-138 St~Hunts Point Av 급행, 5호선 Manhattan 방면은 Mets-Willets Point~74 St-Broadway 급행. 12/20 22:00~23:30 상행 C는 135 St 무정차(A 정차).",
-          "detour": "4호선 대신 2호선·5호선 또는 6호선 급행 이용, 125 St 환승.",
-          "source": "https://aptransit.co/city/nyc/alerts",
-          "sourceName": "MTA Planned Service Changes (AP Transit, 2026-12-20 01:16)",
+          "validFrom": "2026-12-21",
+          "validUntil": "2026-12-22",
+          "title": "12/21(월) 야간 공사 — D Norwood-205 St 중단·5 Dyre Av~E 180 St 야간 중단·F/E Briarwood 무정차",
+          "detail": "현지 12/21(월) 23:45~: 브롱스 D는 Coney Island~Bedford Park Blvd 운행(Norwood-205 St 무정차, 무료 셔틀버스 Bedford Park Blvd~Norwood-205 St). 5호선 Dyre Av~E 180 St 야간 운행 중단(무료 T113 셔틀버스), 2호선 E 180 St는 downtown 승강장 승차. Queens에서 Jamaica 방면 F는 Briarwood·Sutphin Blvd 무정차, Jamaica Center 방면 E는 Briarwood 무정차. SIR은 12/21 09:45~ Arthur Kill~Prince's Bay Tottenville-bound 승강장 승차(예정된 유지보수).",
+          "detour": "D Norwood-205 St는 무료 셔틀, 5 Dyre Av는 무료 T113 셔틀 또는 2호선 E 180 St 환승.",
+          "source": "https://mochipi.com/agents/alerts",
+          "sourceName": "MTA Planned Service Changes (Mochi P.I. alerts, 12-20 20:00 ET)",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
           "id": "us-chicago-normal",
@@ -619,13 +659,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 CTA 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 CTA 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -636,13 +676,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 WMATA Metro 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 WMATA Metro 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -653,13 +693,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 MBTA 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 MBTA 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -670,13 +710,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 BART·Muni 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 BART·Muni 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -687,13 +727,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 LA Metro 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 LA Metro 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -704,13 +744,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 SEPTA 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 SEPTA 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -721,13 +761,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 MARTA 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 MARTA 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -738,13 +778,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 Miami-Dade Metrorail 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 Miami-Dade Metrorail 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         }
       ]
@@ -754,113 +794,77 @@
       "label": "영국",
       "native": "United Kingdom",
       "status": "alerts",
-      "note": "런던(TfL 실시간 12.20): District Earl's Court~Kensington (Olympia) 심각한 지연(열차 취소), Piccadilly Acton Town~Uxbridge 심각한 지연·나머지 구간 경미한 지연(기지 인력 부족). 나머지 노선은 정상. Waterloo & City 주말 휴무(평일만), Elizabeth 주말 West Drayton~Maidenhead 감축 운행. 타 도시 공지 미확인.",
+      "note": "런던(12.21): TfL Line Status API 12/21 09:00~23:00 전 튜브·DLR·Elizabeth 노선 Good Service. 주말 District(Earl's Court~Kensington Olympia 열차 훼손)·Piccadilly(기지 인력) 지연은 해소. Weaver선은 12/21(월)·22(화) 22:45 이후 Hackney Downs~Chingford 운행 중단. 크리스마스 기간 예고: 12/25 전 노선 휴무, 12/24~1/3 Piccadilly Rayners Lane~Uxbridge, 12/28~1/3 Elizabeth Liverpool Street~Shenfield 운휴. 타 도시 공지 미확인.",
       "alerts": [
         {
-          "id": "uk-london-district-severe",
+          "id": "uk-london-good-service-1221",
           "city": "london",
           "cityLabel": "런던",
-          "status": "delay",
+          "status": "info",
           "mode": "subway",
-          "severity": "medium",
-          "lines": [
-            "District"
-          ],
-          "stations": [
-            "Earl's Court"
-          ],
-          "delayMin": 5,
+          "severity": "low",
+          "lines": [],
+          "stations": [],
+          "delayMin": 0,
           "blocksLine": false,
-          "affectsRouting": true,
-          "validFrom": "2026-12-20",
+          "affectsRouting": false,
+          "validFrom": "2026-12-21",
           "validUntil": "2026-12-21",
-          "title": "District선 심각한 지연 — Earl's Court ↔ Kensington (Olympia) 열차 취소",
-          "detail": "TfL 실시간(12.20): 열차 취소 여파로 Earl's Court~Kensington (Olympia) 구간 심각한 지연, 나머지 구간 정상(Good Service). London Buses 승차권 인정.",
-          "detour": "해당 구간은 버스 또는 Circle·Piccadilly선으로 우회.",
-          "source": "https://api.tfl.gov.uk/Line/bakerloo,central,circle,district,hammersmith-city,jubilee,metropolitan,northern,piccadilly,victoria,waterloo-city,elizabeth,overground,dlr/Status",
-          "sourceName": "TfL Live Line Status API (2026-12-20)",
+          "title": "런던 지하철·DLR·Elizabeth 전 노선 정상 운행 — 12/21(월) 09:00~23:00 (TfL)",
+          "detail": "TfL Line Status API(12/21 09:00~23:00) 기준 Bakerloo·Central·Circle·District·Hammersmith & City·Jubilee·Metropolitan·Northern·Piccadilly·Victoria·Waterloo & City·DLR·Elizabeth line 모두 Good Service. 주말 District(Earl's Court~Kensington Olympia 열차 훼손)·Piccadilly(기지 인력 부족) 지연은 해소. W&C는 평일 06:00~00:30 정상 운행. 심야(01:05 런던 기준)에는 정상적인 야간 운휴 시간대.",
+          "source": "https://api.tfl.gov.uk/Line/bakerloo,central,circle,district,hammersmith-city,jubilee,metropolitan,northern,piccadilly,victoria,waterloo-city,dlr,elizabeth/Status/2026-12-21T09:00/to/2026-12-21T23:00",
+          "sourceName": "TfL Live Line Status API (2026-12-21 09:00~23:00)",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
-          "id": "uk-london-piccadilly-delays",
-          "city": "london",
-          "cityLabel": "런던",
-          "status": "delay",
-          "mode": "subway",
-          "severity": "high",
-          "lines": [
-            "Piccadilly"
-          ],
-          "stations": [
-            "Acton Town"
-          ],
-          "delayMin": 6,
-          "blocksLine": false,
-          "affectsRouting": true,
-          "validFrom": "2026-12-20",
-          "validUntil": "2026-12-21",
-          "title": "Piccadilly선 심각한 지연 — Acton Town ↔ Uxbridge, 나머지 구간 경미한 지연",
-          "detail": "TfL 실시간(12.20): 기지(depot) 인력 부족으로 Acton Town~Uxbridge 구간 심각한 지연, 나머지 구간 경미한 지연. 승차권은 London Buses에서 인정.",
-          "detour": "서부 외곽은 Elizabeth선·Central선 또는 버스 이용.",
-          "source": "https://api.tfl.gov.uk/Line/bakerloo,central,circle,district,hammersmith-city,jubilee,metropolitan,northern,piccadilly,victoria,waterloo-city,elizabeth,overground,dlr/Status",
-          "sourceName": "TfL Live Line Status API (2026-12-20)",
-          "verified": true,
-          "checkedAt": "2026-12-20"
-        },
-        {
-          "id": "uk-london-wc-weekend-closure",
+          "id": "uk-london-weaver-chingford-night",
           "city": "london",
           "cityLabel": "런던",
           "status": "suspension",
-          "mode": "subway",
-          "severity": "high",
+          "mode": "overground",
+          "severity": "low",
           "lines": [
-            "W&C"
+            "Weaver"
           ],
           "stations": [
-            "Waterloo",
-            "Bank"
+            "Hackney Downs",
+            "Chingford"
           ],
           "delayMin": 0,
           "blocksLine": true,
           "affectsRouting": true,
-          "validFrom": "2026-12-19",
-          "validUntil": "2026-12-20",
-          "title": "Waterloo & City선 주말 운행 없음 — 평일 06:00~00:30만 운행",
-          "detail": "TfL: W&C선은 토·일요일 및 공휴일에 운행하지 않음(평일 06:00~00:30). 12/20(일)도 운행 없음. 크리스마스 기간(12/25~28, 12/31~1/1)에도 운행 없음 예정. Waterloo~Bank 구간은 Jubilee·Northern선 등으로 우회.",
-          "detour": "Waterloo→Bank: Northern선(Waterloo→Bank 직행) 또는 Jubilee선(Bond St 환승).",
-          "source": "https://tfl.gov.uk/tube-dlr-overground/status/?dateTypeSelect=Future",
-          "sourceName": "TfL Line Status (Planned Closure) · Next Train London",
+          "validFrom": "2026-12-21",
+          "validUntil": "2026-12-22",
+          "title": "Weaver선 Hackney Downs ↔ Chingford 야간 운행 중단 — 12/21(월)·22(화) 22:45 이후",
+          "detail": "TfL/My London: 12/21(월)~22(화) 22:45 이후 Weaver line(Overground) Hackney Downs~Chingford 구간 열차 운행 없음. 낮 시간대는 정상 운행.",
+          "detour": "Chingford 방면은 Liverpool Street/Walthamstow Central 경유 대체 버스·Tube 이용.",
+          "source": "https://www.mylondon.news/news/transport/london-underground-tfl-lines-set-35010055",
+          "sourceName": "My London (2026-12-05) · TfL 'The week ahead'",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
-          "id": "uk-london-elizabeth-weekend",
+          "id": "uk-london-christmas-closures-preview",
           "city": "london",
           "cityLabel": "런던",
-          "status": "construction",
+          "status": "info",
           "mode": "subway",
           "severity": "low",
-          "lines": [
-            "Elizabeth"
-          ],
-          "stations": [
-            "West Drayton",
-            "Maidenhead"
-          ],
-          "delayMin": 1,
+          "lines": [],
+          "stations": [],
+          "delayMin": 0,
           "blocksLine": false,
-          "affectsRouting": true,
-          "validFrom": "2026-12-19",
-          "validUntil": "2026-12-20",
-          "title": "Elizabeth선 주말 West Drayton ↔ Maidenhead 구간 감축 운행 (12/19~20)",
-          "detail": "Network Rail Great Western 본선 유지보수로 12/20(일) West Drayton~Maidenhead 구간(West Drayton·Iver·Langley·Slough·Burnham·Maidenhead) 감축 운행. 히스로 지선은 영향 없음. 참고: 12/24~1/3 Piccadilly Rayners Lane~Uxbridge 운휴, 12/25 전 노선 휴무, 12/28~1/3 Elizabeth Liverpool Street~Shenfield 운휴 예정.",
-          "detour": "서부 외곽은 GWR·Elizabeth 대체 계획 확인, 중앙 런던~히스로는 정상 패턴.",
-          "source": "https://tfl.gov.uk/api/document/plannedtrackclosures.pdf?id=accc98cf-e761-47b3-a43b-3de08a097b8f&type=document",
-          "sourceName": "TfL Planned Track Closures PDF (published 2026-12-17) · Moovit/London Streets",
+          "affectsRouting": false,
+          "validFrom": "2026-12-21",
+          "validUntil": "2027-01-03",
+          "title": "크리스마스 기간 예고 — 12/25 전 노선 휴무, 12/24~1/3 Piccadilly Rayners Lane~Uxbridge 등",
+          "detail": "예정된 연말 휴무: 12/25(금) 전 노선 휴무, 12/24(목)~1/3(일) Piccadilly Rayners Lane~Uxbridge 운휴(Metropolitan 이용 가능), 12/28(월)~1/3(일) Elizabeth Liverpool Street~Shenfield(Stratford 경유) 운휴(Forest Gate 유지보수), 12/26~29 District East Ham~Barking 편도 운휴, 12/24 전 노선 조기 종료. 상세는 TfL Journey Planner에서 확인.",
+          "detour": "연말 이동 시 TfL Journey Planner·대체 버스·Tube 경로 사전 확인.",
+          "source": "https://www.mylondon.news/news/transport/london-underground-tfl-lines-set-35010055",
+          "sourceName": "My London (2026-12-05) · TfL Planned Track Closures",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
           "id": "uk-manchester-normal",
@@ -870,13 +874,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 Metrolink 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 Metrolink 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -887,13 +891,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 SPT Subway 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 SPT Subway 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -904,13 +908,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 Tyne and Wear Metro 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 Tyne and Wear Metro 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -921,13 +925,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 West Midlands·Merseyrail 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 West Midlands·Merseyrail 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -938,13 +942,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 Supertram 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 Supertram 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -955,13 +959,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 Edinburgh Trams 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 Edinburgh Trams 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         }
       ]
@@ -971,7 +975,7 @@
       "label": "독일",
       "native": "Deutschland",
       "status": "alerts",
-      "note": "베를린(12.20): U-Bahn 운행 장애 없음·공사 4건. U6 Alt-Tegel~Kurt-Schumacher-Platz 대체버스(~12.30), U6 Seestraße 무정차(~2027.01.31), U2 Senefelderplatz 무정차(~2027.01.31), U3 Podbielskiallee 무정차(~12.21 04:30). 버스 M19·M29·N3 우회. 엘리베이터 고장 2건(12.20 U4 Rathaus Schöneberg·Viktoria-Luise-Platz). 타 도시 공지 미확인.",
+      "note": "베를린(12.21 02:00 CET): U-Bahn 공사 3건·장애 없음. U6 Alt-Tegel~Kurt-Schumacher-Platz 대체버스(~12.30)·Seestraße 무정차(~2027.01.31), U2 Senefelderplatz 무정차(~2027.01.31), U3 Podbielskiallee 무정차(12/21 04:30까지). U1·U4·U5·U7·U8·U9 정상. 버스 372 우회(Künnekeweg~Eichenauer Weg), 277 우회(Wilhelm-von-Siemens-Str.~Großbeerenstr./Daimlerstr.), M19·M29·N3 우회(Wittenbergplatz~Kurfürstendamm), 트램 M8·M17·18·27 알레 데어 코스모나우텐/린슈트라세 구간 우회·환승. 타 도시 공지 미확인.",
       "alerts": [
         {
           "id": "de-berlin-u6-construction",
@@ -994,10 +998,10 @@
           "title": "U6 공사 — Alt-Tegel ↔ Kurt-Schumacher-Platz 운행 중단 (~12.30) · Seestraße 무정차 (~2027.01.31)",
           "detail": "BVG: U6 Alt-Tegel~Kurt-Schumacher-Platz 구간 공사로 대체버스(Ersatzverkehr) 운행(~12.30). Seestraße역은 Alt-Mariendorf 방면 무정차(Leopoldplatz에서 2정거장 되돌아가기, ~2027.01.31). Rehberge~Leopoldplatz 공사 포함.",
           "detour": "Leopoldplatz 이북은 U6 대체버스, 또는 U9(Leopoldplatz)·S-Bahn 이용.",
-          "source": "https://bahnstoerung.de/linie/u6",
-          "sourceName": "Bahnstörung (VBB GTFS·BVG Störungsmeldungen, Stand 20.12.2026) · BVG",
+          "source": "https://delayedtrains.com/berlin",
+          "sourceName": "BVG Störungsmeldungen · Delayed Trains Berlin (12.21 02:02 CET)",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
           "id": "de-berlin-u3-podbielskiallee",
@@ -1015,13 +1019,13 @@
           "affectsRouting": true,
           "validFrom": "2026-11-02",
           "validUntil": "2026-12-21",
-          "title": "U3 공사 — Warschauer Straße 방면 Podbielskiallee 무정차 (~12.21 04:30)",
-          "detail": "공사로 Warschauer Straße 방면 U3가 Podbielskiallee역을 거치지 않음(12.21 04:30까지). 다음 역 Breitenbachplatz에서 되돌아가야 함. 12.19 15:55 U1·U3 Nollendorfplatz~Möckernbrücke 노타르츠(Notarzt) 운휴는 16:05 복구됨.",
+          "title": "U3 공사 — Warschauer Straße 방면 Podbielskiallee 무정차 (12.21 04:30까지)",
+          "detail": "공사로 Warschauer Straße 방면 U3가 Podbielskiallee역을 거치지 않음(12.21 04:30까지). 다음 역 Breitenbachplatz에서 되돌아가야 함.",
           "detour": "Breitenbachplatz에서 반대 방향 열차로 되돌아가거나 버스 이용.",
-          "source": "https://bahnstoerung.de/u-bahn",
-          "sourceName": "Bahnstörung U-Bahn Berlin (Stand 20.12.2026)",
+          "source": "https://delayedtrains.com/berlin/u3",
+          "sourceName": "BVG Störungsmeldungen · Delayed Trains Berlin (12.21 02:02 CET)",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
         },
         {
           "id": "de-berlin-u2-senefelderplatz",
@@ -1042,10 +1046,56 @@
           "title": "U2 공사 — Pankow 방면 Senefelderplatz 무정차 (~2027.01.31)",
           "detail": "Senefelderplatz역 Pankow 방면 무정차(~2027.01.31). Eberswalder Straße역에서 되돌아가야 함.",
           "detour": "Eberswalder Straße에서 반대 방향 열차로 되돌아가기.",
-          "source": "https://www.bvg.de/de/verbindungen/stoerungsmeldungen",
-          "sourceName": "BVG Störungsmeldungen · Bahnstörung (Stand 20.12.2026)",
+          "source": "https://delayedtrains.com/berlin/u2",
+          "sourceName": "BVG Störungsmeldungen · Delayed Trains Berlin (12.21 02:02 CET)",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "id": "de-berlin-bus-372-detour",
+          "city": "berlin",
+          "cityLabel": "베를린",
+          "status": "detour",
+          "mode": "bus",
+          "severity": "medium",
+          "lines": [
+            "372"
+          ],
+          "stations": [],
+          "delayMin": 3,
+          "blocksLine": false,
+          "affectsRouting": true,
+          "validFrom": "2026-12-20",
+          "title": "베를린 버스 372 우회 — Künnekeweg ↔ Eichenauer Weg (차량 고장)",
+          "detail": "Bus 372: 차량 고장(Schadensereignis)으로 Künnekeweg~Eichenauer Weg 구간 우회 운행(12/20 15:14 갱신).",
+          "detour": "주변 정류장·대체 노선 확인.",
+          "source": "https://bahnstoerung.de/bus",
+          "sourceName": "Bahnstörung Bus Berlin (BVG Störungsmeldungen, 12.21 02:06 CET)",
+          "verified": true,
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "id": "de-berlin-bus-277-detour",
+          "city": "berlin",
+          "cityLabel": "베를린",
+          "status": "detour",
+          "mode": "bus",
+          "severity": "low",
+          "lines": [
+            "277"
+          ],
+          "stations": [],
+          "delayMin": 2,
+          "blocksLine": false,
+          "affectsRouting": true,
+          "validFrom": "2026-11-20",
+          "title": "베를린 버스 277 우회 — Wilhelm-von-Siemens-Str. ↔ Großbeerenstr./Daimlerstr. (공사)",
+          "detail": "Bus 277: 공사로 Stadtrandsiedlung 방면 Wilhelm-von-Siemens-Str.~Großbeerenstr./Daimlerstr. 구간을 Großbeerenstr./Daimlerstraße·S Marienfelde 경유로 우회.",
+          "detour": "우회 구간 정류장 이용, S Marienfelde 방면 대체 노선 확인.",
+          "source": "https://www.bvg.de/disruption-reports-service/disruptions/v1/de/disruptionsPreview",
+          "sourceName": "BVG Störungsmeldungen (disruptionsPreview) · Bahnstörung Bus Berlin",
+          "verified": true,
+          "checkedAt": "2026-12-21"
         },
         {
           "id": "de-berlin-bus-m19-detour",
@@ -1053,7 +1103,7 @@
           "cityLabel": "베를린",
           "status": "detour",
           "mode": "bus",
-          "severity": "medium",
+          "severity": "low",
           "lines": [
             "M19",
             "M29",
@@ -1063,15 +1113,43 @@
           "delayMin": 3,
           "blocksLine": false,
           "affectsRouting": true,
-          "validFrom": "2026-12-20",
+          "validFrom": "2026-11-03",
           "validUntil": "2027-01-31",
           "title": "베를린 버스 M19·M29·N3 우회 — Wittenbergplatz ↔ Kurfürstendamm (Breitscheidplatz 경유)",
-          "detail": "공사로 Kurfürstendamm 방면 M19·M29·N3가 Wittenbergplatz에서 Breitscheidplatz를 경유해 우회.",
+          "detail": "공사로 Kurfürstendamm 방면 M19·M29·N3가 Wittenbergplatz에서 Breitscheidplatz를 경유해 우회. N1·N2·N26도 Breitscheidplatz 정차 없음.",
           "detour": "Breitscheidplatz 임시 정류장 이용 또는 U1·U9 지하철 이용.",
-          "source": "https://bahnstoerung.de/u-bahn",
-          "sourceName": "Bahnstörung Bus Berlin (Stand 20.12.2026)",
+          "source": "https://bahnstoerung.de/bus",
+          "sourceName": "Bahnstörung Bus Berlin (Stand 12.21 02:06 CET)",
           "verified": true,
-          "checkedAt": "2026-12-20"
+          "checkedAt": "2026-12-21"
+        },
+        {
+          "id": "de-berlin-tram-kosmonauten",
+          "city": "berlin",
+          "cityLabel": "베를린",
+          "status": "detour",
+          "mode": "tram",
+          "severity": "low",
+          "lines": [
+            "M8",
+            "M17",
+            "18",
+            "27"
+          ],
+          "stations": [
+            "Allee der Kosmonauten/Rhinstr."
+          ],
+          "delayMin": 2,
+          "blocksLine": false,
+          "affectsRouting": true,
+          "validFrom": "2026-12-21",
+          "title": "베를린 트램 M8·M17·18·27 — Allee der Kosmonauten/Rhinstr. 구간 우회·환승",
+          "detail": "BVG Störungsmeldungen: 트램 M8·M17·18·27이 Allee der Kosmonauten/Rhinstr. 구간에서 환승 필요(Umstieg nötig)·우회(Umleitung) 안내.",
+          "detour": "현장 안내에 따라 우회 정류장·환승 이용.",
+          "source": "https://www.bvg.de/disruption-reports-service/disruptions/v1/de/disruptionsPreview",
+          "sourceName": "BVG Störungsmeldungen (disruptionsPreview, 12.21)",
+          "verified": true,
+          "checkedAt": "2026-12-21"
         },
         {
           "id": "de-munich-normal",
@@ -1081,13 +1159,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 MVG U-Bahn 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 MVG U-Bahn 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -1098,13 +1176,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 VGF U-Bahn 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 VGF U-Bahn 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -1115,13 +1193,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 Hochbahn U-Bahn 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 Hochbahn U-Bahn 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -1132,13 +1210,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 KVB Stadtbahn 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 KVB Stadtbahn 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -1149,13 +1227,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 VAG U-Bahn 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 VAG U-Bahn 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -1166,13 +1244,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 SSB Stadtbahn 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 SSB Stadtbahn 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -1183,13 +1261,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 Rheinbahn Stadtbahn 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 Rheinbahn Stadtbahn 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         },
         {
@@ -1200,13 +1278,13 @@
           "verified": false,
           "note": "정상 운행 (공지 미확인)",
           "title": "정상 운행 (공지 미확인)",
-          "detail": "2026-12-20 기준 확인된 üstra Stadtbahn 운휴·지연 공지 없음.",
+          "detail": "2026-12-21 기준 확인된 üstra Stadtbahn 운휴·지연 공지 없음.",
           "lines": [],
           "stations": [],
           "delayMin": 0,
           "blocksLine": false,
           "affectsRouting": false,
-          "checkedAt": "2026-12-20",
+          "checkedAt": "2026-12-21",
           "source": null
         }
       ]
