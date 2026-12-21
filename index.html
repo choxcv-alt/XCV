@@ -1,1115 +1,332 @@
 <!DOCTYPE html>
-<html lang="ko" class="xcv-has-hubnav">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#05070d" />
-  <meta name="description" content="NIGHT LINE ARCADE — 지하철 노선 맞추기와 버스정류장 맞추기. 5개국 도식화 노선도와 3개국어 음성 퀴즈를 한곳에서." />
-  <title>NIGHT LINE ARCADE · 교통 퀴즈 아케이드</title>
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#07080d" />
+  <meta name="description" content="지하철·버스·통합길찾기 — 통합 콜라보 길찾기, 지하철 노선 맞추기, 버스정류장 맞추기." />
+  <title>교통 길찾기 · 퀴즈</title>
   <link rel="icon" href="./subway-quiz/icon-192.png" />
   <style>
     :root {
-      --bg-deep: #05070d;
-      --bg-mid: #0a1020;
-      --text: #eef3ff;
-      --text-sub: #9fb0cc;
-      --text-dim: #6b7c99;
-      --line: rgba(140, 175, 255, 0.14);
+      --bg: #07080d;
+      --ink: #f5f7fc;
+      --muted: #9aa4b8;
+      --pink: #ff4fd8;
+      --pink-lit: #ff6ad5;
+      --cyan: #3fe0ff;
       --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-      --mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: var(--bg-deep);
-      color: var(--text);
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    html { background: var(--bg); }
+    body {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      color: var(--ink);
       font-family: var(--font);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-    }
-    body {
-      position: relative;
-      overflow-x: hidden;
       background:
-        radial-gradient(1200px 820px at 50% -12%, #172454 0%, rgba(12, 18, 40, 0.85) 38%, rgba(5, 7, 13, 0) 70%),
-        linear-gradient(180deg, #070b16 0%, #05070d 48%, #04060b 100%);
+        radial-gradient(640px 440px at 50% -12%, rgba(255, 79, 216, 0.16), transparent 66%),
+        radial-gradient(560px 400px at 92% 108%, rgba(63, 224, 255, 0.11), transparent 66%),
+        radial-gradient(480px 340px at 4% 96%, rgba(255, 79, 216, 0.07), transparent 68%),
+        linear-gradient(180deg, #0a0b12 0%, #07080d 62%, #06070b 100%);
       background-attachment: fixed;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
-    /* ── Background layers ─────────────────────────────── */
-    #fx {
+    /* soft breathing pink ambient glow */
+    body::after {
+      content: "";
       position: fixed;
       inset: 0;
-      width: 100%;
-      height: 100%;
       z-index: 0;
       pointer-events: none;
-      opacity: 0.95;
+      background: radial-gradient(560px 360px at 50% 14%, rgba(255, 79, 216, 0.12), transparent 70%);
+      animation: ambientPulse 6.4s ease-in-out infinite;
     }
-    .bg-aura {
+    /* uniform 8px-grid backdrop */
+    body::before {
+      content: "";
       position: fixed;
-      inset: -20%;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+      background-size: 32px 32px;
       z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(closest-side at 18% 22%, rgba(124, 58, 237, 0.22), transparent 70%),
-        radial-gradient(closest-side at 84% 12%, rgba(34, 211, 238, 0.16), transparent 70%),
-        radial-gradient(closest-side at 78% 86%, rgba(239, 68, 68, 0.14), transparent 70%),
-        radial-gradient(closest-side at 12% 82%, rgba(16, 185, 129, 0.12), transparent 70%);
-      filter: blur(12px) saturate(120%);
-      animation: auraFloat 22s ease-in-out infinite alternate;
-      opacity: 0.9;
+      -webkit-mask-image: radial-gradient(ellipse 92% 82% at 50% 42%, #000 30%, transparent 100%);
+      mask-image: radial-gradient(ellipse 92% 82% at 50% 42%, #000 30%, transparent 100%);
     }
-    @keyframes auraFloat {
-      0%   { transform: translate3d(-1.5%, -1%, 0) scale(1); }
-      100% { transform: translate3d(1.5%, 1.5%, 0) scale(1.06); }
-    }
-    .bg-vignette {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        radial-gradient(120% 90% at 50% 40%, transparent 45%, rgba(2, 4, 9, 0.72) 100%),
-        linear-gradient(180deg, rgba(2, 4, 9, 0.25) 0%, transparent 18%, transparent 82%, rgba(2, 4, 9, 0.65) 100%);
-    }
-    .bg-scan {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.22;
-      background: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px);
-      mix-blend-mode: overlay;
-    }
-    .cursor-glow {
-      position: fixed;
-      left: 0;
-      top: 0;
-      width: 520px;
-      height: 520px;
-      margin: -260px 0 0 -260px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 1;
-      background: radial-gradient(circle, rgba(96, 165, 250, 0.16) 0%, rgba(96, 165, 250, 0.05) 38%, transparent 70%);
-      transform: translate3d(-999px, -999px, 0);
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      will-change: transform;
-    }
-
-    /* ═══════════ ⇄ 허브 | 🚇 지하철 | 🚌 버스 | 🧭 통합길찾기 — 공용 상단 전환 바 ═══════════ */
-    html.xcv-has-hubnav body { padding-top: calc(36px + env(safe-area-inset-top)); }
-    #xcvHubNav { position: fixed; top: 0; left: 0; right: 0; z-index: 99990; box-sizing: border-box;
-      height: calc(36px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 6px 0;
-      display: flex; align-items: center; gap: 5px;
-      background: rgba(7, 11, 20, 0.94); border-bottom: 1px solid rgba(120, 200, 255, 0.26);
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
-      color: #eaf6ff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-    #xcvHubNav a { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-      height: 25px; padding: 0 8px; border-radius: 999px; text-decoration: none; white-space: nowrap;
-      font-size: 11px; font-weight: 800; letter-spacing: -0.02em; line-height: 1;
-      color: #cfe6ff; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
-      transition: transform 0.12s ease, background 0.2s ease; }
-    #xcvHubNav a:active { transform: scale(0.94); }
-    #xcvHubNav a.hub { color: #ffe27a; border-color: rgba(255, 210, 60, 0.5); background: rgba(255, 210, 60, 0.10); }
-    #xcvHubNav a.sub { color: #9dffc8; border-color: rgba(61, 255, 154, 0.35); background: rgba(0, 168, 77, 0.14); }
-    #xcvHubNav a.bus { color: #a9d8ff; border-color: rgba(79, 176, 255, 0.4); background: rgba(61, 91, 171, 0.22); }
-    #xcvHubNav a.route { color: #d9c8ff; border-color: rgba(181, 151, 255, 0.45); background: rgba(124, 58, 237, 0.22); }
-    #xcvHubNav a.hub.active { color: #241a00; background: linear-gradient(180deg, #ffe9a0, #ffc21a); border-color: #fff3c4; box-shadow: 0 0 12px rgba(255, 200, 40, 0.7); }
-    #xcvHubNav a.sub.active { color: #03140a; background: linear-gradient(180deg, #6dffb0, #00c45e); border-color: #b9ffd8; box-shadow: 0 0 12px rgba(0, 200, 90, 0.6); }
-    #xcvHubNav a.bus.active { color: #04101f; background: linear-gradient(180deg, #a6dcff, #3f8cff); border-color: #c9e8ff; box-shadow: 0 0 12px rgba(63, 140, 255, 0.65); }
-    #xcvHubNav a.route.active { color: #10062a; background: linear-gradient(180deg, #d8c4ff, #8f5cff); border-color: #efe4ff; box-shadow: 0 0 12px rgba(150, 100, 255, 0.75); }
-    #xcvHubNav .xcv-nav-spacer { flex: 1 1 auto; }
-    #xcvHubNav .xcv-nav-title { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 8.5px;
-      letter-spacing: 0.1em; color: #8fb4d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22vw; }
-    #xcvHubNav a:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
-    @media (max-width: 430px) { #xcvHubNav .xcv-nav-title { display: none; } }
-
-    /* 통합 길찾기 슬림 바로가기 배너 (2카드 아래) */
-    .route-banner {
-      position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px;
-      padding: 12px 14px; border-radius: 16px; text-decoration: none; color: #efe8ff;
-      background:
-        radial-gradient(120% 160% at 100% 0%, rgba(150, 100, 255, 0.28), transparent 60%),
-        linear-gradient(180deg, rgba(24, 18, 48, 0.92), rgba(10, 10, 24, 0.94));
-      border: 1px solid rgba(181, 151, 255, 0.42);
-      box-shadow: 0 12px 30px -14px rgba(124, 58, 237, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-    .route-banner::after { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 2px; border-radius: 99px;
-      background-image: linear-gradient(90deg, transparent, #b596ff, #e6dcff, #b596ff, transparent); background-size: 200% 100%; animation: edgeFlow 3.2s linear infinite; }
-    .route-banner:hover, .route-banner:focus-visible { transform: translateY(-2px); border-color: rgba(216, 196, 255, 0.75);
-      box-shadow: 0 16px 34px -14px rgba(124, 58, 237, 0.7), 0 0 0 1px rgba(180, 150, 255, 0.28); outline: none; }
-    .route-banner:active { transform: scale(0.992); }
-    .route-banner .rb-icon { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px;
-      background: linear-gradient(150deg, #2c1b5c, #140c2e); border: 1px solid rgba(190, 160, 255, 0.5);
-      box-shadow: inset 0 0 16px rgba(150, 100, 255, 0.35), 0 0 16px rgba(124, 58, 237, 0.35); }
-    .route-banner .rb-text { min-width: 0; display: flex; flex-direction: column; gap: 3px; text-align: left; }
-    .route-banner .rb-title { font-size: clamp(15px, 1.8vw, 17px); font-weight: 900; letter-spacing: -0.02em; color: #ffffff; text-shadow: 0 0 14px rgba(180, 150, 255, 0.45); }
-    .route-banner .rb-desc { font-size: 12px; line-height: 1.4; color: #b9b0d8; font-weight: 600; word-break: keep-all; }
-    .route-banner .rb-cta { margin-left: auto; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; padding: 8px 13px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 900; white-space: nowrap; color: #10062a; background: linear-gradient(180deg, #d8c4ff, #8f5cff);
-      box-shadow: 0 0 16px rgba(150, 100, 255, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
-    @media (max-width: 480px) {
-      .route-banner { gap: 10px; padding: 11px 11px; }
-      .route-banner .rb-icon { width: 38px; height: 38px; font-size: 19px; border-radius: 12px; }
-      .route-banner .rb-cta { padding: 7px 10px; font-size: 11.5px; }
-      .route-banner .rb-desc { font-size: 11px; }
-    }
-
-    /* ── Layout ────────────────────────────────────────── */
-    .wrap {
+    .hub {
       position: relative;
-      z-index: 2;
-      width: min(1120px, 100%);
+      z-index: 1;
+      width: min(600px, 100%);
       margin: 0 auto;
-      padding: clamp(22px, 4vw, 44px) clamp(16px, 3.4vw, 34px) calc(34px + env(safe-area-inset-bottom));
+      padding: 32px 16px;
+    }
+    .hub-head {
+      margin: 0 0 24px;
+      padding: 0 8px;
+    }
+    .hub-head h1 {
       display: flex;
-      flex-direction: column;
-      gap: clamp(20px, 3.2vw, 34px);
-    }
-
-    /* ── Hero ──────────────────────────────────────────── */
-    .hero {
-      display: flex;
-      flex-direction: column;
       align-items: center;
-      text-align: center;
-      gap: 14px;
-      padding: clamp(8px, 2vw, 22px) 0 2px;
-    }
-    .studio-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 14px 7px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(140, 190, 255, 0.24);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 30px -12px rgba(34, 211, 238, 0.45);
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.22em;
-      color: #bfe9ff;
-      text-transform: uppercase;
-    }
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
-      animation: livePulse 2.2s ease-out infinite;
-    }
-    @keyframes livePulse {
-      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); }
-      70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
-    }
-    .hero h1 {
+      gap: 10px;
       margin: 0;
-      font-size: clamp(34px, 6.4vw, 66px);
-      line-height: 0.98;
-      font-weight: 900;
-      letter-spacing: -0.01em;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-    .hero h1 .en {
-      font-family: "Arial Black", "Impact", var(--font);
-      font-style: italic;
-      font-weight: 900;
-      letter-spacing: 0.01em;
-      background: linear-gradient(180deg, #ffffff 0%, #c7d9ff 38%, #7cc7ff 62%, #4f7bff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 24px rgba(96, 165, 250, 0.45)) drop-shadow(0 2px 0 rgba(0, 0, 0, 0.55));
-    }
-    .hero h1 .en em {
-      font-style: italic;
-      color: transparent;
-      background: linear-gradient(180deg, #fff 0%, #ffb4b4 40%, #ff4d6d 75%, #b91c3c 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      filter: drop-shadow(0 0 22px rgba(255, 77, 109, 0.45));
-    }
-    .hero h1 .ko {
-      margin-top: 8px;
-      font-size: clamp(12px, 1.95vw, 17px);
+      font-size: clamp(22px, 5.8vw, 28px);
       font-weight: 800;
-      letter-spacing: 0.42em;
-      padding-left: 0.42em;
-      color: #9fd6ff;
-      text-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
-    }
-    .hero p.lede {
-      margin: 2px 0 0;
-      max-width: 640px;
-      font-size: clamp(13.5px, 1.65vw, 16px);
-      line-height: 1.62;
-      color: var(--text-sub);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #ffffff;
       word-break: keep-all;
     }
-    .hero p.lede strong { color: #e9f2ff; font-weight: 800; }
-    .hero-stats {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 4px;
-    }
-    .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(140, 170, 255, 0.16);
-      background: rgba(10, 16, 32, 0.55);
-      font-family: var(--mono);
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
-      color: #b9c9e6;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-    .stat-pill b { color: #fff; font-weight: 800; }
-    .stat-pill i {
-      width: 5px;
-      height: 5px;
+    .hub-head .dot {
+      flex: 0 0 auto;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: #60a5fa;
-      box-shadow: 0 0 10px #60a5fa;
+      background: var(--pink-lit);
+      box-shadow: 0 0 10px var(--pink), 0 0 22px rgba(255, 79, 216, 0.85);
+      animation: dotPulse 2.6s ease-in-out infinite;
     }
-
-    /* ── Cards grid ────────────────────────────────────── */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(14px, 2vw, 22px);
-      perspective: 1400px;
+    .hub-head .sep {
+      color: var(--pink-lit);
+      text-shadow: 0 0 12px rgba(255, 79, 216, 0.75);
+      animation: sepPulse 2.6s ease-in-out infinite;
     }
-    .card {
-      --accent: #60a5fa;
-      --accent-2: #22d3ee;
-      --accent-lit: #bfdbfe;
-      --accent-dark: #1d4ed8;
-      --glow: rgba(96, 165, 250, 0.32);
-      --glow-2: rgba(34, 211, 238, 0.22);
-      position: relative;
-      isolation: isolate;
+    .hub-head p {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: clamp(13px, 3.4vw, 14.5px);
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+    }
+    .hub-list {
       display: flex;
       flex-direction: column;
       gap: 16px;
-      padding: clamp(18px, 2.2vw, 26px);
-      border-radius: 26px;
-      text-decoration: none;
-      color: var(--text);
-      overflow: hidden;
-      background:
-        radial-gradient(130% 110% at 0% 0%, var(--glow) 0%, transparent 46%),
-        radial-gradient(110% 110% at 100% 100%, var(--glow-2) 0%, transparent 52%),
-        linear-gradient(158deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.035) 34%, rgba(6, 10, 20, 0.58) 100%);
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
-      box-shadow:
-        0 22px 55px -18px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        inset 0 -36px 70px rgba(0, 0, 0, 0.38);
-      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
-      will-change: transform;
     }
-    /* metallic rim */
-    .card::before {
+    .hub-card {
+      --neon: 255, 79, 216;
+      --neon-2: 63, 224, 255;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 80px;
+      padding: 16px;
+      border-radius: 16px;
+      color: inherit;
+      text-decoration: none;
+      background:
+        linear-gradient(180deg, rgba(22, 24, 38, 0.9) 0%, rgba(12, 14, 22, 0.94) 100%);
+      box-shadow:
+        0 14px 32px -20px rgba(0, 0, 0, 0.9),
+        0 0 26px -14px rgba(var(--neon), 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    /* neon gradient border */
+    .hub-card::before {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: inherit;
-      padding: 1.4px;
-      background: conic-gradient(from 215deg at 50% 50%,
-        rgba(255, 255, 255, 0.62) 0deg,
-        rgba(255, 255, 255, 0.06) 52deg,
-        var(--accent) 118deg,
-        rgba(255, 255, 255, 0.7) 172deg,
-        rgba(255, 255, 255, 0.06) 232deg,
-        var(--accent-2) 300deg,
-        rgba(255, 255, 255, 0.55) 360deg);
+      padding: 1px;
+      background: linear-gradient(135deg,
+        rgba(var(--neon), 0.95) 0%,
+        rgba(var(--neon), 0.2) 36%,
+        rgba(255, 255, 255, 0.06) 56%,
+        rgba(var(--neon-2), 0.55) 100%);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       mask-composite: exclude;
-      opacity: 0.52;
-      transition: opacity 0.4s ease;
+      opacity: 0.6;
       pointer-events: none;
-      z-index: 4;
+      animation: edgeFlash 5.6s ease-in-out infinite;
+      animation-delay: var(--pd, 0s);
     }
-    /* fine top hairline */
-    .card::after {
+    /* periodic pink-white sheen sweep */
+    .hub-card::after {
       content: "";
       position: absolute;
-      left: 8%;
-      right: 8%;
-      top: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
-      opacity: 0.5;
-      pointer-events: none;
-      z-index: 4;
-    }
-    .card:hover, .card:focus-visible {
-      transform: translateY(-7px) scale(1.012);
-      box-shadow:
-        0 34px 80px -20px rgba(0, 0, 0, 0.92),
-        0 0 46px -10px var(--accent),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
-        inset 0 -36px 70px rgba(0, 0, 0, 0.34);
-    }
-    .card:hover::before, .card:focus-visible::before { opacity: 1; }
-    .card:active { transform: translateY(-2px) scale(0.992); transition-duration: 0.12s; }
-    .card:focus-visible { outline: 2px solid var(--accent-lit); outline-offset: 4px; }
-    /* hover sheen sweep */
-    .card-sheen {
-      position: absolute;
-      top: -30%;
-      bottom: -30%;
+      top: -20%;
+      bottom: -20%;
       left: 0;
-      width: 46%;
-      background: linear-gradient(105deg, transparent 12%, rgba(255, 255, 255, 0.32) 46%, rgba(255, 255, 255, 0.1) 58%, transparent 88%);
-      transform: translateX(-180%) skewX(-18deg);
-      animation: idleSheen 8.5s ease-in-out infinite;
-      animation-delay: var(--delay, 0s);
-      pointer-events: none;
-      z-index: 2;
+      width: 42%;
+      background: linear-gradient(100deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 30%,
+        rgba(255, 106, 213, 0.36) 48%,
+        rgba(255, 255, 255, 0.12) 56%,
+        rgba(63, 224, 255, 0.14) 68%,
+        transparent 100%);
+      transform: translateX(-140%) skewX(-18deg);
       mix-blend-mode: screen;
-      filter: blur(1px);
-    }
-    .card:hover .card-sheen, .card:focus-visible .card-sheen {
-      animation: hoverSheen 0.95s cubic-bezier(0.22, 0.75, 0.25, 1) 1;
-    }
-    @keyframes idleSheen {
-      0%, 62% { transform: translateX(-180%) skewX(-18deg); opacity: 0; }
-      68% { opacity: 0.85; }
-      86% { transform: translateX(420%) skewX(-18deg); opacity: 0.4; }
-      92%, 100% { transform: translateX(420%) skewX(-18deg); opacity: 0; }
-    }
-    @keyframes hoverSheen {
-      0% { transform: translateX(-180%) skewX(-18deg); opacity: 0.95; }
-      100% { transform: translateX(430%) skewX(-18deg); opacity: 0; }
-    }
-    .card-index {
-      position: absolute;
-      top: 10px;
-      right: 18px;
-      font-family: "Arial Black", Impact, var(--font);
-      font-size: clamp(54px, 8vw, 92px);
-      font-style: italic;
-      line-height: 1;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      color: rgba(255, 255, 255, 0.08);
-      text-shadow: 0 0 30px var(--glow);
       pointer-events: none;
-      user-select: none;
-      z-index: 1;
+      animation: sheenSweep 7.2s cubic-bezier(0.3, 0.6, 0.3, 1) infinite;
+      animation-delay: var(--pd, 0s);
     }
-    .featured .card-index { font-size: clamp(74px, 12vw, 150px); top: 4px; right: 26px; color: rgba(255, 255, 255, 0.075); }
-
-    .card-head {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .icon-wrap {
-      position: relative;
-      width: 72px;
-      height: 72px;
-      border-radius: 22px;
-      flex-shrink: 0;
+    .hub-card--route { --neon: 255, 79, 216; --neon-2: 63, 224, 255; --pd: 0s; }
+    .hub-card--subway { --neon: 63, 224, 255; --neon-2: 255, 79, 216; --pd: 0.7s; }
+    .hub-card--bus { --neon: 255, 79, 216; --neon-2: 63, 224, 255; --pd: 1.4s; }
+    .hub-icon {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      background:
-        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.32) 0%, transparent 46%),
-        linear-gradient(150deg, var(--accent-lit) 0%, var(--accent) 42%, var(--accent-2) 100%);
+      color: rgb(var(--neon));
+      background: rgba(var(--neon), 0.1);
+      border: 1px solid rgba(var(--neon), 0.34);
       box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.34) inset,
-        0 -10px 18px rgba(0, 0, 0, 0.3) inset,
-        0 14px 30px -10px var(--accent);
-      overflow: hidden;
-      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        inset 0 0 16px rgba(var(--neon), 0.16),
+        0 0 18px -8px rgba(var(--neon), 0.85);
     }
-    .featured .icon-wrap { width: 86px; height: 86px; border-radius: 26px; }
-    .card:hover .icon-wrap { transform: rotate(-4deg) scale(1.05); }
-    .icon-wrap::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, transparent 42%);
-      pointer-events: none;
-    }
-    .icon-emoji {
-      position: relative;
-      z-index: 1;
-      font-size: 34px;
-      line-height: 1;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45));
-    }
-    .featured .icon-emoji { font-size: 42px; }
-    .icon-wrap img {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .hub-icon svg {
+      width: 25px;
+      height: 25px;
       display: block;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 5px rgba(var(--neon), 0.55));
     }
-    .badges {
+    .hub-text {
+      min-width: 0;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 6px;
-      position: relative;
-      z-index: 3;
+      flex-direction: column;
+      gap: 4px;
     }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 10.5px;
+    .hub-text strong {
+      font-size: clamp(16px, 4.4vw, 17.5px);
       font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #dbe7fb;
-      background: rgba(8, 13, 26, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      white-space: nowrap;
-    }
-    .badge--hot {
-      color: #ffe4df;
-      border-color: rgba(255, 120, 110, 0.55);
-      background: linear-gradient(100deg, rgba(255, 70, 90, 0.36), rgba(255, 150, 70, 0.24));
-      box-shadow: 0 0 18px -4px rgba(255, 80, 90, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    }
-    .badge--hot .pulse {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #ff6b7f;
-      box-shadow: 0 0 8px #ff6b7f;
-      animation: dotBlink 1.4s ease-in-out infinite;
-    }
-    @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    .badge--accent {
-      color: #06131f;
-      border-color: rgba(255, 255, 255, 0.4);
-      background: linear-gradient(100deg, var(--accent-lit), var(--accent));
-    }
-    .badge--map {
-      color: #eafcff;
-      border-color: rgba(56, 211, 238, 0.7);
-      background: linear-gradient(100deg, rgba(8, 80, 110, 0.9), rgba(15, 23, 42, 0.92));
-      box-shadow: 0 0 16px -4px rgba(34, 211, 238, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-
-    .card-body {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      flex: 1;
-    }
-    .card h2 {
-      margin: 0;
-      font-size: clamp(19px, 2.15vw, 24px);
-      font-weight: 900;
+      line-height: 1.3;
       letter-spacing: -0.015em;
-      line-height: 1.2;
-      color: #f7faff;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
-      word-break: keep-all;
-    }
-    .featured h2 { font-size: clamp(24px, 3.4vw, 38px); line-height: 1.12; letter-spacing: -0.02em; }
-    .card h2 .accent {
-      background: linear-gradient(90deg, var(--accent-lit), var(--accent-2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .card p {
-      margin: 0;
-      font-size: clamp(12.5px, 1.35vw, 14px);
-      line-height: 1.62;
-      color: #a9bad6;
-      word-break: keep-all;
-    }
-    .featured p { max-width: 64ch; font-size: clamp(13px, 1.45vw, 15px); color: #b7c7e2; }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      color: #c9d8f2;
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .card-foot {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 2px;
-    }
-    .genre-tag {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      color: rgba(190, 210, 240, 0.62);
-      text-transform: uppercase;
-    }
-    /* 3D tactile PLAY CTA */
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 18px 12px 15px;
-      border-radius: 14px;
-      font-family: "Arial Black", var(--font);
-      font-size: 13.5px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      color: #05101c;
-      background: linear-gradient(180deg, #ffffff 0%, var(--accent-lit) 22%, var(--accent) 78%, var(--accent-2) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      box-shadow:
-        0 5px 0 var(--accent-dark),
-        0 16px 26px -8px var(--glow),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.18);
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.16s ease, filter 0.3s ease;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .cta .play {
-      display: inline-grid;
-      place-items: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 8px;
-      background: rgba(4, 12, 22, 0.86);
       color: #ffffff;
-      font-size: 10px;
-      padding-left: 1px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(0, 0, 0, 0.3);
+      word-break: keep-all;
     }
-    .cta .arrow {
-      font-size: 15px;
+    .hub-text span {
+      font-size: clamp(12.5px, 3.3vw, 13.5px);
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+    .hub-arrow {
+      flex: 0 0 auto;
+      margin-left: auto;
+      padding-left: 8px;
+      font-size: 24px;
       line-height: 1;
-      transform: translateX(0);
-      transition: transform 0.25s ease;
-      opacity: 0.75;
+      color: rgb(var(--neon));
+      text-shadow: 0 0 12px rgba(var(--neon), 0.7);
+      transition: transform 0.18s ease;
     }
-    .card:hover .cta, .card:focus-visible .cta {
-      transform: translateY(-2px);
-      box-shadow:
-        0 7px 0 var(--accent-dark),
-        0 20px 30px -8px var(--glow),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.18);
-      filter: brightness(1.06) saturate(110%);
+    @media (hover: hover) {
+      .hub-card:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 18px 36px -20px rgba(0, 0, 0, 0.95),
+          0 0 36px -10px rgba(var(--neon), 0.8),
+          inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      }
+      .hub-card:hover::before { opacity: 1; animation: none; }
+      .hub-card:hover .hub-arrow { transform: translateX(3px); }
     }
-    .card:hover .cta .arrow, .card:focus-visible .cta .arrow { transform: translateX(3px); opacity: 1; }
-    .card:active .cta {
-      transform: translateY(3px);
-      box-shadow:
-        0 2px 0 var(--accent-dark),
-        0 8px 14px -8px var(--glow),
-        inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    .hub-card:active { transform: scale(0.994); }
+    .hub-card:focus-visible {
+      outline: 2px solid var(--pink-lit);
+      outline-offset: 3px;
     }
-
-    /* card accent themes */
-    .card--mafia {
-      --accent: #ff5a6e; --accent-2: #ff9a4d; --accent-lit: #ffd0cf; --accent-dark: #991b3a;
-      --glow: rgba(255, 80, 104, 0.34); --glow-2: rgba(255, 154, 77, 0.18);
-      background:
-        radial-gradient(120% 120% at 0% 0%, rgba(239, 68, 68, 0.32) 0%, transparent 48%),
-        radial-gradient(100% 110% at 100% 100%, rgba(255, 154, 77, 0.14) 0%, transparent 52%),
-        linear-gradient(158deg, rgba(255, 255, 255, 0.09) 0%, rgba(24, 10, 16, 0.5) 38%, rgba(5, 6, 12, 0.82) 100%);
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 10px var(--pink), 0 0 24px rgba(255, 79, 216, 0.9); }
+      50% { opacity: 0.55; box-shadow: 0 0 5px var(--pink), 0 0 12px rgba(255, 79, 216, 0.5); }
     }
-    .card--mystery {
-      --accent: #38e0ff; --accent-2: #7c6cff; --accent-lit: #c9f4ff; --accent-dark: #0e5f8a;
-      --glow: rgba(56, 224, 255, 0.3); --glow-2: rgba(124, 108, 255, 0.22);
+    @keyframes sepPulse {
+      0%, 100% { text-shadow: 0 0 12px rgba(255, 79, 216, 0.8); }
+      50% { text-shadow: 0 0 5px rgba(255, 79, 216, 0.4); }
     }
-    .card--transit {
-      --accent: #4ade80; --accent-2: #fbbf24; --accent-lit: #d1fae5; --accent-dark: #166534;
-      --glow: rgba(74, 222, 128, 0.28); --glow-2: rgba(251, 191, 36, 0.16);
+    @keyframes ambientPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
     }
-    .card--subway {
-      --accent: #5aa2ff; --accent-2: #22d3ee; --accent-lit: #cfe4ff; --accent-dark: #1d4ed8;
-      --glow: rgba(90, 162, 255, 0.3); --glow-2: rgba(34, 211, 238, 0.18);
+    @keyframes edgeFlash {
+      0%, 58%, 100% { opacity: 0.5; }
+      66% { opacity: 1; }
+      76% { opacity: 0.58; }
+      84% { opacity: 0.78; }
     }
-    .card--bus {
-      --accent: #34d399; --accent-2: #38bdf8; --accent-lit: #ccfbf1; --accent-dark: #047857;
-      --glow: rgba(52, 211, 153, 0.28); --glow-2: rgba(56, 189, 248, 0.18);
-    }
-    .card--fighter {
-      --accent: #ff4d5e; --accent-2: #ffb347; --accent-lit: #ffd9df; --accent-dark: #8c0f28;
-      --glow: rgba(255, 77, 94, 0.4); --glow-2: rgba(255, 179, 71, 0.22);
-      background:
-        radial-gradient(120% 120% at 0% 0%, rgba(255, 77, 94, 0.34) 0%, transparent 46%),
-        radial-gradient(100% 110% at 100% 100%, rgba(255, 179, 71, 0.18) 0%, transparent 52%),
-        linear-gradient(158deg, rgba(255, 255, 255, 0.09) 0%, rgba(30, 8, 18, 0.5) 38%, rgba(6, 5, 12, 0.84) 100%);
-    }
-    .card--zero {
-      --accent: #fbbf24; --accent-2: #22d3ee; --accent-lit: #ffe9b0; --accent-dark: #92400e;
-      --glow: rgba(251, 191, 36, 0.3); --glow-2: rgba(34, 211, 238, 0.18);
-      background:
-        radial-gradient(120% 120% at 0% 0%, rgba(251, 191, 36, 0.22) 0%, transparent 46%),
-        radial-gradient(100% 110% at 100% 100%, rgba(34, 211, 238, 0.16) 0%, transparent 52%),
-        linear-gradient(158deg, rgba(255, 255, 255, 0.09) 0%, rgba(30, 20, 8, 0.46) 38%, rgba(5, 6, 12, 0.84) 100%);
-    }
-    .card--zero .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.36) 0%, transparent 46%), linear-gradient(150deg, #fff0c2 0%, #fbbf24 45%, #b45309 100%); }
-    .card--mafia .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.34) 0%, transparent 46%), linear-gradient(150deg, #ffd0cf 0%, #ff5a6e 45%, #b91c3c 100%); }
-    .card--mystery .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.34) 0%, transparent 46%), linear-gradient(150deg, #c9f4ff 0%, #38e0ff 45%, #5b6bff 100%); }
-    .card--transit .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.34) 0%, transparent 46%), linear-gradient(150deg, #d1fae5 0%, #4ade80 45%, #f59e0b 100%); }
-    .card--fighter .icon-wrap { background: radial-gradient(circle at 28% 22%, rgba(255,255,255,0.36) 0%, transparent 46%), linear-gradient(150deg, #ffe0e4 0%, #ff4d5e 42%, #b3122f 100%); }
-
-    /* 2-card hub layout */
-    .cards--duo {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(16px, 2.4vw, 28px);
-      align-items: stretch;
-    }
-    .cards--duo .card {
-      gap: 18px;
-      padding: clamp(22px, 2.6vw, 32px);
-      min-height: clamp(320px, 46vh, 440px);
-    }
-    .cards--duo .icon-wrap { width: 84px; height: 84px; border-radius: 24px; }
-    .cards--duo .card h2 { font-size: clamp(22px, 2.6vw, 30px); }
-    .cards--duo .card p { font-size: clamp(13px, 1.4vw, 15px); color: #b7c7e2; }
-    .cards--duo .card-index { font-size: clamp(64px, 9vw, 112px); top: 6px; right: 20px; }
-    .cards--duo .card-foot { margin-top: auto; }
-    .cards--duo .card:nth-child(1) { animation-delay: 0.05s; }
-    .cards--duo .card:nth-child(2) { animation-delay: 0.16s; }
-    @media (max-width: 760px) {
-      .cards--duo { grid-template-columns: 1fr; gap: 14px; }
-      .cards--duo .card { min-height: 0; padding: 20px; gap: 14px; }
-      .cards--duo .icon-wrap { width: 72px; height: 72px; border-radius: 22px; }
-      .cards--duo .card h2 { font-size: clamp(20px, 5.6vw, 24px); }
-      .cards--duo .card-index { font-size: clamp(54px, 14vw, 78px); }
-    }
-    .card.featured { grid-column: 1 / -1; }
-    .featured .card-head { align-items: center; }
-    .featured .badges { padding-top: 4px; }
-    .featured .card-foot { margin-top: 6px; }
-
-    /* reveal-on-load */
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px) scale(0.985);
-      animation: cardReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-      animation-delay: var(--delay, 0s);
-    }
-    @keyframes cardReveal { to { opacity: 1; transform: translateY(0) scale(1); } }
-
-    /* footer */
-    footer {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      text-align: center;
-      padding-top: 4px;
-      color: var(--text-dim);
-      font-size: 12px;
-      letter-spacing: 0.01em;
-    }
-    footer .foot-brand {
-      font-family: var(--mono);
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      color: rgba(160, 190, 235, 0.55);
-      text-transform: uppercase;
-    }
-
-    /* responsive */
-    @media (max-width: 760px) {
-      .cards { grid-template-columns: 1fr; }
-      .card.featured { grid-column: auto; }
-      .card { gap: 14px; padding: 20px; border-radius: 24px; }
-      .hero h1 .ko { letter-spacing: 0.3em; padding-left: 0.3em; }
-      .badges { max-width: 62%; }
-      .card-foot { flex-wrap: wrap; row-gap: 10px; }
-      .cta { padding: 10px 16px 11px 13px; font-size: 12.5px; }
-    }
-    @media (max-width: 420px) {
-      .featured .icon-wrap { width: 72px; height: 72px; }
-      .badges { max-width: 58%; }
-      .chips .chip { font-size: 10.5px; }
-    }
-    @media (hover: none) {
-      .cursor-glow { display: none; }
+    @keyframes sheenSweep {
+      0%, 72% { transform: translateX(-140%) skewX(-18deg); opacity: 0; }
+      76% { opacity: 0.9; }
+      92% { transform: translateX(340%) skewX(-18deg); opacity: 0.45; }
+      100% { transform: translateX(340%) skewX(-18deg); opacity: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .bg-aura, .card-sheen, .live-dot, .badge--hot .pulse { animation: none !important; }
-      .card, .icon-wrap, .cta, .cta .arrow { transition: none !important; }
-      .reveal { animation: none !important; opacity: 1; transform: none; }
-      html { scroll-behavior: auto; }
+      .hub-card, .hub-card::before, .hub-card::after, .hub-head .dot, .hub-head .sep, .hub-arrow, body::after { animation: none !important; transition: none !important; }
+      .hub-card::before { opacity: 0.75; }
+      .hub-card::after { opacity: 0; }
     }
   </style>
 </head>
 <body>
-  <nav id="xcvHubNav" aria-label="게임 전환 및 허브">
-    <a class="hub active" href="https://choxcv-alt.github.io/XCV/" aria-label="허브" aria-current="page">⇄ 허브</a>
-    <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=26" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
-    <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=26" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
-    <a class="route" href="https://choxcv-alt.github.io/XCV/collab-router/?v=9" aria-label="통합 콜라보 길찾기로 전환">🧭 통합길찾기</a>
-    <span class="xcv-nav-spacer"></span>
-    <span class="xcv-nav-title">NIGHT LINE ARCADE</span>
-  </nav>
-  <script>
-    /* 웹·미니앱 공용 전환 바. 웹(GitHub Pages·로컬 미리보기)에서는 상대경로, 피클 미니앱(샌드박스)에서는 절대 https + 새 창. */
-    (function () {
-      window.__xcvHubNavReady = true;
-      var host = String(location.hostname || "");
-      var isWeb = /(^|\.)github\.io$/.test(host) || host === "localhost" || host === "127.0.0.1" || host === "";
-      var nav = document.getElementById("xcvHubNav");
-      var a = nav ? nav.querySelectorAll("a") : [];
-      if (isWeb) {
-        if (a[0]) a[0].setAttribute("href", "./");
-        if (a[1]) a[1].setAttribute("href", "./subway-quiz/?v=26");
-        if (a[2]) a[2].setAttribute("href", "./bus-quiz/?v=26");
-        if (a[3]) a[3].setAttribute("href", "./collab-router/?v=9");
-      } else {
-        for (var i = 0; i < a.length; i += 1) {
-          a[i].setAttribute("target", "_blank");
-          a[i].setAttribute("rel", "noopener noreferrer");
-        }
-      }
-    })();
-  </script>
-  <canvas id="fx" aria-hidden="true"></canvas>
-  <div class="bg-aura" aria-hidden="true"></div>
-  <div class="bg-scan" aria-hidden="true"></div>
-  <div class="bg-vignette" aria-hidden="true"></div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-
-  <div class="wrap">
-    <header class="hero">
-      <div class="studio-pill"><span class="live-dot" aria-hidden="true"></span>Pickle Arcade Studio · Night Line 2026</div>
-      <h1>
-        <span class="en">NIGHT LINE <em>ARCADE</em></span>
-        <span class="ko">교통 퀴즈 아케이드</span>
-      </h1>
-      <p class="lede">밤을 달리는 <strong>2개의 게임</strong>과 <strong>통합 길찾기</strong> — 지하철 노선 맞추기, 버스정류장 맞추기, 그리고 지하철 × 버스 한 번에 찾는 통합 콜라보 길찾기.<br />5개국 <strong>도식화 노선도</strong>와 성우급 <strong>3개국어 음성</strong>으로 바로 플레이하세요.</p>
-      <div class="hero-stats" aria-label="서비스 특성">
-        <span class="stat-pill"><i></i><b>02</b> GAMES</span>
-        <span class="stat-pill"><i></i><b>3</b> LANGUAGES</span>
-        <span class="stat-pill"><i></i>VOICE READY</span>
-        <span class="stat-pill"><i></i>NO INSTALL · FREE PLAY</span>
-      </div>
+  <main class="hub">
+    <header class="hub-head">
+      <h1><span class="dot" aria-hidden="true"></span>교통 길찾기 <span class="sep" aria-hidden="true">·</span> 퀴즈</h1>
+      <p>지하철 · 버스 · 통합길찾기</p>
     </header>
 
-    <main class="cards cards--duo">
-      <!-- 01 · SUBWAY QUIZ -->
-      <a class="card card--subway reveal" href="./subway-quiz/?v=26" style="--delay: 0.05s;" aria-label="지하철 노선 맞추기 — ▶ PLAY">
-        <span class="card-sheen" aria-hidden="true" style="--delay: 2.4s;"></span>
-        <span class="card-index" aria-hidden="true">01</span>
-        <div class="card-head">
-          <div class="icon-wrap"><img src="./subway-quiz/icon-192.png" alt="" /></div>
-          <div class="badges">
-            <span class="badge badge--map">🗺️ 5개국 도식화 노선도</span>
-            <span class="badge badge--accent">교통 퀴즈</span>
-            <span class="badge">SPEED</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <h2>🚇 지하철 노선 맞추기</h2>
-          <p>1~9호선 스피드, 환승 마스터, 60초 타임어택까지. 서울에서 도쿄·런던·뉴욕·베를린까지 — <strong>39개 도시 246개 노선</strong>을 나라별 팩과 도식화 노선도로 즐기는 지하철 퀴즈.</p>
-          <div class="chips">
-            <span class="chip">🏁 60초 타임어택</span>
-            <span class="chip">🌐 나라별 팩</span>
-            <span class="chip">🗺️ 5개국 도식화 노선도</span>
-            <span class="chip">🎙️ 3개국어 음성</span>
-          </div>
-        </div>
-        <div class="card-foot">
-          <span class="genre-tag">Transit Quiz · Speed · World Packs</span>
-          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
-        </div>
+    <nav class="hub-list" aria-label="교통 서비스">
+      <a class="hub-card hub-card--route" href="./collab-router/?v=10" aria-label="통합 콜라보 길찾기 — 지하철·버스·고속열차·고속버스 경로 찾기">
+        <span class="hub-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M20.5 3.5 3.5 10.2l7.1 2.9 2.9 7.1 7-16.7Z" /><path d="m10.6 13.1 4.2-4.2" /></svg>
+        </span>
+        <span class="hub-text">
+          <strong>통합 콜라보 길찾기</strong>
+          <span>지하철·버스·고속열차·고속버스 경로 찾기</span>
+        </span>
+        <span class="hub-arrow" aria-hidden="true">›</span>
       </a>
 
-      <!-- 02 · BUS QUIZ -->
-      <a class="card card--bus reveal" href="./bus-quiz/?v=26" style="--delay: 0.16s;" aria-label="버스정류장 맞추기 — ▶ PLAY">
-        <span class="card-sheen" aria-hidden="true" style="--delay: 4.8s;"></span>
-        <span class="card-index" aria-hidden="true">02</span>
-        <div class="card-head">
-          <div class="icon-wrap"><img src="./bus-quiz/icon-192.png" alt="" /></div>
-          <div class="badges">
-            <span class="badge badge--map">🗺️ 5개국 도식화 노선도</span>
-            <span class="badge badge--accent">교통 퀴즈</span>
-            <span class="badge">CITY BUS</span>
-          </div>
-        </div>
-        <div class="card-body">
-          <h2>🚌 버스정류장 맞추기</h2>
-          <p>서울 버스 노선 색깔과 번호 체계, 정류장 퀴즈까지 — 달리는 도시의 길을 한눈에 맞혀라. <strong>5개국 40개 도시 362문제</strong>를 나라별 팩과 도식화 노선도로 즐긴다.</p>
-          <div class="chips">
-            <span class="chip">🎨 노선 색깔</span>
-            <span class="chip">🔢 번호 체계</span>
-            <span class="chip">🗺️ 5개국 도식화 노선도</span>
-            <span class="chip">🌐 나라별 팩</span>
-          </div>
-        </div>
-        <div class="card-foot">
-          <span class="genre-tag">Transit Quiz · Bus Route · World Packs</span>
-          <span class="cta"><span class="play" aria-hidden="true">▶</span> PLAY <span class="arrow" aria-hidden="true">›</span></span>
-        </div>
+      <a class="hub-card hub-card--subway" href="./subway-quiz/?v=26" aria-label="지하철 노선 맞추기 — 5개국 39개 도시 노선 퀴즈">
+        <span class="hub-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="13" rx="3.5" /><path d="M4 10h16" /><path d="M8 13.5h.01M16 13.5h.01" stroke-width="2.4" /><path d="M8 16l-2 4.5M16 16l2 4.5M7 20.5h10" /></svg>
+        </span>
+        <span class="hub-text">
+          <strong>지하철 노선 맞추기</strong>
+          <span>5개국 39개 도시 노선 퀴즈</span>
+        </span>
+        <span class="hub-arrow" aria-hidden="true">›</span>
       </a>
-    </main>
 
-    <a class="route-banner reveal" href="./collab-router/?v=9" style="--delay: 0.26s;" aria-label="통합 콜라보 길찾기 — 지하철과 버스로 최단 경로 찾기">
-      <span class="rb-icon" aria-hidden="true">🧭</span>
-      <span class="rb-text">
-        <span class="rb-title">🧭 통합 콜라보 길찾기</span>
-        <span class="rb-desc">지하철 × 버스 한 번에 — 5개국 39도시 최단 경로 · 급행/환승/버스 조합 · 공사 우회 · 오늘의 alerts 공지</span>
-      </span>
-      <span class="rb-cta">길찾기 →</span>
-    </a>
-
-    <footer>
-      <span class="foot-brand">Night Line Arcade · Pickle Arcade Studio</span>
-      <span>모바일 홈 화면에 추가하면 앱처럼 실행됩니다 · 지하철·버스 노선 퀴즈 무료 플레이</span>
-    </footer>
-  </div>
-
-  <script>
-    /* ── 60fps neon grid + particle backdrop ─────────────────────── */
-    (function () {
-      var cvs = document.getElementById("fx");
-      if (!cvs) return;
-      var ctx = cvs.getContext("2d");
-      var reduce = false;
-      try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (_) {}
-
-      var W = 0, H = 0, DPR = 1;
-      var particles = [];
-      var sprites = {};
-      var PALETTE = ["#22d3ee", "#8b5cf6", "#ff5a6e", "#4ade80", "#fbbf24", "#60a5fa"];
-
-      function hexToRgb(hex) {
-        var h = hex.replace("#", "");
-        if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
-        var n = parseInt(h, 16);
-        return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-      }
-      function makeSprite(hex) {
-        var c = document.createElement("canvas");
-        c.width = c.height = 64;
-        var g = c.getContext("2d");
-        var rgb = hexToRgb(hex);
-        var gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-        gr.addColorStop(0, "rgba(255,255,255,0.95)");
-        gr.addColorStop(0.16, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.95)");
-        gr.addColorStop(0.42, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0.42)");
-        gr.addColorStop(1, "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + ",0)");
-        g.fillStyle = gr;
-        g.fillRect(0, 0, 64, 64);
-        return c;
-      }
-      PALETTE.forEach(function (hex) { sprites[hex] = makeSprite(hex); });
-
-      function rand(a, b) { return a + Math.random() * (b - a); }
-      function spawnParticle(anywhere) {
-        return {
-          x: rand(0, W),
-          y: anywhere ? rand(0, H) : H + 20,
-          r: rand(1.1, 3.6),
-          vx: rand(-7, 7),
-          vy: rand(-34, -9),
-          color: PALETTE[(Math.random() * PALETTE.length) | 0],
-          phase: rand(0, Math.PI * 2),
-          tw: rand(0.7, 2.1)
-        };
-      }
-
-      function resize() {
-        DPR = Math.min(window.devicePixelRatio || 1, 2);
-        W = window.innerWidth || document.documentElement.clientWidth || 1024;
-        H = window.innerHeight || document.documentElement.clientHeight || 768;
-        cvs.width = Math.round(W * DPR);
-        cvs.height = Math.round(H * DPR);
-        cvs.style.width = W + "px";
-        cvs.style.height = H + "px";
-        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-        var target = Math.max(24, Math.min(64, Math.round((W * H) / 30000)));
-        if (particles.length < target) {
-          while (particles.length < target) particles.push(spawnParticle(true));
-        } else {
-          particles.length = target;
-        }
-        if (reduce) draw(0, 0);
-      }
-
-      var pointer = { x: -9999, y: -9999, active: false };
-      window.addEventListener("pointermove", function (e) {
-        pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true;
-        var glow = document.getElementById("cursorGlow");
-        if (glow) { glow.style.opacity = "1"; glow.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)"; }
-      }, { passive: true });
-      window.addEventListener("pointerleave", function () {
-        pointer.active = false;
-        var glow = document.getElementById("cursorGlow");
-        if (glow) glow.style.opacity = "0";
-      });
-      window.addEventListener("resize", resize, { passive: true });
-
-      var t = 0;
-
-      function draw(dt, elapsed) {
-        ctx.clearRect(0, 0, W, H);
-
-        /* drifting neon grid */
-        var g = 62;
-        var offY = (elapsed * 11) % g;
-        var offX = (elapsed * 5) % g;
-        ctx.lineWidth = 1;
-        var i, y, x;
-        ctx.strokeStyle = "rgba(125, 165, 255, 0.055)";
-        ctx.beginPath();
-        for (y = -g + offY; y < H + g; y += g) { ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(W, Math.round(y) + 0.5); }
-        for (x = -g + offX; x < W + g; x += g) { ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, H); }
-        ctx.stroke();
-        /* brighter major grid lines every 5 cells */
-        ctx.strokeStyle = "rgba(120, 180, 255, 0.075)";
-        ctx.beginPath();
-        var maj = g * 5;
-        var offMajY = ((elapsed * 11) % maj);
-        var offMajX = ((elapsed * 5) % maj);
-        for (y = -maj + offMajY; y < H + maj; y += maj) { ctx.moveTo(0, Math.round(y) + 0.5); ctx.lineTo(W, Math.round(y) + 0.5); }
-        for (x = -maj + offMajX; x < W + maj; x += maj) { ctx.moveTo(Math.round(x) + 0.5, 0); ctx.lineTo(Math.round(x) + 0.5, H); }
-        ctx.stroke();
-
-        if (reduce) {
-          /* static, gently twinkling dots only */
-          for (i = 0; i < particles.length; i++) {
-            var p0 = particles[i];
-            var sz0 = p0.r * 7;
-            ctx.globalAlpha = 0.5;
-            ctx.drawImage(sprites[p0.color], p0.x - sz0 / 2, p0.y - sz0 / 2, sz0, sz0);
-          }
-          ctx.globalAlpha = 1;
-          return;
-        }
-
-        /* particles */
-        var count = particles.length;
-        for (i = 0; i < count; i++) {
-          var p = particles[i];
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          /* gentle drift sway */
-          p.x += Math.sin(elapsed * 0.6 + p.phase) * 6 * dt;
-          if (pointer.active) {
-            var dxp = p.x - pointer.x, dyp = p.y - pointer.y;
-            var dp2 = dxp * dxp + dyp * dyp;
-            if (dp2 < 18000 && dp2 > 1) {
-              var f = (1 - dp2 / 18000) * 34 * dt;
-              p.x += (dxp / Math.sqrt(dp2)) * f;
-              p.y += (dyp / Math.sqrt(dp2)) * f;
-            }
-          }
-          if (p.y < -30) { p.y = H + 20; p.x = rand(0, W); }
-          if (p.x < -30) p.x = W + 20;
-          if (p.x > W + 30) p.x = -20;
-        }
-
-        /* constellation links between near particles */
-        ctx.lineWidth = 1;
-        for (i = 0; i < count; i++) {
-          var a = particles[i];
-          for (var j = i + 1; j < count; j++) {
-            var b = particles[j];
-            var dx = a.x - b.x, dy = a.y - b.y;
-            var d2 = dx * dx + dy * dy;
-            if (d2 < 12100) {
-              var alpha = (1 - d2 / 12100) * 0.14;
-              ctx.strokeStyle = "rgba(140, 190, 255," + alpha.toFixed(3) + ")";
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
-              ctx.stroke();
-            }
-          }
-        }
-
-        /* glowing dots */
-        for (i = 0; i < count; i++) {
-          var q = particles[i];
-          var twinkle = 0.45 + 0.4 * Math.sin(elapsed * q.tw + q.phase);
-          var near = 0;
-          if (pointer.active) {
-            var ddx = q.x - pointer.x, ddy = q.y - pointer.y;
-            var dd = ddx * ddx + ddy * ddy;
-            if (dd < 40000) near = (1 - dd / 40000) * 0.35;
-          }
-          ctx.globalAlpha = Math.max(0.08, Math.min(1, twinkle + near));
-          var sz = q.r * 9;
-          ctx.drawImage(sprites[q.color], q.x - sz / 2, q.y - sz / 2, sz, sz);
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      var lastTs = 0;
-      var rafId = 0;
-      function frame(ts) {
-        if (!lastTs) lastTs = ts;
-        var dt = Math.min(0.05, (ts - lastTs) / 1000);
-        lastTs = ts;
-        t += dt;
-        draw(dt, t);
-        rafId = window.requestAnimationFrame(frame);
-      }
-
-      resize();
-      if (!reduce) {
-        rafId = window.requestAnimationFrame(frame);
-      } else {
-        draw(0, 0);
-      }
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) {
-          if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
-        } else if (!reduce && !rafId) {
-          lastTs = 0;
-          rafId = window.requestAnimationFrame(frame);
-        }
-      });
-    })();
-  </script>
+      <a class="hub-card hub-card--bus" href="./bus-quiz/?v=26" aria-label="버스정류장 맞추기 — 노선별 정류장 순서 퀴즈">
+        <span class="hub-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="2.5" /><path d="M4 11h16" /><path d="M7.5 14h.01M16.5 14h.01" stroke-width="2.4" /><circle cx="8" cy="19" r="1.6" /><circle cx="16" cy="19" r="1.6" /><path d="M4 17h16" /></svg>
+        </span>
+        <span class="hub-text">
+          <strong>버스정류장 맞추기</strong>
+          <span>노선별 정류장 순서 퀴즈</span>
+        </span>
+        <span class="hub-arrow" aria-hidden="true">›</span>
+      </a>
+    </nav>
+  </main>
 </body>
 </html>
