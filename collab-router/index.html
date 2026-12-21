@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🚇×🚌 통합 콜라보 길찾기 — XCV</title>
-<meta name="theme-color" content="#070b14">
+<meta name="theme-color" id="v11ThemeColor" content="#f5f7fa">
 <style>
   :root {
     --bg: #070b14;
@@ -1896,7 +1896,9 @@ body { background: #080c16 !important; background-image:
 body::before { display: none !important; }
 html { scroll-padding-top: calc(102px + env(safe-area-inset-top)); }
 .wrap { max-width: 600px; padding: 0 12px 28px; }
-img, svg { max-width: 100%; }
+img { max-width: 100%; }
+/* 지도 SVG는 캔버스 좌표(px)로 width/height를 직접 지정하므로 max-width 제한을 받으면 안 된다 (가로 압축→탭 좌표 어긋남 방지) */
+svg.sch-svg { max-width: none; }
 
 /* ── 🧭 상단 슬림 바 (48px) ───────────────────────────────────── */
 .hero.v10-hero { display: contents !important; }
@@ -2336,6 +2338,777 @@ footer.foot .attr-btn { min-height: 28px !important; padding: 4px 10px !importan
 }
 </style>
 
+<script>
+  /* v11 — 색상 모드 선적용(깜빡임 방지). 기본은 차분한 라이트 모드. 저장 키: cr_theme_mode */
+  (function () {
+    try {
+      var m = localStorage.getItem("cr_theme_mode");
+      if (m !== "light" && m !== "dark" && m !== "neon") m = "light";
+      document.documentElement.setAttribute("data-theme", m);
+    } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+  })();
+</script>
+<style id="v11-theme-css">
+/* ══════════════════════════════════════════════════════════════════════
+   v11 — 3가지 색상 모드 (라이트 기본 · 다크 · 네온) + 모달 시트 여백/닫기 개선
+   모든 UI가 :root[data-theme] CSS 변수로 일관 전환된다.
+   ══════════════════════════════════════════════════════════════════════ */
+:root, html[data-theme="light"] {
+  color-scheme: light;
+  --v10-bg: #f5f7fa; --v10-bg2: #eef2f7; --v10-s1: #ffffff; --v10-s2: #f1f5f9; --v10-s3: #e7edf5;
+  --v10-bd: #dfe6ef; --v10-bd2: #c6d1df;
+  --v10-tx: #111827; --v10-tx2: #334155; --v10-mu: #526175; --v10-dm: #5a6a7e;
+  --v10-pink: #2563eb; --v10-cyan: #0e7490; --v10-blue: #2563eb; --v10-green: #047857; --v10-amber: #b45309; --v10-red: #dc2626;
+  --bg: #f5f7fa; --panel: #ffffff; --panel2: #f1f5f9; --line: #dfe6ef; --line2: #c6d1df;
+  --ink: #111827; --muted: #526175; --dim: #5a6a7e;
+  --cyan: #0e7490; --mint: #047857; --amber: #b45309; --pink: #2563eb; --violet: #6d28d9; --red: #dc2626; --gold: #b45309;
+  --v11-tx-strong: #0f172a;
+  --v11-btn-bg: #2563eb; --v11-btn-bg2: #1d4ed8; --v11-btn-tx: #ffffff;
+  --v11-grad: linear-gradient(100deg, #2563eb, #1d4ed8);
+  --v11-accent-text: #1d4ed8;
+  --v11-accent-soft: rgba(37, 99, 235, .09);
+  --v11-accent-bd: rgba(37, 99, 235, .45);
+  --v11-ok-text: #047857; --v11-ok-soft: rgba(5, 150, 105, .10); --v11-ok-bd: rgba(5, 150, 105, .38);
+  --v11-warn-text: #92400e; --v11-warn-soft: rgba(217, 119, 6, .12); --v11-warn-bd: rgba(217, 119, 6, .42);
+  --v11-bad-text: #b91c1c; --v11-bad-soft: rgba(220, 38, 38, .09); --v11-bad-bd: rgba(220, 38, 38, .38);
+  --v11-violet-text: #6d28d9; --v11-violet-soft: rgba(124, 58, 237, .10); --v11-violet-bd: rgba(124, 58, 237, .36);
+  --v11-glass: rgba(255, 255, 255, .93);
+  --v11-scrim: rgba(15, 23, 42, .42);
+  --v11-shadow1: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 14px rgba(15, 23, 42, .07);
+  --v11-shadow2: 0 18px 48px rgba(15, 23, 42, .24);
+  --v11-toast-bg: #1f2937; --v11-toast-tx: #ffffff;
+  --v11-show-bg: #ffffff; --v11-show-tx: #111827;
+  --v11-path-bg: #eef2f7;
+  --v11-map-ink: #0f172a; --v11-map-bg: #eef2f7;
+  --v11-sos-fab: linear-gradient(180deg, #dc2626, #b91c1c);
+  --v11-led-bg: #111827;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --v10-bg: #11161f; --v10-bg2: #151c27; --v10-s1: #1a2230; --v10-s2: #202a3a; --v10-s3: #283447;
+  --v10-bd: #2b3749; --v10-bd2: #3c4d66;
+  --v10-tx: #e5e7eb; --v10-tx2: #c7d2e0; --v10-mu: #9cabbd; --v10-dm: #8b9aa9;
+  --v10-pink: #60a5fa; --v10-cyan: #2dd4bf; --v10-blue: #60a5fa; --v10-green: #34d399; --v10-amber: #fbbf24; --v10-red: #f87171;
+  --bg: #11161f; --panel: #1a2230; --panel2: #202a3a; --line: #2b3749; --line2: #3c4d66;
+  --ink: #e5e7eb; --muted: #9cabbd; --dim: #8b9aa9;
+  --cyan: #2dd4bf; --mint: #34d399; --amber: #fbbf24; --pink: #60a5fa; --violet: #a78bfa; --red: #f87171; --gold: #fbbf24;
+  --v11-tx-strong: #f8fafc;
+  --v11-btn-bg: #2563eb; --v11-btn-bg2: #1d4ed8; --v11-btn-tx: #ffffff;
+  --v11-grad: linear-gradient(100deg, #2563eb, #1d4ed8);
+  --v11-accent-text: #93c5fd;
+  --v11-accent-soft: rgba(96, 165, 250, .13);
+  --v11-accent-bd: rgba(96, 165, 250, .45);
+  --v11-ok-text: #6ee7b7; --v11-ok-soft: rgba(52, 211, 153, .12); --v11-ok-bd: rgba(52, 211, 153, .40);
+  --v11-warn-text: #fcd34d; --v11-warn-soft: rgba(251, 191, 36, .12); --v11-warn-bd: rgba(251, 191, 36, .40);
+  --v11-bad-text: #fca5a5; --v11-bad-soft: rgba(248, 113, 113, .12); --v11-bad-bd: rgba(248, 113, 113, .40);
+  --v11-violet-text: #c4b5fd; --v11-violet-soft: rgba(167, 139, 250, .12); --v11-violet-bd: rgba(167, 139, 250, .40);
+  --v11-glass: rgba(17, 22, 31, .95);
+  --v11-scrim: rgba(2, 6, 12, .72);
+  --v11-shadow1: 0 2px 10px rgba(0, 0, 0, .35);
+  --v11-shadow2: 0 24px 64px rgba(0, 0, 0, .62);
+  --v11-toast-bg: #e5e7eb; --v11-toast-tx: #111827;
+  --v11-show-bg: #11161f; --v11-show-tx: #f8fafc;
+  --v11-path-bg: #0f172a;
+  --v11-map-ink: #f1f5f9; --v11-map-bg: #0f172a;
+  --v11-sos-fab: linear-gradient(180deg, #dc2626, #b91c1c);
+  --v11-led-bg: #0f172a;
+}
+html[data-theme="neon"] {
+  color-scheme: dark;
+  --v10-bg: #080c16; --v10-bg2: #0b1120; --v10-s1: #0f1626; --v10-s2: #141d30; --v10-s3: #1a2438;
+  --v10-bd: #222e44; --v10-bd2: #2f3d56;
+  --v10-tx: #eef3fb; --v10-tx2: #b8c6da; --v10-mu: #8fa1b8; --v10-dm: #64748b;
+  --v10-pink: #ff4fd8; --v10-cyan: #3ddbf5; --v10-blue: #3b82f6; --v10-green: #34d399; --v10-amber: #fbbf24; --v10-red: #fb7185;
+  --bg: #080c16; --panel: #0f1626; --panel2: #141d30; --line: #222e44; --line2: #2f3d56;
+  --ink: #eef3fb; --muted: #8fa1b8; --dim: #64748b;
+  --cyan: #3ddbf5; --mint: #34d399; --amber: #fbbf24; --pink: #ff4fd8; --violet: #a78bfa; --red: #fb7185; --gold: #fbbf24;
+  --v11-tx-strong: #f8fafc;
+  --v11-btn-bg: #ff4fd8; --v11-btn-bg2: #a05cff; --v11-btn-tx: #0a0616;
+  --v11-grad: linear-gradient(100deg, #ff4fd8 0%, #9a5cff 58%, #3ddbf5 100%);
+  --v11-accent-text: #ffd0f5;
+  --v11-accent-soft: rgba(255, 79, 216, .14);
+  --v11-accent-bd: rgba(255, 79, 216, .68);
+  --v11-ok-text: #a7f3d0; --v11-ok-soft: rgba(52, 211, 153, .10); --v11-ok-bd: rgba(52, 211, 153, .45);
+  --v11-warn-text: #fde68a; --v11-warn-soft: rgba(251, 191, 36, .10); --v11-warn-bd: rgba(251, 191, 36, .45);
+  --v11-bad-text: #fecdd3; --v11-bad-soft: rgba(251, 113, 133, .12); --v11-bad-bd: rgba(251, 113, 133, .50);
+  --v11-violet-text: #ddd6fe; --v11-violet-soft: rgba(167, 139, 250, .12); --v11-violet-bd: rgba(167, 139, 250, .50);
+  --v11-glass: rgba(8, 12, 22, .94);
+  --v11-scrim: rgba(3, 6, 12, .82);
+  --v11-shadow1: 0 4px 16px rgba(0, 0, 0, .45);
+  --v11-shadow2: 0 24px 64px rgba(0, 0, 0, .60);
+  --v11-toast-bg: rgba(15, 22, 38, .98); --v11-toast-tx: #eef3fb;
+  --v11-show-bg: #05070c; --v11-show-tx: #ffffff;
+  --v11-path-bg: #040912;
+  --v11-map-ink: #f4fbff; --v11-map-bg: #040912;
+  --v11-sos-fab: linear-gradient(180deg, #e11d48, #9f1239);
+  --v11-led-bg: #0a0f1c;
+}
+
+/* ── 스크롤바 테마 ───────────────────────────────────────────── */
+html[data-theme] * { scrollbar-color: var(--v10-bd2) transparent; }
+html[data-theme] ::-webkit-scrollbar { width: 9px; height: 9px; }
+html[data-theme] ::-webkit-scrollbar-track { background: transparent; }
+html[data-theme] ::-webkit-scrollbar-thumb { background: var(--v10-bd2); border-radius: 999px; border: 2px solid var(--v10-bg); }
+
+/* ── 기본 바디 ───────────────────────────────────────────────── */
+html[data-theme] body { background: var(--v10-bg) !important; color: var(--v10-tx) !important; background-image: none !important; }
+html[data-theme="light"] body { background-image: none !important; }
+
+/* ── 🎨 3모드 전환 세그먼트 ─────────────────────────────────── */
+.v11-theme-bar { display: flex; align-items: center; gap: 5px; margin: 6px 0 0; padding: 0 1px; }
+.v11-theme-label { flex: 0 0 auto; font-size: 9.5px; font-weight: 800; color: var(--v10-mu); letter-spacing: .02em; padding-right: 2px; }
+.v11-theme-btn { flex: 1 1 0; appearance: none; height: 30px; padding: 0 4px; border-radius: 8px; border: 1px solid var(--v10-bd);
+  background: var(--v10-s1); color: var(--v10-tx2); font: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; transition: border-color .15s, background .15s, color .15s; }
+.v11-theme-btn:hover { border-color: var(--v10-bd2); color: var(--v10-tx); }
+.v11-theme-btn.active { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); box-shadow: none; }
+
+/* ── 상단 바 · 4탭 · 도구 스트립 ─────────────────────────────── */
+html[data-theme] .v10-topbar { background: var(--v11-glass) !important; border-bottom-color: var(--v10-bd) !important; }
+html[data-theme] .fm-entry-modes.v10-tabs { background: var(--v11-glass) !important; border-bottom-color: var(--v10-bd) !important; }
+html[data-theme] .v10-brand h1 { color: var(--v11-tx-strong) !important; -webkit-text-fill-color: var(--v11-tx-strong) !important; filter: none !important; }
+html[data-theme] .v10-brand h1 span { color: var(--v10-pink) !important; -webkit-text-fill-color: var(--v10-pink) !important; text-shadow: none !important; }
+html[data-theme] .v10-brand-sub { color: var(--v10-mu) !important; }
+html[data-theme] .v10-area-btn { background: var(--v10-s1) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v10-area-btn:hover { border-color: var(--v10-pink) !important; }
+html[data-theme] .v10-area-btn[aria-expanded="true"] { border-color: var(--v11-accent-bd) !important; background: var(--v11-accent-soft) !important; box-shadow: none !important; }
+html[data-theme] .v10-sos-btn { background: var(--v11-bad-soft) !important; border-color: var(--v11-bad-bd) !important; color: var(--v11-bad-text) !important; }
+html[data-theme] .v10-tabs .fm-mini { background: var(--v10-s1) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v10-tabs .fm-mini.active { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; animation: none !important; box-shadow: none !important; }
+html[data-theme] .hero-tools .attr-btn { background: var(--v10-s1) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .hero-tools .attr-btn:hover { border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; background: var(--v11-accent-soft) !important; }
+html[data-theme] .hero-tools .attr-btn.v10-fare-tool { border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; background: var(--v11-accent-soft) !important; }
+
+/* ── 패널 · 검색 · 입력 ─────────────────────────────────────── */
+html[data-theme] .panel, html[data-theme] .quick-panel, html[data-theme] .v10-route, html[data-theme] .v10-area-sheet,
+html[data-theme] .v6-fav-panel, html[data-theme] details.v10-fold { background: var(--v10-s1) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx); }
+html:not([data-theme="neon"]) .panel { box-shadow: var(--v11-shadow1) !important; }
+html[data-theme] .panel::before, html[data-theme] .quick-panel::before { background: linear-gradient(90deg, transparent, var(--v10-bd2), transparent) !important; opacity: .9; }
+html[data-theme] .p-title { color: var(--v10-tx) !important; }
+html[data-theme] .p-title .dot { background: var(--v10-pink) !important; box-shadow: none !important; }
+html[data-theme] .p-sub { color: var(--v10-mu) !important; }
+html[data-theme] .quick-box { background: var(--v10-bg2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .quick-box:focus-within { border-color: var(--v10-pink) !important; box-shadow: 0 0 0 3px var(--v11-accent-soft) !important; }
+html[data-theme] #quickSearch { color: var(--v10-tx) !important; }
+html[data-theme] #quickSearch::placeholder { color: var(--v10-dm) !important; }
+html[data-theme] .quick-box #quickClear { background: var(--v10-s2) !important; border-color: var(--v10-bd) !important; color: var(--v10-mu) !important; }
+html[data-theme] .quick-box #quickGo, html[data-theme] .search-btn { background: var(--v11-grad) !important; color: var(--v11-btn-tx) !important; border-color: var(--v10-pink) !important; box-shadow: var(--v11-shadow1) !important; animation: none !important; }
+html[data-theme] .quick-hint { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .quick-hint .qh-meta { color: var(--v10-cyan) !important; }
+html[data-theme] .quick-hint .qh-alert { color: var(--v10-tx2) !important; }
+html[data-theme] .q-chip { background: var(--v10-s2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .q-chip:hover, html[data-theme] .q-chip:focus-visible { border-color: var(--v11-accent-bd) !important; background: var(--v11-accent-soft) !important; }
+html[data-theme] .quick-ac, html[data-theme] .autolist { background: var(--v10-s1) !important; border-color: var(--v10-bd2) !important; box-shadow: var(--v11-shadow2) !important; }
+html[data-theme] .q-ac-item { color: var(--v10-tx) !important; }
+html[data-theme] .q-ac-item:hover, html[data-theme] .q-ac-item.active { background: var(--v11-accent-soft) !important; }
+html[data-theme] .q-ac-item .qac-name { color: var(--v10-tx) !important; }
+html[data-theme] .q-ac-item .qac-go { color: var(--v10-cyan) !important; }
+html[data-theme] .auto-item { color: var(--v10-tx) !important; }
+html[data-theme] .auto-item:hover, html[data-theme] .auto-item:focus-visible, html[data-theme] .auto-item.sel { background: var(--v11-accent-soft) !important; }
+html[data-theme] .fm-open-btn { background: var(--v10-s1) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .fm-open-btn:hover { border-color: var(--v10-pink) !important; }
+html[data-theme] .fm-open-ico { background: var(--v10-s3) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .fm-open-txt b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .fm-open-txt small { color: var(--v10-mu) !important; }
+html[data-theme] .fm-open-arrow { color: var(--v10-cyan) !important; }
+
+/* ── 즐겨찾기 · 국가/도시 ───────────────────────────────────── */
+html[data-theme] .v6-fav-panel .p-title { color: var(--v10-tx2) !important; }
+html[data-theme] .v6-count { background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; border-color: var(--v11-accent-bd) !important; }
+html[data-theme] .v6-fav-item { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .v6-fav-label { color: var(--v10-tx) !important; }
+html[data-theme] .v6-fav-sub, html[data-theme] .v6-fav-hint { color: var(--v10-mu) !important; }
+html[data-theme] .v6-fav-empty { color: var(--v10-mu) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .v6-fav-editor input { background: var(--v10-bg2) !important; color: var(--v10-tx) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .nation-tab { background: var(--v10-s2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .nation-tab .nn { color: var(--v10-dm) !important; }
+html[data-theme] .nation-tab.active { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; box-shadow: none !important; }
+html[data-theme] .nation-tab.active .nn { color: var(--v11-accent-text) !important; }
+html[data-theme] .city-chip { background: var(--v10-s2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .city-chip .nat { color: var(--v10-dm) !important; }
+html[data-theme] .city-chip.active { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; box-shadow: none !important; }
+html[data-theme] .city-chip.active .nat { color: var(--v11-accent-text) !important; }
+html[data-theme] .city-notice { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .city-notice.warn { background: var(--v11-warn-soft) !important; border-color: var(--v11-warn-bd) !important; color: var(--v11-warn-text) !important; }
+
+/* ── 출발/도착 · 옵션 ───────────────────────────────────────── */
+html[data-theme] .dest-label, html[data-theme] .dest-label.to { color: var(--v10-mu) !important; }
+html[data-theme] .searchbox .dest-value, html[data-theme] .searchbox input { background: var(--v10-bg2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .searchbox .dest-value .bi-nat { color: var(--v10-mu) !important; }
+html[data-theme] .searchbox input:focus { border-color: var(--v10-pink) !important; box-shadow: 0 0 0 3px var(--v11-accent-soft) !important; }
+html[data-theme] .swap-btn { background: var(--v10-s2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx2) !important; }
+html[data-theme] details.v10-opts { border-top-color: var(--v10-bd) !important; }
+html[data-theme] details.v10-opts > summary { color: var(--v10-tx2) !important; }
+html[data-theme] details.v10-opts[open] > summary { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v10-opts .sub-label { color: var(--v10-mu) !important; }
+html[data-theme] .v10-opts .sub-label b { color: var(--v10-cyan) !important; }
+html[data-theme] .v10-opts .chip { background: var(--v10-s2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v10-opts .chip.active { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .v10-opts .time-row select.time-select { background: var(--v10-bg2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v10-opts .toggle-row { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .v10-opts .toggle-row .tlabel { color: var(--v10-tx) !important; }
+html[data-theme] .v10-opts .toggle-row .tdesc { color: var(--v10-mu) !important; }
+html[data-theme] .v10-opts .switch .track { background: var(--v10-s3) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .v10-opts .switch input:checked + .track { background: var(--v10-pink) !important; border-color: var(--v10-pink) !important; box-shadow: none !important; }
+html[data-theme] .v10-opts .switch input:checked + .track::after { background: #fff !important; }
+
+/* ── 접이식 패널 · 공지 ─────────────────────────────────────── */
+html[data-theme] .v10-fold-title { color: var(--v10-tx2) !important; }
+html[data-theme] .v10-fold-sub, html[data-theme] .v10-fold-chev { color: var(--v10-dm) !important; }
+html[data-theme] details.v10-fold[open] > summary.v10-fold-sum { border-bottom-color: var(--v10-bd) !important; }
+html[data-theme] details.v10-fold[open] > summary .v10-fold-title { color: var(--v11-tx-strong) !important; }
+html[data-theme] details.v10-fold .test-reset { background: var(--v10-s2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx2) !important; }
+html[data-theme] details.v10-fold .test-line { background: var(--v10-s2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] details.v10-fold .test-line.block { background: var(--v11-bad-soft) !important; border-color: var(--v11-bad-bd) !important; color: var(--v11-bad-text) !important; }
+html[data-theme] details.v10-fold .test-line.delay { background: var(--v11-warn-soft) !important; border-color: var(--v11-warn-bd) !important; color: var(--v11-warn-text) !important; }
+html[data-theme] details.v10-fold .test-active-banner { background: var(--v11-bad-soft) !important; border-color: var(--v11-bad-bd) !important; color: var(--v11-bad-text) !important; }
+html[data-theme] details.v10-fold .test-hint { color: var(--v10-mu) !important; }
+html[data-theme] .al-badge { background: var(--v10-bg2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .al-badge.gold { border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; background: var(--v11-accent-soft) !important; }
+html[data-theme] .al-badge.mint { border-color: var(--v11-ok-bd) !important; color: var(--v11-ok-text) !important; background: var(--v11-ok-soft) !important; }
+html[data-theme] .al-country-chip { background: var(--v10-s2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .al-country-chip.active { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .alert-card { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx) !important; }
+html[data-theme] .alert-card.conf-high { background: var(--v11-bad-soft) !important; border-color: var(--v11-bad-bd) !important; }
+html[data-theme] .alert-card.conf-medium { border-color: var(--v11-warn-bd) !important; }
+html[data-theme] .al-city { background: var(--v10-s3) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .al-title { color: var(--v10-tx) !important; }
+html[data-theme] .al-detail { color: var(--v10-mu) !important; }
+html[data-theme] .al-detour { color: var(--v11-ok-text) !important; }
+html[data-theme] .al-more, html[data-theme] .alert-card .al-more, html[data-theme] .al-more span, html[data-theme] .alert-card .al-more span { color: var(--v10-cyan) !important; }
+html[data-theme] footer.foot { color: var(--v10-dm) !important; }
+html[data-theme] footer.foot .attr-btn { background: var(--v10-s1) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+
+/* ── 결과 카드 ─────────────────────────────────────────────── */
+html[data-theme] .res-caption { color: var(--v10-mu) !important; }
+html[data-theme] .res-caption .rc-line { background: linear-gradient(90deg, var(--v10-bd2), transparent) !important; }
+html[data-theme] .route-card { background: var(--v10-s1) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx); }
+html:not([data-theme="neon"]) .route-card { box-shadow: var(--v11-shadow1) !important; }
+html[data-theme] .route-card::after { background: var(--v10-bd2) !important; }
+html[data-theme] .route-card.rank-1 { border-color: var(--v11-accent-bd) !important; box-shadow: var(--v11-shadow1) !important; }
+html[data-theme] .route-card.rank-1::after { background: var(--v10-pink) !important; animation: none !important; }
+html[data-theme] .route-card.rank-2::after, html[data-theme] .route-card.rank-3::after { background: var(--v10-bd2) !important; }
+html[data-theme] .rc-rank { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .route-card.rank-1 .rc-rank { background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; border-color: var(--v11-accent-bd) !important; }
+html[data-theme] .route-card.rank-3 .rc-rank { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .rc-title { color: var(--v11-tx-strong) !important; }
+html[data-theme] .rc-sub { color: var(--v10-mu) !important; }
+html[data-theme] .rc-led .rc-unit { color: var(--v10-pink) !important; }
+html[data-theme] .seg7 { background: var(--v11-led-bg) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .d7 i { background: rgba(255, 255, 255, .08) !important; }
+html[data-theme] .d7 i.on { background: var(--v10-pink) !important; box-shadow: none !important; }
+html[data-theme] .seg7.cool .d7 i.on { background: var(--v10-cyan) !important; box-shadow: none !important; }
+html[data-theme] .seg7 .d7.colon i { background: var(--v10-pink) !important; }
+html[data-theme] .seg7.cool .d7.colon i { background: var(--v10-cyan) !important; }
+html[data-theme] .led-badge { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .led-badge.warn { background: var(--v11-bad-soft) !important; color: var(--v11-bad-text) !important; border-color: var(--v11-bad-bd) !important; }
+html[data-theme] .led-badge.amber { background: var(--v11-warn-soft) !important; color: var(--v11-warn-text) !important; border-color: var(--v11-warn-bd) !important; }
+html[data-theme] .led-badge.mint { background: var(--v11-ok-soft) !important; color: var(--v11-ok-text) !important; border-color: var(--v11-ok-bd) !important; }
+html[data-theme] .led-badge.violet { background: var(--v11-violet-soft) !important; color: var(--v11-violet-text) !important; border-color: var(--v11-violet-bd) !important; }
+html[data-theme] .rc-stats { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .rc-stats b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .leg { border-left-color: var(--v10-bd2) !important; }
+html[data-theme] .leg-min { color: var(--v10-tx) !important; }
+html[data-theme] .leg-meta, html[data-theme] .leg-line-native { color: var(--v10-mu) !important; }
+html[data-theme] .leg.leg-walk::before { border-color: var(--v10-mu) !important; background: var(--v10-s3) !important; }
+html[data-theme] .v8-door { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .v8-door-tag { color: var(--v10-cyan) !important; }
+html[data-theme] .v8-door-badge { background: var(--v10-s3) !important; color: var(--v10-tx) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .v8-door-badge.alt { background: var(--v11-ok-soft) !important; color: var(--v11-ok-text) !important; border-color: var(--v11-ok-bd) !important; }
+html[data-theme] .v8-door-arrow { color: var(--v10-mu) !important; }
+html[data-theme] .v8-door-none { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-mu) !important; }
+html[data-theme] .map-btn, html[data-theme] .route-card.rank-1 .map-btn, html[data-theme] .route-card.rank-3 .map-btn { background: var(--v11-btn-bg) !important; border-color: var(--v11-btn-bg) !important; color: var(--v11-btn-tx) !important; }
+html:not([data-theme="neon"]) .map-btn { background: var(--v11-btn-bg) !important; border-color: var(--v11-btn-bg) !important; color: var(--v11-btn-tx) !important; }
+html[data-theme] .map-btn.fm-hl { border-color: var(--v10-pink) !important; animation: none !important; }
+html[data-theme] .v6-btn { background: var(--v10-s2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v6-btn:hover, html[data-theme] .v6-btn:focus-visible { border-color: var(--v11-accent-bd) !important; }
+html[data-theme] .v6-btn.gold { background: var(--v11-grad) !important; border-color: var(--v10-pink) !important; color: var(--v11-btn-tx) !important; box-shadow: var(--v11-shadow1) !important; }
+html[data-theme] .v6-btn.danger { background: var(--v11-bad-soft) !important; border-color: var(--v11-bad-bd) !important; color: var(--v11-bad-text) !important; }
+html[data-theme] .no-route { background: var(--v11-bad-soft) !important; border-color: var(--v11-bad-bd) !important; color: var(--v11-bad-text) !important; }
+html[data-theme] .rc-fare { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .rc-fare-label { color: var(--v10-mu) !important; }
+html[data-theme] .rc-fare-amt { color: var(--v11-tx-strong) !important; }
+html[data-theme] .rc-fare-krw { color: var(--v10-cyan) !important; }
+html[data-theme] .rc-fare-badge { background: var(--v10-bg2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-mu) !important; }
+html[data-theme] .rc-fare-badge.official { background: var(--v11-ok-soft) !important; border-color: var(--v11-ok-bd) !important; color: var(--v11-ok-text) !important; }
+html[data-theme] .rc-fare-badge.est { background: var(--v11-warn-soft) !important; border-color: var(--v11-warn-bd) !important; color: var(--v11-warn-text) !important; }
+html[data-theme] .rc-fare-note { color: var(--v10-mu) !important; }
+
+/* ── 모달 · 시트 · 오버레이 ─────────────────────────────────── */
+html[data-theme] .v6-modal, html[data-theme] .v8-sos, html[data-theme] .v8-go, html[data-theme] .fm-detail,
+html[data-theme] .mg-overlay, html[data-theme] .fm-overlay { background: var(--v11-scrim) !important; }
+html[data-theme] .v6-modal-card, html[data-theme] .fm-detail-card, html[data-theme] .v8-sos-card, html[data-theme] .v8-go-card, html[data-theme] .v6-showcard-inner {
+  background: var(--v10-s1) !important; background-image: none !important; color: var(--v10-tx) !important;
+  border-color: var(--v10-bd2) !important; box-shadow: var(--v11-shadow2) !important; }
+html[data-theme] .v6-modal-title, html[data-theme] .fm-detail-title, html[data-theme] .mg-title, html[data-theme] .v8-sos-title { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v6-notice { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v6-modal-x { background: var(--v10-s2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .mg-sheet, html[data-theme] .fm-sheet { background: var(--v10-bg) !important; background-image: none !important; color: var(--v10-tx) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .mg-head { background: var(--v10-s1) !important; border-bottom-color: var(--v10-bd) !important; }
+html[data-theme] .mg-rank { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .mg-sub { color: var(--v10-mu) !important; }
+html[data-theme] .mg-close, html[data-theme] .mg-tool, html[data-theme] .fm-btn { background: var(--v10-s2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .mg-tool.play { border-color: var(--v11-accent-bd) !important; background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .fm-btn.from { border-color: var(--v11-ok-bd) !important; background: var(--v11-ok-soft) !important; color: var(--v11-ok-text) !important; }
+html[data-theme] .fm-btn.to { border-color: var(--v11-bad-bd) !important; background: var(--v11-bad-soft) !important; color: var(--v11-bad-text) !important; }
+html[data-theme] .fm-btn.notice { border-color: var(--v11-accent-bd) !important; background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .fm-btn.jump { border-color: var(--v11-accent-bd) !important; background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .fm-btn.citymap { border-color: var(--v11-ok-bd) !important; background: var(--v11-ok-soft) !important; color: var(--v11-ok-text) !important; }
+html[data-theme] .mg-tab, html[data-theme] .v6-tab, html[data-theme] .v8-sos-tab, html[data-theme] .v8-chip, html[data-theme] .v6-chip,
+html[data-theme] .v9-chip, html[data-theme] .v9-fchip, html[data-theme] .ex-chip, html[data-theme] .ex-mini, html[data-theme] .fm-lg-chip,
+html[data-theme] .v9-lamp-refresh, html[data-theme] .v6-preset, html[data-theme] .v6-tg-mode, html[data-theme] .v6-tg-variant, html[data-theme] .v6-tg-chip {
+  background: var(--v10-s2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .mg-tab.active, html[data-theme] .v6-tab.active, html[data-theme] .v8-sos-tab.active, html[data-theme] .v8-chip.active,
+html[data-theme] .v6-chip.active, html[data-theme] .v9-chip.active, html[data-theme] .v9-fchip.active, html[data-theme] .ex-chip.active,
+html[data-theme] .v6-preset.active, html[data-theme] .v6-tg-mode.active, html[data-theme] .v6-tg-chip.active, html[data-theme] .v6-tg-variant.active,
+html[data-theme] .fm-tab.active[data-fmmode] {
+  background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; box-shadow: none !important; }
+html[data-theme] .fm-tab { background: var(--v10-s2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .fm-tabs { background: var(--v10-s1) !important; border-bottom-color: var(--v10-bd) !important; }
+html[data-theme] .fm-legend, html[data-theme] .mg-legend { background: var(--v10-s1) !important; border-bottom-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .fm-side { background: var(--v10-s1) !important; border-top-color: var(--v10-bd) !important; }
+html[data-theme] .fm-side-head { color: var(--v10-tx) !important; border-bottom-color: var(--v10-bd) !important; }
+html[data-theme] .fm-side-dot { background: var(--v10-pink) !important; }
+html[data-theme] .fm-ev, html[data-theme] .fm-tip, html[data-theme] .fm-pop, html[data-theme] .fm-notice-card, html[data-theme] .v6-support-item,
+html[data-theme] .v6-fare-row, html[data-theme] .v6-fare-notes, html[data-theme] .v6-fare-links, html[data-theme] .v6-calc-controls,
+html[data-theme] .v6-calc-sum, html[data-theme] .v8-pp-sec, html[data-theme] .v8-pp-card, html[data-theme] .v8-pp-mini, html[data-theme] .v8-med-card,
+html[data-theme] .v8-train-card, html[data-theme] .v8-rinfo, html[data-theme] .v8-sos-sec, html[data-theme] .v8-sos-ccard, html[data-theme] .v8-sos-tpl,
+html[data-theme] .v8-sos-chbig, html[data-theme] .v8-acc, html[data-theme] .v9-rest-card, html[data-theme] .v9-lamp-col, html[data-theme] .v9-lane,
+html[data-theme] .v9-race, html[data-theme] .v8-fallback-card, html[data-theme] .v8-tr-row, html[data-theme] .v8-tdetail {
+  background: var(--v10-bg2) !important; background-image: none !important; border-color: var(--v10-bd) !important; color: var(--v10-tx); }
+html:not([data-theme="neon"]) .fm-pop { box-shadow: var(--v11-shadow2) !important; }
+html[data-theme] .fm-pop-kind, html[data-theme] .fm-est-tag, html[data-theme] .fm-detail-badge.ev-live, html[data-theme] .v8-badge.live,
+html[data-theme] .v8-badge.stats, html[data-theme] .v8-badge.gold, html[data-theme] .v9-race-src, html[data-theme] .v9-rb-title i, html[data-theme] .v6-tg-cur {
+  background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .v8-sos-fab { background: var(--v11-sos-fab) !important; border-color: #dc2626 !important; color: #fff !important; box-shadow: var(--v11-shadow1) !important; }
+html[data-theme] .v8-sos-head { background: var(--v10-s1) !important; }
+html[data-theme] .v8-go-cutin { background: var(--v11-btn-bg) !important; color: var(--v11-btn-tx) !important; }
+html[data-theme] .v8-go-nowarrive { border-color: var(--v11-accent-bd) !important; background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .v8-go-pips span.on { background: var(--v11-btn-bg) !important; color: var(--v11-btn-tx) !important; border-color: var(--v10-pink) !important; box-shadow: none !important; animation: none !important; }
+html[data-theme] .v8-go-led .seg7.v8-seg .d7 i.on { background: var(--v10-pink) !important; box-shadow: none !important; animation: none !important; }
+html[data-theme] .v8-toast { background: var(--v11-toast-bg) !important; border-color: var(--v10-bd2) !important; color: var(--v11-toast-tx) !important; }
+html[data-theme] .v6-showcard { background: var(--v11-show-bg) !important; color: var(--v11-show-tx) !important; }
+html[data-theme] .v6-show-close { background: var(--v10-s2) !important; color: var(--v10-tx) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .v6-showcard-inner, html[data-theme] .v6-showcard-inner b, html[data-theme] .v6-showcard-inner strong { color: var(--v11-show-tx) !important; }
+html[data-theme] .fm-pop-note, html[data-theme] .fm-detail-sub, html[data-theme] .fm-pop-msg, html[data-theme] .v8-muted, html[data-theme] .v9-lamp-note, html[data-theme] .v9-rest-note { color: var(--v10-mu) !important; }
+html[data-theme] .fm-detail-title, html[data-theme] .fm-pop-title, html[data-theme] .v8-pp-t, html[data-theme] .v9-rest-card-h { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v8-rinfo-cap, html[data-theme] .v8-go-cap, html[data-theme] .v9-rb-info, html[data-theme] .v9-rinf-cap { color: var(--v10-cyan) !important; }
+html[data-theme] .v6-tg-tip { border-color: var(--v11-accent-bd) !important; background: var(--v10-bg2) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v6-tg-btnpill { border-color: var(--v10-bd2) !important; background: var(--v10-bg2) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v6-tg-topic, html[data-theme] .v6-tg-title, html[data-theme] .v6-tg-info { color: var(--v10-tx) !important; }
+html[data-theme] .v6-tg-progress i { background: var(--v10-pink) !important; }
+html[data-theme] .v6-tg-chip.active, html[data-theme] .v6-fare-row.save { border-color: var(--v11-accent-bd) !important; background: var(--v11-accent-soft) !important; }
+html[data-theme] .v6-slider b, html[data-theme] .v6-fare-be, html[data-theme] .v6-calc-best, html[data-theme] .v9-lane.winner .v9-delta,
+html[data-theme] .v9-race-win, html[data-theme] .v9-lane-unit { color: var(--v11-accent-text) !important; }
+html[data-theme] .v9-track { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .v9-lane.winner { border-color: var(--v11-accent-bd) !important; background: var(--v11-accent-soft) !important; }
+html[data-theme] .v9-lane-dot { box-shadow: none !important; }
+html[data-theme] .v9-track-fill { box-shadow: none !important; opacity: .9 !important; }
+html[data-theme] .v9-rest-sel, html[data-theme] .v8-select, html[data-theme] .v9-rb-sel, html[data-theme] .v8-sos-memo, html[data-theme] .v8-sos-preview,
+html[data-theme] .v8-inp { background: var(--v10-bg2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v9-rest-card-h, html[data-theme] .v9-rest-card { border-color: var(--v10-bd) !important; }
+
+/* ── 공지 상세 · 이벤트 상세 · 상태 배지 ─────────────────────── */
+html[data-theme] .fm-detail-badge { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border: 1px solid var(--v10-bd2) !important; }
+html[data-theme] .fm-detail-badge.susp, html[data-theme] .fm-detail-badge.del, html[data-theme] .fm-detail-badge.rally { background: var(--v11-bad-soft) !important; color: var(--v11-bad-text) !important; border-color: var(--v11-bad-bd) !important; }
+html[data-theme] .fm-detail-badge.con, html[data-theme] .fm-detail-badge.detour { background: var(--v11-warn-soft) !important; color: var(--v11-warn-text) !important; border-color: var(--v11-warn-bd) !important; }
+html[data-theme] .fm-detail-badge.norm, html[data-theme] .fm-detail-badge.ev-live { background: var(--v11-ok-soft) !important; color: var(--v11-ok-text) !important; border-color: var(--v11-ok-bd) !important; }
+html[data-theme] .fm-detail-badge.ev-season, html[data-theme] .fm-detail-badge.ev-end, html[data-theme] .fm-detail-badge.info { background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; border-color: var(--v11-accent-bd) !important; }
+html[data-theme] .fm-detail-src { background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; border-color: var(--v11-accent-bd) !important; }
+html[data-theme] .fm-detail-k { color: var(--v10-mu) !important; }
+html[data-theme] .fm-detail-v { color: var(--v10-tx) !important; }
+html[data-theme] .fm-detail-sec { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx) !important; }
+html[data-theme] .fm-detail-h { color: var(--v11-tx-strong) !important; }
+html[data-theme] .fm-detail-meta, html[data-theme] .fm-detail-foot, html[data-theme] .ex-gate-tip { color: var(--v10-mu) !important; }
+html[data-theme] .fm-notice-card { color: var(--v10-tx) !important; }
+html[data-theme] .fm-notice-card.info { background: var(--v10-bg2) !important; }
+html[data-theme] .fm-notice-top b { color: var(--v10-tx) !important; }
+html[data-theme] .fm-notice-detail { color: var(--v10-mu) !important; }
+html[data-theme] .fm-ev-top b { color: var(--v10-tx) !important; }
+html[data-theme] .fm-ev-route, html[data-theme] .fm-ev-meta { color: var(--v10-tx2) !important; }
+html[data-theme] .fm-ev-note { color: var(--v10-mu) !important; }
+html[data-theme] .fm-ev-badge { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .fm-card-more { color: var(--v10-cyan) !important; }
+html[data-theme] .fm-tip { color: var(--v10-tx2) !important; }
+html[data-theme] .fm-tip b { color: var(--v11-tx-strong) !important; }
+
+/* ── SOS · 여권 · 혼잡도 · 레이더 ───────────────────────────── */
+html[data-theme] .v8-pp-warn { background: var(--v11-warn-soft) !important; border-color: var(--v11-warn-bd) !important; color: var(--v11-warn-text) !important; }
+html[data-theme] .v8-pp-warn b, html[data-theme] .v8-pp-warn li { color: var(--v11-warn-text) !important; }
+html[data-theme] .v8-sos-lockmini, html[data-theme] .v8-sos-tip { color: var(--v10-mu) !important; }
+html[data-theme] .v8-sos-cc { background: var(--v10-s2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v8-sos-qcall { background: var(--v11-bad-soft) !important; border-color: var(--v11-bad-bd) !important; color: var(--v11-bad-text) !important; }
+html[data-theme] .v8-sos-ccard { color: var(--v10-tx) !important; }
+html[data-theme] .v8-sos-sns { background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; border-color: var(--v11-accent-bd) !important; }
+html[data-theme] .v8-sos-chbig { color: var(--v10-tx) !important; }
+html[data-theme] .v8-sos-chbig.call, html[data-theme] .v8-sos-chbig.sms { background: var(--v10-s2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .v8-sos-acc > summary { color: var(--v10-tx) !important; }
+html[data-theme] .v8-sos-tpl.active { border-color: var(--v11-accent-bd) !important; background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .v8-med-card, html[data-theme] .v8-pp-card, html[data-theme] .v8-pp-sec { color: var(--v10-tx) !important; }
+html[data-theme] .v8-pp-loc, html[data-theme] .v8-pp-h { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v8-pp-tel, html[data-theme] .v8-pp-mail, html[data-theme] .v8-pp-src, html[data-theme] .v8-pp-src2 { color: var(--v11-accent-text) !important; }
+html[data-theme] .v8-pp-table th { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v8-pp-table td { border-color: var(--v10-bd) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v8-chiprow .v8-chiplab { color: var(--v10-mu) !important; }
+html[data-theme] .v8-radar-note, html[data-theme] .v8-crowd-list, html[data-theme] .v8-stat-bar { color: var(--v10-tx2) !important; }
+html[data-theme] .v8-rinfo, html[data-theme] .v8-fallback-card { color: var(--v10-tx2) !important; }
+html[data-theme] .v8-loading { color: var(--v10-mu) !important; }
+html[data-theme] .v8-go-title { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v8-go-head { border-bottom-color: var(--v10-bd) !important; }
+
+/* ── 휴식 · 램프 보드 · 도달권 ───────────────────────────────── */
+html[data-theme] .v9-reach-bar { background: var(--v10-s1) !important; border-bottom-color: var(--v10-bd) !important; }
+html[data-theme] .v9-rb-title { color: var(--v10-tx) !important; }
+html[data-theme] .v9-rb-info { color: var(--v10-tx2) !important; }
+html[data-theme] .v9-rest-sel, html[data-theme] .v9-rb-sel { background: var(--v10-bg2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v9-lamp b { color: var(--v10-tx) !important; }
+html[data-theme] .v9-lamp { background: var(--v10-s2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v9-rest-card-h .sub { color: var(--v10-mu) !important; }
+html[data-theme] .v9-rest-none, html[data-theme] .v9-rest-absent { color: var(--v10-mu) !important; }
+html[data-theme] .v9-race-src { color: var(--v10-tx2) !important; }
+html[data-theme] .v9-chip.rest[aria-pressed="true"] { border-color: var(--v11-accent-bd) !important; background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; }
+
+/* ── 지도 스테이지 · 캔버스(노선도) ─────────────────────────── */
+html[data-theme] .sch-stage { background-color: var(--v11-path-bg) !important; }
+html[data-theme="light"] .sch-stage { background-image: radial-gradient(circle at 50% 45%, rgba(37, 99, 235, .06), transparent 62%), linear-gradient(rgba(100, 116, 139, .08) 1px, transparent 1px), linear-gradient(90deg, rgba(100, 116, 139, .08) 1px, transparent 1px) !important; background-size: auto, 28px 28px, 28px 28px !important; border-top-color: var(--v10-bd) !important; }
+html[data-theme="dark"] .sch-stage { background-image: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, .07), transparent 62%), linear-gradient(rgba(148, 163, 184, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, .06) 1px, transparent 1px) !important; background-size: auto, 28px 28px, 28px 28px !important; border-top-color: var(--v10-bd) !important; }
+html[data-theme="light"] #fmSvg .fm-lab > rect, html[data-theme="light"] #mapSvg .mg-lab > rect { fill: rgba(255, 255, 255, .95) !important; stroke: rgba(100, 116, 139, .45) !important; }
+html[data-theme="light"] #fmSvg .fm-lab > text, html[data-theme="light"] #mapSvg .mg-lab > text { fill: #0f172a !important; }
+html[data-theme="light"] #fmSvg .fm-st > circle, html[data-theme="light"] #mapSvg .mg-bg-dots > circle { stroke: #334155 !important; }
+html[data-theme="light"] #fmSvg .fm-st > circle:first-child { fill: #ffffff !important; }
+html[data-theme="light"] #fmSvg .fm-st.fm-st-stop > circle:first-child { fill: #f59e0b !important; }
+html[data-theme="light"] #fmSvg .fm-st > circle:nth-child(2) { fill: none !important; stroke: #334155 !important; }
+html[data-theme="light"] #mapSvg .mg-bg-dots > circle { fill: #ffffff !important; }
+html[data-theme="light"] #mapSvg .mg-st-dot { fill: #ffffff !important; stroke: #334155 !important; }
+html[data-theme="light"] #fmSvg .fm-route-badge, html[data-theme="light"] #fmDyn .fm-route-badge { color: #0f172a !important; }
+html[data-theme] .mg-hint, html[data-theme] .fm-hint { color: var(--v10-mu) !important; background: var(--v11-glass) !important; }
+html[data-theme] .mg-zoomled, html[data-theme] .fm-zoomled, html[data-theme] #fmZoomLed, html[data-theme] #mapZoomLed { background: var(--v10-s1) !important; color: var(--v10-tx2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .fm-empty { background: var(--v10-s1) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .fm-pop { background: var(--v10-s1) !important; color: var(--v10-tx) !important; border-color: var(--v10-bd2) !important; }
+
+/* ── 지도 안내(구간·준비물) · 출구 안내 ───────────────────────── */
+html[data-theme] .mg-side, html[data-theme] .mg-panel, html[data-theme] .mg-panels { background: var(--v10-s1) !important; color: var(--v10-tx) !important; }
+html[data-theme] .mg-tab { color: var(--v10-tx2) !important; }
+html[data-theme] .mg-panel-head, html[data-theme] .mg-sec-head { color: var(--v10-tx) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .mg-panel-head span, html[data-theme] .mg-sec-head span { color: var(--v10-mu) !important; }
+html[data-theme] .mg-step { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx) !important; }
+html[data-theme] .mg-step.active { border-color: var(--v11-accent-bd) !important; background: var(--v11-accent-soft) !important; }
+html[data-theme] .ms-top, html[data-theme] .ms-body, html[data-theme] .ms-meta { color: var(--v10-tx) !important; }
+html[data-theme] .ms-meta { color: var(--v10-mu) !important; }
+html[data-theme] .mg-check { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx) !important; }
+html[data-theme] .mg-warn-card, html[data-theme] .mg-anim, html[data-theme] .mg-legend { color: var(--v10-tx) !important; }
+html[data-theme] .ex-tab { background: var(--v10-s2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .ex-tab.active { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .ex-guide-detail, html[data-theme] .ex-more-btn { background: var(--v10-s2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .ex-pop-line { color: var(--v10-tx2) !important; }
+html[data-theme] .ex-pop-h, html[data-theme] .ex-sub-h, html[data-theme] .ex-detail-chips, html[data-theme] .ex-unknown { color: var(--v10-tx) !important; }
+html[data-theme] .ex-unknown { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-mu) !important; }
+html[data-theme] .ex-amen-list, html[data-theme] .ex-note { color: var(--v10-tx2) !important; }
+html[data-theme] .ex-live-link { color: var(--v10-cyan) !important; }
+html[data-theme] .v6-src-link { color: var(--v10-cyan) !important; }
+
+/* ── v8/v9 공통 안쪽 밝은 글씨 정리(라이트 대비) ─────────────── */
+html[data-theme="light"] .v8-body, html[data-theme="light"] .v9-body, html[data-theme="light"] .v6-modal-card { color: var(--v10-tx); }
+html[data-theme="light"] .v6-modal-card b, html[data-theme="light"] .v8-body b, html[data-theme="light"] .v9-body b { color: var(--v11-tx-strong); }
+html[data-theme="dark"] .v6-modal-card b, html[data-theme="dark"] .v8-body b, html[data-theme="dark"] .v9-body b { color: var(--v11-tx-strong); }
+
+/* ── 모바일 시트 여백(백드롭 탭으로 닫기 가능) ───────────────── */
+@media (max-width: 480px) {
+  .v6-modal, .v8-sos, .v8-go { padding: calc(12px + env(safe-area-inset-top)) 9px calc(12px + env(safe-area-inset-bottom)) !important; align-items: center !important; }
+  .v6-modal-card, .v8-sos-card, .v8-go-card { width: 100% !important; min-height: 0 !important; max-height: 100% !important; border-radius: 18px !important; border: 1px solid var(--v10-bd2) !important; }
+  .mg-overlay, .fm-overlay { padding: calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom)) !important; }
+  .mg-sheet, .fm-sheet { width: 100% !important; height: 100% !important; max-height: 100% !important; border-radius: 16px !important; }
+  .v6-showcard { padding: calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom)) !important; }
+}
+
+/* ── 네온: 번쩍임(무한 pulse/blink) 정지 + 글로우 약화 ─────────── */
+html[data-theme="neon"] .v10-tabs .fm-mini.active, html[data-theme="neon"] .search-btn, html[data-theme="neon"] .route-card.rank-1::after,
+html[data-theme="neon"] .map-btn.fm-hl, html[data-theme="neon"] .v8-go-led .d7 i.on, html[data-theme="neon"] .v8-go-pips span.on,
+html[data-theme="neon"] .v8-sos-fab { animation: none !important; }
+html[data-theme="neon"] .v10-tabs .fm-mini.active, html[data-theme="neon"] .search-btn, html[data-theme="neon"] .route-card.rank-1,
+html[data-theme="neon"] .v6-btn.gold, html[data-theme="neon"] .v6-count, html[data-theme="neon"] .nation-tab.active, html[data-theme="neon"] .city-chip.active,
+html[data-theme="neon"] .mg-tab.active, html[data-theme="neon"] .v6-tab.active, html[data-theme="neon"] .v8-chip.active, html[data-theme="neon"] .v9-chip.active,
+html[data-theme="neon"] .v10-opts .chip.active, html[data-theme="neon"] .v8-sos-fab { box-shadow: none !important; }
+html[data-theme="neon"] .v9-lane-dot, html[data-theme="neon"] .v9-track-fill { box-shadow: none !important; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   v11 보강 — v1~v9 레거시 컴포넌트의 하드코딩 색상을 테마 토큰으로 정리
+   (라이트 모드에서 흰 글씨 on 흰 배경이 남지 않도록 전수 매핑)
+   ══════════════════════════════════════════════════════════════════════ */
+/* 차분한 모드(라이트·다크)는 강조 버튼도 그라데이션 없이 단색 */
+html:not([data-theme="neon"]) .quick-box #quickGo,
+html:not([data-theme="neon"]) .search-btn,
+html:not([data-theme="neon"]) .v6-btn.gold,
+html:not([data-theme="neon"]) .map-btn,
+html:not([data-theme="neon"]) .route-card.rank-1 .map-btn,
+html:not([data-theme="neon"]) .route-card.rank-3 .map-btn,
+html:not([data-theme="neon"]) .v8-sos-fab,
+html:not([data-theme="neon"]) .v6-tg-progress i {
+  background: var(--v11-btn-bg) !important; background-image: none !important;
+  color: var(--v11-btn-tx) !important; border-color: var(--v11-btn-bg) !important;
+  text-shadow: none !important;
+}
+html[data-theme] .bi-ko { color: inherit !important; }
+html[data-theme] .bi-nat { color: inherit !important; opacity: .72 !important; }
+html[data-theme] .quick-hint b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v10-sep, html[data-theme] .v10-fold-sub, html[data-theme] .v10-fold-chev,
+html[data-theme] .time-note, html[data-theme] .tl-mark, html[data-theme] footer.foot { color: var(--v10-mu) !important; }
+html[data-theme] .time-caret { color: var(--v10-mu) !important; }
+
+/* v9 도착 예측 레이스 */
+html[data-theme] .v9-race-title { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v9-lane-label { color: var(--v10-tx) !important; }
+html[data-theme] .v9-lane-meta { color: var(--v10-mu) !important; }
+html[data-theme] .v9-delta { color: var(--v10-tx2) !important; }
+html[data-theme] .v9-race-win b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v9-race-replay { background: var(--v10-s2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html:not([data-theme="neon"]) .v9-race-replay { border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .v9-track::before { background: repeating-linear-gradient(90deg, transparent 0 16px, var(--v10-bd) 16px 17px) !important; }
+html[data-theme] .v9-track-finish { background: repeating-linear-gradient(180deg, var(--v10-tx2) 0 3px, var(--v10-s1) 3px 6px) !important; opacity: .7 !important; }
+
+/* v9 램프 보드 · 휴식 · 도달권 보강 */
+html[data-theme] .v9-lamp-col-h { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v9-lamp-srcbadge { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .v9-lamp-srcbadge.live { background: var(--v11-ok-soft) !important; color: var(--v11-ok-text) !important; border-color: var(--v11-ok-bd) !important; }
+html[data-theme] .v9-lamp-srcbadge.unknown { background: var(--v11-bad-soft) !important; color: var(--v11-bad-text) !important; border-color: var(--v11-bad-bd) !important; }
+html[data-theme] .v9-lamp-empty { color: var(--v10-mu) !important; }
+html[data-theme] .v9-lamp.s-warn { border-color: var(--v11-warn-bd) !important; background: var(--v11-warn-soft) !important; }
+html[data-theme] .v9-lamp.s-down { border-color: var(--v11-bad-bd) !important; background: var(--v11-bad-soft) !important; animation: none !important; }
+html[data-theme] .v9-lamp .v9-led { box-shadow: none !important; }
+html[data-theme] .v9-lamp.s-down .v9-led { animation: none !important; }
+html[data-theme] .v9-live-box { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v9-live-box b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v9-live-box .ok { color: var(--v11-ok-text) !important; }
+html[data-theme] .v9-live-box .no { color: var(--v11-bad-text) !important; }
+html[data-theme] .v9-lamp-sum { color: var(--v10-tx2) !important; }
+html[data-theme] .v9-lamp-sum i { background: var(--v10-s2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .v9-rest-items li { background: var(--v10-bg2) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v9-rest-item-top { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v9-rest-cat { background: var(--v11-warn-soft) !important; border-color: var(--v11-warn-bd) !important; color: var(--v11-warn-text) !important; }
+html[data-theme] .v9-rest-where { color: var(--v10-tx2) !important; }
+html[data-theme] .v9-rest-note, html[data-theme] .v9-rest-src { color: var(--v10-mu) !important; }
+html[data-theme] .v9-rest-src a { color: var(--v11-accent-text) !important; }
+html[data-theme] .v9-rest-none { background: var(--v10-bg2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-mu) !important; }
+html[data-theme] .v9-rest-none b { color: var(--v11-accent-text) !important; }
+html[data-theme] .v9-rest-absent { background: var(--v11-bad-soft) !important; border-color: var(--v11-bad-bd) !important; color: var(--v11-bad-text) !important; }
+html[data-theme] .v9-rest-pop { background: var(--v11-warn-soft) !important; border-color: var(--v11-warn-bd) !important; color: var(--v11-warn-text) !important; }
+html[data-theme] .v9-rest-pop.muted { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v9-rest-count { color: var(--v11-accent-text) !important; }
+html[data-theme] .v9-rb-title i { background: var(--v10-s3) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v9-reach-ring { opacity: .8; }
+
+/* v6 결과 카드 확장 · 막차 배너 */
+html[data-theme] .v6-last-banner { background: var(--v10-bg2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; box-shadow: none !important; }
+html[data-theme] .v6-last-banner.v6-ok, html[data-theme] .v6-last-banner.v6-urgent, html[data-theme] .v6-last-banner.v6-passed, html[data-theme] .v6-last-banner.v6-allnight { color: var(--v10-tx) !important; border-color: var(--v11-accent-bd) !important; }
+html[data-theme] .v6-last-banner-lb { color: var(--v11-accent-text) !important; }
+html[data-theme] .v6-last-banner-lb i { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border: 1px solid var(--v10-bd2); }
+html[data-theme] .v6-last-text { color: var(--v10-tx) !important; }
+html[data-theme] .v6-underground-box { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .v6-underground-title { color: var(--v10-tx) !important; }
+html[data-theme] .v6-underground-head { color: var(--v10-tx2) !important; }
+html[data-theme] .v6-underground-text { color: var(--v10-mu) !important; }
+html[data-theme] .v6-express-box { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .v6-express-note { color: var(--v10-tx2) !important; }
+html[data-theme] .v6-badge.v6-plain, html[data-theme] .v6-badge.v6-unknown { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .v6-badge.v6-ok, html[data-theme] .v6-badge.v6-win { background: var(--v11-ok-soft) !important; color: var(--v11-ok-text) !important; border-color: var(--v11-ok-bd) !important; }
+html[data-theme] .v6-badge.v6-warn { background: var(--v11-warn-soft) !important; color: var(--v11-warn-text) !important; border-color: var(--v11-warn-bd) !important; }
+html[data-theme] .ex-rc-lb { color: var(--v11-warn-text) !important; opacity: 1 !important; }
+html[data-theme] .v8-door-pair { color: var(--v10-tx2) !important; }
+html[data-theme] .v8-door-meta { color: var(--v10-mu) !important; }
+html[data-theme] .v8-door-badge.alt { color: var(--v11-ok-text) !important; }
+
+/* 공지 목록 */
+html[data-theme] .al-status.construction, html[data-theme] .al-status.delay { background: var(--v11-warn-soft) !important; color: var(--v11-warn-text) !important; border-color: var(--v11-warn-bd) !important; }
+html[data-theme] .al-status.suspension { background: var(--v11-bad-soft) !important; color: var(--v11-bad-text) !important; border-color: var(--v11-bad-bd) !important; }
+html[data-theme] .al-status.detour { background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; border-color: var(--v11-accent-bd) !important; }
+html[data-theme] .al-status.normal { background: var(--v11-ok-soft) !important; color: var(--v11-ok-text) !important; border-color: var(--v11-ok-bd) !important; }
+html[data-theme] .al-top .al-valid, html[data-theme] .al-top > span:not(.al-status):not(.al-city) { color: var(--v10-mu) !important; }
+html[data-theme] .al-foot a { color: var(--v11-accent-text) !important; border-bottom-color: var(--v10-bd2) !important; }
+html[data-theme] .al-foot span { color: var(--v10-mu) !important; }
+html[data-theme] .al-foot .ok { color: var(--v11-ok-text) !important; }
+html[data-theme] .al-foot .unv { color: var(--v11-warn-text) !important; }
+
+/* 요금 계산기 · 분실물 · 큰 글씨 카드 */
+html[data-theme] .v6-fare-row { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .v6-fare-row.save { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; box-shadow: none !important; }
+html[data-theme] .v6-fare-row.loss { border-color: var(--v11-bad-bd) !important; }
+html[data-theme] .v6-fare-row.info { border-color: var(--v11-violet-bd) !important; }
+html[data-theme] .v6-fare-name { color: var(--v10-tx) !important; }
+html[data-theme] .v6-fare-sub { color: var(--v10-mu) !important; }
+html[data-theme] .v6-fare-cost { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v6-fare-verdict { color: var(--v10-tx2) !important; }
+html[data-theme] .v6-fare-row.save .v6-fare-cost, html[data-theme] .v6-fare-row.save .v6-fare-verdict { color: var(--v11-accent-text) !important; }
+html[data-theme] .v6-fare-row.loss .v6-fare-verdict { color: var(--v11-bad-text) !important; }
+html[data-theme] .v6-slider span, html[data-theme] .v6-slider b { color: var(--v10-tx) !important; }
+html[data-theme] .v6-calc-cond, html[data-theme] .v6-calc-base { color: var(--v10-tx2) !important; }
+html[data-theme] .v6-fare-links a { color: var(--v11-accent-text) !important; }
+html[data-theme] .v6-fare-notes li { color: var(--v10-tx2) !important; }
+html[data-theme] .v6-fare-notes b, html[data-theme] .v6-fare-links b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v6-support-note { color: var(--v10-tx2) !important; }
+html[data-theme] .v6-support-desc { color: var(--v10-mu) !important; }
+html[data-theme] .v6-support-top b { color: var(--v10-tx) !important; }
+html[data-theme] .v6-support-link { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .v6-show-flag { color: var(--v11-accent-text) !important; }
+html[data-theme] .v6-show-dir { color: var(--v10-mu) !important; }
+html[data-theme] .v6-show-arrow { color: var(--v11-accent-text) !important; }
+html[data-theme] .v6-show-ko { color: var(--v10-tx2) !important; }
+html[data-theme] .v6-show-note { color: var(--v10-mu) !important; }
+html[data-theme] .v6-show-station small { color: var(--v10-mu) !important; }
+html[data-theme] .v6-show-phrase { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-tx-strong) !important; }
+html[data-theme] .v6-show-station b { color: var(--v11-show-tx) !important; }
+html[data-theme] .v6-tg-count { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .v6-tg-btnpill b { color: var(--v11-tx-strong) !important; }
+
+/* 레이더 · 혼잡도 · 환승문 · 여권 */
+html[data-theme] .v8-chiplab { color: var(--v10-mu) !important; }
+html[data-theme] .v8-rinfo-empty { color: var(--v10-mu) !important; }
+html[data-theme] .v8-radar-note { color: var(--v10-tx2) !important; background: var(--v10-bg2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .v8-fallback-card { background: var(--v10-bg2) !important; border-color: var(--v11-warn-bd) !important; }
+html[data-theme] .v8-fallback-t { color: var(--v11-warn-text) !important; }
+html[data-theme] .v8-fallback-m, html[data-theme] .v8-fallback-steps { color: var(--v10-tx2) !important; }
+html[data-theme] .v8-fallback-f { color: var(--v11-accent-text) !important; }
+html[data-theme] .v8-fallback-steps code { background: var(--v10-s3) !important; border-color: var(--v10-bd2) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .v8-heat-row.sel .v8-heat-st { background: var(--v11-accent-soft) !important; box-shadow: inset 3px 0 0 var(--v10-pink) !important; }
+html[data-theme] .v8-pp-tablewrap { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .v8-pp-table td b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v8-pp-table td b + small { color: var(--v10-mu) !important; }
+html[data-theme] .v8-pp-cardtop b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v8-pp-list, html[data-theme] .v8-pp-steps { color: var(--v10-tx2) !important; }
+html[data-theme] .v8-pp-list b, html[data-theme] .v8-pp-mini b b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v8-pp-limit { background: var(--v11-bad-soft) !important; border-color: var(--v11-bad-bd) !important; color: var(--v11-bad-text) !important; }
+html[data-theme] .v8-pp-limit b { color: var(--v11-bad-text) !important; }
+html[data-theme] .v8-emg-sub { color: var(--v11-accent-text) !important; }
+html[data-theme] .v8-emg-nums { color: var(--v10-tx) !important; }
+html[data-theme] .v8-sos-form { background: var(--v10-bg2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .v8-acc > summary { color: var(--v10-tx) !important; }
+html[data-theme] .v8-acc > summary span { color: inherit !important; }
+html[data-theme] .v8-acc-arrow { color: var(--v10-cyan) !important; }
+html[data-theme] .v8-acc[open] > summary { background: var(--v10-s2) !important; border-bottom-color: var(--v10-bd) !important; }
+html[data-theme] .v8-pp-tel, html[data-theme] .v8-pp-mail { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .v8-sos-qcall span { color: inherit !important; }
+
+/* 경로 지도 · 출구 안내 */
+html[data-theme] .mg-warn-card { background: var(--v10-bg2) !important; border-color: var(--v11-bad-bd) !important; }
+html[data-theme] .mg-warn-card.mode { border-color: var(--v10-bd2) !important; }
+html[data-theme] .mg-warn-card.mode.hot { border-color: var(--v11-accent-bd) !important; background: var(--v11-accent-soft) !important; box-shadow: none !important; }
+html[data-theme] .mg-warn-card .mg-warn-text { color: var(--v10-tx2) !important; }
+html[data-theme] .mg-warn-card.mode .mg-warn-top b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .mg-warn-card li { color: var(--v10-tx2) !important; }
+html[data-theme] .mg-warn-card li::marker { color: var(--v10-pink) !important; }
+html[data-theme] .mg-anim { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .mg-anim.hit { border-color: var(--v11-accent-bd) !important; box-shadow: none !important; }
+html[data-theme] .mg-anim-top b { color: var(--v10-tx) !important; }
+html[data-theme] .mg-anim-cap { color: var(--v10-mu) !important; }
+html[data-theme] .mg-check .mg-ck-body b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .mg-check .mg-ck-body span { color: var(--v10-mu) !important; }
+html[data-theme] .mg-check.done .mg-ck-body b { color: var(--v11-ok-text) !important; }
+html[data-theme] .mg-check .mg-box { background: var(--v10-s2) !important; border-color: var(--v10-bd2) !important; color: transparent; }
+html[data-theme] .mg-check input:checked + .mg-box { background: var(--v11-ok-text) !important; border-color: var(--v11-ok-text) !important; color: var(--v10-s1) !important; box-shadow: none !important; }
+html[data-theme] .mg-lg-item { color: var(--v10-tx2) !important; }
+html[data-theme] .ex-guide-head b { color: var(--v10-tx) !important; }
+html[data-theme] .ex-guide-hint { color: var(--v10-mu) !important; }
+html[data-theme] .ex-arrival { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .ex-arr-head b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .ex-arr-clock { color: var(--v10-mu) !important; }
+html[data-theme] .ex-arr-box { background: var(--v10-s2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .ex-arr-dir { color: var(--v11-accent-text) !important; }
+html[data-theme] .ex-arr-lb, html[data-theme] .ex-arr-note { color: var(--v10-mu) !important; }
+html[data-theme] .ex-arr-next b { color: var(--v11-tx-strong) !important; text-shadow: none !important; }
+html[data-theme] .ex-arr-2nd .ex-arr-t2 { color: var(--v11-ok-text) !important; }
+html[data-theme] .ex-arr-closed { background: var(--v11-warn-soft) !important; border-color: var(--v11-warn-bd) !important; color: var(--v11-warn-text) !important; }
+html[data-theme] .ex-arr-slot { background: var(--v11-warn-soft) !important; border-color: var(--v11-warn-bd) !important; color: var(--v11-warn-text) !important; }
+html[data-theme] .ex-arrival.ex-arr-live .ex-arr-note { color: var(--v11-ok-text) !important; }
+html[data-theme] .ex-dep-lb { color: var(--v11-ok-text) !important; }
+html[data-theme] .ex-live-link { color: var(--v11-accent-text) !important; }
+html[data-theme] .mg-step .ms-min { color: var(--v11-accent-text) !important; }
+html[data-theme] .mg-step .ms-exit-tip { color: var(--v10-tx2) !important; }
+html[data-theme] .mg-step .ms-exit-tip.warn { color: var(--v11-warn-text) !important; }
+html[data-theme] .fm-pop-x { color: var(--v10-tx2) !important; background: var(--v10-s2) !important; }
+html[data-theme] .fm-alert-badge { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .fm-ev-nat { color: var(--v10-mu) !important; }
+html[data-theme] .fm-card-more span { color: var(--v10-cyan) !important; }
+html[data-theme] .fm-detail-x { background: var(--v10-s2) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .fm-tip li { color: var(--v10-tx2) !important; }
+html[data-theme] .ex-amen-list li, html[data-theme] .ex-amen-list li b { color: var(--v10-tx2) !important; }
+html[data-theme] .ex-src-list a, html[data-theme] .ex-src-list a b { color: var(--v11-accent-text) !important; }
+html[data-theme] .mg-legend .mg-lg-item, html[data-theme] .fm-legend .fm-lg-chip { color: var(--v10-tx2) !important; }
+
+/* ── v11 보강 2: 잔여 레거시 대비 정리 ─────────────────────────── */
+html[data-theme="light"] .bi-ko { color: #111827 !important; }
+html[data-theme="dark"] .bi-ko { color: #e5e7eb !important; }
+html[data-theme="light"] .bi-nat { color: #526175 !important; opacity: 1 !important; }
+html[data-theme="dark"] .bi-nat { color: #9cabbd !important; opacity: 1 !important; }
+html[data-theme] .fm-btn .bi-ko, html[data-theme] .fm-btn .bi-nat,
+html[data-theme] .fm-pop-btns .bi-ko, html[data-theme] .fm-pop-btns .bi-nat,
+html[data-theme] .v8-go-nowarrive .bi-ko, html[data-theme] .v8-go-nowarrive .bi-nat,
+html[data-theme] .v8-go-ledwrap .bi-ko, html[data-theme] .v8-go-ledwrap .bi-nat,
+html[data-theme] .v8-go-to .bi-ko, html[data-theme] .v8-go-to .bi-nat,
+html[data-theme] .v8-go-cur .bi-ko, html[data-theme] .v8-go-cur .bi-nat,
+html[data-theme] .v8-go-next .bi-ko, html[data-theme] .v8-go-next .bi-nat,
+html[data-theme] .v6-show-route .bi-ko, html[data-theme] .v6-show-route .bi-nat,
+html[data-theme] .v6-show-phrase .bi-ko, html[data-theme] .v6-show-phrase .bi-nat,
+html[data-theme] .line-badge .bi-ko, html[data-theme] .line-badge .bi-nat,
+html[data-theme] .v6-last-banner .bi-ko, html[data-theme] .v6-last-banner .bi-nat,
+html[data-theme] .v8-sos-ccard .bi-ko, html[data-theme] .v8-sos-ccard .bi-nat { color: inherit !important; }
+html[data-theme] #v8EmgPanel .bi-ko, html[data-theme] #v8EmgPanel .bi-nat { color: inherit !important; }
+html[data-theme] .v8-heat-scroll { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .v8-heat th { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v8-heat th.now { background: var(--v11-accent-soft) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .v8-heat-st { background: var(--v10-s2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v8-heat-st span { color: var(--v10-mu) !important; }
+html[data-theme] .v8-heat-row.sel .v8-heat-st { background: var(--v11-accent-soft) !important; box-shadow: inset 3px 0 0 var(--v10-pink) !important; }
+html[data-theme] .mg-tabs { background: var(--v10-bg2) !important; }
+html[data-theme] .v8-med-card { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v8-med-card > b, html[data-theme] .v8-med-card b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v8-med-copy { background: var(--v11-warn-soft) !important; border-color: var(--v11-warn-bd) !important; }
+html[data-theme] .v8-med-copy-l { color: var(--v10-tx) !important; }
+html[data-theme] .v8-med-copy-l b { color: var(--v11-warn-text) !important; }
+html[data-theme] .v8-med-copy .v6-btn.copied, html[data-theme] .v6-btn.copied { background: var(--v11-ok-soft) !important; color: var(--v11-ok-text) !important; border-color: var(--v11-ok-bd) !important; }
+html[data-theme] .v8-emg-chip { background: var(--v11-bad-soft) !important; border-color: var(--v11-bad-bd) !important; color: var(--v11-bad-text) !important; }
+html[data-theme] .v8-emg-chip b { color: var(--v11-bad-text) !important; }
+html[data-theme] .v8-emg-row { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; }
+html[data-theme] .v8-emg-row > b { color: var(--v10-tx) !important; }
+html[data-theme] .v8-emg-fee { color: var(--v11-warn-text) !important; }
+html[data-theme] .v8-emg-nums, html[data-theme] .v8-emg-free { color: var(--v10-tx2) !important; }
+html[data-theme] #mgSub span b, html[data-theme] #fmSub span b { color: var(--v11-accent-text) !important; }
+html[data-theme] .test-hint b { color: var(--v11-accent-text) !important; }
+html[data-theme] .ex-src-list li span { color: var(--v10-mu) !important; }
+html[data-theme] .v9-lamp-col-h span { color: var(--v10-mu) !important; }
+html[data-theme] .v8-sos-opt { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v8-sos-opt span { color: var(--v10-tx) !important; }
+html[data-theme] .al-country-chip.active > b { color: var(--v11-accent-text) !important; }
+html[data-theme="light"] { --v11-ok-text: #036143; }
+html[data-theme="dark"] { --v11-ok-text: #6ee7b7; }
+html[data-theme] .mg-warn-top b { color: var(--v10-tx) !important; }
+html[data-theme] .mg-warn-card.mode .mg-warn-top b { color: var(--v10-tx) !important; }
+html[data-theme] .v8-stat-bar { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v8-stat-bar b { color: var(--v11-accent-text) !important; }
+html[data-theme] .v8-stat-bar .v8-muted { color: var(--v10-mu) !important; }
+
+/* ── v11 보강 3: 라이트 모드에 남아 있던 어두운 그라데이션 패널 정리 ── */
+html[data-theme] .mg-exit-guide { background: var(--v10-bg2) !important; border-color: var(--v10-bd) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v6-tg-opt { background: var(--v10-s2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v6-tg-opt.v6-tg-hit { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .v8-badge.none { background: var(--v11-bad-soft) !important; color: var(--v11-bad-text) !important; border-color: var(--v11-bad-bd) !important; }
+html[data-theme] .v8-badge.loading { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border-color: var(--v10-bd2) !important; }
+html[data-theme] .v8-pp-chip { background: var(--v10-bg2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v8-pp-common { background: var(--v11-ok-soft) !important; border-color: var(--v11-ok-bd) !important; color: var(--v10-tx) !important; }
+html[data-theme] .v8-pp-common b:first-child { color: var(--v11-ok-text) !important; }
+html[data-theme] .v8-pp-entry { background: var(--v10-bg2) !important; border-color: var(--v10-bd2) !important; color: var(--v10-tx2) !important; }
+html[data-theme] .v8-pp-src { background: var(--v11-accent-soft) !important; border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .v8-pp-src:hover, html[data-theme] .v8-pp-src:focus-visible { background: var(--v11-accent-soft) !important; border-color: var(--v10-pink) !important; }
+html[data-theme] .v8-med119 { background: var(--v11-ok-soft) !important; border-color: var(--v11-ok-bd) !important; box-shadow: none !important; color: var(--v10-tx) !important; }
+html[data-theme] .v8-med119-top b { color: var(--v11-tx-strong) !important; }
+html[data-theme] .v8-med119 .v8-muted { color: var(--v10-mu) !important; }
+/* 차분한 모드에서는 도착 예측 레이스 경주 바 색도 절제 */
+html:not([data-theme="neon"]) .v9-track-fill { filter: saturate(.62); opacity: .66 !important; }
+html:not([data-theme="neon"]) .v9-lane-dot { filter: saturate(.8); }
+html:not([data-theme="neon"]) .v6-tg-scene .v6-tg-opt { background: rgba(245, 247, 250, .95) !important; color: #111827 !important; border-color: rgba(15, 23, 42, .4) !important; }
+html:not([data-theme="neon"]) .v6-tg-scene .v6-tg-opt.v6-tg-hit { background: #2563eb !important; color: #ffffff !important; border-color: #1d4ed8 !important; }
+html[data-theme] .v6-slider input[type="range"] { accent-color: var(--v10-pink) !important; }
+html[data-theme="light"] .v6-slider input[type="range"] { color-scheme: light !important; }
+
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -2360,6 +3133,12 @@ footer.foot .attr-btn { min-height: 28px !important; padding: 4px 10px !importan
           <button type="button" class="fm-mini" data-fmquick="rail">🚅 고속열차</button>
           <button type="button" class="fm-mini" data-fmquick="terminal">🚌 고속버스</button>
         </div>
+      </div>
+      <div class="v11-theme-bar" id="v11ThemeBar" role="group" aria-label="색상 모드 선택 (라이트·다크·네온)">
+        <span class="v11-theme-label">🎨 색상</span>
+        <button type="button" class="v11-theme-btn" data-crtheme="light" aria-pressed="true" aria-label="라이트 모드 (기본)">☀️ 라이트</button>
+        <button type="button" class="v11-theme-btn" data-crtheme="dark" aria-pressed="false" aria-label="다크 모드">🌙 다크</button>
+        <button type="button" class="v11-theme-btn" data-crtheme="neon" aria-pressed="false" aria-label="네온 모드">✨ 네온</button>
       </div>
       <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v10-fare-tool" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 금액·요금</button><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="radar" aria-label="실시간 열차 레이더 열기">⚡ 실시간 레이더</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="crowd" aria-label="칸별 혼잡도 현황 열기">🚋 혼잡도</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v8-passport-hero" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기">🛂 여권 분실·긴급</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="status" aria-label="5개국 운행 상태 램프 보드 열기">📡 운행 상태</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="rest" aria-label="역·터미널 휴식 공간 레이어 열기">🛋️ 휴식 공간</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
     </header>
@@ -2444,7 +3223,7 @@ footer.foot .attr-btn { min-height: 28px !important; padding: 4px 10px !importan
         <summary id="v10OptsSummary">⚙ 상세 옵션 · 날짜·시간·수단·우선 기준</summary>
         <div class="v10-opts-body"><div class="sub-label">📅 날짜 <b>(요일 가중치)</b></div>
       <div class="chip-row" id="dateChips">
-        <button class="chip date active" type="button" data-day="today">오늘(토) 12.19</button>
+        <button class="chip date active" type="button" data-day="today">오늘</button>
         <button class="chip date" type="button" data-day="weekday">평일</button>
         <button class="chip date" type="button" data-day="sat">토요일</button>
         <button class="chip date" type="button" data-day="sun">일요일·공휴일</button>
@@ -2714,7 +3493,19 @@ footer.foot .attr-btn { min-height: 28px !important; padding: 4px 10px !importan
     const D = window.COLLAB_DATA || {};
     const SUB = window.SCH_SUBWAY || null;
     const BUS = window.SCH_BUS || null;
-    const TODAY = { iso: "2026-12-19", dayClass: "sat", label: "오늘(토) 12.19" };
+    const TODAY = (function () {
+      /* 기기 시간대와 무관하게 한국 시간(KST) 기준 오늘 날짜·요일을 계산한다 (하드코딩 금지). */
+      const k = new Date(Date.now() + 9 * 3600 * 1000);
+      const y = k.getUTCFullYear(), m = k.getUTCMonth() + 1, d = k.getUTCDate(), wd = k.getUTCDay();
+      const wl = ["일", "월", "화", "수", "목", "금", "토"][wd];
+      const dayClass = wd === 0 ? "sun" : (wd === 6 ? "sat" : "weekday");
+      return {
+        iso: y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0"),
+        dayClass: dayClass,
+        label: "오늘(" + wl + ") " + m + "." + d,
+        wdLabel: "오늘(" + wl + ")"
+      };
+    })();
 
     const COUNTRIES = [
       { id: "kr", flag: "🇰🇷", label: "한국", native: "대한민국", cities: ["seoul", "busan", "daegu", "daejeon", "gwangju"] },
@@ -3051,19 +3842,20 @@ footer.foot .attr-btn { min-height: 28px !important; padding: 4px 10px !importan
       const night = mins < 360 || mins >= 1410;
       let kind = "mid";
       let dayLabel = "평일";
+      const isToday = dayType === "today";
       if (day === "weekday") {
-        dayLabel = "평일";
+        dayLabel = isToday ? TODAY.wdLabel : "평일";
         if (night) kind = "night";
         else if (mins >= 420 && mins < 570) kind = "rush_am";
         else if (mins >= 1020 && mins < 1170) kind = "rush_pm";
       } else if (day === "sat") {
-        dayLabel = "토요일";
+        dayLabel = isToday ? TODAY.wdLabel : "토요일";
         kind = night ? "night" : "mid";
       } else if (day === "sun") {
-        dayLabel = "일요일·공휴일";
+        dayLabel = isToday ? TODAY.wdLabel : "일요일·공휴일";
         kind = night ? "night" : "mid";
       } else {
-        dayLabel = "오늘(토)";
+        dayLabel = TODAY.wdLabel;
         kind = night ? "night" : "mid";
       }
       const base = {
@@ -6418,6 +7210,11 @@ footer.foot .attr-btn { min-height: 28px !important; padding: 4px 10px !importan
         return;
       }
       fmPopMsg((which === "from" ? "🟢 출발지: " : "🔴 도착지: ") + nm + (which === "from" ? " — 이제 도착지를 선택하세요." : " — 이제 출발지를 선택하세요."));
+      /* 한쪽만 골랐을 때는 팝오버가 지도를 가리지 않도록 닫고, 지도 힌트에 다음 안내를 띄운다. */
+      const guide = (which === "from" ? "🟢 출발지: " : "🔴 도착지: ") + nm + (which === "from" ? " — 지도에서 도착지를 눌러 주세요" : " — 지도에서 출발지를 눌러 주세요");
+      fmClosePop(true);
+      const fh = fmEl("fmHint"); if (fh) fh.textContent = guide;
+      fmLayout(FM.k);
     }
     function fmHighlightMapBtn() {
       document.querySelectorAll("#results .map-btn.fm-hl").forEach(b => b.classList.remove("fm-hl"));
@@ -6679,6 +7476,7 @@ footer.foot .attr-btn { min-height: 28px !important; padding: 4px 10px !importan
       if (!FM.open) return;
       fmClosePop(true);
       fmEl("fmEmpty").hidden = true;
+      const fh0 = fmEl("fmHint"); if (fh0) fh0.textContent = "역을 눌러 출발·도착 설정 · 끌어서 이동 · 두 손가락 확대";
       const city = state.city; FM.city = city; FM.country = state.country;
       let model = null;
       if (FM.mode === "subway") model = fmBuildSubwayModel(city);
@@ -9011,6 +9809,7 @@ footer.foot .attr-btn { min-height: 28px !important; padding: 4px 10px !importan
       v6RenderFavs();
       document.addEventListener("click", e => {
         const t = e.target; if (!t || !t.closest) return;
+        if (t.id === "v6Modal") { v6CloseModal(); return; }
         const op = t.closest("[data-v6open]");
         if (op) { e.preventDefault(); const ty = op.getAttribute("data-v6open"); const cc = op.getAttribute("data-v6opencc"); if (cc) V6.supportCountry = cc; v6OpenModal(ty); return; }
         const cl = t.closest("[data-v6close]");
@@ -11028,6 +11827,10 @@ footer.foot .attr-btn { min-height: 28px !important; padding: 4px 10px !importan
       if (V8.bound) return; V8.bound = true;
       document.addEventListener("click", e => {
         const t = e.target; if (!t || !t.closest) return;
+        if (t.id === "v8Modal") { v8CloseModal(); return; }
+        if (t.id === "v8Sos") { v8SosClose(); return; }
+        if (t.id === "v8Go") { v8GoStop(); return; }
+        if (t.closest(".v8-sos-chbig.off")) { e.preventDefault(); v8Toast("📇 받는 사람 연락처를 먼저 추가하세요 — 아래 ＋ 연락처 추가"); return; }
         if (t.closest("[data-v8sos]") || t.closest("#v8SosFab")) { e.preventDefault(); v8SosOpen("send"); return; }
         if (t.closest("[data-v8sosclose]")) { e.preventDefault(); v8SosClose(); return; }
         const sstab = t.closest("[data-v8sostab]");
@@ -11137,6 +11940,12 @@ footer.foot .attr-btn { min-height: 28px !important; padding: 4px 10px !importan
       document.addEventListener("input", e => {
         const t = e.target; if (!t) return;
         if (t.id === "v8SosMemoInput") { V8.sos.memo = t.value; v8SosSave(); v8SosUpdatePreview(); }
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key !== "Escape") return;
+        if (V8.sos && V8.sos.open) { e.preventDefault(); v8SosClose(); return; }
+        if ($("v8Modal") && !$("v8Modal").hidden) { e.preventDefault(); v8CloseModal(); return; }
+        if ($("v8Go") && !$("v8Go").hidden) { e.preventDefault(); v8GoStop(); return; }
       });
     }
     function v8Boot() {
@@ -12321,6 +13130,8 @@ window.__collabV9 = {
     /* ── 초기화 & 이벤트 ─────────────────────────────────── */
     function init() {
       if (!SUB || !SUB.geo || !SUB.order) { $("dataWarn").classList.add("show"); return; }
+      const todayChip = document.querySelector('#dateChips [data-day="today"]');
+      if (todayChip) todayChip.textContent = TODAY.label;
       // 이벤트
       $("nationTabs").addEventListener("click", e => {
         const btn = e.target.closest("[data-country]"); if (!btn) return;
@@ -13600,6 +14411,42 @@ window.__collabV9 = {
         }
       }
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", v10Boot); else v10Boot();
+    })();
+  </script>
+  <script>
+    /* v11 — 3모드 색상 전환 (라이트·다크·네온) · localStorage(cr_theme_mode) 유지 */
+    (function () {
+      "use strict";
+      var KEY = "cr_theme_mode", MODES = ["light", "dark", "neon"];
+      var META_COLOR = { light: "#f5f7fa", dark: "#11161f", neon: "#080c16" };
+      function apply(mode, save) {
+        if (MODES.indexOf(mode) < 0) mode = "light";
+        document.documentElement.setAttribute("data-theme", mode);
+        var meta = document.getElementById("v11ThemeColor");
+        if (meta) meta.setAttribute("content", META_COLOR[mode]);
+        var btns = document.querySelectorAll("[data-crtheme]");
+        for (var i = 0; i < btns.length; i++) {
+          var on = btns[i].getAttribute("data-crtheme") === mode;
+          btns[i].classList.toggle("active", on);
+          btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+        }
+        if (save) { try { localStorage.setItem(KEY, mode); } catch (e) {} }
+        try { window.dispatchEvent(new CustomEvent("crthemechange", { detail: { theme: mode } })); } catch (e) {}
+      }
+      window.__collabTheme = {
+        get: function () { return document.documentElement.getAttribute("data-theme") || "light"; },
+        set: function (m) { apply(m, true); },
+        modes: MODES.slice()
+      };
+      var init = "light";
+      try { var saved = localStorage.getItem(KEY); if (MODES.indexOf(saved) >= 0) init = saved; } catch (e) {}
+      apply(init, false);
+      document.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest("[data-crtheme]") : null;
+        if (!b) return;
+        e.preventDefault();
+        apply(b.getAttribute("data-crtheme"), true);
+      });
     })();
   </script>
 </body>
