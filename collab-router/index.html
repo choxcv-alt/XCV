@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" class="xcv-has-hubnav">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -27,7 +27,6 @@
   html, body { margin: 0; padding: 0; }
   html { scroll-padding-top: calc(48px + env(safe-area-inset-top)); }
   #results, .panel, .route-card, .quick-panel, .alerts-panel { scroll-margin-top: calc(48px + env(safe-area-inset-top)); }
-  html.xcv-has-hubnav body { padding-top: calc(36px + env(safe-area-inset-top)) !important; }
   body {
     background: var(--bg);
     color: var(--ink);
@@ -51,30 +50,7 @@
     mix-blend-mode: multiply;
   }
 
-  /* ═══════════ ⇄ 허브 | 🚇 지하철 | 🚌 버스 | 🧭 통합길찾기 — 공용 상단 전환 바 ═══════════ */
-  #xcvHubNav { position: fixed; top: 0; left: 0; right: 0; z-index: 99990; box-sizing: border-box;
-    height: calc(36px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 6px 0;
-    display: flex; align-items: center; gap: 5px;
-    background: #070b14; border-bottom: 1px solid rgba(120, 200, 255, 0.26);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
-    font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
-    color: #eaf6ff; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-  #xcvHubNav a { display: inline-flex; align-items: center; justify-content: center; gap: 3px;
-    height: 25px; padding: 0 8px; border-radius: 999px; text-decoration: none; white-space: nowrap;
-    font-size: 11px; font-weight: 800; letter-spacing: -0.02em; line-height: 1;
-    color: #cfe6ff; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
-    transition: transform 0.12s ease, background 0.2s ease; }
-  #xcvHubNav a:active { transform: scale(0.94); }
-  #xcvHubNav a.hub { color: #ffe27a; border-color: rgba(255, 210, 60, 0.5); background: rgba(255, 210, 60, 0.10); }
-  #xcvHubNav a.sub { color: #9dffc8; border-color: rgba(61, 255, 154, 0.35); background: rgba(0, 168, 77, 0.14); }
-  #xcvHubNav a.bus { color: #a9d8ff; border-color: rgba(79, 176, 255, 0.4); background: rgba(61, 91, 171, 0.22); }
-  #xcvHubNav a.route { color: #d9c8ff; border-color: rgba(181, 151, 255, 0.45); background: rgba(124, 58, 237, 0.22); }
-  #xcvHubNav a.route.active { color: #10062a; background: linear-gradient(180deg, #d8c4ff, #8f5cff); border-color: #efe4ff; box-shadow: 0 0 12px rgba(150, 100, 255, 0.75); }
-  #xcvHubNav .xcv-nav-spacer { flex: 1 1 auto; }
-  #xcvHubNav .xcv-nav-title { font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: 8.5px;
-    letter-spacing: 0.1em; color: #8fb4d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 24vw; }
-  #xcvHubNav a:focus-visible { outline: 2px solid #ffd23c; outline-offset: 2px; }
-  @media (max-width: 430px) { #xcvHubNav .xcv-nav-title { display: none; } }
+
 
   .wrap { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; padding: 10px 12px 40px; }
 
@@ -1884,60 +1860,508 @@
 
 /* __V9_CSS_END__ */
 </style>
+<style id="v10-pro-css">
+/* ══════════════════════════════════════════════════════════════════════
+   v10 — 전문 내비게이션 UI 리디자인 · 컴팩트 한 화면 · 허브 제거
+   딥 다크 베이스 + 절제된 네온 핑크(#ff4fd8)·시안(#3ddbf5) 포인트
+   ══════════════════════════════════════════════════════════════════════ */
+:root {
+  --v10-bg: #080c16;
+  --v10-bg2: #0b1120;
+  --v10-s1: #0f1626;
+  --v10-s2: #141d30;
+  --v10-s3: #1a2438;
+  --v10-bd: #222e44;
+  --v10-bd2: #2f3d56;
+  --v10-tx: #eef3fb;
+  --v10-tx2: #b8c6da;
+  --v10-mu: #8fa1b8;
+  --v10-dm: #64748b;
+  --v10-pink: #ff4fd8;
+  --v10-cyan: #3ddbf5;
+  --v10-blue: #3b82f6;
+  --v10-green: #34d399;
+  --v10-amber: #fbbf24;
+  --v10-red: #fb7185;
+  --bg: #080c16; --panel: #0f1626; --panel2: #141d30; --line: #222e44; --line2: #2f3d56;
+  --ink: #eef3fb; --muted: #8fa1b8; --dim: #64748b;
+  --cyan: #3ddbf5; --mint: #34d399; --amber: #fbbf24; --pink: #ff4fd8; --violet: #a78bfa; --red: #fb7185; --gold: #fbbf24;
+}
+/* 싸구려 번쩍임 정리: 기본 글로우 제거 후 필요한 곳에만 정교하게 재적용 */
+body * { text-shadow: none !important; box-shadow: none !important; }
+body { background: #080c16 !important; background-image:
+  radial-gradient(900px 360px at 12% -12%, rgba(61, 219, 245, .09), transparent 60%),
+  radial-gradient(820px 360px at 100% 0%, rgba(255, 79, 216, .08), transparent 60%) !important;
+  background-attachment: fixed; color: var(--v10-tx); }
+body::before { display: none !important; }
+html { scroll-padding-top: calc(102px + env(safe-area-inset-top)); }
+.wrap { max-width: 600px; padding: 0 12px 28px; }
+img, svg { max-width: 100%; }
+
+/* ── 🧭 상단 슬림 바 (48px) ───────────────────────────────────── */
+.hero.v10-hero { display: contents !important; }
+.v10-topbar { position: sticky; top: 0; z-index: 810; display: flex; align-items: center; gap: 8px;
+  height: calc(48px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 12px 0; margin: 0 -12px;
+  background: rgba(8, 12, 22, .94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--v10-bd); }
+.v10-brand { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.v10-brand h1 { margin: 0 !important; font-size: 17px !important; font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
+  color: #f8fafc !important; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+  -webkit-text-fill-color: #f8fafc !important; filter: none !important; white-space: nowrap; }
+.v10-brand h1 span { color: var(--v10-pink) !important; -webkit-text-fill-color: var(--v10-pink) !important;
+  text-shadow: 0 0 14px rgba(255, 79, 216, .42) !important; }
+.v10-brand-sub { font-size: 9.5px; font-weight: 600; color: var(--v10-mu); letter-spacing: .005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v10-top-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 5px; }
+.v10-area-btn { display: inline-flex; align-items: center; gap: 4px; height: 32px; max-width: 176px; padding: 0 9px; border-radius: 9px;
+  border: 1px solid var(--v10-bd2); background: var(--v10-s2); color: var(--v10-tx); font: inherit; font-size: 11px; font-weight: 700;
+  cursor: pointer; white-space: nowrap; transition: border-color .15s, background .15s; }
+.v10-area-btn span { overflow: hidden; text-overflow: ellipsis; }
+.v10-area-btn .v10-sep { color: var(--v10-dm); flex: 0 0 auto; }
+.v10-area-btn .v10-caret { flex: 0 0 auto; font-size: 9px; color: var(--v10-mu); transition: transform .15s; }
+.v10-area-btn:hover { border-color: #3c4d6b; }
+.v10-area-btn[aria-expanded="true"] { border-color: rgba(255, 79, 216, .7); background: rgba(255, 79, 216, .10);
+  box-shadow: 0 0 0 1px rgba(255, 79, 216, .22), 0 0 12px rgba(255, 79, 216, .16) !important; }
+.v10-area-btn[aria-expanded="true"] .v10-caret { transform: rotate(180deg); }
+.v10-sos-btn { height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid rgba(251, 113, 133, .5);
+  background: rgba(251, 113, 133, .12); color: #ffd6dd; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+.v10-sos-btn:active { transform: scale(.97); }
+.v10-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── 🚇 지하철 | 🚌 버스 | 🚅 고속열차 | 🚌 고속버스 — 바로 아래 고정 탭 ── */
+#fmEntry { display: contents !important; }
+.fm-entry-modes.v10-tabs { position: sticky; top: calc(48px + env(safe-area-inset-top)); z-index: 800;
+  display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
+  margin: 0 -12px; padding: 6px 12px; background: rgba(8, 12, 22, .94);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--v10-bd); }
+.v10-tabs .fm-mini { height: 36px; padding: 0 2px !important; border-radius: 9px !important; border: 1px solid var(--v10-bd) !important;
+  background: var(--v10-s1) !important; color: var(--v10-tx2) !important; font-family: inherit; font-size: 11px !important;
+  font-weight: 700 !important; letter-spacing: -.02em; white-space: nowrap; display: flex; align-items: center; justify-content: center;
+  gap: 2px; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+.v10-tabs .fm-mini:hover { border-color: var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+.v10-tabs .fm-mini.active { color: #fff !important; border-color: rgba(255, 79, 216, .72) !important;
+  background: linear-gradient(180deg, rgba(255, 79, 216, .20), rgba(255, 79, 216, .05)) !important;
+  animation: v10Pulse 2.6s ease-in-out infinite; }
+@keyframes v10Pulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255, 79, 216, .22), 0 0 10px rgba(255, 79, 216, .10); }
+  50% { box-shadow: 0 0 0 1px rgba(255, 79, 216, .58), 0 0 18px rgba(255, 79, 216, .30); }
+}
+
+/* ── 도구 칩 스트립 (9개 가로 스크롤 1줄) ───────────────────── */
+.hero-tools { display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start !important; align-items: center;
+  gap: 6px !important; margin: 8px -12px 0 !important; padding: 2px 12px 3px !important; position: static !important;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.hero-tools::-webkit-scrollbar { display: none; }
+.hero-tools .attr-btn { flex: 0 0 auto; min-height: 30px !important; padding: 5px 11px !important; border-radius: 999px !important;
+  border: 1px solid var(--v10-bd) !important; background: var(--v10-s1) !important; color: var(--v10-tx2) !important;
+  font-size: 11px !important; font-weight: 700 !important; white-space: nowrap; }
+.hero-tools .attr-btn:hover, .hero-tools .attr-btn:focus-visible { border-color: rgba(255, 79, 216, .55) !important;
+  color: #fff !important; background: rgba(255, 79, 216, .10) !important; outline: none; }
+
+/* ── 공통 패널 ────────────────────────────────────────────────── */
+.panel { margin-top: 8px; padding: 10px; border-radius: 13px; background: var(--v10-s1); border: 1px solid var(--v10-bd); }
+.panel::before { left: 12px; right: 12px; height: 1px; background: linear-gradient(90deg, transparent, rgba(61, 219, 245, .45), rgba(255, 79, 216, .38), transparent); }
+.p-head { margin-bottom: 6px; }
+.p-title { font-size: 12px; color: var(--v10-tx); }
+.p-title .dot { width: 6px; height: 6px; background: var(--v10-pink) !important; box-shadow: none !important; }
+.p-sub { font-size: 9.5px; color: var(--v10-mu); }
+
+/* ── 🔎 한 줄 통합 검색 ─────────────────────────────────────── */
+.quick-panel { margin-top: 8px !important; padding: 7px !important; border-radius: 13px !important;
+  border: 1px solid var(--v10-bd2) !important; background: var(--v10-s1) !important; }
+.quick-panel::before { background: linear-gradient(90deg, transparent, rgba(61, 219, 245, .75), rgba(255, 79, 216, .6), transparent) !important; height: 1px !important; }
+.quick-panel .p-head { display: none !important; }
+.quick-box { display: flex; align-items: center; gap: 5px; padding: 3px 4px 3px 10px !important; border-radius: 10px !important;
+  border: 1px solid rgba(255, 79, 216, .42) !important; background: var(--v10-bg2) !important; }
+.quick-box:focus-within { border-color: var(--v10-pink) !important; box-shadow: 0 0 0 3px rgba(255, 79, 216, .13), 0 0 14px rgba(255, 79, 216, .14) !important; }
+.quick-box .quick-ico { font-size: 13px !important; color: var(--v10-mu); }
+#quickSearch { height: 34px !important; font-size: 13px !important; color: var(--v10-tx) !important; font-weight: 600 !important; }
+#quickSearch::placeholder { font-size: 11.5px !important; font-weight: 500 !important; color: #7889a1 !important; }
+.quick-box .quick-btn { height: 32px !important; border-radius: 8px !important; }
+.quick-box #quickClear { width: 28px !important; border: 1px solid var(--v10-bd) !important; background: var(--v10-s2) !important; color: var(--v10-mu) !important; }
+.quick-box #quickGo { padding: 0 13px !important; border: 1px solid rgba(255, 79, 216, .65) !important;
+  background: linear-gradient(100deg, #ff4fd8 0%, #9a5cff 58%, #3ddbf5 100%) !important; color: #0a0616 !important;
+  font-weight: 900 !important; box-shadow: 0 0 14px rgba(255, 79, 216, .22) !important; }
+.quick-hint { margin-top: 5px !important; padding: 5px 8px !important; border-radius: 8px !important; border: 1px solid var(--v10-bd) !important;
+  background: var(--v10-bg2) !important; color: var(--v10-tx2) !important; font-size: 10.5px !important; font-weight: 600 !important; line-height: 1.5; }
+.quick-hint .qh-meta { color: var(--v10-cyan) !important; }
+.quick-hint .qh-alert { color: #ffb8f0 !important; }
+.quick-chips { flex-wrap: nowrap !important; overflow-x: auto; gap: 5px !important; margin-top: 6px !important; padding-bottom: 2px; scrollbar-width: none; }
+.quick-chips::-webkit-scrollbar { display: none; }
+.q-chip { flex: 0 0 auto; border-radius: 8px !important; border: 1px solid var(--v10-bd2) !important; background: var(--v10-s2) !important;
+  color: var(--v10-tx) !important; font-size: 10.5px !important; padding: 5px 9px !important; white-space: nowrap; }
+.q-chip:hover, .q-chip:focus-visible { border-color: rgba(255, 79, 216, .6) !important; background: rgba(255, 79, 216, .10) !important; }
+.quick-ac { border-radius: 11px !important; background: #0c1423 !important; border: 1px solid var(--v10-bd2) !important; box-shadow: 0 16px 40px rgba(0, 0, 0, .6) !important; }
+.q-ac-item:hover, .q-ac-item.active { background: rgba(255, 79, 216, .10) !important; }
+.q-ac-item .qac-name { color: var(--v10-tx); }
+.q-ac-item .qac-go { color: var(--v10-cyan); }
+
+/* ── 🗺️ 전체 노선도 버튼 ───────────────────────────────────── */
+.fm-open-btn { margin-top: 8px; padding: 8px 10px !important; border-radius: 11px !important; gap: 8px !important;
+  border: 1px solid var(--v10-bd2) !important; background: var(--v10-s1) !important; color: var(--v10-tx) !important; }
+.fm-open-btn:hover { border-color: rgba(61, 219, 245, .5) !important; }
+.fm-open-ico { width: 28px !important; height: 28px !important; border-radius: 8px !important; font-size: 15px !important;
+  background: var(--v10-s3) !important; border: 1px solid var(--v10-bd2); }
+.fm-open-txt { flex-direction: row !important; flex-wrap: wrap; align-items: baseline !important; gap: 1px 6px !important; }
+.fm-open-txt b { font-size: 12.5px !important; font-weight: 800; color: #f8fafc !important; }
+.fm-open-txt small { font-size: 10px !important; color: var(--v10-mu) !important; font-weight: 500 !important; }
+.fm-open-arrow { font-size: 17px !important; color: var(--v10-cyan) !important; }
+
+/* ── ⭐ 자주 가는 경로 (1줄 컴팩트) ─────────────────────────── */
+.v6-fav-panel { margin-top: 8px !important; padding: 6px 8px !important; border-radius: 13px !important;
+  border: 1px solid var(--v10-bd) !important; background: var(--v10-s1) !important; }
+.v6-fav-panel .p-head { margin-bottom: 4px !important; }
+.v6-fav-panel .p-title { font-size: 11px !important; color: var(--v10-tx2) !important; gap: 5px !important; }
+.v6-fav-panel .p-sub { font-size: 8.5px !important; color: var(--v10-dm) !important; }
+.v6-count { font-size: 9px !important; padding: 1px 6px !important; border-radius: 999px !important; background: rgba(255, 79, 216, .12) !important;
+  color: #ffb8f0 !important; border: 1px solid rgba(255, 79, 216, .35) !important; }
+.v6-fav-panel .v6-card-links { margin-top: 0 !important; display: flex; }
+.v6-fav-panel .v6-card-links .v6-btn { min-height: 28px !important; padding: 4px 10px !important; font-size: 10.5px !important; border-radius: 8px !important; }
+.v6-fav-list { flex-direction: row !important; align-items: stretch; overflow-x: auto; gap: 6px !important; margin-top: 4px !important;
+  padding-bottom: 2px; scrollbar-width: none; }
+.v6-fav-list::-webkit-scrollbar { display: none; }
+.v6-fav-item { flex: 0 0 auto; max-width: 260px; padding: 4px 6px !important; border-radius: 9px !important;
+  border: 1px solid var(--v10-bd) !important; background: var(--v10-bg2) !important; }
+.v6-fav-label { font-size: 11px !important; color: var(--v10-tx) !important; }
+.v6-fav-sub { font-size: 9px !important; color: var(--v10-mu) !important; }
+.v6-fav-empty { padding: 4px 8px !important; font-size: 9.5px !important; border: 1px dashed var(--v10-bd) !important; color: var(--v10-mu) !important; border-radius: 8px !important; }
+.v6-fav-hint { margin-top: 4px !important; font-size: 9px !important; color: var(--v10-dm) !important; line-height: 1.4 !important; }
+.v6-fav-editor input { min-height: 32px !important; padding: 6px 9px !important; border-radius: 8px !important; border: 1px solid var(--v10-bd2) !important;
+  background: var(--v10-bg2) !important; color: var(--v10-tx) !important; font-size: 11.5px !important; }
+.v6-fav-editor .v6-btn { min-height: 32px !important; padding: 5px 10px !important; font-size: 11px !important; }
+
+/* ── 📍 국가·도시 시트 (헤더 버튼으로 토글) ─────────────────── */
+.v10-area-sheet { margin-top: 8px !important; padding: 10px !important; border-radius: 13px !important;
+  border: 1px solid var(--v10-bd2) !important; background: var(--v10-s1) !important; }
+.v10-area-sheet[hidden] { display: none !important; }
+.v10-area-sheet .p-head { margin-bottom: 7px !important; }
+.v10-area-sheet .p-title { font-size: 12px !important; }
+.v10-area-sheet .p-sub { font-size: 9px !important; }
+.nation-tabs { gap: 5px !important; }
+.nation-tab { padding: 5px 2px 4px !important; border-radius: 9px !important; border: 1px solid var(--v10-bd) !important;
+  background: var(--v10-s2) !important; color: var(--v10-tx2) !important; }
+.nation-tab .nf { font-size: 15px !important; }
+.nation-tab .nl { font-size: 10px !important; }
+.nation-tab .nn { font-size: 7.5px !important; color: var(--v10-dm) !important; }
+.nation-tab.active { border-color: rgba(255, 79, 216, .7) !important; background: rgba(255, 79, 216, .13) !important; color: #fff !important;
+  transform: none !important; box-shadow: 0 0 0 1px rgba(255, 79, 216, .18), 0 0 12px rgba(255, 79, 216, .12) !important; }
+.nation-tab.active .nn { color: #ffd0f5 !important; }
+.city-chips { margin-top: 7px !important; gap: 5px !important; }
+.city-chip { padding: 4px 10px !important; border-radius: 999px !important; border: 1px solid var(--v10-bd) !important;
+  background: var(--v10-s2) !important; color: var(--v10-tx2) !important; font-size: 11px !important; font-weight: 700 !important; }
+.city-chip .nat { font-size: 9px !important; color: var(--v10-dm) !important; }
+.city-chip.active { border-color: rgba(255, 79, 216, .7) !important; background: rgba(255, 79, 216, .15) !important; color: #fff !important; box-shadow: none !important; }
+.city-chip.active .nat { color: #ffd0f5 !important; }
+.city-notice { margin-top: 7px !important; padding: 5px 8px !important; border-radius: 8px !important; border: 1px solid var(--v10-bd) !important;
+  background: var(--v10-bg2) !important; color: var(--v10-tx2) !important; font-size: 10px !important; font-weight: 600 !important;
+  display: flex; align-items: center !important; gap: 5px !important; white-space: nowrap; overflow: hidden; cursor: pointer; }
+.city-notice.warn { border-color: rgba(251, 191, 36, .45) !important; color: #fde68a !important; background: rgba(251, 191, 36, .08) !important; }
+#cityNoticeText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+/* ── 🟢 출발 → 🔴 도착 (핵심, 컴팩트) ──────────────────────── */
+.v10-route { margin-top: 8px !important; padding: 9px 10px 10px !important; border-radius: 13px !important;
+  border: 1px solid var(--v10-bd2) !important; background: var(--v10-s1) !important; }
+.v10-route > .p-head { display: none !important; }
+.dest-grid { grid-template-columns: 1fr 34px 1fr !important; gap: 5px !important; }
+.dest-label { margin-bottom: 2px !important; font-size: 9px !important; font-weight: 700 !important; letter-spacing: .02em !important; color: var(--v10-mu) !important; }
+.dest-label.to { color: var(--v10-mu) !important; }
+.searchbox .dest-value { min-height: 36px !important; padding: 6px 8px !important; border-radius: 9px !important;
+  border: 1px solid var(--v10-bd2) !important; background: var(--v10-bg2) !important; color: var(--v10-tx) !important;
+  font-size: 11.5px !important; font-weight: 700 !important; }
+.searchbox .dest-value .bi-ko { font-size: 12px !important; }
+.searchbox .dest-value .bi-nat { color: var(--v10-mu); }
+.searchbox input { height: 36px !important; border-radius: 9px !important; border: 1px solid var(--v10-bd2) !important;
+  background: var(--v10-bg2) !important; color: var(--v10-tx) !important; font-size: 11.5px !important; }
+.searchbox input:focus { border-color: var(--v10-pink) !important; box-shadow: 0 0 0 3px rgba(255, 79, 216, .12) !important; }
+.autolist { border-radius: 11px !important; background: #0c1423 !important; border: 1px solid var(--v10-bd2) !important; box-shadow: 0 16px 40px rgba(0, 0, 0, .6) !important; }
+.auto-item:hover, .auto-item:focus-visible, .auto-item.sel { background: rgba(255, 79, 216, .10) !important; }
+.swap-btn { margin-top: 16px !important; width: 34px !important; height: 36px !important; border-radius: 9px !important;
+  border: 1px solid var(--v10-bd2) !important; background: var(--v10-s2) !important; color: var(--v10-tx2) !important; font-size: 15px !important; }
+.search-btn { margin-top: 8px !important; height: 42px !important; border-radius: 10px !important; border: 1px solid rgba(255, 79, 216, .6) !important;
+  background: linear-gradient(100deg, #ff4fd8 0%, #a05cff 56%, #3ddbf5 100%) !important; color: #0a0616 !important;
+  font-size: 14px !important; font-weight: 900 !important; letter-spacing: -.02em !important;
+  animation: v10BtnGlow 3.2s ease-in-out infinite; }
+@keyframes v10BtnGlow {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(255, 79, 216, .25), 0 4px 16px rgba(255, 79, 216, .16); }
+  50% { box-shadow: 0 0 0 1px rgba(255, 79, 216, .5), 0 6px 24px rgba(255, 79, 216, .30); }
+}
+.search-btn:active { transform: translateY(1px); }
+details.v10-opts { margin-top: 8px; border-top: 1px solid var(--v10-bd); }
+details.v10-opts > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 2px 2px; cursor: pointer; user-select: none; font-size: 11px; font-weight: 700; color: var(--v10-tx2); }
+details.v10-opts > summary::-webkit-details-marker { display: none; }
+details.v10-opts > summary::after { content: "▾"; font-size: 10px; color: var(--v10-mu); transition: transform .15s; }
+details.v10-opts[open] > summary::after { transform: rotate(180deg); }
+details.v10-opts[open] > summary { color: #fff; }
+.v10-opts-body { padding-bottom: 2px; }
+.v10-opts .sub-label { margin: 9px 0 3px !important; font-size: 9.5px !important; color: var(--v10-mu) !important; font-weight: 700 !important; letter-spacing: .02em !important; }
+.v10-opts .sub-label b { color: var(--v10-cyan) !important; }
+.v10-opts .chip-row { gap: 5px !important; }
+.v10-opts .chip { padding: 5px 9px !important; border-radius: 999px !important; border: 1px solid var(--v10-bd) !important;
+  background: var(--v10-s2) !important; color: var(--v10-tx2) !important; font-size: 10.5px !important; font-weight: 700 !important; }
+.v10-opts .chip.active { border-color: rgba(255, 79, 216, .65) !important; background: rgba(255, 79, 216, .15) !important; color: #fff !important; }
+.v10-opts .time-row select.time-select { height: 32px !important; border-radius: 8px !important; border: 1px solid var(--v10-bd2) !important;
+  background: var(--v10-bg2) !important; color: var(--v10-tx) !important; font-size: 12px !important; }
+.v10-opts .time-note { color: var(--v10-dm) !important; }
+.v10-opts .toggle-row { margin-top: 8px !important; padding: 7px 9px !important; border-radius: 10px !important;
+  border: 1px solid var(--v10-bd) !important; background: var(--v10-bg2) !important; }
+.v10-opts .toggle-row .tlabel { font-size: 11px !important; color: var(--v10-tx) !important; font-weight: 700 !important; }
+.v10-opts .toggle-row .tdesc { font-size: 9px !important; color: var(--v10-mu) !important; }
+.v10-opts .switch .track { background: #1b2740 !important; border: 1px solid var(--v10-bd2) !important; }
+.v10-opts .switch input:checked + .track { background: var(--v10-pink) !important; border-color: var(--v10-pink) !important;
+  box-shadow: 0 0 10px rgba(255, 79, 216, .35) !important; }
+.v10-opts .switch input:checked + .track::after { background: #fff; }
+
+/* ── 접이식 보조 패널 (공사 테스트 · 운행 상태 · 오늘의 공지) ── */
+details.v10-fold { padding: 0 !important; margin-top: 8px !important; border-radius: 12px !important;
+  border: 1px solid var(--v10-bd) !important; background: var(--v10-s1) !important; }
+details.v10-fold > summary.v10-fold-sum { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 40px;
+  padding: 8px 11px; cursor: pointer; user-select: none; }
+details.v10-fold > summary.v10-fold-sum::-webkit-details-marker { display: none; }
+.v10-fold-title { flex: 0 1 auto; min-width: 0; font-size: 11.5px; font-weight: 700; color: var(--v10-tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v10-fold-sub { flex: 0 1 auto; margin-left: auto; font-size: 9px; font-weight: 600; color: var(--v10-dm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v10-fold-chev { flex: 0 0 auto; font-size: 10px; color: var(--v10-dm); transition: transform .15s; }
+details.v10-fold[open] > summary.v10-fold-sum { border-bottom: 1px solid var(--v10-bd); }
+details.v10-fold[open] > summary .v10-fold-chev { transform: rotate(180deg); }
+details.v10-fold[open] > summary .v10-fold-title { color: #fff; }
+.v10-fold-body { padding: 10px 11px 12px; }
+.v10-fold-body > .p-head { display: none !important; }
+.v10-fold-toolbar { display: flex; justify-content: flex-end; margin-bottom: 6px; }
+details.v10-fold .test-hint { margin-top: 6px !important; font-size: 9.5px !important; color: var(--v10-mu) !important; }
+details.v10-fold .test-reset { border-radius: 8px !important; border: 1px solid var(--v10-bd2) !important; background: var(--v10-s2) !important;
+  color: var(--v10-tx2) !important; font-size: 10px !important; padding: 4px 9px !important; }
+details.v10-fold .test-line { border-radius: 8px !important; border: 1px solid var(--v10-bd) !important; background: var(--v10-s2) !important;
+  color: var(--v10-tx2) !important; font-size: 10.5px !important; }
+details.v10-fold .test-line.block { border-color: rgba(251, 113, 133, .65) !important; background: rgba(251, 113, 133, .13) !important; color: #fecdd3 !important; }
+details.v10-fold .test-line.delay { border-color: rgba(251, 191, 36, .55) !important; background: rgba(251, 191, 36, .10) !important; color: #fde68a !important; }
+details.v10-fold .test-active-banner { border-radius: 8px !important; border: 1px solid rgba(251, 113, 133, .5) !important;
+  background: rgba(251, 113, 133, .10) !important; color: #fecdd3 !important; }
+.v10-lamp-sub { display: block !important; text-align: left !important; margin: 0 0 6px !important; font-size: 9px !important; color: var(--v10-mu) !important; }
+.alerts-meta { margin-bottom: 7px !important; gap: 4px !important; }
+.al-badge { border-radius: 6px !important; font-size: 9px !important; padding: 3px 6px !important; border: 1px solid var(--v10-bd2) !important;
+  background: var(--v10-bg2) !important; color: var(--v10-tx2) !important; }
+.al-badge.gold { border-color: rgba(255, 79, 216, .35) !important; color: #ffb8f0 !important; background: rgba(255, 79, 216, .08) !important; }
+.al-badge.mint { border-color: rgba(52, 211, 153, .35) !important; color: #a7f3d0 !important; background: rgba(52, 211, 153, .08) !important; }
+.al-country-chip { border: 1px solid var(--v10-bd) !important; background: var(--v10-s2) !important; color: var(--v10-tx2) !important; }
+.al-country-chip.active { border-color: rgba(255, 79, 216, .65) !important; background: rgba(255, 79, 216, .13) !important; color: #fff !important; }
+.alert-card { border-radius: 10px !important; border: 1px solid var(--v10-bd) !important; background: var(--v10-bg2) !important; }
+.alert-card.conf-high { border-color: rgba(251, 113, 133, .45) !important; background: rgba(251, 113, 133, .06) !important; }
+.alert-card.conf-medium { border-color: rgba(251, 191, 36, .4) !important; }
+.al-city { border-radius: 5px !important; background: var(--v10-s3) !important; border: 1px solid var(--v10-bd2) !important; color: var(--v10-tx2) !important; }
+.al-status { border-radius: 5px !important; }
+.al-title { font-size: 11.5px !important; color: var(--v10-tx) !important; }
+.al-detail { color: var(--v10-mu) !important; }
+.al-detour { color: #a7f3d0 !important; }
+.al-more, .alert-card .al-more { color: var(--v10-cyan) !important; }
+.al-more span, .alert-card .al-more span { color: var(--v10-cyan) !important; }
+footer.foot { margin-top: 10px !important; font-size: 9px !important; color: var(--v10-dm) !important; line-height: 1.6 !important; }
+.foot-links { margin-top: 5px !important; }
+footer.foot .attr-btn { min-height: 28px !important; padding: 4px 10px !important; font-size: 10px !important; }
+
+/* ── 🧭 경로 결과 카드 ──────────────────────────────────────── */
+#results { margin-top: 10px !important; gap: 8px !important; }
+.res-caption { font-size: 10.5px !important; color: var(--v10-mu) !important; font-weight: 700 !important; padding: 0 2px !important; }
+.res-caption .rc-line { background: linear-gradient(90deg, var(--v10-bd2), transparent) !important; }
+.route-card { padding: 10px 11px 10px !important; border-radius: 13px !important; background: var(--v10-s1) !important;
+  border: 1px solid var(--v10-bd) !important; overflow: hidden; }
+.route-card::after { height: 2px !important; opacity: 1 !important; background: var(--v10-bd2) !important; }
+.route-card.rank-1 { border-color: rgba(255, 79, 216, .42) !important;
+  box-shadow: 0 0 0 1px rgba(255, 79, 216, .10), 0 0 18px rgba(255, 79, 216, .10) !important; }
+.route-card.rank-1::after { background: linear-gradient(90deg, #ff4fd8, #a05cff 55%, #3ddbf5) !important; animation: v10LinePulse 2.8s ease-in-out infinite; }
+.route-card.rank-2::after, .route-card.rank-3::after { background: var(--v10-bd2) !important; }
+@keyframes v10LinePulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(255, 79, 216, .35); }
+  50% { box-shadow: 0 0 14px rgba(255, 79, 216, .75); }
+}
+.rc-head { gap: 8px !important; }
+.rc-rank { width: 28px !important; height: 28px !important; border-radius: 8px !important; font-size: 15px !important;
+  background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border: 1px solid var(--v10-bd2); }
+.route-card.rank-1 .rc-rank { background: rgba(255, 79, 216, .16) !important; color: #ffb8f1 !important; border-color: rgba(255, 79, 216, .45) !important; }
+.route-card.rank-3 .rc-rank { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; }
+.rc-title { font-size: 14px !important; font-weight: 800 !important; color: #f8fafc !important; letter-spacing: -.02em !important; }
+.rc-sub { font-size: 9.5px !important; color: var(--v10-mu) !important; font-weight: 500 !important; }
+.rc-led .rc-unit { color: var(--v10-pink) !important; font-weight: 800 !important; }
+.seg7 { background: #0a0f1c !important; border: 1px solid var(--v10-bd2) !important; }
+.d7 i { background: rgba(255, 255, 255, .07) !important; }
+.d7 i.on { background: var(--v10-pink) !important; box-shadow: 0 0 6px rgba(255, 79, 216, .75) !important; }
+.seg7.cool .d7 i.on { background: var(--v10-cyan) !important; box-shadow: 0 0 6px rgba(61, 219, 245, .7) !important; }
+.seg7 .d7.colon i { background: var(--v10-pink) !important; }
+.seg7.cool .d7.colon i { background: var(--v10-cyan) !important; }
+.v8-go-led .seg7.v8-seg .d7 i.on { background: var(--v10-pink) !important; box-shadow: 0 0 10px rgba(255, 79, 216, .8) !important; animation: v10Blink 1.1s steps(2, start) infinite; }
+@keyframes v10Blink { 50% { opacity: .72; } }
+.rc-badges { margin-top: 6px !important; gap: 4px !important; }
+.led-badge { border-radius: 6px !important; font-size: 9px !important; padding: 3px 6px !important; letter-spacing: .01em !important; }
+.led-badge.warn { color: #fecdd3 !important; border-color: rgba(251, 113, 133, .55) !important; background: rgba(251, 113, 133, .12) !important; }
+.led-badge.amber { color: #fde68a !important; border-color: rgba(251, 191, 36, .5) !important; background: rgba(251, 191, 36, .10) !important; }
+.led-badge.mint { color: #a7f3d0 !important; border-color: rgba(52, 211, 153, .5) !important; background: rgba(52, 211, 153, .10) !important; }
+.led-badge.violet { color: #ddd6fe !important; border-color: rgba(167, 139, 250, .5) !important; background: rgba(167, 139, 250, .12) !important; }
+.rc-stats { margin-top: 6px !important; padding: 6px 8px !important; border-radius: 9px !important; background: var(--v10-bg2) !important;
+  border: 1px solid var(--v10-bd) !important; color: var(--v10-tx2) !important; font-size: 10.5px !important; gap: 3px 10px !important; }
+.rc-stats b { color: #fff !important; }
+.rc-timeline { margin-top: 7px !important; }
+.leg { padding: 6px 0 6px 22px !important; border-left: 2px dotted var(--v10-bd2) !important; margin-left: 8px !important; }
+.leg::before { width: 10px !important; height: 10px !important; left: -6px !important; top: 12px !important; border-width: 2px !important; }
+.leg.leg-subway::before { border-color: #fbbf24 !important; }
+.leg.leg-bus::before { border-color: #34d399 !important; }
+.leg.leg-transfer::before { border-color: #a78bfa !important; }
+.leg.leg-walk::before { border-color: var(--v10-mu) !important; background: var(--v10-s3) !important; }
+.leg-min { font-size: 11.5px !important; color: #e2e8f0 !important; }
+.leg-route { font-size: 11.5px !important; gap: 2px 5px !important; }
+.leg-meta, .leg-line-native { font-size: 9.5px !important; color: var(--v10-mu) !important; }
+.v8-door { margin-top: 5px !important; padding: 6px 8px !important; border-radius: 9px !important; border: 1px solid var(--v10-bd) !important; background: var(--v10-bg2) !important; }
+.v8-door-tag { color: var(--v10-cyan) !important; font-weight: 800 !important; }
+.v8-door-badge { background: var(--v10-s3) !important; color: #fff !important; border: 1px solid var(--v10-bd2) !important; }
+.v8-door-badge.alt { background: rgba(52, 211, 153, .16) !important; color: #a7f3d0 !important; border-color: rgba(52, 211, 153, .4) !important; }
+.v8-door-arrow { color: var(--v10-mu) !important; }
+.v8-door-none { border: 1px dashed var(--v10-bd) !important; background: var(--v10-bg2) !important; color: var(--v10-mu) !important; }
+.rc-actions { margin-top: 8px !important; gap: 6px !important; }
+.map-btn { min-height: 36px !important; padding: 6px 12px !important; border-radius: 9px !important; border: 1px solid #2563eb !important;
+  background: #2563eb !important; color: #fff !important; font-size: 12.5px !important; font-weight: 800 !important; }
+.route-card.rank-1 .map-btn, .route-card.rank-3 .map-btn { background: #2563eb !important; border-color: #2563eb !important; color: #fff !important; }
+.map-btn.fm-hl { border-color: var(--v10-pink) !important; animation: v10Pulse 1.5s ease-in-out infinite !important; }
+.v6-btn { border-radius: 9px !important; border: 1px solid var(--v10-bd2) !important; background: var(--v10-s2) !important;
+  color: var(--v10-tx) !important; font-weight: 700 !important; }
+.v6-btn:hover, .v6-btn:focus-visible { border-color: rgba(255, 79, 216, .55) !important; }
+.v6-btn.gold { border-color: rgba(255, 79, 216, .55) !important; background: linear-gradient(100deg, #ff4fd8, #a05cff) !important;
+  color: #0a0616 !important; font-weight: 800 !important; box-shadow: 0 0 12px rgba(255, 79, 216, .18) !important; }
+.v6-btn.danger { border-color: rgba(251, 113, 133, .5) !important; color: #fecdd3 !important; }
+.no-route { border-radius: 11px !important; background: rgba(251, 113, 133, .08) !important; border: 1px solid rgba(251, 113, 133, .45) !important; color: #fecdd3 !important; }
+
+/* ── 모달 · 오버레이 (정돈된 다크 서피스 + 절제된 네온 라인) ── */
+.v6-modal, .v8-sos, .v8-go, .fm-detail, .mg-overlay, .fm-overlay { background: rgba(3, 6, 12, .82) !important; }
+.v6-modal-card, .fm-detail-card, .v8-sos-card, .v8-go-card, .v6-showcard-inner {
+  background: var(--v10-s1) !important; background-image: none !important; color: var(--v10-tx) !important;
+  border: 1px solid var(--v10-bd2) !important; border-radius: 18px !important; box-shadow: 0 24px 64px rgba(0, 0, 0, .6) !important; }
+.v6-modal-head { margin-bottom: 9px !important; }
+.v6-modal-title { font-size: 15px !important; color: #f8fafc !important; font-weight: 800 !important; }
+.v6-modal-x { width: 34px !important; height: 34px !important; border-radius: 9px !important; border: 1px solid var(--v10-bd2) !important;
+  background: var(--v10-s2) !important; color: var(--v10-tx2) !important; }
+.mg-sheet, .fm-sheet { background: var(--v10-bg) !important; background-image:
+  radial-gradient(600px 260px at 90% -10%, rgba(255, 79, 216, .07), transparent 60%),
+  radial-gradient(600px 260px at 0% 0%, rgba(61, 219, 245, .06), transparent 60%) !important; color: var(--v10-tx) !important; }
+.mg-head { background: var(--v10-s1) !important; border-bottom: 1px solid var(--v10-bd) !important; }
+.mg-rank { background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border: 1px solid var(--v10-bd2); }
+.mg-title { color: #f8fafc !important; }
+.mg-sub { color: var(--v10-mu) !important; }
+.mg-close { border-radius: 9px !important; border: 1px solid var(--v10-bd2) !important; background: var(--v10-s2) !important; color: var(--v10-tx) !important; }
+.mg-tool, .fm-btn, .mg-close { border-radius: 9px !important; border: 1px solid var(--v10-bd2) !important; background: var(--v10-s2) !important; color: var(--v10-tx) !important; }
+.mg-tool.play { border-color: rgba(255, 79, 216, .55) !important; background: rgba(255, 79, 216, .14) !important; color: #ffd0f5 !important; }
+.fm-btn.from { border-color: rgba(52, 211, 153, .55) !important; background: rgba(52, 211, 153, .12) !important; color: #a7f3d0 !important; }
+.fm-btn.to { border-color: rgba(251, 113, 133, .55) !important; background: rgba(251, 113, 133, .12) !important; color: #fecdd3 !important; }
+.fm-btn.notice { border-color: rgba(61, 219, 245, .5) !important; background: rgba(61, 219, 245, .10) !important; color: #c7f3ff !important; }
+.fm-btn.jump { border-color: rgba(255, 79, 216, .55) !important; background: rgba(255, 79, 216, .12) !important; color: #ffd0f5 !important; }
+.fm-btn.citymap { border-color: rgba(52, 211, 153, .5) !important; background: rgba(52, 211, 153, .10) !important; color: #a7f3d0 !important; }
+.mg-tab, .v6-tab, .v8-sos-tab, .v8-chip, .v6-chip, .v9-chip, .v9-fchip, .ex-chip, .ex-mini, .fm-lg-chip, .v9-lamp-refresh, .v6-preset, .v6-tg-mode, .v6-tg-variant, .v6-tg-chip {
+  border-radius: 9px !important; border: 1px solid var(--v10-bd) !important; background: var(--v10-s2) !important; color: var(--v10-tx2) !important; font-weight: 700 !important; }
+.mg-tab.active, .v6-tab.active, .v8-sos-tab.active, .v8-chip.active, .v6-chip.active, .v9-chip.active, .v9-fchip.active, .ex-chip.active, .v6-preset.active, .v6-tg-mode.active, .v6-tg-chip.active, .v6-tg-variant.active {
+  border-color: rgba(255, 79, 216, .68) !important; background: rgba(255, 79, 216, .14) !important; color: #fff !important;
+  box-shadow: 0 0 0 1px rgba(255, 79, 216, .18), 0 0 12px rgba(255, 79, 216, .14) !important; }
+.fm-tab { border-radius: 9px !important; border: 1px solid var(--v10-bd) !important; background: var(--v10-s2) !important; color: var(--v10-tx2) !important; }
+.fm-tab.active[data-fmmode="subway"], .fm-tab.active[data-fmmode="bus"], .fm-tab.active[data-fmmode="rail"], .fm-tab.active[data-fmmode="terminal"] {
+  border-color: rgba(255, 79, 216, .68) !important; background: rgba(255, 79, 216, .14) !important; color: #fff !important; }
+.fm-tabs { background: var(--v10-s1) !important; border-bottom: 1px solid var(--v10-bd) !important; }
+.fm-legend, .mg-legend { background: var(--v10-s1) !important; border-bottom: 1px solid var(--v10-bd) !important; color: var(--v10-tx2) !important; }
+.fm-side { background: var(--v10-s1) !important; border-top: 1px solid var(--v10-bd) !important; }
+.fm-side-head { color: var(--v10-tx) !important; border-bottom: 1px solid var(--v10-bd) !important; }
+.fm-side-dot { background: var(--v10-pink) !important; }
+.fm-ev, .fm-tip, .fm-pop, .fm-notice-card, .fm-detail-card, .v6-support-item, .v6-fare-row, .v6-fare-notes, .v6-fare-links, .v6-calc-controls, .v6-calc-sum,
+.v8-pp-sec, .v8-pp-card, .v8-pp-mini, .v8-med-card, .v8-train-card, .v8-rinfo, .v8-sos-sec, .v8-sos-ccard, .v8-sos-tpl, .v8-sos-chbig, .v8-acc, .v9-rest-card, .v9-lamp-col, .v9-lane, .v9-race, .v8-fallback-card, .v8-door, .v8-tr-row, .v8-tdetail {
+  border-radius: 11px !important; border: 1px solid var(--v10-bd) !important; background: var(--v10-bg2) !important; background-image: none !important; }
+.fm-pop { border-color: var(--v10-bd2) !important; box-shadow: 0 16px 44px rgba(0, 0, 0, .6) !important; }
+.fm-pop-kind, .fm-est-tag, .fm-detail-badge.ev-live, .v8-badge.live, .v8-badge.stats, .v8-badge.gold, .v9-race-src, .v9-rb-title i, .v6-tg-cur {
+  background: var(--v10-s3) !important; color: var(--v10-tx2) !important; border: 1px solid var(--v10-bd2) !important; }
+.v6-modal-card .v6-btn.gold, .v8-sos-card .v6-btn.gold { box-shadow: 0 0 12px rgba(255, 79, 216, .2) !important; }
+.v8-sos-fab { padding: 9px 13px !important; border-radius: 999px !important; border: 1px solid rgba(251, 113, 133, .75) !important;
+  background: linear-gradient(180deg, #e11d48, #9f1239) !important; color: #fff !important; font-size: 11.5px !important; font-weight: 800 !important;
+  box-shadow: 0 0 0 1px rgba(251, 113, 133, .2), 0 0 16px rgba(251, 113, 133, .28) !important; }
+.v8-sos-head { background: var(--v10-s1) !important; }
+.v8-sos-title { color: #f8fafc !important; }
+.v8-sos-tab.active { border-color: rgba(255, 79, 216, .7) !important; background: rgba(255, 79, 216, .14) !important; }
+.v8-go { background: rgba(3, 6, 12, .9) !important; }
+.v8-go-cutin { background: rgba(255, 79, 216, .78) !important; }
+.v8-go-nowarrive { border: 1px solid rgba(255, 79, 216, .55) !important; background: rgba(255, 79, 216, .12) !important; color: #ffd0f5 !important; }
+.v8-go-pips span.on { background: linear-gradient(180deg, #ff7ae2, #ff4fd8) !important; color: #1a0514 !important; border-color: #ffb8f1 !important;
+  box-shadow: 0 0 12px rgba(255, 79, 216, .65) !important; animation: v10Blink .7s steps(2, start) infinite; }
+.v8-toast { border-radius: 999px !important; background: rgba(15, 22, 38, .98) !important; border: 1px solid var(--v10-bd2) !important; color: var(--v10-tx) !important; }
+.v6-showcard { background: #05070c !important; }
+
+/* 지도 SVG 라벨 · 공지 세부 텍스트 대비 정돈 */
+.fm-pop-note, .fm-detail-sub, .fm-pop-msg, .v8-muted, .v9-lamp-note, .v9-rest-note { color: var(--v10-mu) !important; }
+.fm-detail-title, .fm-pop-title, .v8-pp-t, .v9-rest-card-h { color: #f8fafc !important; }
+.v8-rinfo-cap, .v8-go-cap, .v9-rb-info, .v9-rinf-cap { color: var(--v10-cyan) !important; }
+.v6-tg-tip, .v6-tg-btnpill { border-color: var(--v10-bd2) !important; background: var(--v10-bg2) !important; color: var(--v10-tx2) !important; }
+.v6-tg-tip { border-color: rgba(255, 79, 216, .35) !important; }
+.v6-tg-topic, .v6-tg-title, .v6-tg-info { color: var(--v10-tx) !important; }
+.v6-tg-progress i { background: linear-gradient(90deg, #ff4fd8, #3ddbf5) !important; }
+.v6-tg-chip.active, .v6-fare-row.save { border-color: rgba(255, 79, 216, .45) !important; background: rgba(255, 79, 216, .06) !important; }
+.v6-slider b, .v6-fare-be, .v6-calc-best, .v9-lane.winner .v9-delta, .v9-race-win, .v9-lane-unit { color: #ffb8f0 !important; }
+.v9-track { background: var(--v10-bg2) !important; border: 1px solid var(--v10-bd) !important; }
+.v9-lane.winner { border-color: rgba(255, 79, 216, .55) !important; background: rgba(255, 79, 216, .07) !important; }
+.v9-lane-dot { box-shadow: 0 0 6px currentColor !important; }
+.v9-track-fill { box-shadow: 0 0 8px currentColor !important; opacity: .85 !important; }
+.v9-rest-sel, .v8-select, .v9-rb-sel, .v8-sos-memo, .v8-sos-preview { border-radius: 8px !important; border: 1px solid var(--v10-bd2) !important; background: var(--v10-bg2) !important; color: var(--v10-tx) !important; }
+.v9-rest-card-h, .v9-rest-card { border: 1px solid var(--v10-bd) !important; }
+.v9-lamp .v9-lamp.s-down { animation: none !important; }
+.v9-lamp .v9-led { }
+
+/* ── 💰 경로 카드 예상 요금 행 · 최저 금액 정렬 ───────────────── */
+.rc-fare { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; margin-top: 6px; padding: 6px 8px;
+  border-radius: 9px; border: 1px solid rgba(255, 79, 216, .28); background: rgba(255, 79, 216, .055);
+  font-size: 10.5px; color: var(--v10-tx2); line-height: 1.35; }
+.rc-fare-ico { font-size: 12px; line-height: 1; }
+.rc-fare-label { font-size: 9.5px; font-weight: 700; color: var(--v10-mu); letter-spacing: .01em; }
+.rc-fare-amt { font-size: 13.5px; font-weight: 800; color: #fff; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.rc-fare-krw { font-size: 9.5px; font-weight: 700; color: var(--v10-cyan); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rc-fare-badge { margin-left: auto; flex: 0 0 auto; font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+  border: 1px solid var(--v10-bd2); color: var(--v10-mu); background: var(--v10-bg2); white-space: nowrap; }
+.rc-fare-badge.official { border-color: rgba(52, 211, 153, .45); color: #a7f3d0; background: rgba(52, 211, 153, .09); }
+.rc-fare-badge.est { border-color: rgba(251, 191, 36, .42); color: #fde68a; background: rgba(251, 191, 36, .08); }
+.rc-fare-note { flex: 1 1 100%; font-size: 8.5px; font-weight: 500; color: var(--v10-dm); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.v10-opts #criterionChips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
+.v10-opts #criterionChips::-webkit-scrollbar { display: none; }
+.v10-opts #criterionChips .chip { flex: 0 0 auto; }
+.hero-tools .attr-btn.v10-fare-tool { border-color: rgba(255, 79, 216, .5) !important; color: #ffd0f5 !important; background: rgba(255, 79, 216, .10) !important; }
+
+@media (max-width: 480px) {
+  .v6-modal-card, .v8-sos-card, .v8-go-card { border-radius: 0 !important; }
+  .v6-showcard-inner { border-radius: 0 !important; border: 0 !important; }
+}
+@media (max-width: 380px) {
+  .v10-brand h1 { font-size: 15.5px !important; }
+  .v10-area-btn { max-width: 140px; padding: 0 7px; font-size: 10.5px; }
+  .v10-sos-btn { padding: 0 8px; font-size: 10.5px; }
+  .v10-tabs .fm-mini { font-size: 10px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v10-tabs .fm-mini.active, .search-btn, .route-card.rank-1::after, .map-btn.fm-hl, .v8-go-led .d7 i.on, .v8-go-pips span.on { animation: none !important; }
+}
+</style>
+
 </head>
 <body>
-  <nav id="xcvHubNav" aria-label="게임 전환 및 허브">
-    <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
-    <a class="sub" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=26" aria-label="지하철 노선 맞추기로 전환">🚇 지하철</a>
-    <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=26" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
-    <a class="route active" href="https://choxcv-alt.github.io/XCV/collab-router/?v=9" aria-label="통합 콜라보 길찾기" aria-current="page">🧭 통합길찾기</a>
-    <span class="xcv-nav-spacer"></span>
-    <span class="xcv-nav-title">SUBWAY×BUS · COLLAB</span>
-  </nav>
-  <script>
-    /* 웹·통합앱 공용 전환 바. 통합 앱에서 hub-nav.js가 주입돼도 #xcvHubNav 중복 렌더 없이 이 바 하나만 쓴다.
-       웹(GitHub Pages·로컬 미리보기): ../ · ../subway-quiz/?v=26 · ../bus-quiz/?v=26 · ./?v=9
-       통합 앱 번들(www/router/index.html): ../index.html · ../subway/index.html · ../bus/index.html · ../router/index.html
-       피클 미니앱(샌드박스 iframe): 절대 https 주소 + target="_blank" rel="noopener noreferrer" */
-    (function () {
-      if (document.getElementById("xcv-hubnav")) { var dup = document.getElementById("xcvHubNav"); if (dup) dup.remove(); window.__xcvHubNavReady = true; return; }
-      window.__xcvHubNavReady = true;
-      var p = String(location.pathname || "");
-      var nav = document.getElementById("xcvHubNav");
-      var a = nav ? nav.querySelectorAll("a") : [];
-      if (/(^|\/)(subway|bus|router)(\/|$)/.test(p)) {
-        /* 통합 앱 번들(www/subway/index.html, www/bus/index.html, www/router/index.html) */
-        if (a[0]) a[0].setAttribute("href", "../index.html");
-        if (a[1]) a[1].setAttribute("href", "../subway/index.html");
-        if (a[2]) a[2].setAttribute("href", "../bus/index.html");
-        if (a[3]) a[3].setAttribute("href", "../router/index.html");
-      } else if (/collab-router|subway-quiz|bus-quiz/.test(p)) {
-        /* 웹(GitHub Pages·로컬 미리보기) */
-        if (a[0]) a[0].setAttribute("href", "../");
-        if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=26");
-        if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=26");
-        if (a[3]) a[3].setAttribute("href", "./?v=9");
-      } else {
-        /* 피클 미니앱(샌드박스 iframe): 정적 https 주소를 새 창(앱 밖 브라우저)으로 연다. */
-        for (var i = 0; i < a.length; i += 1) {
-          a[i].setAttribute("target", "_blank");
-          a[i].setAttribute("rel", "noopener noreferrer");
-        }
-      }
-    })();
-  </script>
-
   <div class="wrap">
-    <header class="hero">
-      <div class="hero-kicker">XCV TRANSIT COLLAB · 5 NATIONS</div>
-      <h1>통합 콜라보 <span>길찾기</span></h1>
-      <div class="led-board">
-        <div class="led-cell cyan"><span class="led-cap">NATION</span><span class="led-val" id="ledNation">🇰🇷 한국</span></div>
-        <div class="led-cell cyan"><span class="led-cap">CITY</span><span class="led-val" id="ledCity">서울·경기</span></div>
-        <div class="led-cell"><span class="led-cap">ALERTS UPDATED</span><span class="led-val" id="ledUpdated">2026-12-19</span></div>
+    <header class="hero v10-hero">
+      <div class="v10-topbar" id="v10TopBar">
+        <div class="v10-brand">
+          <h1>통합 <span>길찾기</span></h1>
+          <div class="v10-brand-sub">지하철 · 버스 · 고속열차 · 고속버스</div>
+        </div>
+        <div class="v10-top-actions">
+          <button type="button" class="v10-area-btn" id="v10AreaBtn" aria-controls="v10AreaSheet" aria-expanded="false" aria-label="국가·도시 선택 열기">
+            <span id="ledNation">🇰🇷 한국</span><span class="v10-sep" aria-hidden="true">·</span><span id="ledCity">서울·경기</span><span class="v10-caret" aria-hidden="true">▾</span>
+          </button>
+          <button type="button" class="v10-sos-btn" data-v8sos="open" aria-label="비상비상 SOS">🚨 SOS</button>
+        </div>
       </div>
-      <div class="ticker"><div class="ticker-track">⚡ 지하철 급행 + 🚌 버스 콜라보 최단 경로 탐색 · 🚧 공사·지연 자동 우회 · 📡 alerts.json 매일 오전 10시 자동 업데이트 · 🌍 한국 · 日本 · USA · UK · Deutschland 59개 도시 (대도시 39 + 소도시 20) · 100% 오프라인 라우팅 ·</div></div>
-      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 요금·패스</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="radar" aria-label="실시간 열차 레이더 열기">⚡ 실시간 레이더</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="crowd" aria-label="칸별 혼잡도 현황 열기">🚋 혼잡도</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v8-passport-hero" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기">🛂 여권 분실·긴급</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="status" aria-label="5개국 운행 상태 램프 보드 열기">📡 운행 상태</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="rest" aria-label="역·터미널 휴식 공간 레이어 열기">🛋️ 휴식 공간</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
+      <span id="ledUpdated" class="v10-sr" hidden>2026-12-19</span>
+      <div class="fm-entry" id="fmEntry" aria-label="전체 노선도 열기">
+        <div class="fm-entry-modes v10-tabs" id="v10Tabs" role="group" aria-label="전체 노선도 수단 선택">
+          <button type="button" class="fm-mini active" data-fmquick="subway">🚇 지하철</button>
+          <button type="button" class="fm-mini" data-fmquick="bus">🚌 버스</button>
+          <button type="button" class="fm-mini" data-fmquick="rail">🚅 고속열차</button>
+          <button type="button" class="fm-mini" data-fmquick="terminal">🚌 고속버스</button>
+        </div>
+      </div>
+      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v10-fare-tool" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 금액·요금</button><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="radar" aria-label="실시간 열차 레이더 열기">⚡ 실시간 레이더</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="crowd" aria-label="칸별 혼잡도 현황 열기">🚋 혼잡도</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v8-passport-hero" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기">🛂 여권 분실·긴급</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="status" aria-label="5개국 운행 상태 램프 보드 열기">📡 운행 상태</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="rest" aria-label="역·터미널 휴식 공간 레이어 열기">🛋️ 휴식 공간</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
     </header>
 
     <div class="data-warn" id="dataWarn">⚠ 도시 노선 데이터(./data/서울.json)를 불러오지 못했습니다. XCV 서버·오프라인 번들에서 data 폴더를 확인해 주세요.</div>
@@ -1958,6 +2382,12 @@
       <div class="quick-chips" id="quickChips" role="group" aria-label="검색 후보 · 예시"></div>
     </section>
 
+    <button type="button" class="fm-open-btn" id="fmOpen" aria-label="전체 노선도 열기">
+          <span class="fm-open-ico" aria-hidden="true">🗺️</span>
+          <span class="fm-open-txt"><b>전체 노선도</b><small>지하철 · 버스 · 고속열차 · 고속버스 한눈에 · 역을 눌러 출발/도착 설정</small></span>
+          <span class="fm-open-arrow" aria-hidden="true">›</span>
+        </button>
+
     <!-- ⭐ v6 오프라인 즐겨찾기 / 자주 가는 경로 -->
     <section class="panel v6-fav-panel" id="v6FavPanel" aria-label="오프라인 즐겨찾기">
       <div class="p-head">
@@ -1974,33 +2404,18 @@
       <div class="v6-fav-hint" id="v6FavHint">⭐ 현재 경로를 저장하면 인터넷 없이도 1탭으로 다시 엽니다.</div>
     </section>
 
-    <section class="panel" aria-label="구역 선택">
+    <section class="panel v10-area-sheet" id="v10AreaSheet" aria-label="구역 선택" hidden>
       <div class="p-head">
         <div class="p-title"><span class="dot"></span>노선권 선택</div>
         <div class="p-sub" id="cityMeta">5개국 · 39개 도시</div>
       </div>
       <div class="nation-tabs" id="nationTabs" role="tablist" aria-label="국가"></div>
       <div class="city-chips" id="cityChips" role="tablist" aria-label="도시"></div>
-      <div class="city-notice" id="cityNotice"><span class="cn-ico">📡</span><span id="cityNoticeText">공지 확인 중…</span></div>
-<!-- __FM_ENTRY_START__ -->
-      <!-- 🗺️ 전체 노선도 진입 (지하철 · 버스 · 고속열차 전환 탭 포함) -->
-      <div class="fm-entry" id="fmEntry" aria-label="전체 노선도 열기">
-        <button type="button" class="fm-open-btn" id="fmOpen" aria-label="전체 노선도 열기">
-          <span class="fm-open-ico" aria-hidden="true">🗺️</span>
-          <span class="fm-open-txt"><b>전체 노선도</b><small>지하철 · 버스 · 고속열차 · 고속버스 한눈에 · 역을 눌러 출발/도착 설정</small></span>
-          <span class="fm-open-arrow" aria-hidden="true">›</span>
-        </button>
-        <div class="fm-entry-modes" role="group" aria-label="전체 노선도 수단 선택">
-          <button type="button" class="fm-mini active" data-fmquick="subway">🚇 지하철 노선도</button>
-          <button type="button" class="fm-mini" data-fmquick="bus">🚌 버스 노선도</button>
-          <button type="button" class="fm-mini" data-fmquick="rail">🚅 고속열차</button>
-          <button type="button" class="fm-mini" data-fmquick="terminal">🚌 고속버스</button>
-        </div>
-      </div>
-<!-- __FM_ENTRY_END__ -->
+      <div class="city-notice" id="cityNotice" role="button" tabindex="0" title="오늘의 알림 상세 열기"><span class="cn-ico">📡</span><span id="cityNoticeText">공지 확인 중…</span></div>
+
     </section>
 
-    <section class="panel" aria-label="경로 조건">
+    <section class="panel v10-route" id="v10RoutePanel" aria-label="경로 조건">
       <div class="p-head">
         <div class="p-title"><span class="dot"></span>출발 → 도착 · 날짜·시간 · 수단·우선 옵션</div>
       </div>
@@ -2024,7 +2439,10 @@
         </div>
       </div>
 
-      <div class="sub-label">📅 날짜 <b>(요일 가중치)</b></div>
+      <button class="search-btn" id="searchBtn" type="button">🧭 통합 최적 경로 탐색</button>
+      <details class="v10-opts" id="v10Opts">
+        <summary id="v10OptsSummary">⚙ 상세 옵션 · 날짜·시간·수단·우선 기준</summary>
+        <div class="v10-opts-body"><div class="sub-label">📅 날짜 <b>(요일 가중치)</b></div>
       <div class="chip-row" id="dateChips">
         <button class="chip date active" type="button" data-day="today">오늘(토) 12.19</button>
         <button class="chip date" type="button" data-day="weekday">평일</button>
@@ -2053,6 +2471,7 @@
       <div class="chip-row" id="criterionChips">
         <button class="chip mode active" type="button" data-criterion="time">⚡ 최단 시간</button>
         <button class="chip mode" type="button" data-criterion="transfer">🔄 최소 환승</button>
+        <button class="chip mode" type="button" data-criterion="fare">💰 최저 금액</button>
       </div>
       <div class="toggle-row">
         <div>
@@ -2068,42 +2487,56 @@
         </div>
         <label class="switch"><input type="checkbox" id="v6AccessToggle" aria-label="엘리베이터·무장애 모드"><span class="track"></span></label>
       </div>
-      <button class="search-btn" id="searchBtn" type="button">🧭 통합 최적 경로 탐색</button>
+      </div>
+      </details>
     </section>
 
-    <section class="panel test-panel" aria-label="공사 중 테스트">
-      <div class="p-head">
-        <div class="p-title"><span class="dot" style="background:#ff6b7f;box-shadow:0 0 10px #ff6b7f"></span>🚧 공사 중 테스트 토글</div>
-        <div class="p-sub"><button class="test-reset" id="testReset" type="button">초기화</button></div>
+    <details class="panel v10-fold test-panel" id="v10TestFold" aria-label="공사 중 테스트">
+      <summary class="v10-fold-sum">
+        <span class="v10-fold-title">🚧 공사 중 테스트 토글</span>
+        <span class="v10-fold-sub">노선 중단·지연 시뮬레이션</span>
+        <span class="v10-fold-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="v10-fold-body">
+        <div class="v10-fold-toolbar"><button class="test-reset" id="testReset" type="button">초기화</button></div>
+        <div class="test-lines" id="testLines"></div>
+        <div class="test-hint">노선을 누르면 <b>🚧 운행 중단 → ⚠ 지연 +6분 → 해제</b> 순서로 바뀌고, 우회 경로가 어떻게 바뀌는지 바로 볼 수 있어요.</div>
+        <div class="test-active-banner" id="testBanner"></div>
       </div>
-      <div class="test-lines" id="testLines"></div>
-      <div class="test-hint">노선을 누르면 <b>🚧 운행 중단 → ⚠ 지연 +6분 → 해제</b> 순서로 바뀌고, 우회 경로가 어떻게 바뀌는지 바로 볼 수 있어요.</div>
-      <div class="test-active-banner" id="testBanner"></div>
-    </section>
+    </details>
 
     <section id="results" aria-live="polite"></section>
 
         <!-- ═══════════ 📡 v9 5개국 운행 상태 램프 보드 ═══════════ -->
-    <section class="panel v9-lamp-panel" id="v9LampPanel" aria-label="5개국 운행 상태 램프 보드">
-      <div class="p-head">
-        <div class="p-title"><span class="dot" style="background:#6dffb0;box-shadow:0 0 10px #6dffb0"></span>📡 5개국 운행 상태 램프 보드</div>
-        <div class="p-sub">🇰🇷🇯🇵🇺🇸🇬🇧🇩🇪 · 🟢 정상 / 🟡 지연·주의 / 🔴 중단 / ⚪ 미확인</div>
+    <details class="panel v10-fold v9-lamp-panel" id="v9LampPanel" aria-label="5개국 운행 상태 램프 보드">
+      <summary class="v10-fold-sum">
+        <span class="v10-fold-title">📡 5개국 운행 상태 램프 보드</span>
+        <span class="v10-fold-sub">🇰🇷🇯🇵🇺🇸🇬🇧🇩🇪</span>
+        <span class="v10-fold-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="v10-fold-body">
+        <div class="p-sub v10-lamp-sub">🇰🇷🇯🇵🇺🇸🇬🇧🇩🇪 · 🟢 정상 / 🟡 지연·주의 / 🔴 중단 / ⚪ 미확인</div>
+        <div id="v9LampPanelBody"><div class="v8-loading">램프 보드 준비 중…</div></div>
       </div>
-      <div id="v9LampPanelBody"><div class="v8-loading">램프 보드 준비 중…</div></div>
-    </section>
+    </details>
 
-<section class="panel alerts-panel" id="alertsPanel" aria-label="오늘의 공지">
-      <div class="p-head">
-        <div class="p-title"><span class="dot"></span>📡 오늘의 alerts.json 공지</div>
-      </div>
-      <div class="alerts-meta">
+<details class="panel alerts-panel v10-fold" id="alertsPanel" aria-label="오늘의 공지">
+      <summary class="v10-fold-sum">
+        <span class="v10-fold-title">📡 오늘의 alerts.json 공지</span>
+        <span class="v10-fold-sub">매일 오전 10시 갱신</span>
+        <span class="v10-fold-chev" aria-hidden="true">▾</span>
+      </summary>
+      <div class="v10-fold-body">
+        <div class="alerts-meta">
         <span class="al-badge gold" id="alertsUpdated">UPDATED 2026-12-19</span>
         <span class="al-badge mint">⏰ 매일 오전 10시 자동 업데이트</span>
         <span class="al-badge" id="alertsSource">alerts.json 로딩 중…</span>
       </div>
       <div class="alerts-country-row" id="alertsCountryRow"></div>
       <div class="alert-list" id="alertList"></div>
-    </section>
+    
+      </div>
+    </details>
 
     <footer class="foot">
       🚇×🚌 통합 콜라보 길찾기 · 도시별 노선·역 데이터: ./data/{도시}.json (지연 로딩) · 공지: ./alerts.json (매일 10:00 갱신)
@@ -2887,11 +3320,13 @@
       const hasExpress = legs.some(lg => lg.type === "subway" && lg.express);
       let kind = hasBus && hasSubway ? "collab" : (hasBus ? "bus" : "subway");
       const sig = legs.map(lg => lg.type === "subway" ? ("S:" + lg.line + ":" + lg.from + ">" + lg.to) : lg.type === "bus" ? ("B:" + lg.anchorFrom + ">" + lg.anchorTo) : lg.type === "transfer" ? ("T:" + lg.station + ":" + lg.fromLine + ">" + lg.toLine) : ("W:" + lg.from + ">" + lg.to)).join("|");
-      return Object.assign({
+      const fin = Object.assign({
         legs: legs, totalMin: totalMin, subwayMin: subwayMin, busMin: busMin, walkMin: walkMin, transferMin: transferMin,
         transfers: transfers, distKm: distKm, hasBus: hasBus, hasSubway: hasSubway, hasExpress: hasExpress, kind: kind, sig: sig,
         usedLines: Array.from(usedLines)
       }, info || {});
+      try { fin.fare = v10RouteFare(cs, fin); } catch (_) { fin.fare = null; }
+      return fin;
     }
     /* 수단(vehicle: collab | subway | bus) × 우선 기준(criterion: time | transfer) 2축 점수 */
     function scoreRoute(route, mode) {
@@ -2902,6 +3337,10 @@
       if (vehicle === "subway") penalty += route.hasBus ? 200 : 0;
       else if (vehicle === "bus") penalty += route.hasBus ? 0 : 200;
       if (criterion === "transfer") return penalty + t + x * 15;
+      if (criterion === "fare") {
+        const krw = route.fare && typeof route.fare.krw === "number" ? route.fare.krw : 1e9;
+        return penalty * 1e6 + krw + t * 0.5;
+      }
       return penalty + t + (vehicle === "collab" ? 0 : x * 2);
     }
 
@@ -3008,19 +3447,19 @@
       const seen = new Set();
       const pushPick = (r) => { if (!r) return; if (seen.has(r.sig)) return; seen.add(r.sig); picked.push(r); };
       for (const s of scored) { if (picked.length >= 3) break; pushPick(s.route); }
-      // 콜라보/지하철 단독 최소 1개씩은 보장
+      // 콜라보/지하철 단독 최소 1개씩은 보장 (최저 금액 정렬 모드에서는 금액순 엄격 유지)
       const hasCollab = () => picked.some(r => r.kind === "collab" || r.kind === "bus");
       const hasSubwayOnly = () => picked.some(r => r.kind === "subway");
-      if (!hasCollab()) {
+      if (criterion !== "fare" && !hasCollab()) {
         const bestCollab = scored.map(s => s.route).filter(r => r.kind === "collab" || r.kind === "bus")[0];
         if (bestCollab) { if (picked.length >= 3) picked.pop(); pushPick(bestCollab); }
       }
-      if (!hasSubwayOnly()) {
+      if (criterion !== "fare" && !hasSubwayOnly()) {
         const bestSub = scored.map(s => s.route).filter(r => r.kind === "subway")[0];
         if (bestSub) { if (picked.length >= 3) picked.pop(); pushPick(bestSub); }
       }
       // 공사 우회 대체 루트가 있고 자리가 없으면 3번째를 교체
-      if (blocked.size > 0 && out.routes.some(r => r.origin === "subway-alt")) {
+      if (criterion !== "fare" && blocked.size > 0 && out.routes.some(r => r.origin === "subway-alt")) {
         const alt = out.routes.find(r => r.origin === "subway-alt" && r.kind === "subway");
         if (alt && !picked.some(r => r.sig === alt.sig) && picked.length >= 3) { picked.pop(); pushPick(alt); }
       }
@@ -11487,6 +11926,130 @@ window.__collabV9 = {
 
 
 
+
+    /* ══════════════════════════════════════════════════════════════════
+       💰 v10 — 5개국 59개 도시 경로별 예상 요금(추정) · 최저 금액 정렬
+       · 공식 기본요금이 확인된 5개 대표도시(서울·도쿄·뉴욕·런던·베를린)만 "공식 기본요금" 기준으로 표기
+       · 나머지 도시·거리 가산·환승 할인·소도시는 "추정치"/"공식 확인 필요"로 정직하게 구분
+       ══════════════════════════════════════════════════════════════════ */
+    const V10_FX_TO_KRW = { kr: 1, jp: 9.5, us: 1450, uk: 1850, de: 1600 };
+    const V10_FX_NOTE = "참고 환율 추정 1$=1,450원 · 100¥=950원 · £1=1,850원 · €1=1,600원";
+    const V10_SMALL_CITIES = ["okinawa","hiroshima","kagoshima","kumamoto","nagasaki","utsunomiya","seattle","portland","denver","dallas","sandiego","saltlake","nottingham","blackpool","belfast","dresden","leipzig","bremen","karlsruhe","dortmund"];
+    const V10_FARE_CCY = { kr: "KRW", jp: "JPY", us: "USD", uk: "GBP", de: "EUR" };
+    const V10_FARE_DEFAULT = {
+      kr: { sub: 1550, bus: 1500, official: false },
+      jp: { sub: 180, bus: 210, official: false },
+      us: { sub: 3.00, bus: 3.00, official: false },
+      uk: { sub: 3.10, bus: 1.85, official: false },
+      de: { sub: 4.00, bus: 4.00, official: false }
+    };
+    const V10_FARE_CITY = {
+      /* 🇰🇷 대한민국 */
+      seoul: { sub: 1550, bus: 1500, official: true, note: "수도권 통합환승 기본요금 ₩1,550(10km) · 5km마다 ₩100 · 교통카드 기준(2025.6.28)" },
+      busan: { sub: 1400, bus: 1300 }, daegu: { sub: 1500, bus: 1500 }, daejeon: { sub: 1400, bus: 1400 }, gwangju: { sub: 1400, bus: 1400 },
+      /* 🇯🇵 일본 */
+      tokyo: { sub: 180, bus: 210, official: true, note: "도쿄메트로·도에이 지하철 IC 기본운임 ¥180 · 도에이버스 ¥210 (구간별 상이)" },
+      osaka: { sub: 190, bus: 210 }, kyoto: { sub: 220, bus: 230 }, nagoya: { sub: 210, bus: 210 }, fukuoka: { sub: 210, bus: 210 },
+      sapporo: { sub: 210, bus: 210 }, yokohama: { sub: 210, bus: 220 }, kobe: { sub: 210, bus: 210 }, sendai: { sub: 210, bus: 210 },
+      okinawa: { sub: 240, bus: 230 }, hiroshima: { sub: 190, bus: 210 }, kagoshima: { sub: 180, bus: 210 }, kumamoto: { sub: 180, bus: 210 }, nagasaki: { sub: 140, bus: 170 }, utsunomiya: { sub: 180, bus: 210 },
+      /* 🇺🇸 미국 */
+      nyc: { sub: 3.00, bus: 3.00, official: true, note: "MTA OMNY 지하철·로컬버스 $3.00 (2026.1.4 개정) · 2시간 내 무료 환승" },
+      chicago: { sub: 2.50, bus: 2.25 }, boston: { sub: 2.40, bus: 1.70 }, washingtondc: { sub: 2.25, bus: 2.00 }, sf: { sub: 2.80, bus: 2.50 },
+      la: { sub: 1.75, bus: 1.75 }, philadelphia: { sub: 2.50, bus: 2.50 }, atlanta: { sub: 2.50, bus: 2.50 }, miami: { sub: 2.25, bus: 2.25 },
+      seattle: { sub: 2.75, bus: 2.75 }, portland: { sub: 2.80, bus: 2.80 }, denver: { sub: 2.75, bus: 2.75 }, dallas: { sub: 2.50, bus: 2.50 },
+      sandiego: { sub: 2.50, bus: 2.50 }, saltlake: { sub: 2.50, bus: 2.50 },
+      /* 🇬🇧 영국 */
+      london: { sub: 3.10, subPeak: 3.60, bus: 1.85, official: true, note: "TfL Zone 1-2 오프피크 £3.10 · 피크 £3.60 · 버스 £1.85 (2026 성인 요금)" },
+      manchester: { sub: 2.90, bus: 2.00 }, glasgow: { sub: 2.40, bus: 2.40 }, newcastle: { sub: 2.40, bus: 2.00 }, birminghammersey: { sub: 2.60, bus: 2.00 },
+      sheffield: { sub: 2.40, bus: 2.00 }, edinburgh: { sub: 2.20, bus: 2.00 }, nottingham: { sub: 2.50, bus: 2.00 }, blackpool: { sub: 2.50, bus: 2.00 }, belfast: { sub: 2.50, bus: 2.00 },
+      /* 🇩🇪 독일 */
+      berlin: { sub: 4.00, bus: 4.00, official: true, note: "BVG AB 단일권 €4.00 (120분 편도 · 2026.1.1)" },
+      munich: { sub: 3.90, bus: 3.90 }, frankfurt: { sub: 3.40, bus: 3.40 }, hamburg: { sub: 3.60, bus: 3.60 }, cologne: { sub: 3.30, bus: 3.30 },
+      dusseldorf: { sub: 3.20, bus: 3.20 }, nuremberg: { sub: 3.30, bus: 3.30 }, stuttgart: { sub: 3.40, bus: 3.40 }, hannover: { sub: 3.20, bus: 3.20 },
+      dresden: { sub: 3.00, bus: 3.00 }, leipzig: { sub: 3.00, bus: 3.00 }, bremen: { sub: 3.00, bus: 3.00 }, karlsruhe: { sub: 3.10, bus: 3.10 }, dortmund: { sub: 3.20, bus: 3.20 }
+    };
+    function v10FmtLocal(cc, amount) {
+      if (cc === "kr") return "₩" + Math.round(amount).toLocaleString("ko-KR");
+      if (cc === "jp") return "¥" + Math.round(amount).toLocaleString("en-US");
+      const sym = cc === "us" ? "$" : cc === "uk" ? "£" : "€";
+      return sym + (Math.round(amount * 100) / 100).toFixed(2);
+    }
+    function v10RouteFare(cs, route) {
+      if (!cs || !route) return null;
+      const co = countryOf(cs.city); const cc = co ? co.id : "kr";
+      const def = V10_FARE_DEFAULT[cc] || V10_FARE_DEFAULT.kr;
+      const cityCfg = V10_FARE_CITY[cs.city] || {};
+      const hasSub = !!route.hasSubway, hasBus = !!route.hasBus;
+      const legs = route.legs || [];
+      const subKm = legs.filter(l => l.type === "subway").reduce((s, l) => s + (l.km || 0), 0);
+      const busKm = legs.filter(l => l.type === "bus").reduce((s, l) => s + (l.distKm || 0), 0);
+      const baseSub = cityCfg.sub != null ? cityCfg.sub : def.sub;
+      const baseBus = cityCfg.bus != null ? cityCfg.bus : baseSub;
+      const officialBase = !!cityCfg.official;
+      const small = V10_SMALL_CITIES.indexOf(cs.city) >= 0;
+      let amount = 0, detail = "";
+      if (cc === "kr") {
+        // 수도권 통합환승: 기본 10km 포함, 초과 거리 5km마다 +₩100 (50km 초과 8km마다 +₩100)
+        const krExtra = (km) => { const rem = Math.max(0, km - 10); if (rem <= 0) return 0; if (rem <= 40) return Math.ceil(rem / 5) * 100; return 800 + Math.ceil((rem - 40) / 8) * 100; };
+        if (hasSub && hasBus) { amount = Math.max(baseSub, baseBus) + krExtra(subKm + busKm); detail = "지하철+버스 통합환승 1회 요금(거리비례)"; }
+        else if (hasBus) { amount = baseBus + (busKm > 10 ? krExtra(busKm) : 0); detail = "버스 기본요금" + (busKm > 10 ? " + 거리비례" : ""); }
+        else { amount = baseSub + krExtra(subKm); detail = "지하철 기본요금(10km)" + (subKm > 10 ? " + 거리비례" : ""); }
+        amount = Math.round(amount / 10) * 10;
+      } else if (cc === "jp") {
+        // 기본운임(약 6km) + 4km마다 ¥20 추정, 지하철·버스 운영사가 다르면 각각 부과(추정)
+        const jpSub = baseSub + Math.max(0, Math.ceil((subKm - 6) / 4)) * 20;
+        if (hasSub && hasBus) amount = jpSub + baseBus;
+        else if (hasBus) amount = baseBus;
+        else amount = jpSub;
+        amount = Math.round(amount / 10) * 10;
+        detail = hasSub && hasBus ? "지하철+버스 별도 운임 합산(추정)" : hasBus ? "버스 균일요금(추정)" : "기본운임 + 거리 가산(추정)";
+      } else if (cc === "us") {
+        amount = hasBus && !hasSub ? baseBus : baseSub;
+        detail = "단일 구간 기본요금(환승 정책 도시별 상이)";
+      } else if (cc === "uk") {
+        const prof = getProfile(state.dayType, state.time);
+        const peak = prof.dayClass === "weekday" && ((prof.mins >= 420 && prof.mins < 570) || (prof.mins >= 1020 && prof.mins < 1170));
+        const tube = baseSub + (cityCfg.subPeak != null ? (peak ? (cityCfg.subPeak - baseSub) : 0) : 0);
+        if (hasSub && hasBus) { amount = tube + baseBus; detail = (peak ? "피크" : "오프피크") + " 지하철+버스 별도 요금 합산(추정)"; }
+        else if (hasBus) { amount = baseBus; detail = "버스 균일요금"; }
+        else { amount = tube; detail = (cityCfg.subPeak != null ? (peak ? "피크" : "오프피크") + " Zone 1-2 기준" : "기본요금(추정)"); }
+      } else { // de
+        amount = hasBus && !hasSub ? baseBus : baseSub;
+        detail = "단일권 1매(환승 포함 · 구간 AB 기준)";
+      }
+      const ccy = V10_FARE_CCY[cc] || "KRW";
+      const fx = V10_FX_TO_KRW[cc.toLowerCase()] || 1;
+      const krw = Math.round(amount * fx);
+      // 신뢰도 배지: 공식 기본요금(대표 5개 도시) / 추정치 / 소도시·공식 확인 필요
+      let badge, badgeCls, note;
+      if (officialBase && !small) {
+        badge = "공식 기본요금"; badgeCls = "official";
+        note = (cityCfg.note || detail) + " · 거리·환승 가산은 추정";
+      } else if (small) {
+        badge = "추정치 · 공식 확인 필요"; badgeCls = "est";
+        note = "소도시 운임 공식 미확인 — 참고 추정치 · " + detail;
+      } else {
+        badge = "추정치"; badgeCls = "est";
+        note = "도시별 공식 운임 확인 필요 — 참고 추정치 · " + detail;
+      }
+      if (cc !== "kr") note += " · " + V10_FX_NOTE;
+      return {
+        cc: cc, city: cs.city, cityLabel: cityLabel(cs.city), ccy: ccy,
+        local: amount, krw: krw, text: v10FmtLocal(cc, amount),
+        krwText: cc === "kr" ? "원화" : ("≈ " + krw.toLocaleString("ko-KR") + "원"),
+        badge: badge, badgeCls: badgeCls, note: note, official: officialBase, small: small
+      };
+    }
+    function v10FareRowHTML(route) {
+      const f = route && route.fare; if (!f) return "";
+      return '<div class="rc-fare" data-fare-krw="' + f.krw + '" data-fare-ccy="' + esc(f.ccy) + '" data-fare-local="' + f.local + '" data-fare-badge="' + esc(f.badge) + '">' +
+        '<span class="rc-fare-ico" aria-hidden="true">💳</span><span class="rc-fare-label">예상 요금</span>' +
+        '<b class="rc-fare-amt">' + esc(f.text) + '</b>' +
+        '<span class="rc-fare-krw">' + esc(f.krwText) + '</span>' +
+        '<span class="rc-fare-badge ' + f.badgeCls + '" title="' + esc(f.note) + '">' + esc(f.badge) + '</span>' +
+        '<span class="rc-fare-note">' + esc(f.note) + '</span></div>';
+    }
+
     function routeCardHTML(route, idx, plan, cs) {
       const rank = idx + 1;
       const rankSym = ["①", "②", "③"][idx] || String(rank);
@@ -11505,6 +12068,7 @@ window.__collabV9 = {
         '<div class="rc-exits">' + exRouteBadgesHTML(route, plan, cs) + '</div>' +
         '<div class="rc-stats"><span>환승 <b>' + route.transfers + '회</b></span>' + parts.map(p => '<span>' + esc(p) + '</span>').join("") +
         '<span>거리 <b>약 ' + route.distKm.toFixed(1) + 'km</b></span></div>' +
+        v10FareRowHTML(route) +
         '<div class="v6-route-extra">' + v6RouteCardExtras(route, idx, plan, cs) + '</div>' +
         '<div class="rc-actions"><button type="button" class="map-btn" data-route-idx="' + idx + '" aria-label="' + esc(title) + ' 경로를 지도로 보기">🗺️ 지도로 보기</button>' +
         '<button type="button" class="v6-btn gold" data-v6show="' + idx + '" aria-label="현지인에게 보여 주기 큰 글씨 카드 열기">🗣️ 보여 주기</button>' +
@@ -11883,7 +12447,7 @@ window.__collabV9 = {
        🔎 한 줄 통합 자연어 검색 — 지하철 역 · 버스 정류장 · 버스 노선번호 · 노선 · 옵션 자동 감지
        ══════════════════════════════════════════════════════════════════ */
     const Q_VEHICLE_LABEL = { collab: "🌐 콜라보(전체)", subway: "🚇 지하철", bus: "🚌 버스" };
-    const Q_CRITERION_LABEL = { time: "⚡ 최단 시간", transfer: "🔄 최소 환승" };
+    const Q_CRITERION_LABEL = { time: "⚡ 최단 시간", transfer: "🔄 최소 환승", fare: "💰 최저 금액" };
     const Q_DAY_LABEL = { today: "📅 오늘", weekday: "📅 평일", sat: "📅 토요일", sun: "📅 일요일·공휴일" };
     const Q_TIME_LABEL = { "08:00": "🕗 출근 08:00", "13:00": "🕐 낮 13:00", "18:30": "🕕 퇴근 18:30", "23:40": "🕚 심야 23:40" };
     const Q_EXAMPLES = ["시청 → 강남", "신주쿠 → 아키하바라", "워털루 → 뱅크", "강남역 버스"];
@@ -12155,6 +12719,7 @@ window.__collabV9 = {
       const setVehicle = (v, l) => { if (!opt.vehicle) { opt.vehicle = v; addLabel(l); } };
       const setCriterion = (c, l) => { if (!opt.criterion) { opt.criterion = c; addLabel(l); } };
       s = s.replace(/(?:환승\s*(?:적게|적은|없이|없는|안\s*하고|안\s*되게|최소(?:로|화)?)|최소\s*환승|환승\s*최소)(?:로|으로)?/g, () => { setCriterion("transfer", Q_CRITERION_LABEL.transfer); return " "; });
+      s = s.replace(/(?:최저\s*금액|최저\s*요금|금액\s*순|요금\s*순|가장\s*싼|제일\s*싼|싼\s*순|저렴(?:한|하게)|알뜰)(?:으로|로|하게|길)?/g, () => { setCriterion("fare", Q_CRITERION_LABEL.fare); return " "; });
       s = s.replace(/(?:버스\s*정류(?:장|소)|정류(?:장|소)|직행|버스)(?:로|을|를|타고|편)?/g, () => { opt.busHint = true; setVehicle("bus", Q_VEHICLE_LABEL.bus); return " "; });
       s = s.replace(/지하철(?:로|을|를|타고|역)?/g, () => { setVehicle("subway", Q_VEHICLE_LABEL.subway); return " "; });
       s = s.replace(/(?:콜라보|전체\s*수단)(?:로|로만|만)?/g, () => { setVehicle("collab", Q_VEHICLE_LABEL.collab); return " "; });
@@ -12679,8 +13244,9 @@ window.__collabV9 = {
       const doScroll = () => {
         const el = $("results"); if (!el) return;
         try {
-          const nav = $("xcvHubNav");
-          const navH = nav ? nav.getBoundingClientRect().height : 36;
+          const topBar = document.getElementById("v10TopBar");
+          const tabBar = document.getElementById("v10Tabs");
+          const navH = (topBar ? topBar.getBoundingClientRect().height : 48) + (tabBar ? tabBar.getBoundingClientRect().height : 48);
           const y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - navH - 10;
           window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
         } catch (e) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2) {} }
@@ -12988,8 +13554,53 @@ window.__collabV9 = {
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", v5Boot); else v5Boot();
     window.__collabRouter = { state: state, getCity: getCity, computePlan: computePlan, getProfile: getProfile, defaultPair: defaultPair,
-      busRouteInfo: busRouteInfo, quick: { resolve: qResolve, run: qRun, index: qIndex, match: qMatchEntries, options: qExtractOptions } };
+      busRouteInfo: busRouteInfo, quick: { resolve: qResolve, run: qRun, index: qIndex, match: qMatchEntries, options: qExtractOptions },
+      fare: { estimate: v10RouteFare, cityTable: V10_FARE_CITY, fx: V10_FX_TO_KRW, fxNote: V10_FX_NOTE } };
   })();
+  </script>
+  <script>
+    /* v10 — 상단 국가·도시 시트 토글 · 공지 1줄 클릭 시 알림 패널 열기 */
+    (function () {
+      "use strict";
+      function v10Boot() {
+        var btn = document.getElementById("v10AreaBtn");
+        var sheet = document.getElementById("v10AreaSheet");
+        if (btn && sheet) {
+          var setOpen = function (on) {
+            sheet.hidden = !on;
+            btn.setAttribute("aria-expanded", on ? "true" : "false");
+          };
+          btn.addEventListener("click", function (e) {
+            e.preventDefault(); e.stopPropagation();
+            setOpen(sheet.hidden);
+          });
+          document.addEventListener("click", function (e) {
+            if (sheet.hidden) return;
+            var path = (e.composedPath && e.composedPath()) || [];
+            var inside = path.indexOf(sheet) >= 0 || path.indexOf(btn) >= 0 || (e.target && e.target.closest && (e.target.closest("#v10AreaSheet") || e.target.closest("#v10AreaBtn")));
+            if (!inside) setOpen(false);
+          });
+          document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && !sheet.hidden) setOpen(false);
+          });
+          var chips = document.getElementById("cityChips");
+          if (chips) chips.addEventListener("click", function (e) {
+            if (e.target.closest("[data-city]")) setOpen(false);
+          });
+        }
+        var notice = document.getElementById("cityNotice");
+        var fold = document.getElementById("alertsPanel");
+        if (notice && fold) {
+          var openAlerts = function () {
+            if ("open" in fold) fold.open = true;
+            try { fold.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (err) { fold.scrollIntoView(); }
+          };
+          notice.addEventListener("click", openAlerts);
+          notice.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openAlerts(); } });
+        }
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", v10Boot); else v10Boot();
+    })();
   </script>
 </body>
 </html>
