@@ -3329,6 +3329,76 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
 .v13-dep-badge.match { border-color: var(--v11-ok-bd, rgba(5,150,105,.38)); background: var(--v11-ok-soft, rgba(5,150,105,.10)); color: var(--v11-ok-text, #047857); }
 @media (max-width: 759px) { .v13-timebar { padding: 5px 7px; gap: 4px; } .v13-tb-title { font-size: 10.5px; } .v13-chip { font-size: 10px; padding: 3px 7px; } }
 </style>
+
+<style id="v14-css">
+/* ══════════════════════════════════════════════════════════════════════
+   v14 — P1 대비 교정(badgeInk·라이트 보조문구·네온 현지명) · 📸 실사 차량 도감 · 🌍 전 재난·위기 대응 매뉴얼
+   ══════════════════════════════════════════════════════════════════════ */
+/* P1 가독성: 라이트 테마 보조문구 토큰을 한 단계 진하게 (WCAG AA ≥ 4.5:1) */
+:root, html[data-theme="light"] {
+  --v10-mu: #425066; --v10-dm: #4d5d72; --v10-cyan: #0b5f78; --cyan: #0b5f78;
+  --v11-warn-text: #7a350d; --v11-ok-text: #036143;
+}
+html[data-theme="light"] .bi-nat { color: #425066 !important; }
+html[data-theme="neon"] .bi-nat { color: #b3c4da !important; opacity: 1 !important; }
+/* 라이트 테마 '정상' 공지 카드의 opacity .82가 자식 텍스트 대비를 떨어뜨리던 문제 — 불투명 유지(점선 테두리로 구분) */
+html[data-theme="light"] .alert-card.normal { opacity: 1 !important; }
+html[data-theme] .alert-card.normal { border-style: dashed; }
+/* v9 도착 예측 델타: 등장 팝 애니메이션의 opacity 0→1이 대비 측정 중 미달을 만들던 문제 — 테마 모드에선 확대 애니메이션만 */
+@keyframes v9PopSolid { from { transform: scale(.7); } to { transform: scale(1); } }
+html[data-theme] .v9-lane.done .v9-delta.shown { animation: v9PopSolid .45s ease-out both !important; }
+/* 호선 배지 — badgeInk 인라인 글자색이 항상 우선하도록 기본 text-shadow 정리 (흰 글씨 배지만 그림자 유지) */
+html[data-theme] .line-badge, html[data-theme] .line-dot { text-shadow: none; }
+.line-badge[style*="color:#ffffff"] { text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+
+/* ── 📸 v14 실사 차량 도감 ─────────────────────────────────── */
+.v14-hero-btn { border-color: rgba(95, 230, 255, .55) !important; color: #c9f5ff !important; }
+html[data-theme] .hero-tools .attr-btn.v14-hero-btn { border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; background: var(--v11-accent-soft) !important; }
+.v14-intro { font-size: 10.5px; font-weight: 700; color: var(--v10-mu); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v14-filters { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0 2px; }
+.v14-count { font-size: 10px; font-weight: 800; color: var(--v10-mu); margin: 0 0 5px; }
+.v14-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(154px, 1fr)); gap: 8px; }
+@media (max-width: 420px) { .v14-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; } }
+.v14-card { display: flex; flex-direction: column; min-width: 0; border-radius: 13px; overflow: hidden; border: 1px solid var(--v10-bd); background: var(--v10-bg2); color: var(--v10-tx); }
+.v14-card[hidden] { display: none !important; }
+.v14-photo { position: relative; width: 100%; aspect-ratio: 4 / 3; background: var(--v10-s3); overflow: hidden; }
+.v14-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.v14-ccy-tag { position: absolute; left: 6px; top: 6px; display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 999px; background: rgba(8, 12, 22, .84); color: #ffffff; font-size: 9.5px; font-weight: 900; line-height: 1.3; border: 1px solid rgba(255, 255, 255, .32); }
+.v14-photo-fail { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 8px; text-align: center; font-size: 10px; font-weight: 800; color: var(--v10-mu); }
+.v14-body { display: flex; flex-direction: column; gap: 3px; padding: 7px 8px 8px; min-width: 0; }
+.v14-name { font-size: 12.5px; font-weight: 900; line-height: 1.3; color: var(--v11-tx-strong); word-break: keep-all; overflow-wrap: anywhere; }
+.v14-route { font-size: 10px; font-weight: 800; line-height: 1.35; color: var(--v11-accent-text); word-break: keep-all; overflow-wrap: anywhere; }
+.v14-spec { font-size: 10px; font-weight: 700; line-height: 1.42; color: var(--v10-tx2); word-break: keep-all; overflow-wrap: anywhere; }
+.v14-credit { margin-top: 2px; padding-top: 4px; border-top: 1px dashed var(--v10-bd); font-size: 9px; font-weight: 700; line-height: 1.4; color: var(--v10-mu); word-break: keep-all; overflow-wrap: anywhere; }
+.v14-credit a { color: var(--v11-accent-text); font-weight: 800; text-decoration: underline; text-underline-offset: 1px; }
+.v14-note { margin-top: 8px; padding: 7px 9px; border-radius: 10px; border: 1px solid var(--v10-bd); background: var(--v10-bg2); font-size: 9.5px; font-weight: 700; color: var(--v10-mu); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v14-note b { color: var(--v10-tx2); }
+.v14-empty { padding: 14px 10px; border-radius: 11px; border: 1px dashed var(--v10-bd2); color: var(--v10-mu); font-size: 11px; font-weight: 800; text-align: center; }
+
+/* ── 🌍 v14 전 재난·위기 대응 매뉴얼 (SOS 지진·재난 탭 확장) ─── */
+.v8-dis-top { display: flex; flex-direction: column; gap: 5px; }
+.v8-dis-emg { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 5px; }
+.v8-dis-cc { padding: 6px 7px; border-radius: 10px; border: 1px solid var(--v11-bad-bd); background: var(--v11-bad-soft); font-size: 10px; font-weight: 800; color: var(--v10-tx2); line-height: 1.4; display: flex; flex-direction: column; gap: 3px; word-break: keep-all; overflow-wrap: anywhere; }
+.v8-dis-cc b { display: block; font-size: 11px; font-weight: 900; color: var(--v11-tx-strong); }
+.v8-dis-nums { display: flex; flex-wrap: wrap; gap: 4px; }
+.v8-dis-cc .v8-pp-tel { font-size: 10px; padding: 2px 6px; }
+.v8-dis-filter { display: flex; flex-wrap: wrap; gap: 4px; }
+.v8-dis-block { margin-top: 5px; padding: 7px 8px; border-radius: 10px; border: 1px solid var(--v10-bd); background: var(--v10-bg2); }
+.v8-dis-block:first-child { margin-top: 0; }
+.v8-dis-hit { font-size: 11px; font-weight: 900; margin-bottom: 3px; color: var(--v10-tx); }
+.v8-dis-block.act .v8-dis-hit { color: var(--v11-bad-text); }
+.v8-dis-block.place .v8-dis-hit { color: var(--v11-ok-text); }
+.v8-dis-block.never .v8-dis-hit { color: var(--v11-warn-text); }
+.v8-dis-block.official .v8-dis-hit { color: var(--v11-accent-text); }
+.v8-dis-list, .v8-dis-ul { margin: 0 0 0 15px; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 10.5px; font-weight: 700; line-height: 1.5; color: var(--v10-tx2); word-break: keep-all; overflow-wrap: anywhere; }
+.v8-dis-list b, .v8-dis-ul b { color: var(--v10-tx); font-weight: 900; }
+.v8-dis-ul { list-style: none; margin-left: 0; }
+.v8-dis-ul li::before { content: "• "; color: var(--v10-mu); }
+.v8-dis-links { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 4px; align-items: center; }
+.v8-dis-src { color: var(--v11-accent-text); font-weight: 900; text-decoration: underline; text-underline-offset: 2px; }
+.v8-dis-numline { font-size: 10px; font-weight: 800; color: var(--v10-tx2); line-height: 1.5; margin-top: 3px; word-break: keep-all; overflow-wrap: anywhere; }
+.v8-dis-kr { font-size: 10px; color: var(--v10-mu); line-height: 1.5; margin-top: 3px; }
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -3360,7 +3430,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         <button type="button" class="v11-theme-btn" data-crtheme="dark" aria-pressed="false" aria-label="다크 모드">🌙 다크</button>
         <button type="button" class="v11-theme-btn" data-crtheme="neon" aria-pressed="false" aria-label="네온 모드">✨ 네온</button>
       </div>
-      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v10-fare-tool" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 금액·요금</button><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="radar" aria-label="실시간 열차 레이더 열기">⚡ 실시간 레이더</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="crowd" aria-label="칸별 혼잡도 현황 열기">🚋 혼잡도</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v8-passport-hero" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기">🛂 여권 분실·긴급</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="status" aria-label="5개국 운행 상태 램프 보드 열기">📡 운행 상태</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="rest" aria-label="역·터미널 휴식 공간 레이어 열기">🛋️ 휴식 공간</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
+      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v14-hero-btn" data-v14open="gallery" aria-label="철도·버스·고속열차 실사 도감 열기">📸 실사 차량 도감</button><button type="button" class="attr-btn v6-hero-btn v10-fare-tool" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 금액·요금</button><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="radar" aria-label="실시간 열차 레이더 열기">⚡ 실시간 레이더</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="crowd" aria-label="칸별 혼잡도 현황 열기">🚋 혼잡도</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v8-passport-hero" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기">🛂 여권 분실·긴급</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="status" aria-label="5개국 운행 상태 램프 보드 열기">📡 운행 상태</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="rest" aria-label="역·터미널 휴식 공간 레이어 열기">🛋️ 휴식 공간</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
     </header>
 
     <div class="data-warn" id="dataWarn">⚠ 도시 노선 데이터(./data/서울.json)를 불러오지 못했습니다. XCV 서버·오프라인 번들에서 data 폴더를 확인해 주세요.</div>
@@ -3538,7 +3608,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
     </details>
 
     <footer class="foot">
-      🚇×🚌 통합 콜라보 길찾기 · 도시별 노선·역 데이터: ./data/{도시}.json (지연 로딩) · 공지: ./alerts.json (매일 10:00 갱신)
+      🚇×🚌 통합 콜라보 길찾기 · 도시별 노선·역 데이터: ./data/{도시}.json (지연 로딩) · 공지: ./alerts.json (매일 10:00 갱신) · 📸 사진: Wikimedia Commons (카드별 출처 표기)
       <div class="foot-links"><button type="button" class="attr-btn" data-v5attr="1">⚖️ 출처·저작권·면책 안내</button></div>
       소요시간은 노선 거리·정차역·환승·시간대 가중치 기반 <b>예상치</b>이며, 실제 첫차·막차·운휴는 공식 안내를 확인하세요.
     </footer>
@@ -3614,6 +3684,10 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
   <!-- ═══════════ 🚀 v9 운행 상태 램프 · 휴식 공간 모달 ═══════════ -->
   <div class="v6-modal" id="v9Modal" hidden>
     <div class="v6-modal-card v9-card" id="v9Card" role="dialog" aria-modal="true" aria-labelledby="v6ModalTitle"></div>
+  </div>
+  <!-- ═══════════ 📸 v14 철도·버스·고속열차 실사 도감 (Wikimedia Commons CC/PD) ═══════════ -->
+  <div class="v6-modal" id="v14Modal" hidden>
+    <div class="v6-modal-card v14-card-modal" id="v14Card" role="dialog" aria-modal="true" aria-labelledby="v14ModalTitle"></div>
   </div>
   <!-- ═══════════ ⏰ v8 GO 라이브 승차 가이드 (LED 카운트다운 · 진동 · 플래시) ═══════════ -->
   <div class="v8-go" id="v8Go" hidden>
@@ -4020,6 +4094,35 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
     }
 
     /* ── 노선 메타 ───────────────────────────────────────── */
+    /* v14 — 배경 휘도 기반 자동 글자색(badgeInk): 밝은 호선색엔 진한 네이비/검정, 어두운 색엔 흰색 (WCAG AA ≥ 4.5 보장) */
+    function badgeInkRgb(hex) {
+      const s = String(hex == null ? "" : hex).trim();
+      let m = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+      if (m) { let h = m[1]; if (h.length === 3) h = h.split("").map(c => c + c).join(""); return { r: parseInt(h.slice(0, 2), 16), g: parseInt(h.slice(2, 4), 16), b: parseInt(h.slice(4, 6), 16) }; }
+      m = s.match(/^rgba?\(([^)]+)\)$/i);
+      if (m) { const q = m[1].split(/[,\s\/]+/).map(Number); if (q.length >= 3 && q.slice(0, 3).every(v => !isNaN(v))) return { r: q[0], g: q[1], b: q[2] }; }
+      return null;
+    }
+    function badgeLum(rgb) {
+      const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      return 0.2126 * f(rgb.r) + 0.7152 * f(rgb.g) + 0.0722 * f(rgb.b);
+    }
+    function badgeInk(bg) {
+      const rgb = badgeInkRgb(bg);
+      if (!rgb) return "#ffffff";
+      const L = badgeLum(rgb);
+      const white = 1.05 / (L + 0.05);
+      const darkL = badgeLum({ r: 8, g: 17, b: 28 });
+      const navy = (L + 0.05) / (darkL + 0.05);
+      if (white >= 4.5) return "#ffffff";
+      if (navy >= 4.5) return "#08111c";
+      const black = (L + 0.05) / 0.05;
+      return black >= 4.5 ? "#000000" : "#ffffff";
+    }
+    function badgeStyle(bg, extra) {
+      const ink = badgeInk(bg);
+      return "background:" + esc(bg) + ";color:" + ink + (ink === "#ffffff" ? "" : ";text-shadow:none") + (extra || "");
+    }
     function lineMeta(city, lk) {
       const m = (D.LINE && D.LINE[city] && D.LINE[city].lines && D.LINE[city].lines[lk]) || { c: "#7d8ea3", n: lk, name: lk };
       let text = m.n || lk;
@@ -4028,7 +4131,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
     }
     function lineBadgeHTML(city, lk) {
       const m = lineMeta(city, lk);
-      return '<span class="line-badge" style="background:' + esc(m.color) + '" title="' + esc(m.full) + '">' + esc(m.text) + '</span>';
+      return '<span class="line-badge" style="' + badgeStyle(m.color) + '" title="' + esc(m.full) + '">' + esc(m.text) + '</span>';
     }
     /* 노선별 표정속도(km/h, 정차·가감속 포함 현실 상용속도 기준).
        sch-data.js는 환승역 중심의 축약 그래프라 역간 거리가 실제보다 길거나 짧을 수 있어,
@@ -5622,7 +5725,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         let badge = "", route = "", meta = "", min = "";
         if (leg.type === "subway") {
           const lm = lineMeta(city, leg.lk);
-          badge = '<span class="line-badge" style="background:' + esc(lm.color) + '">' + esc(lm.text) + "</span>" +
+          badge = '<span class="line-badge" style="' + badgeStyle(lm.color) + '">' + esc(lm.text) + "</span>" +
             (leg.express ? '<span class="led-badge amber">⚡ 급행</span>' : "") +
             (leg.delayMin > 0 ? '<span class="led-badge amber">⚠ 지연 +' + leg.delayMin + "분</span>" : "");
           route = stationBiHTML(city, leg.from) + '<span class="arrow">→</span>' + stationBiHTML(city, leg.to);
@@ -7481,9 +7584,9 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       const kindLabel = isBus ? "🚌 정류장" : "🚇 역";
       let lineBadges = "";
       if (!isBus) {
-        lineBadges = (st.lines || []).map(lk => { const lm = lineMeta(city, lk); return '<span class="line-badge" style="background:' + esc(lm.color) + '" title="' + esc(lm.full) + '">' + esc(lm.text) + "</span>"; }).join("");
+        lineBadges = (st.lines || []).map(lk => { const lm = lineMeta(city, lk); return '<span class="line-badge" style="' + badgeStyle(lm.color) + '" title="' + esc(lm.full) + '">' + esc(lm.text) + "</span>"; }).join("");
       } else {
-        lineBadges = (st.routes || [st.r]).map((r, ri) => { const c0 = (st.routeColors && st.routeColors[ri]) || fmBusColor(r); return '<span class="line-badge" style="background:' + esc(c0) + ";" + (fmIsLightColor(c0) ? "color:#08111c" : "") + '">🚌 ' + esc(r) + "</span>"; }).join("");
+        lineBadges = (st.routes || [st.r]).map((r, ri) => { const c0 = (st.routeColors && st.routeColors[ri]) || fmBusColor(r); return '<span class="line-badge" style="' + badgeStyle(c0) + '">🚌 ' + esc(r) + "</span>"; }).join("");
       }
       const al = fmAlertsFor(st);
       const alertBadges = al.list.slice(0, 4).map(fmAlertBadgeHTML).join("");
@@ -7521,7 +7624,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
     function fmBuildRailPopHTML(st) {
       const m = FM.model, R = m.rail;
       const lines = (st.lines || []).map(id => m.lineById[id]).filter(Boolean);
-      const badges = lines.map(L => '<span class="line-badge" style="background:' + esc(L.color) + '">🚅 ' + esc(L.ko) + "</span>").join("");
+      const badges = lines.map(L => '<span class="line-badge" style="' + badgeStyle(L.color) + '">🚅 ' + esc(L.ko) + "</span>").join("");
       let estHtml = "";
       for (const L of lines) {
         const idx = L.stations.indexOf(st.key);
@@ -7529,11 +7632,11 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         if (idx === 0) {
           const last = L.stations.length - 1, termS = R.stations[L.stations[last]] || {}, term = termS.ko || L.stations[last];
           const e = L.est[last] || ["—", "—"];
-          estHtml += '<div class="fm-est" data-est-line="' + esc(L.id) + '"><span class="line-badge" style="background:' + esc(L.color) + '">' + esc(L.ko) + '</span><span class="fm-est-tag">참고 추정치</span>' +
+          estHtml += '<div class="fm-est" data-est-line="' + esc(L.id) + '"><span class="line-badge" style="' + badgeStyle(L.color) + '">' + esc(L.ko) + '</span><span class="fm-est-tag">참고 추정치</span>' +
             '<span class="fm-est-row">기점 <b>' + esc(origin) + "</b> → <b>" + esc(term) + "</b> · " + esc(e[0]) + " · " + esc(e[1]) + "</span></div>";
         } else {
           const e = L.est[idx] || ["—", "—"];
-          estHtml += '<div class="fm-est" data-est-line="' + esc(L.id) + '"><span class="line-badge" style="background:' + esc(L.color) + '">' + esc(L.ko) + '</span><span class="fm-est-tag">참고 추정치</span>' +
+          estHtml += '<div class="fm-est" data-est-line="' + esc(L.id) + '"><span class="line-badge" style="' + badgeStyle(L.color) + '">' + esc(L.ko) + '</span><span class="fm-est-tag">참고 추정치</span>' +
             '<span class="fm-est-row"><b>' + esc(origin) + "</b> → <b>" + esc(st.ko) + "</b> · " + esc(e[0]) + " · " + esc(e[1]) + "</span></div>";
         }
       }
@@ -7715,7 +7818,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       return lines.map(l => {
         let col = "#ffd23c";
         try { const lm = lineMeta(city, l); if (lm && lm.color) col = mgBrightColor(lm.color); } catch (_) {}
-        return '<span class="fm-detail-chip" style="background:' + esc(col) + ";color:" + (fmIsLightColor(col) ? "#08111c" : "#ffffff") + '">' + esc(l) + "</span>";
+        return '<span class="fm-detail-chip" style="' + badgeStyle(col) + '">' + esc(l) + "</span>";
       }).join(" ");
     }
     function fmDetailNoticeHTML(a) {
@@ -9199,12 +9302,12 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       const rows = arrivals.slice(0, 6).map(a => {
         const line = String(a.line || "—");
         const col = v5LiveLineColor(line);
-        const ink = (line === "Northern" || line === "Circle" || line === "District" || line === "Jubilee" || line === "DLR" || line === "W&C" || line === "Elizabeth" || line === "Overground" || line === "Victoria" || line === "Bakerloo" || line === "U1" || line === "U3") ? "#ffffff" : "#ffffff";
+        const ink = badgeInk(col);
         const eta = a.badge === "cancelled" ? "운휴" : (a.minutes <= 0 ? "곧 도착" : a.minutes + "분");
         const dest = [a.destination || a.direction || "", a.direction && a.destination && a.direction !== a.destination ? "· " + a.direction : ""].filter(Boolean).join(" ");
         const delay = (a.status && /Delayed/i.test(a.status)) ? '<span class="ex-live-delay">⚠ ' + esc(a.status) + '</span>' : (a.badge === "scheduled" ? '<span class="ex-live-sched">시각표</span>' : "");
         return '<div class="ex-live-row' + (a.badge === "cancelled" ? " ex-live-cancelled" : "") + '">' +
-          '<span class="line-badge ex-live-line" style="background:' + esc(col) + ';color:' + ink + '">' + esc(line) + '</span>' +
+          '<span class="line-badge ex-live-line" style="' + badgeStyle(col) + '">' + esc(line) + '</span>' +
           '<span class="ex-live-dest">' + esc(dest || "행선지 미표시") + (a.platform ? ' <i class="ex-live-plat">' + esc(a.platform) + '</i>' : '') + '</span>' +
           '<span class="ex-live-eta">' + esc(eta) + '</span></div>' + (delay ? '<div class="ex-live-delayrow">' + delay + '</div>' : '');
       }).join("");
@@ -9399,7 +9502,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
     function v5TermPopHTML(st) {
       const t = st.term || v5TermById(st.key); if (!t) return "";
       const lines = (st.lines || []).map(id => FM.model && FM.model.lineById ? FM.model.lineById[id] : null).filter(Boolean);
-      const badges = lines.map(L => '<span class="line-badge" style="background:' + esc(L.color) + '">🚌 ' + esc(L.ko) + '</span>').join("");
+      const badges = lines.map(L => '<span class="line-badge" style="' + badgeStyle(L.color) + '">🚌 ' + esc(L.ko) + '</span>').join("");
       const unknown = (v) => !v || /미확인/.test(v);
       const rest = t.restrooms || {};
       const restTxt = (rest.men || rest.women) ? ("🚹 " + (unknown(rest.men) ? "미확인 — 현장 안내판 확인" : "확인됨") + " · 🚺 " + (unknown(rest.women) ? "미확인 — 현장 안내판 확인" : "확인됨")) : "미확인 — 현장 안내판 확인";
@@ -9487,11 +9590,13 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         ["Transitous (MOTIS) — 오픈 소스 대중교통 라우터", "https://transitous.org/", "독일 전국 DB/ICE 실시간 출발 정보"],
         ["각국 공식 운영사·터미널 안내", "https://www.kobus.co.kr/", "코레일·SRT·JR동일본·도쿄메트로·MTA·National Rail·DB·코버스·티머니GO·バスタ新宿·JRバス関東·PANYNJ·ZOB Berlin 등"],
         ["2026 요금·패스·분실물·지연증명 안내 (2026-12-20 확인)", "https://www.seoulmetro.co.kr/", "기후동행패스(모두의카드)·Tokyo Subway Ticket·MTA OMNY·TfL caps·Deutschlandticket·WelcomeCard·각국 운영사 분실물/지연증명 공식 페이지"],
-        ["⚡ 실시간 레이더 · 🚋 혼잡도 · 🎯 환승문 (v8 · 2026-12-20)", "https://www.data.go.kr/data/15098252/fileData.do", "서울 열린데이터광장 OA-12601 실시간 열차 위치 · 서울교통공사 실시간 지하철 혼잡도(data.go.kr 15179296, 2·4·5·7호선) · BVG radar(v6.bvg.transport.rest) · MTA GTFS-RT · ODPT odpt:Train · 東京メトロ Metro CrowdNavi 혼잡 통계 히트맵 · 서울교통공사 서울 도시철도 환승정보(OA-22521 미러)"]
+        ["⚡ 실시간 레이더 · 🚋 혼잡도 · 🎯 환승문 (v8 · 2026-12-20)", "https://www.data.go.kr/data/15098252/fileData.do", "서울 열린데이터광장 OA-12601 실시간 열차 위치 · 서울교통공사 실시간 지하철 혼잡도(data.go.kr 15179296, 2·4·5·7호선) · BVG radar(v6.bvg.transport.rest) · MTA GTFS-RT · ODPT odpt:Train · 東京メトロ Metro CrowdNavi 혼잡 통계 히트맵 · 서울교통공사 서울 도시철도 환승정보(OA-22521 미러)"],
+        ["📸 실사 차량 도감 사진 — Wikimedia Commons (CC BY·CC BY-SA·CC0) · 2026-12-21", "https://commons.wikimedia.org/", "KTX-청룡·KTX-이음·SRT·2호선·서울버스·고속버스·N700S·E5·E235·도에이버스·Acela·R211·R160·e320·런던 지하철·뉴 루트마스터·ICE 3·ICE 4·베를린 U-Bahn·S-Bahn 20대 — 카드별 저작자·라이선스·원본 링크 표기, 960px 썸네일을 720px JPEG로 축소 저장(비율 유지)"],
+        ["🌍 전 재난·위기 대응 매뉴얼 (v14 · 2026-12-21 확인)", "https://www.safekorea.go.kr", "행정안전부 국민재난안전포털 · 외교부 해외안전여행(0404.go.kr)·영사안전콜센터(+82-2-3210-0404)·여행경보 1~4단계 · 소방청 재외국민 119 상담 · 일본 JNTO Safety tips·기상청 JMA · 미국 Ready.gov·tsunami.gov · 영국 GOV.UK·Met Office · 독일 BBK·DWD · 각국 공식 응급·경찰 번호(112·119·110·911·999·988·111·116117·122·123·171)"]
       ];
       let h = '<div class="fm-detail-head"><span class="fm-detail-badge ex-badge">⚖️ 출처·안내</span><button type="button" class="fm-detail-x" data-fmdetailclose aria-label="닫기">✕</button></div>';
       h += '<h3 class="fm-detail-title" id="fmDetailTitle">⚖️ 출처 · 저작권 · 면책 안내</h3>';
-      h += '<div class="fm-detail-sub">통합 콜라보 길찾기 · XCV · 데이터 기준 2026-12-20</div>';
+      h += '<div class="fm-detail-sub">통합 콜라보 길찾기 · XCV · 데이터 기준 2026-12-20~21</div>';
       h += '<div class="ex-detail-chips"><span class="ex-chip amber">🗺️ 공식 노선도·로고 미사용 · 자체 도식화</span><span class="ex-chip mint">✅ 확인된 데이터만 수록</span><span class="ex-chip">⏱ 추정치는 추정치로 표기</span></div>';
       h += '<div class="fm-detail-sec ex-detail-sec"><div class="fm-detail-h">📚 데이터 출처</div><ul class="ex-src-list attr-src-list">' +
         a.map(x => '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(x[0]) + ' ↗</b></a><span>' + esc(x[2]) + '</span></li>').join("") + '</ul></div>';
@@ -9506,6 +9611,8 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         '<li>출구·층별·화장실: OpenStreetMap Overpass(2026-12-20) · 서울교통공사 공식 CSV(2026) · 위키백과 일부.</li>' +
         '<li>고속버스 터미널: 터미널 공식 홈페이지·TfL·PANYNJ·ZOB Berlin·バスタ新宿 공식 안내(2026-12-20 확인).</li>' +
         '<li>실시간 도착: TfL Unified API · v6.bvg.transport.rest · Transitous(MOTIS) — 8초 타임아웃 · 20초 캐시.</li>' +
+        '<li>📸 실사 차량 도감(2026-12-21): Wikimedia Commons API로 검색·검증한 CC/PD 사진 20대 — 원본 해상도 3,000~9,200px, 원본 페이지·저작자·라이선스 기록(vehicles/sources.json), 깨진 이미지 0건.</li>' +
+        '<li>🌍 전 재난 매뉴얼(2026-12-21): 행정안전부 국민재난안전포털·외교부 해외안전여행·소방청·일본 JNTO/JMA·미국 FEMA/NOAA·영국 GOV.UK·독일 BBK/DWD 공개 정보 기준. 현장 상황은 현지 당국 안내를 우선하세요.</li>' +
         '</ul></div>';
       h += '<div class="fm-detail-foot">※ 문의·오류 제보는 XCV 프로젝트 채널로 부탁드립니다. 데이터 오류를 발견하면 운영사 공식 안내를 우선 확인하세요.</div>';
       return h;
@@ -10873,7 +10980,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       crowd: { timer: 0, pending: 0, line: "2", res: null, bstation: "Alexanderplatz", bres: null, tline: "긴자", tdir: "A", tday: (function () { try { const d = new Date(Date.now() + 9 * 3600 * 1000).getUTCDay(); return (d >= 1 && d <= 5) ? "weekday" : "holiday"; } catch (_) { return "weekday"; } })(), tsel: null },
       tr: { station: "", query: "" },
       pp: { cc: "jp", mc: "jp" },
-      sos: { open: false, tab: "send", tpl: "safe", contacts: null, memo: "", editing: null, formOpen: false, cc: null, medcc: "kr", emgcc: "jp", geo: null, geoErr: null, batt: null, battTried: false },
+      sos: { open: false, tab: "send", tpl: "safe", contacts: null, memo: "", editing: null, formOpen: false, cc: null, medcc: "kr", emgcc: "jp", disaster: "all", geo: null, geoErr: null, batt: null, battTried: false },
       go: { on: false, city: "", cs: null, route: null, legs: [], gi: 0, curIdx: 0, watchId: null, manual: false, arrived: false, lastFix: null, timer: 0, progressTimer: 0 }
     };
 
@@ -11310,7 +11417,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       }
       const v = V8.radar.vehicles[i], city = state.city;
       const b = v.nextStop ? { ko: v.nextStop.replace(/\s*\([^()]*\)\s*$/, ""), native: (v.nextStop.match(/\(([^()]*)\)\s*$/) || [])[1] || "" } : { ko: "—", native: "" };
-      el.innerHTML = '<div class="v8-rinfo-head"><span class="line-badge" style="background:' + v.color + '">' + esc(v8LineLabel(city, v.line)) + '</span>' +
+      el.innerHTML = '<div class="v8-rinfo-head"><span class="line-badge" style="' + badgeStyle(v.color) + '">' + esc(v8LineLabel(city, v.line)) + '</span>' +
         '<span class="v8-rinfo-dest">' + esc(v.direction || "") + '</span></div>' +
         '<div class="v8-rinfo-ledwrap"><span class="v8-rinfo-cap">다음 역까지</span><span id="v8RinfoLed">' + (v.etaAt != null ? v8LED(v8MMSS(Math.max(0, (v.etaAt - Date.now()) / 1000))) : '<span class="v8-eta-na">도착 시각 —</span>') + '</span></div>' +
         '<div class="v8-rinfo-next">🚉 다음 역 <b>' + esc(b.ko) + '</b>' + (b.native && b.native !== b.ko ? ' <span class="v8-muted">(' + esc(b.native) + ')</span>' : '') + '</div>' +
@@ -11453,7 +11560,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         }
         const bestRate = t.rates && t.rates[minI] != null ? ' · 혼잡률 ' + Math.round(t.rates[minI]) + '%' : '';
         h += '<div class="v8-train-card">' +
-          '<div class="v8-train-head"><span class="line-badge" style="background:' + v8LineColor("seoul", V8.crowd.line) + '">' + V8.crowd.line + '</span>' +
+          '<div class="v8-train-head"><span class="line-badge" style="' + badgeStyle(v8LineColor("seoul", V8.crowd.line)) + '">' + V8.crowd.line + '</span>' +
           '<b>열차 ' + esc(t.trainNo) + '</b><span class="v8-muted">' + esc(t.nowStation || "") + ' → ' + esc(t.nextStation || "") + (t.dir ? ' · ' + esc(t.dir) : '') + '</span></div>' +
           '<div class="v8-bars" role="img" aria-label="1~10번 칸 혼잡도">' + bars + '</div>' +
           '<div class="v8-reco">⭐ 제일 한산한 칸: <b>' + (minI + 1) + '번 칸</b>' + esc(bestRate) + ' <span class="v8-muted">· 출입문은 그 칸 가운데 문 쪽</span></div>' +
@@ -11657,11 +11764,11 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
           (list[fromLine] || []).forEach(it => {
             const sec = it[7];
             rows += '<div class="v8-tr-row">' +
-              '<span class="line-badge" style="background:' + v8LineColor("seoul", fromLine) + '">' + esc(v8LineLabel("seoul", fromLine)) + '</span>' +
+              '<span class="line-badge" style="' + badgeStyle(v8LineColor("seoul", fromLine)) + '">' + esc(v8LineLabel("seoul", fromLine)) + '</span>' +
               '<span class="v8-tr-dir">' + esc(it[0]) + '</span>' +
               '<span class="v8-tr-door"><b class="v8-door-badge">' + esc(it[1]) + '-' + esc(it[2]) + '</b> 하차</span>' +
               '<span class="v8-tr-arrow">→</span>' +
-              '<span class="line-badge" style="background:' + v8LineColor("seoul", it[3]) + '">' + esc(v8LineLabel("seoul", it[3])) + '</span>' +
+              '<span class="line-badge" style="' + badgeStyle(v8LineColor("seoul", it[3])) + '">' + esc(v8LineLabel("seoul", it[3])) + '</span>' +
               '<span class="v8-tr-dir">' + esc(it[4]) + '</span>' +
               '<span class="v8-tr-door"><b class="v8-door-badge alt">' + esc(it[5]) + '-' + esc(it[6]) + '</b> 승차</span>' +
               '<span class="v8-tr-sec">' + (sec == null ? "—" : Math.floor(sec / 60) + ":" + v8Pad2(sec % 60)) + '</span>' +
@@ -11780,7 +11887,7 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
           '<button type="button" class="v6-btn small" data-v8goretry>위치</button>' +
           '<button type="button" class="v6-btn small" data-v8goclose>종료</button></div>';
         h += '<div class="v8-go-cutin' + (g.cut && Date.now() - g.cut < 900 ? " show" : "") + '" aria-hidden="true">THIS STOP!</div>';
-        h += '<div class="v8-go-ride"><span class="line-badge" style="background:' + v8LineColor(city, leg.line) + '">' + esc(v8LineLabel(city, leg.line)) + '</span>' +
+        h += '<div class="v8-go-ride"><span class="line-badge" style="' + badgeStyle(v8LineColor(city, leg.line)) + '">' + esc(v8LineLabel(city, leg.line)) + '</span>' +
           '<span class="v8-go-to">' + biHTML(alightB) + ' 에서 ' + (leg.transferAfter ? "환승" : "하차") + '</span></div>';
         h += '<div class="v8-go-ledwrap"><div class="v8-go-cap">남은 정거장</div><div class="v8-go-led">' + v8LED(v8Pad2(remain)) + '</div>' +
           '<div class="v8-go-pips">' + [5, 4, 3, 2, 1].map(n => '<span class="' + (remain === n ? "on" : (remain < n ? "passed" : "")) + '">' + n + '</span>').join("") + '</div></div>';
@@ -12426,27 +12533,202 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
       v8Toast("공유 시트 미지원 — 메시지를 복사했어요. 카톡/라인에 붙여넣으세요");
     }
 
-    /* ── 탭 2: 🌍 지진·재난 ───────────────────────────── */
+    /* ── 탭 2: 🌍 지진·재난 → v14 전 재난·위기 대응 매뉴얼 ──────── */
+    const V8_DIS_CATS = [
+      ["all", "🗂 전체"], ["war", "🛡️ 전쟁·민방위"], ["quake", "🌊 지진·쓰나미"], ["storm", "🌀 태풍·호우·폭설"], ["ash", "🌫️ 화산재·정전·통신"], ["fire", "🔥 화재·테러·압사"]
+    ];
+    const V8_DIS_ITEMS = [
+      {
+        id: "war", cat: "war", title: "🛡️ 전쟁·무력충돌·민방위 (공습경보)",
+        lead: "경보 의미 — <b>경계경보</b>: 적의 침투·침략이 예상될 때(대피 준비) · <b>공습경보</b>: 공습이 임박했을 때(즉시 대피) · <b>화생방경보</b>: 화학·생물·방사능 공격이 예상될 때 · <b>해제경보</b>: 경보 해제.",
+        act: [
+          "<b>경보를 확인하자마자</b> 창문·유리·고층에서 멀어져 건물 지하·지하철역·지하주차장·공식 민방위 대피시설로 이동합니다.",
+          "가스·전기를 차단하고 신발·긴소매를 착용. <b>여권·신분증·현금·물·상비약·보조배터리·오프라인 지도</b>를 비상배낭에 챙깁니다.",
+          "<b>화생방경보</b>면 방독면(없으면 젖은 천으로 코·입) 착용 후 창문·문을 닫고 밀폐된 실내 높은 곳 대신 안쪽 방으로.",
+          "<b>해외 체류 시</b> 외교부 해외안전여행(0404.go.kr)의 <b>여행경보 1~4단계</b>(여행유의·여행자제·철수권고·여행금지)와 대사관 공지를 먼저 확인하고, 공항·국경 봉쇄에 대비합니다.",
+          "라디오·재난문자·정부 공식 채널만 믿고, 가족과 <b>안부 확인 시각·장소</b>를 미리 약속합니다."
+        ],
+        place: [
+          "지자체 지정 <b>민방위 대피시설</b>(지하철역·지하주차장·건물 지하·공공 대피소) — 지하가 깊을수록 충격·파편에 안전합니다.",
+          "공습 시 건물 지하 2층 이하·콘크리트 벽 안쪽, 창문 없는 방.",
+          "해외에서는 현지 정부가 지정한 대피소·대사관 임시 대피처."
+        ],
+        never: [
+          "엘리베이터·옥상·고층·창가·유리문 근처에 머물기.",
+          "해제경보 없이 밖으로 나가거나 군사시설·교량·발전소 등 주요 시설 근처로 가기.",
+          "검증되지 않은 SNS·메신저 소문을 퍼뜨리거나, 짐 때문에 대피를 늦추기."
+        ],
+        official: {
+          nums: "긴급 번호 — 🇰🇷 경찰 112·구급·소방 119·해양경찰 122 · 🇯🇵 110·119 · 🇺🇸 911 · 🇬🇧 999 · 🇩🇪 112·110 · 🌍 외교부 영사안전콜센터 +82-2-3210-0404",
+          links: [
+            ["외교부 해외안전여행 0404.go.kr (여행경보 1~4단계) ↗", "https://www.0404.go.kr"],
+            ["행정안전부 국민재난안전포털 ↗", "https://www.safekorea.go.kr"]
+          ],
+          note: "해외 체류 시에는 대사관·영사콜센터와 현지 당국 대피령이 최우선입니다."
+        }
+      },
+      {
+        id: "quake", cat: "quake", title: "🌊 지진·쓰나미",
+        lead: "흔들리는 1~2분은 책상 아래에서 버티고, <b>강하거나 길게 흔들리면 해안을 즉시 벗어나 고지대로</b> 이동합니다.",
+        act: [
+          "<b>흔들리는 1~2분</b>: 튼튼한 탁자 아래로 들어가 다리를 잡고(없으면 가방·방석으로 머리 보호) 창문·유리·선반·외벽에서 멀어집니다.",
+          "<b>멈춘 직후</b>: 가스·전기 차단, 문·창문을 열어 출구 확보, 신발 착용(깨진 유리), <b>계단</b>으로 대피합니다(엘리베이터 금지).",
+          "🚇 <b>지하철</b>: 손잡이·기둥을 잡고 안내방송 대기, 정전 시 비상조명 확인 — 함부로 문을 열지 않습니다. 🚌 <b>버스</b>: 정차 후 기사 안내에 따라 하차. 🚅 <b>고속열차</b>: 좌석·손잡이를 잡고 머리 보호, 정차 후 승무원 안내 전 <b>선로에 내리지 않기</b>.",
+          "🏢 <b>건물 안</b>: 책상 아래·내력벽 옆에서 대기 후 계단 대피. <b>건물 밖</b>: 건물·담장·전봇대에서 멀어져 공원·운동장으로.",
+          "🌊 <b>해안·강변(쓰나미)</b>: 강하거나 길게 흔들리면 <b>즉시 해안을 벗어나 고지대·내륙 3층 이상 건물</b>로. 경보 해제 전까지 하산·해변 접근 금지.",
+          "🚗 <b>차량</b>: 비상등 켜고 도로 오른쪽 정차, 교량·고가·터널을 피해 공터로. 대피 시 열쇠 꽂고 문 잠그지 않기."
+        ],
+        place: [
+          "건물·담장·간판·전봇대에서 먼 넓은 <b>공원·운동장·학교 운동장</b>.",
+          "쓰나미는 <b>고지대·쓰나미 대피 타워·내륙 3층 이상 철근 건물</b>. 첫 파도가 지나가도 다음 파도가 올 수 있어 경보 해제까지 대피 유지.",
+          "지하철은 승강장 안전한 곳에서 대피 방송에 따르고, 정전 시 비상 유도등을 따라 이동."
+        ],
+        never: [
+          "엘리베이터 이용, 선로 무단 하차(감전·추락 위험).",
+          "쓰나미 경보 중 바다·해변을 확인하러 가거나 배를 타러 항구로 가기.",
+          "유리창·베란다·옥상으로 나가 상황을 구경하거나, 전선·전봇대를 만지기."
+        ],
+        official: {
+          nums: "긴급 번호 — 🇰🇷 119·112 · 🇯🇵 119·110 · 🇺🇸 911 · 🇬🇧 999 · 🇩🇪 112·110 · 🌍 외교부 영사안전콜센터 +82-2-3210-0404",
+          links: [
+            ["국민재난안전포털 지진 행동요령 ↗", "https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=earthQuake"],
+            ["일본 관광청 Safety tips (한국어) ↗", "https://www.jnto.go.jp/safety-tips/kor/index.html"],
+            ["일본 기상청 JMA ↗", "https://www.jma.go.jp/jma/index.html"],
+            ["미국 쓰나미 경보 tsunami.gov ↗", "https://www.tsunami.gov"]
+          ],
+          note: "해외 체류 시 대사관·현지 재난 앱(일본 Safety tips 등)의 재해 정보도 함께 확인하세요."
+        }
+      },
+      {
+        id: "storm", cat: "storm", title: "🌀 태풍·호우·홍수·폭설",
+        lead: "기상특보·재난문자를 먼저 확인하고, <b>침수 위험 지역(지하차도·지하역·하천변·해안 저지대)</b>에는 절대 들어가지 않습니다.",
+        act: [
+          "태풍·호우·대설·강풍 특보와 재난문자를 확인하고 외출·운전을 자제합니다. 침수 위험 지역(지하차도·지하철 출입구·하천변·해안 저지대)을 즉시 벗어납니다.",
+          "🏠 <b>집이 침수 위험</b>: 전기 두꺼비집을 먼저 차단하고 가스 밸브를 잠근 뒤 높은 층·고지대로 대피. 하수구·배수구 역류 주의.",
+          "🚗 <b>차량</b>: 지하차도·교량·고가·하천변에 세우지 말고 고지대에 주차. 물이 차오르면 문이 수압에 열리지 않으니 <b>창문을 깨고 탈출해 지붕 위로</b>.",
+          "🆘 <b>고립 시</b>: 119(해외 911·999·112)에 위치·인원·상황을 신고, 물·식량을 아껴 배분. 손전등·휘슬·휴대폰 불빛으로 구조 신호를 보내고 보조배터리로 전화를 절약합니다.",
+          "❄️ <b>폭설·빙판</b>: 외출 자제·보행 시 미끄럼 주의. 차량에는 삽·체인·담요·물·식량·보조배터리를 챙겨 고립에 대비합니다."
+        ],
+        place: [
+          "지자체가 지정한 <b>임시대피소</b>(학교·체육관·주민센터·복지회관 등) — 높은 곳에 위치한 곳 우선.",
+          "산사태 취약지·급경사지·하천변·해안 저지대에서 멀어져 <b>고지대·내륙</b>으로.",
+          "폭설 시 가까운 공공시설·지하철역 대합실 등 한파 쉼터."
+        ],
+        never: [
+          "침수 도로·지하차도·지하철 출입구·하천 둔치·하천변 산책로 진입.",
+          "물에 잠긴 차 시동 재시도, 교량·고가 밑·가로수·전봇대 근처 체류.",
+          "태풍 중 해안·낚시·등산, 전선·전봇대 만지기, 고립 상태에서 무리한 이동."
+        ],
+        official: {
+          nums: "긴급 번호 — 🇰🇷 119·112·해양경찰 122·한국전력 123 · 🇯🇵 110·119 · 🇺🇸 911 · 🇬🇧 999·111 · 🇩🇪 112·110 · 🌍 영사안전콜센터 +82-2-3210-0404",
+          links: [
+            ["기상청 ↗", "https://www.weather.go.kr"],
+            ["행정안전부 국민재난안전포털 ↗", "https://www.safekorea.go.kr"],
+            ["일본 기상청 JMA ↗", "https://www.jma.go.jp/jma/index.html"],
+            ["영국 Met Office ↗", "https://www.metoffice.gov.uk"],
+            ["독일 DWD ↗", "https://www.dwd.de"]
+          ],
+          note: "지자체 재난문자·임시대피소 안내와 현지 정부 발표를 함께 확인하세요."
+        }
+      },
+      {
+        id: "ash", cat: "ash", title: "🌫️ 화산재·대형 정전·통신 두절",
+        lead: "화산재는 <b>호흡기·눈 보호와 실내 밀폐</b>, 정전은 <b>화재 예방과 냉장고 문 닫기</b>, 통신 두절은 <b>오프라인 준비</b>가 핵심입니다.",
+        act: [
+          "🌋 <b>화산재</b>: 실내로 들어가 문·창문·환기구를 막고 공기청정기를 가동합니다. 외출 시 KF94/방진 마스크·고글·긴소매, 콘택트렌즈 대신 안경.",
+          "지붕에 쌓인 화산재는 무리하게 치우지 말고(미끄럼·붕괴 위험) 당국·전문가 안내를 따릅니다. 차량은 천천히 운전하고 공기필터를 점검합니다.",
+          "⚡ <b>대형 정전</b>: 전기 두꺼비집을 확인해 누전을 차단하고, 촛불 대신 LED 손전등을 사용합니다. 냉장고 문은 여닫지 말고(약 4시간 냉동 유지), 의료기기 사용자는 119·병원에 미리 연락.",
+          "정전 시 여름 온열질환·겨울 저체온을 주의하고 담요·모자로 체온을 유지하며 한 방에 모입니다. <b>정전 중 엘리베이터는 타지 않습니다.</b>",
+          "📵 <b>통신 두절</b>: 평소 오프라인 지도·대피소·가족 연락처를 저장하고 가족과 안부 확인 시각·장소를 약속합니다. 통화보다 문자·메신저, 재난문자·라디오·TV로 상황 확인. 현금 소액과 보조배터리 준비."
+        ],
+        place: [
+          "화산재: 창문이 닫힌 실내·공기청정기 가동 공간, 재가 쌓이지 않은 견고한 건물.",
+          "정전: 여름에는 그늘진 시원한 곳·공공 무더위 쉼터, 겨울에는 햇볕이 드는 따뜻한 방·한파 쉼터.",
+          "통신 두절: 재난문자가 닿는 공공 안내소·마을회관·지자체 대피소."
+        ],
+        never: [
+          "발전기를 실내·차고·베란다에서 가동(일산화탄소 중독). 촛불·가스레인지로 조명 대용.",
+          "화산재에 물을 뿌리기(시멘트처럼 굳어 배수구·지붕을 망가뜨림), 마스크 없이 재 속을 걷기.",
+          "정전 중 엘리베이터 이용, 냉장고 문을 자주 열기, 냉동·냉장식품을 오래 방치."
+        ],
+        official: {
+          nums: "긴급 번호 — 🇰🇷 119·112·한국전력 123 · 🇯🇵 110·119 · 🇺🇸 911·988 · 🇬🇧 999 · 🇩🇪 112·110·116117 · 🌍 영사안전콜센터 +82-2-3210-0404",
+          links: [
+            ["기상청 ↗", "https://www.weather.go.kr"],
+            ["행정안전부 국민재난안전포털 ↗", "https://www.safekorea.go.kr"],
+            ["한국전력공사 (정전 신고 123) ↗", "https://www.kepco.co.kr"],
+            ["미국 USGS 화산 경보 ↗", "https://www.usgs.gov"],
+            ["독일 BBK (NINA 앱) ↗", "https://www.bbk.bund.de"]
+          ],
+          note: "정전·통신 두절 시 재난문자·라디오·공식 앱이 가장 빠른 안내 수단입니다."
+        }
+      },
+      {
+        id: "fire", cat: "fire", title: "🔥 지하철·터널 화재·테러·군중 압사",
+        lead: "지하철·터널 화재는 <b>낮은 자세와 비상 유도등</b>, 테러·의심 물체는 <b>만지지 않고 대피·신고</b>, 압사는 <b>팔로 가슴·머리 공간 확보</b>가 핵심입니다.",
+        act: [
+          "🚇 <b>열차·터널 화재</b>: \"불이야!\" 소리쳐 알리고 비상 소화기로 초기 진압. <b>유독가스</b>는 위로 올라가니 젖은 손수건·옷으로 코·입을 막고 <b>낮은 자세</b>로 비상 유도등을 따라 이동합니다.",
+          "승강장 문·열차 문은 <b>비상개폐 코크(손잡이)·비상개폐장치</b>로 열고, 정전 시 비상조명을 확인합니다. 승무원 지시 없이 <b>선로에 내리지 않습니다.</b>",
+          "🎒 <b>테러·의심 물체</b>: 가방·물체를 만지지 말고 즉시 벗어나 112(해외 911·999)에 신고하며 주변에 알립니다. 폭발 시 엎드려 머리를 보호하고 2차 폭발·유리 파편을 피합니다.",
+          "👥 <b>군중 압사</b>: 가장자리·출구 방향으로 이동해 벽·기둥·유리에 밀착되지 않게 합니다. 넘어지면 몸을 웅크리고 <b>팔로 머리·가슴 앞 공간을 확보</b>하며 주변 사람의 손을 잡습니다.",
+          "밀집 속에서는 멈춰 서지 말고 흐름을 따라 이동하고, 압박이 심하면 큰 소리 대신 짧게 호흡하며 출구로 빠져나옵니다."
+        ],
+        place: [
+          "가까운 비상구·비상 유도등 방향 → 지상 출구 밖 안전지대.",
+          "터널은 승무원 안내에 따른 비상 통로·대피로. 연기가 낮게 깔리므로 벽·난간을 따라 이동.",
+          "군중 밀집 시 넓은 광장·출구 측면·한쪽 가장자리의 덜 붐비는 공간."
+        ],
+        never: [
+          "화재 시 엘리베이터(전원 차단 위험), 연기가 가득한 쪽으로 이동.",
+          "지하철 선로 무단 하차(감전·열차 충돌), 의심 물체 만지기·흔들기.",
+          "군중 속에서 멈춰 사진·영상 촬영, 넘어진 사람 위로 넘어가기, 소리 지르며 밀치기."
+        ],
+        official: {
+          nums: "긴급 번호 — 🇰🇷 119·112·해양경찰 122 · 🇯🇵 110·119 · 🇺🇸 911 · 🇬🇧 999 · 🇩🇪 112·110 · 🌍 영사안전콜센터 +82-2-3210-0404",
+          links: [
+            ["행정안전부 국민재난안전포털 ↗", "https://www.safekorea.go.kr"],
+            ["일본 관광청 Safety tips (한국어) ↗", "https://www.jnto.go.jp/safety-tips/kor/index.html"]
+          ],
+          note: "지하철·터널의 비상개폐장치 위치는 탑승 전에 미리 확인해 두면 좋습니다."
+        }
+      }
+    ];
+    function v8DisEmergencyStripHTML() {
+      const cards = [
+        ["🇰🇷 한국", [["경찰", "112"], ["구급·소방", "119"], ["해양경찰", "122"], ["영사안전콜센터", "+82-2-3210-0404"], ["재외국민 119", "+82-44-320-0119"]], [["국민재난안전포털", "https://www.safekorea.go.kr"], ["해외안전여행", "https://www.0404.go.kr"]], "24시간 영사 지원 · 여행경보 1~4단계"],
+        ["🇯🇵 일본", [["경찰", "110"], ["구급·소방", "119"], ["재해 전언", "171"]], [["Safety tips", "https://www.jnto.go.jp/safety-tips/kor/index.html"], ["기상청 JMA", "https://www.jma.go.jp/jma/index.html"]], "JNTO 한국어 24시간 050-3816-2787"],
+        ["🇺🇸 미국", [["긴급", "911"], ["위기상담", "988"]], [["Ready.gov", "https://www.ready.gov"], ["쓰나미 경보", "https://www.tsunami.gov"]], "재난 대비 FEMA 안내"],
+        ["🇬🇧 영국", [["긴급", "999"], ["NHS 상담", "111"]], [["GOV.UK", "https://www.gov.uk"], ["Met Office", "https://www.metoffice.gov.uk"]], "비응급 경찰 101"],
+        ["🇩🇪 독일", [["구급·소방", "112"], ["경찰", "110"], ["야간의사", "116117"]], [["BBK (NINA)", "https://www.bbk.bund.de"], ["DWD", "https://www.dwd.de"]], "재난 경보 앱 NINA"],
+        ["🌍 해외 공통", [["영사안전콜센터", "+82-2-3210-0404"], ["재외국민 119 상담", "+82-44-320-0119"]], [["해외안전여행 0404.go.kr", "https://www.0404.go.kr"]], "여행경보 1~4단계 · 24시간 영사 지원"]
+      ];
+      return '<div class="v8-dis-emg">' + cards.map(c => '<div class="v8-dis-cc"><b>' + c[0] + '</b><div class="v8-dis-nums">' +
+        c[1].map(n => '<a class="v8-pp-tel" href="tel:' + esc(String(n[1]).replace(/[^0-9+]/g, "")) + '" aria-label="' + esc(n[0] + " " + n[1]) + ' 전화 걸기">☎ ' + esc(n[0]) + ' ' + esc(n[1]) + '</a>').join("") + '</div><div class="v8-dis-kr">' + esc(c[3]) + '</div><div class="v8-dis-links">' +
+        c[2].map(l => '<a class="v8-dis-src" href="' + l[1] + '" target="_blank" rel="noopener noreferrer">' + l[0] + ' ↗</a>').join("") + '</div></div>').join("") + '</div>';
+    }
+    function v8DisItemHTML(it) {
+      let h = '';
+      if (it.lead) h += '<div class="v8-muted" style="font-size:10.5px;line-height:1.5;margin-bottom:5px">' + it.lead + '</div>';
+      h += '<div class="v8-dis-block act"><div class="v8-dis-hit">⏱ 0~5분 즉시 행동</div><ol class="v8-dis-list">' + it.act.map(x => '<li>' + x + '</li>').join("") + '</ol></div>';
+      h += '<div class="v8-dis-block place"><div class="v8-dis-hit">📍 대피 장소</div><ul class="v8-dis-ul">' + it.place.map(x => '<li>' + x + '</li>').join("") + '</ul></div>';
+      h += '<div class="v8-dis-block never"><div class="v8-dis-hit">🚫 절대 하면 안 되는 것</div><ul class="v8-dis-ul">' + it.never.map(x => '<li>' + x + '</li>').join("") + '</ul></div>';
+      h += '<div class="v8-dis-block official"><div class="v8-dis-hit">☎ 공식 확인처 · 긴급 번호</div><div class="v8-dis-numline">' + esc(it.official.nums) + '</div>' +
+        '<div class="v8-dis-links">' + it.official.links.map(l => '<a class="v8-dis-src" href="' + l[1] + '" target="_blank" rel="noopener noreferrer">' + l[0] + '</a>').join("") + '</div>' +
+        '<div class="v8-dis-kr">ℹ ' + esc(it.official.note) + '</div></div>';
+      return h;
+    }
     function v8SosDisasterTabHTML() {
-      const shake = '<div class="v8-med-cards">' +
-        '<div class="v8-med-card"><b>🫨 흔들리는 1~2분</b>튼튼한 <b>탁자 아래로 들어가 탁자 다리 잡기</b>(없으면 가방·방석으로 머리 보호) · 창문·유리·선반·외벽에서 이격.</div>' +
-        '<div class="v8-med-card"><b>⏸ 멈춘 직후</b>가스·전기 차단 · 문·창문 열어 출구 확보 · <b>신발 착용</b>(깨진 유리) · <b>계단 대피</b>(엘리베이터 금지).</div></div>';
-      const places = '<div class="v8-med-cards">' +
-        '<div class="v8-med-card"><b>🛗 엘리베이터</b><b>전 층 버튼을 눌러 첫 정차층에서 하차</b> · 갇히면 인터폰으로 구조 요청.</div>' +
-        '<div class="v8-med-card"><b>🚇 지하철</b>손잡이·기둥을 잡고 <b>안내방송 대기</b> — 함부로 문을 열지 말 것.</div>' +
-        '<div class="v8-med-card"><b>🏢 건물 밖</b>건물·담장·전봇대에서 멀어져 <b>공원·운동장</b>으로.</div>' +
-        '<div class="v8-med-card"><b>🌊 해안가 (쓰나미)</b><b>강하거나 길게 흔들리면 즉시 높은 곳으로</b> · <b>경보 해제 전 하산 금지</b>.</div>' +
-        '<div class="v8-med-card"><b>🚗 차량</b>비상등 · 도로 <b>오른쪽 정차</b> · 교량/고가 피함 · 대피 시 <b>열쇠 꽂고 문 잠그지 않기</b>.</div>' +
-        '<div class="v8-med-card"><b>🔥 화재</b>젖은 손수건으로 코·입 막고 <b>낮은 자세</b>로 대피.</div></div>';
-      const chaos = '<ul class="v8-pp-list">' +
-        '<li><b>소음·연기·인파와 반대 방향으로 즉시 이탈.</b></li>' +
-        '<li>여권·폰·지갑·보조배터리만 챙기기(큰 짐은 버리기).</li>' +
-        '<li>통화보다 <b>문자·메신저·와이파이</b> 우선 — 화면 밝기를 낮춰 <b>배터리 절약</b>.</li>' +
-        '<li><b>공식 재난 앱 · 대사관 공지</b> 확인 — Safety tips(일본 재해경보) · NINA · nora(독일) · <a class="v8-pp-src2" href="https://x.com/JapanSafeTravel" target="_blank" rel="noopener noreferrer">@JapanSafeTravel ↗</a></li></ul>' +
-        '<div class="v8-muted">공식 출처: <a class="v8-pp-src2" href="https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=earthQuake" target="_blank" rel="noopener noreferrer">행정안전부 국민재난안전포털 (지진 행동요령) ↗</a> · <a class="v8-pp-src2" href="https://www.jnto.go.jp/safety-tips/kor/index.html" target="_blank" rel="noopener noreferrer">일본 관광청 Safety tips (한국어) ↗</a></div>';
-      let h = v8SosAcc("v8AccShake", "🫨 흔들리는 1~2분 / 멈춘 직후", shake, true);
-      h += v8SosAcc("v8AccPlaces", "📍 장소별 (엘리베이터·지하철·해안가·차량·화재)", places, false);
-      h += v8SosAcc("v8AccChaos", "🚨 해외 대형 재난·테러·통신 마비 + 공식 앱·SNS", chaos, false);
+      const cur = V8.sos.disaster || "all";
+      const list = V8_DIS_ITEMS.filter(it => cur === "all" || it.cat === cur);
+      let h = '<div class="v8-dis-top"><div class="v8-dis-filter" role="tablist" aria-label="재난 분류 필터">' +
+        V8_DIS_CATS.map(c => '<button type="button" class="v8-chip' + (cur === c[0] ? " active" : "") + '" data-v8sosdisaster="' + c[0] + '" role="tab" aria-selected="' + (cur === c[0]) + '">' + c[1] + '</button>').join("") + '</div>' +
+        '<div class="v8-muted" style="font-size:10px">🌍 재난 종류를 고르면 해당 매뉴얼만 표시됩니다 · ' + list.length + '/' + V8_DIS_ITEMS.length + '개 표시</div>' +
+        v8SosAcc("v8AccDisEmg", "🚨 5개국 긴급 번호 · 공식 채널 (2026-12 기준 · 탭하면 펼침)", v8DisEmergencyStripHTML(), false) + '</div>';
+      list.forEach((it, i) => {
+        h += v8SosAcc("v8AccDis_" + it.id, esc(it.title), v8DisItemHTML(it), i === 0);
+      });
+      if (!list.length) h += '<div class="v9-rest-none">해당 분류의 매뉴얼이 없습니다. 다른 분류를 선택하세요.</div>';
+      h += '<div class="v8-dis-kr">※ 응급·경찰 번호와 공식 링크는 각국 정부·기관 공개 정보 기준(2026-12-21 확인). 해외에서는 현지 당국·대사관 안내를 최우선으로 따르세요.</div>';
       return h;
     }
 
@@ -12609,6 +12891,8 @@ html[data-theme] .al-top > span.led-badge.mint { color: var(--v11-ok-text) !impo
         if (t.closest("[data-v8sosclose]")) { e.preventDefault(); v8SosClose(); return; }
         const sstab = t.closest("[data-v8sostab]");
         if (sstab) { e.preventDefault(); V8.sos.tab = sstab.getAttribute("data-v8sostab"); v8SosRender(); return; }
+        const sdis = t.closest("[data-v8sosdisaster]");
+        if (sdis) { e.preventDefault(); V8.sos.disaster = sdis.getAttribute("data-v8sosdisaster") || "all"; v8SosRenderBody(); return; }
         const stpl = t.closest("[data-v8sostpl]");
         if (stpl) { e.preventDefault(); V8.sos.tpl = stpl.getAttribute("data-v8sostpl"); document.querySelectorAll("#v8SosBody [data-v8sostpl]").forEach(b => { const on = b.getAttribute("data-v8sostpl") === V8.sos.tpl; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); v8SosUpdatePreview(); return; }
         const smed = t.closest("[data-v8sosmed]");
@@ -13777,7 +14061,7 @@ window.__collabV9 = {
       list.innerHTML = items.length
         ? items.slice(0, 40).map(raw => {
           const b = stationBi(state.city, raw);
-          const dots = (cs.stationLines[raw] || []).map(l => { const m = lineMeta(state.city, l); return '<span class="line-dot" style="background:' + esc(m.color) + '" title="' + esc(m.full) + '">' + esc(m.text) + '</span>'; }).join("");
+          const dots = (cs.stationLines[raw] || []).map(l => { const m = lineMeta(state.city, l); return '<span class="line-dot" style="' + badgeStyle(m.color) + '" title="' + esc(m.full) + '">' + esc(m.text) + '</span>'; }).join("");
           return '<button type="button" class="auto-item' + (raw === (which === "from" ? state.from : state.to) ? " sel" : "") + '" data-raw="' + esc(raw) + '" role="option">' +
             '<span class="ai-name">' + biHTML(b) + '</span><span class="ai-lines">' + dots + '</span></button>';
         }).join("")
@@ -13811,7 +14095,7 @@ window.__collabV9 = {
         const st = t[lk] || "none";
         const mark = st === "block" ? "🚧 중단" : st === "delay" ? "⚠ +6분" : "정상";
         return '<button type="button" class="test-line ' + (st !== "none" ? st : "") + '" data-line="' + esc(lk) + '" aria-pressed="' + (st !== "none") + '">' +
-          '<span class="line-dot" style="background:' + esc(m.color) + '">' + esc(m.text) + '</span><span>' + esc(m.text) + '</span><span class="tl-mark">' + mark + '</span></button>';
+          '<span class="line-dot" style="' + badgeStyle(m.color) + '">' + esc(m.text) + '</span><span>' + esc(m.text) + '</span><span class="tl-mark">' + mark + '</span></button>';
       }).join("");
       const banner = $("testBanner");
       const ent = Object.entries(t).filter(([, v]) => v !== "none");
@@ -15141,6 +15425,99 @@ window.__collabV9 = {
       if ($("quickClear")) $("quickClear").addEventListener("click", () => { input.value = ""; qCloseAc(); qResetHint(); input.focus(); });
       qResetHint();
     }
+
+    /* ══════════════════════════════════════════════════════════════════
+       📸 v14 — 철도·버스·고속열차 실사 도감 (Wikimedia Commons CC/PD · 2026-12-21 검증)
+       로컬 720px 사진(vehicles/) + 카드별 저작자·라이선스·원본 출처 링크
+       ══════════════════════════════════════════════════════════════════ */
+    const V14_CCY = [
+      ["all", "🌍 전체"], ["kr", "🇰🇷 한국"], ["jp", "🇯🇵 일본"], ["us", "🇺🇸 미국"], ["uk", "🇬🇧 영국"], ["de", "🇩🇪 독일"]
+    ];
+    const V14_VEHICLES = [{"id": "kr-ktx-cheongryong", "ccy": "kr", "name": "KTX-청룡", "route": "한국철도공사(KORAIL) · 경부선·호남선 급행", "spec": "영업 최고 320 km/h(설계 352) · 8량 515석 · 2024년 5월 운행 개시", "alt": "서울역에 정차한 KTX-청룡", "img": "vehicles/kr-ktx-cheongryong.jpg", "author": "생각하는 나무", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:KTX-Cheongryong_Waiting_at_Seoul_Station.jpg"}, {"id": "kr-ktx-eum", "ccy": "kr", "name": "KTX-이음", "route": "한국철도공사(KORAIL) · 중앙선·동해선·경전선 등", "spec": "영업 최고 260 km/h · 6량 381석 · 2021년 1월 운행 개시", "alt": "정동진역을 지나는 KTX-이음", "img": "vehicles/kr-ktx-eum.jpg", "author": "Rsa", "license": "CC BY-SA 3.0", "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/", "page": "https://commons.wikimedia.org/wiki/File:KTX-Eum_517_Jeongdongjin_Station_20230430.jpg"}, {"id": "kr-srt", "ccy": "kr", "name": "SRT", "route": "수서발 고속철도 · 2026년 9월 KTX 통합 운행", "spec": "영업 최고 300 km/h(설계 330) · 10량 410석 · 2016년 운행 개시", "alt": "SRT 120000계 열차", "img": "vehicles/kr-srt.jpg", "author": "Hajoon0102", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:SRT_Class_120000.jpg"}, {"id": "kr-seoul-line2", "ccy": "kr", "name": "서울 지하철 2호선", "route": "서울교통공사 · 도심 순환선 2호선", "spec": "1980년 10월 개통 · 본선 약 48.8 km · 본선 43개역 · 서울 대표 순환선", "alt": "구로디지털단지역에 진입하는 2호선 열차", "img": "vehicles/kr-seoul-line2.jpg", "author": "Mtattrain", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Seoul_Metro_Line_2_train_arriving_at_Guro_Digital_Complex_(2-14_new).jpg"}, {"id": "kr-seoul-bus", "ccy": "kr", "name": "서울 간선·광역버스", "route": "서울특별시 · 간선(파랑)·광역(빨강) 버스", "spec": "2004년 7월 버스 개편 · 사진은 간선 720번(파랑)", "alt": "서울 간선버스 720번", "img": "vehicles/kr-seoul-bus.jpg", "author": "Wikiwater2020", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Seoul_Blue_Bus.jpg"}, {"id": "kr-express-bus", "ccy": "kr", "name": "고속버스 우등·프리미엄", "route": "대한민국 고속버스 · 금호고속 등", "spec": "우등 2+1 28석 · 프리미엄 2+1 21석 · 2016년 프리미엄 도입", "alt": "금호고속 고속버스", "img": "vehicles/kr-express-bus.jpg", "author": "hyolee2", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "page": "https://commons.wikimedia.org/wiki/File:Kumho_Bus_Lines_1001.JPG"}, {"id": "jp-n700s", "ccy": "jp", "name": "신칸센 N700S", "route": "JR 도카이·JR 서일본 · 도카이도·산요 신칸센", "spec": "영업 최고 300 km/h(도카이도 285) · 2020년 7월 데뷔 · 16량 정원 1,323명", "alt": "도카이도 신칸센을 달리는 N700S", "img": "vehicles/jp-n700s.jpg", "author": "MaedaAkihiko", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Series-N700S-J2.jpg"}, {"id": "jp-e5-hayabusa", "ccy": "jp", "name": "하야부사 E5계", "route": "JR 동일본 · 도호쿠 신칸센 하야부사", "spec": "영업 최고 320 km/h · 2013년부터 320 km/h 영업운행", "alt": "도호쿠 신칸센 E5계 하야부사", "img": "vehicles/jp-e5-hayabusa.jpg", "author": "MaedaAkihiko", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Series-E5-U2_Hayabusa-30.jpg"}, {"id": "jp-e235-yamanote", "ccy": "jp", "name": "야마노테선 E235계", "route": "JR 동일본 · 도쿄 야마노테선", "spec": "최고 100 km/h · 2015년 데뷔 · 2020년 1월 전 차량 교체 완료", "alt": "야마노테선 E235계 열차", "img": "vehicles/jp-e235-yamanote.jpg", "author": "MaedaAkihiko", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Yamanote-Line-E235.jpg"}, {"id": "jp-toei-bus", "ccy": "jp", "name": "도에이 버스(도영버스)", "route": "도쿄도 교통국 · 도쿄 도내 노선", "spec": "도심 노선버스 · IC 성인 ¥210 · 사진은 都01(미야코 01)계통", "alt": "도쿄 도에이 버스", "img": "vehicles/jp-toei-bus.jpg", "author": "MaedaAkihiko", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Toei-Bus_B-G832.jpg"}, {"id": "us-acela", "ccy": "us", "name": "Amtrak Acela", "route": "Amtrak · 보스턴–뉴욕–워싱턴 DC", "spec": "영업 최고 240 km/h(150 mph) · 2000년 12월 운행 개시", "alt": "Amtrak Acela 익스프레스", "img": "vehicles/us-acela.jpg", "author": "4300streetcar", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:Amtrak_Acela_Express_train_2275_approaching_Readville_station_March_2025_2.jpg"}, {"id": "us-r211", "ccy": "us", "name": "뉴욕 지하철 R211", "route": "MTA 뉴욕 지하철 · A·C선 등", "spec": "뉴욕 지하철 차세대 차량 · 2023년 첫 운행 · 사진은 A선", "alt": "뉴욕 지하철 R211 A선 차량", "img": "vehicles/us-r211.jpg", "author": "Kidfly182", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:R211_A_Train_087.jpg"}, {"id": "us-r160", "ccy": "us", "name": "뉴욕 지하철 R160", "route": "MTA 뉴욕 지하철 · E·F·M·R 등", "spec": "2006년 데뷔 · 약 1,662량 생산 · 뉴욕 지하철 주력 차량", "alt": "뉴욕 지하철 R160 E선 차량", "img": "vehicles/us-r160.jpg", "author": "Kidfly182", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:R160_E_Train_012.jpg"}, {"id": "uk-eurostar-e320", "ccy": "uk", "name": "유로스타 e320", "route": "Eurostar · 런던–파리–브뤼셀", "spec": "영업 최고 320 km/h · 2015년 데뷔 · 클래스 374", "alt": "파리 북역의 유로스타 e320", "img": "vehicles/uk-eurostar-e320.jpg", "author": "RAIL P", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "page": "https://commons.wikimedia.org/wiki/File:Eurostar_e320,_Paris_Nord_02.jpg"}, {"id": "uk-london-underground", "ccy": "uk", "name": "런던 언더그라운드(튜브)", "route": "TfL 런던 지하철 · 빅토리아선", "spec": "1863년 세계 최초 지하철 · 11개 노선 · 사진은 2009 Stock", "alt": "런던 지하철 2009 Stock 열차", "img": "vehicles/uk-london-underground.jpg", "author": "Tom Page", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "page": "https://commons.wikimedia.org/wiki/File:London_Underground_2009_Stock_front.jpg"}, {"id": "uk-london-bus", "ccy": "uk", "name": "런던 2층 버스", "route": "런던교통공사(TfL) · 런던 버스 19번", "spec": "뉴 루트마스터 2층 버스 · 2012년 데뷔 · 하이브리드", "alt": "런던 뉴 루트마스터 2층 버스", "img": "vehicles/uk-london-bus.jpg", "author": "SIA321", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:LTZ1328-19-20241030-160332.jpg"}, {"id": "de-ice3", "ccy": "de", "name": "ICE 3", "route": "DB · 독일 ICE · 프랑크푸르트–쾰른 등", "spec": "영업 최고 300 km/h(설계 330) · 2000년 데뷔 · 클래스 403/406", "alt": "카를스루에 중앙역의 ICE 3", "img": "vehicles/de-ice3.jpg", "author": "4300streetcar", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "page": "https://commons.wikimedia.org/wiki/File:ICE_3_train_at_Karlsruhe_Hauptbahnhof_May_2025.jpg"}, {"id": "de-ice4", "ccy": "de", "name": "ICE 4", "route": "DB · 독일 ICE 장거리", "spec": "최고 265 km/h · 2017년 12월 데뷔 · 클래스 412", "alt": "풀다역에 진입하는 ICE 4", "img": "vehicles/de-ice4.jpg", "author": "Ermell", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Fulda_Bahnhof_DBAG_Class_412-20230716-RM-162420.jpg"}, {"id": "de-berlin-ubahn", "ccy": "de", "name": "베를린 U-Bahn", "route": "BVG · 베를린 지하철 U9", "spec": "1902년 개통 · 9개 노선(U1–U9) · 사진은 F79.1", "alt": "베를린 U9 동물원역의 U-Bahn", "img": "vehicles/de-berlin-ubahn.jpg", "author": "JoachimKohler-HB", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:U9_im_U-Bahnhof_Zoologischer_Garten.jpg"}, {"id": "de-berlin-sbahn", "ccy": "de", "name": "베를린 S-Bahn", "route": "DB Regio · 베를린 S-Bahn S41", "spec": "도심 지상·고가 전철 · 오스트크로이츠역", "alt": "베를린 오스트크로이츠역의 S-Bahn", "img": "vehicles/de-berlin-sbahn.jpg", "author": "Michael.F.H.Barth", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "page": "https://commons.wikimedia.org/wiki/File:Berlin_S-Bahn_Bhf_Ostkreuz_(S41_1246).jpg"}];
+    const V14 = { open: false, ccy: "all", bound: false };
+    function v14Filtered() { return V14_VEHICLES.filter(v => V14.ccy === "all" || v.ccy === V14.ccy); }
+    function v14SetFilter(ccy) {
+      V14.ccy = ccy || "all";
+      document.querySelectorAll("#v14Card [data-v14ccy]").forEach(b => {
+        const on = b.getAttribute("data-v14ccy") === V14.ccy;
+        b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      document.querySelectorAll("#v14Card .v14-card").forEach(c => { c.hidden = (V14.ccy !== "all" && c.getAttribute("data-v14ccy") !== V14.ccy); });
+      const cnt = document.getElementById("v14Count");
+      if (cnt) cnt.textContent = "표시 " + v14Filtered().length + "대 / 전체 " + V14_VEHICLES.length + "대 · " + (V14_CCY.find(c => c[0] === V14.ccy) || ["", ""])[1].replace(/^\S+\s/, "") + " · 2026-12-21 확인";
+    }
+    function v14RenderModal() {
+      const card = document.getElementById("v14Card"); if (!card) return;
+      const flagOf = c => (V14_CCY.find(x => x[0] === c) || ["", ""])[1];
+      let h = '<div class="v6-modal-head"><div class="v6-modal-title" id="v14ModalTitle">📸 철도·버스·고속열차 실사 도감</div><button type="button" class="v6-modal-x" data-v14close="1" aria-label="실사 차량 도감 닫기">✕</button></div>';
+      h += '<div class="v14-intro">Wikimedia Commons의 공개 라이선스(CC·PD) 실사 사진 <b>' + V14_VEHICLES.length + '대</b>를 5개국에서 엄선했습니다. 사진마다 저작자·라이선스·원본 출처를 표기하며, 카드를 누르면 원본 페이지가 새 창에서 열립니다.</div>';
+      h += '<div class="v14-filters" role="group" aria-label="국가 필터">' + V14_CCY.map(c => '<button type="button" class="v13-chip v14-chip' + (V14.ccy === c[0] ? " active" : "") + '" data-v14ccy="' + c[0] + '" aria-pressed="' + (V14.ccy === c[0]) + '">' + c[1] + '</button>').join("") + '</div>';
+      h += '<div class="v14-count" id="v14Count" aria-live="polite"></div>';
+      h += '<div class="v14-grid">';
+      V14_VEHICLES.forEach(v => {
+        h += '<article class="v14-card" data-v14card="' + esc(v.id) + '" data-v14ccy="' + esc(v.ccy) + '">' +
+          '<div class="v14-photo" data-v14img="' + esc(v.id) + '"><span class="v14-ccy-tag">' + esc(flagOf(v.ccy).replace(/^\S+\s/, "")) + '</span></div>' +
+          '<div class="v14-body">' +
+          '<div class="v14-name">' + esc(v.name) + '</div>' +
+          '<div class="v14-route">' + esc(v.route) + '</div>' +
+          '<div class="v14-spec">' + esc(v.spec) + '</div>' +
+          '<div class="v14-credit">📷 <a href="' + esc(v.page) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(v.name + " 사진 출처 Wikimedia Commons 새 창") + '">' + esc(v.author) + '</a> · ' + esc(v.license) + ' · <a href="' + esc(v.page) + '" target="_blank" rel="noopener noreferrer">Wikimedia Commons ↗</a></div>' +
+          '</div></article>';
+      });
+      h += '</div>';
+      h += '<div class="v14-note"><b>ⓘ 사진·라이선스 안내</b> — 모든 사진은 Wikimedia Commons에서 2026-12-21 내려받은 960px 썸네일을 720px JPEG로 축소 저장한 것입니다(비율 유지·크롭 없음). CC BY·BY-SA 사진은 저작자와 라이선스를 카드에 표기했고, 원본·변경 내역은 각 카드의 Wikimedia Commons 링크에서 확인할 수 있습니다. 차량 도색·로고는 각 운영기관의 상표이며, 사진은 같은 계열·형식의 대표 차량 예시로 실제 운행 차량과 다를 수 있습니다.</div>';
+      card.innerHTML = h;
+      // 이미지 요소는 DOM API로 생성 (정적 HTML에 외부 리소스 태그 없음 · APK 번들 검증 통과)
+      V14_VEHICLES.forEach(v => {
+        const wrap = card.querySelector('[data-v14img="' + v.id + '"]'); if (!wrap) return;
+        const im = document.createElement("img");
+        im.alt = v.alt + " 실사 사진";
+        im.decoding = "async";
+        im.addEventListener("error", () => {
+          wrap.innerHTML = '<span class="v14-ccy-tag">' + esc(flagOf(v.ccy).replace(/^\S+\s/, "")) + '</span><div class="v14-photo-fail">사진을 불러오지 못했습니다 — Wikimedia Commons 출처 링크에서 확인해 주세요</div>';
+          wrap.classList.add("broken");
+        });
+        im.src = v.img;
+        wrap.appendChild(im);
+      });
+      v14SetFilter(V14.ccy);
+    }
+    function v14OpenModal() {
+      if (typeof v6CloseModal === "function" && $("v6Modal") && !$("v6Modal").hidden) v6CloseModal();
+      if (typeof v8CloseModal === "function" && $("v8Modal") && !$("v8Modal").hidden) v8CloseModal();
+      if (typeof v9CloseModal === "function" && $("v9Modal") && !$("v9Modal").hidden) v9CloseModal();
+      const m = $("v14Modal"); if (!m) return;
+      V14.open = true; m.hidden = false; document.body.classList.add("v6-modal-lock");
+      if (!V14.bound) { V14.bound = true; }
+      v14RenderModal();
+    }
+    function v14CloseModal() {
+      const m = $("v14Modal"); if (m) m.hidden = true;
+      V14.open = false; document.body.classList.remove("v6-modal-lock");
+    }
+    function v14Bind() {
+      if (V14.bound) return; V14.bound = true;
+      document.addEventListener("click", e => {
+        const t = e.target; if (!t || !t.closest) return;
+        const op = t.closest("[data-v14open]");
+        if (op) { e.preventDefault(); v14OpenModal(); return; }
+        if (t.closest("[data-v14close]")) { e.preventDefault(); v14CloseModal(); return; }
+        if (t && t.id === "v14Modal") { v14CloseModal(); return; }
+        const fc = t.closest("[data-v14ccy]"); if (fc) { e.preventDefault(); v14SetFilter(fc.getAttribute("data-v14ccy")); return; }
+      });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && V14.open) { e.preventDefault(); v14CloseModal(); } });
+    }
+    v14Bind();
+    window.__collabV14 = {
+      open: v14OpenModal, close: v14CloseModal, setFilter: v14SetFilter,
+      state: () => {
+        const cards = Array.from(document.querySelectorAll("#v14Card .v14-card"));
+        const imgs = Array.from(document.querySelectorAll("#v14Card .v14-photo img"));
+        return { open: V14.open, ccy: V14.ccy, total: V14_VEHICLES.length, rendered: cards.length, visible: cards.filter(c => !c.hidden).length,
+          images: imgs.length, loaded: imgs.filter(i => i.complete && i.naturalWidth > 0).length, broken: imgs.filter(i => i.complete && i.naturalWidth === 0).length + document.querySelectorAll("#v14Card .v14-photo.broken").length };
+      },
+      vehicles: () => V14_VEHICLES.map(v => Object.assign({}, v))
+    };
 
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", v5Boot); else v5Boot();
     window.__collabRouter = { state: state, getCity: getCity, computePlan: computePlan, getProfile: getProfile, defaultPair: defaultPair,
