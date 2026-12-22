@@ -2193,6 +2193,37 @@ h2.sec-title em{color:#ff2e88;text-shadow:0 0 26px rgba(255,46,136,.55)}
   .lobby-net .ln-code b{font-size:12px}
 }
 
+/* =========================================================
+   6일차 — 적중·지목·반박 네온 펄스 연출 (prefers-reduced-motion 존중)
+   ========================================================= */
+#neonHit{position:fixed;inset:0;z-index:120;pointer-events:none;overflow:hidden;display:grid;place-items:center}
+#neonHit .nh-wash{position:absolute;inset:0;background:radial-gradient(120% 120% at 50% 50%, rgba(0,0,0,0) 42%, var(--nhc,#fbbf24) 118%);opacity:0;mix-blend-mode:screen;animation:nhWash .95s ease-out both}
+#neonHit .nh-slash{position:absolute;left:-30%;right:-30%;top:42%;height:15vh;background:linear-gradient(90deg,transparent,var(--nhc,#fbbf24) 32%,#fff 50%,var(--nhc,#fbbf24) 68%,transparent);transform:rotate(-14deg) scaleX(0);opacity:.9;filter:drop-shadow(0 0 24px var(--nhc,#fbbf24));animation:nhSlash .58s cubic-bezier(.15,.9,.2,1) both}
+#neonHit .nh-ring{position:absolute;left:50%;top:50%;width:38vmin;height:38vmin;margin:-19vmin 0 0 -19vmin;border:3px solid var(--nhc,#fbbf24);border-radius:50%;opacity:0;box-shadow:0 0 42px var(--nhc,#fbbf24),inset 0 0 30px var(--nhc,#fbbf24);animation:nhRing .82s ease-out .06s both}
+#neonHit .nh-ring.d2{animation-delay:.24s}
+#neonHit .nh-inner{position:relative;z-index:2;text-align:center;transform:rotate(-5deg);padding:0 14px;animation:nhPop .5s cubic-bezier(.12,1.5,.3,1) both}
+#neonHit .nh-k{display:block;font-family:var(--display);font-size:clamp(42px,13vw,96px);line-height:1;color:#fff;letter-spacing:.01em;text-shadow:0 0 30px var(--nhc,#fbbf24),0 0 8px var(--nhc,#fbbf24),0 4px 0 rgba(0,0,0,.78)}
+#neonHit .nh-t{display:block;margin-top:7px;font-family:var(--mono);font-weight:700;font-size:clamp(12px,3.6vw,18px);letter-spacing:.08em;color:var(--nhc,#fbbf24);text-shadow:0 2px 12px rgba(0,0,0,.95);word-break:keep-all}
+#neonHit.gold{--nhc:#fbbf24}
+#neonHit.cyan{--nhc:#22d3ee}
+#neonHit.red{--nhc:#ff2e88}
+#neonHit.violet{--nhc:#a78bfa}
+@keyframes nhWash{0%{opacity:0}16%{opacity:.95}100%{opacity:0}}
+@keyframes nhSlash{0%{transform:rotate(-14deg) scaleX(0);opacity:0}35%{opacity:.95}100%{transform:rotate(-14deg) scaleX(1.12);opacity:0}}
+@keyframes nhRing{0%{transform:scale(.25);opacity:0}22%{opacity:.95}100%{transform:scale(2.2);opacity:0}}
+@keyframes nhPop{0%{opacity:0;transform:rotate(-5deg) scale(.38)}55%{opacity:1;transform:rotate(-5deg) scale(1.12)}100%{opacity:1;transform:rotate(-5deg) scale(1)}}
+#app.neon-hit{animation:nhShake .42s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes nhShake{10%,90%{transform:translate(-2px,1px)}20%,80%{transform:translate(3px,-2px)}30%,50%,70%{transform:translate(-4px,2px)}40%,60%{transform:translate(4px,-2px)}100%{transform:none}}
+.cut-door .obj-slash{position:absolute;z-index:6;left:-20%;right:-20%;top:44%;height:11vh;background:linear-gradient(90deg,transparent,#ff2e88 30%,#fff 50%,#ff2e88 70%,transparent);transform:rotate(-8deg) scaleX(0);mix-blend-mode:screen;opacity:.9;animation:objSlash .62s cubic-bezier(.15,.9,.2,1) .98s both;pointer-events:none}
+.cut-door .obj-pulse{position:absolute;z-index:6;inset:0;box-shadow:inset 0 0 150px 22px rgba(255,46,136,.6);opacity:0;animation:objPulse 1.1s ease-out 1s both;pointer-events:none}
+@keyframes objSlash{0%{transform:rotate(-8deg) scaleX(0);opacity:0}40%{opacity:.95}100%{transform:rotate(-8deg) scaleX(1.15);opacity:0}}
+@keyframes objPulse{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  #neonHit{background:rgba(4,6,12,.42)}
+  #neonHit .nh-wash,#neonHit .nh-slash,#neonHit .nh-ring,#app.neon-hit,.cut-door .obj-slash,.cut-door .obj-pulse{animation:none !important;display:none !important}
+  #neonHit .nh-inner{animation:none !important;transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -2309,6 +2340,19 @@ const LOCATIONS = [
       { name: '약품실', icon: '💊', desc: '자물쇠가 부서진 보관함' },
       { name: '비상 계단', icon: '🚨', desc: '빗물 냄새가 나는 철제 계단' }
     ]
+  },
+  {
+    id: 'aquarium', short: '폐관 수족관', name: '심야 폐관 수족관', zone: '메인 수조 관람홀',
+    kicker: 'CASE 05:50 — AQUARIUM AFTER DARK', victimRole: '수석 사육사', scene: 'assets/scene-aquarium.webp',
+    accent: '#38bdf8',
+    brief: ['폐관한 수족관에서 마지막 불이 꺼졌다. 불이 돌아왔을 때 메인 수조 관람홀 안쪽의 사육 준비실 문은 잠겨 있었고, 수석 사육사가 숨진 채 발견됐다.'],
+    flavor: ['거대한 아크릴 수조의 푸른 물빛만이 어둠을 가른다. 물고기들은 아무 일도 없었다는 듯 헤엄친다.', '젖은 바닥에 발자국이 길게 번져 있다. 누군가 이곳을 급히 빠져나갔다.'],
+    zones: [
+      { name: '메인 수조 관람홀', icon: '🐠', desc: '푸른 물빛이 흔들리는 초대형 아크릴 수조 앞' },
+      { name: '수질 관리실', icon: '🧪', desc: '산소·염도·수온 계측기가 꺼진 모니터실' },
+      { name: '사육 준비실', icon: '🪣', desc: '안쪽에서 잠긴 채 발견된 먹이 준비실' },
+      { name: '지하 기계실', icon: '⚙️', desc: '여과 펌프가 멈춘 젖은 기계 통로' }
+    ]
   }
 ];
 
@@ -2411,6 +2455,39 @@ const TRICKS = [
     critical: '결정적 증거 — 목격담은 {name} 씨가 짜 놓은 위증이며, 녹음 파일과 12분 시차가 그 증거다.',
     culpritAlibi: '목격자들이 다 같은 얘기를 하잖아요. 내가 거기 없었다고요',
     flavor: '증언이 너무 깔끔하면 오히려 의심해야 한다.'
+  },
+  {
+    id: 'wirehook', name: '문틈 철사 잠금',
+    brief: '문은 안쪽에서 잠겨 있었다. 하지만 문 아래 틈에는 새로 긁힌 자국과 구부러진 철사가 남아 있다.',
+    labelA: '문 아래 틈의 새 긁힘', labelB: '구부러진 철사 조각',
+    keyA: '사건 현장 문 아래 틈이 몇 mm 열려 있고, 문틀 안쪽 손잡이에서 문틈 쪽으로 새로 긁힌 자국이 나 있다.',
+    keyB: '{name} 씨의 소지품에서 끝이 L자로 구부러진 굵은 철사가 나왔고, 철사에 같은 도료 가루가 묻어 있다.',
+    combo: '문 아래 틈으로 L자 철사를 밀어 넣어 안쪽 손잡이를 돌려 잠근 뒤 철사를 빼낸 수법이다. 철사의 도료 가루가 {name} 씨의 소지품에서 나왔다.',
+    critical: '결정적 증거 — 잠긴 문은 문틈으로 넣은 철사로 밖에서 잠겼고, 그 철사는 {name} 씨의 소지품에서 나왔다.',
+    culpritAlibi: '문이 안에서 잠겨 있었는데 밖에서 어떻게 잠가요. 나는 문틈에 손도 못 넣었어요',
+    flavor: '문틈 몇 mm. 사람은 못 지나가도 손잡이는 돌릴 수 있다.'
+  },
+  {
+    id: 'relay', name: '예약 잠금 도어락',
+    brief: '전자 도어락은 안쪽에서 잠긴 시각이 기록되어 있다. 하지만 실제로 잠긴 건 다른 시각이었다.',
+    labelA: '도어락 예약 잠금 로그', labelB: '휴대폰의 예약 설정 알림',
+    keyA: '전자 도어락 기록에 00:12 자동 잠금 예약이 등록되어 있다. 조작은 관리자 비밀번호로만 가능했다.',
+    keyB: '{name} 씨의 휴대폰에 00:12로 맞춰 둔 도어락 예약 잠금 알림과 임시 비밀번호 발급 기록이 남아 있다.',
+    combo: '도어락을 00:12에 자동으로 잠기게 예약해 두고 현장을 빠져나왔다. 예약 설정을 만진 사람은 {name} 씨뿐이다.',
+    critical: '결정적 증거 — 밀실은 {name} 씨가 휴대폰으로 도어락에 걸어 둔 예약 잠금이었다.',
+    culpritAlibi: '도어락은 자동으로 잠기는 게 아니라 안에서 손으로 잠그게 되어 있어요',
+    flavor: '잠금장치가 스스로 잠겼다. 예약된 시각에 맞춰서.'
+  },
+  {
+    id: 'ladder', name: '외벽 사다리 잠입',
+    brief: '문은 안쪽에서 잠겨 있었다. 하지만 창틀 바깥쪽에 새로 긁힌 흔적과 아연 가루가 남아 있다.',
+    labelA: '창틀의 새 긁힘과 발자국', labelB: '신발 밑창의 아연 가루',
+    keyA: '건물 바깥 창틀에 사다리 발이 걸린 긁힘과 흙 묻은 발자국이 새로 남아 있다. 창 잠금장치는 안쪽에서 열린 흔적이다.',
+    keyB: '{name} 씨의 신발 밑창에서 아연 도금된 사다리에서 묻는 회색 가루가 검출됐다.',
+    combo: '바깥에서 정비용 사다리를 세워 창으로 들어갔다 나온 수법이다. 아연 가루와 창틀 발자국이 {name} 씨를 가리킨다.',
+    critical: '결정적 증거 — 잠긴 문 대신 외벽 사다리로 창을 넘은 사람은 {name} 씨다. 밑창의 아연 가루가 결정적이다.',
+    culpritAlibi: '문은 잠겨 있었고 창은 열지도 않았어요. 나는 복도만 지나갔어요',
+    flavor: '문이 잠겨 있으면 창을 보라. 밖에서 들어올 길은 늘 있다.'
   }
 ];
 
@@ -2447,7 +2524,14 @@ const BANKS = {
     '{alibi}. 그 시간에 {other} 씨랑 마주쳤다면 기억났을 텐데…',
     '제가 아는 건 그것뿐이에요. {alibi}. …{other} 씨는 어디 있었죠?',
     '괜히 {other} 씨를 의심하는 건 아니고요. 전 {alibi}.',
-    '{alibi}. 이상한 소리를 들은 것 같은데… {other} 씨였나?'
+    '{alibi}. 이상한 소리를 들은 것 같은데… {other} 씨였나?',
+    '{alibi}. …{other} 씨, 혹시 그때 어디 다녀오신 거 아니에요?',
+    '제가 본 건 없어요. {alibi}. 그런데 {other} 씨가 잠깐 사라진 것 같았어요.',
+    '{alibi}. 믿기 어려우시면 {other} 씨한테 직접 물어보세요. 그 사람도 봤을 거예요.',
+    '솔직히 말하면 {other} 씨가 조금 이상했어요. 전 {alibi}.',
+    '전 {alibi}. 이런 밤에 누군가는 거짓말을 하고 있겠죠. {other} 씨, 아니에요?',
+    '{alibi}. 그런데 아까 {other} 씨랑 눈이 마주쳤는데 시선을 피하더라고요.',
+    '제 알리바이는 간단해요. {alibi}. {other} 씨는요?'
   ],
   accuse: [
     '{other} 씨, {zone}에서 뭘 하고 있었는지 다시 말해 보세요.',
@@ -2458,91 +2542,170 @@ const BANKS = {
     '지금 단서를 다 합치면 {other} 씨 쪽으로 기울어요.',
     '왜 다들 {other} 씨를 피하죠? 저는 {other} 씨부터 들어보자고요.',
     '{other} 씨가 {trick} 수법을 아는 사람이라면, 지금쯤 표정이 나왔어야죠.',
-    '피해자의 마지막 행적을 아는 사람은 {other} 씨뿐이에요.'
+    '피해자의 마지막 행적을 아는 사람은 {other} 씨뿐이에요.',
+    '{other} 씨, {trick} 말고 다른 설명이 있어요? 없다면 당신이죠.',
+    '아까 {other} 씨가 {zone} 쪽에서 나오는 걸 봤다는 얘기가 있어요.',
+    '{other} 씨는 {motive}. 동기부터 설명하고 시작하시죠.',
+    '다들 {other} 씨를 보세요. 손이 떨리고 있잖아요.',
+    '{other} 씨, 피해자와 마지막으로 대화한 게 언제였죠?',
+    '지금까지의 진술을 시간순으로 맞춰 보면 {other} 씨만 구멍이 있어요.',
+    '{other} 씨가 {trick}에 대해 너무 잘 알고 있다는 느낌이 들어요.'
   ],
   defend: [
     '저요? 아니에요. {alibi}. 한 번 더 말해도 똑같아요.',
     '제가 왜 {zone}에서 그런 짓을 하겠어요. 말이 안 되죠.',
     '저를 의심하기 전에 그 단서가 누구 걸지부터 따져 보세요.',
     '억울해요… 정말로. 제 알리바이는 무너지지 않아요.',
-    '그 시간에 저는 {zone}에 있었어요. 다른 사람한테 물어보세요.'
+    '그 시간에 저는 {zone}에 있었어요. 다른 사람한테 물어보세요.',
+    '제가 그랬다면 {zone}에 흔적이 남았겠죠. 아무것도 없잖아요.',
+    '그 추측만으로 사람을 범인으로 만드나요? 증거를 보여주세요.',
+    '{other} 씨 말을 듣고 계시는 거죠? 저는 아니에요. {alibi}.',
+    '저는 그저 운이 나빠서 그 자리에 있었을 뿐이에요. {alibi}.',
+    '누굴 의심하든 상관없지만, 저는 제 알리바이를 지킬 수 있어요.'
   ],
   clue: [
     '{clue}… 그 단서, {zone}에서 나온 거 맞죠? 그 구역에 있던 사람이 답해야 해요.',
     '단서가 두 개나 나왔는데 서로 다른 사람을 가리켜요. 하나는 누가 심었을지도 몰라요.',
     '{trick}이라… 밀실을 만든 사람은 이 공간을 아주 잘 아는 사람이에요.',
     '저는 그 증거가 조작이라고 봐요. 너무 깔끔하게 나왔잖아요.',
-    '단서를 조합하면 {trick}의 실체가 보일 거예요. 아직 안 해봤어요?'
+    '단서를 조합하면 {trick}의 실체가 보일 거예요. 아직 안 해봤어요?',
+    '{clue}? 그건 누가 일부러 남긴 것 같아요. 너무 딱 맞아떨어지잖아요.',
+    '{zone}에서 나온 단서라면, 그 구역을 드나들 수 있던 사람이 범인이겠네요.',
+    '증거는 거짓말을 안 해요. 하지만 읽는 사람이 틀릴 수는 있죠.',
+    '그 단서 전에 {trick}가 사라진 시각부터 맞춰 보는 게 어때요?',
+    '{clue} 하나로는 부족해요. 다른 파편과 맞물려야 진실이 보이죠.'
   ],
   trick: [
     '{trick} 그 수법, 아무나 떠올릴 수 없어요. {zone} 구조를 아는 사람이죠.',
     '문이 잠겨 있었다고? 그럼 그 전에 열려 있던 순간이 있었단 뜻이에요.',
     '{trick}… 그걸 해독하면 범인이 바로 나와요.',
-    '밀실은 거짓말을 해요. 진짜를 가르는 건 현장에 남은 파편들이죠.'
+    '밀실은 거짓말을 해요. 진짜를 가르는 건 현장에 남은 파편들이죠.',
+    '{trick}을 쓸 수 있었던 건 현장 사정을 아는 사람뿐이에요.',
+    '완벽한 밀실은 없어요. {zone} 어딘가에 틈이 남아 있을 거예요.',
+    '잠긴 문을 보면 누구나 속아요. 하지만 {trick}는 흔적을 남기죠.',
+    '{trick}… 그걸 아는 사람이 {zone}에 왜 있었을까요? 그게 열쇠예요.'
   ],
   nervous: [
     '불이 꺼졌을 때 저는 숨도 못 쉬었어요. 제발 빨리 끝내요.',
     '정전 때 누군가 움직였어요. 발소리가 났어요. 확실해요.',
     '여기 계속 있으면 또 누가 다칠 것 같아요.',
     '심장이 미쳐 날뛰어요… 진짜 범인은 우리 안에 있어요.',
-    '아까 그 어둠 속에서 뭔가 부서지는 소리를 들었어요.'
+    '아까 그 어둠 속에서 뭔가 부서지는 소리를 들었어요.',
+    '제발… 저는 아무것도 안 했어요. 빨리 범인을 잡아 주세요.',
+    '어둠 속에서 누가 제 옆을 스쳐 지나갔어요. 숨소리가 거칠었어요.',
+    '이런 곳에 더 있다간 미쳐버릴 것 같아요. 문 좀 열어 주세요.',
+    '방금 누가 저를 쳐다봤어요… 아니면 기분 탓일까요.',
+    '제 손이 계속 떨려요. 정전 때 일이 자꾸 떠올라요.'
   ],
   crisis: [
     '크윽… 그, 그건…!',
     '…말도 안 돼. 어떻게 그걸…',
     '잠깐, 그건 내 것이 아니야…! (숨이 가빠진다)',
-    '…어떻게 알았지. 그 문을 잠근 걸…!'
+    '…어떻게 알았지. 그 문을 잠근 걸…!',
+    '윽… 그 증거는… 내가 어떻게…',
+    '…안 돼. 그걸 해독하면 끝이야. (식은땀이 흐른다)',
+    '거짓말… 그건 내가 만든 게 아니야…!',
+    '…그 순간만 버티면 됐는데. 왜 하필 지금…!'
   ],
   witnessBreak: [
     '…사실이에요. 제가 거짓말했어요. 그 시각 전에 {culprit} 씨가 현장에서 나오는 걸 봤어요.',
     '…미안해요. 무서워서 숨겼어요. {culprit} 씨였어요. 제가 직접 봤어요.',
-    '…제 알리바이는 거짓이었어요. 그 대신 {culprit} 씨를 봤어요. 그이가 범인이에요.'
+    '…제 알리바이는 거짓이었어요. 그 대신 {culprit} 씨를 봤어요. 그이가 범인이에요.',
+    '…제가 숨긴 게 있어요. {culprit} 씨가 {zone}에서 나왔어요. 손에 뭔가 묻은 채로요.',
+    '…용서해 주세요. 저는 {culprit} 씨가 무서워서 숨겼어요. 그 사람이었어요.',
+    '…거짓말을 해서 죄송해요. 그때 {culprit} 씨가 현장에 있었어요. 분명해요.'
   ],
   wrongObj: [
     '그건 제 증거가 아니에요. 엉뚱한 걸 들이대지 말아 주세요.',
     '…그걸로 저를 몰아세우려고요? 웃기지 마세요.',
     '이의 있음? 근거가 부실한데요.',
-    '그 증거는 제 진술이랑 아무 관계도 없어요.'
+    '그 증거는 제 진술이랑 아무 관계도 없어요.',
+    '그런 증거로는 아무도 설득 못 해요.',
+    '…그건 제 얘기가 아니잖아요. 다른 사람한테나 대보세요.',
+    '근거 없는 이의는 그만두시죠. 시간 아깝네요.',
+    '그 단서는 내 진술과 맞지 않아요. 다시 보시죠.'
   ],
   partial: [
     '그, 그건… 트릭의 절반일 뿐이에요. 그걸로 날 몰아세울 순 없어요.',
     '…읽고 있군요. 하지만 결정적인 건 아직 없잖아요?',
-    '그 단서 하나로는 부족해요. 다른 파편을 찾아보시죠.'
+    '그 단서 하나로는 부족해요. 다른 파편을 찾아보시죠.',
+    '방향은 맞아요. 그런데 결정타가 아니에요. 아직은요.',
+    '…한쪽 파편만으로는 아무것도 증명 못 해요.',
+    '절반을 맞혔다고 해서 제가 무너지진 않아요.',
+    '그걸로 끝이라고 생각해요? 진짜 트릭은 아직 안 드러났는데요.'
   ],
   chatAlibi: [
     '몇 번을 물어도 똑같아요. {alibi}.',
     '{alibi} 라니까요. 그 이상도 그 이하도 없어요.',
-    '다시 말하죠. {alibi}. 이상 끝.'
+    '다시 말하죠. {alibi}. 이상 끝.',
+    '또 물어요? {alibi}. 그 시간에 다른 사람도 있었잖아요.',
+    '알리바이는 처음부터 같았어요. {alibi}.',
+    '제가 거기 있었다는 걸 누가 부정하나요? {alibi}.',
+    '{alibi}. 변한 게 없어요. 계속 물어도 소용없어요.'
   ],
   chatTrick: [
     '{trick}… {zone}의 구조를 생각해 보세요. 문만 잠긴 게 아니에요.',
     '현장에 남은 두 개의 파편을 맞춰 보세요. {trick}의 답이 거기 있어요.',
-    '밀실이 완벽했다면 범인도 없었겠죠. {zone}을 다시 보세요.'
+    '밀실이 완벽했다면 범인도 없었겠죠. {zone}을 다시 보세요.',
+    '{trick}은 아무나 떠올릴 수 없어요. {zone}을 잘 아는 사람이 범인이에요.',
+    '문이 잠겨 있었다고해서 아무도 못 들어간 건 아니에요.',
+    '두 단서를 맞물려 보면 밀실의 본모습이 드러나요.',
+    '잠금장치보다 그 밖을 보세요. 트릭은 늘 그 바깥에 있으니까요.',
+    '{zone}에서 누가 무엇을 만질 수 있었는지부터 따져 보세요.'
   ],
   chatEvidence: [
     '증거는 이미 나와 있잖아요. 조합해서 밀실 트릭을 깨야죠.',
     '단서는 많아요. 하지만 제대로 맞물린 건 아직 없어 보여요.',
-    '증거를 제시할 땐 상대를 정확히 찔러야 해요.'
+    '증거를 제시할 땐 상대를 정확히 찔러야 해요.',
+    '그 단서가 정말 결정적이라면, 결정적 증거로 조합해 보세요.',
+    '증거를 보는 눈이 문제예요. 숫자보다 맥락을 보세요.',
+    '단서를 아무에게나 들이대 봤자 소용없어요. 맞는 상대에게 제시해야죠.',
+    '그 증거의 출처가 어디였는지부터 다시 확인해 보시죠.',
+    '증거는 모으는 게 아니라 맞물리는 게 중요해요.'
   ],
   chatWho: [
     '글쎄요… 지금 분위기로는 {other} 씨 아닐까요?',
     '제 눈엔 {other} 씨가 제일 불안해 보여요.',
-    '말을 아끼는 사람이요. 저는 {other} 씨가 걸려요.'
+    '말을 아끼는 사람이요. 저는 {other} 씨가 걸려요.',
+    '솔직히 {other} 씨가 조금 수상해요. 시선이 자꾸 흔들려요.',
+    '{other} 씨요. 아까부터 손을 계속 만지고 있잖아요.',
+    '저는 {other} 씨라고 봐요. 말의 앞뒤가 자꾸 달라요.',
+    '누가 가장 수상하냐고요? {other} 씨 빼고는 없죠.',
+    '음… {other} 씨의 알리바이가 제일 허술해요.'
   ],
   chatGeneric: [
     '그건 제가 대답할 수 없어요. 근거를 대주세요.',
     '흥… 질문이 날카롭네요. 하지만 대답할 의무는 없죠.',
     '그건 저보다 다른 사람한테 물어보세요.',
-    '당신의 추리가 맞는지 어디 두고 보죠.'
+    '당신의 추리가 맞는지 어디 두고 보죠.',
+    '질문만 늘었네요. 증거는 있습니까?',
+    '그런 질문에 대답할 이유가 없어요. 증거부터 보여주세요.',
+    '추측은 그만하시죠. 저는 사실만 말합니다.',
+    '뭘 원하는지 모르겠네요. 요점만 말해 주세요.',
+    '그 얘기는 앞서 했어요. 다른 걸 물어보세요.'
+  ],
+  rebut: [
+    '그 증거는 제 것이 아니에요. 누가 일부러 밀어 넣은 거겠죠.',
+    '그 단서는 내 알리바이와 아무 상관 없어요. 억지로 끼워 맞추지 마세요.',
+    '흥… 그 정도 증거로 저를 범인이라고요? 웃기시네요.',
+    '그건 시각이 안 맞아요. 그 시간에 저는 {zone}에 없었어요.',
+    '그 증거가 나왔다고 해서 제가 거기 있었다는 뜻은 아니잖아요.',
+    '다른 사람도 그 증거를 만질 수 있어요. 왜 하필 저예요?',
+    '그런 단서가 진짜 결정적이라면, 결정적 증거를 내놓으시죠.',
+    '제가 그랬다는 증명이 없잖아요. 짐작만으로 몰아세우지 마세요.'
   ],
   pickle: [
     '피클? …왜 그 이름이 나오지. {other} 씨 쪽에서 들은 적 있나?',
-    '…피클이라. 그 이름을 말하는 사람은 처음 봐요.'
+    '…피클이라. 그 이름을 말하는 사람은 처음 봐요.',
+    '피클… 오래전에 그 이름을 쓴 사람을 본 것 같아요. {other} 씨가 알지 않을까요?'
   ],
   reactGood: [
     '…정말이었어요? 그 말이라면 다시 봐야겠네요.',
     '그럼 {culprit} 씨 쪽을 다시 추궁해야겠어요.',
-    '소름 돋네요. {cleared} 씨가 거짓말을 한 거였다니.'
+    '소름 돋네요. {cleared} 씨가 거짓말을 한 거였다니.',
+    '…그랬군요. 제가 본 것도 이제 말이 맞아요.',
+    '{culprit} 씨를 다시 보세요. 그 사람 말이 자꾸 바뀌었잖아요.',
+    '…이제야 퍼즐이 맞춰진 느낌이에요. {culprit} 씨였어요.'
   ]
 };
 
@@ -3685,7 +3848,8 @@ const HOTSPOTS = {
   cruise:    [[.46, .66, ''], [.82, .40, 'lab-l'], [.30, .40, 'lab-t'], [.17, .44, 'lab-b']],
   penthouse: [[.86, .55, 'lab-l'], [.50, .60, ''], [.22, .44, ''], [.31, .30, 'lab-t']],
   museum:    [[.42, .64, ''], [.74, .42, 'lab-l'], [.22, .50, 'lab-t'], [.15, .66, '']],
-  ward:      [[.15, .38, ''], [.36, .45, ''], [.86, .42, 'lab-l'], [.55, .44, 'lab-t']]
+  ward:      [[.15, .38, ''], [.36, .45, ''], [.86, .42, 'lab-l'], [.55, .44, 'lab-t']],
+  aquarium:  [[.55, .40, ''], [.24, .56, ''], [.80, .56, 'lab-l'], [.25, .70, '']]
 };
 function placeHotspots() {
   const box = document.getElementById('sceneMap');
@@ -3869,6 +4033,14 @@ function playSfx(kind) {
       case 'heartbeat':
         for (let i = 0; i < 2; i++) { note(58, i * 0.5, 0.16, 'sine', 0.26, 40); note(52, i * 0.5 + 0.18, 0.13, 'sine', 0.18, 36); }
         break;
+      case 'hit':
+        [784, 988, 1319, 1568].forEach((f, i) => note(f, i * 0.045, 0.34, 'triangle', 0.2));
+        noise(0, 0.2, 0.12, 4200); note(196, 0, 0.3, 'sawtooth', 0.12, 98); break;
+      case 'charge':
+        note(220, 0, 0.32, 'sawtooth', 0.12, 660); noise(0, 0.3, 0.06, 1800); break;
+      case 'rebut':
+        [440, 587, 880].forEach((f, i) => note(f, i * 0.04, 0.2, 'square', 0.1));
+        noise(0, 0.12, 0.12, 3000); break;
     }
   } catch (e) {}
 }
@@ -4111,7 +4283,8 @@ function showObjection(target, sub, tone, koText, enText) {
     '<div class="door door-r"><i class="dr-warn">!</i><b class="dr-code">SEC-07</b></div>' +
     '<div class="door-seam"></div><div class="door-impact"></div>' +
     '<div class="door-k">ACCESS DENIED · 반박 개시</div>' +
-    '<div class="door-dust">' + dust + '</div></div>', tone || 'red', 3100);
+    '<div class="door-dust">' + dust + '</div>' +
+    '<div class="obj-slash"></div><div class="obj-pulse"></div></div>', tone || 'red', 3100);
 }
 
 /* 밀실 트릭 해독 — 유리·쇄사슬 파열 컷인 */
@@ -4163,6 +4336,25 @@ function showEvidenceCut(label, sub) {
 function dismissFx() {
   clearTimeout(UI.fxT); UI.fxT = null;
   const el = document.getElementById('fx'); if (el) { el.className = ''; el.innerHTML = ''; }
+}
+/* ---------- 6일차: 적중·지목 네온 펄스 연출 ---------- */
+const RMQ = (typeof window !== 'undefined' && window.matchMedia) ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+function reducedMotion() { return !!(RMQ && RMQ.matches); }
+function pulseNeon() {
+  const a = document.getElementById('app'); if (!a) return;
+  a.classList.remove('neon-hit'); void a.offsetWidth; a.classList.add('neon-hit');
+  setTimeout(() => a.classList.remove('neon-hit'), 480);
+}
+/* 적중/반박 순간 화면 가장자리 네온 워시 + 사선 슬래시 + 링 + 타이포 (prefers-reduced-motion 존중) */
+function neonHit(tone, kicker, text) {
+  const old = document.getElementById('neonHit'); if (old && old.parentNode) old.parentNode.removeChild(old);
+  const el = document.createElement('div');
+  el.id = 'neonHit'; el.className = 'nh ' + (tone || 'gold'); el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = '<div class="nh-wash"></div><div class="nh-slash"></div><div class="nh-ring"></div><div class="nh-ring d2"></div>' +
+    '<div class="nh-inner"><span class="nh-k">' + esc(kicker || 'HIT!!') + '</span>' +
+    (text ? '<b class="nh-t">' + esc(text) + '</b>' : '') + '</div>';
+  document.body.appendChild(el);
+  after(reducedMotion() ? 800 : 1300, () => { if (el && el.parentNode) el.parentNode.removeChild(el); });
 }
 function markBroken(mid) {
   if (!mid) return;
@@ -4732,7 +4924,7 @@ function screenTitle() {
       <div class="h-sec"><span class="n">CAST</span> 12인 용의자 명단 <span class="hx">매 판 5인 무작위 출연</span></div>
       <div class="caststrip">${cast}</div>
     </div>
-    <div class="foot">PROTOTYPE v1.0 · 6 SCENARIOS × 9 TRICKS × 6 MOTIVES · PROCEDURAL CASE ENGINE</div>
+    <div class="foot">PROTOTYPE v1.0 · ${LOCATIONS.length} SCENARIOS × ${TRICKS.length} TRICKS × ${MOTIVES.length} MOTIVES · PROCEDURAL CASE ENGINE</div>
   </div>`;
 }
 
@@ -5032,6 +5224,7 @@ function combineClues() {
     playSfx('combo'); after(120, () => playSfx('shatter')); haptic([30, 40, 90]); shake('hard');
     try { BG.setPhase('investigate'); BG.kick(520); } catch (e) {}
     showTrickCut(tr.name, fmt(tr.combo, { name: cn }));
+    playSfx('hit'); pulseNeon();
     pushSys('밀실 트릭 해독 — 결정적 증거를 확보했다.', 'good');
     showToast('CRITICAL EVIDENCE 획득 — ' + crit.label, 'good');
     render(); saveRun();
@@ -5307,7 +5500,7 @@ function respondDebate(t) {
 
   let bank = 'chatGeneric';
   if (intent === 'pickle') bank = 'pickle';
-  else if (intent === 'accuse') bank = chance(0.5) ? 'defend' : 'chatAlibi';
+  else if (intent === 'accuse') bank = chance(0.34) ? 'defend' : (chance(0.5) ? 'rebut' : 'chatAlibi');
   else if (intent === 'alibi') bank = 'chatAlibi';
   else if (intent === 'trick') bank = 'chatTrick';
   else if (intent === 'evidence') bank = 'chatEvidence';
@@ -5365,6 +5558,7 @@ function resolveObjection(sid, cid, fromWeak, mid) {
     after(30, () => { shake('hard'); haptic([70, 50, 150]); });
     showObjection(target, (fromWeak ? 'BREAK!! — ' : '결정적 모순 — ') + target.name + ' 씨의 밀실 트릭이 무너졌다. 최종 재판으로.',
       'red', fromWeak ? '논파 성공!!' : '반박 제시!!', fromWeak ? 'BREAK!!' : 'OBJECTION!');
+    playSfx('hit'); neonHit('gold', 'HIT!!', '결정타 적중 · ' + target.name + ' 씨 알리바이 붕괴'); pulseNeon();
     if (mid) markBroken(mid);
     pushSys((fromWeak ? 'BREAK!! 논파 성공 — ' : '결정적 모순! ') + target.name + ' 씨의 알리바이가 무너졌다. — 진범 확정', 'obj');
     setStage({ img: 'assets/cut-interrogate.webp', kicker: 'BREAK · ALIBI DESTROYED', name: target.name, role: target.tag, quote: '…그, 그건…! (알리바이 붕괴)', tag: 'BREAK', castIdx: target.castIdx, preset: 'broke' });
@@ -5380,6 +5574,7 @@ function resolveObjection(sid, cid, fromWeak, mid) {
     after(30, () => { shake('hard'); haptic([60, 40, 120]); });
     showObjection(target, (fromWeak ? 'BREAK!! — ' : '') + '진술의 모순을 찔렀다 — ' + target.name + ' 씨가 입을 열었다.',
       'red', fromWeak ? '논파 성공!!' : '위증 반박!', fromWeak ? 'BREAK!!' : 'OBJECTION!');
+    playSfx('hit'); neonHit('cyan', 'BREAK!!', '위증 반박 · ' + target.name + ' 씨 진술 붕괴'); pulseNeon();
     if (mid) markBroken(mid);
     pushSys('위증이 깨졌다! ' + target.name + ' 씨가 진범을 지목했다. — ' + cName + ' 씨 의심 +18', 'good');
     setStage({ img: 'assets/cut-interrogate.webp', kicker: 'WITNESS BREAK', name: target.name, role: target.tag, quote: '…사실이에요. 제가 거짓말했어요.', tag: 'BREAK', castIdx: target.castIdx, preset: 'witness' });
@@ -5588,11 +5783,13 @@ function courtTick() {
       playSfx('gavel'); haptic([50, 60, 120]);
       showToast('⏱️ 시간 초과 — 공동 수사관 지목으로 판결: ' + ps.name + ' 씨', 'warn');
       if (ps.isCulprit) {
+        playSfx('hit'); neonHit('gold', 'HIT!!', '지목 적중 — ' + ps.name + ' 씨'); pulseNeon();
         playSfx('barslam');
         after(420, () => playSfx('gavel'));
         showVerdictCut(true, ps, '진범 ' + ps.name + ' 씨를 철창 뒤에 세웠다. — CASE CLOSED');
       } else {
         playSfx('lose');
+        neonHit('red', 'WRONG!!', '무고한 ' + ps.name + ' 씨를 지목했다');
         showVerdictCut(false, ps, '무고한 ' + ps.name + ' 씨가 법정에 섰다. 진범은 어둠으로 사라졌다.');
       }
     } else {
@@ -5630,11 +5827,13 @@ function castVote(sid) {
   clearRun();
   playSfx('gavel'); haptic([40, 50, 120]);
   if (s.isCulprit) {
+    playSfx('hit'); neonHit('gold', 'HIT!!', '진범 지목 적중 — ' + s.name + ' 씨'); pulseNeon();
     playSfx('barslam');
     after(40, () => { shake('hard'); haptic([90, 60, 180, 40, 120]); });
     after(420, () => playSfx('gavel'));
     showVerdictCut(true, s, '진범 ' + s.name + ' 씨를 철창 뒤에 세웠다. — CASE CLOSED');
   } else {
+    playSfx('reject'); neonHit('red', 'WRONG!!', '무고한 ' + s.name + ' 씨를 지목했다');
     playSfx('lose');
     showVerdictCut(false, s, '무고한 ' + s.name + ' 씨가 법정에 섰다. 진범은 어둠으로 사라졌다.');
   }
