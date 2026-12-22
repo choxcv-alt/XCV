@@ -3673,6 +3673,144 @@ html[data-theme="dark"] .v15-gw-ico, html[data-theme="neon"] .v15-gw-ico { fill:
 .v15-svg .v15-lbl.v15-gw-lbl { font-size: 10px; }
 
 </style>
+<style id="v16-css">
+/* ══════════════════════════════════════════════════════════════════
+   🎒 v16 — 생존(오프라인 비상 의료·신분 카드 · 72시간 배낭 · 구조 신호음/GPS 문자 · 위성 SOS)
+   3테마 토큰만 사용 (light/dark/neon 모두 WCAG AA) · 360~390px 가로 넘침 0
+   ══════════════════════════════════════════════════════════════════ */
+.v8-sos-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+
+.v16-wrap { display: flex; flex-direction: column; gap: 7px; }
+.v16-panel { display: flex; flex-direction: column; gap: 7px; }
+.v16-subtabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.v16-subtab { appearance: none; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 42px; padding: 5px 4px; border-radius: 11px; border: 1.5px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx2); font: inherit; font-size: 11px; font-weight: 900; letter-spacing: -.02em; line-height: 1.25; cursor: pointer; touch-action: manipulation; text-align: center; word-break: keep-all; }
+.v16-subtab.on, .v16-subtab[aria-selected="true"] { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); }
+.v16-subtab i { font-style: normal; font-size: 14px; line-height: 1; }
+
+.v16-sec { padding: 9px 9px 10px; border-radius: 13px; border: 1px solid var(--v10-bd); background: var(--v10-bg2); display: flex; flex-direction: column; gap: 6px; }
+.v16-h { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 12px; font-weight: 900; color: var(--v10-tx); line-height: 1.35; }
+.v16-h small { font-size: 9.5px; font-weight: 800; color: var(--v10-mu); margin-left: auto; }
+
+.v16-lock { padding: 8px 9px; border-radius: 12px; border: 1px solid var(--v11-ok-bd); background: var(--v11-ok-soft); color: var(--v11-ok-text); font-size: 10.5px; font-weight: 800; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.v16-lock b { color: var(--v11-ok-text) !important; }
+.v16-warn { padding: 8px 9px; border-radius: 12px; border: 1px solid var(--v11-warn-bd); background: var(--v11-warn-soft); color: var(--v11-warn-text); font-size: 10.5px; font-weight: 800; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.v16-warn b { color: var(--v11-warn-text) !important; }
+.v16-note { font-size: 9.5px; font-weight: 700; color: var(--v10-mu); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.v16-note b { color: var(--v10-tx); }
+
+.v16-fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.v16-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.v16-field.wide { grid-column: 1 / -1; }
+.v16-flbl { font-size: 10px; font-weight: 800; color: var(--v10-mu); letter-spacing: -.01em; line-height: 1.3; }
+.v16-inp, .v16-sel { width: 100%; box-sizing: border-box; height: 38px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx); font: inherit; font-size: 12.5px; font-weight: 800; }
+.v16-sel { padding: 0 5px; }
+.v16-inp::placeholder { color: var(--v10-mu); font-weight: 700; opacity: 1; }
+.v16-inp:focus, .v16-sel:focus { outline: 2px solid var(--v11-btn-bg); outline-offset: 1px; }
+
+.v16-btn { appearance: none; min-height: 44px; padding: 7px 10px; border-radius: 12px; border: 1.5px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx); font: inherit; font-size: 11.5px; font-weight: 900; line-height: 1.35; cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-align: center; word-break: keep-all; text-decoration: none; box-sizing: border-box; }
+.v16-btn.acc { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); }
+.v16-btn.ok { border-color: var(--v11-ok-bd); background: var(--v11-ok-soft); color: var(--v11-ok-text); }
+.v16-btn.bad { border-color: var(--v11-bad-bd); background: var(--v11-bad-soft); color: var(--v11-bad-text); }
+.v16-btn.big { min-height: 50px; font-size: 13px; width: 100%; }
+.v16-btnrow { display: flex; gap: 5px; flex-wrap: wrap; }
+.v16-btnrow > .v16-btn { flex: 1 1 40%; }
+
+.v16-pplrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.v16-pplrow > span { font-size: 11px; font-weight: 900; color: var(--v10-tx); }
+.v16-step { appearance: none; width: 46px; height: 44px; border-radius: 12px; border: 1.5px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx); font: inherit; font-size: 20px; font-weight: 900; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.v16-pplval { min-width: 54px; text-align: center; font-size: 15px; font-weight: 900; color: var(--v11-accent-text); font-variant-numeric: tabular-nums; }
+.v16-tglrow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.v16-tgl { appearance: none; min-height: 42px; padding: 6px 4px; border-radius: 11px; border: 1.5px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx2); font: inherit; font-size: 10.5px; font-weight: 900; line-height: 1.3; cursor: pointer; touch-action: manipulation; text-align: center; word-break: keep-all; }
+.v16-tgl[aria-pressed="true"] { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); }
+
+.v16-sumgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.v16-sum { padding: 6px 8px; border-radius: 10px; background: var(--v10-s1); border: 1px solid var(--v10-bd); display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.v16-sum small { font-size: 9px; font-weight: 800; color: var(--v10-mu); line-height: 1.35; }
+.v16-sum b { font-size: 13px; font-weight: 900; color: var(--v11-tx-strong); line-height: 1.3; overflow-wrap: anywhere; }
+
+.v16-prog { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; color: var(--v10-tx2); }
+.v16-prog i { flex: 1 1 auto; height: 7px; border-radius: 999px; background: var(--v10-s3); overflow: hidden; }
+.v16-prog i b { display: block; height: 100%; background: var(--v11-btn-bg); }
+.v16-prog span { flex: 0 0 auto; }
+
+.v16-bk-list { display: flex; flex-direction: column; gap: 4px; }
+.v16-bk-row, .v16-chkrow { display: flex; align-items: flex-start; gap: 7px; padding: 6px 7px; border-radius: 10px; background: var(--v10-s1); border: 1px solid var(--v10-bd); cursor: pointer; }
+.v16-bk-row input, .v16-chkrow input { flex: 0 0 auto; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--v11-btn-bg); }
+.v16-bk-ico { flex: 0 0 auto; font-size: 15px; line-height: 1.25; }
+.v16-bk-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.v16-bk-txt b { font-size: 11px; font-weight: 900; color: var(--v10-tx); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.v16-bk-txt b em { font-style: normal; font-weight: 900; color: var(--v11-accent-text); }
+.v16-bk-txt small { font-size: 9px; font-weight: 700; color: var(--v10-mu); line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.v16-bk-row.done { background: var(--v10-bg2); }
+.v16-bk-row.done .v16-bk-txt b { color: var(--v10-mu); text-decoration: line-through; }
+.v16-chkrow span { flex: 1 1 auto; min-width: 0; font-size: 10.5px; font-weight: 800; color: var(--v10-tx); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.v16-chkrow span b { color: var(--v10-tx); }
+.v16-chkrow.done span { color: var(--v10-mu); text-decoration: line-through; }
+.v16-chkrow.done span b { color: var(--v10-mu); }
+
+.v16-vollbl { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--v10-tx); }
+.v16-vol { width: auto; min-width: 84px; }
+.v16-status { padding: 8px 9px; border-radius: 11px; background: var(--v10-s1); border: 1px solid var(--v10-bd2); color: var(--v10-tx); font-size: 11px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v16-status b { color: var(--v10-tx); }
+.v16-status.on { border-color: var(--v11-bad-bd); background: var(--v11-bad-soft); color: var(--v11-bad-text); }
+.v16-status.on b { color: var(--v11-bad-text); }
+.v16-status.err { border-color: var(--v11-warn-bd); background: var(--v11-warn-soft); color: var(--v11-warn-text); }
+.v16-status.err b { color: var(--v11-warn-text); }
+.v16-pre { margin: 0; padding: 8px 9px; border-radius: 11px; background: var(--v10-s1); border: 1px solid var(--v10-bd2); color: var(--v10-tx); font: 11.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
+
+.v16-medgap-sec { margin-top: 2px; }
+.v16-ul { margin: 0 0 0 15px; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; font-weight: 700; color: var(--v10-tx2); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v16-ul b { color: var(--v10-tx); font-weight: 900; }
+
+.v16-sat-kr { padding: 10px; border-radius: 13px; border: 2px solid var(--v11-bad-bd); background: var(--v11-bad-soft); color: var(--v10-tx); display: flex; flex-direction: column; gap: 4px; }
+.v16-sat-kr b.v16-sat-big { font-size: 14.5px; font-weight: 900; color: var(--v11-bad-text); line-height: 1.35; word-break: keep-all; overflow-wrap: anywhere; }
+.v16-sat-kr small { font-size: 10px; font-weight: 700; color: var(--v10-tx); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.v16-sat-cards { display: flex; flex-direction: column; gap: 5px; }
+.v16-sat-card { display: flex; gap: 7px; align-items: flex-start; padding: 7px 8px; border-radius: 11px; border: 1px solid var(--v10-bd); background: var(--v10-s1); }
+.v16-sat-card.ok { border-color: var(--v11-ok-bd); }
+.v16-sat-card.no { border-color: var(--v11-bad-bd); }
+.v16-sat-flag { flex: 0 0 auto; font-size: 18px; line-height: 1.15; }
+.v16-sat-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.v16-sat-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.v16-sat-top b { font-size: 12px; font-weight: 900; color: var(--v10-tx); }
+.v16-pill { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 900; border: 1px solid var(--v10-bd2); line-height: 1.5; }
+.v16-pill.ok { border-color: var(--v11-ok-bd); background: var(--v11-ok-soft); color: var(--v11-ok-text); }
+.v16-pill.no { border-color: var(--v11-bad-bd); background: var(--v11-bad-soft); color: var(--v11-bad-text); }
+.v16-sat-main small { font-size: 9.5px; font-weight: 700; color: var(--v10-mu); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v16-sat-main small b { color: var(--v10-tx); }
+
+.v16-acc { border: 1px solid var(--v10-bd); border-radius: 11px; background: var(--v10-bg2); overflow: hidden; }
+.v16-acc > summary { list-style: none; cursor: pointer; padding: 8px 10px; font-size: 11px; font-weight: 900; color: var(--v10-tx); display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.v16-acc > summary::-webkit-details-marker { display: none; }
+.v16-acc-body { padding: 2px 10px 10px; display: flex; flex-direction: column; gap: 5px; }
+.v16-src { display: flex; flex-direction: column; gap: 3px; }
+.v16-src a { display: inline-flex; align-items: center; min-height: 34px; padding: 4px 8px; border-radius: 9px; border: 1px solid var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); font-size: 10px; font-weight: 800; line-height: 1.4; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; }
+
+/* ── 구조 신호음 정지 바 (화면 어디서든) ── */
+#v16StopBar { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 100095; width: min(420px, calc(100vw - 24px)); box-sizing: border-box; }
+#v16StopBar[hidden] { display: none !important; }
+#v16StopBar button { appearance: none; width: 100%; min-height: 56px; border-radius: 16px; border: 2px solid #ffffff; background: #b91c1c; color: #ffffff; font: inherit; font-size: 16px; font-weight: 900; letter-spacing: -.01em; box-shadow: 0 8px 28px rgba(0, 0, 0, .55); cursor: pointer; touch-action: manipulation; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 12px; }
+#v16StopBar button small { font-size: 11px; font-weight: 800; color: #ffffff; }
+
+/* ── 큰 글씨 구조용 카드 보기 (응급 화면 — 테마와 무관한 흑백 고대비) ── */
+.v16-cv { position: fixed; inset: 0; z-index: 100110; background: #ffffff; color: #0b1220; display: flex; flex-direction: column; padding: calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); box-sizing: border-box; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.v16-cv[hidden] { display: none !important; }
+.v16-cv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 3px solid #dc2626; }
+.v16-cv-top b { font-size: 16px; font-weight: 900; color: #b91c1c; line-height: 1.3; }
+.v16-cv-close { appearance: none; flex: 0 0 auto; min-height: 46px; padding: 6px 14px; border-radius: 12px; border: 2px solid #0b1220; background: #ffffff; color: #0b1220; font: inherit; font-size: 14px; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+.v16-cv-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 8px; padding-top: 10px; }
+.v16-cv-row { display: flex; flex-direction: column; gap: 1px; padding: 6px 4px 8px; border-bottom: 1px solid #cbd5e1; }
+.v16-cv-row span { font-size: 13px; font-weight: 900; color: #475569; letter-spacing: .02em; line-height: 1.3; }
+.v16-cv-row b { font-size: 23px; font-weight: 900; color: #0b1220; line-height: 1.28; word-break: break-word; overflow-wrap: anywhere; }
+.v16-cv-row b.none { font-size: 16px; font-weight: 800; color: #475569; }
+.v16-cv-row.v16-cv-name { border: 3px solid #0b1220; border-radius: 14px; padding: 8px 10px 10px; }
+.v16-cv-row.v16-cv-name b { font-size: 34px; line-height: 1.2; }
+.v16-cv-empty { display: flex; flex-direction: column; gap: 8px; padding: 26px 8px; text-align: center; }
+.v16-cv-empty b { font-size: 24px; font-weight: 900; color: #0b1220; }
+.v16-cv-empty span { font-size: 16px; font-weight: 800; color: #475569; line-height: 1.5; }
+.v16-cv-foot { padding-top: 12px; font-size: 12px; font-weight: 800; color: #334155; line-height: 1.5; }
+
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -12676,6 +12814,7 @@ html[data-theme="dark"] .v15-gw-ico, html[data-theme="neon"] .v15-gw-ico { fill:
     function v8SosClose() {
       V8.sos.open = false;
       try { if (window.__v15Morse) window.__v15Morse.stop(true); } catch (_) {}
+      try { if (window.__v16Surv) window.__v16Surv.closeAll(); } catch (_) {}
       const el = $("v8Sos"); if (el) el.hidden = true;
       if (!($("v8Modal") && !$("v8Modal").hidden) && !($("v8Go") && !$("v8Go").hidden)) document.body.classList.remove("v6-modal-lock");
     }
@@ -12683,12 +12822,12 @@ html[data-theme="dark"] .v15-gw-ico, html[data-theme="neon"] .v15-gw-ico { fill:
     function v8SosRender() {
       const card = $("v8SosCard"); if (!card) return;
       const cc = v8SosCc();
-      const tabs = [["send", "🆘", "긴급 연락"], ["disaster", "🌍", "지진·재난"], ["hospital", "🏥", "병원·비용"], ["passport", "🛂", "여권·대사관"], ["free", "🎁", "무료 혜택"], ["morse", "📡", "모스부호"]];
+      const tabs = [["send", "🆘", "긴급 연락"], ["disaster", "🌍", "지진·재난"], ["hospital", "🏥", "병원·비용"], ["passport", "🛂", "여권·대사관"], ["free", "🎁", "무료 혜택"], ["morse", "📡", "모스부호"], ["survival", "🎒", "생존"]];
       let h = '<div class="v8-sos-head"><div class="v8-sos-title">🚨 비상비상</div>' +
         '<select id="v8SosCountry" class="v8-select v8-sos-cc" aria-label="국가 선택 (자동 연동, 변경 가능)">' +
         Object.keys(V8_SOS_CC).map(k => '<option value="' + k + '"' + (k === cc ? " selected" : "") + '>' + V8_SOS_CC[k] + '</option>').join("") + '</select>' +
         '<button type="button" class="v6-modal-x" data-v8sosclose aria-label="비상비상 닫기">✕</button></div>';
-      h += '<div class="v8-sos-tabs" role="tablist" aria-label="비상비상 6개 탭">' + tabs.map(t =>
+      h += '<div class="v8-sos-tabs" role="tablist" aria-label="비상비상 7개 탭">' + tabs.map(t =>
         '<button type="button" class="v8-sos-tab' + (V8.sos.tab === t[0] ? " active" : "") + '" data-v8sostab="' + t[0] + '" role="tab" aria-selected="' + (V8.sos.tab === t[0]) + '"><i>' + t[1] + '</i><span>' + t[2] + '</span></button>').join("") + '</div>';
       h += '<div id="v8SosBody" class="v8-body v8-sos-body"></div>';
       card.innerHTML = h;
@@ -12697,8 +12836,10 @@ html[data-theme="dark"] .v15-gw-ico, html[data-theme="neon"] .v15-gw-ico { fill:
     function v8SosRenderBody() {
       const body = $("v8SosBody"); if (!body) return;
       if (V8.sos.tab !== "morse" && window.__v15Morse) { try { window.__v15Morse.stop(true); } catch (_) {} }
+      if (V8.sos.tab !== "survival" && window.__v16Surv) { try { window.__v16Surv.stopSiren(true); } catch (_) {} }
       let html = "";
       if (V8.sos.tab === "morse") html = (window.__v15Morse ? window.__v15Morse.tabHTML() : "");
+      else if (V8.sos.tab === "survival") html = (window.__v16Surv ? window.__v16Surv.tabHTML() : "");
       else if (V8.sos.tab === "disaster") html = v8SosDisasterTabHTML();
       else if (V8.sos.tab === "hospital") html = v8SosHospitalTabHTML();
       else if (V8.sos.tab === "passport") html = v8SosPassportTabHTML();
@@ -12707,6 +12848,7 @@ html[data-theme="dark"] .v15-gw-ico, html[data-theme="neon"] .v15-gw-ico { fill:
       body.innerHTML = html;
       if (V8.sos.tab === "send") v8SosUpdatePreview();
       if (V8.sos.tab === "morse" && window.__v15Morse) { try { window.__v15Morse.afterRender(); } catch (_) {} }
+      if (V8.sos.tab === "survival" && window.__v16Surv) { try { window.__v16Surv.afterRender(); } catch (_) {} }
     }
     function v8SosAcc(id, title, bodyHTML, open) {
       return '<details class="v8-acc"' + (open ? " open" : "") + (id ? ' id="' + id + '"' : "") + '><summary><span>' + title + '</span><i class="v8-acc-arrow" aria-hidden="true">▾</i></summary><div class="v8-acc-body">' + bodyHTML + '</div></details>';
@@ -13073,6 +13215,7 @@ html[data-theme="dark"] .v15-gw-ico, html[data-theme="neon"] .v15-gw-ico { fill:
       h += '<div class="v8-chiprow" role="tablist" aria-label="국가 선택 (병원·비용)">' + [["kr", "🇰🇷 공통 철칙"], ["jp", "🇯🇵 일본"], ["uk", "🇬🇧 영국"], ["us", "🇺🇸 미국"], ["de", "🇩🇪 독일"]].map(x =>
         '<button type="button" class="v8-chip' + (V8.sos.medcc === x[0] ? " active" : "") + '" data-v8sosmed="' + x[0] + '" role="tab" aria-selected="' + (V8.sos.medcc === x[0]) + '">' + x[1] + '</button>').join("") + '</div>';
       h += '<div id="v8SosMedPanel" class="v8-emg-panel">' + v8SosMedPanelHTML(V8.sos.medcc) + '</div>';
+      h += '<div id="v16MedGap" class="v16-medgap">' + (window.v16MedGapHTML ? window.v16MedGapHTML(V8.sos.medcc) : "") + '</div>';
       return h;
     }
     function v8SosMedPanelHTML(cc) {
@@ -13229,7 +13372,7 @@ html[data-theme="dark"] .v15-gw-ico, html[data-theme="neon"] .v15-gw-ico { fill:
         const stpl = t.closest("[data-v8sostpl]");
         if (stpl) { e.preventDefault(); V8.sos.tpl = stpl.getAttribute("data-v8sostpl"); document.querySelectorAll("#v8SosBody [data-v8sostpl]").forEach(b => { const on = b.getAttribute("data-v8sostpl") === V8.sos.tpl; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); v8SosUpdatePreview(); return; }
         const smed = t.closest("[data-v8sosmed]");
-        if (smed) { e.preventDefault(); const k = smed.getAttribute("data-v8sosmed"); V8.sos.medcc = k; document.querySelectorAll("#v8SosBody [data-v8sosmed]").forEach(b => { const on = b.getAttribute("data-v8sosmed") === k; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); }); const mp = document.getElementById("v8SosMedPanel"); if (mp) mp.innerHTML = v8SosMedPanelHTML(k); return; }
+        if (smed) { e.preventDefault(); const k = smed.getAttribute("data-v8sosmed"); V8.sos.medcc = k; document.querySelectorAll("#v8SosBody [data-v8sosmed]").forEach(b => { const on = b.getAttribute("data-v8sosmed") === k; b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); }); const mp = document.getElementById("v8SosMedPanel"); if (mp) mp.innerHTML = v8SosMedPanelHTML(k); const gp = document.getElementById("v16MedGap"); if (gp && window.v16MedGapHTML) gp.innerHTML = window.v16MedGapHTML(k); return; }
         if (t.closest("[data-v8sostoggleform]")) { e.preventDefault(); if (V8.sos.editing != null) { V8.sos.editing = null; V8.sos.formOpen = false; } else V8.sos.formOpen = !V8.sos.formOpen; v8SosRenderBody(); return; }
         if (t.closest("[data-v8soscopy]")) { e.preventDefault(); v8SosDoCopy(t.closest("[data-v8soscopy]"), v8SosMessage()); return; }
         if (t.closest("[data-v8sosshare]")) { e.preventDefault(); v8SosShare(); return; }
@@ -16000,8 +16143,8 @@ window.__collabV9 = {
 
   <!-- ═══════════ v15 — 🗺️ 통합 지도 · ✈️⚓ 환승 · 📋 실무 보드 · 📡 SOS 모스부호 ═══════════ -->
   <script>
-  window.__COLLAB_VERSION = "v15";
-  document.documentElement.setAttribute("data-collab-version", "v15");
+  window.__COLLAB_VERSION = "v16";
+  document.documentElement.setAttribute("data-collab-version", "v16");
   </script>
   <script id="v15-data">
 window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"ll":[35.1938,129.0592],"z":10},"daegu":{"ll":[35.8598,128.5835],"z":10},"daejeon":{"ll":[36.3537,127.385],"z":12},"gwangju":{"ll":[35.1465,126.884],"z":11},"tokyo":{"ll":[35.6863,139.7243],"z":10},"osaka":{"ll":[34.6755,135.5125],"z":11},"kyoto":{"ll":[34.9728,135.7804],"z":10},"nagoya":{"ll":[35.1575,136.9344],"z":9},"fukuoka":{"ll":[33.5525,130.4666],"z":12},"sapporo":{"ll":[43.0573,141.3423],"z":12},"yokohama":{"ll":[35.4586,139.6054],"z":11},"kobe":{"ll":[34.675,135.1787],"z":11},"sendai":{"ll":[38.2583,140.8811],"z":12},"nyc":{"ll":[40.7183,-73.9502],"z":10},"chicago":{"ll":[41.8857,-87.6691],"z":10},"washingtondc":{"ll":[38.9014,-77.0405],"z":10},"boston":{"ll":[42.3451,-71.0817],"z":11},"sf":{"ll":[37.7794,-122.2653],"z":9},"la":{"ll":[34.0332,-118.2513],"z":10},"philadelphia":{"ll":[39.9478,-75.2224],"z":11},"atlanta":{"ll":[33.7661,-84.3859],"z":10},"miami":{"ll":[25.7897,-80.2412],"z":11},"london":{"ll":[51.5269,-0.1304],"z":10},"manchester":{"ll":[53.4782,-2.2524],"z":11},"glasgow":{"ll":[55.8622,-4.2752],"z":13},"newcastle":{"ll":[54.9853,-1.5201],"z":11},"birminghammersey":{"ll":[53.3728,-2.9426],"z":12},"sheffield":{"ll":[53.3826,-1.4388],"z":12},"edinburgh":{"ll":[55.9486,-3.2116],"z":12},"berlin":{"ll":[52.5103,13.3833],"z":10},"munich":{"ll":[48.1357,11.5636],"z":10},"frankfurt":{"ll":[50.1216,8.6463],"z":10},"hamburg":{"ll":[53.5703,10.0066],"z":10},"cologne":{"ll":[50.9248,6.9588],"z":10},"nuremberg":{"ll":[49.448,11.0646],"z":9},"stuttgart":{"ll":[48.7872,9.1881],"z":10},"dusseldorf":{"ll":[51.2378,6.8147],"z":10},"hannover":{"ll":[52.3715,9.7361],"z":10},"okinawa":{"ll":[26.2192,127.6958],"z":12},"hiroshima":{"ll":[34.392,132.454],"z":11},"kagoshima":{"ll":[31.5757,130.548],"z":12},"kumamoto":{"ll":[32.7958,130.7056],"z":13},"nagasaki":{"ll":[32.7526,129.8718],"z":13},"utsunomiya":{"ll":[36.558,139.9762],"z":12},"seattle":{"ll":[47.6082,-122.2977],"z":10},"portland":{"ll":[45.5201,-122.6754],"z":10},"denver":{"ll":[39.7012,-104.9781],"z":10},"dallas":{"ll":[32.8558,-96.7985],"z":10},"sandiego":{"ll":[32.7173,-117.1136],"z":11},"saltlake":{"ll":[40.7223,-111.8968],"z":11},"nottingham":{"ll":[52.9434,-1.1782],"z":12},"blackpool":{"ll":[53.8493,-3.0518],"z":11},"belfast":{"ll":[54.647,-5.8773],"z":10},"dresden":{"ll":[51.0531,13.746],"z":11},"leipzig":{"ll":[51.3457,12.3804],"z":9},"bremen":{"ll":[53.0794,8.8372],"z":12},"karlsruhe":{"ll":[49.0058,8.4036],"z":11},"dortmund":{"ll":[51.5217,7.4697],"z":12}},"gateways":[{"id":"icn","ccy":"kr","kind":"airport","code":"ICN","ko":"인천국제공항","nat":"Incheon International Airport","city":"seoul","ll":[37.4602,126.4407],"addr":"인천 중구 공항로 272 (T1·T2)","official":"https://www.airport.kr/","station":"인천공항1터미널","hub":"서울역","hubStation":"서울역","note":"T1·T2 · 공항철도(AREX)·KTX 서울역 연계 · 24시간","transfers":[{"mode":"AREX 직통열차","to":"서울역","mins":43,"fare":13000,"badge":"공식","note":"무정차 43분(T1)·51분(T2) · 어른 13,000원(정상운임 18,500원) · 전 좌석 지정석 · 서울역 도심공항터미널","src":"https://www.airportrailroad.com/train/express/introduce","jump":{"city":"seoul","from":"인천공항1터미널","to":"서울역"}},{"mode":"AREX 일반열차","to":"서울역","mins":59,"fare":4750,"badge":"공식","note":"14개 역 정차 · 교통카드 4,750원(T1)·5,350원(T2) · 일부 열차 2~6분 추가","src":"https://www.airportrailroad.com/","jump":{"city":"seoul","from":"인천공항1터미널","to":"서울역"}},{"mode":"공항 리무진버스","to":"서울 도심","mins":70,"fare":17000,"badge":"추정","note":"지역·노선별 상이(약 60~90분) · 2026 요금은 공식 노선 안내 확인","src":"https://www.airport.kr/"}]},{"id":"gmp","ccy":"kr","kind":"airport","code":"GMP","ko":"김포국제공항","nat":"Gimpo International Airport","city":"seoul","ll":[37.5583,126.7906],"addr":"서울 강서구 하늘길 76","official":"https://www.airport.co.kr/gimpo/","station":"김포공항","hub":"서울역","hubStation":"서울역","note":"국내선 중심 · 5·9호선·공항철도·김포골드 · 도심 접근성 높음","transfers":[{"mode":"공항철도 일반열차","to":"서울역","mins":22,"fare":4750,"badge":"추정","note":"김포공항→서울역 무정차 직통은 운행하지 않음 · 일반열차 22분 내외 · 교통카드 운임 확인","src":"https://www.airportrailroad.com/","jump":{"city":"seoul","from":"김포공항","to":"서울역"}},{"mode":"5호선·9호선","to":"여의도·강남","mins":35,"fare":1550,"badge":"공식","note":"수도권 통합환승 기본요금 ₩1,550(10km) · 5km마다 ₩100 · 9호선 여의도 10분·강남 35분 내외","src":"https://www.seoulmetro.co.kr/","jump":{"city":"seoul","from":"김포공항","to":"여의도"}},{"mode":"공항 리무진버스","to":"서울 도심","mins":50,"fare":8000,"badge":"추정","note":"노선별 상이 · 2026 요금은 공식 안내 확인","src":"https://www.airport.co.kr/gimpo/"}]},{"id":"pus","ccy":"kr","kind":"airport","code":"PUS","ko":"부산 김해국제공항","nat":"Busan Gimhae International Airport","city":"busan","ll":[35.1796,128.9382],"addr":"부산 강서구 공항진입로 108","official":"https://www.airport.co.kr/gimhae/","station":null,"hub":"부산역","hubStation":"부산역","note":"부산김해경전철 공항역 · 사상(2호선)·대저(3호선) 환승","transfers":[{"mode":"경전철+도시철도","to":"부산역","mins":32,"fare":1800,"badge":"공식","note":"공항역→사상(경전철)→서면(2호선)→부산역(1호선) · 환승 2회 · 어른 교통카드 1,800원(광역환승 30분 내 2회)","src":"https://www.bglrt.com/","jump":{"city":"busan","from":"사상","to":"부산역"}},{"mode":"경전철→사상","to":"사상역","mins":7,"fare":1600,"badge":"공식","note":"공항역→사상 약 7분 · 어른 교통카드 1,600원(1회용 1,700원)","src":"https://www.bglrt.com/","jump":{"city":"busan","from":"사상","to":"서면"}},{"mode":"리무진·시내버스","to":"부산 도심","mins":40,"fare":1550,"badge":"추정","note":"307번(해운대 방면)·1009번(급행) 등 국제선 청사 정차 · 일반버스 교통카드 1,550원","src":"https://www.airport.co.kr/gimhae/"}]},{"id":"busanport","ccy":"kr","kind":"port","code":"부산항","ko":"부산항 국제여객터미널","nat":"Busan Port International Passenger Terminal","city":"busan","ll":[35.1043,129.0415],"addr":"부산 동구 충장대로 206","official":"https://www.busanpa.com/bpt/","station":null,"hub":"부산역","hubStation":"부산역","note":"국제 크루즈·페리 · 부산역과 보행데크(무빙워크) 연결","transfers":[{"mode":"도보","to":"부산역","mins":12,"fare":0,"badge":"공식","note":"부산역사 10번 출입구 → 무빙워크 → 부산항 보행데크 → 약 10~15분","src":"https://www.busanpa.com/bpt/index.bpa?menuCd=DOM_000000401008000000"},{"mode":"택시","to":"부산역","mins":5,"fare":5000,"badge":"추정","note":"2km 내외 · 기본요금·시간대별 할증에 따라 달라짐","src":"https://www.busanpa.com/bpt/"},{"mode":"지하철 1호선 초량역","to":"초량역","mins":20,"fare":1400,"badge":"공식","note":"초량역 6번 출구 → 횡단보도 → 도보 약 20분 · 부산 도시철도 기본요금","src":"https://www.humetro.busan.kr/","jump":{"city":"busan","from":"부산역","to":"초량"}}]},{"id":"incheonport","ccy":"kr","kind":"port","code":"인천항","ko":"인천항 국제여객터미널","nat":"Incheon Port International Passenger Terminal","city":"seoul","ll":[37.4527,126.6001],"addr":"인천 중구 제물량로 195","official":"https://www.icpa.or.kr/","station":"인천","hub":"인천역","hubStation":"인천","note":"인천항연안여객터미널(제주·백령도)과 인접 · 인천역 연결","transfers":[{"mode":"도보·버스","to":"인천역","mins":15,"fare":1550,"badge":"추정","note":"인천역에서 약 2.5km · 시내버스 10분 내외(교통카드 1,550원) · 도보 30분 내외","src":"https://www.icpa.or.kr/","jump":{"city":"seoul","from":"인천","to":"서울역"}},{"mode":"1호선·수인분당선","to":"서울역","mins":65,"fare":1550,"badge":"추정","note":"인천역→서울역(1호선 급행 기준 약 55~65분) · 수도권 통합환승 기본요금","src":"https://www.seoulmetro.co.kr/","jump":{"city":"seoul","from":"인천","to":"서울역"}}]},{"id":"hnd","ccy":"jp","kind":"airport","code":"HND","ko":"하네다공항","nat":"羽田空港 (Tokyo Haneda)","city":"tokyo","ll":[35.5494,139.7798],"addr":"東京都大田区羽田空港","official":"https://tokyo-haneda.com/","station":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","hub":"시나가와 (品川)","hubStation":"시나가와 (品川)","note":"T1·T2·T3 · 게이큐 공항선·도쿄 모노레일","transfers":[{"mode":"게이큐 공항선","to":"시나가와 (品川)","mins":11,"fare":330,"badge":"공식","note":"T3→시나가와 11분(T1·T2 14분) · 어른 ¥330 · 아사쿠사 관통 ¥610","src":"https://www.haneda-tokyo-access.com/en/ride/fares.html","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"시나가와 (品川)"}},{"mode":"도쿄 모노레일","to":"하마마쓰초 (浜松町)","mins":13,"fare":520,"badge":"공식","note":"공항 쾌속 13분 · 어른 ¥520 · 주말·공휴일 야마노테선 연계 할인권 ¥590","src":"https://www.tokyo-monorail.co.jp/","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"하마마쓰초 (浜松町)"}},{"mode":"게이큐+JR(시나가와 환승)","to":"도쿄 (東京)","mins":32,"fare":540,"badge":"공식","note":"게이큐→시나가와→JR 야마노테선 · 약 30~32분 · ¥540","src":"https://www.haneda-tokyo-access.com/en/ride/fares.html","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"도쿄 (東京)"}},{"mode":"공항 리무진버스","to":"신주쿠 (新宿)","mins":48,"fare":1400,"badge":"공식","note":"트래픽에 따라 40~55분 · 어른 ¥1,400 · 도쿄역행 ¥1,200","src":"https://www.limousinebus.co.jp/","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"신주쿠 (新宿)"}}]},{"id":"nrt","ccy":"jp","kind":"airport","code":"NRT","ko":"나리타공항","nat":"成田国際空港 (Narita)","city":"tokyo","ll":[35.772,140.3929],"addr":"千葉県成田市","official":"https://www.narita-airport.jp/","station":"나리타 공항 제1터미널 (成田空港第1ターミナル)","hub":"우에노 (上野)","hubStation":"우에노 (上野)","note":"T1·T2·T3 · 스카이라이너(게이세이)·N'EX(JR)","transfers":[{"mode":"스카이라이너(게이세이)","to":"닛포리·우에노","mins":36,"fare":2580,"badge":"공식","note":"닛포리 36~40분·게이세이 우에노 41분 · ¥2,580(온라인 ¥2,310) · 전 좌석 지정석","src":"https://www.keisei.co.jp/keisei/tetudou/skyliner/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"우에노 (上野)"}},{"mode":"N'EX(JR)","to":"도쿄 (東京)","mins":53,"fare":3140,"badge":"공식","note":"도쿄역 최단 53분 · ¥3,140(그린차 ¥3,910) · 시나가와·시부야·신주쿠 ¥3,330","src":"https://www.jreast.co.jp/multi/nex/tickets/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"도쿄 (東京)"}},{"mode":"N'EX(JR)","to":"신주쿠 (新宿)","mins":80,"fare":3330,"badge":"공식","note":"환승 없음 · 약 75~100분 · ¥3,330","src":"https://www.jreast.co.jp/multi/nex/tickets/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"신주쿠 (新宿)"}},{"mode":"TYO-NRT 공항버스","to":"도쿄역·긴자","mins":65,"fare":1500,"badge":"추정","note":"교통 상황에 따라 약 65분 · 일반 ¥1,500 · 심야 ¥3,000(요금은 운행사 확인)","src":"https://www.narita-airport.jp/"}]},{"id":"kix","ccy":"jp","kind":"airport","code":"KIX","ko":"간사이국제공항","nat":"関西国際空港 (Kansai)","city":"osaka","ll":[34.4347,135.244],"addr":"大阪府泉佐野市","official":"https://www.kansai-airport.or.jp/","station":"간사이 공항 (関西空港)","hub":"난바 (難波)","hubStation":"난바 (難波)","note":"T1·T2 · 난카이 라피트·공항급행·JR 하루카","transfers":[{"mode":"난카이 라피트","to":"난바 (難波)","mins":34,"fare":1410,"badge":"공식","note":"최단 34분 · 디지털 티켓 ¥1,410(정규 기본 ¥970+특급 ¥700) · 슈퍼시트 ¥1,590 · 전 좌석 지정석","src":"https://www.nankai.co.jp/en_railway/traffic/express/rapit.html","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"난바 (難波)"}},{"mode":"난카이 공항급행","to":"난바 (難波)","mins":45,"fare":970,"badge":"공식","note":"약 45분 · 기본운임 약 ¥970(특급권 불필요) · 좌석 지정 없음","src":"https://www.nankai.co.jp/en_railway/access-timetable","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"난바 (難波)"}},{"mode":"JR 하루카","to":"신오사카 (新大阪)","mins":50,"fare":2900,"badge":"추정","note":"약 50분 · 특급권+운임 별도 · 2026 요금은 JR서일본 공식 확인","src":"https://www.westjr.co.jp/","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"신오사카 (新大阪)"}}]},{"id":"fuk","ccy":"jp","kind":"airport","code":"FUK","ko":"후쿠오카공항","nat":"福岡空港 (Fukuoka)","city":"fukuoka","ll":[33.5859,130.4507],"addr":"福岡県福岡市博多区","official":"https://www.fukuoka-airport.jp/","station":"후쿠오카공항 (福岡空港)","hub":"하카타 (博多)","hubStation":"하카타 (博多)","note":"지하철 공항선 국내선 터미널 직결 · 국제선→국내선 무료 셔틀 10~15분","transfers":[{"mode":"지하철 공항선","to":"하카타 (博多)","mins":5,"fare":260,"badge":"공식","note":"5분 · 어른 ¥260(구간제) · 국내선 터미널 지하 직결","src":"http://access.jal.co.jp/en/dom/japan/fuk/fuk_00.html","jump":{"city":"fukuoka","from":"후쿠오카공항 (福岡空港)","to":"하카타 (博多)"}},{"mode":"지하철 공항선","to":"덴진 (天神)","mins":11,"fare":260,"badge":"공식","note":"11분 · 어른 ¥260","src":"http://access.jal.co.jp/en/dom/japan/fuk/fuk_00.html","jump":{"city":"fukuoka","from":"후쿠오카공항 (福岡空港)","to":"덴진 (天神)"}},{"mode":"국제선↔국내선 셔틀버스","to":"국내선 터미널","mins":12,"fare":0,"badge":"공식","note":"무료 셔틀 약 10~15분 · 지하철은 국내선 터미널에서만 탑승","src":"https://www.fukuoka-airport.jp/"}]},{"id":"cts","ccy":"jp","kind":"airport","code":"CTS","ko":"신치토세공항","nat":"新千歳空港 (New Chitose)","city":"sapporo","ll":[42.7752,141.6923],"addr":"北海道千歳市","official":"https://www.new-chitose-airport.jp/","station":null,"hub":"삿포로 (札幌)","hubStation":"삿포로 (札幌)","note":"JR 쾌속 에어포트 삿포로 직결 · 앱 내 삿포로 지하철 노선과는 별도 JR","transfers":[{"mode":"JR 쾌속 에어포트","to":"삿포로 (札幌)","mins":37,"fare":1230,"badge":"추정","note":"최속 33분·쾌속 37분 · 기본운임 약 ¥1,230(2026 JR홋카이도 확인) · IC카드 이용 가능","src":"https://www.jrhokkaido.co.jp/global/english/travel/airport.html"},{"mode":"JR 쾌속 에어포트","to":"오타루","mins":73,"fare":1400,"badge":"추정","note":"최속 73분 · 일부 직통 운행","src":"https://www.jrhokkaido.co.jp/global/english/travel/airport.html"}]},{"id":"ngo","ccy":"jp","kind":"airport","code":"NGO","ko":"주부국제공항","nat":"中部国際空港 セントレア (Chubu Centrair)","city":"nagoya","ll":[34.8584,136.8054],"addr":"愛知県常滑市","official":"https://www.centrair.jp/","station":null,"hub":"나고야 (名古屋)","hubStation":"나고야 (名古屋)","note":"메이테쓰 뮤스카이 직결 · 철도역은 名鉄名古屋","transfers":[{"mode":"메이테쓰 뮤스카이","to":"나고야 (名古屋)","mins":28,"fare":1430,"badge":"추정","note":"최속 28분 · 특급 μSKY 약 ¥1,430(특급권 포함) · 2026 요금은 메이테쓰 확인","src":"https://www.meitetsu.co.jp/"},{"mode":"메이테쓰 일반 특급","to":"나고야 (名古屋)","mins":35,"fare":890,"badge":"추정","note":"약 35분 · 특급권 별도","src":"https://www.meitetsu.co.jp/"}]},{"id":"oka","ccy":"jp","kind":"airport","code":"OKA","ko":"나하공항","nat":"那覇空港 (Naha)","city":"okinawa","ll":[26.1958,127.6459],"addr":"沖縄県那覇市","official":"https://www.naha-airport.co.jp/","station":"나하 공항 (那覇空港)","hub":"겐초마에 (県庁前)","hubStation":"겐초마에 (県庁前)","note":"유이레일(沖縄ゆいレール) 직결","transfers":[{"mode":"유이레일","to":"겐초마에 (県庁前)","mins":13,"fare":260,"badge":"추정","note":"약 13분 · ¥260 내외 · 국제거리方向","src":"https://www.yui-rail.co.jp/","jump":{"city":"okinawa","from":"나하 공항 (那覇空港)","to":"겐초마에 (県庁前)"}},{"mode":"유이레일","to":"슈리 (首里)","mins":27,"fare":340,"badge":"추정","note":"약 27분 · ¥340 내외","src":"https://www.yui-rail.co.jp/"}]},{"id":"yokohama_port","ccy":"jp","kind":"port","code":"요코하마항","ko":"요코하마항 오산바시 국제여객터미널","nat":"横浜港 大さん橋国際客船ターミナル","city":"yokohama","ll":[35.4517,139.648],"addr":"神奈川県横浜市中区海岸通1-1-4","official":"https://osanbashi.jp/","station":"니혼오도리 (日本大通り)","hub":"니혼오도리 (日本大通り)","hubStation":"니혼오도리 (日本大通り)","note":"대형 크루즈 발착 · 미나토미라이선 니혼오도리역 도보","transfers":[{"mode":"도보","to":"니혼오도리 (日本大通り)","mins":10,"fare":0,"badge":"추정","note":"미나토미라이선 니혼오도리역에서 도보 약 8~10분","src":"https://osanbashi.jp/","jump":{"city":"yokohama","from":"니혼오도리 (日本大通り)","to":"요코하마 (横浜)"}},{"mode":"버스·택시","to":"사쿠라기초 (桜木町)","mins":10,"fare":600,"badge":"추정","note":"버스 약 10분 · 택시 기본요금 수준","src":"https://osanbashi.jp/"}]},{"id":"osakaport","ccy":"jp","kind":"port","code":"오사카항","ko":"오사카항 국제페리터미널","nat":"大阪港国際フェリーターミナル","city":"osaka","ll":[34.654,135.432],"addr":"大阪府大阪市港区海岸通3-9-6","official":"https://www.pref.osaka.lg.jp/","station":"오사카코 (大阪港)","hub":"오사카코 (大阪港)","hubStation":"오사카코 (大阪港)","note":"오사카메트로 중앙선 오사카코역 도보 약 10분","transfers":[{"mode":"도보","to":"오사카코 (大阪港)","mins":10,"fare":0,"badge":"추정","note":"오사카메트로 중앙선 오사카코역 1번 출구 도보 약 10분","src":"https://www.osaka-info.jp/","jump":{"city":"osaka","from":"오사카코 (大阪港)","to":"우메다 (梅田)"}}]},{"id":"jfk","ccy":"us","kind":"airport","code":"JFK","ko":"존 F. 케네디 국제공항","nat":"John F. Kennedy International Airport","city":"nyc","ll":[40.6413,-73.7781],"addr":"Queens, NY 11430","official":"https://www.jfkairport.com/","station":"JFK 공항 (JFK Airport)","hub":"34번가–펜 스테이션 (34 St–Penn Station)","hubStation":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))","note":"T1~T8 · AirTrain으로 Jamaica/Howard Beach 연결 · 맨해튼행 철도","transfers":[{"mode":"AirTrain + LIRR","to":"펜 스테이션","mins":45,"fare":14,"badge":"공식","note":"Jamaica역 환승 · AirTrain $8.75 + LIRR CityTicket 오프피크 $5.25(피크 $7.25) · 약 45~55분","src":"https://www.jfkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}},{"mode":"AirTrain + 지하철","to":"미드타운 맨해튼","mins":70,"fare":11.75,"badge":"공식","note":"AirTrain $8.75 + 서브웨이 $3.00(E/A선) · 약 60~75분 · 가장 저렴","src":"https://www.jfkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"그랜드 센트럴–42번가 (Grand Central–42 St)"}},{"mode":"옐로우 택시","to":"맨해튼","mins":50,"fare":70,"badge":"공식","note":"맨해튼행 정액 $70 + 톨·할증·팁 별도 · 교통에 따라 40~70분","src":"https://www.jfkairport.com/transportation/taxis","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}}]},{"id":"ewr","ccy":"us","kind":"airport","code":"EWR","ko":"뉴어크 리버티 국제공항","nat":"Newark Liberty International Airport","city":"nyc","ll":[40.6895,-74.1745],"addr":"Newark, NJ 07114","official":"https://www.newarkairport.com/","station":"뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))","hub":"펜 스테이션","hubStation":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))","note":"NJ · AirTrain + NJ Transit으로 뉴욕 펜 스테이션 직결","transfers":[{"mode":"AirTrain + NJ Transit","to":"뉴욕 펜 스테이션","mins":30,"fare":17.25,"badge":"공식","note":"AirTrain+열차 통합 $17.25 · 약 30분 · 앱/역 발매기에서 사전 구매(차내 $5 할증)","src":"https://www.newarkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}},{"mode":"NJ Transit + PATH","to":"WTC","mins":50,"fare":15.3,"badge":"공식","note":"뉴어크 펜 스테이션에서 PATH 환승 · 약 45~55분 · $15.30","src":"https://www.newarkairport.com/transportation/public-transport"}]},{"id":"lga","ccy":"us","kind":"airport","code":"LGA","ko":"라과디아 공항","nat":"LaGuardia Airport","city":"nyc","ll":[40.7769,-73.874],"addr":"Queens, NY 11371","official":"https://www.laguardiaairport.com/","station":"라과디아 공항 (LaGuardia (LGA))","hub":"그랜드 센트럴–42번가","hubStation":"그랜드 센트럴–42번가 (Grand Central–42 St)","note":"지하철 직결 없음 · 무료 Q70 버스로 서브웨이/라과디아 연계","transfers":[{"mode":"Q70 무료버스 + 지하철","to":"미드타운 맨해튼","mins":50,"fare":3.0,"badge":"공식","note":"Q70은 무료(B·C 터미널) · 서브웨이 $3.00(OMNY) · 약 45~60분","src":"https://www.laguardiaairport.com/transportation/public-transport","jump":{"city":"nyc","from":"라과디아 공항 (LaGuardia (LGA))","to":"그랜드 센트럴–42번가 (Grand Central–42 St)"}},{"mode":"택시","to":"맨해튼","mins":35,"fare":45,"badge":"추정","note":"미터 요금 + 공항 할증 $5 · 톨·팁 별도 · 교통에 따라 변동","src":"https://www.laguardiaairport.com/transportation/taxis"}]},{"id":"bos","ccy":"us","kind":"airport","code":"BOS","ko":"보스턴 로건 국제공항","nat":"Boston Logan International Airport","city":"boston","ll":[42.3656,-71.0096],"addr":"Boston, MA 02128","official":"https://www.massport.com/logan-airport/","station":"에어포트 (Airport)","hub":"사우스 스테이션 (South Station)","hubStation":"사우스 스테이션 (South Station)","note":"Silver Line SL1(무료)·블루라인 · 사우스 스테이션 연결","transfers":[{"mode":"Silver Line SL1","to":"사우스 스테이션 (South Station)","mins":20,"fare":0,"badge":"공식","note":"공항에서 탑승 무료 · 약 15~25분 · 레드라인·통근열차 환승","src":"https://www.mbta.com/destinations/logan-airport","jump":{"city":"boston","from":"에어포트 (Airport)","to":"사우스 스테이션 (South Station)"}},{"mode":"블루라인","to":"다운타운","mins":12,"fare":2.4,"badge":"추정","note":"무료 Massport 셔틀로 Airport역 → 블루라인 · 지하철 기본요금 수준","src":"https://www.mbta.com/destinations/logan-airport","jump":{"city":"boston","from":"에어포트 (Airport)","to":"스테이트 (State)"}}]},{"id":"ord","ccy":"us","kind":"airport","code":"ORD","ko":"시카고 오헤어 국제공항","nat":"Chicago O'Hare International Airport","city":"chicago","ll":[41.9742,-87.9073],"addr":"Chicago, IL 60666","official":"https://www.flychicago.com/ohare/","station":"오헤어 (O'Hare)","hub":"잭슨 (Jackson)","hubStation":"잭슨 (Jackson)","note":"CTA 블루라인 24시간 · 다운타운 직결","transfers":[{"mode":"CTA 블루라인","to":"다운타운 (잭슨)","mins":45,"fare":5.0,"badge":"공식","note":"24시간 운행 · 약 40~45분 · O'Hare 승차 $5.00(Ventra/컨택리스)","src":"https://www.transitchicago.com/airports/default.aspx","jump":{"city":"chicago","from":"오헤어 (O'Hare)","to":"잭슨 (Jackson)"}}]},{"id":"sfo","ccy":"us","kind":"airport","code":"SFO","ko":"샌프란시스코 국제공항","nat":"San Francisco International Airport","city":"sf","ll":[37.6213,-122.379],"addr":"San Francisco, CA 94128","official":"https://www.flysfo.com/","station":null,"hub":"파월 스트리트 (Powell Street)","hubStation":"파월 스트리트 (Powell Street)","note":"BART 직결(국제선 터미널) · 다운타운까지 약 30분","transfers":[{"mode":"BART","to":"다운타운 (파월 스트리트)","mins":30,"fare":10.25,"badge":"추정","note":"국제선 터미널 내 BART역 · 약 30분 · 거리 요금제(2026 요금은 BART 확인)","src":"https://www.bart.gov/guide/airport/sfo"}]},{"id":"lax","ccy":"us","kind":"airport","code":"LAX","ko":"로스앤젤레스 국제공항","nat":"Los Angeles International Airport","city":"la","ll":[33.9416,-118.4085],"addr":"Los Angeles, CA 90045","official":"https://www.flylax.com/","station":null,"hub":"유니언 스테이션 (Union Station)","hubStation":"유니언 스테이션 (Union Station)","note":"FlyAway 버스로 유니언 스테이션 직결 · LAX/Metro Transit Center 연결 개통 진행","transfers":[{"mode":"FlyAway 버스","to":"유니언 스테이션 (Union Station)","mins":50,"fare":12.0,"badge":"추정","note":"교통에 따라 35~70분 · 요금은 LAWA 공식 확인 · 24시간 운행","src":"https://www.flylax.com/flyaway-bus"},{"mode":"택시·라이드셰어","to":"다운타운","mins":40,"fare":55,"badge":"추정","note":"교통에 따라 30~70분 · 시간대별 요금 변동","src":"https://www.flylax.com/"}]},{"id":"iad","ccy":"us","kind":"airport","code":"IAD","ko":"워싱턴 덜레스 국제공항","nat":"Washington Dulles International Airport","city":"washingtondc","ll":[38.9531,-77.4565],"addr":"Dulles, VA 20166","official":"https://www.flydulles.com/","station":"워싱턴 덜레스 국제공항 (Washington Dulles International Airport)","hub":"메트로 센터 (Metro Center)","hubStation":"메트로 센터 (Metro Center)","note":"WMATA 실버라인 직결 · 다운타운까지 약 50분","transfers":[{"mode":"Metro 실버라인","to":"메트로 센터 (Metro Center)","mins":50,"fare":3.9,"badge":"추정","note":"약 50분 · WMATA 거리 요금제(피크·거리별 상이) · 2026 요금은 WMATA 확인","src":"https://www.wmata.com/service/airports/","jump":{"city":"washingtondc","from":"워싱턴 덜레스 국제공항 (Washington Dulles International Airport)","to":"메트로 센터 (Metro Center)"}}]},{"id":"portmiami","ccy":"us","kind":"port","code":"PortMiami","ko":"포트마이애미 크루즈터미널","nat":"PortMiami Cruise Terminals","city":"miami","ll":[25.7743,-80.186],"addr":"1015 N America Way, Miami, FL 33132","official":"https://www.miamidade.gov/portmiami/","station":null,"hub":"다운타운 마이애미","hubStation":null,"note":"크루즈 터미널 A~J · 택시·셔틀·버스","transfers":[{"mode":"택시","to":"다운타운 마이애미","mins":15,"fare":18,"badge":"추정","note":"약 15분 · 미터 요금 + 항만 할증 수준","src":"https://www.miamidade.gov/portmiami/"},{"mode":"셔틀·버스","to":"다운타운 마이애미","mins":25,"fare":3,"badge":"추정","note":"터미널별 셔틀·대중버스 상이 · 현장 안내 확인","src":"https://www.miamidade.gov/portmiami/"}]},{"id":"manhattan_cruise","ccy":"us","kind":"port","code":"NYC Cruise","ko":"맨해튼 크루즈터미널","nat":"Manhattan Cruise Terminal (Pier 88–90)","city":"nyc","ll":[40.7685,-73.995],"addr":"12th Ave & W 48th St, New York, NY","official":"https://www.nycruise.com/","station":null,"hub":"타임스 스퀘어–42번가","hubStation":"타임스 스퀘어–42번가 (Times Sq–42 St)","note":"Pier 88–90 · 미드타운 12번가","transfers":[{"mode":"도보+지하철","to":"타임스 스퀘어–42번가","mins":20,"fare":3.0,"badge":"추정","note":"12번가 도보 약 12분 + 서브웨이 1정거장/도보 · 서브웨이 $3.00","src":"https://www.nycruise.com/"},{"mode":"택시","to":"미드타운","mins":10,"fare":15,"badge":"추정","note":"약 10분 · 미터 요금","src":"https://www.nycruise.com/"}]},{"id":"lhr","ccy":"uk","kind":"airport","code":"LHR","ko":"히드로공항","nat":"London Heathrow Airport","city":"london","ll":[51.47,-0.4543],"addr":"Hounslow, TW6","official":"https://www.heathrow.com/","station":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","hub":"패딩턴 (Paddington)","hubStation":"패딩턴 (Paddington)","note":"T2·T3·T4·T5 · Elizabeth line·Heathrow Express·Piccadilly line","transfers":[{"mode":"Elizabeth line","to":"패딩턴 (Paddington)","mins":30,"fare":14.6,"badge":"공식","note":"약 28~30분 · Zone 1행 £15.50(2026-03 개정) · 패딩턴 £14.60 · 컨택리스/Oyster","src":"https://tfl.gov.uk/modes/elizabeth-line/","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"패딩턴 (Paddington)"}},{"mode":"Heathrow Express","to":"패딩턴 (Paddington)","mins":15,"fare":26.0,"badge":"공식","note":"15분 직행 · 당일 £26(30일+ 사전예약 £10~) · 데일리 캡 제외","src":"https://www.heathrowexpress.com/ticket-fares","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"패딩턴 (Paddington)"}},{"mode":"Piccadilly line","to":"킹스크로스","mins":55,"fare":5.9,"badge":"공식","note":"약 50~60분 · Zone 1행 £5.90(전 시간) · 가장 저렴","src":"https://tfl.gov.uk/maps/track/tube","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"킹스크로스 (King's Cross St. Pancras)"}}]},{"id":"lgw","ccy":"uk","kind":"airport","code":"LGW","ko":"개트윅공항","nat":"London Gatwick Airport","city":"london","ll":[51.1537,-0.1821],"addr":"Horley, RH6 0NP","official":"https://www.gatwickairport.com/","station":"개트윅 공항 (Gatwick Airport)","hub":"빅토리아 (Victoria)","hubStation":"빅토리아 (Victoria)","note":"North·South 터미널 · Southern/Thameslink·Gatwick Express","transfers":[{"mode":"Southern / Thameslink","to":"빅토리아 (Victoria)","mins":40,"fare":10.7,"badge":"공식","note":"약 35~45분 · 오프피크 £10.70(피크 £19.20) · 컨택리스/Oyster","src":"https://tfl.gov.uk/","jump":{"city":"london","from":"개트윅 공항 (Gatwick Airport)","to":"빅토리아 (Victoria)"}},{"mode":"Gatwick Express","to":"빅토리아 (Victoria)","mins":30,"fare":24.0,"badge":"공식","note":"약 30분 무정차 · £24 · 데일리 캡 제외","src":"https://www.gatwickexpress.com/","jump":{"city":"london","from":"개트윅 공항 (Gatwick Airport)","to":"빅토리아 (Victoria)"}}]},{"id":"stn","ccy":"uk","kind":"airport","code":"STN","ko":"스탠스테드공항","nat":"London Stansted Airport","city":"london","ll":[51.885,0.235],"addr":"Stansted, CM24 1QW","official":"https://www.stanstedairport.com/","station":null,"hub":"리버풀 스트리트 (Liverpool Street)","hubStation":"리버풀 스트리트 (Liverpool Street)","note":"Stansted Express · 사전예약 할인","transfers":[{"mode":"Stansted Express","to":"리버풀 스트리트 (Liverpool Street)","mins":48,"fare":21.0,"badge":"공식","note":"약 47~50분 · 오프피크 £21(피크 £23) · 사전예약 £9.90~ · Oyster 불가(컨택리스 가능)","src":"https://www.stanstedairport.com/getting-to-and-from/by-stansted-express/"}]},{"id":"ltn","ccy":"uk","kind":"airport","code":"LTN","ko":"루턴공항","nat":"London Luton Airport","city":"london","ll":[51.8747,-0.3683],"addr":"Luton, LU2 9LY","official":"https://www.london-luton.co.uk/","station":null,"hub":"세인트 판크라스","hubStation":null,"note":"DART 셔틀 + Luton Airport Express/Thameslink","transfers":[{"mode":"Luton Airport Express + DART","to":"세인트 판크라스","mins":32,"fare":10.0,"badge":"공식","note":"DART 3분 + 기차 약 29분 · 사전예약 £10~(현장 요금 상이) · DART 단독 £4.90","src":"https://www.london-luton.co.uk/to-and-from-lla/use-our-farefinder"}]},{"id":"lcy","ccy":"uk","kind":"airport","code":"LCY","ko":"런던 시티 공항","nat":"London City Airport","city":"london","ll":[51.5048,0.0495],"addr":"London E16 2PX","official":"https://www.londoncityairport.com/","station":"런던 시티 공항 (London City Airport)","hub":"뱅크 (Bank)","hubStation":"뱅크 (Bank)","note":"DLR 직결 · 도심까지 최단","transfers":[{"mode":"DLR","to":"뱅크 (Bank)","mins":22,"fare":3.3,"badge":"공식","note":"약 20~25분 · 오프피크 £3.30(피크 £3.90) · 컨택리스/Oyster","src":"https://tfl.gov.uk/modes/dlr/","jump":{"city":"london","from":"런던 시티 공항 (London City Airport)","to":"뱅크 (Bank)"}}]},{"id":"man","ccy":"uk","kind":"airport","code":"MAN","ko":"맨체스터 공항","nat":"Manchester Airport","city":"manchester","ll":[53.3537,-2.275],"addr":"Manchester M90 1QX","official":"https://www.manchesterairport.co.uk/","station":"맨체스터 공항 (Manchester Airport)","hub":"피카딜리 (Piccadilly)","hubStation":"피카딜리 (Piccadilly)","note":"기차·Metrolink 트램으로 피카딜리 연결","transfers":[{"mode":"Northern / TransPennine 기차","to":"피카딜리 (Piccadilly)","mins":18,"fare":6.0,"badge":"추정","note":"약 15~20분 · 2026 요금은 National Rail 확인","src":"https://www.manchesterairport.co.uk/to-and-from/","jump":{"city":"manchester","from":"맨체스터 공항 (Manchester Airport)","to":"피카딜리 (Piccadilly)"}},{"mode":"Metrolink 트램","to":"피카딜리 가든스","mins":45,"fare":3.8,"badge":"추정","note":"약 45분 · 요금은 Transport for Greater Manchester 확인","src":"https://www.manchesterairport.co.uk/to-and-from/"}]},{"id":"portsmouth","ccy":"uk","kind":"port","code":"Portsmouth","ko":"포츠머스 국제항","nat":"Portsmouth International Port","city":null,"ll":[50.812,-1.092],"addr":"Portsmouth PO6 4ST","official":"https://www.portsmouth-port.co.uk/","station":null,"hub":"포츠머스 하버역","hubStation":null,"note":"영국 남부 국제 페리(프랑스·스페인 등) · 앱 59개 도시 범위 밖","transfers":[{"mode":"도보","to":"포츠머스 하버역","mins":10,"fare":0,"badge":"추정","note":"페리터미널에서 하버역 도보 약 10분 · 런던 워털루행 기차 환승","src":"https://www.portsmouth-port.co.uk/"}]},{"id":"dover","ccy":"uk","kind":"port","code":"Dover","ko":"도버항","nat":"Port of Dover","city":null,"ll":[51.1279,1.3134],"addr":"Dover CT16 1JA","official":"https://www.portofdover.com/","station":null,"hub":"도버 프라이어리역","hubStation":null,"note":"크루즈·페리 · 앱 59개 도시 범위 밖","transfers":[{"mode":"도보·택시","to":"도버 프라이어리역","mins":15,"fare":8,"badge":"추정","note":"약 1.5km · 도보 20분 내외 · 페리 승객 셔틀 운영","src":"https://www.portofdover.com/"}]},{"id":"ber","ccy":"de","kind":"airport","code":"BER","ko":"베를린 브란덴부르크 공항","nat":"Flughafen Berlin Brandenburg (BER)","city":"berlin","ll":[52.3667,13.5033],"addr":"12529 Schönefeld","official":"https://ber.berlin-airport.de/","station":"BER 공항 (Flughafen BER)","hub":"베를린 중앙역 (Hauptbahnhof)","hubStation":"베를린 중앙역 (Hauptbahnhof)","note":"T1·T2 · FEX 공항특급·S9·지역열차 · BER는 베를린 요금구역 C","transfers":[{"mode":"FEX 공항특급","to":"베를린 중앙역 (Hauptbahnhof)","mins":23,"fare":5.0,"badge":"공식","note":"23분 · 15분 간격(04~01시) · 단일권 ABC €5.00(2026-01-01) · 정차: 포츠다머 플라츠·쥐트크로이츠","src":"https://www.dbregio-berlin-brandenburg.de/db-regio-no/Fahren/flughafenexpress/flughafenexpress-en","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 중앙역 (Hauptbahnhof)"}},{"mode":"FEX 공항특급","to":"베를린 포츠다머 플라츠","mins":19,"fare":5.0,"badge":"공식","note":"19분 · 단일권 ABC €5.00","src":"https://www.dbregio-berlin-brandenburg.de/db-regio-no/Fahren/flughafenexpress/flughafenexpress-en","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 포츠다머 플라츠 (Berlin Potsdamer Platz)"}},{"mode":"S-Bahn S9/S45","to":"베를린 중앙역","mins":45,"fare":5.0,"badge":"추정","note":"약 45분 · S9(스판다우 방면)·S45 · 단일권 ABC €5.00","src":"https://www.vbb.de/en/driving-information/ber-airport/","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 중앙역 (Hauptbahnhof)"}}]},{"id":"fra","ccy":"de","kind":"airport","code":"FRA","ko":"프랑크푸르트 공항","nat":"Flughafen Frankfurt am Main","city":"frankfurt","ll":[50.0379,8.5622],"addr":"60549 Frankfurt am Main","official":"https://www.fraport.com/","station":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","hub":"프랑크푸르트 중앙역 (Hauptbahnhof)","hubStation":"프랑크푸르트 중앙역 (Hauptbahnhof)","note":"T1 아래 지역역(S-Bahn)과 장거리역(Fernbahnhof) 구분 · 공항은 별도 요금구역(5090)","transfers":[{"mode":"S-Bahn S8 / S9","to":"프랑크푸르트 중앙역 (Hauptbahnhof)","mins":15,"fare":6.9,"badge":"공식","note":"약 13~15분 · 합쳐 약 15분 간격 · 성인 단일권 €6.90(도시 단일권 €3.80은 공항 미적용)","src":"https://frankfurt-guide.de/en/articles/s-bahn-from-frankfurt-airport-lines-prices-times/","jump":{"city":"frankfurt","from":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","to":"프랑크푸르트 중앙역 (Hauptbahnhof)"}},{"mode":"ICE 장거리열차","to":"프랑크푸르트 중앙역","mins":12,"fare":20,"badge":"추정","note":"Fernbahnhof에서 ICE 약 12분 · DB 장거리 승차권 별도 구매","src":"https://www.fraport.com/","jump":{"city":"frankfurt","from":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","to":"프랑크푸르트 중앙역 (Hauptbahnhof)"}}]},{"id":"muc","ccy":"de","kind":"airport","code":"MUC","ko":"뮌헨 공항","nat":"Flughafen München (Franz Josef Strauß)","city":"munich","ll":[48.3538,11.7861],"addr":"85356 München-Flughafen","official":"https://www.munich-airport.com/","station":"뮌헨 공항 (Flughafen München)","hub":"뮌헨 중앙역 (Hauptbahnhof)","hubStation":"뮌헨 중앙역 (Hauptbahnhof)","note":"S1·S8 · 공항은 MVV 외곽 요금구역","transfers":[{"mode":"S-Bahn S1 / S8","to":"뮌헨 중앙역 (Hauptbahnhof)","mins":42,"fare":17.5,"badge":"공식","note":"약 40~45분 · 합쳐 약 10분 간격 · Airport-City-Day-Ticket €17.50(성인 1인, 익일 06시까지)","src":"https://www.munich-airport.com/","jump":{"city":"munich","from":"뮌헨 공항 (Flughafen München)","to":"뮌헨 중앙역 (Hauptbahnhof)"}},{"mode":"Lufthansa Express Bus","to":"뮌헨 중앙역","mins":45,"fare":13.6,"badge":"추정","note":"약 45분 · 교통 상황에 따라 변동","src":"https://www.munich-airport.com/"}]},{"id":"dus","ccy":"de","kind":"airport","code":"DUS","ko":"뒤셀도르프 공항","nat":"Flughafen Düsseldorf","city":"dusseldorf","ll":[51.2895,6.7668],"addr":"40474 Düsseldorf","official":"https://www.dus.com/","station":"뒤셀도르프 공항 터미널 (Düsseldorf Flughafen Terminal)","hub":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","hubStation":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","note":"SkyTrain + S11 · 터미널역은 S11만 정차","transfers":[{"mode":"SkyTrain + S11","to":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","mins":25,"fare":3.6,"badge":"추정","note":"SkyTrain 3분 + S11 약 12~20분 · 2026 VRR 요금은 확인 필요","src":"https://www.dus.com/","jump":{"city":"dusseldorf","from":"뒤셀도르프 공항 터미널 (Düsseldorf Flughafen Terminal)","to":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)"}}]},{"id":"ham","ccy":"de","kind":"airport","code":"HAM","ko":"함부르크 공항","nat":"Hamburg Airport (Helmut Schmidt)","city":"hamburg","ll":[53.6304,9.9882],"addr":"22335 Hamburg","official":"https://www.hamburg-airport.de/","station":"공항 (Flughafen)","hub":"함부르크 중앙역 (Hauptbahnhof)","hubStation":"함부르크 중앙역 (Hauptbahnhof)","note":"S1 · 중앙역까지 직통","transfers":[{"mode":"S-Bahn S1","to":"함부르크 중앙역 (Hauptbahnhof)","mins":25,"fare":3.6,"badge":"추정","note":"약 25분 · 10분 간격 · 2026 HVV 요금은 확인 필요","src":"https://www.hamburg-airport.de/","jump":{"city":"hamburg","from":"공항 (Flughafen)","to":"함부르크 중앙역 (Hauptbahnhof)"}}]},{"id":"cgn","ccy":"de","kind":"airport","code":"CGN","ko":"쾰른/본 공항","nat":"Flughafen Köln/Bonn","city":"cologne","ll":[50.8659,7.1427],"addr":"51147 Köln","official":"https://www.koeln-bonn-airport.de/","station":"쾰른/본 공항 (Köln/Bonn Flughafen)","hub":"쾰른 중앙역 (대성당) (Dom/Hbf)","hubStation":"쾰른 중앙역 (대성당) (Dom/Hbf)","note":"S19·RE6 · 쾰른 중앙역 약 15~20분","transfers":[{"mode":"S-Bahn S19 / RE6","to":"쾰른 중앙역 (대성당) (Dom/Hbf)","mins":18,"fare":3.3,"badge":"추정","note":"약 15~20분 · 2026 VRS 요금은 확인 필요","src":"https://www.koeln-bonn-airport.de/","jump":{"city":"cologne","from":"쾰른/본 공항 (Köln/Bonn Flughafen)","to":"쾰른 중앙역 (대성당) (Dom/Hbf)"}}]},{"id":"hamburg_port","ccy":"de","kind":"port","code":"Hamburg Cruise","ko":"함부르크 크루즈센터 (슈타인베르더)","nat":"Hamburg Cruise Center Steinwerder","city":"hamburg","ll":[53.533,9.958],"addr":"Buchheisterstraße 16, 20457 Hamburg","official":"https://www.hamburg-tourism.de/","station":null,"hub":"함부르크 중앙역","hubStation":"함부르크 중앙역 (Hauptbahnhof)","note":"함부르크항 크루즈 터미널(슈타인베르더·알토나) · S-Bahn+버스·택시","transfers":[{"mode":"택시","to":"함부르크 중앙역","mins":25,"fare":30,"badge":"추정","note":"약 25분 · 미터 요금","src":"https://www.hamburg-tourism.de/"},{"mode":"S-Bahn + 버스","to":"함부르크 중앙역","mins":35,"fare":3.6,"badge":"추정","note":"S3 알토나 + 버스 또는 페리 · 약 35~45분","src":"https://www.hamburg-tourism.de/"}]}],"fx":{"kr":1,"jp":9.5,"us":1450,"uk":1850,"de":1600},"fxNote":"환율 참고 추정 2026-12: 1$=1,450원 · 100¥=950원 · £1=1,850원 · €1=1,600원"};
@@ -17917,6 +18060,686 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     encode: function (t) { return encodeText(t); }, vis: vis, decode: decodeCode, koreanOf: koreanOf,
     state: function () { return { playing: M.playing, phase: M.phase, seq: M.seq, decoded: M.decoded, current: M.current ? Object.assign({}, M.current) : null, logCount: M.log.length, log: M.log.slice(-5), speed: M.speed, color: M.color, strong: M.strong, low: M.low, repeat: M.repeat, gapSec: M.gapSec, reduceMotion: reduceMotion, timers: M.timers.length, flashOpen: !!(flashEl() && !flashEl().hidden) }; },
     presets: PRESETS, replies: REPLIES, meanings: MEANINGS, morse: MORSE
+  };
+})();
+
+  </script>
+
+  <!-- ═══════════ v16 — 🎒 SOS 생존(의료·신분 카드 · 72시간 배낭 · 구조 신호음/GPS 문자 · 위성 SOS) ═══════════ -->
+  <script id="v16-surv">
+/* ══════════════════════════════════════════════════════════════════
+   🎒 v16 — 비상비상(SOS) 「생존」 탭
+   ① 🪪 오프라인 비상 의료·신분 카드 (모든 칸 기본 "", localStorage 전용, 0 네트워크)
+   ② 🎒 72시간 비상 생존 배낭 계산기 + 체크리스트
+   ③ 📣 고음 구조 신호음(2.5~3.2kHz WebAudio + PCM WAV <audio> iOS 우회) + 원터치 GPS 구조 문자
+   ④ 🛰️ 해외 기준 위성 SOS 국가별 지원 안내 + iPhone 14+ 출발 전 체크
+   100% 오프라인 · 외부 API 0
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+  var CARD_KEY = "collab_v16_medcard_v1";
+  var PACK_KEY = "collab_v16_backpack_v1";
+  var SAT_KEY = "collab_v16_sat_v1";
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function num(n) { try { return Number(n).toLocaleString("ko-KR"); } catch (_) { return String(n); } }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function toast(msg, ms) {
+    try { if (typeof window.v8Toast === "function") { window.v8Toast(msg, ms); return; } } catch (_) {}
+    var el = document.getElementById("v8Toast");
+    if (!el) { el = document.createElement("div"); el.id = "v8Toast"; el.className = "v8-toast"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("show"); }, ms || 2300);
+  }
+
+  /* ══════════════ 상태 ══════════════ */
+  var S = {
+    sub: "card",
+    card: null, pack: null, sat: null,
+    geo: null, geoErr: null, geoBusy: false, nogeoDraft: false, incMed: false,
+    cvOpen: false, armTimer: 0,
+    siren: { playing: false, mode: null, timers: [], audio: null, ctx: null, master: null, nodes: [], vol: 0.8, runId: 0, wav: null, wavBytes: 0, wavRate: 0, wake: null }
+  };
+
+  /* ══════════════ ① 의료·신분 카드 ══════════════ */
+  var CARD_FIELDS = [
+    { k: "name", l: "성명", ph: "직접 입력", max: 40 },
+    { k: "birth", l: "생년월일", ph: "YYYY-MM-DD", max: 10, im: "numeric" },
+    { k: "nat", l: "국적", ph: "직접 입력", max: 30 },
+    { k: "blood", l: "혈액형", sel: [["", "— 선택 —"], ["A+", "A+"], ["A-", "A-"], ["B+", "B+"], ["B-", "B-"], ["AB+", "AB+"], ["AB-", "AB-"], ["O+", "O+"], ["O-", "O-"], ["모름", "모름"]] },
+    { k: "passport", l: "여권번호 메모", ph: "여권번호 또는 보관 위치", max: 40, wide: true },
+    { k: "allergy", l: "알레르기", ph: "예: 페니실린, 견과류 (없으면 '없음')", max: 80, wide: true },
+    { k: "meds", l: "복용약", ph: "약 이름·용량 (없으면 '없음')", max: 80, wide: true },
+    { k: "cond", l: "지병", ph: "예: 천식, 고혈압, 당뇨 (없으면 '없음')", max: 80, wide: true },
+    { k: "contact1", l: "비상연락처 1", ph: "이름 · 관계 · 전화번호", max: 60, wide: true },
+    { k: "contact2", l: "비상연락처 2", ph: "이름 · 관계 · 전화번호", max: 60, wide: true },
+    { k: "insurance", l: "보험사 / 증권번호", ph: "보험사 · 24시간 번호 · 증권번호", max: 80, wide: true }
+  ];
+  function blankCard() { var o = {}; CARD_FIELDS.forEach(function (f) { o[f.k] = ""; }); return o; }
+  function loadCard() {
+    var o = blankCard();
+    try {
+      var raw = JSON.parse(localStorage.getItem(CARD_KEY) || "null");
+      if (raw && typeof raw === "object") CARD_FIELDS.forEach(function (f) { if (typeof raw[f.k] === "string") o[f.k] = raw[f.k].slice(0, 160); });
+    } catch (_) {}
+    return o;
+  }
+  function saveCard() { try { localStorage.setItem(CARD_KEY, JSON.stringify(S.card)); } catch (_) {} }
+  function cardFilled() { return CARD_FIELDS.filter(function (f) { return String((S.card || blankCard())[f.k] || "").trim() !== ""; }); }
+  function hasAnyCard() { return cardFilled().length > 0; }
+  function medSummary() {
+    var c = S.card || blankCard(), parts = [];
+    if (c.blood && c.blood !== "모름") parts.push("혈액형 " + c.blood);
+    if (String(c.allergy || "").trim()) parts.push("알레르기: " + String(c.allergy).trim());
+    if (String(c.meds || "").trim()) parts.push("복용약: " + String(c.meds).trim());
+    if (String(c.cond || "").trim()) parts.push("지병: " + String(c.cond).trim());
+    return parts.join(" / ");
+  }
+
+  function cardHTML() {
+    var c = S.card;
+    var h = '<section class="v16-sec" id="v16CardSec">';
+    h += '<div class="v16-lock">🔒 <b>기기 내에만 저장되며 서버·외부로 전송되지 않습니다.</b> 모든 칸은 <b>비어 있는 상태</b>로 시작합니다 — 응급 시 구조대원에게 보여 줄 내용만 직접 입력하세요. (외부 네트워크 요청 0 · 이 기기 localStorage 전용)</div>';
+    h += '<div class="v16-h">🪪 오프라인 비상 의료·신분 카드 <small id="v16SaveHint">' + (hasAnyCard() ? "저장됨 · 기기 전용" : "자동 저장 · 기기 전용") + '</small></div>';
+    h += '<div class="v16-fgrid">';
+    CARD_FIELDS.forEach(function (f) {
+      var v = c[f.k] == null ? "" : c[f.k];
+      var cls = "v16-field" + (f.wide ? " wide" : "");
+      if (f.sel) {
+        h += '<div class="' + cls + '"><label class="v16-flbl" for="v16c_' + f.k + '">' + f.l + '</label><select id="v16c_' + f.k + '" class="v16-sel" aria-label="' + f.l + '">' +
+          f.sel.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === v ? " selected" : "") + '>' + esc(o[1]) + '</option>'; }).join("") + '</select></div>';
+      } else {
+        h += '<div class="' + cls + '"><label class="v16-flbl" for="v16c_' + f.k + '">' + f.l + '</label><input id="v16c_' + f.k + '" class="v16-inp" type="text"' + (f.im ? ' inputmode="' + f.im + '"' : "") + ' maxlength="' + (f.max || 60) + '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(f.ph) + '" value="' + esc(v) + '" aria-label="' + f.l + '"></div>';
+      }
+    });
+    h += '</div>';
+    h += '<div class="v16-btnrow"><button type="button" class="v16-btn acc big" data-v16cardview>🖥 큰 글씨 구조용 카드 보기</button></div>';
+    h += '<div class="v16-btnrow"><button type="button" class="v16-btn bad" data-v16cardclear data-armed="0">🧹 초기화(전체 삭제)</button></div>';
+    h += '<div class="v16-note">📌 <b>큰 글씨 카드</b>는 구조대원에게 화면을 보여 주는 전용 보기입니다. <b>초기화(전체 삭제)</b>는 이 기기에 저장된 카드 내용을 전부 지웁니다 — 두 번 눌러 확인합니다.</div>';
+    h += '</section>';
+    return h;
+  }
+
+  function ensureCardView() {
+    var el = document.getElementById("v16CardView");
+    if (!el) {
+      el = document.createElement("div"); el.id = "v16CardView"; el.className = "v16-cv"; el.hidden = true;
+      el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "구조용 큰 글씨 비상 카드");
+      document.body.appendChild(el);
+    }
+    return el;
+  }
+  function openCardView() {
+    var el = ensureCardView(), c = S.card || blankCard(), any = hasAnyCard();
+    var combo = [c.birth, c.nat, (c.blood && c.blood !== "모름") ? c.blood + "형" : c.blood].filter(function (x) { return String(x || "").trim() !== ""; }).join(" · ");
+    var rows = [
+      ["성명", c.name, true],
+      ["생년월일 · 국적 · 혈액형", combo],
+      ["알레르기", c.allergy],
+      ["복용약", c.meds],
+      ["지병", c.cond],
+      ["비상연락처 1", c.contact1],
+      ["비상연락처 2", c.contact2],
+      ["보험사 · 증권번호", c.insurance],
+      ["여권번호 메모", c.passport]
+    ];
+    var body = any ? rows.map(function (r) {
+      var val = String(r[1] || "").trim();
+      return '<div class="v16-cv-row' + (r[2] ? " v16-cv-name" : "") + '"><span>' + esc(r[0]) + '</span><b' + (val ? "" : ' class="none"') + '>' + (val ? esc(val) : "미입력") + '</b></div>';
+    }).join("") : '<div class="v16-cv-empty"><b>입력된 정보가 없습니다</b><span>먼저 카드의 빈칸을 직접 입력한 뒤 다시 열어 주세요.</span></div>';
+    el.innerHTML = '<div class="v16-cv-top"><b>🪪 비상 의료·신분 카드</b><button type="button" class="v16-cv-close" data-v16cvclose aria-label="큰 글씨 카드 닫기">✕ 닫기</button></div>' +
+      '<div class="v16-cv-body">' + body + '</div>' +
+      '<div class="v16-cv-foot">🔒 이 화면은 이 기기에만 저장된 내용입니다 · 서버·외부 전송 없음 · 구조대원에게 이 화면을 보여 주세요</div>';
+    el.hidden = false; S.cvOpen = true;
+  }
+  function closeCardView() {
+    var el = document.getElementById("v16CardView");
+    if (el) { el.hidden = true; el.innerHTML = ""; }
+    S.cvOpen = false;
+  }
+  function cardSavedFlash() {
+    var el = $("v16SaveHint"); if (!el) return;
+    el.textContent = "✓ 저장됨 · 이 기기 전용";
+    clearTimeout(cardSavedFlash.t);
+    cardSavedFlash.t = setTimeout(function () { var e2 = $("v16SaveHint"); if (e2) e2.textContent = "저장됨 · 기기 전용"; }, 1800);
+  }
+
+  /* ══════════════ ② 72시간 배낭 ══════════════ */
+  function loadPack() {
+    var d = { people: 1, infant: false, pet: false, meds: false, checks: {} };
+    try {
+      var raw = JSON.parse(localStorage.getItem(PACK_KEY) || "null");
+      if (raw && typeof raw === "object") {
+        var p = parseInt(raw.people, 10); if (p >= 1 && p <= 6) d.people = p;
+        d.infant = !!raw.infant; d.pet = !!raw.pet; d.meds = !!raw.meds;
+        if (raw.checks && typeof raw.checks === "object") Object.keys(raw.checks).forEach(function (k) { if (raw.checks[k]) d.checks[k] = true; });
+      }
+    } catch (_) {}
+    return d;
+  }
+  function savePack() { try { localStorage.setItem(PACK_KEY, JSON.stringify(S.pack)); } catch (_) {} }
+  function calcPack(s) {
+    var p = s.people, inf = s.infant ? 1 : 0, pet = s.pet ? 1 : 0;
+    var water = p * 9 + inf * 3 + pet * 1.5;
+    var kcal = p * 6000 + inf * 3000 + pet * 1500;
+    return { waterL: water, bottles: Math.ceil(water / 0.5), kcal: kcal, bars: Math.ceil(kcal / 500), flashlights: p, batteries: p * 6, powerbanks: p, whistle: p, cash: p * 50000, blankets: p + inf, masks: p * 5 + inf * 5, docs: s.infant ? 2 : 1 };
+  }
+  function packItems(s) {
+    var c = calcPack(s), p = s.people, inf = s.infant ? 1 : 0;
+    var arr = [
+      { id: "water", ico: "💧", name: "식수", qty: c.waterL + " L", sub: "500mL 병 " + c.bottles + "개 기준 · 1인 3L/일(음용 2L + 위생 1L)" + (s.infant ? " · 영유아 +1L/일" : "") + (s.pet ? " · 반려동물 +0.5L/일" : "") },
+      { id: "food", ico: "🥫", name: "비상식량", qty: c.bars + "개", sub: "500 kcal 기준 · 총 약 " + num(c.kcal) + " kcal (성인 1인 2,000 kcal/일 × 3일" + (s.infant ? " · 영유아 +1,000 kcal/일" : "") + (s.pet ? " · 반려동물 +500 kcal/일" : "") + ")" },
+      { id: "purify", ico: "🧪", name: "정수 필터·정수약(이산화염소)", qty: "1세트", sub: "수돗물·빗물 등 안전한 물 확보용" },
+      { id: "light", ico: "🔦", name: "손전등(또는 헤드랜턴)", qty: p + "개", sub: "1인 1개 · 어두운 계단·대피로 필수" },
+      { id: "batt", ico: "🔋", name: "여분 건전지(AA/AAA)", qty: (p * 6) + "개", sub: "손전등·라디오 3일분 (1인 6개 기준)" },
+      { id: "power", ico: "🔌", name: "보조배터리(20,000mAh 이상)", qty: p + "개", sub: "휴대폰 1인 3~4회 충전 · 케이블 포함" },
+      { id: "first", ico: "🩹", name: "구급낭", qty: "1세트", sub: "붕대·소독약·진통제·가위·장갑·체온계" + (s.meds ? " · 개인 상비약 3일분 " + p + "인분 포함" : "") },
+      { id: "whistle", ico: "📣", name: "호루라기", qty: p + "개", sub: "1인 1개 · 3회 짧게 불기 (구조 신호)" },
+      { id: "radio", ico: "📻", name: "수신기 라디오", qty: "1대", sub: "정전·통신 두절 시 재난방송 청취 (여분 건전지 포함)" },
+      { id: "cash", ico: "💵", name: "소액 현금", qty: "₩" + num(c.cash), sub: "1인 ₩50,000 · 1,000·5,000·10,000원 소액권 (ATM·카드 중단 대비)" },
+      { id: "blanket", ico: "🧣", name: "담요·비상은박시트", qty: c.blankets + "장", sub: "1인 1장" + (s.infant ? " · 영유아 여분 1장" : "") + " · 저체온증 예방" },
+      { id: "docs", ico: "🪪", name: "신분증·서류 사본(방수 봉투)", qty: c.docs + "세트", sub: "여권·신분증·보험증권·비상연락처 사본" + (s.infant ? " · 영유아 서류 1세트 추가" : "") },
+      { id: "mask", ico: "😷", name: "KF94·보건용 마스크", qty: c.masks + "장", sub: "3일분 1인 5장 기준" + (s.infant ? " · 영유아용 5장" : "") + " · 화재 연기·미세먼지" }
+    ];
+    if (s.infant) arr.push({ id: "infant", ico: "🍼", name: "영유아 용품", qty: "3일분", sub: "분유·이유식 3일분 · 기저귀 18~24장 · 물티슈 · 젖병 · 여벌 옷 · 체온계" });
+    if (s.pet) arr.push({ id: "pet", ico: "🐾", name: "반려동물 용품", qty: "3일분", sub: "사료 3일분 · 물 1.5L · 목줄·케이지 · 배변봉투 · 현지 동물병원 연락처" });
+    if (s.meds) arr.push({ id: "meds", ico: "💊", name: "개인 상비약 3일분", qty: p + "인분", sub: "정기 복용약·처방전 사본 · 알레르기 메모" });
+    return arr;
+  }
+  function packDone() { var items = packItems(S.pack), d = 0; items.forEach(function (it) { if (S.pack.checks[it.id]) d++; }); return { done: d, total: items.length }; }
+  function updatePackProgress() {
+    var c = packDone(), txt = $("v16BkProgTxt"), bar = $("v16BkBar");
+    if (txt) txt.textContent = c.done + " / " + c.total + " 완료";
+    if (bar) bar.style.width = Math.round((c.total ? c.done / c.total : 0) * 100) + "%";
+    return c;
+  }
+  function packHTML() {
+    var s = S.pack, c = calcPack(s), items = packItems(s), done = packDone();
+    var h = '<section class="v16-sec" id="v16PackSec">';
+    h += '<div class="v16-h">🎒 72시간 비상 생존 배낭 계산기 <small>인원수별 자동 계산 · 이 기기 저장</small></div>';
+    h += '<div class="v16-pplrow"><span>인원수</span><button type="button" class="v16-step" data-v16ppl="-1" aria-label="인원수 1명 줄이기"' + (s.people <= 1 ? " disabled" : "") + '>−</button><b class="v16-pplval" id="v16PplVal" aria-live="polite">' + s.people + '명</b><button type="button" class="v16-step" data-v16ppl="1" aria-label="인원수 1명 늘리기"' + (s.people >= 6 ? " disabled" : "") + '>＋</button><span class="v16-note">1~6명</span></div>';
+    h += '<div class="v16-tglrow" role="group" aria-label="추가 조건 토글">' +
+      '<button type="button" class="v16-tgl" data-v16tgl="infant" aria-pressed="' + (s.infant ? "true" : "false") + '">👶 영유아</button>' +
+      '<button type="button" class="v16-tgl" data-v16tgl="pet" aria-pressed="' + (s.pet ? "true" : "false") + '">🐾 반려동물</button>' +
+      '<button type="button" class="v16-tgl" data-v16tgl="meds" aria-pressed="' + (s.meds ? "true" : "false") + '">💊 상비약</button></div>';
+    h += '<div class="v16-sumgrid" aria-label="자동 계산 요약">' +
+      '<div class="v16-sum"><small>💧 물 (72시간)</small><b>' + c.waterL + ' L</b></div>' +
+      '<div class="v16-sum"><small>🍚 식량 (72시간)</small><b>' + num(c.kcal) + ' kcal</b></div>' +
+      '<div class="v16-sum"><small>🔦 손전등 / 🔋 건전지</small><b>' + c.flashlights + '개 / ' + c.batteries + '개</b></div>' +
+      '<div class="v16-sum"><small>🔌 보조배터리</small><b>' + c.powerbanks + '개</b></div>' +
+      '<div class="v16-sum"><small>📣 호루라기</small><b>' + c.whistle + '개</b></div>' +
+      '<div class="v16-sum"><small>💵 소액 현금</small><b>₩' + num(c.cash) + '</b></div>' +
+      '<div class="v16-sum"><small>🧣 담요·은박시트</small><b>' + c.blankets + '장</b></div>' +
+      '<div class="v16-sum"><small>🪪 서류 사본</small><b>' + c.docs + '세트</b></div>' +
+      '<div class="v16-sum"><small>😷 마스크</small><b>' + c.masks + '장</b></div>' +
+      '<div class="v16-sum"><small>🩹 구급낭</small><b>1세트</b></div>' +
+      '</div>';
+    h += '<div class="v16-prog"><span id="v16BkProgTxt">' + done.done + ' / ' + done.total + ' 완료</span><i><b id="v16BkBar" style="width:' + Math.round((done.total ? done.done / done.total : 0) * 100) + '%"></b></i></div>';
+    h += '<div class="v16-bk-list" id="v16BkList">' + items.map(function (it) {
+      var on = !!s.checks[it.id];
+      return '<label class="v16-bk-row' + (on ? " done" : "") + '"><input type="checkbox" data-v16chk="' + it.id + '"' + (on ? " checked" : "") + ' aria-label="' + esc(it.name) + ' 준비 완료"><span class="v16-bk-ico" aria-hidden="true">' + it.ico + '</span><span class="v16-bk-txt"><b>' + esc(it.name) + ' <em>' + esc(it.qty) + '</em></b><small>' + esc(it.sub) + '</small></span></label>';
+    }).join("") + '</div>';
+    h += '<div class="v16-btnrow"><button type="button" class="v16-btn" data-v16bkreset>↺ 체크리스트 초기화</button></div>';
+    h += '<div class="v16-note">※ 성인 1인 기준 일반 권고치(추정)로 계산한 참고값입니다 — 기저질환·활동량·기후에 따라 조정하세요. 체크 상태와 인원 설정은 이 기기(localStorage)에만 저장됩니다.</div>';
+    h += '</section>';
+    return h;
+  }
+
+  /* ══════════════ ③ 구조 신호음 + GPS 구조 문자 ══════════════ */
+  var TONES = [{ f: 3200, ms: 450 }, { f: 2500, ms: 450 }, { f: 3200, ms: 350 }, { f: 0, ms: 550 }];
+  var CYCLE_MS = 1800, MAX_GAIN = 0.5;
+
+  function buildSirenWav() {
+    var sr = S.siren;
+    if (sr.wav) return sr.wav;
+    var rate = 22050, totalMs = 0; TONES.forEach(function (t) { totalMs += t.ms; });
+    var n = Math.floor(rate * totalMs / 1000);
+    var buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf);
+    function wr(o, s) { for (var i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); }
+    wr(0, "RIFF"); dv.setUint32(4, 36 + n * 2, true); wr(8, "WAVE"); wr(12, "fmt "); dv.setUint32(16, 16, true);
+    dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, rate, true); dv.setUint32(28, rate * 2, true);
+    dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); wr(36, "data"); dv.setUint32(40, n * 2, true);
+    var pos = 0, fadeIn = Math.floor(rate * 0.012), fadeOut = Math.floor(rate * 0.02);
+    TONES.forEach(function (tn) {
+      var cnt = Math.floor(rate * tn.ms / 1000);
+      for (var i = 0; i < cnt; i++) {
+        var v = 0;
+        if (tn.f > 0) {
+          var env = 1;
+          if (i < fadeIn) env = i / fadeIn; else if (i > cnt - fadeOut) env = (cnt - i) / fadeOut;
+          v = Math.round(Math.sin(2 * Math.PI * tn.f * i / rate) * 0.6 * env * 32767);
+        }
+        dv.setInt16(44 + (pos + i) * 2, v, true);
+      }
+      pos += cnt;
+    });
+    var bytes = new Uint8Array(buf), bin = "";
+    for (var j = 0; j < bytes.length; j += 4096) bin += String.fromCharCode.apply(null, bytes.subarray(j, Math.min(bytes.length, j + 4096)));
+    sr.wav = "data:audio/wav;base64," + btoa(bin);
+    sr.wavBytes = bytes.length; sr.wavRate = rate;
+    return sr.wav;
+  }
+  function ensureStopBar() {
+    var bar = document.getElementById("v16StopBar");
+    if (!bar) {
+      bar = document.createElement("div"); bar.id = "v16StopBar"; bar.hidden = true;
+      bar.innerHTML = '<button type="button" data-v16sirenstop aria-label="구조 신호음 정지"><span aria-hidden="true">■</span> 구조 신호음 정지 <small>(어디서든 즉시 정지)</small></button>';
+      document.body.appendChild(bar);
+    }
+    return bar;
+  }
+  function showStopBar(on) { var bar = ensureStopBar(); bar.hidden = !on; }
+  function requestWake() { try { if (navigator.wakeLock && navigator.wakeLock.request) navigator.wakeLock.request("screen").then(function (s) { S.siren.wake = s; }).catch(function () {}); } catch (_) {} }
+  function releaseWake() { try { if (S.siren.wake && S.siren.wake.release) S.siren.wake.release(); } catch (_) {} S.siren.wake = null; }
+
+  function waCycle(runId) {
+    var sr = S.siren; if (!sr.playing || runId !== sr.runId) return;
+    try {
+      var ctx = sr.ctx, t = ctx.currentTime + 0.04;
+      TONES.forEach(function (tn) {
+        var dur = tn.ms / 1000;
+        if (tn.f > 0) {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = "sine"; o.frequency.setValueAtTime(tn.f, t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.linearRampToValueAtTime(1, t + 0.012);
+          g.gain.setValueAtTime(1, t + dur - 0.022);
+          g.gain.linearRampToValueAtTime(0.0001, t + dur - 0.002);
+          o.connect(g); g.connect(sr.master);
+          o.start(t); o.stop(t + dur + 0.02);
+          sr.nodes.push(o);
+          if (sr.nodes.length > 16) { var old = sr.nodes.splice(0, 8); old.forEach(function (x) { try { x.disconnect(); } catch (_) {} }); }
+        }
+        t += dur;
+      });
+    } catch (_) {}
+    sr.timers.push(setTimeout(function () { waCycle(runId); }, CYCLE_MS));
+  }
+  function stopSiren(silent) {
+    var sr = S.siren; sr.runId++; var was = sr.playing; sr.playing = false;
+    sr.timers.forEach(function (id) { clearTimeout(id); }); sr.timers = [];
+    if (sr.audio) { try { sr.audio.pause(); sr.audio.currentTime = 0; } catch (_) {} sr.audio = null; }
+    if (sr.master) { try { sr.master.gain.value = 0; sr.master.disconnect(); } catch (_) {} sr.master = null; }
+    sr.nodes.forEach(function (o) { try { o.stop(); o.disconnect(); } catch (_) {} }); sr.nodes = [];
+    sr.mode = null; releaseWake(); showStopBar(false); updateSirenUI();
+    if (was && !silent) toast("⏹ 구조 신호음을 정지했습니다");
+  }
+  function startSiren(forceMode) {
+    var sr = S.siren;
+    stopSiren(true);
+    sr.playing = true; sr.runId++; var runId = sr.runId;
+    requestWake();
+    var mode = null;
+    if (forceMode !== "wav") {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          if (!sr.ctx) sr.ctx = new AC();
+          if (sr.ctx.state === "suspended" && sr.ctx.resume) { try { sr.ctx.resume(); } catch (_) {} }
+          if (sr.ctx.state === "running") mode = "webaudio";
+        }
+      } catch (_) { mode = null; }
+    }
+    if (mode === "webaudio") {
+      try {
+        sr.master = sr.ctx.createGain(); sr.master.gain.value = MAX_GAIN * sr.vol; sr.master.connect(sr.ctx.destination);
+        sr.mode = "webaudio"; waCycle(runId);
+      } catch (_) { mode = null; sr.mode = null; }
+    }
+    if (mode !== "webaudio") {
+      try {
+        var a = new Audio();
+        a.src = buildSirenWav(); a.loop = true; a.preload = "auto"; a.volume = sr.vol; a.setAttribute("playsinline", "");
+        sr.audio = a; sr.mode = "wav";
+        var p = a.play(); if (p && p.catch) p.catch(function () {});
+      } catch (_) { sr.audio = null; sr.mode = "wav"; }
+    }
+    showStopBar(true); updateSirenUI();
+  }
+  function updateSirenUI() {
+    var el = $("v16SirenState"); if (!el) return;
+    var sr = S.siren;
+    if (sr.playing) {
+      el.className = "v16-status on";
+      el.innerHTML = sr.mode === "webaudio"
+        ? "🔊 <b>재생 중</b> — 3.2kHz ↔ 2.5kHz 교대 구조 신호음 (WebAudio) · ■ 정지 버튼을 누르면 즉시 멈춥니다"
+        : "🔊 <b>재생 중</b> — 3.2kHz ↔ 2.5kHz 교대 구조 신호음 (PCM WAV · iOS 호환) · ■ 정지 버튼을 누르면 즉시 멈춥니다";
+    } else {
+      el.className = "v16-status";
+      el.innerHTML = "대기 중 — 버튼을 누르면 3.2kHz ↔ 2.5kHz 구조 신호음이 울립니다.";
+    }
+    var sb = document.querySelector("#v8SosBody [data-v16sirenstart]"); if (sb) sb.setAttribute("aria-pressed", sr.playing ? "true" : "false");
+  }
+
+  function nowLocal() {
+    try { var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
+    catch (_) { return ""; }
+  }
+  function buildSms(withGeo) {
+    var lines = ["🆘 긴급 구조 요청 (SOS)"];
+    if (withGeo && S.geo) {
+      var la = S.geo.lat.toFixed(5), ln = S.geo.lng.toFixed(5);
+      lines.push("현재 좌표: " + la + ", " + ln + (S.geo.acc ? " (±" + Math.round(S.geo.acc) + "m)" : ""));
+      lines.push("지도: https://maps.google.com/?q=" + la + "," + ln);
+    } else {
+      lines.push("현재 위치: (좌표 없음 — 위치를 직접 적어 주세요) ____");
+    }
+    lines.push("시각: " + nowLocal());
+    if (S.incMed) { var ms = medSummary(); lines.push(ms ? "의료: " + ms : "의료: (카드에 입력된 의료 정보 없음)"); }
+    return lines.join("\n");
+  }
+  function currentSms() { if (S.geo) return buildSms(true); if (S.nogeoDraft) return buildSms(false); return ""; }
+  function smsAreaHTML() {
+    var h = "";
+    if (S.geoBusy) return '<div class="v16-status" id="v16GpsState" aria-live="polite">📍 위치 확인 중… (최대 10초)</div>';
+    var msg = currentSms();
+    if (S.geo) h += '<div class="v16-status" id="v16GpsState" aria-live="polite">✅ <b>위치 확인 완료</b> — 좌표와 구글맵 링크를 문자 초안에 넣었습니다.</div>';
+    else if (S.geoErr === "denied") h += '<div class="v16-status err" id="v16GpsState" aria-live="polite">⛔ <b>위치 권한이 거부되었습니다</b> — 브라우저·기기 설정에서 위치 권한을 허용한 뒤 다시 시도하거나, <b>좌표 없이</b> 초안을 만들어 위치를 직접 적어 보내세요.</div>';
+    else if (S.geoErr === "unsupported") h += '<div class="v16-status err" id="v16GpsState" aria-live="polite">⛔ 이 브라우저는 위치 기능을 지원하지 않습니다 — <b>좌표 없이</b> 초안을 만들어 보세요.</div>';
+    else if (S.geoErr) h += '<div class="v16-status err" id="v16GpsState" aria-live="polite">⛔ <b>위치를 확인하지 못했습니다</b> (실내·건물 음영·시간 초과) — 하늘이 트인 곳에서 다시 시도하거나, <b>좌표 없이</b> 초안을 만드세요.</div>';
+    if (S.geoErr) h += '<div class="v16-btnrow"><button type="button" class="v16-btn acc" data-v16gpsretry>📍 다시 시도</button><button type="button" class="v16-btn" data-v16smsnogeo>✉ 좌표 없이 초안 만들기</button></div>';
+    if (msg) {
+      h += '<pre class="v16-pre" id="v16SmsPreview" aria-label="구조 문자 초안">' + esc(msg) + '</pre>';
+      h += '<div class="v16-btnrow"><a class="v16-btn ok big" id="v16SmsLink" href="' + esc("sms:?body=" + encodeURIComponent(msg)) + '">💬 문자 앱 열기 (본문 자동 입력)</a></div>';
+      h += '<div class="v16-btnrow"><button type="button" class="v16-btn" data-v16smscopy>📋 문자 전체 복사</button>' + (S.geo ? '<a class="v16-btn" id="v16SmsMap" href="' + esc("https://maps.google.com/?q=" + S.geo.lat.toFixed(5) + "," + S.geo.lng.toFixed(5)) + '" target="_blank" rel="noopener noreferrer">🗺 좌표 지도 열기</a>' : "") + '</div>';
+    } else if (!S.geoErr) {
+      h += '<div class="v16-status" id="v16GpsState" aria-live="polite">문자 초안이 여기에 나타납니다 — 위 <b>📍 버튼</b>을 누르면 위치를 한 번 조회합니다.</div>';
+    }
+    h += '<div class="v16-note">💬 <b>보내는 법</b> — ' + (msg ? '<b>문자 앱 열기</b>를 누르면 메시지 앱에 본문이 채워집니다 (아이폰에서 본문이 비어 있으면 <b>문자 전체 복사</b> 후 붙여넣기). ' : '') + '긴급 구조는 <b>119(한국)·현지 긴급번호</b>로 전화·문자, 가족·지인에게는 문자 앱으로 전송하세요. 문자 앱으로 이동하면 이 앱은 백그라운드로 갑니다.</div>';
+    return h;
+  }
+  function rerenderSmsArea() { var a = $("v16SmsArea"); if (a) a.innerHTML = smsAreaHTML(); }
+  function gpsTap() {
+    S.geoErr = null; S.nogeoDraft = false;
+    if (!navigator.geolocation) { S.geo = null; S.geoErr = "unsupported"; S.geoBusy = false; rerenderSmsArea(); return; }
+    S.geoBusy = true; rerenderSmsArea();
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        S.geoBusy = false;
+        S.geo = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 0 };
+        S.geoErr = null; rerenderSmsArea();
+        toast("📍 현재 좌표로 구조 문자 초안을 만들었습니다");
+      }, function (err) {
+        S.geoBusy = false; S.geo = null; S.geoErr = (err && err.code === 1) ? "denied" : "unavailable";
+        rerenderSmsArea();
+      }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+    } catch (_) { S.geoBusy = false; S.geoErr = "unavailable"; rerenderSmsArea(); }
+  }
+  function copyText(txt) {
+    var done = function () { toast("📋 문자 초안을 복사했습니다"); };
+    var fb = function () {
+      try { var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done(); } catch (_) { toast("복사하지 못했습니다 — 초안을 길게 눌러 직접 복사하세요"); }
+    };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fb); else fb(); } catch (_) { fb(); }
+  }
+
+  function rescueHTML() {
+    var h = '';
+    h += '<section class="v16-sec" id="v16SirenSec">';
+    h += '<div class="v16-h">📣 고음 구조 신호음 <small>2.5~3.2 kHz 교대 · 100% 오프라인</small></div>';
+    h += '<div class="v16-warn">⚠️ <b>청력 보호</b> — 3.2kHz·2.5kHz의 고음은 <b>귀 바로 옆에서 크게 듣지 마세요</b>. 소리가 잘 안 들리는 곳에서 <b>2m 이상 떨어뜨려</b> 사용하고 아이·반려동물 근처에서는 줄이세요. 실제 구조 요청은 먼저 <b>119·112(또는 현지 긴급번호)</b>로.</div>';
+    h += '<div class="v16-btnrow"><button type="button" class="v16-btn bad big" data-v16sirenstart aria-pressed="false">📣 구조 신호음 시작 (3.2↔2.5kHz)</button></div>';
+    h += '<div class="v16-btnrow"><button type="button" class="v16-btn big" data-v16sirenstop>■ 정지</button><label class="v16-vollbl">음량 <select id="v16Vol" class="v16-sel v16-vol" aria-label="구조 신호음 음량"><option value="0.5">중간</option><option value="0.8" selected>큼</option><option value="1">최대</option></select></label></div>';
+    h += '<div class="v16-status" id="v16SirenState" aria-live="polite">대기 중 — 버튼을 누르면 3.2kHz ↔ 2.5kHz 구조 신호음이 울립니다.</div>';
+    h += '<div class="v16-note">🔊 <b>작동 방식</b> — 가능하면 WebAudio로 합성(3.2kHz 0.45초 ↔ 2.5kHz 0.45초 → 3.2kHz 0.35초 → 0.55초 쉼, 1.8초 반복)하고, 아이폰 사파리 등에서 AudioContext가 막히면 <b>PCM WAV &lt;audio&gt;</b>로 자동 전환합니다. 재생 중에는 <b>화면 어디서든 ■ 정지 바</b>가 표시됩니다. 아이폰 <b>무음 스위치가 켜져 있으면 &lt;audio&gt;도 무음</b>이 될 수 있습니다.</div>';
+    h += '</section>';
+    h += '<section class="v16-sec" id="v16SmsSec">';
+    h += '<div class="v16-h">📍 원터치 GPS 구조 문자 자동 완성 <small>버튼을 누를 때만 위치 조회</small></div>';
+    h += '<div class="v16-note">🔒 이 버튼을 <b>직접 누를 때만</b> 기기 위치(GPS)를 한 번 조회해 문자 초안에 넣습니다. 위치는 서버로 전송되지 않으며, 문자는 사용자가 직접 전송합니다.</div>';
+    h += '<div class="v16-btnrow"><button type="button" class="v16-btn acc big" data-v16gps>📍 현재 좌표 넣어 문자 작성</button></div>';
+    h += '<label class="v16-chkrow"><input type="checkbox" id="v16IncMed"' + (S.incMed ? ' checked' : '') + '><span>🪪 의료 요약 포함 (의료·신분 카드에 <b>직접 입력한</b> 내용만: 혈액형·알레르기·복용약·지병)</span></label>';
+    h += '<div id="v16SmsArea">' + smsAreaHTML() + '</div>';
+    h += '</section>';
+    return h;
+  }
+
+  /* ══════════════ ④ 위성 SOS ══════════════ */
+  var SAT_COUNTRIES = [
+    { cc: "kr", flag: "🇰🇷", name: "대한민국", ok: false, badge: "미지원", lines: ["Apple 공식 지원국 21개국에 없음 — 아이폰 14+·Apple Watch Ultra 3+ 모두 국내에서는 위성 SOS 사용 불가", "국내 통신사(KT·SKT·LGU+) 위성 문자 서비스 없음 · 과기정통부 제도 정비 중(상용화 일정 미확정)", "※ 스타링크 한국 서비스는 접시형 위성 인터넷으로 스마트폰 위성 직접 연결(D2D)과 다름"] },
+    { cc: "us", flag: "🇺🇸", name: "미국", ok: true, badge: "지원", lines: ["긴급번호 <b>911</b> · 최소 iOS <b>16.1+</b>", "위성 메시지(친구·가족)·긴급출동(Roadside)도 지원", "Galaxy: T-Mobile(T-Satellite·Starlink)·Verizon(eSOS·문자) 통신사 서비스"] },
+    { cc: "jp", flag: "🇯🇵", name: "일본", ok: true, badge: "지원", lines: ["긴급번호 <b>110 · 118 · 119</b> · 최소 iOS <b>17.6+</b>", "위성 메시지(친구·가족) 지원 4개국(미·캐·멕·일) 중 하나", "Galaxy: KDDI(S22 이후 플래그십·일부 A) · SoftBank·docomo 2026년 지원"] },
+    { cc: "uk", flag: "🇬🇧", name: "영국", ok: true, badge: "지원", lines: ["긴급번호 <b>999 · 112</b> · 최소 iOS <b>16.2+</b>", "긴급출동(Roadside) 지원국(호주·미국·영국)", "Galaxy: Virgin Media O2 지원 · Vodafone 준비 중"] },
+    { cc: "de", flag: "🇩🇪", name: "독일", ok: true, badge: "지원", lines: ["긴급번호 <b>112 · 110</b> · 최소 iOS <b>16.2+</b>", "위성 메시지(일반 문자)·긴급출동은 미지원(긴급 SOS만)"] }
+  ];
+  var SAT_OTHER = ["안도라", "호주", "오스트리아", "벨기에", "캐나다", "프랑스", "아이슬란드", "아일랜드", "이탈리아", "룩셈부르크", "멕시코", "네덜란드", "뉴질랜드", "노르웨이", "포르투갈", "스페인", "스위스"];
+  var SAT_CHECKS = [
+    ["model", "내 아이폰이 <b>iPhone 14 또는 이후 모델</b>인지 확인 — 설정 → 일반 → 정보 → 모델 이름"],
+    ["ios", "<b>최신 iOS로 업데이트</b> — 설정 → 일반 → 소프트웨어 업데이트 (국가별 최소 버전: 미·캐 16.1 / 독·영·프·아일 16.2 / 호주 등 16.4 / 일본 17.6 / 멕시코 18.4 / 안도라·아이슬란드·노르웨이 26.4)"],
+    ["buy", "<b>구입 국가 확인</b> — 한국에서 산 iPhone 14+는 지원국에서 여행자로 사용 가능 (중국 본토·러시아·벨라루스·카자흐스탄·키르기스스탄·아르메니아 구매 불가 · 홍콩·마카오는 iPhone 16e 이후만)"],
+    ["demo", "<b>설정 → 긴급 구조 요청 → '위성을 통한 긴급 구조 요청 데모' 체험</b> — 데모는 위성 지원 국가에서만 가능(한국에서는 메뉴·데모가 표시되지 않을 수 있음)"],
+    ["med", "<b>의료 정보(Medical ID)·긴급 연락처 설정</b> — 설정 → 개인정보 보호 및 보안 → 의료 정보 · 위성 연결 시 구조대원과 자동 공유"],
+    ["map", "<b>오프라인 지도 다운로드</b> — Google 지도·Apple 지도에 지원 지역을 미리 저장 (위성 연결 중에는 지도 타일을 내려받을 수 없음)"],
+    ["sky", "<b>사용 조건 숙지</b> — 하늘·지평선이 트인 야외에서만 연결(나무·건물·협곡은 차단 · 메시지 1건에 30초 이상 소요). 현지 긴급번호로 먼저 전화 시도 후 연결 실패 시 위성 문자"],
+    ["free", "<b>무료 기간 확인</b> — iPhone 14+ 활성화 후 2년 무료, 이후 유료 전환 가능 (Apple 공지 확인)"]
+  ];
+  var SAT_SRC = [
+    ["Apple 지원 — iPhone에서 위성을 통한 긴급 구조 요청 (2026-10-05 개정)", "https://support.apple.com/ko-kr/101573"],
+    ["Apple 지원 — iPhone을 위성에 연결하기 (2026-09-30 개정)", "https://support.apple.com/ko-kr/105097"],
+    ["Apple 지원 — 이동통신사가 제공하는 iPhone의 위성 기능 (2026-09-18 개정)", "https://support.apple.com/ko-kr/122339"],
+    ["Samsung Newsroom — Galaxy 위성 통신 지원 확대 (2026-02-27)", "https://news.samsung.com/global/samsung-brings-satellite-communication-support-to-galaxy-smartphones-across-the-globe"]
+  ];
+  function loadSat() {
+    var d = { checks: {} };
+    try {
+      var raw = JSON.parse(localStorage.getItem(SAT_KEY) || "null");
+      if (raw && typeof raw === "object" && raw.checks && typeof raw.checks === "object") Object.keys(raw.checks).forEach(function (k) { if (raw.checks[k]) d.checks[k] = true; });
+    } catch (_) {}
+    return d;
+  }
+  function saveSat() { try { localStorage.setItem(SAT_KEY, JSON.stringify({ checks: S.sat.checks })); } catch (_) {} }
+  function updateSatProgress() {
+    var done = SAT_CHECKS.filter(function (c) { return S.sat.checks[c[0]]; }).length;
+    var txt = $("v16SatProgTxt"), bar = $("v16SatBar");
+    if (txt) txt.textContent = done + " / " + SAT_CHECKS.length + " 완료";
+    if (bar) bar.style.width = Math.round(done / SAT_CHECKS.length * 100) + "%";
+    return { done: done, total: SAT_CHECKS.length };
+  }
+  function satHTML() {
+    var sd = SAT_CHECKS.filter(function (c) { return S.sat.checks[c[0]]; }).length;
+    var h = '';
+    h += '<section class="v16-sec" id="v16SatSec">';
+    h += '<div class="v16-h">🛰️ 위성 SOS 국가별 지원 안내 <small>2026-12 Apple·삼성 공식 기준</small></div>';
+    h += '<div class="v16-sat-kr"><b class="v16-sat-big">🇰🇷 대한민국 국내: 위성 SOS 미지원</b><small>아이폰 14 이후·Apple Watch Ultra 3 이후·Galaxy S25/S26 모두 <b>한국 안에서는 위성 SOS를 쓸 수 없습니다</b>. 해외 지원국에 여행 중일 때만 아이폰 14+에서 사용 가능합니다.</small></div>';
+    h += '<div class="v16-note">📋 <b>아이폰 14 이후 (Emergency SOS via satellite)</b> — Apple 공식 지원 21개국</div>';
+    h += '<div class="v16-sat-cards">' + SAT_COUNTRIES.map(function (c) {
+      return '<div class="v16-sat-card ' + (c.ok ? "ok" : "no") + '" data-v16satcc="' + c.cc + '"><span class="v16-sat-flag" aria-hidden="true">' + c.flag + '</span><span class="v16-sat-main"><span class="v16-sat-top"><b>' + c.name + '</b><span class="v16-pill ' + (c.ok ? "ok" : "no") + '">' + (c.ok ? "✓ " : "✕ ") + c.badge + '</span></span>' + c.lines.map(function (l) { return '<small>' + l + '</small>'; }).join("") + '</span></div>';
+    }).join("") + '</div>';
+    h += '<details class="v16-acc"><summary><span>🌍 그 외 지원국 ' + SAT_OTHER.length + '개국 + 국가별 최소 iOS</span><span aria-hidden="true">▾</span></summary><div class="v16-acc-body"><div class="v16-note">' + SAT_OTHER.join(" · ") + '</div><div class="v16-note">최소 iOS: 미·캐 16.1 / 프랑스·독일·아일랜드·영국 16.2 / 호주·오스트리아·벨기에·이탈리아·룩셈부르크·네덜란드·뉴질랜드·포르투갈·스페인·스위스 16.4 / 일본 17.6 / 멕시코 18.4 / 안도라·아이슬란드·노르웨이 26.4</div><div class="v16-note">긴급번호 예: 호주 000 · 캐나다·멕시코 911 · 프랑스 112·15·17·18·114·119·191·196 · 이탈리아 112·113·115·118·1530 · 스페인·스위스 등 112 · 뉴질랜드 111 · 노르웨이 110·112·113</div></div></details>';
+    h += '<div class="v16-acc"><div class="v16-acc-body" style="padding-top:8px"><div class="v16-note">📱 <b>갤럭시(삼성) 위성 통신</b> — 삼성 자체 서비스가 아니라 <b>해외 통신사 서비스</b>입니다. 미국 T-Mobile(T-Satellite·Starlink T911: Galaxy S21 이후 출시 플래그십·일부 A) · Verizon(eSOS·문자: S25 이후 플래그십) · AT&amp;T 준비 중 / 일본 KDDI(S22 이후·일부 A, 2025~) · SoftBank·docomo 2026년 / 영국 Virgin Media O2·Vodafone 준비 중. <b>한국 통신사는 없으며</b>, 한국에서 산 갤럭시를 해외에서 위성으로 쓸 수 있다는 공식 안내도 없습니다(미확인).</div><div class="v16-note">⌚ <b>Apple Watch Ultra 3 이후</b> — 같은 21개국에서 위성 긴급 구조 요청 가능(한국 미지원). 위성 메시지·나의 찾기 위성 기능은 지원국이 더 적습니다.</div></div></div>';
+    h += '</section>';
+    h += '<section class="v16-sec" id="v16SatChkSec">';
+    h += '<div class="v16-h">✈️ 아이폰 14+ 출발 전 체크리스트 <small>탭하면 완료 · 이 기기 저장</small></div>';
+    h += '<div class="v16-prog"><span id="v16SatProgTxt">' + sd + ' / ' + SAT_CHECKS.length + ' 완료</span><i><b id="v16SatBar" style="width:' + Math.round(sd / SAT_CHECKS.length * 100) + '%"></b></i></div>';
+    h += SAT_CHECKS.map(function (c) {
+      var on = !!S.sat.checks[c[0]];
+      return '<label class="v16-chkrow' + (on ? " done" : "") + '"><input type="checkbox" data-v16sat="' + c[0] + '"' + (on ? " checked" : "") + ' aria-label="출발 전 체크"><span>' + c[1] + '</span></label>';
+    }).join("");
+    h += '<div class="v16-btnrow"><button type="button" class="v16-btn" data-v16satreset>↺ 체크리스트 초기화</button></div>';
+    h += '<div class="v16-src">' + SAT_SRC.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">📎 ' + esc(s[0]) + ' ↗</a>'; }).join("") + '</div>';
+    h += '<div class="v16-note">※ 2026-12-22 확인. 지원 국가·통신사·요금은 규제 승인과 시장 상황에 따라 자주 바뀝니다 — 출국 전 Apple·삼성 공식 페이지에서 최신 목록을 꼭 다시 확인하세요. 위성 연결이 안 되면 <b>119·현지 긴급번호·구조 신호음·모스부호</b>를 사용하세요.</div>';
+    h += '</section>';
+    return h;
+  }
+
+  /* ══════════════ 탭/패널 렌더 ══════════════ */
+  var SUBS = [["card", "의료·신분 카드", "🪪"], ["pack", "72시간 배낭", "🎒"], ["rescue", "구조음·GPS 문자", "📣"], ["sat", "위성 SOS", "🛰️"]];
+
+  function panelHTML() {
+    if (!S.card) S.card = loadCard();
+    if (!S.pack) S.pack = loadPack();
+    if (!S.sat) S.sat = loadSat();
+    if (S.sub === "pack") return packHTML();
+    if (S.sub === "rescue") return rescueHTML();
+    if (S.sub === "sat") return satHTML();
+    return cardHTML();
+  }
+  function renderPanel() {
+    var pnl = $("v16SurvPanel"); if (!pnl) return;
+    pnl.innerHTML = panelHTML();
+    if (S.sub === "rescue") updateSirenUI();
+  }
+  function tabHTML() {
+    if (!S.card) S.card = loadCard();
+    if (!S.pack) S.pack = loadPack();
+    if (!S.sat) S.sat = loadSat();
+    var h = '<div class="v16-wrap">';
+    h += '<div class="v16-subtabs" role="tablist" aria-label="생존 도구 4가지">' + SUBS.map(function (s) {
+      return '<button type="button" class="v16-subtab' + (S.sub === s[0] ? " on" : "") + '" role="tab" aria-selected="' + (S.sub === s[0]) + '" data-v16sub="' + s[0] + '"><i aria-hidden="true">' + s[2] + '</i><span>' + s[1] + '</span></button>';
+    }).join("") + '</div>';
+    h += '<div id="v16SurvPanel" class="v16-panel">' + panelHTML() + '</div>';
+    h += '</div>';
+    return h;
+  }
+  function afterRender() {
+    if (S.sub === "rescue") updateSirenUI();
+    showStopBar(!!S.siren.playing);
+  }
+  function switchSub(k) {
+    if (!k) return;
+    if (k !== "rescue") stopSiren(true);
+    S.sub = k;
+    document.querySelectorAll("#v8SosBody [data-v16sub]").forEach(function (b) { var on = b.getAttribute("data-v16sub") === k; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+    renderPanel();
+  }
+  function closeAll() { stopSiren(true); closeCardView(); }
+
+  /* ══════════════ 병원·비용 탭 gap-fill (구글맵 + 여행자보험 영수증 체크) ══════════════ */
+  function medMapURL(cc) {
+    var q = {
+      kr: "24시간+약국+응급실",
+      jp: "救急外来+夜間救急+薬局",
+      uk: "A%26E+emergency+department+late+night+pharmacy",
+      us: "emergency+room+24+hour+pharmacy",
+      de: "Notaufnahme+Notdienst+Apotheke"
+    };
+    return "https://www.google.com/maps/search/" + (q[cc] || q.kr);
+  }
+  function effMedCc(cc) {
+    if (cc && cc !== "kr") return cc;
+    try { var sel = document.getElementById("v8SosCountry"); var v = sel ? sel.value : ""; if (v && v !== "kr") return v; } catch (_) {}
+    return "kr";
+  }
+  window.v16MedGapHTML = function (cc) {
+    var eff = effMedCc(cc);
+    var qlabel = { kr: "24시간 약국·응급실", jp: "救急外来·夜間救急·薬局", uk: "A&E·late-night pharmacy", us: "emergency room·24 hour pharmacy", de: "Notaufnahme·Notdienst-Apotheke" }[eff] || "응급실·약국";
+    var h = '<section class="v16-sec v16-medgap-sec" id="v16MedGapSec">';
+    h += '<div class="v16-h">🗺️ 내 주변 24시간 응급실·약국 찾기 <small>구글 지도 · 현재 위치 기준</small></div>';
+    h += '<a class="v16-btn acc big" id="v16MedMapBtn" href="' + medMapURL(eff) + '" target="_blank" rel="noopener noreferrer" aria-label="내 주변 24시간 응급실·약국 구글맵 열기">🗺️ ' + esc(qlabel) + ' 구글맵 열기</a>';
+    h += '<div class="v16-note">버튼을 누르면 구글 지도 앱·웹에서 <b>현재 위치 주변</b>의 응급실·약국을 검색합니다. 실제 운영 시간·당번 여부는 전화로 먼저 확인하세요.</div>';
+    h += '<div class="v16-h" style="margin-top:2px">🧾 여행자보험 청구 영수증 체크리스트 <small>귀국 후 청구 대비</small></div>';
+    h += '<ul class="v16-ul">' +
+      '<li><b>진료 전</b> — 보험사 24시간 센터에 먼저 연락해 <b>지불보증(Cashless)</b>·보장 한도·청구 기한 확인</li>' +
+      '<li><b>영수증(Receipt) 원본</b> — 환자명·병원명·날짜·금액이 인쇄된 것</li>' +
+      '<li><b>상세 진료내역서(Itemized Bill)</b> — 검사·처치·약값 항목별 내역</li>' +
+      '<li><b>진단서·의무기록(영문, Medical Report)</b> — 보험사가 요구할 수 있음</li>' +
+      '<li><b>처방전·약봉투</b> — 약의 영문 성분명 확인용</li>' +
+      '<li><b>사고 증빙</b> — 경찰 신고서·분실 신고서·항공 지연 증명서(사고·지연 청구 시)</li>' +
+      '<li><b>결제 증빙</b> — 카드 명세서·현금 영수증(본인 부담금 확인)</li></ul>';
+    h += '<div class="v16-note">※ 청구 기한·서류·보장 범위는 보험사·상품마다 다릅니다 — 약관과 보험사 24시간 센터 안내를 따르세요. 해외 병원비는 <b>국민건강보험 적용 불가</b>.</div>';
+    h += '</section>';
+    return h;
+  };
+
+  /* ══════════════ 이벤트 ══════════════ */
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.id === "v16CardView" || t.closest("[data-v16cvclose]")) { e.preventDefault(); closeCardView(); return; }
+    if (t.closest("[data-v16sirenstop]") || t.closest("#v16StopBar")) { e.preventDefault(); stopSiren(); return; }
+    var sub = t.closest("[data-v16sub]");
+    if (sub) { e.preventDefault(); switchSub(sub.getAttribute("data-v16sub")); return; }
+    if (t.closest("[data-v16cardview]")) { e.preventDefault(); openCardView(); return; }
+    var clr = t.closest("[data-v16cardclear]");
+    if (clr) {
+      e.preventDefault();
+      if (clr.getAttribute("data-armed") === "1") {
+        clearTimeout(S.armTimer); S.card = blankCard();
+        try { localStorage.removeItem(CARD_KEY); } catch (_) {}
+        renderPanel(); toast("🧹 비상 카드를 모두 삭제했습니다");
+      } else {
+        clr.setAttribute("data-armed", "1"); clr.textContent = "⚠ 한 번 더 누르면 전체 삭제";
+        clearTimeout(S.armTimer);
+        S.armTimer = setTimeout(function () { var bb = document.querySelector("#v8SosBody [data-v16cardclear]"); if (bb && bb.getAttribute("data-armed") === "1") { bb.setAttribute("data-armed", "0"); bb.textContent = "🧹 초기화(전체 삭제)"; } }, 4000);
+      }
+      return;
+    }
+    var ppl = t.closest("[data-v16ppl]");
+    if (ppl) {
+      e.preventDefault(); var d = parseInt(ppl.getAttribute("data-v16ppl"), 10) || 0;
+      S.pack.people = Math.max(1, Math.min(6, S.pack.people + d)); savePack(); renderPanel(); return;
+    }
+    var tgl = t.closest("[data-v16tgl]");
+    if (tgl) {
+      e.preventDefault(); var k = tgl.getAttribute("data-v16tgl"); if (k in S.pack) { S.pack[k] = !S.pack[k]; savePack(); renderPanel(); } return;
+    }
+    if (t.closest("[data-v16bkreset]")) {
+      e.preventDefault(); S.pack.checks = {}; savePack(); renderPanel(); toast("↺ 배낭 체크리스트를 초기화했습니다"); return;
+    }
+    if (t.closest("[data-v16satreset]")) {
+      e.preventDefault(); S.sat.checks = {}; saveSat(); renderPanel(); toast("↺ 출발 전 체크리스트를 초기화했습니다"); return;
+    }
+    if (t.closest("[data-v16sirenstart]")) { e.preventDefault(); startSiren(); return; }
+    if (t.closest("[data-v16gps]") || t.closest("[data-v16gpsretry]")) { e.preventDefault(); gpsTap(); return; }
+    if (t.closest("[data-v16smsnogeo]")) { e.preventDefault(); S.geo = null; S.geoErr = null; S.nogeoDraft = true; rerenderSmsArea(); return; }
+    if (t.closest("[data-v16smscopy]")) { e.preventDefault(); var m = currentSms(); if (m) copyText(m); return; }
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (!t || !t.id) return;
+    if (t.id.indexOf("v16c_") === 0) {
+      var k = t.id.slice(5);
+      if (S.card && Object.prototype.hasOwnProperty.call(S.card, k)) { S.card[k] = t.value; saveCard(); cardSavedFlash(); }
+    }
+  });
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t || !t.getAttribute) return;
+    if (t.id && t.id.indexOf("v16c_") === 0) { var k = t.id.slice(5); if (S.card && Object.prototype.hasOwnProperty.call(S.card, k)) { S.card[k] = t.value; saveCard(); cardSavedFlash(); } return; }
+    if (t.id === "v16IncMed") { S.incMed = !!t.checked; rerenderSmsArea(); return; }
+    if (t.id === "v16Vol") {
+      var v = parseFloat(t.value); S.siren.vol = (v === 0.5 || v === 0.8 || v === 1) ? v : 0.8;
+      if (S.siren.master) S.siren.master.gain.value = MAX_GAIN * S.siren.vol;
+      if (S.siren.audio) S.siren.audio.volume = S.siren.vol;
+      return;
+    }
+    if (t.getAttribute && t.getAttribute("data-v16chk") != null) {
+      var id = t.getAttribute("data-v16chk");
+      if (t.checked) S.pack.checks[id] = true; else delete S.pack.checks[id];
+      savePack(); var row = t.closest(".v16-bk-row"); if (row) row.classList.toggle("done", !!t.checked); updatePackProgress(); return;
+    }
+    if (t.getAttribute && t.getAttribute("data-v16sat") != null) {
+      var sid = t.getAttribute("data-v16sat");
+      if (t.checked) S.sat.checks[sid] = true; else delete S.sat.checks[sid];
+      saveSat(); var srow = t.closest(".v16-chkrow"); if (srow) srow.classList.toggle("done", !!t.checked); updateSatProgress(); return;
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (S.cvOpen) { e.preventDefault(); e.stopPropagation(); closeCardView(); return; }
+    if (S.siren.playing) { e.preventDefault(); e.stopPropagation(); stopSiren(); return; }
+  }, true);
+
+  S.card = loadCard(); S.pack = loadPack(); S.sat = loadSat();
+
+  window.__v16Surv = {
+    tabHTML: tabHTML, afterRender: afterRender, stopSiren: stopSiren, closeAll: closeAll, renderPanel: renderPanel,
+    sub: function () { return S.sub; }, setSub: switchSub,
+    card: function () { return JSON.parse(JSON.stringify(S.card)); }, cardFilledCount: function () { return cardFilled().length; },
+    cardViewOpen: function () { return !!S.cvOpen; }, openCardView: openCardView, closeCardView: closeCardView,
+    pack: function () { return JSON.parse(JSON.stringify(S.pack)); }, calc: function () { return calcPack(S.pack); }, items: function () { return packItems(S.pack); },
+    siren: {
+      start: startSiren, stop: stopSiren,
+      state: function () {
+        var sr = S.siren;
+        return { playing: sr.playing, mode: sr.mode, timers: sr.timers.length, hasAudio: !!sr.audio, audioSrcPrefix: sr.audio ? String(sr.audio.src).slice(0, 24) : "", audioLoop: !!(sr.audio && sr.audio.loop), ctxState: sr.ctx ? sr.ctx.state : null, vol: sr.vol, wavBytes: sr.wavBytes || 0, wavRate: sr.wavRate || 0, tones: TONES.map(function (t) { return t.f; }), cycleMs: CYCLE_MS };
+      }
+    },
+    wav: function () { return buildSirenWav(); },
+    gps: function () { return { geo: S.geo ? JSON.parse(JSON.stringify(S.geo)) : null, err: S.geoErr, busy: !!S.geoBusy, nogeo: !!S.nogeoDraft }; },
+    sms: function () { return currentSms(); },
+    incMed: function (v) { if (typeof v === "boolean") { S.incMed = v; var el = $("v16IncMed"); if (el) el.checked = v; rerenderSmsArea(); } return S.incMed; },
+    sat: { countries: SAT_COUNTRIES, other: SAT_OTHER, checks: SAT_CHECKS, src: SAT_SRC, keys: function () { return Object.keys(S.sat.checks); } },
+    medGap: window.v16MedGapHTML,
+    keys: { card: CARD_KEY, pack: PACK_KEY, sat: SAT_KEY }
   };
 })();
 
