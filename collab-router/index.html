@@ -3811,6 +3811,173 @@ html[data-theme="dark"] .v15-gw-ico, html[data-theme="neon"] .v15-gw-ico { fill:
 .v16-cv-foot { padding-top: 12px; font-size: 12px; font-weight: 800; color: #334155; line-height: 1.5; }
 
 </style>
+<style id="v17-css">
+/* ══════════════════════════════════════════════════════════════════
+   🧳 v17 — 여행 도구 (수하물 판정기 · 항공사·터미널 현황 · 팁·택스리펀드 · 지연·보상 체크리스트)
+   3테마 토큰만 사용 (light/dark/neon WCAG AA) · 360~390px 가로 넘침 0
+   ══════════════════════════════════════════════════════════════════ */
+.v17-head { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 3px; }
+.v17-title { flex: 1 1 auto; min-width: 0; font-size: 16px; font-weight: 900; color: var(--v11-tx-strong); line-height: 1.32; word-break: keep-all; }
+.v17-sub { font-size: 10.5px; font-weight: 700; color: var(--v10-mu); line-height: 1.5; margin-bottom: 8px; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-sub b { color: var(--v10-tx); }
+
+.v17-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 8px; }
+.v17-tab { appearance: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 50px; padding: 4px 2px; border-radius: 11px; border: 1.5px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx2); font: inherit; font-size: 10px; font-weight: 900; line-height: 1.2; cursor: pointer; touch-action: manipulation; text-align: center; word-break: keep-all; letter-spacing: -.02em; }
+.v17-tab i { font-style: normal; font-size: 16px; line-height: 1; }
+.v17-tab.on, .v17-tab[aria-selected="true"] { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); }
+
+.v17-body { display: flex; flex-direction: column; gap: 7px; }
+.v17-sec { padding: 9px 9px 10px; border-radius: 13px; border: 1px solid var(--v10-bd); background: var(--v10-bg2); display: flex; flex-direction: column; gap: 7px; }
+.v17-h { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 12px; font-weight: 900; color: var(--v10-tx); line-height: 1.35; }
+.v17-h small { font-size: 9.5px; font-weight: 800; color: var(--v10-mu); margin-left: auto; }
+.v17-h2 { font-size: 11px; font-weight: 900; color: var(--v10-tx); line-height: 1.35; margin-top: 1px; }
+.v17-note { font-size: 9.5px; font-weight: 700; color: var(--v10-mu); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-note b { color: var(--v10-tx); }
+
+.v17-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.v17-lbl { font-size: 10px; font-weight: 800; color: var(--v10-mu); letter-spacing: -.01em; line-height: 1.3; }
+.v17-inp, .v17-sel { width: 100%; box-sizing: border-box; height: 40px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx); font: inherit; font-size: 13px; font-weight: 800; }
+.v17-inp::placeholder { color: var(--v10-mu); font-weight: 700; opacity: 1; }
+.v17-inp:focus, .v17-sel:focus { outline: 2px solid var(--v11-btn-bg); outline-offset: 1px; }
+.v17-fgrid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.v17-fgrid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+.v17-fgrid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+
+.v17-tglrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.v17-tgl { appearance: none; min-height: 42px; padding: 5px 4px; border-radius: 11px; border: 1.5px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx2); font: inherit; font-size: 11px; font-weight: 900; line-height: 1.3; cursor: pointer; touch-action: manipulation; text-align: center; word-break: keep-all; }
+.v17-tgl[aria-pressed="true"] { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); }
+
+.v17-chiprow { display: flex; flex-wrap: wrap; gap: 5px; }
+.v17-chip { appearance: none; flex: 1 1 auto; min-height: 36px; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx2); font: inherit; font-size: 10.5px; font-weight: 800; line-height: 1.3; cursor: pointer; touch-action: manipulation; text-align: center; white-space: nowrap; word-break: keep-all; }
+.v17-chip.on, .v17-chip[aria-pressed="true"], .v17-chip.active { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); }
+
+.v17-btn { appearance: none; min-height: 42px; padding: 6px 10px; border-radius: 12px; border: 1.5px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx); font: inherit; font-size: 11.5px; font-weight: 900; line-height: 1.35; cursor: pointer; touch-action: manipulation; display: inline-flex; align-items: center; justify-content: center; gap: 5px; text-align: center; word-break: keep-all; text-decoration: none; box-sizing: border-box; }
+.v17-btn.acc { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); }
+.v17-btn.big { min-height: 46px; font-size: 12.5px; width: 100%; }
+.v17-btnrow { display: flex; gap: 5px; flex-wrap: wrap; }
+.v17-btnrow > .v17-btn { flex: 1 1 40%; }
+
+.v17-verdict { display: flex; flex-direction: column; gap: 2px; padding: 10px 10px 11px; border-radius: 13px; border: 2px solid var(--v10-bd2); background: var(--v10-s1); }
+.v17-verdict b { font-size: 18px; font-weight: 900; line-height: 1.3; letter-spacing: -.02em; }
+.v17-verdict span { font-size: 10.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-verdict.pass { border-color: var(--v11-ok-bd); background: var(--v11-ok-soft); }
+.v17-verdict.pass b, .v17-verdict.pass span { color: var(--v11-ok-text); }
+.v17-verdict.warn { border-color: var(--v11-warn-bd); background: var(--v11-warn-soft); }
+.v17-verdict.warn b, .v17-verdict.warn span { color: var(--v11-warn-text); }
+.v17-verdict.fail { border-color: var(--v11-bad-bd); background: var(--v11-bad-soft); }
+.v17-verdict.fail b, .v17-verdict.fail span { color: var(--v11-bad-text); }
+.v17-verdict.idle { border-color: var(--v10-bd2); background: var(--v10-s1); }
+.v17-verdict.idle b, .v17-verdict.idle span { color: var(--v10-mu); }
+
+.v17-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.v17-metric { padding: 6px 8px; border-radius: 10px; background: var(--v10-s1); border: 1px solid var(--v10-bd); display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.v17-metric small { font-size: 9px; font-weight: 800; color: var(--v10-mu); line-height: 1.35; }
+.v17-metric small b { color: var(--v10-tx2); }
+.v17-metric b { font-size: 14px; font-weight: 900; color: var(--v11-tx-strong); line-height: 1.3; overflow-wrap: anywhere; }
+.v17-metric b.bad { color: var(--v11-bad-text); }
+.v17-metric b.warn { color: var(--v11-warn-text); }
+.v17-metric b.ok { color: var(--v11-ok-text); }
+
+.v17-ahint { padding: 7px 9px; border-radius: 11px; border: 1px solid var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); font-size: 10px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-ahint b { color: var(--v11-accent-text); }
+.v17-srcline { display: flex; flex-direction: column; gap: 4px; }
+.v17-src-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 5px 9px; border-radius: 10px; border: 1px solid var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); font-size: 10.5px; font-weight: 800; line-height: 1.4; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; text-align: center; }
+.v17-src { display: flex; flex-direction: column; gap: 4px; }
+.v17-src a { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 8px; border-radius: 9px; border: 1px solid var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); font-size: 10px; font-weight: 800; line-height: 1.4; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; }
+
+.v17-card { display: flex; flex-direction: column; gap: 4px; padding: 9px 9px 10px; border-radius: 12px; border: 1px solid var(--v10-bd); background: var(--v10-s1); }
+.v17-card.hl-ok { border-color: var(--v11-ok-bd); }
+.v17-card.hl-warn { border-color: var(--v11-warn-bd); }
+.v17-card-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.v17-card-top b { font-size: 12.5px; font-weight: 900; color: var(--v11-tx-strong); line-height: 1.35; word-break: keep-all; }
+.v17-pill { display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 900; border: 1px solid var(--v10-bd2); line-height: 1.55; white-space: nowrap; }
+.v17-pill.ok { border-color: var(--v11-ok-bd); background: var(--v11-ok-soft); color: var(--v11-ok-text); }
+.v17-pill.warn { border-color: var(--v11-warn-bd); background: var(--v11-warn-soft); color: var(--v11-warn-text); }
+.v17-pill.acc { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); }
+.v17-pill.vio { border-color: var(--v11-violet-bd); background: var(--v11-violet-soft); color: var(--v11-violet-text); }
+.v17-pill.mu { border-color: var(--v10-bd2); background: var(--v10-s2); color: var(--v10-tx2); }
+.v17-card small { font-size: 9.5px; font-weight: 700; color: var(--v10-mu); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-card small b { color: var(--v10-tx); }
+.v17-card ul { margin: 0 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 10px; font-weight: 700; color: var(--v10-tx2); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-card ul b { color: var(--v10-tx); font-weight: 900; }
+
+.v17-hub { display: flex; flex-direction: column; gap: 2px; padding: 7px 9px; border-radius: 11px; border: 1px solid var(--v10-bd); background: var(--v10-s1); }
+.v17-hub-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.v17-hub-top b { font-size: 11px; font-weight: 900; color: var(--v10-tx); line-height: 1.4; }
+.v17-hub-top .v17-pill { white-space: normal; }
+.v17-hub small { font-size: 9.5px; font-weight: 700; color: var(--v10-mu); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-hub small b { color: var(--v10-tx2); }
+
+.v17-al-row { display: grid; grid-template-columns: 1fr 1.15fr; gap: 5px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--v10-bd); background: var(--v10-s1); align-items: start; }
+.v17-al-row span { font-size: 10px; font-weight: 800; color: var(--v10-tx2); line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-al-row b { font-size: 10px; font-weight: 900; color: var(--v10-tx); line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+
+.v17-air-row { display: flex; flex-direction: column; gap: 2px; padding: 7px 9px; border-radius: 11px; border: 1px solid var(--v10-bd); background: var(--v10-s1); }
+.v17-air-top { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.v17-air-top b { font-size: 11.5px; font-weight: 900; color: var(--v10-tx); line-height: 1.35; }
+.v17-air-top span.v17-pill { flex: 0 0 auto; }
+.v17-air-row small { font-size: 9.5px; font-weight: 700; color: var(--v10-mu); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-air-row small b { color: var(--v10-tx2); }
+
+.v17-tbl { display: flex; flex-direction: column; gap: 4px; }
+.v17-trow { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4px 6px; padding: 6px 8px; border-radius: 9px; border: 1px solid var(--v10-bd); background: var(--v10-s1); align-items: start; }
+.v17-trow.col3 { grid-template-columns: 1fr 0.9fr 1fr; }
+.v17-trow span { font-size: 9.5px; font-weight: 700; color: var(--v10-mu); line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-trow b { font-size: 10px; font-weight: 900; color: var(--v10-tx); line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-trow.hd { background: var(--v10-s2); }
+.v17-trow.hd span, .v17-trow.hd b { color: var(--v10-tx2); font-size: 9.5px; }
+
+.v17-prog { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 800; color: var(--v10-tx2); }
+.v17-prog i { flex: 1 1 auto; height: 7px; border-radius: 999px; background: var(--v10-s3); overflow: hidden; }
+.v17-prog i b { display: block; height: 100%; background: var(--v11-btn-bg); }
+.v17-prog span { flex: 0 0 auto; }
+
+.v17-chkrow { display: flex; align-items: flex-start; gap: 7px; padding: 6px 7px; border-radius: 10px; background: var(--v10-s1); border: 1px solid var(--v10-bd); cursor: pointer; }
+.v17-chkrow input { flex: 0 0 auto; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--v11-btn-bg); }
+.v17-chkrow span { flex: 1 1 auto; min-width: 0; font-size: 10.5px; font-weight: 800; color: var(--v10-tx); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-chkrow span b { color: var(--v10-tx); }
+.v17-chkrow.done { background: var(--v10-bg2); }
+.v17-chkrow.done span { color: var(--v10-mu); text-decoration: line-through; }
+.v17-chkrow.done span b { color: var(--v10-mu); }
+
+.v17-jurrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.v17-jur { appearance: none; min-height: 40px; padding: 4px 2px; border-radius: 10px; border: 1.5px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx2); font: inherit; font-size: 10px; font-weight: 900; line-height: 1.25; cursor: pointer; touch-action: manipulation; text-align: center; word-break: keep-all; }
+.v17-jur.on, .v17-jur[aria-selected="true"] { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); }
+
+.v17-ccyrow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.v17-ccy { appearance: none; min-height: 42px; padding: 4px 2px; border-radius: 10px; border: 1.5px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx2); font: inherit; font-size: 10px; font-weight: 900; line-height: 1.25; cursor: pointer; touch-action: manipulation; text-align: center; word-break: keep-all; }
+.v17-ccy.on, .v17-ccy[aria-selected="true"] { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); }
+
+.v17-out { padding: 7px 9px; border-radius: 11px; border: 1px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx); font-size: 11px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-out b { color: var(--v11-tx-strong); }
+.v17-out .v17-big { font-size: 16px; font-weight: 900; color: var(--v11-accent-text); }
+.v17-out.ok { border-color: var(--v11-ok-bd); background: var(--v11-ok-soft); color: var(--v11-ok-text); }
+.v17-out.ok b, .v17-out.ok .v17-big { color: var(--v11-ok-text); }
+.v17-out.warn { border-color: var(--v11-warn-bd); background: var(--v11-warn-soft); color: var(--v11-warn-text); }
+.v17-out.warn b, .v17-out.warn .v17-big { color: var(--v11-warn-text); }
+.v17-out.bad { border-color: var(--v11-bad-bd); background: var(--v11-bad-soft); color: var(--v11-bad-text); }
+.v17-out.bad b, .v17-out.bad .v17-big { color: var(--v11-bad-text); }
+
+.v17-kv { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; align-items: baseline; }
+.v17-kv span { font-size: 10px; font-weight: 700; color: var(--v10-mu); line-height: 1.5; }
+.v17-kv b { font-size: 12.5px; font-weight: 900; color: var(--v11-tx-strong); line-height: 1.4; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.v17-kv b.acc { color: var(--v11-accent-text); }
+.v17-kv b.ok { color: var(--v11-ok-text); }
+.v17-kv b.bad { color: var(--v11-bad-text); }
+.v17-kv b.warn { color: var(--v11-warn-text); }
+.v17-out.ok .v17-kv span, .v17-out.warn .v17-kv span, .v17-out.bad .v17-kv span { color: inherit; }
+.v17-h2 .v17-pill { margin-left: 4px; vertical-align: middle; }
+html[data-theme] .hero-tools .attr-btn.v17-hero-btn { border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; background: var(--v11-accent-soft) !important; }
+.v17-hero-btn { border-color: rgba(255, 210, 60, .55) !important; color: #fff3c4 !important; }
+
+.v17-ul { margin: 0 0 0 15px; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 10px; font-weight: 700; color: var(--v10-tx2); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v17-ul b { color: var(--v10-tx); font-weight: 900; }
+
+.v17-stepbox { display: flex; align-items: center; gap: 6px; }
+.v17-step { appearance: none; width: 42px; height: 40px; border-radius: 10px; border: 1.5px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx); font: inherit; font-size: 18px; font-weight: 900; line-height: 1; cursor: pointer; touch-action: manipulation; }
+.v17-stepval { flex: 1 1 auto; text-align: center; font-size: 13px; font-weight: 900; color: var(--v11-accent-text); font-variant-numeric: tabular-nums; }
+
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -3842,7 +4009,7 @@ html[data-theme="dark"] .v15-gw-ico, html[data-theme="neon"] .v15-gw-ico { fill:
         <button type="button" class="v11-theme-btn" data-crtheme="dark" aria-pressed="false" aria-label="다크 모드">🌙 다크</button>
         <button type="button" class="v11-theme-btn" data-crtheme="neon" aria-pressed="false" aria-label="네온 모드">✨ 네온</button>
       </div>
-      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="map" aria-label="구글·네이버맵식 통합 지도 열기">🗺️ 통합 지도</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="transfers" aria-label="공항·항구 ↔ 시내 환승 연결 열기">✈️·⚓ 공항/항구 환승</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="boards" aria-label="터미널·역 실무 보드와 장기주차 기준 열기">📋 역·터미널 실무 보드</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="weather" aria-label="통합 지도 실시간 기상 레이어 열기">🌧️ 기상</button><button type="button" class="attr-btn v6-hero-btn v14-hero-btn" data-v14open="gallery" aria-label="철도·버스·고속열차 실사 도감 열기">📸 실사 차량 도감</button><button type="button" class="attr-btn v6-hero-btn v10-fare-tool" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 금액·요금</button><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="radar" aria-label="실시간 열차 레이더 열기">⚡ 실시간 레이더</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="crowd" aria-label="칸별 혼잡도 현황 열기">🚋 혼잡도</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v8-passport-hero" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기">🛂 여권 분실·긴급</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="status" aria-label="5개국 운행 상태 램프 보드 열기">📡 운행 상태</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="rest" aria-label="역·터미널 휴식 공간 레이어 열기">🛋️ 휴식 공간</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
+      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="map" aria-label="구글·네이버맵식 통합 지도 열기">🗺️ 통합 지도</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="transfers" aria-label="공항·항구 ↔ 시내 환승 연결 열기">✈️·⚓ 공항/항구 환승</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="boards" aria-label="터미널·역 실무 보드와 장기주차 기준 열기">📋 역·터미널 실무 보드</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="weather" aria-label="통합 지도 실시간 기상 레이어 열기">🌧️ 기상</button><button type="button" class="attr-btn v6-hero-btn v14-hero-btn" data-v14open="gallery" aria-label="철도·버스·고속열차 실사 도감 열기">📸 실사 차량 도감</button><button type="button" class="attr-btn v6-hero-btn v10-fare-tool" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 금액·요금</button><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="radar" aria-label="실시간 열차 레이더 열기">⚡ 실시간 레이더</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="crowd" aria-label="칸별 혼잡도 현황 열기">🚋 혼잡도</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v8-passport-hero" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기">🛂 여권 분실·긴급</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="status" aria-label="5개국 운행 상태 램프 보드 열기">📡 운행 상태</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="rest" aria-label="역·터미널 휴식 공간 레이어 열기">🛋️ 휴식 공간</button><button type="button" class="attr-btn v6-hero-btn v17-hero-btn" data-v17open="tools" aria-label="여행 도구 — 수하물 판정기·항공사 현황·팁·택스리펀드 계산기·지연 보상 체크리스트 열기">🧳 여행 도구</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
     </header>
 
     <div class="data-warn" id="dataWarn">⚠ 도시 노선 데이터(./data/서울.json)를 불러오지 못했습니다. XCV 서버·오프라인 번들에서 data 폴더를 확인해 주세요.</div>
@@ -4078,6 +4245,24 @@ html[data-theme="dark"] .v15-gw-ico, html[data-theme="neon"] .v15-gw-ico { fill:
   <!-- ═══════════ ✈️·⚓ v15 환승 정보 · 📋 실무 보드 모달 ═══════════ -->
   <div class="v6-modal" id="v15Modal" hidden>
     <div class="v6-modal-card" id="v15ModalCard" role="dialog" aria-modal="true" aria-labelledby="v15ModalTitle"></div>
+  </div>
+
+  <!-- ═══════════ 🧳 v17 여행 도구 모달 (수하물 · 항공사 현황 · 팁·택스리펀드 · 지연·보상) ═══════════ -->
+  <div class="v6-modal" id="v17Modal" hidden>
+    <div class="v6-modal-card" id="v17ModalCard" role="dialog" aria-modal="true" aria-labelledby="v17ModalTitle">
+      <div class="v17-head">
+        <div class="v17-title" id="v17ModalTitle">🧳 여행 도구</div>
+        <button type="button" class="v6-modal-x" data-v17close aria-label="여행 도구 닫기">✕</button>
+      </div>
+      <div class="v17-sub">수하물 판정기 · 항공사·터미널 현황 · 팁·택스리펀드 계산기 · 지연·보상 체크리스트 — <b>2026-12 공식 기준</b></div>
+      <div class="v17-tabs" role="tablist" aria-label="여행 도구 4가지">
+        <button type="button" class="v17-tab on" role="tab" aria-selected="true" data-v17tab="baggage" aria-label="항공사별 수하물 크기·무게 판정기"><i aria-hidden="true">🧳</i><span>수하물</span></button>
+        <button type="button" class="v17-tab" role="tab" aria-selected="false" data-v17tab="status" aria-label="항공사·얼라이언스·터미널 최신 현황판"><i aria-hidden="true">🔄</i><span>항공사 현황</span></button>
+        <button type="button" class="v17-tab" role="tab" aria-selected="false" data-v17tab="money" aria-label="해외 팁·택스리펀드·원화 계산기"><i aria-hidden="true">💵</i><span>팁·환급</span></button>
+        <button type="button" class="v17-tab" role="tab" aria-selected="false" data-v17tab="claim" aria-label="지연·결항·분실 보상 청구 체크리스트"><i aria-hidden="true">🧾</i><span>지연 보상</span></button>
+      </div>
+      <div id="v17Body" class="v17-body" role="tabpanel" aria-label="여행 도구 내용"></div>
+    </div>
   </div>
 
   <!-- ═══════════ 🗺️ 경로 지도 오버레이 (오프라인 SVG · 자유 팬/관성/줌 · 주행 · 준비물/주의/애니메이션) ═══════════ -->
@@ -16143,8 +16328,8 @@ window.__collabV9 = {
 
   <!-- ═══════════ v15 — 🗺️ 통합 지도 · ✈️⚓ 환승 · 📋 실무 보드 · 📡 SOS 모스부호 ═══════════ -->
   <script>
-  window.__COLLAB_VERSION = "v16";
-  document.documentElement.setAttribute("data-collab-version", "v16");
+  window.__COLLAB_VERSION = "v17";
+  document.documentElement.setAttribute("data-collab-version", "v17");
   </script>
   <script id="v15-data">
 window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"ll":[35.1938,129.0592],"z":10},"daegu":{"ll":[35.8598,128.5835],"z":10},"daejeon":{"ll":[36.3537,127.385],"z":12},"gwangju":{"ll":[35.1465,126.884],"z":11},"tokyo":{"ll":[35.6863,139.7243],"z":10},"osaka":{"ll":[34.6755,135.5125],"z":11},"kyoto":{"ll":[34.9728,135.7804],"z":10},"nagoya":{"ll":[35.1575,136.9344],"z":9},"fukuoka":{"ll":[33.5525,130.4666],"z":12},"sapporo":{"ll":[43.0573,141.3423],"z":12},"yokohama":{"ll":[35.4586,139.6054],"z":11},"kobe":{"ll":[34.675,135.1787],"z":11},"sendai":{"ll":[38.2583,140.8811],"z":12},"nyc":{"ll":[40.7183,-73.9502],"z":10},"chicago":{"ll":[41.8857,-87.6691],"z":10},"washingtondc":{"ll":[38.9014,-77.0405],"z":10},"boston":{"ll":[42.3451,-71.0817],"z":11},"sf":{"ll":[37.7794,-122.2653],"z":9},"la":{"ll":[34.0332,-118.2513],"z":10},"philadelphia":{"ll":[39.9478,-75.2224],"z":11},"atlanta":{"ll":[33.7661,-84.3859],"z":10},"miami":{"ll":[25.7897,-80.2412],"z":11},"london":{"ll":[51.5269,-0.1304],"z":10},"manchester":{"ll":[53.4782,-2.2524],"z":11},"glasgow":{"ll":[55.8622,-4.2752],"z":13},"newcastle":{"ll":[54.9853,-1.5201],"z":11},"birminghammersey":{"ll":[53.3728,-2.9426],"z":12},"sheffield":{"ll":[53.3826,-1.4388],"z":12},"edinburgh":{"ll":[55.9486,-3.2116],"z":12},"berlin":{"ll":[52.5103,13.3833],"z":10},"munich":{"ll":[48.1357,11.5636],"z":10},"frankfurt":{"ll":[50.1216,8.6463],"z":10},"hamburg":{"ll":[53.5703,10.0066],"z":10},"cologne":{"ll":[50.9248,6.9588],"z":10},"nuremberg":{"ll":[49.448,11.0646],"z":9},"stuttgart":{"ll":[48.7872,9.1881],"z":10},"dusseldorf":{"ll":[51.2378,6.8147],"z":10},"hannover":{"ll":[52.3715,9.7361],"z":10},"okinawa":{"ll":[26.2192,127.6958],"z":12},"hiroshima":{"ll":[34.392,132.454],"z":11},"kagoshima":{"ll":[31.5757,130.548],"z":12},"kumamoto":{"ll":[32.7958,130.7056],"z":13},"nagasaki":{"ll":[32.7526,129.8718],"z":13},"utsunomiya":{"ll":[36.558,139.9762],"z":12},"seattle":{"ll":[47.6082,-122.2977],"z":10},"portland":{"ll":[45.5201,-122.6754],"z":10},"denver":{"ll":[39.7012,-104.9781],"z":10},"dallas":{"ll":[32.8558,-96.7985],"z":10},"sandiego":{"ll":[32.7173,-117.1136],"z":11},"saltlake":{"ll":[40.7223,-111.8968],"z":11},"nottingham":{"ll":[52.9434,-1.1782],"z":12},"blackpool":{"ll":[53.8493,-3.0518],"z":11},"belfast":{"ll":[54.647,-5.8773],"z":10},"dresden":{"ll":[51.0531,13.746],"z":11},"leipzig":{"ll":[51.3457,12.3804],"z":9},"bremen":{"ll":[53.0794,8.8372],"z":12},"karlsruhe":{"ll":[49.0058,8.4036],"z":11},"dortmund":{"ll":[51.5217,7.4697],"z":12}},"gateways":[{"id":"icn","ccy":"kr","kind":"airport","code":"ICN","ko":"인천국제공항","nat":"Incheon International Airport","city":"seoul","ll":[37.4602,126.4407],"addr":"인천 중구 공항로 272 (T1·T2)","official":"https://www.airport.kr/","station":"인천공항1터미널","hub":"서울역","hubStation":"서울역","note":"T1·T2 · 공항철도(AREX)·KTX 서울역 연계 · 24시간","transfers":[{"mode":"AREX 직통열차","to":"서울역","mins":43,"fare":13000,"badge":"공식","note":"무정차 43분(T1)·51분(T2) · 어른 13,000원(정상운임 18,500원) · 전 좌석 지정석 · 서울역 도심공항터미널","src":"https://www.airportrailroad.com/train/express/introduce","jump":{"city":"seoul","from":"인천공항1터미널","to":"서울역"}},{"mode":"AREX 일반열차","to":"서울역","mins":59,"fare":4750,"badge":"공식","note":"14개 역 정차 · 교통카드 4,750원(T1)·5,350원(T2) · 일부 열차 2~6분 추가","src":"https://www.airportrailroad.com/","jump":{"city":"seoul","from":"인천공항1터미널","to":"서울역"}},{"mode":"공항 리무진버스","to":"서울 도심","mins":70,"fare":17000,"badge":"추정","note":"지역·노선별 상이(약 60~90분) · 2026 요금은 공식 노선 안내 확인","src":"https://www.airport.kr/"}]},{"id":"gmp","ccy":"kr","kind":"airport","code":"GMP","ko":"김포국제공항","nat":"Gimpo International Airport","city":"seoul","ll":[37.5583,126.7906],"addr":"서울 강서구 하늘길 76","official":"https://www.airport.co.kr/gimpo/","station":"김포공항","hub":"서울역","hubStation":"서울역","note":"국내선 중심 · 5·9호선·공항철도·김포골드 · 도심 접근성 높음","transfers":[{"mode":"공항철도 일반열차","to":"서울역","mins":22,"fare":4750,"badge":"추정","note":"김포공항→서울역 무정차 직통은 운행하지 않음 · 일반열차 22분 내외 · 교통카드 운임 확인","src":"https://www.airportrailroad.com/","jump":{"city":"seoul","from":"김포공항","to":"서울역"}},{"mode":"5호선·9호선","to":"여의도·강남","mins":35,"fare":1550,"badge":"공식","note":"수도권 통합환승 기본요금 ₩1,550(10km) · 5km마다 ₩100 · 9호선 여의도 10분·강남 35분 내외","src":"https://www.seoulmetro.co.kr/","jump":{"city":"seoul","from":"김포공항","to":"여의도"}},{"mode":"공항 리무진버스","to":"서울 도심","mins":50,"fare":8000,"badge":"추정","note":"노선별 상이 · 2026 요금은 공식 안내 확인","src":"https://www.airport.co.kr/gimpo/"}]},{"id":"pus","ccy":"kr","kind":"airport","code":"PUS","ko":"부산 김해국제공항","nat":"Busan Gimhae International Airport","city":"busan","ll":[35.1796,128.9382],"addr":"부산 강서구 공항진입로 108","official":"https://www.airport.co.kr/gimhae/","station":null,"hub":"부산역","hubStation":"부산역","note":"부산김해경전철 공항역 · 사상(2호선)·대저(3호선) 환승","transfers":[{"mode":"경전철+도시철도","to":"부산역","mins":32,"fare":1800,"badge":"공식","note":"공항역→사상(경전철)→서면(2호선)→부산역(1호선) · 환승 2회 · 어른 교통카드 1,800원(광역환승 30분 내 2회)","src":"https://www.bglrt.com/","jump":{"city":"busan","from":"사상","to":"부산역"}},{"mode":"경전철→사상","to":"사상역","mins":7,"fare":1600,"badge":"공식","note":"공항역→사상 약 7분 · 어른 교통카드 1,600원(1회용 1,700원)","src":"https://www.bglrt.com/","jump":{"city":"busan","from":"사상","to":"서면"}},{"mode":"리무진·시내버스","to":"부산 도심","mins":40,"fare":1550,"badge":"추정","note":"307번(해운대 방면)·1009번(급행) 등 국제선 청사 정차 · 일반버스 교통카드 1,550원","src":"https://www.airport.co.kr/gimhae/"}]},{"id":"busanport","ccy":"kr","kind":"port","code":"부산항","ko":"부산항 국제여객터미널","nat":"Busan Port International Passenger Terminal","city":"busan","ll":[35.1043,129.0415],"addr":"부산 동구 충장대로 206","official":"https://www.busanpa.com/bpt/","station":null,"hub":"부산역","hubStation":"부산역","note":"국제 크루즈·페리 · 부산역과 보행데크(무빙워크) 연결","transfers":[{"mode":"도보","to":"부산역","mins":12,"fare":0,"badge":"공식","note":"부산역사 10번 출입구 → 무빙워크 → 부산항 보행데크 → 약 10~15분","src":"https://www.busanpa.com/bpt/index.bpa?menuCd=DOM_000000401008000000"},{"mode":"택시","to":"부산역","mins":5,"fare":5000,"badge":"추정","note":"2km 내외 · 기본요금·시간대별 할증에 따라 달라짐","src":"https://www.busanpa.com/bpt/"},{"mode":"지하철 1호선 초량역","to":"초량역","mins":20,"fare":1400,"badge":"공식","note":"초량역 6번 출구 → 횡단보도 → 도보 약 20분 · 부산 도시철도 기본요금","src":"https://www.humetro.busan.kr/","jump":{"city":"busan","from":"부산역","to":"초량"}}]},{"id":"incheonport","ccy":"kr","kind":"port","code":"인천항","ko":"인천항 국제여객터미널","nat":"Incheon Port International Passenger Terminal","city":"seoul","ll":[37.4527,126.6001],"addr":"인천 중구 제물량로 195","official":"https://www.icpa.or.kr/","station":"인천","hub":"인천역","hubStation":"인천","note":"인천항연안여객터미널(제주·백령도)과 인접 · 인천역 연결","transfers":[{"mode":"도보·버스","to":"인천역","mins":15,"fare":1550,"badge":"추정","note":"인천역에서 약 2.5km · 시내버스 10분 내외(교통카드 1,550원) · 도보 30분 내외","src":"https://www.icpa.or.kr/","jump":{"city":"seoul","from":"인천","to":"서울역"}},{"mode":"1호선·수인분당선","to":"서울역","mins":65,"fare":1550,"badge":"추정","note":"인천역→서울역(1호선 급행 기준 약 55~65분) · 수도권 통합환승 기본요금","src":"https://www.seoulmetro.co.kr/","jump":{"city":"seoul","from":"인천","to":"서울역"}}]},{"id":"hnd","ccy":"jp","kind":"airport","code":"HND","ko":"하네다공항","nat":"羽田空港 (Tokyo Haneda)","city":"tokyo","ll":[35.5494,139.7798],"addr":"東京都大田区羽田空港","official":"https://tokyo-haneda.com/","station":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","hub":"시나가와 (品川)","hubStation":"시나가와 (品川)","note":"T1·T2·T3 · 게이큐 공항선·도쿄 모노레일","transfers":[{"mode":"게이큐 공항선","to":"시나가와 (品川)","mins":11,"fare":330,"badge":"공식","note":"T3→시나가와 11분(T1·T2 14분) · 어른 ¥330 · 아사쿠사 관통 ¥610","src":"https://www.haneda-tokyo-access.com/en/ride/fares.html","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"시나가와 (品川)"}},{"mode":"도쿄 모노레일","to":"하마마쓰초 (浜松町)","mins":13,"fare":520,"badge":"공식","note":"공항 쾌속 13분 · 어른 ¥520 · 주말·공휴일 야마노테선 연계 할인권 ¥590","src":"https://www.tokyo-monorail.co.jp/","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"하마마쓰초 (浜松町)"}},{"mode":"게이큐+JR(시나가와 환승)","to":"도쿄 (東京)","mins":32,"fare":540,"badge":"공식","note":"게이큐→시나가와→JR 야마노테선 · 약 30~32분 · ¥540","src":"https://www.haneda-tokyo-access.com/en/ride/fares.html","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"도쿄 (東京)"}},{"mode":"공항 리무진버스","to":"신주쿠 (新宿)","mins":48,"fare":1400,"badge":"공식","note":"트래픽에 따라 40~55분 · 어른 ¥1,400 · 도쿄역행 ¥1,200","src":"https://www.limousinebus.co.jp/","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"신주쿠 (新宿)"}}]},{"id":"nrt","ccy":"jp","kind":"airport","code":"NRT","ko":"나리타공항","nat":"成田国際空港 (Narita)","city":"tokyo","ll":[35.772,140.3929],"addr":"千葉県成田市","official":"https://www.narita-airport.jp/","station":"나리타 공항 제1터미널 (成田空港第1ターミナル)","hub":"우에노 (上野)","hubStation":"우에노 (上野)","note":"T1·T2·T3 · 스카이라이너(게이세이)·N'EX(JR)","transfers":[{"mode":"스카이라이너(게이세이)","to":"닛포리·우에노","mins":36,"fare":2580,"badge":"공식","note":"닛포리 36~40분·게이세이 우에노 41분 · ¥2,580(온라인 ¥2,310) · 전 좌석 지정석","src":"https://www.keisei.co.jp/keisei/tetudou/skyliner/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"우에노 (上野)"}},{"mode":"N'EX(JR)","to":"도쿄 (東京)","mins":53,"fare":3140,"badge":"공식","note":"도쿄역 최단 53분 · ¥3,140(그린차 ¥3,910) · 시나가와·시부야·신주쿠 ¥3,330","src":"https://www.jreast.co.jp/multi/nex/tickets/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"도쿄 (東京)"}},{"mode":"N'EX(JR)","to":"신주쿠 (新宿)","mins":80,"fare":3330,"badge":"공식","note":"환승 없음 · 약 75~100분 · ¥3,330","src":"https://www.jreast.co.jp/multi/nex/tickets/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"신주쿠 (新宿)"}},{"mode":"TYO-NRT 공항버스","to":"도쿄역·긴자","mins":65,"fare":1500,"badge":"추정","note":"교통 상황에 따라 약 65분 · 일반 ¥1,500 · 심야 ¥3,000(요금은 운행사 확인)","src":"https://www.narita-airport.jp/"}]},{"id":"kix","ccy":"jp","kind":"airport","code":"KIX","ko":"간사이국제공항","nat":"関西国際空港 (Kansai)","city":"osaka","ll":[34.4347,135.244],"addr":"大阪府泉佐野市","official":"https://www.kansai-airport.or.jp/","station":"간사이 공항 (関西空港)","hub":"난바 (難波)","hubStation":"난바 (難波)","note":"T1·T2 · 난카이 라피트·공항급행·JR 하루카","transfers":[{"mode":"난카이 라피트","to":"난바 (難波)","mins":34,"fare":1410,"badge":"공식","note":"최단 34분 · 디지털 티켓 ¥1,410(정규 기본 ¥970+특급 ¥700) · 슈퍼시트 ¥1,590 · 전 좌석 지정석","src":"https://www.nankai.co.jp/en_railway/traffic/express/rapit.html","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"난바 (難波)"}},{"mode":"난카이 공항급행","to":"난바 (難波)","mins":45,"fare":970,"badge":"공식","note":"약 45분 · 기본운임 약 ¥970(특급권 불필요) · 좌석 지정 없음","src":"https://www.nankai.co.jp/en_railway/access-timetable","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"난바 (難波)"}},{"mode":"JR 하루카","to":"신오사카 (新大阪)","mins":50,"fare":2900,"badge":"추정","note":"약 50분 · 특급권+운임 별도 · 2026 요금은 JR서일본 공식 확인","src":"https://www.westjr.co.jp/","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"신오사카 (新大阪)"}}]},{"id":"fuk","ccy":"jp","kind":"airport","code":"FUK","ko":"후쿠오카공항","nat":"福岡空港 (Fukuoka)","city":"fukuoka","ll":[33.5859,130.4507],"addr":"福岡県福岡市博多区","official":"https://www.fukuoka-airport.jp/","station":"후쿠오카공항 (福岡空港)","hub":"하카타 (博多)","hubStation":"하카타 (博多)","note":"지하철 공항선 국내선 터미널 직결 · 국제선→국내선 무료 셔틀 10~15분","transfers":[{"mode":"지하철 공항선","to":"하카타 (博多)","mins":5,"fare":260,"badge":"공식","note":"5분 · 어른 ¥260(구간제) · 국내선 터미널 지하 직결","src":"http://access.jal.co.jp/en/dom/japan/fuk/fuk_00.html","jump":{"city":"fukuoka","from":"후쿠오카공항 (福岡空港)","to":"하카타 (博多)"}},{"mode":"지하철 공항선","to":"덴진 (天神)","mins":11,"fare":260,"badge":"공식","note":"11분 · 어른 ¥260","src":"http://access.jal.co.jp/en/dom/japan/fuk/fuk_00.html","jump":{"city":"fukuoka","from":"후쿠오카공항 (福岡空港)","to":"덴진 (天神)"}},{"mode":"국제선↔국내선 셔틀버스","to":"국내선 터미널","mins":12,"fare":0,"badge":"공식","note":"무료 셔틀 약 10~15분 · 지하철은 국내선 터미널에서만 탑승","src":"https://www.fukuoka-airport.jp/"}]},{"id":"cts","ccy":"jp","kind":"airport","code":"CTS","ko":"신치토세공항","nat":"新千歳空港 (New Chitose)","city":"sapporo","ll":[42.7752,141.6923],"addr":"北海道千歳市","official":"https://www.new-chitose-airport.jp/","station":null,"hub":"삿포로 (札幌)","hubStation":"삿포로 (札幌)","note":"JR 쾌속 에어포트 삿포로 직결 · 앱 내 삿포로 지하철 노선과는 별도 JR","transfers":[{"mode":"JR 쾌속 에어포트","to":"삿포로 (札幌)","mins":37,"fare":1230,"badge":"추정","note":"최속 33분·쾌속 37분 · 기본운임 약 ¥1,230(2026 JR홋카이도 확인) · IC카드 이용 가능","src":"https://www.jrhokkaido.co.jp/global/english/travel/airport.html"},{"mode":"JR 쾌속 에어포트","to":"오타루","mins":73,"fare":1400,"badge":"추정","note":"최속 73분 · 일부 직통 운행","src":"https://www.jrhokkaido.co.jp/global/english/travel/airport.html"}]},{"id":"ngo","ccy":"jp","kind":"airport","code":"NGO","ko":"주부국제공항","nat":"中部国際空港 セントレア (Chubu Centrair)","city":"nagoya","ll":[34.8584,136.8054],"addr":"愛知県常滑市","official":"https://www.centrair.jp/","station":null,"hub":"나고야 (名古屋)","hubStation":"나고야 (名古屋)","note":"메이테쓰 뮤스카이 직결 · 철도역은 名鉄名古屋","transfers":[{"mode":"메이테쓰 뮤스카이","to":"나고야 (名古屋)","mins":28,"fare":1430,"badge":"추정","note":"최속 28분 · 특급 μSKY 약 ¥1,430(특급권 포함) · 2026 요금은 메이테쓰 확인","src":"https://www.meitetsu.co.jp/"},{"mode":"메이테쓰 일반 특급","to":"나고야 (名古屋)","mins":35,"fare":890,"badge":"추정","note":"약 35분 · 특급권 별도","src":"https://www.meitetsu.co.jp/"}]},{"id":"oka","ccy":"jp","kind":"airport","code":"OKA","ko":"나하공항","nat":"那覇空港 (Naha)","city":"okinawa","ll":[26.1958,127.6459],"addr":"沖縄県那覇市","official":"https://www.naha-airport.co.jp/","station":"나하 공항 (那覇空港)","hub":"겐초마에 (県庁前)","hubStation":"겐초마에 (県庁前)","note":"유이레일(沖縄ゆいレール) 직결","transfers":[{"mode":"유이레일","to":"겐초마에 (県庁前)","mins":13,"fare":260,"badge":"추정","note":"약 13분 · ¥260 내외 · 국제거리方向","src":"https://www.yui-rail.co.jp/","jump":{"city":"okinawa","from":"나하 공항 (那覇空港)","to":"겐초마에 (県庁前)"}},{"mode":"유이레일","to":"슈리 (首里)","mins":27,"fare":340,"badge":"추정","note":"약 27분 · ¥340 내외","src":"https://www.yui-rail.co.jp/"}]},{"id":"yokohama_port","ccy":"jp","kind":"port","code":"요코하마항","ko":"요코하마항 오산바시 국제여객터미널","nat":"横浜港 大さん橋国際客船ターミナル","city":"yokohama","ll":[35.4517,139.648],"addr":"神奈川県横浜市中区海岸通1-1-4","official":"https://osanbashi.jp/","station":"니혼오도리 (日本大通り)","hub":"니혼오도리 (日本大通り)","hubStation":"니혼오도리 (日本大通り)","note":"대형 크루즈 발착 · 미나토미라이선 니혼오도리역 도보","transfers":[{"mode":"도보","to":"니혼오도리 (日本大通り)","mins":10,"fare":0,"badge":"추정","note":"미나토미라이선 니혼오도리역에서 도보 약 8~10분","src":"https://osanbashi.jp/","jump":{"city":"yokohama","from":"니혼오도리 (日本大通り)","to":"요코하마 (横浜)"}},{"mode":"버스·택시","to":"사쿠라기초 (桜木町)","mins":10,"fare":600,"badge":"추정","note":"버스 약 10분 · 택시 기본요금 수준","src":"https://osanbashi.jp/"}]},{"id":"osakaport","ccy":"jp","kind":"port","code":"오사카항","ko":"오사카항 국제페리터미널","nat":"大阪港国際フェリーターミナル","city":"osaka","ll":[34.654,135.432],"addr":"大阪府大阪市港区海岸通3-9-6","official":"https://www.pref.osaka.lg.jp/","station":"오사카코 (大阪港)","hub":"오사카코 (大阪港)","hubStation":"오사카코 (大阪港)","note":"오사카메트로 중앙선 오사카코역 도보 약 10분","transfers":[{"mode":"도보","to":"오사카코 (大阪港)","mins":10,"fare":0,"badge":"추정","note":"오사카메트로 중앙선 오사카코역 1번 출구 도보 약 10분","src":"https://www.osaka-info.jp/","jump":{"city":"osaka","from":"오사카코 (大阪港)","to":"우메다 (梅田)"}}]},{"id":"jfk","ccy":"us","kind":"airport","code":"JFK","ko":"존 F. 케네디 국제공항","nat":"John F. Kennedy International Airport","city":"nyc","ll":[40.6413,-73.7781],"addr":"Queens, NY 11430","official":"https://www.jfkairport.com/","station":"JFK 공항 (JFK Airport)","hub":"34번가–펜 스테이션 (34 St–Penn Station)","hubStation":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))","note":"T1~T8 · AirTrain으로 Jamaica/Howard Beach 연결 · 맨해튼행 철도","transfers":[{"mode":"AirTrain + LIRR","to":"펜 스테이션","mins":45,"fare":14,"badge":"공식","note":"Jamaica역 환승 · AirTrain $8.75 + LIRR CityTicket 오프피크 $5.25(피크 $7.25) · 약 45~55분","src":"https://www.jfkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}},{"mode":"AirTrain + 지하철","to":"미드타운 맨해튼","mins":70,"fare":11.75,"badge":"공식","note":"AirTrain $8.75 + 서브웨이 $3.00(E/A선) · 약 60~75분 · 가장 저렴","src":"https://www.jfkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"그랜드 센트럴–42번가 (Grand Central–42 St)"}},{"mode":"옐로우 택시","to":"맨해튼","mins":50,"fare":70,"badge":"공식","note":"맨해튼행 정액 $70 + 톨·할증·팁 별도 · 교통에 따라 40~70분","src":"https://www.jfkairport.com/transportation/taxis","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}}]},{"id":"ewr","ccy":"us","kind":"airport","code":"EWR","ko":"뉴어크 리버티 국제공항","nat":"Newark Liberty International Airport","city":"nyc","ll":[40.6895,-74.1745],"addr":"Newark, NJ 07114","official":"https://www.newarkairport.com/","station":"뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))","hub":"펜 스테이션","hubStation":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))","note":"NJ · AirTrain + NJ Transit으로 뉴욕 펜 스테이션 직결","transfers":[{"mode":"AirTrain + NJ Transit","to":"뉴욕 펜 스테이션","mins":30,"fare":17.25,"badge":"공식","note":"AirTrain+열차 통합 $17.25 · 약 30분 · 앱/역 발매기에서 사전 구매(차내 $5 할증)","src":"https://www.newarkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}},{"mode":"NJ Transit + PATH","to":"WTC","mins":50,"fare":15.3,"badge":"공식","note":"뉴어크 펜 스테이션에서 PATH 환승 · 약 45~55분 · $15.30","src":"https://www.newarkairport.com/transportation/public-transport"}]},{"id":"lga","ccy":"us","kind":"airport","code":"LGA","ko":"라과디아 공항","nat":"LaGuardia Airport","city":"nyc","ll":[40.7769,-73.874],"addr":"Queens, NY 11371","official":"https://www.laguardiaairport.com/","station":"라과디아 공항 (LaGuardia (LGA))","hub":"그랜드 센트럴–42번가","hubStation":"그랜드 센트럴–42번가 (Grand Central–42 St)","note":"지하철 직결 없음 · 무료 Q70 버스로 서브웨이/라과디아 연계","transfers":[{"mode":"Q70 무료버스 + 지하철","to":"미드타운 맨해튼","mins":50,"fare":3.0,"badge":"공식","note":"Q70은 무료(B·C 터미널) · 서브웨이 $3.00(OMNY) · 약 45~60분","src":"https://www.laguardiaairport.com/transportation/public-transport","jump":{"city":"nyc","from":"라과디아 공항 (LaGuardia (LGA))","to":"그랜드 센트럴–42번가 (Grand Central–42 St)"}},{"mode":"택시","to":"맨해튼","mins":35,"fare":45,"badge":"추정","note":"미터 요금 + 공항 할증 $5 · 톨·팁 별도 · 교통에 따라 변동","src":"https://www.laguardiaairport.com/transportation/taxis"}]},{"id":"bos","ccy":"us","kind":"airport","code":"BOS","ko":"보스턴 로건 국제공항","nat":"Boston Logan International Airport","city":"boston","ll":[42.3656,-71.0096],"addr":"Boston, MA 02128","official":"https://www.massport.com/logan-airport/","station":"에어포트 (Airport)","hub":"사우스 스테이션 (South Station)","hubStation":"사우스 스테이션 (South Station)","note":"Silver Line SL1(무료)·블루라인 · 사우스 스테이션 연결","transfers":[{"mode":"Silver Line SL1","to":"사우스 스테이션 (South Station)","mins":20,"fare":0,"badge":"공식","note":"공항에서 탑승 무료 · 약 15~25분 · 레드라인·통근열차 환승","src":"https://www.mbta.com/destinations/logan-airport","jump":{"city":"boston","from":"에어포트 (Airport)","to":"사우스 스테이션 (South Station)"}},{"mode":"블루라인","to":"다운타운","mins":12,"fare":2.4,"badge":"추정","note":"무료 Massport 셔틀로 Airport역 → 블루라인 · 지하철 기본요금 수준","src":"https://www.mbta.com/destinations/logan-airport","jump":{"city":"boston","from":"에어포트 (Airport)","to":"스테이트 (State)"}}]},{"id":"ord","ccy":"us","kind":"airport","code":"ORD","ko":"시카고 오헤어 국제공항","nat":"Chicago O'Hare International Airport","city":"chicago","ll":[41.9742,-87.9073],"addr":"Chicago, IL 60666","official":"https://www.flychicago.com/ohare/","station":"오헤어 (O'Hare)","hub":"잭슨 (Jackson)","hubStation":"잭슨 (Jackson)","note":"CTA 블루라인 24시간 · 다운타운 직결","transfers":[{"mode":"CTA 블루라인","to":"다운타운 (잭슨)","mins":45,"fare":5.0,"badge":"공식","note":"24시간 운행 · 약 40~45분 · O'Hare 승차 $5.00(Ventra/컨택리스)","src":"https://www.transitchicago.com/airports/default.aspx","jump":{"city":"chicago","from":"오헤어 (O'Hare)","to":"잭슨 (Jackson)"}}]},{"id":"sfo","ccy":"us","kind":"airport","code":"SFO","ko":"샌프란시스코 국제공항","nat":"San Francisco International Airport","city":"sf","ll":[37.6213,-122.379],"addr":"San Francisco, CA 94128","official":"https://www.flysfo.com/","station":null,"hub":"파월 스트리트 (Powell Street)","hubStation":"파월 스트리트 (Powell Street)","note":"BART 직결(국제선 터미널) · 다운타운까지 약 30분","transfers":[{"mode":"BART","to":"다운타운 (파월 스트리트)","mins":30,"fare":10.25,"badge":"추정","note":"국제선 터미널 내 BART역 · 약 30분 · 거리 요금제(2026 요금은 BART 확인)","src":"https://www.bart.gov/guide/airport/sfo"}]},{"id":"lax","ccy":"us","kind":"airport","code":"LAX","ko":"로스앤젤레스 국제공항","nat":"Los Angeles International Airport","city":"la","ll":[33.9416,-118.4085],"addr":"Los Angeles, CA 90045","official":"https://www.flylax.com/","station":null,"hub":"유니언 스테이션 (Union Station)","hubStation":"유니언 스테이션 (Union Station)","note":"FlyAway 버스로 유니언 스테이션 직결 · LAX/Metro Transit Center 연결 개통 진행","transfers":[{"mode":"FlyAway 버스","to":"유니언 스테이션 (Union Station)","mins":50,"fare":12.0,"badge":"추정","note":"교통에 따라 35~70분 · 요금은 LAWA 공식 확인 · 24시간 운행","src":"https://www.flylax.com/flyaway-bus"},{"mode":"택시·라이드셰어","to":"다운타운","mins":40,"fare":55,"badge":"추정","note":"교통에 따라 30~70분 · 시간대별 요금 변동","src":"https://www.flylax.com/"}]},{"id":"iad","ccy":"us","kind":"airport","code":"IAD","ko":"워싱턴 덜레스 국제공항","nat":"Washington Dulles International Airport","city":"washingtondc","ll":[38.9531,-77.4565],"addr":"Dulles, VA 20166","official":"https://www.flydulles.com/","station":"워싱턴 덜레스 국제공항 (Washington Dulles International Airport)","hub":"메트로 센터 (Metro Center)","hubStation":"메트로 센터 (Metro Center)","note":"WMATA 실버라인 직결 · 다운타운까지 약 50분","transfers":[{"mode":"Metro 실버라인","to":"메트로 센터 (Metro Center)","mins":50,"fare":3.9,"badge":"추정","note":"약 50분 · WMATA 거리 요금제(피크·거리별 상이) · 2026 요금은 WMATA 확인","src":"https://www.wmata.com/service/airports/","jump":{"city":"washingtondc","from":"워싱턴 덜레스 국제공항 (Washington Dulles International Airport)","to":"메트로 센터 (Metro Center)"}}]},{"id":"portmiami","ccy":"us","kind":"port","code":"PortMiami","ko":"포트마이애미 크루즈터미널","nat":"PortMiami Cruise Terminals","city":"miami","ll":[25.7743,-80.186],"addr":"1015 N America Way, Miami, FL 33132","official":"https://www.miamidade.gov/portmiami/","station":null,"hub":"다운타운 마이애미","hubStation":null,"note":"크루즈 터미널 A~J · 택시·셔틀·버스","transfers":[{"mode":"택시","to":"다운타운 마이애미","mins":15,"fare":18,"badge":"추정","note":"약 15분 · 미터 요금 + 항만 할증 수준","src":"https://www.miamidade.gov/portmiami/"},{"mode":"셔틀·버스","to":"다운타운 마이애미","mins":25,"fare":3,"badge":"추정","note":"터미널별 셔틀·대중버스 상이 · 현장 안내 확인","src":"https://www.miamidade.gov/portmiami/"}]},{"id":"manhattan_cruise","ccy":"us","kind":"port","code":"NYC Cruise","ko":"맨해튼 크루즈터미널","nat":"Manhattan Cruise Terminal (Pier 88–90)","city":"nyc","ll":[40.7685,-73.995],"addr":"12th Ave & W 48th St, New York, NY","official":"https://www.nycruise.com/","station":null,"hub":"타임스 스퀘어–42번가","hubStation":"타임스 스퀘어–42번가 (Times Sq–42 St)","note":"Pier 88–90 · 미드타운 12번가","transfers":[{"mode":"도보+지하철","to":"타임스 스퀘어–42번가","mins":20,"fare":3.0,"badge":"추정","note":"12번가 도보 약 12분 + 서브웨이 1정거장/도보 · 서브웨이 $3.00","src":"https://www.nycruise.com/"},{"mode":"택시","to":"미드타운","mins":10,"fare":15,"badge":"추정","note":"약 10분 · 미터 요금","src":"https://www.nycruise.com/"}]},{"id":"lhr","ccy":"uk","kind":"airport","code":"LHR","ko":"히드로공항","nat":"London Heathrow Airport","city":"london","ll":[51.47,-0.4543],"addr":"Hounslow, TW6","official":"https://www.heathrow.com/","station":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","hub":"패딩턴 (Paddington)","hubStation":"패딩턴 (Paddington)","note":"T2·T3·T4·T5 · Elizabeth line·Heathrow Express·Piccadilly line","transfers":[{"mode":"Elizabeth line","to":"패딩턴 (Paddington)","mins":30,"fare":14.6,"badge":"공식","note":"약 28~30분 · Zone 1행 £15.50(2026-03 개정) · 패딩턴 £14.60 · 컨택리스/Oyster","src":"https://tfl.gov.uk/modes/elizabeth-line/","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"패딩턴 (Paddington)"}},{"mode":"Heathrow Express","to":"패딩턴 (Paddington)","mins":15,"fare":26.0,"badge":"공식","note":"15분 직행 · 당일 £26(30일+ 사전예약 £10~) · 데일리 캡 제외","src":"https://www.heathrowexpress.com/ticket-fares","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"패딩턴 (Paddington)"}},{"mode":"Piccadilly line","to":"킹스크로스","mins":55,"fare":5.9,"badge":"공식","note":"약 50~60분 · Zone 1행 £5.90(전 시간) · 가장 저렴","src":"https://tfl.gov.uk/maps/track/tube","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"킹스크로스 (King's Cross St. Pancras)"}}]},{"id":"lgw","ccy":"uk","kind":"airport","code":"LGW","ko":"개트윅공항","nat":"London Gatwick Airport","city":"london","ll":[51.1537,-0.1821],"addr":"Horley, RH6 0NP","official":"https://www.gatwickairport.com/","station":"개트윅 공항 (Gatwick Airport)","hub":"빅토리아 (Victoria)","hubStation":"빅토리아 (Victoria)","note":"North·South 터미널 · Southern/Thameslink·Gatwick Express","transfers":[{"mode":"Southern / Thameslink","to":"빅토리아 (Victoria)","mins":40,"fare":10.7,"badge":"공식","note":"약 35~45분 · 오프피크 £10.70(피크 £19.20) · 컨택리스/Oyster","src":"https://tfl.gov.uk/","jump":{"city":"london","from":"개트윅 공항 (Gatwick Airport)","to":"빅토리아 (Victoria)"}},{"mode":"Gatwick Express","to":"빅토리아 (Victoria)","mins":30,"fare":24.0,"badge":"공식","note":"약 30분 무정차 · £24 · 데일리 캡 제외","src":"https://www.gatwickexpress.com/","jump":{"city":"london","from":"개트윅 공항 (Gatwick Airport)","to":"빅토리아 (Victoria)"}}]},{"id":"stn","ccy":"uk","kind":"airport","code":"STN","ko":"스탠스테드공항","nat":"London Stansted Airport","city":"london","ll":[51.885,0.235],"addr":"Stansted, CM24 1QW","official":"https://www.stanstedairport.com/","station":null,"hub":"리버풀 스트리트 (Liverpool Street)","hubStation":"리버풀 스트리트 (Liverpool Street)","note":"Stansted Express · 사전예약 할인","transfers":[{"mode":"Stansted Express","to":"리버풀 스트리트 (Liverpool Street)","mins":48,"fare":21.0,"badge":"공식","note":"약 47~50분 · 오프피크 £21(피크 £23) · 사전예약 £9.90~ · Oyster 불가(컨택리스 가능)","src":"https://www.stanstedairport.com/getting-to-and-from/by-stansted-express/"}]},{"id":"ltn","ccy":"uk","kind":"airport","code":"LTN","ko":"루턴공항","nat":"London Luton Airport","city":"london","ll":[51.8747,-0.3683],"addr":"Luton, LU2 9LY","official":"https://www.london-luton.co.uk/","station":null,"hub":"세인트 판크라스","hubStation":null,"note":"DART 셔틀 + Luton Airport Express/Thameslink","transfers":[{"mode":"Luton Airport Express + DART","to":"세인트 판크라스","mins":32,"fare":10.0,"badge":"공식","note":"DART 3분 + 기차 약 29분 · 사전예약 £10~(현장 요금 상이) · DART 단독 £4.90","src":"https://www.london-luton.co.uk/to-and-from-lla/use-our-farefinder"}]},{"id":"lcy","ccy":"uk","kind":"airport","code":"LCY","ko":"런던 시티 공항","nat":"London City Airport","city":"london","ll":[51.5048,0.0495],"addr":"London E16 2PX","official":"https://www.londoncityairport.com/","station":"런던 시티 공항 (London City Airport)","hub":"뱅크 (Bank)","hubStation":"뱅크 (Bank)","note":"DLR 직결 · 도심까지 최단","transfers":[{"mode":"DLR","to":"뱅크 (Bank)","mins":22,"fare":3.3,"badge":"공식","note":"약 20~25분 · 오프피크 £3.30(피크 £3.90) · 컨택리스/Oyster","src":"https://tfl.gov.uk/modes/dlr/","jump":{"city":"london","from":"런던 시티 공항 (London City Airport)","to":"뱅크 (Bank)"}}]},{"id":"man","ccy":"uk","kind":"airport","code":"MAN","ko":"맨체스터 공항","nat":"Manchester Airport","city":"manchester","ll":[53.3537,-2.275],"addr":"Manchester M90 1QX","official":"https://www.manchesterairport.co.uk/","station":"맨체스터 공항 (Manchester Airport)","hub":"피카딜리 (Piccadilly)","hubStation":"피카딜리 (Piccadilly)","note":"기차·Metrolink 트램으로 피카딜리 연결","transfers":[{"mode":"Northern / TransPennine 기차","to":"피카딜리 (Piccadilly)","mins":18,"fare":6.0,"badge":"추정","note":"약 15~20분 · 2026 요금은 National Rail 확인","src":"https://www.manchesterairport.co.uk/to-and-from/","jump":{"city":"manchester","from":"맨체스터 공항 (Manchester Airport)","to":"피카딜리 (Piccadilly)"}},{"mode":"Metrolink 트램","to":"피카딜리 가든스","mins":45,"fare":3.8,"badge":"추정","note":"약 45분 · 요금은 Transport for Greater Manchester 확인","src":"https://www.manchesterairport.co.uk/to-and-from/"}]},{"id":"portsmouth","ccy":"uk","kind":"port","code":"Portsmouth","ko":"포츠머스 국제항","nat":"Portsmouth International Port","city":null,"ll":[50.812,-1.092],"addr":"Portsmouth PO6 4ST","official":"https://www.portsmouth-port.co.uk/","station":null,"hub":"포츠머스 하버역","hubStation":null,"note":"영국 남부 국제 페리(프랑스·스페인 등) · 앱 59개 도시 범위 밖","transfers":[{"mode":"도보","to":"포츠머스 하버역","mins":10,"fare":0,"badge":"추정","note":"페리터미널에서 하버역 도보 약 10분 · 런던 워털루행 기차 환승","src":"https://www.portsmouth-port.co.uk/"}]},{"id":"dover","ccy":"uk","kind":"port","code":"Dover","ko":"도버항","nat":"Port of Dover","city":null,"ll":[51.1279,1.3134],"addr":"Dover CT16 1JA","official":"https://www.portofdover.com/","station":null,"hub":"도버 프라이어리역","hubStation":null,"note":"크루즈·페리 · 앱 59개 도시 범위 밖","transfers":[{"mode":"도보·택시","to":"도버 프라이어리역","mins":15,"fare":8,"badge":"추정","note":"약 1.5km · 도보 20분 내외 · 페리 승객 셔틀 운영","src":"https://www.portofdover.com/"}]},{"id":"ber","ccy":"de","kind":"airport","code":"BER","ko":"베를린 브란덴부르크 공항","nat":"Flughafen Berlin Brandenburg (BER)","city":"berlin","ll":[52.3667,13.5033],"addr":"12529 Schönefeld","official":"https://ber.berlin-airport.de/","station":"BER 공항 (Flughafen BER)","hub":"베를린 중앙역 (Hauptbahnhof)","hubStation":"베를린 중앙역 (Hauptbahnhof)","note":"T1·T2 · FEX 공항특급·S9·지역열차 · BER는 베를린 요금구역 C","transfers":[{"mode":"FEX 공항특급","to":"베를린 중앙역 (Hauptbahnhof)","mins":23,"fare":5.0,"badge":"공식","note":"23분 · 15분 간격(04~01시) · 단일권 ABC €5.00(2026-01-01) · 정차: 포츠다머 플라츠·쥐트크로이츠","src":"https://www.dbregio-berlin-brandenburg.de/db-regio-no/Fahren/flughafenexpress/flughafenexpress-en","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 중앙역 (Hauptbahnhof)"}},{"mode":"FEX 공항특급","to":"베를린 포츠다머 플라츠","mins":19,"fare":5.0,"badge":"공식","note":"19분 · 단일권 ABC €5.00","src":"https://www.dbregio-berlin-brandenburg.de/db-regio-no/Fahren/flughafenexpress/flughafenexpress-en","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 포츠다머 플라츠 (Berlin Potsdamer Platz)"}},{"mode":"S-Bahn S9/S45","to":"베를린 중앙역","mins":45,"fare":5.0,"badge":"추정","note":"약 45분 · S9(스판다우 방면)·S45 · 단일권 ABC €5.00","src":"https://www.vbb.de/en/driving-information/ber-airport/","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 중앙역 (Hauptbahnhof)"}}]},{"id":"fra","ccy":"de","kind":"airport","code":"FRA","ko":"프랑크푸르트 공항","nat":"Flughafen Frankfurt am Main","city":"frankfurt","ll":[50.0379,8.5622],"addr":"60549 Frankfurt am Main","official":"https://www.fraport.com/","station":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","hub":"프랑크푸르트 중앙역 (Hauptbahnhof)","hubStation":"프랑크푸르트 중앙역 (Hauptbahnhof)","note":"T1 아래 지역역(S-Bahn)과 장거리역(Fernbahnhof) 구분 · 공항은 별도 요금구역(5090)","transfers":[{"mode":"S-Bahn S8 / S9","to":"프랑크푸르트 중앙역 (Hauptbahnhof)","mins":15,"fare":6.9,"badge":"공식","note":"약 13~15분 · 합쳐 약 15분 간격 · 성인 단일권 €6.90(도시 단일권 €3.80은 공항 미적용)","src":"https://frankfurt-guide.de/en/articles/s-bahn-from-frankfurt-airport-lines-prices-times/","jump":{"city":"frankfurt","from":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","to":"프랑크푸르트 중앙역 (Hauptbahnhof)"}},{"mode":"ICE 장거리열차","to":"프랑크푸르트 중앙역","mins":12,"fare":20,"badge":"추정","note":"Fernbahnhof에서 ICE 약 12분 · DB 장거리 승차권 별도 구매","src":"https://www.fraport.com/","jump":{"city":"frankfurt","from":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","to":"프랑크푸르트 중앙역 (Hauptbahnhof)"}}]},{"id":"muc","ccy":"de","kind":"airport","code":"MUC","ko":"뮌헨 공항","nat":"Flughafen München (Franz Josef Strauß)","city":"munich","ll":[48.3538,11.7861],"addr":"85356 München-Flughafen","official":"https://www.munich-airport.com/","station":"뮌헨 공항 (Flughafen München)","hub":"뮌헨 중앙역 (Hauptbahnhof)","hubStation":"뮌헨 중앙역 (Hauptbahnhof)","note":"S1·S8 · 공항은 MVV 외곽 요금구역","transfers":[{"mode":"S-Bahn S1 / S8","to":"뮌헨 중앙역 (Hauptbahnhof)","mins":42,"fare":17.5,"badge":"공식","note":"약 40~45분 · 합쳐 약 10분 간격 · Airport-City-Day-Ticket €17.50(성인 1인, 익일 06시까지)","src":"https://www.munich-airport.com/","jump":{"city":"munich","from":"뮌헨 공항 (Flughafen München)","to":"뮌헨 중앙역 (Hauptbahnhof)"}},{"mode":"Lufthansa Express Bus","to":"뮌헨 중앙역","mins":45,"fare":13.6,"badge":"추정","note":"약 45분 · 교통 상황에 따라 변동","src":"https://www.munich-airport.com/"}]},{"id":"dus","ccy":"de","kind":"airport","code":"DUS","ko":"뒤셀도르프 공항","nat":"Flughafen Düsseldorf","city":"dusseldorf","ll":[51.2895,6.7668],"addr":"40474 Düsseldorf","official":"https://www.dus.com/","station":"뒤셀도르프 공항 터미널 (Düsseldorf Flughafen Terminal)","hub":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","hubStation":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","note":"SkyTrain + S11 · 터미널역은 S11만 정차","transfers":[{"mode":"SkyTrain + S11","to":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","mins":25,"fare":3.6,"badge":"추정","note":"SkyTrain 3분 + S11 약 12~20분 · 2026 VRR 요금은 확인 필요","src":"https://www.dus.com/","jump":{"city":"dusseldorf","from":"뒤셀도르프 공항 터미널 (Düsseldorf Flughafen Terminal)","to":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)"}}]},{"id":"ham","ccy":"de","kind":"airport","code":"HAM","ko":"함부르크 공항","nat":"Hamburg Airport (Helmut Schmidt)","city":"hamburg","ll":[53.6304,9.9882],"addr":"22335 Hamburg","official":"https://www.hamburg-airport.de/","station":"공항 (Flughafen)","hub":"함부르크 중앙역 (Hauptbahnhof)","hubStation":"함부르크 중앙역 (Hauptbahnhof)","note":"S1 · 중앙역까지 직통","transfers":[{"mode":"S-Bahn S1","to":"함부르크 중앙역 (Hauptbahnhof)","mins":25,"fare":3.6,"badge":"추정","note":"약 25분 · 10분 간격 · 2026 HVV 요금은 확인 필요","src":"https://www.hamburg-airport.de/","jump":{"city":"hamburg","from":"공항 (Flughafen)","to":"함부르크 중앙역 (Hauptbahnhof)"}}]},{"id":"cgn","ccy":"de","kind":"airport","code":"CGN","ko":"쾰른/본 공항","nat":"Flughafen Köln/Bonn","city":"cologne","ll":[50.8659,7.1427],"addr":"51147 Köln","official":"https://www.koeln-bonn-airport.de/","station":"쾰른/본 공항 (Köln/Bonn Flughafen)","hub":"쾰른 중앙역 (대성당) (Dom/Hbf)","hubStation":"쾰른 중앙역 (대성당) (Dom/Hbf)","note":"S19·RE6 · 쾰른 중앙역 약 15~20분","transfers":[{"mode":"S-Bahn S19 / RE6","to":"쾰른 중앙역 (대성당) (Dom/Hbf)","mins":18,"fare":3.3,"badge":"추정","note":"약 15~20분 · 2026 VRS 요금은 확인 필요","src":"https://www.koeln-bonn-airport.de/","jump":{"city":"cologne","from":"쾰른/본 공항 (Köln/Bonn Flughafen)","to":"쾰른 중앙역 (대성당) (Dom/Hbf)"}}]},{"id":"hamburg_port","ccy":"de","kind":"port","code":"Hamburg Cruise","ko":"함부르크 크루즈센터 (슈타인베르더)","nat":"Hamburg Cruise Center Steinwerder","city":"hamburg","ll":[53.533,9.958],"addr":"Buchheisterstraße 16, 20457 Hamburg","official":"https://www.hamburg-tourism.de/","station":null,"hub":"함부르크 중앙역","hubStation":"함부르크 중앙역 (Hauptbahnhof)","note":"함부르크항 크루즈 터미널(슈타인베르더·알토나) · S-Bahn+버스·택시","transfers":[{"mode":"택시","to":"함부르크 중앙역","mins":25,"fare":30,"badge":"추정","note":"약 25분 · 미터 요금","src":"https://www.hamburg-tourism.de/"},{"mode":"S-Bahn + 버스","to":"함부르크 중앙역","mins":35,"fare":3.6,"badge":"추정","note":"S3 알토나 + 버스 또는 페리 · 약 35~45분","src":"https://www.hamburg-tourism.de/"}]}],"fx":{"kr":1,"jp":9.5,"us":1450,"uk":1850,"de":1600},"fxNote":"환율 참고 추정 2026-12: 1$=1,450원 · 100¥=950원 · £1=1,850원 · €1=1,600원"};
@@ -18741,6 +18926,1042 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     medGap: window.v16MedGapHTML,
     keys: { card: CARD_KEY, pack: PACK_KEY, sat: SAT_KEY }
   };
+})();
+
+  </script>
+
+  <!-- ═══════════ v17 — 🧳 여행 도구(수하물 판정기 · 항공사·터미널 현황 · 팁·택스리펀드 계산기 · 지연·보상 체크리스트) ═══════════ -->
+  <script id="v17-tools">
+/* ══════════════════════════════════════════════════════════════════
+   🧳 v17 — 여행 도구 (여행 계산기 & 2026-12 최신 현황)
+   ① 항공사별 수하물 크기·무게 판정기 (10개 항공사 · 기내/위탁)
+   ② 항공사 · 얼라이언스 · 터미널 최신 현황판 (2026-12 공식 기준)
+   ③ 해외 팁 · 택스리펀드 · 원화 계산기 (미국·일본·영국·독일·한국)
+   ④ 지연 · 결항 · 분실 보상 청구 체크리스트 (국내 / EU261 / UK261 / US DOT)
+   100% 오프라인 · 외부 API 0 · 체크리스트만 localStorage 저장
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+
+  var CHK_KEY = "collab_v17_claims_v1";
+  /* 참고 환율 · 2026-12-22 한국수출입은행 매매기준율 (jp는 1엔당) */
+  var FX = { us: 1337.20, jp: 8.2701, uk: 1708.34, de: 1431.21, kr: 1 };
+  var FX_NOTE = "참고 환율 · 2026-12-22 한국수출입은행 매매기준율 — 1$=1,337.20원 · 100¥=827.01원 · £1=1,708.34원 · €1=1,431.21원. 실제 카드 결제는 카드사 환율·수수료에 따라 달라집니다.";
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function r1(x) { return Math.round(x * 10) / 10; }
+  function fmt(n, dec) {
+    if (!isFinite(n)) return "-";
+    var d = dec == null ? 0 : dec;
+    try { return Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+    catch (_) { return String(Math.round(n * Math.pow(10, d)) / Math.pow(10, d)); }
+  }
+  function toast(msg, ms) {
+    try { if (typeof window.v8Toast === "function") { window.v8Toast(msg, ms); return; } } catch (_) {}
+    var el = document.getElementById("v8Toast");
+    if (!el) { el = document.createElement("div"); el.id = "v8Toast"; el.className = "v8-toast"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("show"); }, ms || 2300);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     ① 항공사별 수하물 데이터 (2026-12 공식 안내 기준 · 일반석)
+     ══════════════════════════════════════════════════════════════════ */
+  var AIRLINES = [
+    { id: "ke", cc: "kr", flag: "🇰🇷", name: "통합 대한항공 (구 아시아나)", short: "통합 대한항공", code: "KE",
+      hint: "🇰🇷 <b>통합 대한항공</b> — 2026-12-17 아시아나항공 통합 출범. OZ 편명 → KE 일원화, 스타얼라이언스 → 스카이팀 단일화, 인천 T2 통합. 일반석 국제선 기준입니다.",
+      cabin: { sum: 115, weight: 10, sides: [55, 40, 20], rule: "일반석·프리미엄석: 휴대용 가방 1개 + 개인 소지품 1개 합계 10kg · 가방 55×40×20cm 또는 세 변 합 115cm (바퀴·손잡이 포함). 12-17부터 일부 노선은 별도 기준." },
+      checked: { sum: 158, weight: 23, sides: null, rule: "일반석 국제선 23kg 1개 (미주 출도착 2개 · 세이버 1개 / 국내선 20kg) · 세 변 합 158cm · 32kg 초과는 일부 국가 운송 제한." },
+      linkCabin: "https://www.koreanair.com/contents/plan-your-travel/baggage/carry-on-baggage",
+      linkChecked: "https://www.koreanair.com/contents/plan-your-travel/baggage/checked-baggage/free-baggage" },
+    { id: "lj", cc: "kr", flag: "🇰🇷", name: "진에어", short: "진에어", code: "LJ",
+      hint: "🇰🇷 <b>진에어</b> — 2027-03-17 <b>통합 진에어</b>(진에어+에어서울+에어부산) 출범 예정(합병 인가 2026-11-12). 그 전까지는 현행 진에어 기준입니다.",
+      cabin: { sum: 115, weight: 10, sides: [55, 40, 20], rule: "가방 1개 10kg (일부 노선 12kg) · 세 변 합 115cm 이하, 각 변 55×40×20cm 미만 · 개인 소지품 1개(40×30×15cm) 별도." },
+      checked: { sum: 203, weight: 15, sides: null, rule: "국제선 일본·중국·홍콩·대만·동남아 15kg (괌 23kg×2 · 세 변 합 158cm) · 그 외 노선 세 변 합 203cm · 1개 최대 32kg." },
+      linkCabin: "https://www.jinair.com/ready/carryBaggage",
+      linkChecked: "https://www.jinair.com/ready/carryBaggage" },
+    { id: "7c", cc: "kr", flag: "🇰🇷", name: "제주항공", short: "제주항공", code: "7C",
+      hint: "🇰🇷 <b>제주항공</b> — 일반석 기준. 운임(베이직 / 스탠다드 / BIZ LITE)에 따라 위탁 허용량이 다릅니다.",
+      cabin: { sum: 115, weight: 10, sides: [55, 40, 20], rule: "가방 1개 + 개인 소지품 1개 합산 10kg · 세 변 합 115cm 이내(각 변 55×40×20cm 이내) · 개인 소지품 40×30×15cm." },
+      checked: { sum: 158, weight: 15, sides: null, rule: "스탠다드 15kg / 베이직 무료 없음 / BIZ LITE 30kg · 세 변 합 158cm · 1개 최대 32kg (괌·사이판은 23kg×1)." },
+      linkCabin: "https://www.jejuair.net/ko/linkService/boardingProcessGuide/cabinBaggage.do",
+      linkChecked: "https://www.jejuair.net/ko/linkService/boardingProcessGuide/trustBaggage.do" },
+    { id: "tw", cc: "kr", flag: "🇰🇷", name: "티웨이항공 (트리니티항공)", short: "트리니티항공", code: "TW",
+      hint: "🇰🇷 <b>트리니티항공 (구 티웨이항공)</b> — 2026-09-10 사명 변경. 항공사 코드·편명(TW)과 터미널은 그대로입니다.",
+      cabin: { sum: 115, weight: 10, sides: [55, 40, 20], rule: "가방 1개 + 개인 소지품 1개 합계 10kg · 세 변 합 115cm 이내(55×40×20cm 이내) · 개인 소지품 40×30×15cm." },
+      checked: { sum: 203, weight: 20, sides: null, rule: "국제선 일반 20kg / 스마트 15kg / 이벤트 없음 · 세 변 합 203cm(미주·괌·사이판 158cm) · 1개 최대 32kg." },
+      linkCabin: "https://www.twayair.com/app/serviceInfo/contents/148",
+      linkChecked: "https://www.twayair.com/app/serviceInfo/contents/148" },
+    { id: "jl", cc: "jp", flag: "🇯🇵", name: "JAL (일본항공)", short: "JAL", code: "JL",
+      hint: "🇯🇵 <b>JAL</b> — 국제선 일반석 기준. 미국·캐나다 출도착은 해당 국가 규정에 따라 달라질 수 있습니다.",
+      cabin: { sum: 115, weight: 10, sides: [55, 40, 25], rule: "가방 1개 + 개인 소지품 1개 합계 10kg · 세 변 합 115cm 이내 · 각 변 55×40×25cm 이내." },
+      checked: { sum: 203, weight: 23, sides: null, rule: "일반석 2개 × 23kg · 세 변 합 203cm · 1개 최대 45kg." },
+      linkCabin: "https://www.jal.co.jp/jp/en/inter/baggage/checked/",
+      linkChecked: "https://www.jal.co.jp/jp/en/inter/baggage/checked/" },
+    { id: "nh", cc: "jp", flag: "🇯🇵", name: "ANA (전일본공수)", short: "ANA", code: "NH",
+      hint: "🇯🇵 <b>ANA</b> — 국제선 일반석 기준. 운임에 따라 무료 위탁 개수가 0~2개로 다릅니다.",
+      cabin: { sum: 115, weight: 10, sides: [55, 40, 25], rule: "가방 1개 + 개인 소지품 1개 합계 10kg · 세 변 합 115cm 이내 · 각 변 55×40×25cm 이내." },
+      checked: { sum: 158, weight: 23, sides: null, rule: "일반석 0~2개 × 23kg (운임별) · 세 변 합 158cm." },
+      linkCabin: "https://www.ana.co.jp/en/jp/guide/boarding-procedures/baggage/international/carry-rule/",
+      linkChecked: "https://www.ana.co.jp/en/jp/guide/boarding-procedures/baggage/international/baggage-free/" },
+    { id: "dl", cc: "us", flag: "🇺🇸", name: "델타항공", short: "델타항공", code: "DL",
+      hint: "🇺🇸 <b>델타항공</b> — 일반석 기준. 기내 수하물은 공식 안내에 무게 수치 한도가 없습니다(직원 판단).",
+      cabin: { sum: 114, weight: null, sides: [56, 35, 23], rule: "1개 + 개인 소지품 1개 · 세 변 합 114cm(45 in) 이내 · 각 변 56×35×23cm(22×14×9 in) 이내 · 공식 무게 한도 없음." },
+      checked: { sum: 157, weight: 23, sides: null, rule: "23kg(50 lb) · 세 변 합 157cm(62 in) · 미주 국내선 첫 번째 $45 / 두 번째 $55 · 1개 최대 45kg." },
+      linkCabin: "https://www.delta.com/us/en/baggage/carry-on-baggage",
+      linkChecked: "https://www.delta.com/us/en/baggage/overview" },
+    { id: "ua", cc: "us", flag: "🇺🇸", name: "유나이티드항공", short: "유나이티드항공", code: "UA",
+      hint: "🇺🇸 <b>유나이티드항공</b> — 일반석 기준. 기내 수하물은 공식 안내에 무게 수치 한도가 없습니다.",
+      cabin: { sum: 114, weight: null, sides: [56, 35, 23], rule: "1개 + 개인 소지품 1개 · 각 변 22×14×9 in(56×35×23cm) 이내 · 공식 무게 한도 없음." },
+      checked: { sum: 158, weight: 23, sides: null, rule: "23kg(50 lb) · 세 변 합 158cm(62 in) · 미주 국내선 유료($45/$55 온라인) · 1개 최대 45kg." },
+      linkCabin: "https://www.united.com/en/us/baggage",
+      linkChecked: "https://www.united.com/en/us/baggage" },
+    { id: "ba", cc: "uk", flag: "🇬🇧", name: "영국항공 (BA)", short: "영국항공", code: "BA",
+      hint: "🇬🇧 <b>영국항공</b> — 일반석 기준(핸드 캐리어 포함 운임). Economy Basic(핸드 캐리어만)은 위탁 수하물이 없습니다.",
+      cabin: { sum: null, weight: 23, sides: [56, 45, 25], rule: "캐빈백 1개 56×45×25cm(최대 23kg) + 핸드백 1개 40×30×15cm · 직접 선반에 올릴 수 있어야 함." },
+      checked: { sum: null, weight: 23, sides: [90, 75, 43], rule: "일반석 1개 23kg · 각 변 최대 90×75×43cm · 23~32kg은 초과 요금, 32kg 초과 불가." },
+      linkCabin: "https://www.britishairways.com/content/en/information/baggage-essentials",
+      linkChecked: "https://www.britishairways.com/content/en/information/baggage-essentials" },
+    { id: "lh", cc: "de", flag: "🇩🇪", name: "루프트한자", short: "루프트한자", code: "LH",
+      hint: "🇩🇪 <b>루프트한자</b> — Economy 기준. Economy Light는 무료 위탁 수하물이 없습니다.",
+      cabin: { sum: null, weight: 8, sides: [55, 40, 23], rule: "캐리어 1개 8kg · 55×40×23cm 이내 + 개인 소지품 1개(40×30×15cm)." },
+      checked: { sum: 158, weight: 23, sides: null, rule: "Economy 1개 23kg · 세 변 합 158cm (Economy Light는 무료 위탁 없음)." },
+      linkCabin: "https://www.lufthansa.com/gb/en/prepare-for-your-trip/baggage/free-baggage",
+      linkChecked: "https://www.lufthansa.com/gb/en/prepare-for-your-trip/baggage/free-baggage" }
+  ];
+  function airlineById(id) { for (var i = 0; i < AIRLINES.length; i++) if (AIRLINES[i].id === id) return AIRLINES[i]; return AIRLINES[0]; }
+
+  /* ══════════════════════════════════════════════════════════════════
+     ② 항공사 · 얼라이언스 · 터미널 현황 (2026-12)
+     ══════════════════════════════════════════════════════════════════ */
+  var STATUS_AIRLINES = [
+    { flag: "🇰🇷", name: "통합 대한항공", code: "KE", al: "스카이팀", pill: "ok", pillTx: "2026-12-17 통합 출범", term: "ICN T2 · NRT T1", note: "구 아시아나 OZ → KE 편명 전환 · 스타얼라이언스 탈퇴 → 스카이팀 단일화 · ICN T2 일원화" },
+    { flag: "🇰🇷", name: "진에어", code: "LJ", al: "무소속(LCC)", pill: "warn", pillTx: "2027-03-17 통합 예정", term: "ICN T2 · NRT T1", note: "에어서울·에어부산과 2027-03-17 '통합 진에어' 출범 예정 — 현재는 3사 각자 운항(모두 ICN T2)" },
+    { flag: "🇰🇷", name: "제주항공", code: "7C", al: "무소속(LCC)", pill: "mu", pillTx: "변경 없음", term: "ICN T1 · NRT T3", note: "인천 T1 · 나리타 T3 (LCC 터미널)" },
+    { flag: "🇰🇷", name: "트리니티항공 (구 티웨이항공)", code: "TW", al: "무소속(LCC)", pill: "acc", pillTx: "2026-09-10 사명 변경", term: "ICN T1 · NRT T2", note: "티웨이항공 → 트리니티항공 (코드·편명 TW 유지 · 터미널 변경 없음)" },
+    { flag: "🇯🇵", name: "JAL (일본항공)", code: "JL", al: "원월드", pill: "mu", pillTx: "원월드", term: "NRT T2 · HND T3(국제선)", note: "나리타 T2 · 하네다 국제선 T3" },
+    { flag: "🇯🇵", name: "ANA (전일본공수)", code: "NH", al: "스타얼라이언스", pill: "mu", pillTx: "스타얼라이언스", term: "NRT T1 · HND T2(국제선)", note: "나리타 T1 · 하네다 국제선 T2 (국내선도 T2)" },
+    { flag: "🇺🇸", name: "델타항공", code: "DL", al: "스카이팀", pill: "mu", pillTx: "스카이팀", term: "ICN T2 · NRT T1", note: "인천 T2 (스카이팀) · 나리타 T1" },
+    { flag: "🇺🇸", name: "유나이티드항공", code: "UA", al: "스타얼라이언스", pill: "mu", pillTx: "스타얼라이언스", term: "ICN T1 · NRT T1", note: "인천 T1 · 나리타 T1" },
+    { flag: "🇬🇧", name: "영국항공", code: "BA", al: "원월드", pill: "mu", pillTx: "원월드", term: "LHR T5 · NRT T2", note: "런던 히스로 T5(일부 T3) · 나리타 T2" },
+    { flag: "🇩🇪", name: "루프트한자", code: "LH", al: "스타얼라이언스", pill: "mu", pillTx: "스타얼라이언스", term: "FRA T1 · MUC T2 · NRT T1", note: "프랑크푸르트 T1 · 뮌헨 T2 · 나리타 T1" }
+  ];
+  var HUBS = [
+    { code: "ICN", name: "인천국제공항", pill: "acc", pillTx: "통합 대한항공 T2 일원화",
+      rows: [["T2", "통합 대한항공(구 아시아나 포함) · 진에어 · 에어부산 · 에어서울 · 델타항공 · 스카이팀 외항사"],
+             ["T1", "제주항공 · 트리니티항공(구 티웨이) · 이스타항공 · 에어프레미아 · 유나이티드항공 · 루프트한자 · JAL·ANA 등 대부분 외항사"]],
+      note: "12-17부터 대한항공 T2 체크인 카운터 노선별 분산 — 미주·동남아·중국 D·F / 일본·대양주·유럽 G~J / 일등·프레스티지·우수회원 A~D" },
+    { code: "GMP", name: "김포국제공항", pill: "mu", pillTx: "국내선/국제선 청사 분리",
+      rows: [["국제선", "대한항공 · 트리니티항공 · 제주항공 · ANA · JAL 등"],
+             ["국내선", "대한항공 · 진에어 · 제주항공 · 트리니티 · 에어부산 · 에어서울 등"]],
+      note: "국내선 청사와 국제선 청사는 별도 건물 — 무료 셔틀버스(약 20분) 또는 지하 보도(10~15분)" },
+    { code: "NRT", name: "나리타국제공항", pill: "acc", pillTx: "KE·DL·LJ T1 / JL·BA·TW T2",
+      rows: [["T1", "ANA · 유나이티드 · 루프트한자 · 대한항공 · 델타 · 진에어 (스타얼라이언스 계열 중심)"],
+             ["T2", "JAL · 영국항공 · 트리니티항공 · 에어부산 (원월드 계열 중심)"],
+             ["T3", "제주항공 · Jetstar · 춘추항공 등 LCC"]],
+      note: "터미널 간 무료 셔틀버스(약 5~10분) · T2↔T3는 도보 약 13~15분" },
+    { code: "HND", name: "하네다공항", pill: "mu", pillTx: "국제선 T3 · ANA 국제선 T2",
+      rows: [["T3", "국제선 터미널 — JAL 국제선 · 대부분의 국제선"],
+             ["T2", "ANA 국제선·국내선"],
+             ["T1", "JAL 국내선"]],
+      note: "항공사·편별로 터미널이 다르므로 탑승권의 터미널을 확인하세요" },
+    { code: "LHR", name: "런던 히스로", pill: "mu", pillTx: "BA T5",
+      rows: [["T5", "영국항공 (일부 노선 T3)"]], note: "탑승권 터미널 확인" },
+    { code: "FRA·MUC", name: "프랑크푸르트 · 뮌헨", pill: "mu", pillTx: "루프트한자 T1 / T2",
+      rows: [["FRA", "루프트한자 T1"], ["MUC", "루프트한자 T2"]], note: "" }
+  ];
+  var STATUS_SRC = [
+    ["대한항공 뉴스룸 — 2026-12-17 '통합 대한항공' 출범", "https://news.koreanair.com/2026%eb%85%84-12%ec%9b%94-17%ec%9d%bc-%ed%86%b5%ed%95%a9-%eb%8c%80%ed%95%9c%ed%95%ad%ea%b3%b5-%ec%b6%9c%eb%b2%94-%eb%8c%80%ed%95%9c%eb%af%bc%ea%b5%ad-%ed%95%ad%ea%b3%b5%ec%82%b0%ec%97%85/"],
+    ["정책브리핑 — 진에어·에어서울·에어부산 합병 인가 (2026-11-12)", "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156788954"],
+    ["연합뉴스 — 통합 진에어 2027-03-17 출범 (2026-12-17)", "https://www.yna.co.kr/view/AKR20261216146900003"],
+    ["트리니티항공 — 사명 변경 공지 (2026-09-10)", "https://www.trinityairways.com/app/customerCenter/notice/retrieve/12580"],
+    ["인천국제공항 — 터미널별 취항항공사", "https://www.airport.kr/ap_ko/926/subview.do"],
+    ["나리타국제공항 — 항공사별 터미널 목록", "https://www.narita-airport.jp/ja/flight/airline-search/"]
+  ];
+
+  /* ══════════════════════════════════════════════════════════════════
+     ③ 해외 팁 · 택스리펀드 · 환율 (2026-12-22)
+     ══════════════════════════════════════════════════════════════════ */
+  var CCY = {
+    us: { flag: "🇺🇸", name: "미국", code: "USD", sym: "$", dec: 2, fx: FX.us,
+      bill: 80, pct: 20, pcts: [15, 18, 20, 25], taxDefault: 100, taxMode: "none",
+      tip: "레스토랑 표준은 <b>세전 금액 기준 15~20%</b>(서비스가 좋으면 20%+). 계산서에 <b>service charge·gratuity</b>가 이미 붙어 있는지 먼저 확인해 이중 지불을 피하세요. 바·카페·택시는 15~20% 또는 $1~2.",
+      taxNote: "미국은 연방 부가가치세(VAT)가 없고, 주별 <b>세일즈택스</b>는 표시 가격에 포함되어 판매되며 <b>출국 시 택스리펀드 제도가 없습니다</b>." },
+    jp: { flag: "🇯🇵", name: "일본", code: "JPY", sym: "¥", dec: 0, fx: FX.jp,
+      bill: 5000, pct: 0, pcts: [0], taxDefault: 11000, taxMode: "jp",
+      tip: "일본은 <b>팁 문화가 없습니다</b>. 고급 호텔·레스토랑의 <b>서비스 차지(10~15%)</b>가 별도로 붙을 수 있으니 계산서를 확인하세요.",
+      taxNote: "2026-11-01 구매분부터 매장에서는 <b>세금 포함 가격</b>으로 결제하고, 출국 시 공항·항구 세관 키오스크(또는 Visit Japan Web)로 반출 확인을 받은 뒤 소비세 상당액을 돌려받습니다(구매일부터 90일 내 출국). 같은 매장·같은 날 <b>세전 5,000엔 이상</b>이 대상. 소비세는 표준 10%, 식품·음료(주류·외식 제외) 8% — 환급액은 결제액의 10%가 아니라 세금 포함가의 9.09%(10%)·7.41%(8%)입니다. 수수료는 매장·환급 대행사마다 다르며, <b>면세품을 일본에서 소비하면 환급 불가</b>(소모품 특수 포장 의무는 폐지)." },
+    uk: { flag: "🇬🇧", name: "영국", code: "GBP", sym: "£", dec: 2, fx: FX.uk,
+      bill: 40, pct: 12.5, pcts: [10, 12.5], taxDefault: 100, taxMode: "none",
+      tip: "영국 레스토랑은 보통 <b>10~12.5%</b>. 영수증에 <b>optional service charge(12.5%)</b>가 이미 포함됐을 수 있으니 확인하세요. 펍·카페는 카운터 주문 시 팁 선택.",
+      taxNote: "잉글랜드·스코틀랜드·웨일스(GB)는 2021-01-01 <b>VAT Retail Export Scheme 폐지</b> 이후 관광객이 직접 들고 나가는 상품의 <b>부가세(VAT 20%) 환급 제도가 없습니다</b> — 2025-12 영국 정부가 재도입 계획 없음을 재확인했습니다. 매장이 해외 주소로 <b>직접 배송</b>하는 경우에만 VAT 면제. 북아일랜드는 예외적으로 VAT RES 운영." },
+    de: { flag: "🇩🇪", name: "독일", code: "EUR", sym: "€", dec: 2, fx: FX.de,
+      bill: 40, pct: 5, pcts: [5, 7.5, 10], taxDefault: 100, taxMode: "de",
+      tip: "독일은 계산서 반올림 또는 <b>5~10%</b>가 일반적(Trinkgeld). 카드 결제 시에도 팁 금액을 말로 알려주세요. \"Stimmt so\"(거스름돈은 됩니다)로 표현합니다.",
+      taxNote: "독일 표준 부가세 19%(식품·책 등 7%). <b>세금 포함 €50.01 이상</b>(영수증 1장 기준)이어야 하며, 구매 후 3개월 내 EU 출국 시 세관 확인(스탬프·전자 확인)을 받아 판매점 또는 Global Blue 등 대행사에서 환급합니다. <b>대행 수수료가 차감</b>됩니다." },
+    kr: { flag: "🇰🇷", name: "한국", code: "KRW", sym: "₩", dec: 0, fx: 1,
+      bill: 50000, pct: 0, pcts: [0], taxDefault: 1000, taxMode: "kr",
+      tip: "한국은 <b>봉사료·팁 문화가 없습니다</b>. 일부 호텔·관광지 레스토랑만 서비스 차지(10%)를 붙입니다.",
+      taxNote: "내국인 귀국 시 <b>기본 면세 한도 미화 $800</b> (별도: 술 2L·$400 이하, 담배 200개비, 향수 100ml). 한도 초과분은 자진신고 시 관세 30% 감면(20만 원 한도), 미신고 적발 시 40~60% 가산세." }
+  };
+  var CCY_ORDER = ["us", "jp", "uk", "de", "kr"];
+
+  /* ══════════════════════════════════════════════════════════════════
+     ④ 지연 · 결항 · 분실 보상 (국내 / EU261 / UK261 / US DOT)
+     ══════════════════════════════════════════════════════════════════ */
+  var CLAIM = {
+    kr: {
+      flag: "🇰🇷", name: "국내", jurLabel: "🇰🇷 국내",
+      title: "🇰🇷 대한민국 — 소비자분쟁해결기준 (공정거래위원회 고시 제2025-14호, 2025-12-18 시행)",
+      sub: "법적 강제력이 있는 법규가 아닌 <b>합의·권고 기준</b>입니다. 항공사 운송약관이 우선 적용되고, 면책 사유(기상·공항 사정·항공기 점검 등)는 항공사가 입증해야 제외됩니다. 지연 시간은 <b>목적지 도착 기준</b>입니다.",
+      estTitle: "지연 배상 기준액 계산 (도착 지연 · 해당 구간 운임)",
+      table: [
+        { hd: true, cols: ["구분", "기준", "배상(권고)"] },
+        { cols: ["국내선 지연", "도착 1시간~2시간", "운임의 10%"] },
+        { cols: ["국내선 지연", "도착 2시간~3시간", "운임의 20%"] },
+        { cols: ["국내선 지연", "도착 3시간 이상", "운임의 30%"] },
+        { cols: ["국제선 지연", "도착 2시간~4시간", "운임의 10%"] },
+        { cols: ["국제선 지연", "도착 4시간~12시간", "운임의 20%"] },
+        { cols: ["국제선 지연", "도착 12시간 초과", "운임의 30%"] },
+        { cols: ["국내선 결항·초과판매", "대체편 1~3시간 / 3시간 이후", "20% / 30%"] },
+        { cols: ["국제선 결항·초과판매", "운항 4시간 이내 노선: 대체편 2~4시간 / 4시간 초과", "USD 200 / 400"] },
+        { cols: ["국제선 결항·초과판매", "운항 4시간 초과 노선: 2~4시간 / 4시간 초과", "USD 300 / 600"] },
+        { cols: ["국제선 대체편 없음", "해당 구간 운임 환급 + USD 600", "최고 한도"] },
+        { cols: ["면책", "기상·공항 사정·항공기 점검 등 항공사가 입증한 경우", "배상 제외"] },
+        { cols: ["수하물 분실·파손", "몬트리올 협약 (2024-12-28 개정)", "1인 1,519 SDR"] }
+      ],
+      checks: [
+        "예정·실제 도착 시각 기록 (e-티켓 + 탑승권·항공사 앱 알림 캡처)",
+        "항공사에 지연·결항 사유 서면 요청 — 면책 입증 책임은 항공사",
+        "지연확인서(증명서) 발급 요청 — 여행자보험 청구에도 필요",
+        "식사·교통·숙박 영수증 보관 (체재가 필요하면 적정 숙식비 부담)",
+        "해당 구간 운임 내역 확인 (유류할증료·공항이용료 제외 금액)",
+        "항공사에 서면 청구 — 사실관계·요구 금액·계좌 명시",
+        "거절·무응답 시 1372 소비자상담 → 한국소비자원 피해구제 신청",
+        "수하물 분실·파손 시 PIR(수하물 이상 신고서) 작성 — 몬트리올 협약 1,519 SDR 상한"
+      ],
+      links: [
+        ["공정거래위원회 — 소비자분쟁해결기준", "https://www.ftc.go.kr/"],
+        ["1372 소비자상담센터", "https://www.ccn.go.kr/"],
+        ["한국소비자원 — 피해구제 안내", "https://www.kca.go.kr/"]
+      ]
+    },
+    eu: {
+      flag: "🇪🇺", name: "EU261", jurLabel: "🇪🇺 EU261",
+      title: "🇪🇺 EU261 — Regulation (EC) 261/2004 (2026-12 기준)",
+      sub: "EU·EEA 공항 출발(항공사 무관) 또는 EU 항공사로 EU 도착하는 편에 적용됩니다. 개정 규정 (EU) 2026/2202(2026-10 발효)는 <b>2027-10-23부터 적용</b>되며 현행 정액 보상 수준(€250/400/600)을 유지합니다.",
+      estTitle: "거리·도착 지연 정액 보상 계산 (EU261)",
+      table: [
+        { hd: true, cols: ["거리", "지연(도착 3시간 이상)", "취소(14일 전 미통지)"] },
+        { cols: ["1,500 km 이하", "€250", "€250"] },
+        { cols: ["1,500~3,500 km", "€400", "€400"] },
+        { cols: ["3,500 km 초과", "€600 · 3~4시간 지연 시 50% 감액(€300) 가능", "€600"] },
+        { cols: ["면책", "불가항력적 사정 (항공사가 입증)", "보상 제외"] },
+        { cols: ["지원(별도)", "2h/3h/4h 이상 지연: 식사·음료·연락 2회·숙박", "출발 5시간 이상: 환급 선택"] }
+      ],
+      checks: [
+        "EU·EEA 공항 출발(항공사 무관) 또는 EU 항공사 운항편으로 EU 도착하는 편인지 확인",
+        "도착 3시간 이상 지연 또는 출발 14일 전 미만 취소 통지인지 확인",
+        "탑승권·e-티켓·항공사 지연·결항 통지 스크린샷 보관",
+        "지연 중 항공사 지원(식사·음료·숙박·연락 2회) 청구 — 지원은 보상과 별개",
+        "출발 5시간 이상 지연 시 환급(미탑승) 선택권 확인 — 환급 선택 시 재라우팅·지원 종료",
+        "항공사에 정액 보상 청구 — 거절 시 사유(불가항력 사정)를 서면으로 요구",
+        "2개월 내 해결되지 않으면 출발국(또는 도착 EU 국가) NEB·ADR에 제소"
+      ],
+      links: [
+        ["Your Europe — 항공 승객 권리 (Air passenger rights)", "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm"],
+        ["유럽연합 집행위 — 국가별 NEB(집행기관) 목록", "https://transport.ec.europa.eu/transport-themes/passenger-rights/national-enforcement-bodies-neb_en"],
+        ["Regulation (EC) 261/2004 원문 (EUR-Lex)", "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0261"],
+        ["집행위 — 개정 EU 항공 승객 권리 Q&A (2026-06)", "https://transport.ec.europa.eu/background/questions-and-answers-revised-eu-air-passenger-rights_en"]
+      ]
+    },
+    uk: {
+      flag: "🇬🇧", name: "UK261", jurLabel: "🇬🇧 UK261",
+      title: "🇬🇧 UK261 — UK Reg (EU) 261/2004 (영국 민간항공청 CAA 안내)",
+      sub: "영국 공항 출발(항공사 무관), 영국·EU 항공사로 영국 도착, 영국 항공사로 EU 도착하는 편에 적용됩니다. 모든 금액은 1인 기준입니다.",
+      estTitle: "거리·도착 지연 정액 보상 계산 (UK261)",
+      table: [
+        { hd: true, cols: ["거리", "도착 지연", "정액 보상"] },
+        { cols: ["단거리 < 1,500 km", "3시간 이상", "£220"] },
+        { cols: ["중거리 1,500~3,500 km", "3시간 이상", "£350"] },
+        { cols: ["장거리 > 3,500 km", "3시간 이상", "£520"] },
+        { cols: ["취소 7~14일 전 통지", "대체편이 기준 시간 미만 지연", "£110 / £175 / £260"] },
+        { cols: ["지원(별도)", "2h/3h/4h 이상 지연: 식사·음료·숙박", "출발 5시간 이상: 환급 선택"] },
+        { cols: ["면책", "불가항력적 사정 (항공사가 입증)", "보상 제외"] }
+      ],
+      checks: [
+        "영국 공항 출발(항공사 무관) 또는 영국/EU 항공사로 영국 도착하는 편인지 확인",
+        "도착 3시간 이상 지연 또는 출발 14일 전 미만 취소 통지인지 확인",
+        "탑승권·지연·결항 통지·지출 영수증 보관",
+        "지연 중 항공사 지원(식사·음료·숙박) 요청",
+        "출발 5시간 이상 지연 시 환급(미탑승) 선택권 확인",
+        "항공사에 정액 보상(£220/£350/£520) 청구 — 거절 사유 서면 요구",
+        "미해결 시 CAA(영국 민간항공청)·ADR에 제소"
+      ],
+      links: [
+        ["CAA — Flight delays (지연 보상 안내)", "https://www.caa.co.uk/air-passengers/travel-problems-and-rights/flight-delays-and-cancellations/delays/"],
+        ["CAA — Flight cancellations (취소 보상 안내)", "https://www.caa.co.uk/air-passengers/travel-problems-and-rights/flight-delays-and-cancellations/cancellations/"],
+        ["CAA — Am I entitled to compensation?", "https://www.caa.co.uk/air-passengers/travel-problems-and-rights/travel-complaints/making-a-claim/am-i-entitled-to-compensation"]
+      ]
+    },
+    us: {
+      flag: "🇺🇸", name: "US DOT", jurLabel: "🇺🇸 US DOT",
+      title: "🇺🇸 US DOT — 연방 규정 (14 CFR Part 260 환불 · Part 250 초과판매)",
+      sub: "미국 연방법은 EU처럼 지연·결항에 대한 <b>정액 현금 보상 제도가 없습니다</b>. 대신 ① 취소·유의미한 지연/변경 시 <b>전액 환불</b>, ② 초과판매 탑승 거부 시 <b>배상</b>, ③ 수하물·부가서비스 환불 권리가 있습니다.",
+      estTitle: "탑승 거부(초과판매) 배상액 계산 (Part 250)",
+      table: [
+        { hd: true, cols: ["상황", "권리·보상"] },
+        { cols: ["취소·유의미한 지연/변경 (14 CFR 260)", "선택하지 않거나 응답 없으면 전액 환불(현금) — 카드 7영업일 / 그 밖의 결제 20일"] },
+        { cols: ["유의미한 지연/변경 기준", "국내선 출발·도착 3시간 이상 / 국제선 6시간 이상 · 공항 변경 · 연결편 증가 · 클래스 강등"] },
+        { cols: ["초과판매 탑승 거부 (Part 250)", "자진 포기자 모집 후 — 편도운임 200%(최대 $1,075) / 400%(최대 $2,150)"] },
+        { cols: ["지연·결항 현금 보상", "연방법상 정액 보상 없음 (항공사 자체 정책만)"] },
+        { cols: ["24시간 무료 취소", "출발 7일 전 이상 예약 시 예약 후 24시간 내 전액 취소"] },
+        { cols: ["탑승 후 계류장 대기", "국내선 3시간 / 국제선 4시간 초과 전 하기 허용(예외 있음) · 음식·물 제공"] },
+        { cols: ["수하물 지연·분실", "몬트리올 협약 1인 1,519 SDR 상한 · 수하물 요금 환불"] }
+      ],
+      checks: [
+        "항공사가 취소·유의미한 지연/변경을 고지했는지 확인 (앱·문자·이메일)",
+        "탑승하지 않기로 했다면 <b>현금 전액 환불</b>을 요구 — 바우처·크레딧은 거절 가능",
+        "환불 기한 확인 — 카드 7영업일 / 그 밖의 결제 20달력일 (응답 없으면 자동 환불)",
+        "초과판매로 탑승을 거부당하면 자진 탑승 포기자 모집 절차와 서면 보상 안내 확인",
+        "수속 거부 시 배상액 확인 — 편도운임 200%(최대 $1,075) 또는 400%(최대 $2,150)",
+        "수하물 지연·분실 시 PIR 작성 + 수하물 요금·좌석 등 부가서비스 환불 요구",
+        "항공사가 거절하면 DOT 항공소비자보호국에 온라인 민원 제기"
+      ],
+      links: [
+        ["US DOT — Refunds (환불 규정 안내)", "https://www.transportation.gov/individuals/aviation-consumer-protection/refunds"],
+        ["US DOT — File a Consumer Complaint (민원 접수)", "https://www.transportation.gov/airconsumer/file-consumer-complaint"],
+        ["14 CFR Part 260 — Refunds for Airline Fare (eCFR)", "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260"],
+        ["14 CFR Part 250 — Oversales (eCFR)", "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-250"]
+      ]
+    }
+  };
+  var JUR_ORDER = ["kr", "eu", "uk", "us"];
+
+  /* ══════════════════════════════════════════════════════════════════
+     상태
+     ══════════════════════════════════════════════════════════════════ */
+  function loadChecks() {
+    try { var raw = JSON.parse(localStorage.getItem(CHK_KEY) || "null"); if (raw && typeof raw === "object") return raw; } catch (_) {}
+    return {};
+  }
+  function saveChecks() { try { localStorage.setItem(CHK_KEY, JSON.stringify(S.checks)); } catch (_) {} }
+
+  var S = {
+    open: false,
+    tab: "baggage",
+    bag: { airline: "ke", type: "cabin", l: 52, w: 36, h: 19, kg: 7.5 },
+    money: { ccy: "us", bill: 80, pct: 20, ppl: 2, tax: 100, jpRate: 10 },
+    claim: { jur: "kr", krType: "dom", krDelay: 90, krFare: 120000, euDist: 1500, euDelay: 240, ukDist: 1500, ukDelay: 240, usCase: "bump400", usFare: 300 },
+    checks: loadChecks()
+  };
+
+  /* ══════════════════════════════════════════════════════════════════
+     ① 수하물 판정 로직
+     ══════════════════════════════════════════════════════════════════ */
+  function judgeBag(airline, type, dims, kg) {
+    var sp = airline[type];
+    var sum = dims[0] + dims[1] + dims[2];
+    var sorted = dims.slice().sort(function (x, y) { return y - x; });
+    var lim = sp.sides ? sp.sides.slice().sort(function (x, y) { return y - x; }) : null;
+    var sumOver = sp.sum != null ? r1(sum - sp.sum) : null;
+    var sumRoom = sp.sum != null ? r1(sp.sum - sum) : null;
+    var sideOver = null, sideRoom = null;
+    if (lim) {
+      sideOver = r1(Math.max(0, sorted[0] - lim[0], sorted[1] - lim[1], sorted[2] - lim[2]));
+      sideRoom = r1(Math.min(lim[0] - sorted[0], lim[1] - sorted[1], lim[2] - sorted[2]));
+    }
+    var hasKg = kg != null && isFinite(kg) && kg > 0;
+    var wOver = (sp.weight != null && hasKg) ? r1(kg - sp.weight) : null;
+    var wRoom = (sp.weight != null && hasKg) ? r1(sp.weight - kg) : null;
+    var fail = (sumOver != null && sumOver > 0.001) || (sideOver != null && sideOver > 0.001) || (wOver != null && wOver > 0.001);
+    var near = false;
+    if (!fail) {
+      if (sumOver != null && (sp.sum - sum) < 3) near = true;
+      if (lim && Math.min(lim[0] - sorted[0], lim[1] - sorted[1], lim[2] - sorted[2]) < 1) near = true;
+      if (wOver != null && (sp.weight - kg) < 1) near = true;
+    }
+    return {
+      sum: r1(sum), sumOver: sumOver, sumRoom: sumRoom,
+      sideOver: sideOver, sideRoom: sideRoom,
+      weight: hasKg ? kg : null, wOver: wOver, wRoom: wRoom,
+      hasWeightLimit: sp.weight != null, hasSumLimit: sp.sum != null, hasSideLimit: !!sp.sides,
+      verdict: fail ? "fail" : (near ? "warn" : "pass")
+    };
+  }
+
+  function readBag() {
+    var l = $("v17L"), w = $("v17W"), h = $("v17H"), kg = $("v17Kg");
+    function pv(el) { if (!el) return ""; var v = el.value.trim(); if (v === "") return ""; var n = parseFloat(v); return isFinite(n) ? n : ""; }
+    S.bag.l = pv(l); S.bag.w = pv(w); S.bag.h = pv(h); S.bag.kg = pv(kg);
+  }
+
+  function verdictHTML(a, type, j) {
+    var typeName = type === "cabin" ? "기내" : "위탁";
+    if (j === null) {
+      return '<b>✏️ 입력 대기</b><span>가로·세로·높이(cm)와 무게(kg)를 입력하면 즉시 판정합니다.</span>';
+    }
+    if (j.verdict === "fail") {
+      var parts = [];
+      if (j.sumOver != null && j.sumOver > 0.001) parts.push("3변 합 +" + fmt(j.sumOver, j.sumOver % 1 ? 1 : 0) + " cm");
+      if (j.sideOver != null && j.sideOver > 0.001) parts.push("각 변 +" + fmt(j.sideOver, j.sideOver % 1 ? 1 : 0) + " cm");
+      if (j.wOver != null && j.wOver > 0.001) parts.push("무게 +" + fmt(j.wOver, 1) + " kg");
+      return '<b>❌ 규정 초과</b><span>초과 항목: ' + parts.join(" · ") + " — 초과 수하물 요금·탑승 거부 가능 (" + a.short + " " + typeName + ")</span>";
+    }
+    var rooms = [];
+    if (j.sumRoom != null) rooms.push("3변 합 " + fmt(Math.max(0, j.sumRoom), j.sumRoom % 1 ? 1 : 0) + " cm");
+    if (j.sideRoom != null) rooms.push("각 변 " + fmt(Math.max(0, j.sideRoom), j.sideRoom % 1 ? 1 : 0) + " cm");
+    if (j.wRoom != null) rooms.push("무게 " + fmt(Math.max(0, j.wRoom), 1) + " kg");
+    if (j.verdict === "warn") {
+      return '<b>⚠️ 초과 주의</b><span>한도에 딱 맞거나 근접 — 여유: ' + (rooms.join(" · ") || "없음") + ". 짐을 더 넣거나 가방이 불룩해지면 초과됩니다.</span>";
+    }
+    return '<b>✅ 통과</b><span>규정 이내 — 여유: ' + (rooms.join(" · ") || "무게·크기 한도 내") + " (" + a.short + " " + typeName + ")</span>";
+  }
+
+  function bagMetricsHTML(a, type, j) {
+    var sp = a[type];
+    function box(label, big, sub, cls) {
+      return '<div class="v17-metric"><small>' + label + '</small><b class="' + (cls || "") + '">' + big + '</b><small>' + sub + "</small></div>";
+    }
+    var h = "";
+    var sumCls = "", sumSub = "한도 " + (sp.sum != null ? fmt(sp.sum, 0) + " cm" : "—");
+    if (j) {
+      if (j.sumOver != null && j.sumOver > 0.001) { sumCls = "bad"; sumSub = "한도 " + fmt(sp.sum, 0) + " cm · +" + fmt(j.sumOver, j.sumOver % 1 ? 1 : 0) + " cm 초과"; }
+      else if (j.sumOver != null && sp.sum - j.sum < 3) { sumCls = "warn"; sumSub = "한도 " + fmt(sp.sum, 0) + " cm · 여유 " + fmt(Math.max(0, j.sumRoom), j.sumRoom % 1 ? 1 : 0) + " cm"; }
+      else if (j.sumOver != null) { sumCls = "ok"; sumSub = "한도 " + fmt(sp.sum, 0) + " cm · 여유 " + fmt(j.sumRoom, j.sumRoom % 1 ? 1 : 0) + " cm"; }
+      else sumSub = "합계 한도 없음 · 각 변 기준 판정";
+    }
+    h += box("3변 합계 (가로+세로+높이)", j ? fmt(j.sum, j.sum % 1 ? 1 : 0) + " cm" : "—", sumSub, sumCls);
+
+    var wCls = "", wSub = "", wBig = "—";
+    if (!j) wSub = sp.weight != null ? "한도 " + fmt(sp.weight, 1) + " kg" : "공식 무게 한도 없음";
+    else if (!sp.weight) { wSub = "공식 무게 한도 없음 (직원 판단)"; if (j.weight != null) wBig = fmt(j.weight, 1) + " kg"; }
+    else if (j.weight == null) { wSub = "한도 " + fmt(sp.weight, 1) + " kg · 무게 미입력"; }
+    else {
+      wBig = fmt(j.weight, 1) + " kg";
+      if (j.wOver > 0.001) { wCls = "bad"; wSub = "한도 " + fmt(sp.weight, 1) + " kg · +" + fmt(j.wOver, 1) + " kg 초과"; }
+      else if (sp.weight - j.weight < 1) { wCls = "warn"; wSub = "한도 " + fmt(sp.weight, 1) + " kg · 여유 " + fmt(Math.max(0, j.wRoom), 1) + " kg"; }
+      else { wCls = "ok"; wSub = "한도 " + fmt(sp.weight, 1) + " kg · 여유 " + fmt(j.wRoom, 1) + " kg"; }
+    }
+    h += box("무게", wBig, wSub, wCls);
+
+    var sCls = "", sSub = "", sBig = "—";
+    if (j) {
+      sBig = [S.bag.l, S.bag.w, S.bag.h].map(function (v) { return fmt(v, v % 1 ? 1 : 0); }).join("×") + " cm";
+      if (sp.sides) {
+        var limTxt = sp.sides.map(function (v) { return fmt(v, 0); }).join("×") + " cm";
+        if (j.sideOver > 0.001) { sCls = "bad"; sSub = "한도 " + limTxt + " · +" + fmt(j.sideOver, j.sideOver % 1 ? 1 : 0) + " cm"; }
+        else if (j.sideRoom < 1) { sCls = "warn"; sSub = "한도 " + limTxt + " · 여유 " + fmt(Math.max(0, j.sideRoom), j.sideRoom % 1 ? 1 : 0) + " cm"; }
+        else { sCls = "ok"; sSub = "한도 " + limTxt + " · 여유 " + fmt(j.sideRoom, j.sideRoom % 1 ? 1 : 0) + " cm"; }
+      } else { sSub = "각 변 별도 한도 없음 · 3변 합 기준"; }
+    } else sSub = sp.sides ? "한도 " + sp.sides.map(function (v) { return fmt(v, 0); }).join("×") + " cm" : "각 변 별도 한도 없음";
+    h += box("각 변 (가로×세로×높이)", sBig, sSub, sCls);
+
+    h += box("판정 기준", type === "cabin" ? "🧳 기내 수하물" : "🎒 위탁 수하물", a.short + " · " + a.code + " · 일반석", "");
+    return h;
+  }
+
+  function updateBag() {
+    var a = airlineById(S.bag.airline);
+    var v = $("v17Verdict"), m = $("v17BagMetrics"), rule = $("v17BagRule"), link = $("v17BagLink"), hint = $("v17AirlineNote");
+    var dimsOk = typeof S.bag.l === "number" && typeof S.bag.w === "number" && typeof S.bag.h === "number" && S.bag.l > 0 && S.bag.w > 0 && S.bag.h > 0;
+    var kg = typeof S.bag.kg === "number" ? S.bag.kg : null;
+    var j = dimsOk ? judgeBag(a, S.bag.type, [S.bag.l, S.bag.w, S.bag.h], kg) : null;
+    if (v) {
+      v.innerHTML = verdictHTML(a, S.bag.type, j);
+      v.className = "v17-verdict " + (j ? j.verdict : "idle");
+    }
+    if (m) m.innerHTML = bagMetricsHTML(a, S.bag.type, j);
+    if (rule) rule.innerHTML = "<b>적용 규정</b> — " + esc(a[S.bag.type].rule);
+    if (link) {
+      var url = S.bag.type === "cabin" ? a.linkCabin : a.linkChecked;
+      link.href = url;
+      link.textContent = "📎 " + a.short + " 공식 " + (S.bag.type === "cabin" ? "기내" : "위탁") + " 수하물 안내 ↗";
+    }
+    if (hint) hint.innerHTML = a.hint;
+    S.bag.last = j;
+    return j;
+  }
+
+  function baggageHTML() {
+    var a = airlineById(S.bag.airline);
+    var h = '<section class="v17-sec" id="v17BagSec">';
+    h += '<div class="v17-h">🧳 항공사별 수하물 크기·무게 판정기 <small>2026-12 공식 기준 · 일반석</small></div>';
+    h += '<div class="v17-field"><label class="v17-lbl" for="v17Airline">항공사 선택</label><select id="v17Airline" class="v17-sel" aria-label="항공사 선택">';
+    h += '<optgroup label="🇰🇷 국적 항공사">';
+    AIRLINES.filter(function (x) { return x.cc === "kr"; }).forEach(function (x) { h += '<option value="' + x.id + '"' + (x.id === S.bag.airline ? " selected" : "") + ">" + x.flag + " " + esc(x.name) + " (" + x.code + ")</option>"; });
+    h += '</optgroup><optgroup label="🌏 해외 항공사">';
+    AIRLINES.filter(function (x) { return x.cc !== "kr"; }).forEach(function (x) { h += '<option value="' + x.id + '"' + (x.id === S.bag.airline ? " selected" : "") + ">" + x.flag + " " + esc(x.name) + " (" + x.code + ")</option>"; });
+    h += "</optgroup></select></div>";
+    h += '<div class="v17-ahint" id="v17AirlineNote">' + a.hint + "</div>";
+    h += '<div class="v17-tglrow" role="group" aria-label="수하물 종류">';
+    h += '<button type="button" class="v17-tgl" data-v17bag="cabin" aria-pressed="' + (S.bag.type === "cabin") + '">🧳 기내 수하물</button>';
+    h += '<button type="button" class="v17-tgl" data-v17bag="checked" aria-pressed="' + (S.bag.type === "checked") + '">🎒 위탁 수하물</button>';
+    h += "</div>";
+    h += '<div class="v17-fgrid4">';
+    h += '<div class="v17-field"><label class="v17-lbl" for="v17L">가로 (cm)</label><input id="v17L" class="v17-inp" type="number" inputmode="decimal" min="0" max="300" step="1" value="' + esc(S.bag.l) + '" aria-label="가로 cm"></div>';
+    h += '<div class="v17-field"><label class="v17-lbl" for="v17W">세로 (cm)</label><input id="v17W" class="v17-inp" type="number" inputmode="decimal" min="0" max="300" step="1" value="' + esc(S.bag.w) + '" aria-label="세로 cm"></div>';
+    h += '<div class="v17-field"><label class="v17-lbl" for="v17H">높이 (cm)</label><input id="v17H" class="v17-inp" type="number" inputmode="decimal" min="0" max="300" step="1" value="' + esc(S.bag.h) + '" aria-label="높이 cm"></div>';
+    h += '<div class="v17-field"><label class="v17-lbl" for="v17Kg">무게 (kg)</label><input id="v17Kg" class="v17-inp" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="' + esc(S.bag.kg) + '" aria-label="무게 kg"></div>';
+    h += "</div>";
+    h += '<div class="v17-chiprow" role="group" aria-label="캐리어 규격 프리셋">';
+    h += '<button type="button" class="v17-chip" data-v17preset="55,35,20" aria-label="기내용 20인치 프리셋 55 35 20">기내 20″</button>';
+    h += '<button type="button" class="v17-chip" data-v17preset="65,45,25" aria-label="위탁 24인치 프리셋 65 45 25">위탁 24″</button>';
+    h += '<button type="button" class="v17-chip" data-v17preset="75,50,30" aria-label="위탁 28인치 프리셋 75 50 30">위탁 28″</button>';
+    h += "</div>";
+    h += '<div class="v17-verdict idle" id="v17Verdict" role="status" aria-live="polite"></div>';
+    h += '<div class="v17-metrics" id="v17BagMetrics"></div>';
+    h += '<div class="v17-note" id="v17BagRule"></div>';
+    h += '<div class="v17-srcline"><a class="v17-src-btn" id="v17BagLink" href="#" target="_blank" rel="noopener noreferrer">공식 수하물 안내 ↗</a></div>';
+    h += '<div class="v17-note">※ 일반석 기본 기준입니다. 노선·운임·좌석 등급·공동운항편(실제 운항 항공사 기준)에 따라 달라질 수 있으니 탑승 전 e-티켓 확인증과 항공사 공식 안내를 확인하세요.</div>';
+    h += "</section>";
+    return h;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     ② 항공사 · 얼라이언스 · 터미널 현황판
+     ══════════════════════════════════════════════════════════════════ */
+  function statusHTML() {
+    var h = '<section class="v17-sec" id="v17StatusSec">';
+    h += '<div class="v17-h">🔄 항공사 · 얼라이언스 · 터미널 최신 현황 <small>2026-12-22 기준</small></div>';
+
+    h += '<div class="v17-card hl-ok">';
+    h += '<div class="v17-card-top"><b>🇰🇷 통합 대한항공</b><span class="v17-pill ok">출범 완료 · 2026-12-17</span></div>';
+    h += '<ul>' +
+      '<li><b>편명</b> — 기존 아시아나(OZ) 항공편은 모두 대한항공 <b>KE</b> 편명으로 전환 (12-17 0시 단일 AOC 출범)</li>' +
+      '<li><b>얼라이언스</b> — 아시아나 스타얼라이언스 탈퇴 → <b>스카이팀 단일화</b></li>' +
+      '<li><b>인천 T2</b> — 아시아나 2026-01-14 T2 이전 → 통합 대한항공 <b>ICN T2 일원화</b>. 12-17부터 T2 체크인 카운터 노선별 분산(미주·동남아·중국 D·F / 일본·대양주·유럽 G~J / 일등·프레스티지·우수회원 A~D)</li>' +
+      '<li><b>규모</b> — 항공기 230여 대 · 임직원 2.81만 명 · 41개국 126개 도시</li>' +
+      '<li><b>마일리지</b> — 아시아나 마일리지 10년 별도 유지 · 스카이패스 전환 시 탑승 적립 1:1 / 제휴 적립 1:0.82</li>' +
+      '<li><b>예약번호</b> — 기존 6자리 영문·숫자 예약번호 그대로 사용</li>' +
+      "</ul>";
+    h += '<div class="v17-src"><a href="' + STATUS_SRC[0][1] + '" target="_blank" rel="noopener noreferrer">📎 출처: ' + esc(STATUS_SRC[0][0]) + " ↗</a></div>";
+    h += "</div>";
+
+    h += '<div class="v17-card hl-warn">';
+    h += '<div class="v17-card-top"><b>🇰🇷 통합 진에어</b><span class="v17-pill warn">통합 예정 · 2027-03-17</span></div>';
+    h += '<ul>' +
+      '<li><b>합병</b> — 진에어 + 에어서울 + 에어부산 → <b>통합 진에어</b> (국토교통부 인가 2026-11-12 · 공정위 기업결합 승인)</li>' +
+      '<li><b>규모</b> — 항공기 60대(진에어 33 · 에어부산 21 · 에어서울 6) — 국내 최대 LCC</li>' +
+      '<li><b>부산 제2허브</b> — 김해 국제선 28→33개 노선 · 주 281→339회</li>' +
+      '<li><b>그 전까지</b> — 2027-03-17 이전까지는 3사가 각자 운항(진에어·에어서울·에어부산 모두 ICN T2)</li>' +
+      "</ul>";
+    h += '<div class="v17-src"><a href="' + STATUS_SRC[1][1] + '" target="_blank" rel="noopener noreferrer">📎 출처: ' + esc(STATUS_SRC[1][0]) + ' ↗</a><a href="' + STATUS_SRC[2][1] + '" target="_blank" rel="noopener noreferrer">📎 ' + esc(STATUS_SRC[2][0]) + " ↗</a></div>";
+    h += "</div>";
+
+    h += '<div class="v17-h2">🏢 공항 터미널 현황 (2026-12)</div>';
+    HUBS.forEach(function (hub) {
+      h += '<div class="v17-hub">';
+      h += '<div class="v17-hub-top"><b>' + esc(hub.code) + " · " + esc(hub.name) + '</b><span class="v17-pill ' + hub.pill + '">' + esc(hub.pillTx) + "</span></div>";
+      hub.rows.forEach(function (r) { h += "<small><b>" + esc(r[0]) + "</b> — " + esc(r[1]) + "</small>"; });
+      if (hub.note) h += "<small>※ " + esc(hub.note) + "</small>";
+      h += "</div>";
+    });
+
+    h += '<div class="v17-h2">🤝 얼라이언스</div>';
+    h += '<div class="v17-al-row"><span>스카이팀</span><b>통합 대한항공 · 델타항공</b></div>';
+    h += '<div class="v17-al-row"><span>스타얼라이언스</span><b>ANA · 유나이티드항공 · 루프트한자 (아시아나 탈퇴)</b></div>';
+    h += '<div class="v17-al-row"><span>원월드</span><b>JAL · 영국항공</b></div>';
+    h += '<div class="v17-al-row"><span>무소속 (LCC)</span><b>진에어 · 제주항공 · 트리니티항공</b></div>';
+
+    h += '<div class="v17-h2">✈️ 항공사 10곳 한눈에 보기</div>';
+    STATUS_AIRLINES.forEach(function (a) {
+      h += '<div class="v17-air-row">';
+      h += '<div class="v17-air-top"><b>' + a.flag + " " + esc(a.name) + " (" + a.code + ')</b><span class="v17-pill ' + a.pill + '">' + esc(a.pillTx) + '</span></div>';
+      h += "<small><b>얼라이언스</b> " + esc(a.al) + " · <b>터미널</b> " + esc(a.term) + "</small>";
+      h += "<small>" + esc(a.note) + "</small>";
+      h += "</div>";
+    });
+
+    h += '<div class="v17-h2">📎 공식 출처</div><div class="v17-src">';
+    STATUS_SRC.forEach(function (s) { h += '<a href="' + s[1] + '" target="_blank" rel="noopener noreferrer">📎 ' + esc(s[0]) + " ↗</a>"; });
+    h += "</div>";
+    h += '<div class="v17-note">※ 2026-12-22 확인. 터미널·탑승수속 카운터는 공항·항공사 사정(공동운항편은 실제 운항 항공사 기준)에 따라 달라질 수 있으니 출국 당일 전자항공권과 공항 안내로 다시 확인하세요.</div>';
+    h += "</section>";
+    return h;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     ③ 해외 팁 · 택스리펀드 · 원화 계산기
+     ══════════════════════════════════════════════════════════════════ */
+  function kv(label, value, cls) {
+    return '<span>' + label + '</span><b class="' + (cls || "") + '">' + value + "</b>";
+  }
+
+  function moneyHTML() {
+    var c = CCY[S.money.ccy];
+    var h = '<section class="v17-sec" id="v17MoneySec">';
+    h += '<div class="v17-h">💵 해외 팁 · 택스리펀드 · 원화 계산기 <small>참고 환율 2026-12-22</small></div>';
+    h += '<div class="v17-ccyrow" role="tablist" aria-label="국가 선택">';
+    CCY_ORDER.forEach(function (k) {
+      var cc = CCY[k];
+      h += '<button type="button" class="v17-ccy' + (S.money.ccy === k ? " on" : "") + '" role="tab" aria-selected="' + (S.money.ccy === k) + '" data-v17ccy="' + k + '" aria-label="' + cc.name + ' 계산">' + cc.flag + " " + cc.name + "</button>";
+    });
+    h += "</div>";
+
+    h += '<div class="v17-card" id="v17TipCard">';
+    h += '<div class="v17-h2">💵 팁 계산기 <span class="v17-pill mu">' + c.code + " · " + esc(c.fx === 1 ? "기준 통화" : (c.code === "JPY" ? "100¥=827.01원" : (c.code === "USD" ? "1$=1,337.20원" : (c.code === "GBP" ? "£1=1,708.34원" : "€1=1,431.21원")))) + "</span></div>";
+    h += '<div class="v17-fgrid2">';
+    h += '<div class="v17-field"><label class="v17-lbl" for="v17Bill">청구 금액 (' + c.code + ")</label><input id=\"v17Bill\" class=\"v17-inp\" type=\"number\" inputmode=\"decimal\" min=\"0\" step=\"" + (c.code === "JPY" || c.code === "KRW" ? "100" : "0.01") + '" value="' + esc(S.money.bill) + '" aria-label="청구 금액 ' + c.code + '"></div>';
+    h += '<div class="v17-field"><span class="v17-lbl">인원 수 (나누기)</span><div class="v17-stepbox"><button type="button" class="v17-step" data-v17ppl="-1" aria-label="인원 줄이기">−</button><span class="v17-stepval" id="v17PplVal">' + S.money.ppl + '명</span><button type="button" class="v17-step" data-v17ppl="1" aria-label="인원 늘리기">＋</button></div></div>';
+    h += "</div>";
+    h += '<div class="v17-chiprow" role="group" aria-label="팁 비율">';
+    c.pcts.forEach(function (p) {
+      h += '<button type="button" class="v17-chip' + (S.money.pct === p ? " on" : "") + '" data-v17pct="' + p + '" aria-pressed="' + (S.money.pct === p) + '">' + (p === 0 ? "0% · 팁 없음" : fmt(p, p % 1 ? 1 : 0) + "%") + "</button>";
+    });
+    h += "</div>";
+    h += '<div class="v17-out" id="v17TipOut" aria-live="polite"></div>';
+    h += '<div class="v17-note">' + c.tip + "</div>";
+    h += "</div>";
+
+    h += '<div class="v17-card" id="v17TaxCard">';
+    h += '<div class="v17-h2">' + (c.taxMode === "kr" ? "🧾 입국 면세 $800 한도 계산기" : "🧾 택스리펀드 계산기") + "</div>";
+    if (c.taxMode === "jp" || c.taxMode === "de" || c.taxMode === "kr") {
+      var lbl = c.taxMode === "jp" ? "결제 금액 (세금 포함, ¥)" : (c.taxMode === "de" ? "결제 금액 (세금 포함, €)" : "해외 구매 총액 (USD)");
+      h += '<div class="v17-field"><label class="v17-lbl" for="v17Tax">' + lbl + '</label><input id="v17Tax" class="v17-inp" type="number" inputmode="decimal" min="0" step="' + (c.taxMode === "kr" ? "10" : "1") + '" value="' + esc(S.money.tax) + '" aria-label="' + lbl + '"></div>';
+    }
+    if (c.taxMode === "jp") {
+      h += '<div class="v17-chiprow" role="group" aria-label="소비세율">';
+      h += '<button type="button" class="v17-chip' + (S.money.jpRate === 10 ? " on" : "") + '" data-v17jprate="10" aria-pressed="' + (S.money.jpRate === 10) + '">10% 표준</button>';
+      h += '<button type="button" class="v17-chip' + (S.money.jpRate === 8 ? " on" : "") + '" data-v17jprate="8" aria-pressed="' + (S.money.jpRate === 8) + '">8% 식품·음료</button>';
+      h += "</div>";
+    }
+    h += '<div class="v17-out" id="v17TaxOut" aria-live="polite"></div>';
+    h += '<div class="v17-note">' + c.taxNote + "</div>";
+    h += "</div>";
+
+    h += '<div class="v17-note">' + FX_NOTE + "</div>";
+    h += "</section>";
+    return h;
+  }
+
+  function readMoneyInputs() {
+    var b = $("v17Bill"); if (b) { var bv = parseFloat(b.value); S.money.bill = isFinite(bv) ? bv : 0; }
+    var t = $("v17Tax"); if (t) { var tv = parseFloat(t.value); S.money.tax = isFinite(tv) ? tv : 0; }
+  }
+
+  function updateMoney() {
+    var c = CCY[S.money.ccy];
+    var tipOut = $("v17TipOut"); if (!tipOut) return;
+    var bill = S.money.bill, pct = S.money.pct, ppl = Math.max(1, S.money.ppl);
+    var tip = bill * pct / 100, total = bill + tip, per = total / ppl;
+    function loc(v) { return c.sym + fmt(v, c.dec); }
+    function krw(v) { return "≈ ₩" + fmt(Math.round(v * c.fx), 0); }
+    var h = '<div class="v17-kv">';
+    h += kv("팁 (" + (pct === 0 ? "없음" : fmt(pct, pct % 1 ? 1 : 0) + "%") + ")", loc(tip), "acc");
+    h += kv("팁 포함 총액", loc(total));
+    h += kv("1인당 (" + ppl + "명)", loc(per), "acc");
+    if (S.money.ccy !== "kr") {
+      h += kv("원화 환산 (총액)", krw(total));
+      h += kv("원화 환산 (1인당)", krw(per));
+    } else {
+      h += kv("총액", loc(total));
+    }
+    h += "</div>";
+    if (pct === 0) h += '<div class="v17-note">이 나라는 팁 비율이 0%입니다' + (S.money.ccy === "jp" ? " — 고급 호텔·레스토랑 서비스 차지(별도)만 확인하세요." : " — 봉사료 없음.") + "</div>";
+    tipOut.innerHTML = h;
+
+    var taxOut = $("v17TaxOut"); if (!taxOut) return;
+    taxOut.className = "v17-out";
+    var amt = S.money.tax;
+
+    if (c.taxMode === "none") {
+      taxOut.classList.add("bad");
+      if (S.money.ccy === "us") taxOut.innerHTML = "<b>택스리펀드 없음</b> — 미국은 연방 부가가치세(VAT)가 없고, 주별 세일즈택스는 표시 가격에 포함되어 판매되며 출국 시 환급되지 않습니다.";
+      else taxOut.innerHTML = "<b>VAT 환급 불가 (GB)</b> — 잉글랜드·스코틀랜드·웨일스는 관광객 VAT 환급 제도가 없습니다(북아일랜드 예외). 매장이 해외 주소로 직접 배송하는 경우에만 20% VAT 면제.";
+      return;
+    }
+    if (!(amt > 0)) { taxOut.innerHTML = "<b>금액을 입력하세요</b>"; return; }
+
+    if (c.taxMode === "jp") {
+      var rr = S.money.jpRate;
+      var excl = amt / (1 + rr / 100);
+      var refund = amt - excl;
+      var okJp = excl >= 5000 - 1e-6;
+      taxOut.classList.add(okJp ? "ok" : "bad");
+      var h1 = '<div class="v17-kv">';
+      h1 += kv("예상 환급액 (수수료 전 · " + rr + "%)", "¥" + fmt(Math.round(refund), 0), okJp ? "acc" : "bad");
+      h1 += kv("원화 환산", "≈ ₩" + fmt(Math.round(refund * FX.jp), 0));
+      h1 += kv("세전 금액", "¥" + fmt(Math.round(excl), 0) + (okJp ? " ✓ (5,000엔 이상)" : " ✗ (5,000엔 미달)"), okJp ? "ok" : "bad");
+      h1 += "</div>";
+      if (!okJp) h1 += '<div class="v17-note">같은 매장·같은 날 <b>세전 5,000엔 이상</b>이어야 면세 대상입니다 (10% 품목은 세금 포함 ¥5,500 / 8% 품목은 ¥5,400 이상).</div>';
+      taxOut.innerHTML = h1;
+      return;
+    }
+    if (c.taxMode === "de") {
+      var exclDe = amt / 1.19;
+      var refundDe = amt - exclDe;
+      var okDe = amt >= 50.01;
+      taxOut.classList.add(okDe ? "ok" : "bad");
+      var h2 = '<div class="v17-kv">';
+      h2 += kv("예상 환급액 (수수료 전 · 19%)", "€" + fmt(refundDe, 2), okDe ? "acc" : "bad");
+      h2 += kv("원화 환산", "≈ ₩" + fmt(Math.round(refundDe * FX.de), 0));
+      h2 += kv("세전 금액", "€" + fmt(exclDe, 2));
+      h2 += kv("최소 구매 €50.01", okDe ? "✓ 충족" : "✗ 미달", okDe ? "ok" : "bad");
+      h2 += "</div>";
+      if (!okDe) h2 += '<div class="v17-note">영수증 1장 기준 <b>세금 포함 €50.01 이상</b>이어야 환급 대상입니다.</div>';
+      taxOut.innerHTML = h2;
+      return;
+    }
+    if (c.taxMode === "kr") {
+      var limit = 800, over = amt - limit;
+      taxOut.classList.add(over > 0 ? "warn" : "ok");
+      var h3 = '<div class="v17-kv">';
+      h3 += kv("기본 면세 한도", "$" + fmt(limit, 0));
+      h3 += kv("해외 구매 총액", "$" + fmt(amt, 0) + " (" + "≈ ₩" + fmt(Math.round(amt * FX.us), 0) + ")");
+      if (over > 0) {
+        h3 += kv("과세 대상 금액", "$" + fmt(over, 0) + " 초과", "warn");
+      } else {
+        h3 += kv("남은 면세 한도", "$" + fmt(limit - amt, 0), "ok");
+      }
+      h3 += "</div>";
+      if (over > 0) h3 += '<div class="v17-note">면세 한도를 초과했습니다 — 자진신고 시 <b>관세 30% 감면(20만 원 한도)</b>, 미신고 적발 시 <b>40~60% 가산세</b>. 술·담배·향수는 별도 면세 범위(술 2L·$400, 담배 200개비, 향수 100ml)를 따로 적용합니다.</div>';
+      taxOut.innerHTML = h3;
+      return;
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     ④ 지연·결항·분실 보상 — 체크리스트 + 추정 계산
+     ══════════════════════════════════════════════════════════════════ */
+  function claimDone() {
+    var j = CLAIM[S.claim.jur];
+    var o = S.checks[S.claim.jur] || {};
+    var n = 0;
+    j.checks.forEach(function (_, i) { if (o[i]) n++; });
+    return n;
+  }
+
+  function estimatorHTML() {
+    var jur = S.claim.jur;
+    if (jur === "kr") {
+      return '<div class="v17-fgrid3">' +
+        '<div class="v17-field"><label class="v17-lbl" for="v17KrType">구간</label><select id="v17KrType" class="v17-sel" aria-label="국내선 또는 국제선"><option value="dom"' + (S.claim.krType === "dom" ? " selected" : "") + '>국내선</option><option value="intl"' + (S.claim.krType === "intl" ? " selected" : "") + '>국제선</option></select></div>' +
+        '<div class="v17-field"><label class="v17-lbl" for="v17KrDelay">도착 지연(분)</label><input id="v17KrDelay" class="v17-inp" type="number" inputmode="numeric" min="0" max="3000" step="10" value="' + esc(S.claim.krDelay) + '" aria-label="도착 지연 분"></div>' +
+        '<div class="v17-field"><label class="v17-lbl" for="v17KrFare">구간 운임(원)</label><input id="v17KrFare" class="v17-inp" type="number" inputmode="numeric" min="0" step="1000" value="' + esc(S.claim.krFare) + '" aria-label="해당 구간 운임 원"></div>' +
+        "</div>";
+    }
+    if (jur === "eu") {
+      return '<div class="v17-fgrid2">' +
+        '<div class="v17-field"><label class="v17-lbl" for="v17EuDist">거리</label><select id="v17EuDist" class="v17-sel" aria-label="운항 거리"><option value="1000"' + (S.claim.euDist <= 1500 ? " selected" : "") + '>1,500 km 이하</option><option value="2500"' + (S.claim.euDist > 1500 && S.claim.euDist <= 3500 ? " selected" : "") + '>1,500~3,500 km</option><option value="4000"' + (S.claim.euDist > 3500 ? " selected" : "") + '>3,500 km 초과</option></select></div>' +
+        '<div class="v17-field"><label class="v17-lbl" for="v17EuDelay">도착 지연(분)</label><input id="v17EuDelay" class="v17-inp" type="number" inputmode="numeric" min="0" max="3000" step="10" value="' + esc(S.claim.euDelay) + '" aria-label="도착 지연 분"></div>' +
+        "</div>";
+    }
+    if (jur === "uk") {
+      return '<div class="v17-fgrid2">' +
+        '<div class="v17-field"><label class="v17-lbl" for="v17UkDist">거리</label><select id="v17UkDist" class="v17-sel" aria-label="운항 거리"><option value="1000"' + (S.claim.ukDist <= 1500 ? " selected" : "") + '>1,500 km 이하</option><option value="2500"' + (S.claim.ukDist > 1500 && S.claim.ukDist <= 3500 ? " selected" : "") + '>1,500~3,500 km</option><option value="4000"' + (S.claim.ukDist > 3500 ? " selected" : "") + '>3,500 km 초과</option></select></div>' +
+        '<div class="v17-field"><label class="v17-lbl" for="v17UkDelay">도착 지연(분)</label><input id="v17UkDelay" class="v17-inp" type="number" inputmode="numeric" min="0" max="3000" step="10" value="' + esc(S.claim.ukDelay) + '" aria-label="도착 지연 분"></div>' +
+        "</div>";
+    }
+    /* us */
+    return '<div class="v17-fgrid2">' +
+      '<div class="v17-field"><label class="v17-lbl" for="v17UsCase">상황</label><select id="v17UsCase" class="v17-sel" aria-label="상황 선택">' +
+      '<option value="refund"' + (S.claim.usCase === "refund" ? " selected" : "") + ">취소·유의미한 지연(환불)</option>" +
+      '<option value="bump200"' + (S.claim.usCase === "bump200" ? " selected" : "") + ">초과판매 거부 · 1~2시간 내 대체편</option>" +
+      '<option value="bump400"' + (S.claim.usCase === "bump400" ? " selected" : "") + ">초과판매 거부 · 2시간 이후·대체편 없음</option>" +
+      "</select></div>" +
+      '<div class="v17-field"><label class="v17-lbl" for="v17UsFare">편도 운임 ($)</label><input id="v17UsFare" class="v17-inp" type="number" inputmode="numeric" min="0" step="10" value="' + esc(S.claim.usFare) + '" aria-label="편도 운임 달러"></div>' +
+      "</div>";
+  }
+
+  function readClaimInputs() {
+    var el;
+    el = $("v17KrType"); if (el) S.claim.krType = el.value;
+    el = $("v17KrDelay"); if (el) { var a = parseFloat(el.value); S.claim.krDelay = isFinite(a) ? a : 0; }
+    el = $("v17KrFare"); if (el) { var b = parseFloat(el.value); S.claim.krFare = isFinite(b) ? b : 0; }
+    el = $("v17EuDist"); if (el) S.claim.euDist = parseInt(el.value, 10) || 1500;
+    el = $("v17EuDelay"); if (el) { var c = parseFloat(el.value); S.claim.euDelay = isFinite(c) ? c : 0; }
+    el = $("v17UkDist"); if (el) S.claim.ukDist = parseInt(el.value, 10) || 1500;
+    el = $("v17UkDelay"); if (el) { var d = parseFloat(el.value); S.claim.ukDelay = isFinite(d) ? d : 0; }
+    el = $("v17UsCase"); if (el) S.claim.usCase = el.value;
+    el = $("v17UsFare"); if (el) { var e = parseFloat(el.value); S.claim.usFare = isFinite(e) ? e : 0; }
+  }
+
+  function updateClaim() {
+    var out = $("v17EstOut"); if (!out) return;
+    out.className = "v17-out";
+    var jur = S.claim.jur;
+    if (jur === "kr") {
+      var dom = S.claim.krType === "dom", m = S.claim.krDelay || 0, fare = S.claim.krFare || 0;
+      var pct = 0;
+      if (dom) { if (m >= 180) pct = 30; else if (m >= 120) pct = 20; else if (m >= 60) pct = 10; }
+      else { if (m > 720) pct = 30; else if (m >= 240) pct = 20; else if (m >= 120) pct = 10; }
+      if (!pct) {
+        out.innerHTML = "<b>배상 기준 해당 없음</b> — " + (dom ? "국내선 도착 지연 1시간 미만" : "국제선 도착 지연 2시간 미만") + "입니다. (지연 시간은 목적지 도착 기준)";
+        return;
+      }
+      var amt = Math.round(fare * pct / 100);
+      out.classList.add("ok");
+      out.innerHTML = '<div class="v17-kv">' +
+        kv("예상 배상 기준액", "₩" + fmt(amt, 0), "acc") +
+        kv("배상률", (dom ? "국내선 " : "국제선 ") + pct + "%") +
+        kv("지연 시간", Math.floor(m / 60) + "시간 " + Math.round(m % 60) + "분 (" + fmt(m, 0) + "분)") +
+        "</div>" +
+        '<div class="v17-note">소비자분쟁해결기준 권고 기준 — 항공사 운송약관·면책 입증(기상·공항 사정·항공기 점검 등)에 따라 달라질 수 있습니다. 운임은 유류할증료·공항이용료를 제외한 해당 구간 운임입니다.</div>';
+      return;
+    }
+    if (jur === "eu") {
+      var dist = S.claim.euDist, d = S.claim.euDelay || 0;
+      var eur = dist <= 1500 ? 250 : (dist <= 3500 ? 400 : 600);
+      if (d < 180) {
+        out.innerHTML = "<b>정액 보상 대상 아님</b> — 도착 지연 3시간 미만입니다. (항공사 지원: 식사·음료·연락 2회·숙박만 해당될 수 있음)";
+        return;
+      }
+      var note = (dist > 3500 && d < 240) ? '<div class="v17-note">3,500 km 초과 노선의 3~4시간 지연은 최대 50%(€' + (eur / 2) + ")로 감액될 수 있습니다.</div>" : "";
+      out.classList.add("ok");
+      out.innerHTML = '<div class="v17-kv">' +
+        kv("정액 보상", "€" + fmt(eur, 0), "acc") + kv("원화 환산", "≈ ₩" + fmt(Math.round(eur * FX.de), 0)) +
+        kv("거리 구간", dist <= 1500 ? "1,500 km 이하" : (dist <= 3500 ? "1,500~3,500 km" : "3,500 km 초과")) +
+        kv("지연", Math.floor(d / 60) + "시간 " + Math.round(d % 60) + "분") + "</div>" + note;
+      return;
+    }
+    if (jur === "uk") {
+      var dist2 = S.claim.ukDist, d2 = S.claim.ukDelay || 0;
+      var gbp = dist2 <= 1500 ? 220 : (dist2 <= 3500 ? 350 : 520);
+      if (d2 < 180) {
+        out.innerHTML = "<b>정액 보상 대상 아님</b> — 도착 지연 3시간 미만입니다. (항공사 지원: 식사·음료·숙박만 해당될 수 있음)";
+        return;
+      }
+      out.classList.add("ok");
+      out.innerHTML = '<div class="v17-kv">' +
+        kv("정액 보상", "£" + fmt(gbp, 0), "acc") + kv("원화 환산", "≈ ₩" + fmt(Math.round(gbp * FX.uk), 0)) +
+        kv("거리 구간", dist2 <= 1500 ? "1,500 km 이하" : (dist2 <= 3500 ? "1,500~3,500 km" : "3,500 km 초과")) +
+        kv("지연", Math.floor(d2 / 60) + "시간 " + Math.round(d2 % 60) + "분") + "</div>";
+      return;
+    }
+    /* us */
+    if (S.claim.usCase === "refund") {
+      out.classList.add("ok");
+      out.innerHTML = "<b>전액 환불(현금) 대상</b> — 취소·유의미한 지연/변경된 항공편을 선택하지 않았다면 원래 결제 수단으로 전액 환불: <b>카드 7영업일 / 그 밖의 결제 20달력일</b> 이내. 바우처·크레딧은 거절할 수 있습니다. <span style=\"font-weight:800\">(연방법상 정액 현금 보상은 없음)</span>";
+      return;
+    }
+    var fare = S.claim.usFare || 0;
+    var is400 = S.claim.usCase === "bump400";
+    var raw = fare * (is400 ? 4 : 2);
+    var cap = is400 ? 2150 : 1075;
+    var amt2 = Math.min(raw, cap);
+    out.classList.add("ok");
+    out.innerHTML = '<div class="v17-kv">' +
+      kv("배상액 (" + (is400 ? "400%" : "200%") + ")", "$" + fmt(amt2, 0) + (raw > cap ? " (상한 적용)" : ""), "acc") +
+      kv("원화 환산", "≈ ₩" + fmt(Math.round(amt2 * FX.us), 0)) +
+      kv("편도 운임", "$" + fmt(fare, 0)) +
+      "</div>" +
+      '<div class="v17-note">' + (is400 ? "국내선 2시간 이후 / 국제선 4시간 이후 대체편 또는 대체편 없음 — 편도운임의 400%, 최대 $2,150." : "국내선 1~2시간 이내 / 국제선 1~4시간 이내 대체편 — 편도운임의 200%, 최대 $1,075.") + " 초과판매 항공편에서 자진 탑승 포기자를 먼저 모집한 뒤에만 적용됩니다.</div>";
+  }
+
+  function claimTableHTML(j) {
+    var h = '<div class="v17-tbl" role="table" aria-label="보상 기준표">';
+    j.table.forEach(function (row) {
+      var cols = row.cols;
+      h += '<div class="v17-trow' + (cols.length === 3 ? " col3" : "") + (row.hd ? " hd" : "") + '" role="row">';
+      if (cols.length === 3) {
+        h += "<span>" + esc(cols[0]) + "</span><span>" + esc(cols[1]) + "</span><b>" + esc(cols[2]) + "</b>";
+      } else {
+        h += "<span>" + esc(cols[0]) + "</span><b>" + esc(cols[1]) + "</b>";
+      }
+      h += "</div>";
+    });
+    h += "</div>";
+    return h;
+  }
+
+  function claimHTML() {
+    var jur = S.claim.jur, j = CLAIM[jur];
+    var h = '<section class="v17-sec" id="v17ClaimSec">';
+    h += '<div class="v17-h">🧾 지연·결항·분실 보상 청구 체크리스트 <small>2026-12 기준</small></div>';
+    h += '<div class="v17-jurrow" role="tablist" aria-label="적용 법역 선택">';
+    JUR_ORDER.forEach(function (k) {
+      h += '<button type="button" class="v17-jur' + (S.claim.jur === k ? " on" : "") + '" role="tab" aria-selected="' + (S.claim.jur === k) + '" data-v17jur="' + k + '" aria-label="' + esc(CLAIM[k].jurLabel) + '">' + esc(CLAIM[k].jurLabel) + "</button>";
+    });
+    h += "</div>";
+    h += '<div class="v17-card" id="v17ClaimHead"><div class="v17-card-top"><b>' + esc(j.title) + "</b></div><small>" + j.sub + "</small></div>";
+
+    h += '<div class="v17-card" id="v17EstCard">';
+    h += '<div class="v17-h2">📐 ' + esc(j.estTitle) + "</div>";
+    h += '<div id="v17EstFields">' + estimatorHTML() + "</div>";
+    h += '<div class="v17-out" id="v17EstOut" aria-live="polite"></div>';
+    h += "</div>";
+
+    h += claimTableHTML(j);
+
+    var done = claimDone(), total = j.checks.length;
+    h += '<div class="v17-prog"><span id="v17ClaimProgTxt">' + done + " / " + total + ' 완료</span><i><b id="v17ClaimBar" style="width:' + Math.round(done / total * 100) + '%"></b></i></div>';
+    h += '<div id="v17ClaimList">';
+    var o = S.checks[jur] || {};
+    j.checks.forEach(function (c, i) {
+      var on = !!o[i];
+      h += '<label class="v17-chkrow' + (on ? " done" : "") + '"><input type="checkbox" data-v17chk="' + jur + ":" + i + '"' + (on ? " checked" : "") + ' aria-label="체크리스트 항목 ' + (i + 1) + '"><span>' + c + "</span></label>";
+    });
+    h += "</div>";
+    h += '<div class="v17-btnrow"><button type="button" class="v17-btn" data-v17claimreset>↺ 이 체크리스트 초기화</button></div>';
+
+    h += '<div class="v17-h2">📎 공식 참고 · 청구 포털</div><div class="v17-src">';
+    j.links.forEach(function (l) { h += '<a href="' + l[1] + '" target="_blank" rel="noopener noreferrer">📎 ' + esc(l[0]) + " ↗</a>"; });
+    h += "</div>";
+    h += '<div class="v17-note">※ 참고 기준이며 개별 사안의 최종 판단은 항공사 약관·적용 법령·관할 기관의 안내를 따릅니다. 발권 항공사와 실제 운항 항공사가 다르면 운항 항공사의 규정이 적용될 수 있습니다. 체크리스트는 이 기기의 localStorage에만 저장됩니다.</div>';
+    h += "</section>";
+    return h;
+  }
+
+  function updateClaimProgress() {
+    var j = CLAIM[S.claim.jur], total = j.checks.length, done = claimDone();
+    var txt = $("v17ClaimProgTxt"), bar = $("v17ClaimBar");
+    if (txt) txt.textContent = done + " / " + total + " 완료";
+    if (bar) bar.style.width = Math.round(done / total * 100) + "%";
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     렌더 · 모달
+     ══════════════════════════════════════════════════════════════════ */
+  function render() {
+    var body = $("v17Body"); if (!body) return;
+    var tabs = document.querySelectorAll("#v17Modal [data-v17tab]");
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-v17tab") === S.tab;
+      tabs[i].classList.toggle("on", on);
+      tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    if (S.tab === "baggage") { body.innerHTML = baggageHTML(); updateBag(); }
+    else if (S.tab === "status") { body.innerHTML = statusHTML(); }
+    else if (S.tab === "money") { body.innerHTML = moneyHTML(); updateMoney(); }
+    else { body.innerHTML = claimHTML(); updateClaim(); }
+    var card = $("v17ModalCard"); if (card) card.scrollTop = 0;
+  }
+
+  function setTab(k) {
+    if (["baggage", "status", "money", "claim"].indexOf(k) < 0) return;
+    S.tab = k; render();
+  }
+
+  function switchCcy(k) {
+    if (!CCY[k]) return;
+    S.money.ccy = k;
+    S.money.bill = CCY[k].bill;
+    S.money.pct = CCY[k].pct;
+    S.money.tax = CCY[k].taxDefault;
+    if (k === "jp") S.money.jpRate = 10;
+    render();
+  }
+
+  function otherOverlayOpen() {
+    var ids = ["v15Modal", "v14Modal", "v8Sos", "v15Map", "mapOverlay"];
+    for (var i = 0; i < ids.length; i++) { var el = $(ids[i]); if (el && !el.hidden) return true; }
+    return false;
+  }
+
+  function open() {
+    var m = $("v17Modal"); if (!m) return;
+    S.open = true; m.hidden = false;
+    document.body.classList.add("v6-modal-lock");
+    render();
+    var x = m.querySelector(".v6-modal-x");
+    if (x && x.focus) { try { x.focus(); } catch (_) {} }
+  }
+
+  function close() {
+    var m = $("v17Modal"); if (!m) return;
+    S.open = false; m.hidden = true;
+    if (!otherOverlayOpen()) document.body.classList.remove("v6-modal-lock");
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     이벤트
+     ══════════════════════════════════════════════════════════════════ */
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+
+    if (t.closest("[data-v17open]")) { e.preventDefault(); open(); return; }
+    if (t.closest("[data-v17close]")) { e.preventDefault(); close(); return; }
+    if (t.id === "v17Modal") { close(); return; }
+
+    var tb = t.closest("[data-v17tab]");
+    if (tb) { e.preventDefault(); setTab(tb.getAttribute("data-v17tab")); return; }
+
+    var bag = t.closest("[data-v17bag]");
+    if (bag) { e.preventDefault(); S.bag.type = bag.getAttribute("data-v17bag"); render(); return; }
+
+    var pre = t.closest("[data-v17preset]");
+    if (pre) {
+      e.preventDefault();
+      var p = pre.getAttribute("data-v17preset").split(",");
+      S.bag.l = parseFloat(p[0]); S.bag.w = parseFloat(p[1]); S.bag.h = parseFloat(p[2]);
+      render(); return;
+    }
+
+    var ccy = t.closest("[data-v17ccy]");
+    if (ccy) { e.preventDefault(); switchCcy(ccy.getAttribute("data-v17ccy")); return; }
+
+    var pct = t.closest("[data-v17pct]");
+    if (pct) { e.preventDefault(); S.money.pct = parseFloat(pct.getAttribute("data-v17pct")); render(); return; }
+
+    var ppl = t.closest("[data-v17ppl]");
+    if (ppl) {
+      e.preventDefault();
+      S.money.ppl = Math.max(1, Math.min(10, S.money.ppl + parseInt(ppl.getAttribute("data-v17ppl"), 10)));
+      render(); return;
+    }
+
+    var jr = t.closest("[data-v17jprate]");
+    if (jr) { e.preventDefault(); S.money.jpRate = parseInt(jr.getAttribute("data-v17jprate"), 10); render(); return; }
+
+    var jur = t.closest("[data-v17jur]");
+    if (jur) { e.preventDefault(); S.claim.jur = jur.getAttribute("data-v17jur"); render(); return; }
+
+    if (t.closest("[data-v17claimreset]")) {
+      e.preventDefault();
+      S.checks[S.claim.jur] = {}; saveChecks(); render();
+      toast("↺ " + CLAIM[S.claim.jur].name + " 체크리스트를 초기화했습니다");
+      return;
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (!t || !t.id) return;
+    if (t.id === "v17L" || t.id === "v17W" || t.id === "v17H" || t.id === "v17Kg") { readBag(); updateBag(); return; }
+    if (t.id === "v17Bill" || t.id === "v17Tax") { readMoneyInputs(); updateMoney(); return; }
+    if (t.id === "v17KrDelay" || t.id === "v17KrFare" || t.id === "v17EuDelay" || t.id === "v17UkDelay" || t.id === "v17UsFare") { readClaimInputs(); updateClaim(); return; }
+  });
+
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t || !t.getAttribute) return;
+    if (t.id === "v17Airline") { S.bag.airline = t.value; render(); return; }
+    if (t.id === "v17KrType" || t.id === "v17EuDist" || t.id === "v17UkDist" || t.id === "v17UsCase") { readClaimInputs(); updateClaim(); return; }
+    var chk = t.getAttribute("data-v17chk");
+    if (chk != null) {
+      var parts = chk.split(":"), jk = parts[0], idx = parseInt(parts[1], 10);
+      if (!S.checks[jk]) S.checks[jk] = {};
+      if (t.checked) S.checks[jk][idx] = true; else delete S.checks[jk][idx];
+      saveChecks();
+      var row = t.closest(".v17-chkrow"); if (row) row.classList.toggle("done", !!t.checked);
+      updateClaimProgress();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && S.open) { e.preventDefault(); close(); }
+  });
+
+  /* ══════════════════════════════════════════════════════════════════
+     QA · 디버그 API
+     ══════════════════════════════════════════════════════════════════ */
+  window.__v17Tools = {
+    open: open, close: close, setTab: setTab, render: render,
+    state: function () {
+      return {
+        open: S.open, tab: S.tab,
+        bag: { airline: S.bag.airline, type: S.bag.type, l: S.bag.l, w: S.bag.w, h: S.bag.h, kg: S.bag.kg, last: S.bag.last ? JSON.parse(JSON.stringify(S.bag.last)) : null },
+        money: JSON.parse(JSON.stringify(S.money)),
+        claim: JSON.parse(JSON.stringify(S.claim)),
+        checks: JSON.parse(JSON.stringify(S.checks))
+      };
+    },
+    airlines: AIRLINES.map(function (a) { return { id: a.id, name: a.name, code: a.code, cabin: a.cabin, checked: a.checked }; }),
+    judge: function (id, type, l, w, h, kg) { return judgeBag(airlineById(id), type, [l, w, h], kg == null ? null : kg); },
+    fx: FX, ccy: Object.keys(CCY), claim: Object.keys(CLAIM), key: CHK_KEY
+  };
+
+  S.bag.last = null;
 })();
 
   </script>
