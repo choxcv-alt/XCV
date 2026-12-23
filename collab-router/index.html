@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🚇×🚌 통합 콜라보 길찾기 — XCV</title>
-<meta name="theme-color" id="v11ThemeColor" content="#f5f7fa">
+<meta name="theme-color" id="v11ThemeColor" content="#eef1f6">
 <style>
   :root {
     --bg: #070b14;
@@ -4458,8 +4458,360 @@ textarea.v20-vinp { min-height: 64px; }
 .v21-look ul li::marker { color: var(--v11-accent-text); }
 
 </style>
+<style id="v22-css">
+/* ══════════════════════════════════════════════════════════════════════
+   v22 — Bento 버튼·내비게이션 UI 개편 (Flighty · Apple Maps · Toss 감성)
+   · 1px 헤어라인 · 유리 질감 모듈 · 2줄 위계 타일(라벨 + 마이크로 힌트)
+   · 3개 테마 차별화: 라이트(화이트/쿨그레이) · 다크(옵시디언 슬레이트)
+     · 네온(딥 네이비 + 활성 상태/헤어라인에만 절제된 시안·마젠타 글로우)
+   · 기존?v=15~21 기능·ID·data 속성·localStorage 키는 그대로 유지
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── v22 테마 토큰 ─────────────────────────────────────────────────── */
+html[data-theme="light"] {
+  --v22-bg: #eef1f6;
+  --v22-surface: #ffffff;
+  --v22-surface-2: #f6f8fb;
+  --v22-glass: rgba(255, 255, 255, .84);
+  --v22-hair: #e1e7ef;
+  --v22-hair-2: #ccd6e4;
+  --v22-ink: #0c1322;
+  --v22-ink-2: #3a485c;
+  --v22-mute: #586a80;
+  --v22-accent: #2563eb;
+  --v22-accent-ink: #1d4ed8;
+  --v22-accent-2: #0e7490;
+  --v22-accent-soft: rgba(37, 99, 235, .07);
+  --v22-accent-bd: rgba(37, 99, 235, .42);
+  --v22-on-bg: rgba(37, 99, 235, .085);
+  --v22-on-ink: #1d4ed8;
+  --v22-on-bd: rgba(37, 99, 235, .46);
+  --v22-tile: #ffffff;
+  --v22-tile-2: #f5f7fb;
+  --v22-tile-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 4px 12px rgba(15, 23, 42, .05);
+  --v22-tile-shadow-hover: 0 2px 4px rgba(15, 23, 42, .07), 0 10px 22px rgba(15, 23, 42, .09);
+  --v22-module-bg: rgba(255, 255, 255, .74);
+  --v22-module-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 26px rgba(15, 23, 42, .06);
+  --v22-glow: 0 0 0 0 transparent;
+  --v22-danger-bd: rgba(220, 38, 38, .34);
+  --v22-danger-soft: rgba(220, 38, 38, .06);
+  --v22-danger-ink: #b91c1c;
+  --v22-cta-shadow: 0 8px 20px rgba(37, 99, 235, .28), inset 0 1px 0 rgba(255, 255, 255, .28);
+  --v22-ico-bg: #eef3ff;
+  --v22-ico-bd: rgba(37, 99, 235, .18);
+  --v22-chip-bg: #f3f6fb;
+}
+html[data-theme="dark"] {
+  --v22-bg: #090c12;
+  --v22-surface: #121821;
+  --v22-surface-2: #0e131c;
+  --v22-glass: rgba(11, 15, 22, .88);
+  --v22-hair: #222b39;
+  --v22-hair-2: #334154;
+  --v22-ink: #eef2f8;
+  --v22-ink-2: #c3cedd;
+  --v22-mute: #93a2b6;
+  --v22-accent: #7eb2ff;
+  --v22-accent-ink: #9cc4ff;
+  --v22-accent-2: #5fd6c8;
+  --v22-accent-soft: rgba(126, 178, 255, .09);
+  --v22-accent-bd: rgba(126, 178, 255, .40);
+  --v22-on-bg: rgba(126, 178, 255, .12);
+  --v22-on-ink: #b9d6ff;
+  --v22-on-bd: rgba(126, 178, 255, .55);
+  --v22-tile: #141b26;
+  --v22-tile-2: #10161f;
+  --v22-tile-shadow: inset 0 1px 0 rgba(255, 255, 255, .035), 0 2px 8px rgba(0, 0, 0, .35);
+  --v22-tile-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, .06), 0 8px 20px rgba(0, 0, 0, .5);
+  --v22-module-bg: rgba(15, 20, 29, .80);
+  --v22-module-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 12px 28px rgba(0, 0, 0, .35);
+  --v22-glow: 0 0 0 0 transparent;
+  --v22-danger-bd: rgba(248, 113, 113, .40);
+  --v22-danger-soft: rgba(248, 113, 113, .10);
+  --v22-danger-ink: #fca5a5;
+  --v22-cta-shadow: 0 8px 22px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .18);
+  --v22-ico-bg: rgba(126, 178, 255, .10);
+  --v22-ico-bd: rgba(126, 178, 255, .22);
+  --v22-chip-bg: #0f151f;
+}
+html[data-theme="neon"] {
+  --v22-bg: #05080f;
+  --v22-surface: #0b111d;
+  --v22-surface-2: #080d17;
+  --v22-glass: rgba(6, 10, 18, .88);
+  --v22-hair: #1a2740;
+  --v22-hair-2: #263a59;
+  --v22-ink: #edf5ff;
+  --v22-ink-2: #b8c9e0;
+  --v22-mute: #8ea3c0;
+  --v22-accent: #4bdcf5;
+  --v22-accent-ink: #a9f2ff;
+  --v22-accent-2: #ff6be0;
+  --v22-accent-soft: rgba(75, 220, 245, .08);
+  --v22-accent-bd: rgba(75, 220, 245, .40);
+  --v22-on-bg: rgba(255, 107, 224, .12);
+  --v22-on-ink: #ffd4f7;
+  --v22-on-bd: rgba(255, 107, 224, .62);
+  --v22-tile: #0c1422;
+  --v22-tile-2: #0a101b;
+  --v22-tile-shadow: inset 0 1px 0 rgba(120, 220, 255, .04), 0 2px 10px rgba(0, 0, 0, .40);
+  --v22-tile-shadow-hover: inset 0 1px 0 rgba(120, 220, 255, .08), 0 6px 18px rgba(0, 0, 0, .55), 0 0 0 1px rgba(75, 220, 245, .25);
+  --v22-module-bg: rgba(9, 14, 25, .82);
+  --v22-module-shadow: 0 1px 0 rgba(120, 220, 255, .05) inset, 0 14px 32px rgba(0, 0, 0, .45);
+  --v22-glow: 0 0 14px rgba(75, 220, 245, .26);
+  --v22-danger-bd: rgba(255, 113, 133, .50);
+  --v22-danger-soft: rgba(255, 113, 133, .10);
+  --v22-danger-ink: #ffc4cc;
+  --v22-cta-shadow: 0 8px 24px rgba(255, 79, 216, .22), 0 0 18px rgba(75, 220, 245, .18);
+  --v22-ico-bg: rgba(75, 220, 245, .08);
+  --v22-ico-bd: rgba(75, 220, 245, .22);
+  --v22-chip-bg: #080f1c;
+}
+html[data-theme] body { background: var(--v22-bg) !important; }
+html[data-theme="neon"] body { background: radial-gradient(820px 360px at 50% -140px, rgba(46, 138, 255, .16), transparent 72%), radial-gradient(560px 300px at 100% 0%, rgba(255, 79, 216, .07), transparent 70%), var(--v22-bg) !important; background-attachment: fixed !important; }
+
+/* ── 라인 아이콘 (1.75px 통일 스트로크) ───────────────────────────── */
+.v22-ico { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; pointer-events: none; }
+.v22-ico-sm { width: 16px; height: 16px; }
+.v22-ico-btn { width: 15px; height: 15px; }
+.v22-ico-tab { width: 17px; height: 17px; }
+.v22-ico-cta { width: 21px; height: 21px; stroke-width: 1.9; }
+.v22-ico-title { width: 21px; height: 21px; margin-right: 5px; color: var(--v22-accent); }
+#v22sprite { position: absolute !important; width: 0 !important; height: 0 !important; overflow: hidden !important; pointer-events: none; }
+
+/* ── 상단 바 ──────────────────────────────────────────────────────── */
+html[data-theme] .v10-topbar { background: var(--v22-glass) !important; border-bottom: 1px solid var(--v22-hair) !important; -webkit-backdrop-filter: blur(18px) saturate(1.25); backdrop-filter: blur(18px) saturate(1.25); }
+html[data-theme] .v10-brand-sub { color: var(--v22-mute) !important; }
+html[data-theme] .v10-area-btn { height: 34px !important; padding: 0 10px !important; border-radius: 12px !important; border: 1px solid var(--v22-hair-2) !important; background: var(--v22-surface) !important; color: var(--v22-ink) !important; font-weight: 700 !important; gap: 5px !important; box-shadow: var(--v22-tile-shadow) !important; }
+html[data-theme] .v10-area-btn:hover { border-color: var(--v22-accent-bd) !important; }
+html[data-theme] .v10-area-btn[aria-expanded="true"] { border-color: var(--v22-on-bd) !important; background: var(--v22-on-bg) !important; box-shadow: none !important; }
+html[data-theme] .v10-area-btn .v22-caret-ico { width: 13px; height: 13px; color: var(--v22-mute); transition: transform .15s; }
+html[data-theme] .v10-area-btn[aria-expanded="true"] .v22-caret-ico { transform: rotate(180deg); }
+html[data-theme] .v10-sos-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 34px !important; padding: 0 10px !important; border-radius: 12px !important; border: 1px solid var(--v22-danger-bd) !important; background: var(--v22-danger-soft) !important; color: var(--v22-danger-ink) !important; font-weight: 800 !important; box-shadow: none !important; }
+
+/* ── 수단 세그먼트(지하철·버스·고속열차·고속버스) ─────────────────── */
+html[data-theme] .fm-entry-modes.v10-tabs { background: var(--v22-glass) !important; border-bottom: 1px solid var(--v22-hair) !important; gap: 6px !important; padding: 7px 12px !important; -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
+html[data-theme] #v10Tabs .fm-mini { height: 44px !important; border-radius: 13px !important; border: 1px solid var(--v22-hair) !important; background: var(--v22-tile) !important; color: var(--v22-ink-2) !important; font-size: 11px !important; font-weight: 700 !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 5px !important; box-shadow: var(--v22-tile-shadow) !important; letter-spacing: -.02em; }
+html[data-theme] #v10Tabs .fm-mini .v22-ico { color: var(--v22-mute); }
+html[data-theme] #v10Tabs .fm-mini:hover { border-color: var(--v22-hair-2) !important; color: var(--v22-ink) !important; }
+html[data-theme] #v10Tabs .fm-mini.active { background: var(--v22-on-bg) !important; border-color: var(--v22-on-bd) !important; color: var(--v22-on-ink) !important; animation: none !important; box-shadow: var(--v22-glow) !important; font-weight: 800 !important; }
+html[data-theme] #v10Tabs .fm-mini.active .v22-ico { color: var(--v22-accent); }
+@media (max-width: 380px) {
+  html[data-theme] #v10Tabs .fm-mini { font-size: 10px !important; gap: 3px !important; }
+  html[data-theme] #v10Tabs .fm-mini .v22-ico { width: 15px; height: 15px; }
+}
+
+/* ── 색상 모드 세그먼트 ───────────────────────────────────────────── */
+html[data-theme] .v11-theme-bar { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; padding: 0; }
+html[data-theme] .v11-theme-label { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; font-size: 10px; font-weight: 800; color: var(--v22-mute); letter-spacing: .02em; padding-right: 2px; }
+html[data-theme] .v11-theme-btn { height: 44px; padding: 0 6px; border-radius: 13px; border: 1px solid var(--v22-hair); background: var(--v22-tile); color: var(--v22-ink-2); font-size: 11px; font-weight: 700; gap: 5px; box-shadow: var(--v22-tile-shadow); }
+html[data-theme] .v11-theme-btn .v22-ico { color: var(--v22-mute); }
+html[data-theme] .v11-theme-btn:hover { border-color: var(--v22-hair-2); color: var(--v22-ink); }
+html[data-theme] .v11-theme-btn.active { border-color: var(--v22-on-bd); background: var(--v22-on-bg); color: var(--v22-on-ink); box-shadow: var(--v22-glow); font-weight: 800; }
+html[data-theme] .v11-theme-btn.active .v22-ico { color: var(--v22-accent); }
+
+/* ── 🧩 Hero Bentos — 그룹별 벤토 모듈 ────────────────────────────── */
+html[data-theme] .hero-tools.v22-bento { display: block !important; margin: 10px 0 0 !important; padding: 0 !important; overflow: visible !important; white-space: normal !important; flex-wrap: nowrap !important; }
+.v22-bsec { position: relative; border: 1px solid var(--v22-hair); background: var(--v22-module-bg); border-radius: 20px; padding: 10px; box-shadow: var(--v22-module-shadow); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.v22-bsec + .v22-bsec { margin-top: 8px; }
+.v22-bsec--primary { padding: 8px; }
+.v22-bsec--guide { padding: 4px; }
+.v22-bsec-head { display: flex; align-items: center; gap: 6px; margin: 1px 3px 8px; }
+.v22-bsec-t { font-size: 10.5px; font-weight: 800; letter-spacing: .05em; color: var(--v22-mute); }
+.v22-bsec-rule { flex: 1 1 auto; height: 1px; background: var(--v22-hair); }
+.v22-bsec-n { font-size: 9.5px; font-weight: 800; color: var(--v22-mute); font-variant-numeric: tabular-nums; }
+.v22-bgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile {
+  position: relative; display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important;
+  gap: 8px !important; min-height: 78px !important; padding: 10px 10px 9px !important; border-radius: 15px !important;
+  border: 1px solid var(--v22-hair) !important; background: var(--v22-tile) !important;
+  color: var(--v22-ink) !important; font: inherit; text-align: left; white-space: normal !important; letter-spacing: -.02em;
+  box-shadow: var(--v22-tile-shadow) !important; cursor: pointer; touch-action: manipulation;
+  transition: transform .14s ease, border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+  -webkit-appearance: none; appearance: none;
+}
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile:hover,
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile:focus-visible {
+  border-color: var(--v22-accent-bd) !important; color: var(--v22-ink) !important; background: var(--v22-tile) !important;
+  box-shadow: var(--v22-tile-shadow-hover) !important; outline: none;
+}
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile:active { transform: scale(.972); }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile:focus-visible { border-color: var(--v22-accent) !important; box-shadow: 0 0 0 2px var(--v22-accent-soft), var(--v22-tile-shadow-hover) !important; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-span2 { grid-column: span 2; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-span4 { grid-column: span 4; }
+
+html[data-theme] .hero-tools.v22-bento .v22-ichip {
+  display: inline-flex !important; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 32px !important; height: 32px !important; border-radius: 10px !important; padding: 0 !important;
+  background: var(--v22-ico-bg) !important; border: 1px solid var(--v22-ico-bd) !important; color: var(--v22-accent) !important;
+  box-shadow: none !important; font-size: 0 !important; line-height: 0 !important;
+}
+html[data-theme] .hero-tools.v22-bento .v22-ichip .v22-ico { width: 18px; height: 18px; }
+.v22-tile .v22-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; margin-top: auto; }
+.v22-tile .v22-tl { display: block; font-size: 12px; font-weight: 800; line-height: 1.22; letter-spacing: -.025em; color: inherit; word-break: keep-all; }
+.v22-tile .v22-th { display: block; font-size: 9.5px; font-weight: 600; line-height: 1.32; letter-spacing: -.01em; color: var(--v22-mute); word-break: keep-all; }
+
+/* 주요(2-col) 기능 타일 */
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-feat { min-height: 84px !important; padding: 11px 12px 10px !important; flex-direction: row !important; align-items: center !important; gap: 10px !important; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-feat .v22-ichip { width: 38px !important; height: 38px !important; border-radius: 12px !important; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-feat .v22-ichip .v22-ico { width: 20px; height: 20px; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-feat .v22-txt { margin-top: 0; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-feat .v22-tl { font-size: 13.5px; letter-spacing: -.035em; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-feat .v22-th { font-size: 9.5px; }
+
+/* 1-col 컴팩트 타일 */
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-compact { min-height: 76px !important; padding: 9px 8px 8px !important; gap: 6px !important; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-compact .v22-ichip { width: 28px !important; height: 28px !important; border-radius: 9px !important; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-compact .v22-ichip .v22-ico { width: 16px; height: 16px; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-compact .v22-tl { font-size: 10.5px; line-height: 1.25; }
+
+/* 안내 슬림 타일 */
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-slim { flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 9px !important; min-height: 48px !important; padding: 6px 10px !important; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-slim .v22-ichip { width: 28px !important; height: 28px !important; border-radius: 9px !important; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-slim .v22-ichip .v22-ico { width: 16px; height: 16px; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-slim .v22-txt { flex-direction: row; align-items: center; justify-content: space-between; flex: 1 1 auto; margin-top: 0; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-slim .v22-tl { font-size: 11.5px; }
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-slim .v22-th { text-align: right; }
+
+/* 공항/항구 환승은 넓은 가로 타일 */
+html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile.v22-wide { min-height: 64px !important; }
+
+/* ── 한 줄 통합 검색 · 전체 노선도 · 경로 탐색 CTA ────────────────── */
+html[data-theme] .quick-panel { border: 1px solid var(--v22-hair) !important; border-radius: 20px !important; background: var(--v22-tile) !important; box-shadow: var(--v22-tile-shadow) !important; padding: 8px !important; }
+html[data-theme] .quick-panel::before { background: transparent !important; opacity: 0 !important; }
+html[data-theme] .quick-box { border: 1px solid var(--v22-hair-2) !important; border-radius: 15px !important; background: var(--v22-tile-2) !important; padding: 4px 5px 4px 11px !important; gap: 5px !important; }
+html[data-theme] .quick-box:focus-within { border-color: var(--v22-accent) !important; box-shadow: 0 0 0 3px var(--v22-accent-soft) !important; }
+html[data-theme] .quick-box .quick-ico { display: inline-flex; align-items: center; justify-content: center; font-size: 0 !important; width: 20px; height: 20px; color: var(--v22-mute) !important; filter: none !important; }
+html[data-theme] .quick-box .quick-ico .v22-ico { width: 17px; height: 17px; }
+html[data-theme] .quick-box #quickSearch { color: var(--v22-ink) !important; font-weight: 600 !important; }
+html[data-theme] .quick-box #quickSearch::placeholder { color: var(--v22-mute) !important; opacity: 1; }
+html[data-theme] .quick-box #quickClear { display: inline-flex; align-items: center; justify-content: center; width: 34px !important; height: 36px !important; padding: 0 !important; border-radius: 11px !important; border: 1px solid var(--v22-hair) !important; background: var(--v22-tile) !important; color: var(--v22-mute) !important; font-size: 0 !important; }
+html[data-theme] .quick-box #quickClear .v22-ico { width: 14px; height: 14px; }
+html[data-theme] .quick-box #quickGo { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 38px !important; padding: 0 13px !important; border-radius: 11px !important; border-color: transparent !important; font-size: 12.5px !important; font-weight: 800 !important; box-shadow: var(--v22-tile-shadow) !important; }
+html[data-theme] .quick-box #quickGo .v22-ico { width: 14px; height: 14px; stroke-width: 2; }
+
+html[data-theme] .fm-open-btn { gap: 10px !important; padding: 11px 12px !important; border-radius: 18px !important; border: 1px solid var(--v22-hair) !important; background: var(--v22-tile) !important; box-shadow: var(--v22-tile-shadow) !important; color: var(--v22-ink) !important; }
+html[data-theme] .fm-open-btn:hover { border-color: var(--v22-accent-bd) !important; box-shadow: var(--v22-tile-shadow-hover) !important; }
+html[data-theme] .fm-open-btn .fm-open-ico { width: 38px !important; height: 38px !important; border-radius: 12px !important; background: var(--v22-ico-bg) !important; border: 1px solid var(--v22-ico-bd) !important; color: var(--v22-accent) !important; font-size: 0 !important; box-shadow: none !important; }
+html[data-theme] .fm-open-btn .fm-open-ico .v22-ico { width: 20px; height: 20px; }
+html[data-theme] .fm-open-btn .fm-open-txt b { color: var(--v22-ink) !important; font-size: 13.5px !important; letter-spacing: -.03em; }
+html[data-theme] .fm-open-btn .fm-open-txt small { color: var(--v22-mute) !important; font-size: 10px !important; }
+html[data-theme] .fm-open-btn .fm-open-arrow { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 9px; border: 1px solid var(--v22-hair); background: var(--v22-tile-2); color: var(--v22-ink-2) !important; font-size: 0 !important; }
+html[data-theme] .fm-open-btn .fm-open-arrow .v22-ico { width: 15px; height: 15px; }
+
+html[data-theme] .search-btn { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; height: 54px !important; border-radius: 17px !important; background: var(--v11-grad) !important; color: var(--v11-btn-tx) !important; border: 1px solid transparent !important; box-shadow: var(--v22-cta-shadow) !important; font-size: 15.5px !important; font-weight: 900 !important; letter-spacing: -.03em; animation: none !important; }
+html[data-theme] .search-btn:active { transform: translateY(1px) scale(.995); }
+html[data-theme] .swap-btn { display: inline-flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: 48px !important; border-radius: 15px !important; border: 1px solid var(--v22-hair-2) !important; background: var(--v22-tile) !important; color: var(--v22-ink-2) !important; font-size: 0 !important; box-shadow: var(--v22-tile-shadow) !important; }
+html[data-theme] .swap-btn:hover { border-color: var(--v22-accent-bd) !important; color: var(--v22-ink) !important; }
+html[data-theme] .swap-btn .v22-ico { width: 19px; height: 19px; }
+
+/* ── 🧳 여행 도구 모달 — 17탭 벤토 그룹 ───────────────────────────── */
+html[data-theme] .v17-title { display: flex; align-items: center; }
+html[data-theme] .v17-sub { color: var(--v22-mute) !important; }
+html[data-theme] #v17Modal .v6-modal-x { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--v22-hair) !important; background: var(--v22-tile) !important; color: var(--v22-ink-2) !important; font-size: 0 !important; box-shadow: var(--v22-tile-shadow) !important; }
+html[data-theme] #v17Modal .v6-modal-x .v22-ico { width: 16px; height: 16px; }
+
+html[data-theme] #v17Modal .v22-tabsec { margin: 0 0 8px; padding: 8px; border: 1px solid var(--v22-hair); border-radius: 18px; background: var(--v22-module-bg); box-shadow: var(--v22-tile-shadow); }
+html[data-theme] #v17Modal .v22-tabsec-head { display: flex; align-items: center; gap: 6px; margin: 1px 3px 6px; }
+html[data-theme] #v17Modal .v22-tabsec-t { font-size: 10px; font-weight: 800; letter-spacing: .05em; color: var(--v22-mute); }
+html[data-theme] #v17Modal .v22-tabsec-n { font-size: 9px; font-weight: 800; color: var(--v22-mute); }
+html[data-theme] #v17Modal .v17-tabs { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px !important; margin: 0 !important; }
+html[data-theme] #v17Modal .v17-tab { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 4px !important; min-height: 56px !important; padding: 7px 3px 6px !important; border-radius: 14px !important; border: 1px solid var(--v22-hair) !important; background: var(--v22-tile) !important; color: var(--v22-ink-2) !important; font-size: 10px !important; font-weight: 800 !important; line-height: 1.22 !important; letter-spacing: -.03em !important; text-align: center; word-break: keep-all; box-shadow: none; transition: border-color .15s ease, background-color .15s ease, color .15s ease, transform .12s ease; }
+html[data-theme] #v17Modal .v17-tab .v22-ico { width: 19px; height: 19px; color: var(--v22-mute); transition: color .15s ease; }
+html[data-theme] #v17Modal .v17-tab span { font-size: 10px !important; line-height: 1.22 !important; }
+html[data-theme] #v17Modal .v17-tab:hover { border-color: var(--v22-hair-2) !important; color: var(--v22-ink) !important; }
+html[data-theme] #v17Modal .v17-tab:hover .v22-ico { color: var(--v22-accent); }
+html[data-theme] #v17Modal .v17-tab:active { transform: scale(.97); }
+html[data-theme] #v17Modal .v17-tab:focus-visible { outline: none; border-color: var(--v22-accent) !important; box-shadow: 0 0 0 2px var(--v22-accent-soft) !important; }
+html[data-theme] #v17Modal .v17-tab.on,
+html[data-theme] #v17Modal .v17-tab[aria-selected="true"] { border-color: var(--v22-on-bd) !important; background: var(--v22-on-bg) !important; color: var(--v22-on-ink) !important; box-shadow: var(--v22-glow) !important; }
+html[data-theme] #v17Modal .v17-tab.on .v22-ico,
+html[data-theme] #v17Modal .v17-tab[aria-selected="true"] .v22-ico { color: var(--v22-accent); }
+
+/* 좌석도 가로 배너 탭 */
+html[data-theme] #v17Modal .v19-tabs3 { grid-template-columns: minmax(0, 1fr) !important; }
+html[data-theme] #v17Modal .v19-tab { flex-direction: row !important; justify-content: flex-start !important; gap: 10px !important; min-height: 56px !important; padding: 8px 12px !important; text-align: left; }
+html[data-theme] #v17Modal .v19-tab .v22-ichip { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 10px; background: var(--v22-ico-bg); border: 1px solid var(--v22-ico-bd); color: var(--v22-accent); font-size: 0; }
+html[data-theme] #v17Modal .v19-tab .v22-ichip .v22-ico { width: 18px; height: 18px; color: var(--v22-accent); }
+html[data-theme] #v17Modal .v19-tab .v22-tl { font-size: 12px !important; font-weight: 800 !important; letter-spacing: -.03em; }
+html[data-theme] #v17Modal .v19-tab .v22-tab-hint { margin-left: auto; font-size: 9.5px !important; font-weight: 600 !important; color: var(--v22-mute) !important; text-align: right; line-height: 1.3 !important; }
+@media (max-width: 380px) {
+  html[data-theme] #v17Modal .v19-tab .v22-tab-hint { display: none !important; }
+  html[data-theme] #v17Modal .v19-tab .v22-tl { white-space: nowrap; }
+}
+
+/* ── SOS 버튼 / FAB ──────────────────────────────────────────────── */
+html[data-theme] .v8-sos-fab { display: inline-flex !important; align-items: center; gap: 6px; padding: 11px 15px !important; border-radius: 16px !important; border: 1px solid rgba(255, 255, 255, .22) !important; box-shadow: 0 10px 24px rgba(0, 0, 0, .32) !important; letter-spacing: -.02em; }
+html[data-theme] .v8-sos-fab .v22-ico { width: 16px; height: 16px; stroke-width: 2; }
+
+/* ── 네온: 활성 상태·헤어라인에만 절제된 시안/마젠타 글로우 ───────── */
+html[data-theme="neon"] .v22-bsec { border-color: var(--v22-hair); }
+html[data-theme="neon"] .hero-tools.v22-bento .attr-btn.v22-tile.v22-feat { border-color: rgba(75, 220, 245, .30) !important; }
+html[data-theme="neon"] .hero-tools.v22-bento .attr-btn.v22-tile:hover,
+html[data-theme="neon"] .hero-tools.v22-bento .attr-btn.v22-tile:focus-visible { border-color: rgba(75, 220, 245, .55) !important; box-shadow: inset 0 1px 0 rgba(120, 220, 255, .08), 0 0 16px rgba(75, 220, 245, .16) !important; }
+html[data-theme="neon"] #v17Modal .v17-tab:hover { border-color: rgba(75, 220, 245, .45) !important; }
+html[data-theme="neon"] .v10-sos-btn { box-shadow: none !important; }
+html[data-theme="neon"] .quick-box:focus-within { box-shadow: 0 0 0 2px rgba(75, 220, 245, .16) !important; }
+
+/* ── 모션 최소화 ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .hero-tools.v22-bento .attr-btn.v22-tile,
+  html[data-theme] #v17Modal .v17-tab,
+  html[data-theme] .v11-theme-btn,
+  html[data-theme] #v10Tabs .fm-mini { transition: none !important; }
+}
+</style>
 </head>
 <body>
+<svg id="v22sprite" xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+<symbol id="v22i-suitcase" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="13.5" rx="2.6"/><path d="M9 7V5.6A1.6 1.6 0 0 1 10.6 4h2.8A1.6 1.6 0 0 1 15 5.6V7"/><path d="M8.5 11v5.5M15.5 11v5.5"/></symbol>
+<symbol id="v22i-map" viewBox="0 0 24 24"><path d="M3.5 6.6 9 4.3l6 2.3 5.5-2.3v13.1L15 19.7l-6-2.3-5.5 2.3z"/><path d="M9 4.3v13.1M15 6.6v13.1"/></symbol>
+<symbol id="v22i-plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.7a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.4V22l3.5-1 3.5 1v-1.6L13 19v-5.5z"/></symbol>
+<symbol id="v22i-board" viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="16.5" rx="2.6"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></symbol>
+<symbol id="v22i-cloud-rain" viewBox="0 0 24 24"><path d="M7.2 15.5a4.1 4.1 0 0 1 .5-8.2 5.6 5.6 0 0 1 10.7 1.6 3.5 3.5 0 0 1-.6 6.9z"/><path d="M8.5 18.3 7.7 20.5M12.5 18.3l-.8 2.2M16.5 18.3l-.8 2.2"/></symbol>
+<symbol id="v22i-camera" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2.6"/><circle cx="12" cy="13.2" r="3.1"/><path d="M8.6 7 10 4.8h4L15.4 7"/></symbol>
+<symbol id="v22i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.6"/><path d="M3 10.2h18M7 15h4"/></symbol>
+<symbol id="v22i-ticket" viewBox="0 0 24 24"><path d="M4 7.6A2.1 2.1 0 0 1 6.1 5.5h11.8A2.1 2.1 0 0 1 20 7.6v1.9a2.5 2.5 0 0 0 0 5v1.9a2.1 2.1 0 0 1-2.1 2.1H6.1A2.1 2.1 0 0 1 4 16.4v-1.9a2.5 2.5 0 0 0 0-5z"/><path d="M14.6 9.6v4.8"/></symbol>
+<symbol id="v22i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="m15.9 15.9 4.6 4.6"/></symbol>
+<symbol id="v22i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.3"/><circle cx="12" cy="12" r="4.1"/><path d="M12 12 18.1 5.9"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="v22i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.1"/><path d="M3.4 19.2a5.6 5.6 0 0 1 11.2 0"/><path d="M15.8 5.1a3.1 3.1 0 0 1 0 5.8"/><path d="M17.4 13.7a5.7 5.7 0 0 1 3.2 5.1"/></symbol>
+<symbol id="v22i-passport" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.6"/><circle cx="12" cy="10.2" r="3"/><path d="M9 16.3h6"/></symbol>
+<symbol id="v22i-signal" viewBox="0 0 24 24"><path d="M5 19.5v-3.2M9.6 19.5v-6.2M14.2 19.5V10M18.8 19.5V4.8"/></symbol>
+<symbol id="v22i-sofa" viewBox="0 0 24 24"><path d="M5.5 11.2V8.7A2.7 2.7 0 0 1 8.2 6h7.6a2.7 2.7 0 0 1 2.7 2.7v2.5"/><path d="M3.6 12a2 2 0 0 1 4 0v1.9h8.8V12a2 2 0 0 1 4 0v4.6a1.6 1.6 0 0 1-1.6 1.6H5.2a1.6 1.6 0 0 1-1.6-1.6z"/><path d="M7 18.2v1.8M17 18.2v1.8"/></symbol>
+<symbol id="v22i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11.2v5"/><circle cx="12" cy="8" r=".95" fill="currentColor" stroke="none"/></symbol>
+<symbol id="v22i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1z"/></symbol>
+<symbol id="v22i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="5.5" r="2"/><path d="M8 18.5h6.5a3.5 3.5 0 0 0 3.5-3.5V7.5"/></symbol>
+<symbol id="v22i-x" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></symbol>
+<symbol id="v22i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h14.5M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+<symbol id="v22i-swap" viewBox="0 0 24 24"><path d="M7 4 3.5 7.5 7 11"/><path d="M3.5 7.5h13a3.5 3.5 0 0 1 3.5 3.5v.8"/><path d="m17 20 3.5-3.5L17 13"/><path d="M20.5 16.5h-13A3.5 3.5 0 0 1 4 13v-.8"/></symbol>
+<symbol id="v22i-subway" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="13.5" rx="3"/><path d="M5.5 11h13"/><path d="M8.2 20.5 10 17M15.8 20.5 14 17"/><circle cx="9.2" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="14.8" cy="14" r=".9" fill="currentColor" stroke="none"/><path d="M9 7.2h6"/></symbol>
+<symbol id="v22i-bus" viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="13.5" rx="3"/><path d="M4.5 11h15"/><path d="M8 8h2M14 8h2"/><circle cx="8" cy="18.2" r="1.3"/><circle cx="16" cy="18.2" r="1.3"/></symbol>
+<symbol id="v22i-rail" viewBox="0 0 24 24"><path d="M6.2 3.5h11.6A1.7 1.7 0 0 1 19.5 5.2V14a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3V5.2a1.7 1.7 0 0 1 1.7-1.7z"/><path d="M4.5 9.2h15M8 20.5l2-3.5M16 20.5l-2-3.5"/><circle cx="9.2" cy="13.4" r=".9" fill="currentColor" stroke="none"/><circle cx="14.8" cy="13.4" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="v22i-coach" viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="15" rx="3"/><path d="M4.5 11h15M9 6.5h6"/><circle cx="8" cy="19" r="1.3"/><circle cx="16" cy="19" r="1.3"/></symbol>
+<symbol id="v22i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M18.6 5.4l-1.5 1.5M6.9 17.1l-1.5 1.5"/></symbol>
+<symbol id="v22i-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z"/></symbol>
+<symbol id="v22i-sparkles" viewBox="0 0 24 24"><path d="m11.2 3.6 1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z"/><path d="m18.3 14.6.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+<symbol id="v22i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+<symbol id="v22i-alert" viewBox="0 0 24 24"><path d="M12 3.8 21.3 20H2.7z"/><path d="M12 9.6v4.6"/><circle cx="12" cy="17.1" r=".95" fill="currentColor" stroke="none"/></symbol>
+<symbol id="v22i-refresh" viewBox="0 0 24 24"><path d="M19.9 11.2A8 8 0 0 0 5.7 6.9L4 8.6"/><path d="M4 4.4v4.2h4.2"/><path d="M4.1 12.8a8 8 0 0 0 14.2 4.3l1.7-1.7"/><path d="M20 19.6v-4.2h-4.2"/></symbol>
+<symbol id="v22i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="7" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="17" cy="12" r=".8" fill="currentColor" stroke="none"/></symbol>
+<symbol id="v22i-clipboard-check" viewBox="0 0 24 24"><rect x="5" y="4.6" width="14" height="16" rx="2.6"/><path d="M9.2 4.6V3.4h5.6v1.2"/><path d="m9 12.6 2.2 2.2 4-4.2"/></symbol>
+<symbol id="v22i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3"/></symbol>
+<symbol id="v22i-wifi" viewBox="0 0 24 24"><path d="M4 9.4a12.2 12.2 0 0 1 16 0"/><path d="M7.1 12.9a7.6 7.6 0 0 1 9.8 0"/><path d="M9.9 16.2a3.6 3.6 0 0 1 4.2 0"/><circle cx="12" cy="19.3" r=".95" fill="currentColor" stroke="none"/></symbol>
+<symbol id="v22i-utensils" viewBox="0 0 24 24"><path d="M6.5 3.5v5a2 2 0 0 0 4 0v-5"/><path d="M8.5 3.5V20.5"/><path d="M17 3.5v17"/><path d="M17 3.5c1.6 2.1 1.6 5.2 0 7.2"/></symbol>
+<symbol id="v22i-seat" viewBox="0 0 24 24"><rect x="4" y="4.5" width="6.6" height="6" rx="1.7"/><rect x="13.4" y="4.5" width="6.6" height="6" rx="1.7"/><rect x="4" y="13.5" width="6.6" height="6" rx="1.7"/><rect x="13.4" y="13.5" width="6.6" height="6" rx="1.7"/></symbol>
+<symbol id="v22i-scale" viewBox="0 0 24 24"><path d="M12 4v16M5.5 7h13M8 20h8"/><path d="M5.5 7 3 13a3 3 0 0 0 5 0z"/><path d="M18.5 7 21 13a3 3 0 0 1-5 0z"/></symbol>
+<symbol id="v22i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l1 11.2a1.6 1.6 0 0 1-1.6 1.8H6.1a1.6 1.6 0 0 1-1.6-1.8z"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8"/></symbol>
+<symbol id="v22i-chat" viewBox="0 0 24 24"><path d="M4.2 5h15.6a2 2 0 0 1 2 2v7.3a2 2 0 0 1-2 2h-8l-4 3.3v-3.3H4.2a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 9.6h8M8 12.6h5"/></symbol>
+<symbol id="v22i-lock" viewBox="0 0 24 24"><rect x="5" y="10.4" width="14" height="10" rx="2.6"/><path d="M8.2 10.4V8a3.8 3.8 0 0 1 7.6 0v2.4"/><circle cx="12" cy="15.4" r="1.3"/></symbol>
+<symbol id="v22i-ruler" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1.7"/><path d="M7 8v3M11 8v2.1M15 8v3M19 8v2.1"/></symbol>
+<symbol id="v22i-pill" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5"/><path d="M12 8.5v7"/></g></symbol>
+<symbol id="v22i-backpack" viewBox="0 0 24 24"><path d="M7 9.5a5 5 0 0 1 10 0v9.2a1.6 1.6 0 0 1-1.6 1.6H8.6A1.6 1.6 0 0 1 7 18.7z"/><path d="M9.6 9.5V8a2.4 2.4 0 0 1 4.8 0v1.5"/><path d="M9.8 13h4.4v4H9.8z"/><path d="M9.5 4.6h5"/></symbol>
+<symbol id="v22i-thermometer" viewBox="0 0 24 24"><path d="M10 13.6V5.6a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0z"/><path d="M12 9.4v6.6"/><circle cx="12" cy="17.8" r="1.2" fill="currentColor" stroke="none"/></symbol>
+<symbol id="v22i-chevron-down" viewBox="0 0 24 24"><path d="m6 9.5 6 6 6-6"/></symbol>
+<symbol id="v22i-chevron-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+</defs></svg>
   <div class="wrap">
     <header class="hero v10-hero">
       <div class="v10-topbar" id="v10TopBar">
@@ -4469,27 +4821,33 @@ textarea.v20-vinp { min-height: 64px; }
         </div>
         <div class="v10-top-actions">
           <button type="button" class="v10-area-btn" id="v10AreaBtn" aria-controls="v10AreaSheet" aria-expanded="false" aria-label="국가·도시 선택 열기">
-            <span id="ledNation">🇰🇷 한국</span><span class="v10-sep" aria-hidden="true">·</span><span id="ledCity">서울·경기</span><span class="v10-caret" aria-hidden="true">▾</span>
+            <span id="ledNation">🇰🇷 한국</span><span class="v10-sep" aria-hidden="true">·</span><span id="ledCity">서울·경기</span><svg class="v22-ico v22-caret-ico" aria-hidden="true"><use href="#v22i-chevron-down"/></svg>
           </button>
-          <button type="button" class="v10-sos-btn" data-v8sos="open" aria-label="비상비상 SOS">🚨 SOS</button>
+          <button type="button" class="v10-sos-btn" data-v8sos="open" aria-label="비상비상 SOS"><svg class="v22-ico v22-ico-btn" aria-hidden="true"><use href="#v22i-alert"/></svg><span>SOS</span></button>
         </div>
       </div>
       <span id="ledUpdated" class="v10-sr" hidden>2026-12-19</span>
       <div class="fm-entry" id="fmEntry" aria-label="전체 노선도 열기">
         <div class="fm-entry-modes v10-tabs" id="v10Tabs" role="group" aria-label="전체 노선도 수단 선택">
-          <button type="button" class="fm-mini active" data-fmquick="subway">🚇 지하철</button>
-          <button type="button" class="fm-mini" data-fmquick="bus">🚌 버스</button>
-          <button type="button" class="fm-mini" data-fmquick="rail">🚅 고속열차</button>
-          <button type="button" class="fm-mini" data-fmquick="terminal">🚌 고속버스</button>
+          <button type="button" class="fm-mini active" data-fmquick="subway"><svg class="v22-ico v22-ico-tab" aria-hidden="true"><use href="#v22i-subway"/></svg><span>지하철</span></button>
+          <button type="button" class="fm-mini" data-fmquick="bus"><svg class="v22-ico v22-ico-tab" aria-hidden="true"><use href="#v22i-bus"/></svg><span>버스</span></button>
+          <button type="button" class="fm-mini" data-fmquick="rail"><svg class="v22-ico v22-ico-tab" aria-hidden="true"><use href="#v22i-rail"/></svg><span>고속열차</span></button>
+          <button type="button" class="fm-mini" data-fmquick="terminal"><svg class="v22-ico v22-ico-tab" aria-hidden="true"><use href="#v22i-coach"/></svg><span>고속버스</span></button>
         </div>
       </div>
       <div class="v11-theme-bar" id="v11ThemeBar" role="group" aria-label="색상 모드 선택 (라이트·다크·네온)">
-        <span class="v11-theme-label">🎨 색상</span>
-        <button type="button" class="v11-theme-btn" data-crtheme="light" aria-pressed="true" aria-label="라이트 모드 (기본)">☀️ 라이트</button>
-        <button type="button" class="v11-theme-btn" data-crtheme="dark" aria-pressed="false" aria-label="다크 모드">🌙 다크</button>
-        <button type="button" class="v11-theme-btn" data-crtheme="neon" aria-pressed="false" aria-label="네온 모드">✨ 네온</button>
+        <span class="v11-theme-label"><svg class="v22-ico v22-ico-sm" aria-hidden="true"><use href="#v22i-sliders"/></svg>색상</span>
+        <button type="button" class="v11-theme-btn" data-crtheme="light" aria-pressed="true" aria-label="라이트 모드 (기본)"><svg class="v22-ico v22-ico-sm" aria-hidden="true"><use href="#v22i-sun"/></svg><span>라이트</span></button>
+        <button type="button" class="v11-theme-btn" data-crtheme="dark" aria-pressed="false" aria-label="다크 모드"><svg class="v22-ico v22-ico-sm" aria-hidden="true"><use href="#v22i-moon"/></svg><span>다크</span></button>
+        <button type="button" class="v11-theme-btn" data-crtheme="neon" aria-pressed="false" aria-label="네온 모드"><svg class="v22-ico v22-ico-sm" aria-hidden="true"><use href="#v22i-sparkles"/></svg><span>네온</span></button>
       </div>
-      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v17-hero-btn" data-v17open="tools" aria-label="여행 도구 — 수하물·항공사 현황·팁·택스리펀드·지연 보상·출발 D-day·전자허가·통신·결제·알레르기·좌석 배치도·명당 가이드·비용 비교·면세 쇼핑·긴급 회화·여행 금고·사이즈 변환·4개국 비상약·짐 싸기·월별 옷차림 열기">🧳 여행 도구</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="map" aria-label="구글·네이버맵식 통합 지도 열기">🗺️ 통합 지도</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="transfers" aria-label="공항·항구 ↔ 시내 환승 연결 열기">✈️·⚓ 공항/항구 환승</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="boards" aria-label="터미널·역 실무 보드와 장기주차 기준 열기">📋 역·터미널 실무 보드</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="weather" aria-label="통합 지도 실시간 기상 레이어 열기">🌧️ 기상</button><button type="button" class="attr-btn v6-hero-btn v14-hero-btn" data-v14open="gallery" aria-label="철도·버스·고속열차 실사 도감 열기">📸 실사 차량 도감</button><button type="button" class="attr-btn v6-hero-btn v10-fare-tool" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 금액·요금</button><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="radar" aria-label="실시간 열차 레이더 열기">⚡ 실시간 레이더</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="crowd" aria-label="칸별 혼잡도 현황 열기">🚋 혼잡도</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v8-passport-hero" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기">🛂 여권 분실·긴급</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="status" aria-label="5개국 운행 상태 램프 보드 열기">📡 운행 상태</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="rest" aria-label="역·터미널 휴식 공간 레이어 열기">🛋️ 휴식 공간</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
+      <div class="hero-tools v22-bento" role="navigation" aria-label="여행·이동 도구">
+        <section class="v22-bsec v22-bsec--primary" aria-label="빠른 실행"><div class="v22-bsec-head"><span class="v22-bsec-t">빠른 실행</span><i class="v22-bsec-rule" aria-hidden="true"></i><span class="v22-bsec-n">2</span></div><div class="v22-bgrid"><button type="button" class="attr-btn v6-hero-btn v17-hero-btn v22-tile v22-feat v22-span2" data-v17open="tools" aria-label="여행 도구 — 수하물·항공사 현황·팁·택스리펀드·지연 보상·출발 D-day·전자허가·통신·결제·알레르기·좌석 배치도·명당 가이드·비용 비교·면세 쇼핑·긴급 회화·여행 금고·사이즈 변환·4개국 비상약·짐 싸기·월별 옷차림 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-suitcase"/></svg></span><span class="v22-txt"><span class="v22-tl">여행 도구</span><span class="v22-th">수하물 등 17종</span></span></button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn v22-tile v22-feat v22-span2" data-v15open="map" aria-label="구글·네이버맵식 통합 지도 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-map"/></svg></span><span class="v22-txt"><span class="v22-tl">통합 지도</span><span class="v22-th">노선·기상·내 위치</span></span></button></div></section>
+        <section class="v22-bsec" aria-label="지도·이동"><div class="v22-bsec-head"><span class="v22-bsec-t">지도·이동</span><i class="v22-bsec-rule" aria-hidden="true"></i><span class="v22-bsec-n">5</span></div><div class="v22-bgrid"><button type="button" class="attr-btn v6-hero-btn v15-hero-btn v22-tile v22-feat v22-span2 v22-wide" data-v15open="transfers" aria-label="공항·항구 ↔ 시내 환승 연결 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-plane"/></svg></span><span class="v22-txt"><span class="v22-tl">공항/항구 환승</span><span class="v22-th">공항·항구 ↔ 시내 연결</span></span></button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v22-tile v22-feat v22-span2 v22-wide" data-v8open="radar" aria-label="실시간 열차 레이더 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-radar"/></svg></span><span class="v22-txt"><span class="v22-tl">실시간 레이더</span><span class="v22-th">열차 위치 실시간</span></span></button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v22-tile v22-compact" data-v8open="crowd" aria-label="칸별 혼잡도 현황 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-users"/></svg></span><span class="v22-txt"><span class="v22-tl">혼잡도</span></span></button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn v22-tile v22-compact" data-v15open="weather" aria-label="통합 지도 실시간 기상 레이어 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-cloud-rain"/></svg></span><span class="v22-txt"><span class="v22-tl">기상</span></span></button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn v22-tile v22-feat v22-span2 v22-wide" data-v9open="rest" aria-label="역·터미널 휴식 공간 레이어 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-sofa"/></svg></span><span class="v22-txt"><span class="v22-tl">휴식 공간</span><span class="v22-th">대합실·라운지·수유실</span></span></button></div></section>
+        <section class="v22-bsec" aria-label="역·예매"><div class="v22-bsec-head"><span class="v22-bsec-t">역·예매</span><i class="v22-bsec-rule" aria-hidden="true"></i><span class="v22-bsec-n">3</span></div><div class="v22-bgrid"><button type="button" class="attr-btn v6-hero-btn v15-hero-btn v22-tile v22-feat v22-span2 v22-wide" data-v15open="boards" aria-label="터미널·역 실무 보드와 장기주차 기준 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-board"/></svg></span><span class="v22-txt"><span class="v22-tl">역·터미널 실무 보드</span><span class="v22-th">장기주차·시설 안내</span></span></button><button type="button" class="attr-btn v6-hero-btn v10-fare-tool v22-tile v22-compact" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-card"/></svg></span><span class="v22-txt"><span class="v22-tl">금액·요금</span></span></button><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero v22-tile v22-compact" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-ticket"/></svg></span><span class="v22-txt"><span class="v22-tl">표 뽑는 법</span></span></button></div></section>
+        <section class="v22-bsec" aria-label="여행·정보"><div class="v22-bsec-head"><span class="v22-bsec-t">여행·정보</span><i class="v22-bsec-rule" aria-hidden="true"></i><span class="v22-bsec-n">4</span></div><div class="v22-bgrid"><button type="button" class="attr-btn v6-hero-btn v14-hero-btn v22-tile v22-feat v22-span2" data-v14open="gallery" aria-label="철도·버스·고속열차 실사 도감 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-camera"/></svg></span><span class="v22-txt"><span class="v22-tl">실사 차량 도감</span><span class="v22-th">철도·버스 실사 사진</span></span></button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v8-passport-hero v22-tile v22-feat v22-span2" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-passport"/></svg></span><span class="v22-txt"><span class="v22-tl">여권 분실·긴급</span><span class="v22-th">분실 신고·긴급여권</span></span></button><button type="button" class="attr-btn v6-hero-btn v22-tile v22-feat v22-span2" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-search"/></svg></span><span class="v22-txt"><span class="v22-tl">분실물·지연</span><span class="v22-th">센터 연락처·지연 증명</span></span></button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn v22-tile v22-feat v22-span2" data-v9open="status" aria-label="5개국 운행 상태 램프 보드 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-signal"/></svg></span><span class="v22-txt"><span class="v22-tl">운행 상태</span><span class="v22-th">5개국 운행 램프</span></span></button></div></section>
+        <section class="v22-bsec v22-bsec--guide" aria-label="안내"><div class="v22-bgrid"><button type="button" class="attr-btn v22-tile v22-slim v22-span4" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-info"/></svg></span><span class="v22-txt"><span class="v22-tl">출처·안내</span><span class="v22-th">데이터 출처·면책</span></span></button></div></section>
+      </div>
     </header>
 
     <div class="data-warn" id="dataWarn">⚠ 도시 노선 데이터(./data/서울.json)를 불러오지 못했습니다. XCV 서버·오프라인 번들에서 data 폴더를 확인해 주세요.</div>
@@ -4500,10 +4858,10 @@ textarea.v20-vinp { min-height: 64px; }
         <div class="p-sub">지하철 역 · 버스 정류장 · 노선 · 옵션 자동 감지</div>
       </div>
       <div class="quick-box">
-        <span class="quick-ico" aria-hidden="true">🔎</span>
+        <span class="quick-ico" aria-hidden="true"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-search"/></svg></span>
         <input id="quickSearch" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" inputmode="search" placeholder="역·정류장·노선 검색 (예: 시청 → 강남)" aria-label="한 줄 통합 검색" role="combobox" aria-autocomplete="list" aria-controls="quickAc" aria-expanded="false">
-        <button type="button" class="quick-btn" id="quickClear" aria-label="검색어 지우기">✕</button>
-        <button type="button" class="quick-btn" id="quickGo" aria-label="통합 검색 실행">탐색</button>
+        <button type="button" class="quick-btn" id="quickClear" aria-label="검색어 지우기"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-x"/></svg></button>
+        <button type="button" class="quick-btn" id="quickGo" aria-label="통합 검색 실행"><span>탐색</span><svg class="v22-ico" aria-hidden="true"><use href="#v22i-arrow-right"/></svg></button>
         <div class="quick-ac" id="quickAc" role="listbox" aria-label="실시간 검색 추천"></div>
       </div>
       <div class="quick-hint" id="quickHint" aria-live="polite"></div>
@@ -4511,9 +4869,9 @@ textarea.v20-vinp { min-height: 64px; }
     </section>
 
     <button type="button" class="fm-open-btn" id="fmOpen" aria-label="전체 노선도 열기">
-          <span class="fm-open-ico" aria-hidden="true">🗺️</span>
+          <span class="fm-open-ico" aria-hidden="true"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-route"/></svg></span>
           <span class="fm-open-txt"><b>전체 노선도</b><small>지하철 · 버스 · 고속열차 · 고속버스 한눈에 · 역을 눌러 출발/도착 설정</small></span>
-          <span class="fm-open-arrow" aria-hidden="true">›</span>
+          <span class="fm-open-arrow" aria-hidden="true"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-chevron-right"/></svg></span>
         </button>
 
     <!-- ⭐ v6 오프라인 즐겨찾기 / 자주 가는 경로 -->
@@ -4556,7 +4914,7 @@ textarea.v20-vinp { min-height: 64px; }
             <div class="autolist" id="fromList" role="listbox"></div>
           </div>
         </div>
-        <button class="swap-btn" id="swapBtn" type="button" aria-label="출발지와 도착지 바꾸기">⇅</button>
+        <button class="swap-btn" id="swapBtn" type="button" aria-label="출발지와 도착지 바꾸기"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-swap"/></svg></button>
         <div>
           <div class="dest-label to">🔴 도착지</div>
           <div class="searchbox" id="toBox">
@@ -4567,7 +4925,7 @@ textarea.v20-vinp { min-height: 64px; }
         </div>
       </div>
 
-      <button class="search-btn" id="searchBtn" type="button">🧭 통합 최적 경로 탐색</button>
+      <button class="search-btn" id="searchBtn" type="button"><svg class="v22-ico v22-ico-cta" aria-hidden="true"><use href="#v22i-compass"/></svg><span>통합 최적 경로 탐색</span></button>
       <details class="v10-opts" id="v10Opts">
         <summary id="v10OptsSummary">⚙ 상세 옵션 · 날짜·시간·수단·우선 기준</summary>
         <div class="v10-opts-body"><div class="sub-label">📅 날짜 <b>(요일 가중치)</b></div>
@@ -4731,37 +5089,15 @@ textarea.v20-vinp { min-height: 64px; }
   <div class="v6-modal" id="v17Modal" hidden>
     <div class="v6-modal-card" id="v17ModalCard" role="dialog" aria-modal="true" aria-labelledby="v17ModalTitle">
       <div class="v17-head">
-        <div class="v17-title" id="v17ModalTitle">🧳 여행 도구</div>
-        <button type="button" class="v6-modal-x" data-v17close aria-label="여행 도구 닫기">✕</button>
+        <div class="v17-title" id="v17ModalTitle"><svg class="v22-ico v22-ico-title" aria-hidden="true"><use href="#v22i-suitcase"/></svg>여행 도구</div>
+        <button type="button" class="v6-modal-x" data-v17close aria-label="여행 도구 닫기"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-x"/></svg></button>
       </div>
-      <div class="v17-sub">수하물·항공사 현황·팁·환급·지연 보상 + 출발 D-day·전자허가·로밍·DCC·알레르기 + 좌석 배치도·명당 가이드 + 비용 비교·면세 쇼핑·긴급 회화·여행 금고 + <b>사이즈 변환·4개국 비상약·짐 싸기·월별 옷차림</b> — <b>2026-12 공식 기준</b></div>
-      <div class="v17-tabs" role="tablist" aria-label="여행 도구 17가지 중 1~4 (기본 도구)">
-        <button type="button" class="v17-tab on" role="tab" aria-selected="true" data-v17tab="baggage" aria-label="항공사별 수하물 크기·무게 판정기"><i aria-hidden="true">🧳</i><span>수하물</span></button>
-        <button type="button" class="v17-tab" role="tab" aria-selected="false" data-v17tab="status" aria-label="항공사·얼라이언스·터미널 최신 현황판"><i aria-hidden="true">🔄</i><span>항공사 현황</span></button>
-        <button type="button" class="v17-tab" role="tab" aria-selected="false" data-v17tab="money" aria-label="해외 팁·택스리펀드·원화 계산기"><i aria-hidden="true">💵</i><span>팁·환급</span></button>
-        <button type="button" class="v17-tab" role="tab" aria-selected="false" data-v17tab="claim" aria-label="지연·결항·분실 보상 청구 체크리스트"><i aria-hidden="true">🧾</i><span>지연 보상</span></button>
-      </div>
-      <div class="v17-tabs v18-tabs2" role="tablist" aria-label="여행 도구 17가지 중 5~8 (출발·생활·결제·알레르기)">
-        <button type="button" class="v17-tab v18-tab" role="tab" aria-selected="false" data-v18tab="dday" aria-label="출국 D-day 체크리스트와 전자여행허가·비자 공식 허브"><i aria-hidden="true">📅</i><span>출발·허가</span></button>
-        <button type="button" class="v17-tab v18-tab" role="tab" aria-selected="false" data-v18tab="comm" aria-label="해외 로밍·eSIM 비교, 5개국 벌금·에티켓, 시차·막차 역산"><i aria-hidden="true">📶</i><span>통신·생활</span></button>
-        <button type="button" class="v17-tab v18-tab" role="tab" aria-selected="false" data-v18tab="pay" aria-label="해외 결제 DCC 수수료 방지와 카드사별 해외 분실·정지 번호"><i aria-hidden="true">💳</i><span>결제·분실</span></button>
-        <button type="button" class="v17-tab v18-tab" role="tab" aria-selected="false" data-v18tab="allergy" aria-label="5개국 알레르기·식이제한 큰 글씨 경고 카드와 현지어 읽기"><i aria-hidden="true">🍽️</i><span>알레르기</span></button>
-      </div>
-      <div class="v17-tabs v19-tabs3" role="tablist" aria-label="여행 도구 9번째 (좌석 배치도·명당 가이드)">
-        <button type="button" class="v17-tab v19-tab" role="tab" aria-selected="false" data-v19tab="seat" aria-label="좌석도 — 고속열차·고속버스·비행기·크루즈 좌석 배치도와 명당 가이드"><i aria-hidden="true">💺</i><span>좌석도 · 전 좌석 배치도·명당 가이드</span></button>
-      </div>
-      <div class="v17-tabs v20-tabs4" role="tablist" aria-label="여행 도구 10~13번째 (비용 비교·면세 쇼핑·긴급 회화·여행 금고)">
-        <button type="button" class="v17-tab v20-tab" role="tab" aria-selected="false" data-v20tab="cost" aria-label="비용 비교 — 자차·렌터카 vs 대중교통 총비용 비교 계산기"><i aria-hidden="true">💰</i><span>비용 비교</span></button>
-        <button type="button" class="v17-tab v20-tab" role="tab" aria-selected="false" data-v20tab="duty" aria-label="면세·쇼핑 — 입국 세관 면세 한도 계산기와 4개국 명품·쇼핑 할인 가이드"><i aria-hidden="true">🛃</i><span>면세·쇼핑</span></button>
-        <button type="button" class="v17-tab v20-tab" role="tab" aria-selected="false" data-v20tab="phrases" aria-label="긴급 회화 — 5개국 상황별 큰 글씨 회화와 현지어 듣기"><i aria-hidden="true">🗣️</i><span>긴급 회화</span></button>
-        <button type="button" class="v17-tab v20-tab" role="tab" aria-selected="false" data-v20tab="vault" aria-label="여행 금고 — 오프라인 여행 메모 보관함"><i aria-hidden="true">🗂️</i><span>여행 금고</span></button>
-      </div>
-      <div class="v17-tabs v21-tabs5" role="tablist" aria-label="여행 도구 14~17번째 (사이즈 변환·4개국 비상약·짐 싸기·월별 옷차림)">
-        <button type="button" class="v17-tab v21-tab" role="tab" aria-selected="false" data-v21tab="size" aria-label="사이즈 변환 — 신발·상의·하의·반지의 KR·JP·US·UK·EU 변환"><i aria-hidden="true">👟</i><span>사이즈 변환</span></button>
-        <button type="button" class="v17-tab v21-tab" role="tab" aria-selected="false" data-v21tab="otc" aria-label="4개국 비상약 — 미국·독일·영국·일본 증상별 성분과 약국 제시 카드"><i aria-hidden="true">💊</i><span>4개국 비상약</span></button>
-        <button type="button" class="v17-tab v21-tab" role="tab" aria-selected="false" data-v21tab="pack" aria-label="짐 싸기 — 기내·위탁 자동 분류 체크리스트"><i aria-hidden="true">🎒</i><span>짐 싸기</span></button>
-        <button type="button" class="v17-tab v21-tab" role="tab" aria-selected="false" data-v21tab="outfit" aria-label="월별 옷차림 — 5개국 11도시 평년 기후와 옷차림 가이드"><i aria-hidden="true">🧥</i><span>월별 옷차림</span></button>
-      </div>
+      <div class="v17-sub">항공·출발 · 돈·쇼핑(비용 비교·면세) · 안전(긴급 회화·비상약) · 준비(사이즈 변환·짐 싸기·옷차림) · 좌석 — <b>17가지 여행 도구 · 2026-12 공식 기준</b></div>
+      <div class="v22-tabsec"><div class="v22-tabsec-head"><span class="v22-tabsec-t">공항·항공</span><i class="v22-bsec-rule" aria-hidden="true"></i><span class="v22-tabsec-n">4</span></div><div class="v17-tabs" role="tablist" aria-label="공항·항공 도구 4개"><button type="button" class="v17-tab on" role="tab" aria-selected="true" data-v17tab="baggage" aria-label="항공사별 수하물 크기·무게 판정기"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-suitcase"/></svg><span>수하물</span></button><button type="button" class="v17-tab" role="tab" aria-selected="false" data-v17tab="status" aria-label="항공사·얼라이언스·터미널 최신 현황판"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-refresh"/></svg><span>항공사 현황</span></button><button type="button" class="v17-tab" role="tab" aria-selected="false" data-v17tab="money" aria-label="해외 팁·택스리펀드·원화 계산기"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-cash"/></svg><span>팁·환급</span></button><button type="button" class="v17-tab" role="tab" aria-selected="false" data-v17tab="claim" aria-label="지연·결항·분실 보상 청구 체크리스트"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-clipboard-check"/></svg><span>지연 보상</span></button></div></div>
+      <div class="v22-tabsec"><div class="v22-tabsec-head"><span class="v22-tabsec-t">출발·현장</span><i class="v22-bsec-rule" aria-hidden="true"></i><span class="v22-tabsec-n">4</span></div><div class="v17-tabs" role="tablist" aria-label="출발·현장 도구 4개"><button type="button" class="v17-tab v18-tab" role="tab" aria-selected="false" data-v18tab="dday" aria-label="출국 D-day 체크리스트와 전자여행허가·비자 공식 허브"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-calendar"/></svg><span>출발·허가</span></button><button type="button" class="v17-tab v18-tab" role="tab" aria-selected="false" data-v18tab="comm" aria-label="해외 로밍·eSIM 비교, 5개국 벌금·에티켓, 시차·막차 역산"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-wifi"/></svg><span>통신·생활</span></button><button type="button" class="v17-tab v18-tab" role="tab" aria-selected="false" data-v18tab="pay" aria-label="해외 결제 DCC 수수료 방지와 카드사별 해외 분실·정지 번호"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-card"/></svg><span>결제·분실</span></button><button type="button" class="v17-tab v18-tab" role="tab" aria-selected="false" data-v18tab="allergy" aria-label="5개국 알레르기·식이제한 큰 글씨 경고 카드와 현지어 읽기"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-utensils"/></svg><span>알레르기</span></button></div></div>
+      <div class="v22-tabsec v22-tabsec--seat"><div class="v22-tabsec-head"><span class="v22-tabsec-t">좌석</span><i class="v22-bsec-rule" aria-hidden="true"></i><span class="v22-tabsec-n">1</span></div><div class="v17-tabs v19-tabs3" role="tablist" aria-label="좌석 도구 1개"><button type="button" class="v17-tab v19-tab" role="tab" aria-selected="false" data-v19tab="seat" aria-label="좌석도 — 고속열차·고속버스·비행기·크루즈 좌석 배치도와 명당 가이드"><span class="v22-ichip"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-seat"/></svg></span><span class="v22-tl">좌석도 · 명당 가이드</span><span class="v22-tab-hint">고속열차 · 고속버스 · 비행기 · 크루즈</span></button></div></div>
+      <div class="v22-tabsec"><div class="v22-tabsec-head"><span class="v22-tabsec-t">비용·쇼핑·안전</span><i class="v22-bsec-rule" aria-hidden="true"></i><span class="v22-tabsec-n">4</span></div><div class="v17-tabs" role="tablist" aria-label="비용·쇼핑·안전 도구 4개"><button type="button" class="v17-tab v20-tab" role="tab" aria-selected="false" data-v20tab="cost" aria-label="비용 비교 — 자차·렌터카 vs 대중교통 총비용 비교 계산기"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-scale"/></svg><span>비용 비교</span></button><button type="button" class="v17-tab v20-tab" role="tab" aria-selected="false" data-v20tab="duty" aria-label="면세·쇼핑 — 입국 세관 면세 한도 계산기와 4개국 명품·쇼핑 할인 가이드"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-bag"/></svg><span>면세·쇼핑</span></button><button type="button" class="v17-tab v20-tab" role="tab" aria-selected="false" data-v20tab="phrases" aria-label="긴급 회화 — 5개국 상황별 큰 글씨 회화와 현지어 듣기"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-chat"/></svg><span>긴급 회화</span></button><button type="button" class="v17-tab v20-tab" role="tab" aria-selected="false" data-v20tab="vault" aria-label="여행 금고 — 오프라인 여행 메모 보관함"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-lock"/></svg><span>여행 금고</span></button></div></div>
+      <div class="v22-tabsec"><div class="v22-tabsec-head"><span class="v22-tabsec-t">준비·건강</span><i class="v22-bsec-rule" aria-hidden="true"></i><span class="v22-tabsec-n">4</span></div><div class="v17-tabs" role="tablist" aria-label="준비·건강 도구 4개"><button type="button" class="v17-tab v21-tab" role="tab" aria-selected="false" data-v21tab="size" aria-label="사이즈 변환 — 신발·상의·하의·반지의 KR·JP·US·UK·EU 변환"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-ruler"/></svg><span>사이즈 변환</span></button><button type="button" class="v17-tab v21-tab" role="tab" aria-selected="false" data-v21tab="otc" aria-label="4개국 비상약 — 미국·독일·영국·일본 증상별 성분과 약국 제시 카드"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-pill"/></svg><span>4개국 비상약</span></button><button type="button" class="v17-tab v21-tab" role="tab" aria-selected="false" data-v21tab="pack" aria-label="짐 싸기 — 기내·위탁 자동 분류 체크리스트"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-backpack"/></svg><span>짐 싸기</span></button><button type="button" class="v17-tab v21-tab" role="tab" aria-selected="false" data-v21tab="outfit" aria-label="월별 옷차림 — 5개국 11도시 평년 기후와 옷차림 가이드"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-thermometer"/></svg><span>월별 옷차림</span></button></div></div>
       <div id="v17Body" class="v17-body" role="tabpanel" aria-label="여행 도구 내용"></div>
     </div>
   </div>
@@ -4849,7 +5185,7 @@ textarea.v20-vinp { min-height: 64px; }
   <div class="v8-sos" id="v8Sos" hidden>
     <div class="v8-sos-card" id="v8SosCard" role="dialog" aria-modal="true" aria-label="비상비상 SOS"></div>
   </div>
-  <button type="button" class="v8-sos-fab" id="v8SosFab" data-v8sos="open" aria-label="비상비상 SOS — 가족·지인 연락처와 재난 대처">🚨 비상비상</button>
+  <button type="button" class="v8-sos-fab" id="v8SosFab" data-v8sos="open" aria-label="비상비상 SOS — 가족·지인 연락처와 재난 대처"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-alert"/></svg><span>비상비상</span></button>
   <div class="v15-flash" id="v15MorseFlash" hidden aria-live="assertive"></div>
   <div class="v8-toast" id="v8Toast" role="status" aria-live="polite"></div>
 
@@ -16795,7 +17131,7 @@ window.__collabV9 = {
     (function () {
       "use strict";
       var KEY = "cr_theme_mode", MODES = ["light", "dark", "neon"];
-      var META_COLOR = { light: "#f5f7fa", dark: "#11161f", neon: "#080c16" };
+      var META_COLOR = { light: "#eef1f6", dark: "#090c12", neon: "#05080f" };
       function apply(mode, save) {
         if (MODES.indexOf(mode) < 0) mode = "light";
         document.documentElement.setAttribute("data-theme", mode);
@@ -16829,8 +17165,8 @@ window.__collabV9 = {
 
   <!-- ═══════════ v15 — 🗺️ 통합 지도 · ✈️⚓ 환승 · 📋 실무 보드 · 📡 SOS 모스부호 ═══════════ -->
   <script>
-  window.__COLLAB_VERSION = "v21";
-  document.documentElement.setAttribute("data-collab-version", "v21");
+  window.__COLLAB_VERSION = "v22";
+  document.documentElement.setAttribute("data-collab-version", "v22");
   </script>
   <script id="v15-data">
 window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"ll":[35.1938,129.0592],"z":10},"daegu":{"ll":[35.8598,128.5835],"z":10},"daejeon":{"ll":[36.3537,127.385],"z":12},"gwangju":{"ll":[35.1465,126.884],"z":11},"tokyo":{"ll":[35.6863,139.7243],"z":10},"osaka":{"ll":[34.6755,135.5125],"z":11},"kyoto":{"ll":[34.9728,135.7804],"z":10},"nagoya":{"ll":[35.1575,136.9344],"z":9},"fukuoka":{"ll":[33.5525,130.4666],"z":12},"sapporo":{"ll":[43.0573,141.3423],"z":12},"yokohama":{"ll":[35.4586,139.6054],"z":11},"kobe":{"ll":[34.675,135.1787],"z":11},"sendai":{"ll":[38.2583,140.8811],"z":12},"nyc":{"ll":[40.7183,-73.9502],"z":10},"chicago":{"ll":[41.8857,-87.6691],"z":10},"washingtondc":{"ll":[38.9014,-77.0405],"z":10},"boston":{"ll":[42.3451,-71.0817],"z":11},"sf":{"ll":[37.7794,-122.2653],"z":9},"la":{"ll":[34.0332,-118.2513],"z":10},"philadelphia":{"ll":[39.9478,-75.2224],"z":11},"atlanta":{"ll":[33.7661,-84.3859],"z":10},"miami":{"ll":[25.7897,-80.2412],"z":11},"london":{"ll":[51.5269,-0.1304],"z":10},"manchester":{"ll":[53.4782,-2.2524],"z":11},"glasgow":{"ll":[55.8622,-4.2752],"z":13},"newcastle":{"ll":[54.9853,-1.5201],"z":11},"birminghammersey":{"ll":[53.3728,-2.9426],"z":12},"sheffield":{"ll":[53.3826,-1.4388],"z":12},"edinburgh":{"ll":[55.9486,-3.2116],"z":12},"berlin":{"ll":[52.5103,13.3833],"z":10},"munich":{"ll":[48.1357,11.5636],"z":10},"frankfurt":{"ll":[50.1216,8.6463],"z":10},"hamburg":{"ll":[53.5703,10.0066],"z":10},"cologne":{"ll":[50.9248,6.9588],"z":10},"nuremberg":{"ll":[49.448,11.0646],"z":9},"stuttgart":{"ll":[48.7872,9.1881],"z":10},"dusseldorf":{"ll":[51.2378,6.8147],"z":10},"hannover":{"ll":[52.3715,9.7361],"z":10},"okinawa":{"ll":[26.2192,127.6958],"z":12},"hiroshima":{"ll":[34.392,132.454],"z":11},"kagoshima":{"ll":[31.5757,130.548],"z":12},"kumamoto":{"ll":[32.7958,130.7056],"z":13},"nagasaki":{"ll":[32.7526,129.8718],"z":13},"utsunomiya":{"ll":[36.558,139.9762],"z":12},"seattle":{"ll":[47.6082,-122.2977],"z":10},"portland":{"ll":[45.5201,-122.6754],"z":10},"denver":{"ll":[39.7012,-104.9781],"z":10},"dallas":{"ll":[32.8558,-96.7985],"z":10},"sandiego":{"ll":[32.7173,-117.1136],"z":11},"saltlake":{"ll":[40.7223,-111.8968],"z":11},"nottingham":{"ll":[52.9434,-1.1782],"z":12},"blackpool":{"ll":[53.8493,-3.0518],"z":11},"belfast":{"ll":[54.647,-5.8773],"z":10},"dresden":{"ll":[51.0531,13.746],"z":11},"leipzig":{"ll":[51.3457,12.3804],"z":9},"bremen":{"ll":[53.0794,8.8372],"z":12},"karlsruhe":{"ll":[49.0058,8.4036],"z":11},"dortmund":{"ll":[51.5217,7.4697],"z":12}},"gateways":[{"id":"icn","ccy":"kr","kind":"airport","code":"ICN","ko":"인천국제공항","nat":"Incheon International Airport","city":"seoul","ll":[37.4602,126.4407],"addr":"인천 중구 공항로 272 (T1·T2)","official":"https://www.airport.kr/","station":"인천공항1터미널","hub":"서울역","hubStation":"서울역","note":"T1·T2 · 공항철도(AREX)·KTX 서울역 연계 · 24시간","transfers":[{"mode":"AREX 직통열차","to":"서울역","mins":43,"fare":13000,"badge":"공식","note":"무정차 43분(T1)·51분(T2) · 어른 13,000원(정상운임 18,500원) · 전 좌석 지정석 · 서울역 도심공항터미널","src":"https://www.airportrailroad.com/train/express/introduce","jump":{"city":"seoul","from":"인천공항1터미널","to":"서울역"}},{"mode":"AREX 일반열차","to":"서울역","mins":59,"fare":4750,"badge":"공식","note":"14개 역 정차 · 교통카드 4,750원(T1)·5,350원(T2) · 일부 열차 2~6분 추가","src":"https://www.airportrailroad.com/","jump":{"city":"seoul","from":"인천공항1터미널","to":"서울역"}},{"mode":"공항 리무진버스","to":"서울 도심","mins":70,"fare":17000,"badge":"추정","note":"지역·노선별 상이(약 60~90분) · 2026 요금은 공식 노선 안내 확인","src":"https://www.airport.kr/"}]},{"id":"gmp","ccy":"kr","kind":"airport","code":"GMP","ko":"김포국제공항","nat":"Gimpo International Airport","city":"seoul","ll":[37.5583,126.7906],"addr":"서울 강서구 하늘길 76","official":"https://www.airport.co.kr/gimpo/","station":"김포공항","hub":"서울역","hubStation":"서울역","note":"국내선 중심 · 5·9호선·공항철도·김포골드 · 도심 접근성 높음","transfers":[{"mode":"공항철도 일반열차","to":"서울역","mins":22,"fare":4750,"badge":"추정","note":"김포공항→서울역 무정차 직통은 운행하지 않음 · 일반열차 22분 내외 · 교통카드 운임 확인","src":"https://www.airportrailroad.com/","jump":{"city":"seoul","from":"김포공항","to":"서울역"}},{"mode":"5호선·9호선","to":"여의도·강남","mins":35,"fare":1550,"badge":"공식","note":"수도권 통합환승 기본요금 ₩1,550(10km) · 5km마다 ₩100 · 9호선 여의도 10분·강남 35분 내외","src":"https://www.seoulmetro.co.kr/","jump":{"city":"seoul","from":"김포공항","to":"여의도"}},{"mode":"공항 리무진버스","to":"서울 도심","mins":50,"fare":8000,"badge":"추정","note":"노선별 상이 · 2026 요금은 공식 안내 확인","src":"https://www.airport.co.kr/gimpo/"}]},{"id":"pus","ccy":"kr","kind":"airport","code":"PUS","ko":"부산 김해국제공항","nat":"Busan Gimhae International Airport","city":"busan","ll":[35.1796,128.9382],"addr":"부산 강서구 공항진입로 108","official":"https://www.airport.co.kr/gimhae/","station":null,"hub":"부산역","hubStation":"부산역","note":"부산김해경전철 공항역 · 사상(2호선)·대저(3호선) 환승","transfers":[{"mode":"경전철+도시철도","to":"부산역","mins":32,"fare":1800,"badge":"공식","note":"공항역→사상(경전철)→서면(2호선)→부산역(1호선) · 환승 2회 · 어른 교통카드 1,800원(광역환승 30분 내 2회)","src":"https://www.bglrt.com/","jump":{"city":"busan","from":"사상","to":"부산역"}},{"mode":"경전철→사상","to":"사상역","mins":7,"fare":1600,"badge":"공식","note":"공항역→사상 약 7분 · 어른 교통카드 1,600원(1회용 1,700원)","src":"https://www.bglrt.com/","jump":{"city":"busan","from":"사상","to":"서면"}},{"mode":"리무진·시내버스","to":"부산 도심","mins":40,"fare":1550,"badge":"추정","note":"307번(해운대 방면)·1009번(급행) 등 국제선 청사 정차 · 일반버스 교통카드 1,550원","src":"https://www.airport.co.kr/gimhae/"}]},{"id":"busanport","ccy":"kr","kind":"port","code":"부산항","ko":"부산항 국제여객터미널","nat":"Busan Port International Passenger Terminal","city":"busan","ll":[35.1043,129.0415],"addr":"부산 동구 충장대로 206","official":"https://www.busanpa.com/bpt/","station":null,"hub":"부산역","hubStation":"부산역","note":"국제 크루즈·페리 · 부산역과 보행데크(무빙워크) 연결","transfers":[{"mode":"도보","to":"부산역","mins":12,"fare":0,"badge":"공식","note":"부산역사 10번 출입구 → 무빙워크 → 부산항 보행데크 → 약 10~15분","src":"https://www.busanpa.com/bpt/index.bpa?menuCd=DOM_000000401008000000"},{"mode":"택시","to":"부산역","mins":5,"fare":5000,"badge":"추정","note":"2km 내외 · 기본요금·시간대별 할증에 따라 달라짐","src":"https://www.busanpa.com/bpt/"},{"mode":"지하철 1호선 초량역","to":"초량역","mins":20,"fare":1400,"badge":"공식","note":"초량역 6번 출구 → 횡단보도 → 도보 약 20분 · 부산 도시철도 기본요금","src":"https://www.humetro.busan.kr/","jump":{"city":"busan","from":"부산역","to":"초량"}}]},{"id":"incheonport","ccy":"kr","kind":"port","code":"인천항","ko":"인천항 국제여객터미널","nat":"Incheon Port International Passenger Terminal","city":"seoul","ll":[37.4527,126.6001],"addr":"인천 중구 제물량로 195","official":"https://www.icpa.or.kr/","station":"인천","hub":"인천역","hubStation":"인천","note":"인천항연안여객터미널(제주·백령도)과 인접 · 인천역 연결","transfers":[{"mode":"도보·버스","to":"인천역","mins":15,"fare":1550,"badge":"추정","note":"인천역에서 약 2.5km · 시내버스 10분 내외(교통카드 1,550원) · 도보 30분 내외","src":"https://www.icpa.or.kr/","jump":{"city":"seoul","from":"인천","to":"서울역"}},{"mode":"1호선·수인분당선","to":"서울역","mins":65,"fare":1550,"badge":"추정","note":"인천역→서울역(1호선 급행 기준 약 55~65분) · 수도권 통합환승 기본요금","src":"https://www.seoulmetro.co.kr/","jump":{"city":"seoul","from":"인천","to":"서울역"}}]},{"id":"hnd","ccy":"jp","kind":"airport","code":"HND","ko":"하네다공항","nat":"羽田空港 (Tokyo Haneda)","city":"tokyo","ll":[35.5494,139.7798],"addr":"東京都大田区羽田空港","official":"https://tokyo-haneda.com/","station":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","hub":"시나가와 (品川)","hubStation":"시나가와 (品川)","note":"T1·T2·T3 · 게이큐 공항선·도쿄 모노레일","transfers":[{"mode":"게이큐 공항선","to":"시나가와 (品川)","mins":11,"fare":330,"badge":"공식","note":"T3→시나가와 11분(T1·T2 14분) · 어른 ¥330 · 아사쿠사 관통 ¥610","src":"https://www.haneda-tokyo-access.com/en/ride/fares.html","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"시나가와 (品川)"}},{"mode":"도쿄 모노레일","to":"하마마쓰초 (浜松町)","mins":13,"fare":520,"badge":"공식","note":"공항 쾌속 13분 · 어른 ¥520 · 주말·공휴일 야마노테선 연계 할인권 ¥590","src":"https://www.tokyo-monorail.co.jp/","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"하마마쓰초 (浜松町)"}},{"mode":"게이큐+JR(시나가와 환승)","to":"도쿄 (東京)","mins":32,"fare":540,"badge":"공식","note":"게이큐→시나가와→JR 야마노테선 · 약 30~32분 · ¥540","src":"https://www.haneda-tokyo-access.com/en/ride/fares.html","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"도쿄 (東京)"}},{"mode":"공항 리무진버스","to":"신주쿠 (新宿)","mins":48,"fare":1400,"badge":"공식","note":"트래픽에 따라 40~55분 · 어른 ¥1,400 · 도쿄역행 ¥1,200","src":"https://www.limousinebus.co.jp/","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"신주쿠 (新宿)"}}]},{"id":"nrt","ccy":"jp","kind":"airport","code":"NRT","ko":"나리타공항","nat":"成田国際空港 (Narita)","city":"tokyo","ll":[35.772,140.3929],"addr":"千葉県成田市","official":"https://www.narita-airport.jp/","station":"나리타 공항 제1터미널 (成田空港第1ターミナル)","hub":"우에노 (上野)","hubStation":"우에노 (上野)","note":"T1·T2·T3 · 스카이라이너(게이세이)·N'EX(JR)","transfers":[{"mode":"스카이라이너(게이세이)","to":"닛포리·우에노","mins":36,"fare":2580,"badge":"공식","note":"닛포리 36~40분·게이세이 우에노 41분 · ¥2,580(온라인 ¥2,310) · 전 좌석 지정석","src":"https://www.keisei.co.jp/keisei/tetudou/skyliner/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"우에노 (上野)"}},{"mode":"N'EX(JR)","to":"도쿄 (東京)","mins":53,"fare":3140,"badge":"공식","note":"도쿄역 최단 53분 · ¥3,140(그린차 ¥3,910) · 시나가와·시부야·신주쿠 ¥3,330","src":"https://www.jreast.co.jp/multi/nex/tickets/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"도쿄 (東京)"}},{"mode":"N'EX(JR)","to":"신주쿠 (新宿)","mins":80,"fare":3330,"badge":"공식","note":"환승 없음 · 약 75~100분 · ¥3,330","src":"https://www.jreast.co.jp/multi/nex/tickets/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"신주쿠 (新宿)"}},{"mode":"TYO-NRT 공항버스","to":"도쿄역·긴자","mins":65,"fare":1500,"badge":"추정","note":"교통 상황에 따라 약 65분 · 일반 ¥1,500 · 심야 ¥3,000(요금은 운행사 확인)","src":"https://www.narita-airport.jp/"}]},{"id":"kix","ccy":"jp","kind":"airport","code":"KIX","ko":"간사이국제공항","nat":"関西国際空港 (Kansai)","city":"osaka","ll":[34.4347,135.244],"addr":"大阪府泉佐野市","official":"https://www.kansai-airport.or.jp/","station":"간사이 공항 (関西空港)","hub":"난바 (難波)","hubStation":"난바 (難波)","note":"T1·T2 · 난카이 라피트·공항급행·JR 하루카","transfers":[{"mode":"난카이 라피트","to":"난바 (難波)","mins":34,"fare":1410,"badge":"공식","note":"최단 34분 · 디지털 티켓 ¥1,410(정규 기본 ¥970+특급 ¥700) · 슈퍼시트 ¥1,590 · 전 좌석 지정석","src":"https://www.nankai.co.jp/en_railway/traffic/express/rapit.html","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"난바 (難波)"}},{"mode":"난카이 공항급행","to":"난바 (難波)","mins":45,"fare":970,"badge":"공식","note":"약 45분 · 기본운임 약 ¥970(특급권 불필요) · 좌석 지정 없음","src":"https://www.nankai.co.jp/en_railway/access-timetable","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"난바 (難波)"}},{"mode":"JR 하루카","to":"신오사카 (新大阪)","mins":50,"fare":2900,"badge":"추정","note":"약 50분 · 특급권+운임 별도 · 2026 요금은 JR서일본 공식 확인","src":"https://www.westjr.co.jp/","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"신오사카 (新大阪)"}}]},{"id":"fuk","ccy":"jp","kind":"airport","code":"FUK","ko":"후쿠오카공항","nat":"福岡空港 (Fukuoka)","city":"fukuoka","ll":[33.5859,130.4507],"addr":"福岡県福岡市博多区","official":"https://www.fukuoka-airport.jp/","station":"후쿠오카공항 (福岡空港)","hub":"하카타 (博多)","hubStation":"하카타 (博多)","note":"지하철 공항선 국내선 터미널 직결 · 국제선→국내선 무료 셔틀 10~15분","transfers":[{"mode":"지하철 공항선","to":"하카타 (博多)","mins":5,"fare":260,"badge":"공식","note":"5분 · 어른 ¥260(구간제) · 국내선 터미널 지하 직결","src":"http://access.jal.co.jp/en/dom/japan/fuk/fuk_00.html","jump":{"city":"fukuoka","from":"후쿠오카공항 (福岡空港)","to":"하카타 (博多)"}},{"mode":"지하철 공항선","to":"덴진 (天神)","mins":11,"fare":260,"badge":"공식","note":"11분 · 어른 ¥260","src":"http://access.jal.co.jp/en/dom/japan/fuk/fuk_00.html","jump":{"city":"fukuoka","from":"후쿠오카공항 (福岡空港)","to":"덴진 (天神)"}},{"mode":"국제선↔국내선 셔틀버스","to":"국내선 터미널","mins":12,"fare":0,"badge":"공식","note":"무료 셔틀 약 10~15분 · 지하철은 국내선 터미널에서만 탑승","src":"https://www.fukuoka-airport.jp/"}]},{"id":"cts","ccy":"jp","kind":"airport","code":"CTS","ko":"신치토세공항","nat":"新千歳空港 (New Chitose)","city":"sapporo","ll":[42.7752,141.6923],"addr":"北海道千歳市","official":"https://www.new-chitose-airport.jp/","station":null,"hub":"삿포로 (札幌)","hubStation":"삿포로 (札幌)","note":"JR 쾌속 에어포트 삿포로 직결 · 앱 내 삿포로 지하철 노선과는 별도 JR","transfers":[{"mode":"JR 쾌속 에어포트","to":"삿포로 (札幌)","mins":37,"fare":1230,"badge":"추정","note":"최속 33분·쾌속 37분 · 기본운임 약 ¥1,230(2026 JR홋카이도 확인) · IC카드 이용 가능","src":"https://www.jrhokkaido.co.jp/global/english/travel/airport.html"},{"mode":"JR 쾌속 에어포트","to":"오타루","mins":73,"fare":1400,"badge":"추정","note":"최속 73분 · 일부 직통 운행","src":"https://www.jrhokkaido.co.jp/global/english/travel/airport.html"}]},{"id":"ngo","ccy":"jp","kind":"airport","code":"NGO","ko":"주부국제공항","nat":"中部国際空港 セントレア (Chubu Centrair)","city":"nagoya","ll":[34.8584,136.8054],"addr":"愛知県常滑市","official":"https://www.centrair.jp/","station":null,"hub":"나고야 (名古屋)","hubStation":"나고야 (名古屋)","note":"메이테쓰 뮤스카이 직결 · 철도역은 名鉄名古屋","transfers":[{"mode":"메이테쓰 뮤스카이","to":"나고야 (名古屋)","mins":28,"fare":1430,"badge":"추정","note":"최속 28분 · 특급 μSKY 약 ¥1,430(특급권 포함) · 2026 요금은 메이테쓰 확인","src":"https://www.meitetsu.co.jp/"},{"mode":"메이테쓰 일반 특급","to":"나고야 (名古屋)","mins":35,"fare":890,"badge":"추정","note":"약 35분 · 특급권 별도","src":"https://www.meitetsu.co.jp/"}]},{"id":"oka","ccy":"jp","kind":"airport","code":"OKA","ko":"나하공항","nat":"那覇空港 (Naha)","city":"okinawa","ll":[26.1958,127.6459],"addr":"沖縄県那覇市","official":"https://www.naha-airport.co.jp/","station":"나하 공항 (那覇空港)","hub":"겐초마에 (県庁前)","hubStation":"겐초마에 (県庁前)","note":"유이레일(沖縄ゆいレール) 직결","transfers":[{"mode":"유이레일","to":"겐초마에 (県庁前)","mins":13,"fare":260,"badge":"추정","note":"약 13분 · ¥260 내외 · 국제거리方向","src":"https://www.yui-rail.co.jp/","jump":{"city":"okinawa","from":"나하 공항 (那覇空港)","to":"겐초마에 (県庁前)"}},{"mode":"유이레일","to":"슈리 (首里)","mins":27,"fare":340,"badge":"추정","note":"약 27분 · ¥340 내외","src":"https://www.yui-rail.co.jp/"}]},{"id":"yokohama_port","ccy":"jp","kind":"port","code":"요코하마항","ko":"요코하마항 오산바시 국제여객터미널","nat":"横浜港 大さん橋国際客船ターミナル","city":"yokohama","ll":[35.4517,139.648],"addr":"神奈川県横浜市中区海岸通1-1-4","official":"https://osanbashi.jp/","station":"니혼오도리 (日本大通り)","hub":"니혼오도리 (日本大通り)","hubStation":"니혼오도리 (日本大通り)","note":"대형 크루즈 발착 · 미나토미라이선 니혼오도리역 도보","transfers":[{"mode":"도보","to":"니혼오도리 (日本大通り)","mins":10,"fare":0,"badge":"추정","note":"미나토미라이선 니혼오도리역에서 도보 약 8~10분","src":"https://osanbashi.jp/","jump":{"city":"yokohama","from":"니혼오도리 (日本大通り)","to":"요코하마 (横浜)"}},{"mode":"버스·택시","to":"사쿠라기초 (桜木町)","mins":10,"fare":600,"badge":"추정","note":"버스 약 10분 · 택시 기본요금 수준","src":"https://osanbashi.jp/"}]},{"id":"osakaport","ccy":"jp","kind":"port","code":"오사카항","ko":"오사카항 국제페리터미널","nat":"大阪港国際フェリーターミナル","city":"osaka","ll":[34.654,135.432],"addr":"大阪府大阪市港区海岸通3-9-6","official":"https://www.pref.osaka.lg.jp/","station":"오사카코 (大阪港)","hub":"오사카코 (大阪港)","hubStation":"오사카코 (大阪港)","note":"오사카메트로 중앙선 오사카코역 도보 약 10분","transfers":[{"mode":"도보","to":"오사카코 (大阪港)","mins":10,"fare":0,"badge":"추정","note":"오사카메트로 중앙선 오사카코역 1번 출구 도보 약 10분","src":"https://www.osaka-info.jp/","jump":{"city":"osaka","from":"오사카코 (大阪港)","to":"우메다 (梅田)"}}]},{"id":"jfk","ccy":"us","kind":"airport","code":"JFK","ko":"존 F. 케네디 국제공항","nat":"John F. Kennedy International Airport","city":"nyc","ll":[40.6413,-73.7781],"addr":"Queens, NY 11430","official":"https://www.jfkairport.com/","station":"JFK 공항 (JFK Airport)","hub":"34번가–펜 스테이션 (34 St–Penn Station)","hubStation":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))","note":"T1~T8 · AirTrain으로 Jamaica/Howard Beach 연결 · 맨해튼행 철도","transfers":[{"mode":"AirTrain + LIRR","to":"펜 스테이션","mins":45,"fare":14,"badge":"공식","note":"Jamaica역 환승 · AirTrain $8.75 + LIRR CityTicket 오프피크 $5.25(피크 $7.25) · 약 45~55분","src":"https://www.jfkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}},{"mode":"AirTrain + 지하철","to":"미드타운 맨해튼","mins":70,"fare":11.75,"badge":"공식","note":"AirTrain $8.75 + 서브웨이 $3.00(E/A선) · 약 60~75분 · 가장 저렴","src":"https://www.jfkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"그랜드 센트럴–42번가 (Grand Central–42 St)"}},{"mode":"옐로우 택시","to":"맨해튼","mins":50,"fare":70,"badge":"공식","note":"맨해튼행 정액 $70 + 톨·할증·팁 별도 · 교통에 따라 40~70분","src":"https://www.jfkairport.com/transportation/taxis","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}}]},{"id":"ewr","ccy":"us","kind":"airport","code":"EWR","ko":"뉴어크 리버티 국제공항","nat":"Newark Liberty International Airport","city":"nyc","ll":[40.6895,-74.1745],"addr":"Newark, NJ 07114","official":"https://www.newarkairport.com/","station":"뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))","hub":"펜 스테이션","hubStation":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))","note":"NJ · AirTrain + NJ Transit으로 뉴욕 펜 스테이션 직결","transfers":[{"mode":"AirTrain + NJ Transit","to":"뉴욕 펜 스테이션","mins":30,"fare":17.25,"badge":"공식","note":"AirTrain+열차 통합 $17.25 · 약 30분 · 앱/역 발매기에서 사전 구매(차내 $5 할증)","src":"https://www.newarkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}},{"mode":"NJ Transit + PATH","to":"WTC","mins":50,"fare":15.3,"badge":"공식","note":"뉴어크 펜 스테이션에서 PATH 환승 · 약 45~55분 · $15.30","src":"https://www.newarkairport.com/transportation/public-transport"}]},{"id":"lga","ccy":"us","kind":"airport","code":"LGA","ko":"라과디아 공항","nat":"LaGuardia Airport","city":"nyc","ll":[40.7769,-73.874],"addr":"Queens, NY 11371","official":"https://www.laguardiaairport.com/","station":"라과디아 공항 (LaGuardia (LGA))","hub":"그랜드 센트럴–42번가","hubStation":"그랜드 센트럴–42번가 (Grand Central–42 St)","note":"지하철 직결 없음 · 무료 Q70 버스로 서브웨이/라과디아 연계","transfers":[{"mode":"Q70 무료버스 + 지하철","to":"미드타운 맨해튼","mins":50,"fare":3.0,"badge":"공식","note":"Q70은 무료(B·C 터미널) · 서브웨이 $3.00(OMNY) · 약 45~60분","src":"https://www.laguardiaairport.com/transportation/public-transport","jump":{"city":"nyc","from":"라과디아 공항 (LaGuardia (LGA))","to":"그랜드 센트럴–42번가 (Grand Central–42 St)"}},{"mode":"택시","to":"맨해튼","mins":35,"fare":45,"badge":"추정","note":"미터 요금 + 공항 할증 $5 · 톨·팁 별도 · 교통에 따라 변동","src":"https://www.laguardiaairport.com/transportation/taxis"}]},{"id":"bos","ccy":"us","kind":"airport","code":"BOS","ko":"보스턴 로건 국제공항","nat":"Boston Logan International Airport","city":"boston","ll":[42.3656,-71.0096],"addr":"Boston, MA 02128","official":"https://www.massport.com/logan-airport/","station":"에어포트 (Airport)","hub":"사우스 스테이션 (South Station)","hubStation":"사우스 스테이션 (South Station)","note":"Silver Line SL1(무료)·블루라인 · 사우스 스테이션 연결","transfers":[{"mode":"Silver Line SL1","to":"사우스 스테이션 (South Station)","mins":20,"fare":0,"badge":"공식","note":"공항에서 탑승 무료 · 약 15~25분 · 레드라인·통근열차 환승","src":"https://www.mbta.com/destinations/logan-airport","jump":{"city":"boston","from":"에어포트 (Airport)","to":"사우스 스테이션 (South Station)"}},{"mode":"블루라인","to":"다운타운","mins":12,"fare":2.4,"badge":"추정","note":"무료 Massport 셔틀로 Airport역 → 블루라인 · 지하철 기본요금 수준","src":"https://www.mbta.com/destinations/logan-airport","jump":{"city":"boston","from":"에어포트 (Airport)","to":"스테이트 (State)"}}]},{"id":"ord","ccy":"us","kind":"airport","code":"ORD","ko":"시카고 오헤어 국제공항","nat":"Chicago O'Hare International Airport","city":"chicago","ll":[41.9742,-87.9073],"addr":"Chicago, IL 60666","official":"https://www.flychicago.com/ohare/","station":"오헤어 (O'Hare)","hub":"잭슨 (Jackson)","hubStation":"잭슨 (Jackson)","note":"CTA 블루라인 24시간 · 다운타운 직결","transfers":[{"mode":"CTA 블루라인","to":"다운타운 (잭슨)","mins":45,"fare":5.0,"badge":"공식","note":"24시간 운행 · 약 40~45분 · O'Hare 승차 $5.00(Ventra/컨택리스)","src":"https://www.transitchicago.com/airports/default.aspx","jump":{"city":"chicago","from":"오헤어 (O'Hare)","to":"잭슨 (Jackson)"}}]},{"id":"sfo","ccy":"us","kind":"airport","code":"SFO","ko":"샌프란시스코 국제공항","nat":"San Francisco International Airport","city":"sf","ll":[37.6213,-122.379],"addr":"San Francisco, CA 94128","official":"https://www.flysfo.com/","station":null,"hub":"파월 스트리트 (Powell Street)","hubStation":"파월 스트리트 (Powell Street)","note":"BART 직결(국제선 터미널) · 다운타운까지 약 30분","transfers":[{"mode":"BART","to":"다운타운 (파월 스트리트)","mins":30,"fare":10.25,"badge":"추정","note":"국제선 터미널 내 BART역 · 약 30분 · 거리 요금제(2026 요금은 BART 확인)","src":"https://www.bart.gov/guide/airport/sfo"}]},{"id":"lax","ccy":"us","kind":"airport","code":"LAX","ko":"로스앤젤레스 국제공항","nat":"Los Angeles International Airport","city":"la","ll":[33.9416,-118.4085],"addr":"Los Angeles, CA 90045","official":"https://www.flylax.com/","station":null,"hub":"유니언 스테이션 (Union Station)","hubStation":"유니언 스테이션 (Union Station)","note":"FlyAway 버스로 유니언 스테이션 직결 · LAX/Metro Transit Center 연결 개통 진행","transfers":[{"mode":"FlyAway 버스","to":"유니언 스테이션 (Union Station)","mins":50,"fare":12.0,"badge":"추정","note":"교통에 따라 35~70분 · 요금은 LAWA 공식 확인 · 24시간 운행","src":"https://www.flylax.com/flyaway-bus"},{"mode":"택시·라이드셰어","to":"다운타운","mins":40,"fare":55,"badge":"추정","note":"교통에 따라 30~70분 · 시간대별 요금 변동","src":"https://www.flylax.com/"}]},{"id":"iad","ccy":"us","kind":"airport","code":"IAD","ko":"워싱턴 덜레스 국제공항","nat":"Washington Dulles International Airport","city":"washingtondc","ll":[38.9531,-77.4565],"addr":"Dulles, VA 20166","official":"https://www.flydulles.com/","station":"워싱턴 덜레스 국제공항 (Washington Dulles International Airport)","hub":"메트로 센터 (Metro Center)","hubStation":"메트로 센터 (Metro Center)","note":"WMATA 실버라인 직결 · 다운타운까지 약 50분","transfers":[{"mode":"Metro 실버라인","to":"메트로 센터 (Metro Center)","mins":50,"fare":3.9,"badge":"추정","note":"약 50분 · WMATA 거리 요금제(피크·거리별 상이) · 2026 요금은 WMATA 확인","src":"https://www.wmata.com/service/airports/","jump":{"city":"washingtondc","from":"워싱턴 덜레스 국제공항 (Washington Dulles International Airport)","to":"메트로 센터 (Metro Center)"}}]},{"id":"portmiami","ccy":"us","kind":"port","code":"PortMiami","ko":"포트마이애미 크루즈터미널","nat":"PortMiami Cruise Terminals","city":"miami","ll":[25.7743,-80.186],"addr":"1015 N America Way, Miami, FL 33132","official":"https://www.miamidade.gov/portmiami/","station":null,"hub":"다운타운 마이애미","hubStation":null,"note":"크루즈 터미널 A~J · 택시·셔틀·버스","transfers":[{"mode":"택시","to":"다운타운 마이애미","mins":15,"fare":18,"badge":"추정","note":"약 15분 · 미터 요금 + 항만 할증 수준","src":"https://www.miamidade.gov/portmiami/"},{"mode":"셔틀·버스","to":"다운타운 마이애미","mins":25,"fare":3,"badge":"추정","note":"터미널별 셔틀·대중버스 상이 · 현장 안내 확인","src":"https://www.miamidade.gov/portmiami/"}]},{"id":"manhattan_cruise","ccy":"us","kind":"port","code":"NYC Cruise","ko":"맨해튼 크루즈터미널","nat":"Manhattan Cruise Terminal (Pier 88–90)","city":"nyc","ll":[40.7685,-73.995],"addr":"12th Ave & W 48th St, New York, NY","official":"https://www.nycruise.com/","station":null,"hub":"타임스 스퀘어–42번가","hubStation":"타임스 스퀘어–42번가 (Times Sq–42 St)","note":"Pier 88–90 · 미드타운 12번가","transfers":[{"mode":"도보+지하철","to":"타임스 스퀘어–42번가","mins":20,"fare":3.0,"badge":"추정","note":"12번가 도보 약 12분 + 서브웨이 1정거장/도보 · 서브웨이 $3.00","src":"https://www.nycruise.com/"},{"mode":"택시","to":"미드타운","mins":10,"fare":15,"badge":"추정","note":"약 10분 · 미터 요금","src":"https://www.nycruise.com/"}]},{"id":"lhr","ccy":"uk","kind":"airport","code":"LHR","ko":"히드로공항","nat":"London Heathrow Airport","city":"london","ll":[51.47,-0.4543],"addr":"Hounslow, TW6","official":"https://www.heathrow.com/","station":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","hub":"패딩턴 (Paddington)","hubStation":"패딩턴 (Paddington)","note":"T2·T3·T4·T5 · Elizabeth line·Heathrow Express·Piccadilly line","transfers":[{"mode":"Elizabeth line","to":"패딩턴 (Paddington)","mins":30,"fare":14.6,"badge":"공식","note":"약 28~30분 · Zone 1행 £15.50(2026-03 개정) · 패딩턴 £14.60 · 컨택리스/Oyster","src":"https://tfl.gov.uk/modes/elizabeth-line/","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"패딩턴 (Paddington)"}},{"mode":"Heathrow Express","to":"패딩턴 (Paddington)","mins":15,"fare":26.0,"badge":"공식","note":"15분 직행 · 당일 £26(30일+ 사전예약 £10~) · 데일리 캡 제외","src":"https://www.heathrowexpress.com/ticket-fares","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"패딩턴 (Paddington)"}},{"mode":"Piccadilly line","to":"킹스크로스","mins":55,"fare":5.9,"badge":"공식","note":"약 50~60분 · Zone 1행 £5.90(전 시간) · 가장 저렴","src":"https://tfl.gov.uk/maps/track/tube","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"킹스크로스 (King's Cross St. Pancras)"}}]},{"id":"lgw","ccy":"uk","kind":"airport","code":"LGW","ko":"개트윅공항","nat":"London Gatwick Airport","city":"london","ll":[51.1537,-0.1821],"addr":"Horley, RH6 0NP","official":"https://www.gatwickairport.com/","station":"개트윅 공항 (Gatwick Airport)","hub":"빅토리아 (Victoria)","hubStation":"빅토리아 (Victoria)","note":"North·South 터미널 · Southern/Thameslink·Gatwick Express","transfers":[{"mode":"Southern / Thameslink","to":"빅토리아 (Victoria)","mins":40,"fare":10.7,"badge":"공식","note":"약 35~45분 · 오프피크 £10.70(피크 £19.20) · 컨택리스/Oyster","src":"https://tfl.gov.uk/","jump":{"city":"london","from":"개트윅 공항 (Gatwick Airport)","to":"빅토리아 (Victoria)"}},{"mode":"Gatwick Express","to":"빅토리아 (Victoria)","mins":30,"fare":24.0,"badge":"공식","note":"약 30분 무정차 · £24 · 데일리 캡 제외","src":"https://www.gatwickexpress.com/","jump":{"city":"london","from":"개트윅 공항 (Gatwick Airport)","to":"빅토리아 (Victoria)"}}]},{"id":"stn","ccy":"uk","kind":"airport","code":"STN","ko":"스탠스테드공항","nat":"London Stansted Airport","city":"london","ll":[51.885,0.235],"addr":"Stansted, CM24 1QW","official":"https://www.stanstedairport.com/","station":null,"hub":"리버풀 스트리트 (Liverpool Street)","hubStation":"리버풀 스트리트 (Liverpool Street)","note":"Stansted Express · 사전예약 할인","transfers":[{"mode":"Stansted Express","to":"리버풀 스트리트 (Liverpool Street)","mins":48,"fare":21.0,"badge":"공식","note":"약 47~50분 · 오프피크 £21(피크 £23) · 사전예약 £9.90~ · Oyster 불가(컨택리스 가능)","src":"https://www.stanstedairport.com/getting-to-and-from/by-stansted-express/"}]},{"id":"ltn","ccy":"uk","kind":"airport","code":"LTN","ko":"루턴공항","nat":"London Luton Airport","city":"london","ll":[51.8747,-0.3683],"addr":"Luton, LU2 9LY","official":"https://www.london-luton.co.uk/","station":null,"hub":"세인트 판크라스","hubStation":null,"note":"DART 셔틀 + Luton Airport Express/Thameslink","transfers":[{"mode":"Luton Airport Express + DART","to":"세인트 판크라스","mins":32,"fare":10.0,"badge":"공식","note":"DART 3분 + 기차 약 29분 · 사전예약 £10~(현장 요금 상이) · DART 단독 £4.90","src":"https://www.london-luton.co.uk/to-and-from-lla/use-our-farefinder"}]},{"id":"lcy","ccy":"uk","kind":"airport","code":"LCY","ko":"런던 시티 공항","nat":"London City Airport","city":"london","ll":[51.5048,0.0495],"addr":"London E16 2PX","official":"https://www.londoncityairport.com/","station":"런던 시티 공항 (London City Airport)","hub":"뱅크 (Bank)","hubStation":"뱅크 (Bank)","note":"DLR 직결 · 도심까지 최단","transfers":[{"mode":"DLR","to":"뱅크 (Bank)","mins":22,"fare":3.3,"badge":"공식","note":"약 20~25분 · 오프피크 £3.30(피크 £3.90) · 컨택리스/Oyster","src":"https://tfl.gov.uk/modes/dlr/","jump":{"city":"london","from":"런던 시티 공항 (London City Airport)","to":"뱅크 (Bank)"}}]},{"id":"man","ccy":"uk","kind":"airport","code":"MAN","ko":"맨체스터 공항","nat":"Manchester Airport","city":"manchester","ll":[53.3537,-2.275],"addr":"Manchester M90 1QX","official":"https://www.manchesterairport.co.uk/","station":"맨체스터 공항 (Manchester Airport)","hub":"피카딜리 (Piccadilly)","hubStation":"피카딜리 (Piccadilly)","note":"기차·Metrolink 트램으로 피카딜리 연결","transfers":[{"mode":"Northern / TransPennine 기차","to":"피카딜리 (Piccadilly)","mins":18,"fare":6.0,"badge":"추정","note":"약 15~20분 · 2026 요금은 National Rail 확인","src":"https://www.manchesterairport.co.uk/to-and-from/","jump":{"city":"manchester","from":"맨체스터 공항 (Manchester Airport)","to":"피카딜리 (Piccadilly)"}},{"mode":"Metrolink 트램","to":"피카딜리 가든스","mins":45,"fare":3.8,"badge":"추정","note":"약 45분 · 요금은 Transport for Greater Manchester 확인","src":"https://www.manchesterairport.co.uk/to-and-from/"}]},{"id":"portsmouth","ccy":"uk","kind":"port","code":"Portsmouth","ko":"포츠머스 국제항","nat":"Portsmouth International Port","city":null,"ll":[50.812,-1.092],"addr":"Portsmouth PO6 4ST","official":"https://www.portsmouth-port.co.uk/","station":null,"hub":"포츠머스 하버역","hubStation":null,"note":"영국 남부 국제 페리(프랑스·스페인 등) · 앱 59개 도시 범위 밖","transfers":[{"mode":"도보","to":"포츠머스 하버역","mins":10,"fare":0,"badge":"추정","note":"페리터미널에서 하버역 도보 약 10분 · 런던 워털루행 기차 환승","src":"https://www.portsmouth-port.co.uk/"}]},{"id":"dover","ccy":"uk","kind":"port","code":"Dover","ko":"도버항","nat":"Port of Dover","city":null,"ll":[51.1279,1.3134],"addr":"Dover CT16 1JA","official":"https://www.portofdover.com/","station":null,"hub":"도버 프라이어리역","hubStation":null,"note":"크루즈·페리 · 앱 59개 도시 범위 밖","transfers":[{"mode":"도보·택시","to":"도버 프라이어리역","mins":15,"fare":8,"badge":"추정","note":"약 1.5km · 도보 20분 내외 · 페리 승객 셔틀 운영","src":"https://www.portofdover.com/"}]},{"id":"ber","ccy":"de","kind":"airport","code":"BER","ko":"베를린 브란덴부르크 공항","nat":"Flughafen Berlin Brandenburg (BER)","city":"berlin","ll":[52.3667,13.5033],"addr":"12529 Schönefeld","official":"https://ber.berlin-airport.de/","station":"BER 공항 (Flughafen BER)","hub":"베를린 중앙역 (Hauptbahnhof)","hubStation":"베를린 중앙역 (Hauptbahnhof)","note":"T1·T2 · FEX 공항특급·S9·지역열차 · BER는 베를린 요금구역 C","transfers":[{"mode":"FEX 공항특급","to":"베를린 중앙역 (Hauptbahnhof)","mins":23,"fare":5.0,"badge":"공식","note":"23분 · 15분 간격(04~01시) · 단일권 ABC €5.00(2026-01-01) · 정차: 포츠다머 플라츠·쥐트크로이츠","src":"https://www.dbregio-berlin-brandenburg.de/db-regio-no/Fahren/flughafenexpress/flughafenexpress-en","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 중앙역 (Hauptbahnhof)"}},{"mode":"FEX 공항특급","to":"베를린 포츠다머 플라츠","mins":19,"fare":5.0,"badge":"공식","note":"19분 · 단일권 ABC €5.00","src":"https://www.dbregio-berlin-brandenburg.de/db-regio-no/Fahren/flughafenexpress/flughafenexpress-en","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 포츠다머 플라츠 (Berlin Potsdamer Platz)"}},{"mode":"S-Bahn S9/S45","to":"베를린 중앙역","mins":45,"fare":5.0,"badge":"추정","note":"약 45분 · S9(스판다우 방면)·S45 · 단일권 ABC €5.00","src":"https://www.vbb.de/en/driving-information/ber-airport/","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 중앙역 (Hauptbahnhof)"}}]},{"id":"fra","ccy":"de","kind":"airport","code":"FRA","ko":"프랑크푸르트 공항","nat":"Flughafen Frankfurt am Main","city":"frankfurt","ll":[50.0379,8.5622],"addr":"60549 Frankfurt am Main","official":"https://www.fraport.com/","station":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","hub":"프랑크푸르트 중앙역 (Hauptbahnhof)","hubStation":"프랑크푸르트 중앙역 (Hauptbahnhof)","note":"T1 아래 지역역(S-Bahn)과 장거리역(Fernbahnhof) 구분 · 공항은 별도 요금구역(5090)","transfers":[{"mode":"S-Bahn S8 / S9","to":"프랑크푸르트 중앙역 (Hauptbahnhof)","mins":15,"fare":6.9,"badge":"공식","note":"약 13~15분 · 합쳐 약 15분 간격 · 성인 단일권 €6.90(도시 단일권 €3.80은 공항 미적용)","src":"https://frankfurt-guide.de/en/articles/s-bahn-from-frankfurt-airport-lines-prices-times/","jump":{"city":"frankfurt","from":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","to":"프랑크푸르트 중앙역 (Hauptbahnhof)"}},{"mode":"ICE 장거리열차","to":"프랑크푸르트 중앙역","mins":12,"fare":20,"badge":"추정","note":"Fernbahnhof에서 ICE 약 12분 · DB 장거리 승차권 별도 구매","src":"https://www.fraport.com/","jump":{"city":"frankfurt","from":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","to":"프랑크푸르트 중앙역 (Hauptbahnhof)"}}]},{"id":"muc","ccy":"de","kind":"airport","code":"MUC","ko":"뮌헨 공항","nat":"Flughafen München (Franz Josef Strauß)","city":"munich","ll":[48.3538,11.7861],"addr":"85356 München-Flughafen","official":"https://www.munich-airport.com/","station":"뮌헨 공항 (Flughafen München)","hub":"뮌헨 중앙역 (Hauptbahnhof)","hubStation":"뮌헨 중앙역 (Hauptbahnhof)","note":"S1·S8 · 공항은 MVV 외곽 요금구역","transfers":[{"mode":"S-Bahn S1 / S8","to":"뮌헨 중앙역 (Hauptbahnhof)","mins":42,"fare":17.5,"badge":"공식","note":"약 40~45분 · 합쳐 약 10분 간격 · Airport-City-Day-Ticket €17.50(성인 1인, 익일 06시까지)","src":"https://www.munich-airport.com/","jump":{"city":"munich","from":"뮌헨 공항 (Flughafen München)","to":"뮌헨 중앙역 (Hauptbahnhof)"}},{"mode":"Lufthansa Express Bus","to":"뮌헨 중앙역","mins":45,"fare":13.6,"badge":"추정","note":"약 45분 · 교통 상황에 따라 변동","src":"https://www.munich-airport.com/"}]},{"id":"dus","ccy":"de","kind":"airport","code":"DUS","ko":"뒤셀도르프 공항","nat":"Flughafen Düsseldorf","city":"dusseldorf","ll":[51.2895,6.7668],"addr":"40474 Düsseldorf","official":"https://www.dus.com/","station":"뒤셀도르프 공항 터미널 (Düsseldorf Flughafen Terminal)","hub":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","hubStation":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","note":"SkyTrain + S11 · 터미널역은 S11만 정차","transfers":[{"mode":"SkyTrain + S11","to":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","mins":25,"fare":3.6,"badge":"추정","note":"SkyTrain 3분 + S11 약 12~20분 · 2026 VRR 요금은 확인 필요","src":"https://www.dus.com/","jump":{"city":"dusseldorf","from":"뒤셀도르프 공항 터미널 (Düsseldorf Flughafen Terminal)","to":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)"}}]},{"id":"ham","ccy":"de","kind":"airport","code":"HAM","ko":"함부르크 공항","nat":"Hamburg Airport (Helmut Schmidt)","city":"hamburg","ll":[53.6304,9.9882],"addr":"22335 Hamburg","official":"https://www.hamburg-airport.de/","station":"공항 (Flughafen)","hub":"함부르크 중앙역 (Hauptbahnhof)","hubStation":"함부르크 중앙역 (Hauptbahnhof)","note":"S1 · 중앙역까지 직통","transfers":[{"mode":"S-Bahn S1","to":"함부르크 중앙역 (Hauptbahnhof)","mins":25,"fare":3.6,"badge":"추정","note":"약 25분 · 10분 간격 · 2026 HVV 요금은 확인 필요","src":"https://www.hamburg-airport.de/","jump":{"city":"hamburg","from":"공항 (Flughafen)","to":"함부르크 중앙역 (Hauptbahnhof)"}}]},{"id":"cgn","ccy":"de","kind":"airport","code":"CGN","ko":"쾰른/본 공항","nat":"Flughafen Köln/Bonn","city":"cologne","ll":[50.8659,7.1427],"addr":"51147 Köln","official":"https://www.koeln-bonn-airport.de/","station":"쾰른/본 공항 (Köln/Bonn Flughafen)","hub":"쾰른 중앙역 (대성당) (Dom/Hbf)","hubStation":"쾰른 중앙역 (대성당) (Dom/Hbf)","note":"S19·RE6 · 쾰른 중앙역 약 15~20분","transfers":[{"mode":"S-Bahn S19 / RE6","to":"쾰른 중앙역 (대성당) (Dom/Hbf)","mins":18,"fare":3.3,"badge":"추정","note":"약 15~20분 · 2026 VRS 요금은 확인 필요","src":"https://www.koeln-bonn-airport.de/","jump":{"city":"cologne","from":"쾰른/본 공항 (Köln/Bonn Flughafen)","to":"쾰른 중앙역 (대성당) (Dom/Hbf)"}}]},{"id":"hamburg_port","ccy":"de","kind":"port","code":"Hamburg Cruise","ko":"함부르크 크루즈센터 (슈타인베르더)","nat":"Hamburg Cruise Center Steinwerder","city":"hamburg","ll":[53.533,9.958],"addr":"Buchheisterstraße 16, 20457 Hamburg","official":"https://www.hamburg-tourism.de/","station":null,"hub":"함부르크 중앙역","hubStation":"함부르크 중앙역 (Hauptbahnhof)","note":"함부르크항 크루즈 터미널(슈타인베르더·알토나) · S-Bahn+버스·택시","transfers":[{"mode":"택시","to":"함부르크 중앙역","mins":25,"fare":30,"badge":"추정","note":"약 25분 · 미터 요금","src":"https://www.hamburg-tourism.de/"},{"mode":"S-Bahn + 버스","to":"함부르크 중앙역","mins":35,"fare":3.6,"badge":"추정","note":"S3 알토나 + 버스 또는 페리 · 약 35~45분","src":"https://www.hamburg-tourism.de/"}]}],"fx":{"kr":1,"jp":9.5,"us":1450,"uk":1850,"de":1600},"fxNote":"환율 참고 추정 2026-12: 1$=1,450원 · 100¥=950원 · £1=1,850원 · €1=1,600원"};
