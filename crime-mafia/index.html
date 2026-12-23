@@ -868,6 +868,56 @@ textarea.inp{resize:none;margin-top:10px;line-height:1.5}
 #phasefx .pfx-skip{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;
   font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:rgba(255,255,255,.42)}
 
+/* ============ 2026-12-23 stats badge & hit fx ============ */
+.statbadge{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;margin-bottom:12px;
+  border:1px solid rgba(245,158,11,.22);background:linear-gradient(90deg,rgba(245,158,11,.09),rgba(245,158,11,.015));font-size:11.5px;color:var(--dim)}
+.statbadge .db-icon{font-size:14px}
+.statbadge .sb-t b{font-family:var(--mono);color:var(--clue)}
+.statbadge .db-s{margin-left:auto;font-size:10px;color:var(--dimmer);font-family:var(--mono);letter-spacing:.06em;white-space:nowrap}
+.stgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stcard{border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(255,255,255,.03);min-width:0}
+.stc-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--dimmer);margin-bottom:4px}
+.stc-main{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.stc-main b{font-family:var(--display);font-size:26px;line-height:1;color:#fde68a}
+.stc-main span{font-size:11px;color:var(--dim)}
+.stc-main em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:11px;color:#6ee7b7}
+.stc-sub{margin-top:5px;font-size:10px;color:var(--dimmer);line-height:1.45}
+.ststreak{margin-top:8px;font-size:11px;color:#fcd34d;text-align:center;font-family:var(--mono);letter-spacing:.04em}
+.verdict-badge{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:99px;font-family:var(--mono);font-size:10px;font-weight:800;letter-spacing:.14em}
+.verdict-badge.gold{color:#1a1204;background:linear-gradient(180deg,#fde68a,#f59e0b);box-shadow:0 0 22px -6px rgba(251,191,36,.9)}
+.verdict-badge.red{color:#fee2e2;border:1px solid rgba(239,68,68,.65);background:rgba(239,68,68,.18);box-shadow:0 0 22px -6px rgba(239,68,68,.8)}
+.exec-card.hit-gold{border-color:rgba(251,191,36,.55);box-shadow:0 0 34px -14px rgba(251,191,36,.95);animation:execSlam .5s cubic-bezier(.2,1.2,.3,1) both}
+.exec-card.hit-red{border-color:rgba(239,68,68,.55);box-shadow:0 0 34px -14px rgba(239,68,68,.95);animation:execSlam .5s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes execSlam{0%{opacity:0;transform:scale(1.1);filter:blur(6px)}60%{opacity:1;transform:scale(.985);filter:blur(0)}100%{transform:scale(1)}}
+.exec-card.hit-gold .exec-stamp{color:#fde68a;border-color:#f59e0b;text-shadow:0 0 10px rgba(251,191,36,.95);animation:stampSlam .55s .1s cubic-bezier(.2,1.5,.3,1) both}
+.exec-card.hit-red .exec-stamp{animation:stampSlam .55s .1s cubic-bezier(.2,1.5,.3,1) both}
+@keyframes stampSlam{0%{opacity:0;transform:rotate(-34deg) scale(2.1)}70%{opacity:.98;transform:rotate(-12deg) scale(.86)}100%{opacity:.85;transform:rotate(-14deg) scale(.9)}}
+#hitfx{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+#hitfx.on{display:flex}
+#hitfx .hf-wash{position:absolute;inset:0;animation:hfWash .95s ease-out both}
+#hitfx.gold .hf-wash{background:radial-gradient(70% 60% at 50% 45%,rgba(251,191,36,.34),transparent 72%)}
+#hitfx.red .hf-wash{background:radial-gradient(70% 60% at 50% 45%,rgba(239,68,68,.36),transparent 72%)}
+#hitfx .hf-slash{position:absolute;left:-20%;width:140%;height:110px;top:41%;transform:rotate(-9deg);animation:hfSlash .55s cubic-bezier(.2,.8,.2,1) both}
+#hitfx.gold .hf-slash{background:linear-gradient(90deg,transparent,rgba(253,230,138,.9),transparent);filter:blur(2px)}
+#hitfx.red .hf-slash{background:linear-gradient(90deg,transparent,rgba(239,68,68,.9),transparent);filter:blur(2px)}
+#hitfx .hf-ring{position:absolute;width:120px;height:120px;border-radius:50%;border:2px solid rgba(253,230,138,.9);animation:hfRing .8s ease-out both}
+#hitfx.red .hf-ring{border-color:rgba(239,68,68,.9)}
+#hitfx .hf-in{position:relative;text-align:center;padding:0 18px;animation:hfPop .5s cubic-bezier(.15,1.3,.3,1) both}
+#hitfx .hf-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.34em;color:#fde68a;margin-bottom:6px}
+#hitfx.red .hf-k{color:#fca5a5}
+#hitfx .hf-t{font-family:var(--display);font-size:clamp(32px,11vw,56px);line-height:1.02;color:#fff;text-shadow:0 0 30px rgba(251,191,36,.95),0 0 70px rgba(245,158,11,.5)}
+#hitfx.red .hf-t{text-shadow:0 0 30px rgba(239,68,68,.95),0 0 70px rgba(239,68,68,.5)}
+#hitfx .hf-s{margin-top:8px;font-size:12px;color:#f5e6c8;letter-spacing:.02em}
+@keyframes hfWash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@keyframes hfSlash{0%{transform:translateX(-60%) rotate(-9deg);opacity:0}35%{opacity:1}100%{transform:translateX(60%) rotate(-9deg);opacity:0}}
+@keyframes hfRing{0%{transform:scale(.2);opacity:.95}100%{transform:scale(4.4);opacity:0}}
+@keyframes hfPop{0%{opacity:0;transform:scale(1.5);filter:blur(8px)}60%{opacity:1;transform:scale(.97)}100%{transform:scale(1);filter:blur(0)}}
+@media (prefers-reduced-motion: reduce){
+  #hitfx .hf-wash,#hitfx .hf-slash,#hitfx .hf-in,.exec-card.hit-gold,.exec-card.hit-red,.exec-card.hit-gold .exec-stamp,.exec-card.hit-red .exec-stamp{animation:none!important}
+  #hitfx .hf-ring{display:none}
+  body.shake-soft #app,body.shake-hard #app,.cutin,.ci-beam,.hero-art{animation:none!important}
+}
+
 /* ============ screen shake ============ */
 body.shake-soft #app{animation:shkSoft .55s cubic-bezier(.36,.07,.19,.97) both}
 body.shake-hard #app{animation:shkHard .66s cubic-bezier(.36,.07,.19,.97) both}
@@ -1086,6 +1136,7 @@ body.room-on #hdr{position:static}
 </div>
 <div id="toast"></div>
 <div id="phasefx" data-act="skipfx"></div>
+<div id="hitfx" aria-hidden="true"></div>
 <div id="taEdge" class="ta-edge" aria-hidden="true"></div>
 <script>
 "use strict";
@@ -1796,6 +1847,28 @@ const TRICKS = [
       '{name} 씨의 소매에 붙은 철가루가 빗장 주변 먼지와 성분이 같다.'
     ],
     flavor: ['벽지에 자석이 지나간 미끄러운 자국이 남아 있다.', '빗장 주변만 먼지가 한쪽으로 쓸려 있다.']
+  },
+  {
+    id: 'keyunder', name: '문 밑 열쇠 밀기',
+    brief: '문은 안에서는 물론 밖에서도 잠겨 있었다. 그런데 문 밑 틈 먼지가 한 줄로 지워져 있고, 열쇠 날에 낯선 종이 섬유가 묻어 있다.',
+    real: [
+      '문 밑 틈의 먼지가 한 줄로 지워져 있다. 두께 1mm 남짓한 판을 밀어 넣은 자국이다.',
+      '문 안쪽 바닥에서 반으로 접힌 플라스틱 카드 조각이 나왔다. 모서리가 문틈에 닳아 있다.',
+      '열쇠 날에 재생 용지 섬유가 눌어붙어 있다. 문 밖에서 종이로 밀어 넣은 흔적이다.',
+      '{name} 씨의 지갑 안쪽에서 문 밑 틈과 같은 폭으로 잘린 두꺼운 종이가 나왔다.'
+    ],
+    flavor: ['문 밑으로 뭐든 지나갈 수 있다면, 잠긴 문은 잠긴 문이 아니다.', '열쇠는 멀리 숨기지 않았다. 문 바로 아래에 있었다.']
+  },
+  {
+    id: 'tempcode', name: '임시 비밀번호 도어락',
+    brief: '도어락은 스스로 잠기는 전자식이었다. 그런데 사건 전날 밤, 아무도 모르는 임시 번호가 등록됐다가 아침에 지워졌다.',
+    real: [
+      '도어락 관리자 기록에 사건 전날 23:41에 등록된 임시 비밀번호 네 자리가 남아 있고, 다음 날 아침에 삭제돼 있다.',
+      '키패드 3·7·1·9 네 버튼에만 손때가 유독 새롭다. 다른 숫자에는 먼지가 그대로 앉아 있다.',
+      '{name} 씨의 휴대폰 메모장에 “문 — 3719”라는 지워진 메모가 남아 있다.',
+      '{name} 씨의 가방 속 공유기 설정 캡처 사진에 도어락 관리자 페이지가 떠 있다.'
+    ],
+    flavor: ['임시 번호는 한 번 쓰이면 흔적만 남긴다. 기계는 거짓말을 하지 않는다.', '도어락 배터리 덮개 옆 관리자 버튼에 손가락 자국이 찍혀 있다.']
   }
 ];
 
@@ -2204,6 +2277,74 @@ _more(CHAT.forensic.high, [
   '단서의 시각을 맞춰 놓으면 한 사람의 알리바이만 시간이 비어요. 그 공백이 범인의 동선입니다.'
 ]);
 
+/* 2026-12-23 — 7일차: 반박·압박·추궁·블러핑 대사 풀 확장 */
+_more(CHAT2.rebut, [
+  '그 질문의 전제부터 틀렸어요. 저는 그 자리에 간 적도 없어요.',
+  '제 말을 두 번 확인해 보세요. 한 글자도 바꾸지 않았으니.',
+  '지금 {other} 씨 쪽을 보려는 이유가 오히려 궁금하네요.',
+  '그 추측이 사실이라면 {name} 씨 알리바이도 같이 무너져야 해요. 왜 한쪽만 보죠?',
+  '질문을 바꿔서 다시 물어보세요. 그렇게 몰아가면 누구든 범인이 돼요.',
+  '저는 아까부터 같은 말만 하고 있어요. 달라진 건 제 말이 아니라 {name} 씨 주장이에요.'
+]);
+_more(CHAT2.pressure, [
+  '{name} 씨, 아까 그 단서 나왔을 때 뭘 숨긴 것처럼 손을 내렸죠.',
+  '{name} 씨, 지금 대답을 고르고 있죠? 눈이 자꾸 위로 가는데.',
+  '{name} 씨, 방금 {other} 씨 말에만 유독 크게 반응했어요.',
+  '{name} 씨가 아까 말한 동선, 단서 두 개 중 하나랑도 안 맞아요.'
+]);
+_more(CHAT2.alibiq, [
+  '{name} 씨, 사건 시각에 누가 제일 가까이 있었어요? 이름 하나만 대봐요.',
+  '{name} 씨, 그 자리에 갔다면 문이 잠겨 있는 걸 봤어야 하는데, 봤어요?',
+  '{name} 씨, 그때 들고 있던 게 뭐였어요? 손에 있던 자국부터 설명해줘요.',
+  '{name} 씨 알리바이에 적힌 장소, 단서에 나온 자리랑 같은 구역이에요?'
+]);
+_more(CHAT2.probe, [
+  '방금 나온 단서, 사람 이름이 딱 한 번만 나왔어요. 그게 오히려 수상해요.',
+  '이 구역 경계에만 먼지가 쓸린 방향이 한쪽이에요. 누가 지나갔죠.',
+  '단서의 시각과 알리바이 시각을 빼 보세요. 한 사람만 3분이 비어요.',
+  '문이 잠긴 시간과 불이 꺼진 시간을 겹쳐 보면 답이 나와요.'
+]);
+_more(CHAT2.interReact, [
+  '잠깐, 방금 그 대답 아까 하신 말이랑 반대예요.',
+  '지금 그 대답, {other} 씨가 말한 거랑 똑같아요.',
+  '왜 저를 보면서 대답해요? 질문은 {name} 씨한테 간 거예요.',
+  '그 대답은 단서 #{cid}랑 안 맞아요. 다시 설명해 봐요.'
+]);
+_more(CHAT2.deflect, [
+  '{other} 씨는 아직 아무 말도 안 했어요. 왜 다들 {name} 씨만 보죠?',
+  '지금 분위기가 한 사람 쪽으로 기울어진 게 오히려 인위적이에요.',
+  '{name} 씨 말에도 맞는 부분이 있는데, 다들 근거 없이 넘어가고 있어요.',
+  '단서 하나로 결론 내면 오늘 밤이 더 위험해져요. {other} 씨 알리바이부터 보죠.'
+]);
+_more(CHAT2.partnerdef, [
+  '제가 {name} 씨 동선을 봤어요. 그 시간에 함께 움직였어요.',
+  '{name} 씨를 오늘 보내면 내일의 단서도 같이 사라져요.',
+  '{name} 씨 쪽 증거는 너무 깔끔해요. 누가 만들어 놓은 것 같지 않아요?'
+]);
+_more(CHAT2.settle, [
+  '투표 전에 마지막으로 단서 #{cid}부터 다시 읽어요.',
+  '지금 결정을 미루면 오늘 밤 희생자만 늘어요. 정리합시다.',
+  '반대할 사람도 분명 있을 거예요. 하지만 지금은 한 명만 정해야 해요.'
+]);
+_more(CHAT.forensic.normal, [
+  '키패드 버튼 중 네 개만 손때가 새롭다면 그 네 숫자가 임시 비밀번호예요.',
+  '문 밑 틈 먼지가 한 줄로 지워졌다면 그 틈으로 뭔가 밀려 들어간 거예요.',
+  '열쇠가 문 안쪽 바닥에서 나왔다는 건, 열쇠를 다시 밀어 넣은 사람이 있다는 뜻이에요.'
+]);
+_more(CHAT.forensic.high, [
+  '임시 비밀번호는 관리자 기록에 등록 시각까지 남아요. 그 시각에 알리바이가 없는 사람이 범인이죠.',
+  '문 밑으로 카드를 밀어 넣었다면 카드 모서리에 문틈 도료가 묻어 있어요.',
+  '스마트 도어락은 누가 언제 열었는지도 남겨요. 손으로 지우려면 관리자 권한이 필요하죠.'
+]);
+_more(CHAT.accuse.normal, [
+  '{name} 씨, 단서에 나온 동선이 왜 아까 말한 거랑 다르죠?',
+  '{name} 씨가 자꾸 다른 사람 얘기를 먼저 꺼내는 게 이상해요.'
+]);
+_more(CHAT.accuse.high, [
+  '{name} 씨, 지금 말이 세 번 바뀌었어요. 어느 게 진짜예요?',
+  '{name} 씨만 단서 두 개와 동시에 충돌하네요. 설명이 필요해요.'
+]);
+
 const TIER_NAME = {
   1: '1단계 · 초보', 2: '2단계 · 일반', 3: '3단계 · 보통', 4: '4단계 · 고수', 5: '5단계 · 마스터',
   low: '1단계 · 초보', normal: '3단계 · 보통', high: '5단계 · 마스터'
@@ -2277,6 +2418,119 @@ function save() {
 }
 function readSave() { try { const r = localStorage.getItem(SAVE_KEY); return r ? JSON.parse(r) : null; } catch (e) { return null; } }
 function wipeSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} }
+
+/* =========================================================
+   2026-12-23 — 전적·승률 기록(localStorage 안전 확장) + 적중/처형 연출
+   ========================================================= */
+const STATS_KEY = 'crimeMafia.stats.v1';
+const STAT_FIELDS = ['games', 'wins', 'mafiaGames', 'mafiaWins', 'townGames', 'townWins'];
+function blankStats() {
+  const side = () => ({ games: 0, wins: 0, mafiaGames: 0, mafiaWins: 0, townGames: 0, townWins: 0 });
+  return { v: 1, local: side(), online: side(), streak: 0, bestStreak: 0, updatedAt: 0, lastKey: '' };
+}
+function readStats() {
+  const b = blankStats();
+  try {
+    const raw = JSON.parse(localStorage.getItem(STATS_KEY) || 'null');
+    if (!raw || typeof raw !== 'object') return b;
+    ['local', 'online'].forEach(k => {
+      const src = raw[k] || {};
+      STAT_FIELDS.forEach(f => { b[k][f] = Math.max(0, Math.floor(+src[f] || 0)); });
+    });
+    b.streak = Math.max(0, Math.floor(+raw.streak || 0));
+    b.bestStreak = Math.max(0, Math.floor(+raw.bestStreak || 0));
+    b.updatedAt = +raw.updatedAt || 0;
+    b.lastKey = typeof raw.lastKey === 'string' ? raw.lastKey : '';
+  } catch (e) {}
+  return b;
+}
+function writeStats(st) { try { localStorage.setItem(STATS_KEY, JSON.stringify(st)); } catch (e) {} }
+function statRate(w, g) { return g > 0 ? Math.round((w / g) * 100) : 0; }
+function statsTeamOf(role) { return role === 'mafia' ? 'mafia' : 'town'; }
+function myPlayerForStats() {
+  if (!G) return null;
+  let pid = null;
+  if (isNetGuest()) pid = myViewPid();
+  else if (isNetHost() && G.online) pid = G.hostPid || (G.humans && G.humans[0]);
+  else pid = (G.humans && G.humans[0]);
+  const p = pid ? byId(pid) : null;
+  return p || (G.players || []).find(x => !x.isBot) || null;
+}
+function recordGameResult() {
+  if (!G || !G.winner) return;
+  const mode = G.online ? 'online' : 'local';
+  const key = mode + '|' + (G.startedAt || 0) + '|' + G.winner + '|' + ((G.cfg && G.cfg.case && G.cfg.case.code) || '');
+  if (recordGameResult._last === key) return;
+  const st = readStats();
+  if (st.lastKey === key) { recordGameResult._last = key; return; }
+  recordGameResult._last = key;
+  const p = myPlayerForStats();
+  const team = statsTeamOf(p && p.role);
+  const won = team === G.winner;
+  st[mode].games += 1;
+  if (won) st[mode].wins += 1;
+  if (team === 'mafia') { st[mode].mafiaGames += 1; if (won) st[mode].mafiaWins += 1; }
+  else { st[mode].townGames += 1; if (won) st[mode].townWins += 1; }
+  if (won) { st.streak += 1; if (st.streak > st.bestStreak) st.bestStreak = st.streak; } else st.streak = 0;
+  st.updatedAt = Date.now(); st.lastKey = key;
+  writeStats(st);
+}
+function statsBadgeHTML() {
+  const st = readStats(); const L = st.local, O = st.online; const tot = L.games + O.games;
+  return `<div class="statbadge">
+    <span class="db-icon">📊</span>
+    <span class="sb-t">내 전적 · 로컬 <b>${L.games}판 ${L.wins}승</b> (${statRate(L.wins, L.games)}%) · 온라인 <b>${O.games}판 ${O.wins}승</b> (${statRate(O.wins, O.games)}%)</span>
+    <span class="db-s">${tot ? `최고 ${st.bestStreak}연승` : '0판 · 기본값'}</span>
+  </div>`;
+}
+function statsCardHTML(label, s) {
+  return `<div class="stcard">
+    <div class="stc-k">${label}</div>
+    <div class="stc-main"><b>${s.wins}</b><span>승 / ${s.games}판</span><em>${statRate(s.wins, s.games)}%</em></div>
+    <div class="stc-sub">시민팀 ${s.townWins}/${s.townGames} · 마피아팀 ${s.mafiaWins}/${s.mafiaGames}</div>
+  </div>`;
+}
+function statsPanelHTML() {
+  const st = readStats();
+  return `<div class="stgrid">${statsCardHTML('🏠 로컬 한 폰', st.local)}${statsCardHTML('🟢 온라인 방', st.online)}</div>
+    <div class="ststreak">🔥 현재 ${st.streak}연승 · 최고 ${st.bestStreak}연승${st.updatedAt ? '' : ' · 기록 없음(기본값 0)'}</div>`;
+}
+function reduceMotion() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
+function hitFx(kind, kicker, title, sub) {
+  const el = document.getElementById('hitfx');
+  if (!el) return;
+  const reduce = reduceMotion();
+  el.className = 'on ' + (kind === 'red' ? 'red' : 'gold');
+  el.innerHTML = `<div class="hf-wash"></div>${reduce ? '' : '<div class="hf-slash"></div><div class="hf-ring"></div>'}
+    <div class="hf-in"><div class="hf-k">${esc(kicker)}</div><div class="hf-t">${esc(title)}</div><div class="hf-s">${esc(sub || '')}</div></div>`;
+  clearTimeout(hitFx._t);
+  hitFx._t = setTimeout(() => { el.className = ''; el.innerHTML = ''; }, reduce ? 1150 : 1100);
+}
+let _fxKey = '';
+function maybeHitFx() {
+  if (!G) return;
+  const isExec = G.phase === 'execute' && G.stage === 'result' && !!G.exec;
+  if (!isExec && G.phase !== 'end') return;
+  const key = G.phase + '|' + G.stage + '|' + G.round + '|' + (G.exec ? G.exec.pid : '') + '|' + (G.winner || '') + '|' + (G.startedAt || 0);
+  if (key === _fxKey) return;
+  _fxKey = key;
+  if (isExec) {
+    const p = byId(G.exec.pid);
+    const nm = p ? p.name : '';
+    if (G.exec.role === 'mafia') {
+      hitFx('gold', 'VERDICT · HIT!', '적중 — 마피아 처형!', nm + ' — 밀실의 범인이 무너졌다');
+      playSfx('objection'); haptic([60, 40, 120]);
+    } else {
+      hitFx('red', 'VERDICT · MISS', '오판 — 시민 처형', nm + ' — 범인은 아직 이 안에 있다');
+      playSfx('gong'); haptic([110, 40, 160]);
+    }
+    return;
+  }
+  const p = myPlayerForStats();
+  const won = statsTeamOf(p && p.role) === G.winner;
+  if (G.winner === 'town') hitFx('gold', 'CASE CLOSED', won ? '추리 적중 — 사건 해결!' : '사건 해결 — 시민 승리', won ? '밀실 트릭을 꿰뚫었다' : '진범 검거');
+  else hitFx('red', 'CASE UNSOLVED', won ? '마피아 승리 — 정체 은닉 성공' : '범인 장악 — 마피아 승리', won ? '끝까지 정체를 숨겼다' : '범인은 마지막까지 웃었다');
+}
 
 /* =========================================================
    GAME SETUP
@@ -2527,7 +2781,11 @@ function specialLine(bot, kind, ctx) {
       `저 경찰이에요. 밤에 ${h.name} 씨를 조사했는데 마피아였어요.`,
       `더는 못 숨기겠어요. 제가 경찰이고, ${h.name} 씨는 마피아예요.`,
       `조사 결과부터 말할게요. ${h.name} 씨 — 마피아. 이건 제가 직접 본 거예요.`,
-      `밤에 확인한 게 있어요. ${h.name} 씨는 마피아입니다. 저 경찰이에요.`
+      `밤에 확인한 게 있어요. ${h.name} 씨는 마피아입니다. 저 경찰이에요.`,
+      `제가 경찰이에요. 어젯밤 조사 결과 ${h.name} 씨는 마피아예요.`,
+      `밤에 ${h.name} 씨를 조사했어요. 결과는 마피아 — 제가 경찰입니다.`,
+      `이제 말할 수밖에 없네요. 저 경찰이고 ${h.name} 씨가 마피아예요.`,
+      `숨긴 것에 대해 사과할게요. 저 경찰이고, ${h.name} 씨는 마피아입니다.`
     ]) || `저 경찰이에요. ${h.name} 씨는 마피아예요.`);
   }
   if (kind === 'mediumReveal' && bot.role === 'medium') {
@@ -2545,7 +2803,10 @@ function specialLine(bot, kind, ctx) {
     return claimLine(freshFrom([
       `죽은 ${d.name} 씨는 ${R(d.role).name}이었어요. 저는 그걸 볼 수 있어요.`,
       `${d.name} 씨의 직업은 ${R(d.role).name}이었습니다. 그 사람이 왜 죽었는지 생각해봐요.`,
-      `제가 보는 게 있어요. ${d.name} 씨는 ${R(d.role).name}. 이건 숨길 수 없는 거예요.`
+      `제가 보는 게 있어요. ${d.name} 씨는 ${R(d.role).name}. 이건 숨길 수 없는 거예요.`,
+      `영매인 제가 보는 것이 있어요. ${d.name} 씨는 ${R(d.role).name}.`,
+      `죽은 ${d.name} 씨가 남긴 직업은 ${R(d.role).name}이에요.`,
+      `제가 영매입니다. ${d.name} 씨는 살아생전 ${R(d.role).name}이었어요.`
     ]));
   }
   if (kind === 'bluff' && bot.role === 'mafia') {
@@ -2560,7 +2821,11 @@ function specialLine(bot, kind, ctx) {
         `잠깐, 제가 숨긴 게 있어요. 저 경찰이에요. 어젯밤 ${t.name} 씨를 조사했더니 시민이었어요.`,
         `제 말 믿으세요. 경찰인데 ${t.name} 씨는 시민이에요. 그러니 다른 쪽을 봐야 합니다.`,
         `공개할게요. 저 경찰이고요, ${t.name} 씨는 시민입니다. 제 조사는 확실해요.`,
-        `사실 저 경찰이에요. 어젯밤 확인했습니다 — ${t.name} 씨, 시민.`
+        `사실 저 경찰이에요. 어젯밤 확인했습니다 — ${t.name} 씨, 시민.`,
+        `저 경찰이에요. ${t.name} 씨는 시민 — 어젯밤 조사 결과가 그래요.`,
+        `더는 숨길 수 없네요. 제가 경찰이고 ${t.name} 씨는 시민이에요.`,
+        `제가 경찰이라는 증거는 이 말 하나예요. ${t.name} 씨는 시민입니다.`,
+        `어젯밤 ${t.name} 씨를 조사했어요. 저 경찰이고 결과는 시민이에요.`
       ])
       : freshFrom([
         `저 의사예요. 어젯밤 ${t.name} 씨를 치료했어요.`,
@@ -2568,7 +2833,11 @@ function specialLine(bot, kind, ctx) {
         `제가 의사예요. 어젯밤 ${t.name} 씨를 치료했어요. 살려낸 사람을 의심하면 안 되죠.`,
         `숨기려 했는데 말할게요. 의사는 저예요. 그날 밤 ${t.name} 씨를 제가 살렸습니다.`,
         `저 의사예요. ${t.name} 씨가 노려졌던 게 저는 보여요. 제가 막았어요.`,
-        `믿어 주세요. 제가 의사고, ${t.name} 씨는 아무 일 없이 아침을 맞았어요.`
+        `믿어 주세요. 제가 의사고, ${t.name} 씨는 아무 일 없이 아침을 맞았어요.`,
+        `저 의사예요. 어젯밤 ${t.name} 씨를 치료해서 살렸어요.`,
+        `제가 의사입니다. ${t.name} 씨는 어젯밤 제가 살렸어요.`,
+        `숨기려 했는데… 의사는 저예요. ${t.name} 씨는 제가 치료했어요.`,
+        `믿어주세요. 제가 의사고 어젯밤 ${t.name} 씨를 살려냈어요.`
       ]);
     if (!line) return null;
     bot.bluffUsed = true;
@@ -2585,7 +2854,11 @@ function specialLine(bot, kind, ctx) {
       `${c.name} 씨, 경찰이면 어젯밤 조사한 사람이 누구예요? 말해 봐요.`,
       `저는 ${c.name} 씨 경찰 주장이 걸려요. 마피아가 경찰을 사칭하는 건 흔한 수법이죠.`,
       `${c.name} 씨, 경찰이라면서 왜 그 사람을 지금까지 안 지목했어요?`,
-      `잠깐만요. ${c.name} 씨 주장만 믿고 넘어가면 오늘 밤 또 한 명 죽어요.`
+      `잠깐만요. ${c.name} 씨 주장만 믿고 넘어가면 오늘 밤 또 한 명 죽어요.`,
+      `${c.name} 씨, 경찰이라면 조사 결과를 왜 이렇게 늦게 말해요?`,
+      `${c.name} 씨가 경찰이라고요? 그럼 어젯밤 누굴 조사했는지 말해봐요.`,
+      `저는 ${c.name} 씨 쪽이 진짜 경찰인지 의심돼요. 말이 너무 매끄러워요.`,
+      `${c.name} 씨, 경찰이라면서 왜 지금까지 숨기고 있었어요?`
     ]));
   }
   if (kind === 'partnerdef') {
@@ -2596,7 +2869,10 @@ function specialLine(bot, kind, ctx) {
       `${p.name} 씨는 아까 제 옆에 있었어요. 제가 봤어요.`,
       `${p.name} 씨 지목은 억울해 보여요. 확실한 근거 있어요?`,
       `저는 ${p.name} 씨보다 ${t} 씨가 훨씬 수상해요.`,
-      `${p.name} 씨를 보내면 오늘 얻는 게 없어요. ${t} 씨부터 봐야죠.`
+      `${p.name} 씨를 보내면 오늘 얻는 게 없어요. ${t} 씨부터 봐야죠.`,
+      `${p.name} 씨는 그 시간에 제 앞에서 움직였어요. 제가 봤어요.`,
+      `${p.name} 씨 지목은 근거가 너무 약해요. ${t} 씨부터 설명해 달라고요.`,
+      `${p.name} 씨를 보내면 오늘 단서 하나는 그냥 버리는 거예요.`
     ]));
   }
   if (kind === 'deflect' && bot.role === 'mafia') {
@@ -2609,7 +2885,10 @@ function specialLine(bot, kind, ctx) {
       `${t.name} 씨, #${pad2(clueNoById(c.id))}에 나온 그 자리 설명 좀 해봐요.`
     ] : [
       `저는 ${t.name} 씨가 계속 말을 돌리는 게 걸려요.`,
-      `${t.name} 씨는 왜 질문에는 답을 안 해요?`
+      `${t.name} 씨는 왜 질문에는 답을 안 해요?`,
+      `${t.name} 씨는 질문마다 답이 조금씩 달라요. 다들 눈치채지 못하고 있죠.`,
+      `${t.name} 씨보다 지금 침묵하는 사람이 더 걸려요.`,
+      `${t.name} 씨 쪽으로 쏠린 흐름이 누군가 만들어 놓은 것 같아요.`
     ];
     return claimLine(freshFrom(lines));
   }
@@ -2701,26 +2980,26 @@ function chooseKind(bot) {
   }
   if (bot.role === 'mafia') {
     if (pPressure) add('partnerdef', 5);
-    if (G.round >= 2) add('bluff', tier >= 5 ? 3 : tier >= 4 ? 2 : 0);
+    if (G.round >= 2) add('bluff', tier >= 5 ? 4 : tier >= 4 ? 2 : 0);
     const policeClaims = Object.keys(G.claims || {}).filter(k => k !== bot.id && G.claims[k] === 'police' && byId(k) && byId(k).alive);
-    if (policeClaims.length) add('counterbluff', tier >= 4 ? 4 : 2);
+    if (policeClaims.length) add('counterbluff', tier >= 4 ? 5 : 2);
     add('deflect', tier >= 3 ? 5 : 2);
     if (clues.length) add('evref', 3);
-    add('pressure', 2); add('react', 2); add('joke', 2);
+    add('pressure', 3); add('react', 2); add('joke', 2); add('rebut', 2);
     add('summary', tier >= 4 ? 3 : 1);
   } else if (bot.role === 'police' && bot.intel.some(i => i.verdict === 'mafia')) {
     add('claimPolice', tier >= 4 ? 7 : 4);
-    add('pressure', 3); add('evref', 2); add('crossVote', 2);
+    add('pressure', 3); add('evref', 2); add('crossVote', 2); add('rebut', 2);
   } else if (bot.role === 'medium' && dead.length) {
     add('mediumReveal', tier >= 4 ? 4 : 2);
     add('evref', 3); add('pressure', 2); add('react', 2); add('joke', 1);
   } else if (bot.role === 'doctor') {
     add('summary', 3); if (clues.length) add('evref', 3); add('alibiq', 3);
-    add('pressure', 2); add('joke', 1); add('react', 2); add('rebut', 2);
+    add('pressure', 2); add('joke', 1); add('react', 2); add('rebut', 3);
   } else {
     if (clues.length) { add('evref', 4); add('forensic', tier >= 4 ? 4 : 2); }
     add('summary', 2); add('alibiq', 3); add('pressure', 2); add('react', 3);
-    add('joke', 2); add('doubt', 2); add('rebut', 2);
+    add('joke', 2); add('doubt', 2); add('rebut', 3); add('probe', clues.length ? 2 : 1);
     if ((G.voteHistory || []).length && tier >= 4) add('crossVote', 3);
   }
   if (tier <= 2) { add('joke', 4); add('doubt', 3); add('react', 3); }
@@ -4694,6 +4973,8 @@ function render() {
     if (typeof UI !== 'undefined' && UI.netView === 'guestLobby') { renderGuestLobby(); return; }
     renderSetup(); return;
   }
+  recordGameResult();
+  maybeHitFx();
   renderHeader();
   const lk = layoutKey();
   if (lk !== lastLayout) {
@@ -4784,6 +5065,8 @@ function renderSetup() {
     <span class="db-t">${todayKey()} · <b>${esc(pv.code)}</b></span>
     <span class="db-s">매 판 새로 생성</span>
   </div>
+
+  ${statsBadgeHTML()}
 
   <div class="panel netpanel">
     <div class="h-sec"><span class="n">ON</span> ONLINE ROOM <span class="hx">친구 초대 실시간</span></div>
@@ -5374,12 +5657,13 @@ function executeScreen() {
   ${cutinHTML('exec', '⚖️ 처형 집행', `${esc(p.name)} — ${role.icon} ${esc(role.name)}`, p.id)}
   <div class="panel">
     <div class="h-sec"><span class="n">!</span> 집행 결과</div>
-    <div class="exec-card">
+    <div class="exec-card ${role.key === 'mafia' ? 'hit-gold' : 'hit-red'}">
       <div class="exec-port" style="--rc:${role.color}">${portraitHTML(p)}<div class="exec-stamp">EXECUTED</div></div>
       <div class="exec-meta"><div class="em-n">${esc(p.name)}</div>
         <div class="em-r" style="color:${role.color}">${role.icon} ${esc(role.name)}</div>
         <div class="em-t">${esc(p.cast.tag)} · ${p.isBot ? '🤖' : '👤'}</div></div>
     </div>
+    <div class="verdict-badge ${role.key === 'mafia' ? 'gold' : 'red'}">${role.key === 'mafia' ? '⚡ 추리 적중 — 마피아 처형' : '💀 오판 — 시민 처형'}</div>
     <p class="muted small-gap">찬성 ${G.verdict.yes} · 반대 ${G.verdict.no}${G.verdict.tie ? ' — 표가 갈려 규정대로 집행되었습니다' : ''}</p>
   </div>
   ${canAdvance() ? `<div class="stack" style="margin-bottom:14px"><button class="btn pri" data-act="continue">계속 ▶</button></div>` : `<div class="waitline" style="justify-content:center;margin-bottom:14px"><span class="spinner"></span>👑 방장이 계속 진행합니다…</div>`}`;
@@ -5530,6 +5814,10 @@ function endScreen() {
     <div class="kv"><span>AI 지능</span><b>${(TIER_NAME[G.cfg.tier] || '3단계 · 보통').split(' · ')[0]}</b></div>
     <div class="kv"><span>긴장 지목 모드</span><b>${G.cfg.timeattack ? '⏱ 30초 타임어택' : '기본'}</b></div>
     <div class="kv"><span>마피아</span><b>${mafs.length}명</b></div>
+  </div>
+  <div class="panel">
+    <div class="h-sec"><span class="n">★</span> 전적 요약 배지 <span class="hx">로컬 · 온라인 · 승률</span></div>
+    ${statsPanelHTML()}
   </div>
   ${canAdvance() ? `<div class="stack" style="margin-bottom:14px">
     <button class="btn pri" data-act="again">🔄 같은 설정으로 다시</button>
