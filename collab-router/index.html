@@ -4368,6 +4368,96 @@ textarea.v20-vinp { min-height: 64px; }
 .v20-btn-danger { border-color: var(--v11-bad-bd) !important; background: var(--v11-bad-soft) !important; color: var(--v11-bad-text) !important; }
 
 </style>
+<style id="v21-css">
+/* ══════════════════════════════════════════════════════════════════
+   🧳 v21 — 여행 도구 4차 (👟 사이즈 변환 / 💊 4개국 비상약 / 🎒 짐 싸기 / 🧥 월별 옷차림)
+   - 3테마 토큰만 사용 (light/dark/neon WCAG AA)
+   - 360~390px 가로 넘침 0 · 100% 오프라인
+   ══════════════════════════════════════════════════════════════════ */
+.v21-tabs5 { margin-top: -3px; }
+.v21-tab { flex-direction: column !important; gap: 2px !important; min-height: 48px; padding: 4px 2px !important; }
+.v21-tab i { font-size: 15px !important; }
+.v21-tab span { font-size: 9.5px !important; }
+
+.v21-wrap { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.v21-sec { min-width: 0; }
+.v21-block { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+
+/* ── 👟 사이즈 변환 ── */
+.v21-qrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 6px; align-items: end; }
+.v21-qchip { min-height: 32px !important; padding: 2px 8px !important; font-size: 10px !important; }
+.v21-sizeout { display: flex; flex-direction: column; gap: 6px; padding: 9px 9px 10px; border-radius: 13px; border: 2px solid var(--v11-accent-bd); background: var(--v11-accent-soft); min-width: 0; }
+.v21-sizehead { font-size: 12.5px; font-weight: 900; color: var(--v11-accent-text); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.v21-sizegrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.v21-szcell { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; padding: 6px 1px 7px; border-radius: 9px; border: 1px solid var(--v10-bd); background: var(--v10-s1); text-align: center; }
+.v21-szcell small { display: block; max-width: 100%; font-size: 8px; font-weight: 900; color: var(--v10-mu); line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+.v21-szcell b { display: block; max-width: 100%; font-size: 12.5px; font-weight: 900; color: var(--v11-tx-strong); line-height: 1.3; overflow-wrap: anywhere; word-break: break-word; font-variant-numeric: tabular-nums; }
+.v21-szcell.here { border-color: var(--v11-accent-bd); }
+.v21-szcell.here b { color: var(--v11-accent-text); }
+.v21-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.v21-tbl th { padding: 4px 1px 5px; border-bottom: 1.5px solid var(--v10-bd2); font-size: 8.5px; font-weight: 900; color: var(--v10-mu); text-align: center; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+.v21-tbl td { padding: 6px 1px; border-bottom: 1px dashed var(--v10-bd); font-size: 10px; font-weight: 800; color: var(--v10-tx); text-align: center; line-height: 1.3; overflow-wrap: anywhere; word-break: break-word; font-variant-numeric: tabular-nums; }
+.v21-tbl tr[data-v21size-idx] { cursor: pointer; }
+.v21-tbl tr.sel td { background: var(--v11-accent-soft); color: var(--v11-accent-text); font-weight: 900; }
+.v21-tbl tr:last-child td { border-bottom: 0; }
+
+/* ── 💊 4개국 비상약 ── */
+.v21-drug { display: flex; flex-direction: column; gap: 3px; padding: 8px 9px 9px; border-radius: 11px; border: 1px solid var(--v10-bd); background: var(--v10-s1); min-width: 0; }
+.v21-drug-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.v21-drug-top b { font-size: 12px; font-weight: 900; color: var(--v11-tx-strong); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.v21-drug small { font-size: 9.5px; font-weight: 700; color: var(--v10-mu); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v21-drug-line { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.v21-drug-line em { font-style: normal; font-size: 8.5px; font-weight: 900; color: var(--v10-mu); letter-spacing: .01em; line-height: 1.3; }
+.v21-drug-line span { font-size: 10.5px; font-weight: 800; color: var(--v10-tx); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v21-drug-line.ex span { color: var(--v11-accent-text); font-weight: 900; }
+.v21-krwarn { display: flex; gap: 6px; align-items: flex-start; padding: 8px 10px; border-radius: 11px; border: 1px solid var(--v11-bad-bd); background: var(--v11-bad-soft); color: var(--v11-bad-text); font-size: 10px; font-weight: 800; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.v21-krwarn > span:first-child { flex: 0 0 auto; font-size: 12px; line-height: 1.35; }
+.v21-krwarn b { color: var(--v11-bad-text); font-weight: 900; }
+.v21-symline { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 10px; font-weight: 800; color: var(--v10-tx2); line-height: 1.5; }
+.v21-symline b { color: var(--v11-tx-strong); font-weight: 900; }
+
+/* ── 🎒 짐 싸기 ── */
+.v21-searchrow { display: flex; gap: 5px; align-items: stretch; }
+.v21-search { flex: 1 1 auto; min-width: 0; height: 40px; padding: 0 9px; border-radius: 10px; border: 1px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx); font: inherit; font-size: 12px; font-weight: 800; }
+.v21-search::placeholder { color: var(--v10-mu); font-weight: 700; opacity: 1; }
+.v21-search:focus { outline: 2px solid var(--v11-btn-bg); outline-offset: 1px; }
+.v21-prog { height: 10px; border-radius: 999px; background: var(--v10-s3); overflow: hidden; }
+.v21-prog i { display: block; height: 100%; border-radius: 999px; background: var(--v11-btn-bg); }
+.v21-progmeta { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 10px; font-weight: 900; color: var(--v10-tx); line-height: 1.4; }
+.v21-progmeta small { font-size: 9.5px; font-weight: 800; color: var(--v10-mu); }
+.v21-prow { display: flex; align-items: flex-start; gap: 7px; padding: 8px 9px; border-radius: 11px; border: 1px solid var(--v10-bd); background: var(--v10-s1); cursor: pointer; touch-action: manipulation; min-width: 0; }
+.v21-prow input { flex: 0 0 auto; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--v11-btn-bg); }
+.v21-pbody { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.v21-ptop { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.v21-pname { font-size: 11.5px; font-weight: 900; color: var(--v10-tx); line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.v21-prow.done { border-color: var(--v11-ok-bd); background: var(--v11-ok-soft); }
+.v21-prow.done .v21-pname { color: var(--v11-ok-text); }
+.v21-prule { font-size: 9.5px; font-weight: 700; color: var(--v10-tx2); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v21-prow.done .v21-prule { color: var(--v11-ok-text); }
+.v21-badge { display: inline-flex; align-items: center; padding: 2px 6px; border-radius: 999px; border: 1px solid var(--v10-bd2); background: var(--v10-s3); font-size: 8.5px; font-weight: 900; line-height: 1.35; white-space: nowrap; letter-spacing: -.01em; }
+.v21-badge.b-ok { border-color: var(--v11-ok-bd); background: var(--v11-ok-soft); color: var(--v11-ok-text); }
+.v21-badge.b-conly { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); }
+.v21-badge.b-chk { border-color: var(--v11-warn-bd); background: var(--v11-warn-soft); color: var(--v11-warn-text); }
+.v21-badge.b-cond { border-color: var(--v10-bd2); background: var(--v10-s3); color: var(--v10-tx); }
+.v21-badge.b-ban { border-color: var(--v11-bad-bd); background: var(--v11-bad-soft); color: var(--v11-bad-text); }
+.v21-pempty { padding: 12px 10px; border-radius: 11px; border: 1px dashed var(--v10-bd2); font-size: 10.5px; font-weight: 800; color: var(--v10-mu); text-align: center; line-height: 1.5; }
+
+/* ── 🧥 월별 옷차림 ── */
+.v21-temprow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.v21-temp { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px 9px; border-radius: 11px; border: 1px solid var(--v10-bd); background: var(--v10-s1); text-align: center; min-width: 0; }
+.v21-temp small { display: block; font-size: 8.5px; font-weight: 900; color: var(--v10-mu); line-height: 1.3; word-break: keep-all; }
+.v21-temp b { display: block; font-size: 15px; font-weight: 900; color: var(--v11-tx-strong); line-height: 1.25; font-variant-numeric: tabular-nums; }
+.v21-temp.rain b { font-size: 13px; }
+.v21-temp.rain b.lv3, .v21-temp.rain b.lv4 { color: var(--v11-bad-text); }
+.v21-outhead { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.v21-outhead b { font-size: 15px; font-weight: 900; color: var(--v11-tx-strong); line-height: 1.35; }
+.v21-outhead span { font-size: 10.5px; font-weight: 800; color: var(--v10-tx2); line-height: 1.45; }
+.v21-look { display: flex; flex-direction: column; gap: 3px; padding: 8px 9px 9px; border-radius: 11px; border: 1px solid var(--v10-bd); background: var(--v10-s1); min-width: 0; }
+.v21-look h4 { margin: 0; display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 900; color: var(--v10-mu); line-height: 1.35; }
+.v21-look ul { margin: 0 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 10.5px; font-weight: 800; color: var(--v10-tx); line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.v21-look ul li::marker { color: var(--v11-accent-text); }
+
+</style>
 </head>
 <body>
   <div class="wrap">
@@ -4399,7 +4489,7 @@ textarea.v20-vinp { min-height: 64px; }
         <button type="button" class="v11-theme-btn" data-crtheme="dark" aria-pressed="false" aria-label="다크 모드">🌙 다크</button>
         <button type="button" class="v11-theme-btn" data-crtheme="neon" aria-pressed="false" aria-label="네온 모드">✨ 네온</button>
       </div>
-      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v17-hero-btn" data-v17open="tools" aria-label="여행 도구 — 수하물·항공사 현황·팁·택스리펀드·지연 보상·출발 D-day·전자허가·통신·결제·알레르기·좌석 배치도·명당 가이드·비용 비교·면세 쇼핑·긴급 회화·여행 금고 열기">🧳 여행 도구</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="map" aria-label="구글·네이버맵식 통합 지도 열기">🗺️ 통합 지도</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="transfers" aria-label="공항·항구 ↔ 시내 환승 연결 열기">✈️·⚓ 공항/항구 환승</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="boards" aria-label="터미널·역 실무 보드와 장기주차 기준 열기">📋 역·터미널 실무 보드</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="weather" aria-label="통합 지도 실시간 기상 레이어 열기">🌧️ 기상</button><button type="button" class="attr-btn v6-hero-btn v14-hero-btn" data-v14open="gallery" aria-label="철도·버스·고속열차 실사 도감 열기">📸 실사 차량 도감</button><button type="button" class="attr-btn v6-hero-btn v10-fare-tool" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 금액·요금</button><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="radar" aria-label="실시간 열차 레이더 열기">⚡ 실시간 레이더</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="crowd" aria-label="칸별 혼잡도 현황 열기">🚋 혼잡도</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v8-passport-hero" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기">🛂 여권 분실·긴급</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="status" aria-label="5개국 운행 상태 램프 보드 열기">📡 운행 상태</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="rest" aria-label="역·터미널 휴식 공간 레이어 열기">🛋️ 휴식 공간</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
+      <div class="hero-tools"><button type="button" class="attr-btn v6-hero-btn v17-hero-btn" data-v17open="tools" aria-label="여행 도구 — 수하물·항공사 현황·팁·택스리펀드·지연 보상·출발 D-day·전자허가·통신·결제·알레르기·좌석 배치도·명당 가이드·비용 비교·면세 쇼핑·긴급 회화·여행 금고·사이즈 변환·4개국 비상약·짐 싸기·월별 옷차림 열기">🧳 여행 도구</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="map" aria-label="구글·네이버맵식 통합 지도 열기">🗺️ 통합 지도</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="transfers" aria-label="공항·항구 ↔ 시내 환승 연결 열기">✈️·⚓ 공항/항구 환승</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="boards" aria-label="터미널·역 실무 보드와 장기주차 기준 열기">📋 역·터미널 실무 보드</button><button type="button" class="attr-btn v6-hero-btn v15-hero-btn" data-v15open="weather" aria-label="통합 지도 실시간 기상 레이어 열기">🌧️ 기상</button><button type="button" class="attr-btn v6-hero-btn v14-hero-btn" data-v14open="gallery" aria-label="철도·버스·고속열차 실사 도감 열기">📸 실사 차량 도감</button><button type="button" class="attr-btn v6-hero-btn v10-fare-tool" data-v6open="fares" aria-label="요금 비교·패스 본전 계산기 열기">💳 금액·요금</button><button type="button" class="attr-btn v6-hero-btn v6-ticket-hero" data-v6open="ticket" aria-label="표 뽑는 법 단계별 애니메이션 가이드 열기">🎫 표 뽑는 법</button><button type="button" class="attr-btn v6-hero-btn" data-v6open="support" aria-label="분실물 센터·지연 증명 빠른 링크 열기">🧳 분실물·지연</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="radar" aria-label="실시간 열차 레이더 열기">⚡ 실시간 레이더</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn" data-v8open="crowd" aria-label="칸별 혼잡도 현황 열기">🚋 혼잡도</button><button type="button" class="attr-btn v6-hero-btn v8-hero-btn v8-passport-hero" data-v8open="passport" aria-label="여권 분실·긴급여권 발급 가이드 열기">🛂 여권 분실·긴급</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="status" aria-label="5개국 운행 상태 램프 보드 열기">📡 운행 상태</button><button type="button" class="attr-btn v6-hero-btn v9-hero-btn" data-v9open="rest" aria-label="역·터미널 휴식 공간 레이어 열기">🛋️ 휴식 공간</button><button type="button" class="attr-btn" data-v5attr="1" aria-label="출처·저작권·면책 안내 열기">⚖️ 출처·안내</button></div>
     </header>
 
     <div class="data-warn" id="dataWarn">⚠ 도시 노선 데이터(./data/서울.json)를 불러오지 못했습니다. XCV 서버·오프라인 번들에서 data 폴더를 확인해 주세요.</div>
@@ -4644,14 +4734,14 @@ textarea.v20-vinp { min-height: 64px; }
         <div class="v17-title" id="v17ModalTitle">🧳 여행 도구</div>
         <button type="button" class="v6-modal-x" data-v17close aria-label="여행 도구 닫기">✕</button>
       </div>
-      <div class="v17-sub">수하물·항공사 현황·팁·환급·지연 보상 + 출발 D-day·전자허가·로밍·DCC·알레르기 + 좌석 배치도·명당 가이드 + <b>비용 비교·면세 쇼핑·긴급 회화·오프라인 여행 금고</b> — <b>2026-12 공식 기준</b></div>
-      <div class="v17-tabs" role="tablist" aria-label="여행 도구 13가지 중 1~4 (기본 도구)">
+      <div class="v17-sub">수하물·항공사 현황·팁·환급·지연 보상 + 출발 D-day·전자허가·로밍·DCC·알레르기 + 좌석 배치도·명당 가이드 + 비용 비교·면세 쇼핑·긴급 회화·여행 금고 + <b>사이즈 변환·4개국 비상약·짐 싸기·월별 옷차림</b> — <b>2026-12 공식 기준</b></div>
+      <div class="v17-tabs" role="tablist" aria-label="여행 도구 17가지 중 1~4 (기본 도구)">
         <button type="button" class="v17-tab on" role="tab" aria-selected="true" data-v17tab="baggage" aria-label="항공사별 수하물 크기·무게 판정기"><i aria-hidden="true">🧳</i><span>수하물</span></button>
         <button type="button" class="v17-tab" role="tab" aria-selected="false" data-v17tab="status" aria-label="항공사·얼라이언스·터미널 최신 현황판"><i aria-hidden="true">🔄</i><span>항공사 현황</span></button>
         <button type="button" class="v17-tab" role="tab" aria-selected="false" data-v17tab="money" aria-label="해외 팁·택스리펀드·원화 계산기"><i aria-hidden="true">💵</i><span>팁·환급</span></button>
         <button type="button" class="v17-tab" role="tab" aria-selected="false" data-v17tab="claim" aria-label="지연·결항·분실 보상 청구 체크리스트"><i aria-hidden="true">🧾</i><span>지연 보상</span></button>
       </div>
-      <div class="v17-tabs v18-tabs2" role="tablist" aria-label="여행 도구 13가지 중 5~8 (출발·생활·결제·알레르기)">
+      <div class="v17-tabs v18-tabs2" role="tablist" aria-label="여행 도구 17가지 중 5~8 (출발·생활·결제·알레르기)">
         <button type="button" class="v17-tab v18-tab" role="tab" aria-selected="false" data-v18tab="dday" aria-label="출국 D-day 체크리스트와 전자여행허가·비자 공식 허브"><i aria-hidden="true">📅</i><span>출발·허가</span></button>
         <button type="button" class="v17-tab v18-tab" role="tab" aria-selected="false" data-v18tab="comm" aria-label="해외 로밍·eSIM 비교, 5개국 벌금·에티켓, 시차·막차 역산"><i aria-hidden="true">📶</i><span>통신·생활</span></button>
         <button type="button" class="v17-tab v18-tab" role="tab" aria-selected="false" data-v18tab="pay" aria-label="해외 결제 DCC 수수료 방지와 카드사별 해외 분실·정지 번호"><i aria-hidden="true">💳</i><span>결제·분실</span></button>
@@ -4665,6 +4755,12 @@ textarea.v20-vinp { min-height: 64px; }
         <button type="button" class="v17-tab v20-tab" role="tab" aria-selected="false" data-v20tab="duty" aria-label="면세·쇼핑 — 입국 세관 면세 한도 계산기와 4개국 명품·쇼핑 할인 가이드"><i aria-hidden="true">🛃</i><span>면세·쇼핑</span></button>
         <button type="button" class="v17-tab v20-tab" role="tab" aria-selected="false" data-v20tab="phrases" aria-label="긴급 회화 — 5개국 상황별 큰 글씨 회화와 현지어 듣기"><i aria-hidden="true">🗣️</i><span>긴급 회화</span></button>
         <button type="button" class="v17-tab v20-tab" role="tab" aria-selected="false" data-v20tab="vault" aria-label="여행 금고 — 오프라인 여행 메모 보관함"><i aria-hidden="true">🗂️</i><span>여행 금고</span></button>
+      </div>
+      <div class="v17-tabs v21-tabs5" role="tablist" aria-label="여행 도구 14~17번째 (사이즈 변환·4개국 비상약·짐 싸기·월별 옷차림)">
+        <button type="button" class="v17-tab v21-tab" role="tab" aria-selected="false" data-v21tab="size" aria-label="사이즈 변환 — 신발·상의·하의·반지의 KR·JP·US·UK·EU 변환"><i aria-hidden="true">👟</i><span>사이즈 변환</span></button>
+        <button type="button" class="v17-tab v21-tab" role="tab" aria-selected="false" data-v21tab="otc" aria-label="4개국 비상약 — 미국·독일·영국·일본 증상별 성분과 약국 제시 카드"><i aria-hidden="true">💊</i><span>4개국 비상약</span></button>
+        <button type="button" class="v17-tab v21-tab" role="tab" aria-selected="false" data-v21tab="pack" aria-label="짐 싸기 — 기내·위탁 자동 분류 체크리스트"><i aria-hidden="true">🎒</i><span>짐 싸기</span></button>
+        <button type="button" class="v17-tab v21-tab" role="tab" aria-selected="false" data-v21tab="outfit" aria-label="월별 옷차림 — 5개국 11도시 평년 기후와 옷차림 가이드"><i aria-hidden="true">🧥</i><span>월별 옷차림</span></button>
       </div>
       <div id="v17Body" class="v17-body" role="tabpanel" aria-label="여행 도구 내용"></div>
     </div>
@@ -16733,8 +16829,8 @@ window.__collabV9 = {
 
   <!-- ═══════════ v15 — 🗺️ 통합 지도 · ✈️⚓ 환승 · 📋 실무 보드 · 📡 SOS 모스부호 ═══════════ -->
   <script>
-  window.__COLLAB_VERSION = "v20";
-  document.documentElement.setAttribute("data-collab-version", "v20");
+  window.__COLLAB_VERSION = "v21";
+  document.documentElement.setAttribute("data-collab-version", "v21");
   </script>
   <script id="v15-data">
 window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"ll":[35.1938,129.0592],"z":10},"daegu":{"ll":[35.8598,128.5835],"z":10},"daejeon":{"ll":[36.3537,127.385],"z":12},"gwangju":{"ll":[35.1465,126.884],"z":11},"tokyo":{"ll":[35.6863,139.7243],"z":10},"osaka":{"ll":[34.6755,135.5125],"z":11},"kyoto":{"ll":[34.9728,135.7804],"z":10},"nagoya":{"ll":[35.1575,136.9344],"z":9},"fukuoka":{"ll":[33.5525,130.4666],"z":12},"sapporo":{"ll":[43.0573,141.3423],"z":12},"yokohama":{"ll":[35.4586,139.6054],"z":11},"kobe":{"ll":[34.675,135.1787],"z":11},"sendai":{"ll":[38.2583,140.8811],"z":12},"nyc":{"ll":[40.7183,-73.9502],"z":10},"chicago":{"ll":[41.8857,-87.6691],"z":10},"washingtondc":{"ll":[38.9014,-77.0405],"z":10},"boston":{"ll":[42.3451,-71.0817],"z":11},"sf":{"ll":[37.7794,-122.2653],"z":9},"la":{"ll":[34.0332,-118.2513],"z":10},"philadelphia":{"ll":[39.9478,-75.2224],"z":11},"atlanta":{"ll":[33.7661,-84.3859],"z":10},"miami":{"ll":[25.7897,-80.2412],"z":11},"london":{"ll":[51.5269,-0.1304],"z":10},"manchester":{"ll":[53.4782,-2.2524],"z":11},"glasgow":{"ll":[55.8622,-4.2752],"z":13},"newcastle":{"ll":[54.9853,-1.5201],"z":11},"birminghammersey":{"ll":[53.3728,-2.9426],"z":12},"sheffield":{"ll":[53.3826,-1.4388],"z":12},"edinburgh":{"ll":[55.9486,-3.2116],"z":12},"berlin":{"ll":[52.5103,13.3833],"z":10},"munich":{"ll":[48.1357,11.5636],"z":10},"frankfurt":{"ll":[50.1216,8.6463],"z":10},"hamburg":{"ll":[53.5703,10.0066],"z":10},"cologne":{"ll":[50.9248,6.9588],"z":10},"nuremberg":{"ll":[49.448,11.0646],"z":9},"stuttgart":{"ll":[48.7872,9.1881],"z":10},"dusseldorf":{"ll":[51.2378,6.8147],"z":10},"hannover":{"ll":[52.3715,9.7361],"z":10},"okinawa":{"ll":[26.2192,127.6958],"z":12},"hiroshima":{"ll":[34.392,132.454],"z":11},"kagoshima":{"ll":[31.5757,130.548],"z":12},"kumamoto":{"ll":[32.7958,130.7056],"z":13},"nagasaki":{"ll":[32.7526,129.8718],"z":13},"utsunomiya":{"ll":[36.558,139.9762],"z":12},"seattle":{"ll":[47.6082,-122.2977],"z":10},"portland":{"ll":[45.5201,-122.6754],"z":10},"denver":{"ll":[39.7012,-104.9781],"z":10},"dallas":{"ll":[32.8558,-96.7985],"z":10},"sandiego":{"ll":[32.7173,-117.1136],"z":11},"saltlake":{"ll":[40.7223,-111.8968],"z":11},"nottingham":{"ll":[52.9434,-1.1782],"z":12},"blackpool":{"ll":[53.8493,-3.0518],"z":11},"belfast":{"ll":[54.647,-5.8773],"z":10},"dresden":{"ll":[51.0531,13.746],"z":11},"leipzig":{"ll":[51.3457,12.3804],"z":9},"bremen":{"ll":[53.0794,8.8372],"z":12},"karlsruhe":{"ll":[49.0058,8.4036],"z":11},"dortmund":{"ll":[51.5217,7.4697],"z":12}},"gateways":[{"id":"icn","ccy":"kr","kind":"airport","code":"ICN","ko":"인천국제공항","nat":"Incheon International Airport","city":"seoul","ll":[37.4602,126.4407],"addr":"인천 중구 공항로 272 (T1·T2)","official":"https://www.airport.kr/","station":"인천공항1터미널","hub":"서울역","hubStation":"서울역","note":"T1·T2 · 공항철도(AREX)·KTX 서울역 연계 · 24시간","transfers":[{"mode":"AREX 직통열차","to":"서울역","mins":43,"fare":13000,"badge":"공식","note":"무정차 43분(T1)·51분(T2) · 어른 13,000원(정상운임 18,500원) · 전 좌석 지정석 · 서울역 도심공항터미널","src":"https://www.airportrailroad.com/train/express/introduce","jump":{"city":"seoul","from":"인천공항1터미널","to":"서울역"}},{"mode":"AREX 일반열차","to":"서울역","mins":59,"fare":4750,"badge":"공식","note":"14개 역 정차 · 교통카드 4,750원(T1)·5,350원(T2) · 일부 열차 2~6분 추가","src":"https://www.airportrailroad.com/","jump":{"city":"seoul","from":"인천공항1터미널","to":"서울역"}},{"mode":"공항 리무진버스","to":"서울 도심","mins":70,"fare":17000,"badge":"추정","note":"지역·노선별 상이(약 60~90분) · 2026 요금은 공식 노선 안내 확인","src":"https://www.airport.kr/"}]},{"id":"gmp","ccy":"kr","kind":"airport","code":"GMP","ko":"김포국제공항","nat":"Gimpo International Airport","city":"seoul","ll":[37.5583,126.7906],"addr":"서울 강서구 하늘길 76","official":"https://www.airport.co.kr/gimpo/","station":"김포공항","hub":"서울역","hubStation":"서울역","note":"국내선 중심 · 5·9호선·공항철도·김포골드 · 도심 접근성 높음","transfers":[{"mode":"공항철도 일반열차","to":"서울역","mins":22,"fare":4750,"badge":"추정","note":"김포공항→서울역 무정차 직통은 운행하지 않음 · 일반열차 22분 내외 · 교통카드 운임 확인","src":"https://www.airportrailroad.com/","jump":{"city":"seoul","from":"김포공항","to":"서울역"}},{"mode":"5호선·9호선","to":"여의도·강남","mins":35,"fare":1550,"badge":"공식","note":"수도권 통합환승 기본요금 ₩1,550(10km) · 5km마다 ₩100 · 9호선 여의도 10분·강남 35분 내외","src":"https://www.seoulmetro.co.kr/","jump":{"city":"seoul","from":"김포공항","to":"여의도"}},{"mode":"공항 리무진버스","to":"서울 도심","mins":50,"fare":8000,"badge":"추정","note":"노선별 상이 · 2026 요금은 공식 안내 확인","src":"https://www.airport.co.kr/gimpo/"}]},{"id":"pus","ccy":"kr","kind":"airport","code":"PUS","ko":"부산 김해국제공항","nat":"Busan Gimhae International Airport","city":"busan","ll":[35.1796,128.9382],"addr":"부산 강서구 공항진입로 108","official":"https://www.airport.co.kr/gimhae/","station":null,"hub":"부산역","hubStation":"부산역","note":"부산김해경전철 공항역 · 사상(2호선)·대저(3호선) 환승","transfers":[{"mode":"경전철+도시철도","to":"부산역","mins":32,"fare":1800,"badge":"공식","note":"공항역→사상(경전철)→서면(2호선)→부산역(1호선) · 환승 2회 · 어른 교통카드 1,800원(광역환승 30분 내 2회)","src":"https://www.bglrt.com/","jump":{"city":"busan","from":"사상","to":"부산역"}},{"mode":"경전철→사상","to":"사상역","mins":7,"fare":1600,"badge":"공식","note":"공항역→사상 약 7분 · 어른 교통카드 1,600원(1회용 1,700원)","src":"https://www.bglrt.com/","jump":{"city":"busan","from":"사상","to":"서면"}},{"mode":"리무진·시내버스","to":"부산 도심","mins":40,"fare":1550,"badge":"추정","note":"307번(해운대 방면)·1009번(급행) 등 국제선 청사 정차 · 일반버스 교통카드 1,550원","src":"https://www.airport.co.kr/gimhae/"}]},{"id":"busanport","ccy":"kr","kind":"port","code":"부산항","ko":"부산항 국제여객터미널","nat":"Busan Port International Passenger Terminal","city":"busan","ll":[35.1043,129.0415],"addr":"부산 동구 충장대로 206","official":"https://www.busanpa.com/bpt/","station":null,"hub":"부산역","hubStation":"부산역","note":"국제 크루즈·페리 · 부산역과 보행데크(무빙워크) 연결","transfers":[{"mode":"도보","to":"부산역","mins":12,"fare":0,"badge":"공식","note":"부산역사 10번 출입구 → 무빙워크 → 부산항 보행데크 → 약 10~15분","src":"https://www.busanpa.com/bpt/index.bpa?menuCd=DOM_000000401008000000"},{"mode":"택시","to":"부산역","mins":5,"fare":5000,"badge":"추정","note":"2km 내외 · 기본요금·시간대별 할증에 따라 달라짐","src":"https://www.busanpa.com/bpt/"},{"mode":"지하철 1호선 초량역","to":"초량역","mins":20,"fare":1400,"badge":"공식","note":"초량역 6번 출구 → 횡단보도 → 도보 약 20분 · 부산 도시철도 기본요금","src":"https://www.humetro.busan.kr/","jump":{"city":"busan","from":"부산역","to":"초량"}}]},{"id":"incheonport","ccy":"kr","kind":"port","code":"인천항","ko":"인천항 국제여객터미널","nat":"Incheon Port International Passenger Terminal","city":"seoul","ll":[37.4527,126.6001],"addr":"인천 중구 제물량로 195","official":"https://www.icpa.or.kr/","station":"인천","hub":"인천역","hubStation":"인천","note":"인천항연안여객터미널(제주·백령도)과 인접 · 인천역 연결","transfers":[{"mode":"도보·버스","to":"인천역","mins":15,"fare":1550,"badge":"추정","note":"인천역에서 약 2.5km · 시내버스 10분 내외(교통카드 1,550원) · 도보 30분 내외","src":"https://www.icpa.or.kr/","jump":{"city":"seoul","from":"인천","to":"서울역"}},{"mode":"1호선·수인분당선","to":"서울역","mins":65,"fare":1550,"badge":"추정","note":"인천역→서울역(1호선 급행 기준 약 55~65분) · 수도권 통합환승 기본요금","src":"https://www.seoulmetro.co.kr/","jump":{"city":"seoul","from":"인천","to":"서울역"}}]},{"id":"hnd","ccy":"jp","kind":"airport","code":"HND","ko":"하네다공항","nat":"羽田空港 (Tokyo Haneda)","city":"tokyo","ll":[35.5494,139.7798],"addr":"東京都大田区羽田空港","official":"https://tokyo-haneda.com/","station":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","hub":"시나가와 (品川)","hubStation":"시나가와 (品川)","note":"T1·T2·T3 · 게이큐 공항선·도쿄 모노레일","transfers":[{"mode":"게이큐 공항선","to":"시나가와 (品川)","mins":11,"fare":330,"badge":"공식","note":"T3→시나가와 11분(T1·T2 14분) · 어른 ¥330 · 아사쿠사 관통 ¥610","src":"https://www.haneda-tokyo-access.com/en/ride/fares.html","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"시나가와 (品川)"}},{"mode":"도쿄 모노레일","to":"하마마쓰초 (浜松町)","mins":13,"fare":520,"badge":"공식","note":"공항 쾌속 13분 · 어른 ¥520 · 주말·공휴일 야마노테선 연계 할인권 ¥590","src":"https://www.tokyo-monorail.co.jp/","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"하마마쓰초 (浜松町)"}},{"mode":"게이큐+JR(시나가와 환승)","to":"도쿄 (東京)","mins":32,"fare":540,"badge":"공식","note":"게이큐→시나가와→JR 야마노테선 · 약 30~32분 · ¥540","src":"https://www.haneda-tokyo-access.com/en/ride/fares.html","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"도쿄 (東京)"}},{"mode":"공항 리무진버스","to":"신주쿠 (新宿)","mins":48,"fare":1400,"badge":"공식","note":"트래픽에 따라 40~55분 · 어른 ¥1,400 · 도쿄역행 ¥1,200","src":"https://www.limousinebus.co.jp/","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"신주쿠 (新宿)"}}]},{"id":"nrt","ccy":"jp","kind":"airport","code":"NRT","ko":"나리타공항","nat":"成田国際空港 (Narita)","city":"tokyo","ll":[35.772,140.3929],"addr":"千葉県成田市","official":"https://www.narita-airport.jp/","station":"나리타 공항 제1터미널 (成田空港第1ターミナル)","hub":"우에노 (上野)","hubStation":"우에노 (上野)","note":"T1·T2·T3 · 스카이라이너(게이세이)·N'EX(JR)","transfers":[{"mode":"스카이라이너(게이세이)","to":"닛포리·우에노","mins":36,"fare":2580,"badge":"공식","note":"닛포리 36~40분·게이세이 우에노 41분 · ¥2,580(온라인 ¥2,310) · 전 좌석 지정석","src":"https://www.keisei.co.jp/keisei/tetudou/skyliner/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"우에노 (上野)"}},{"mode":"N'EX(JR)","to":"도쿄 (東京)","mins":53,"fare":3140,"badge":"공식","note":"도쿄역 최단 53분 · ¥3,140(그린차 ¥3,910) · 시나가와·시부야·신주쿠 ¥3,330","src":"https://www.jreast.co.jp/multi/nex/tickets/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"도쿄 (東京)"}},{"mode":"N'EX(JR)","to":"신주쿠 (新宿)","mins":80,"fare":3330,"badge":"공식","note":"환승 없음 · 약 75~100분 · ¥3,330","src":"https://www.jreast.co.jp/multi/nex/tickets/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"신주쿠 (新宿)"}},{"mode":"TYO-NRT 공항버스","to":"도쿄역·긴자","mins":65,"fare":1500,"badge":"추정","note":"교통 상황에 따라 약 65분 · 일반 ¥1,500 · 심야 ¥3,000(요금은 운행사 확인)","src":"https://www.narita-airport.jp/"}]},{"id":"kix","ccy":"jp","kind":"airport","code":"KIX","ko":"간사이국제공항","nat":"関西国際空港 (Kansai)","city":"osaka","ll":[34.4347,135.244],"addr":"大阪府泉佐野市","official":"https://www.kansai-airport.or.jp/","station":"간사이 공항 (関西空港)","hub":"난바 (難波)","hubStation":"난바 (難波)","note":"T1·T2 · 난카이 라피트·공항급행·JR 하루카","transfers":[{"mode":"난카이 라피트","to":"난바 (難波)","mins":34,"fare":1410,"badge":"공식","note":"최단 34분 · 디지털 티켓 ¥1,410(정규 기본 ¥970+특급 ¥700) · 슈퍼시트 ¥1,590 · 전 좌석 지정석","src":"https://www.nankai.co.jp/en_railway/traffic/express/rapit.html","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"난바 (難波)"}},{"mode":"난카이 공항급행","to":"난바 (難波)","mins":45,"fare":970,"badge":"공식","note":"약 45분 · 기본운임 약 ¥970(특급권 불필요) · 좌석 지정 없음","src":"https://www.nankai.co.jp/en_railway/access-timetable","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"난바 (難波)"}},{"mode":"JR 하루카","to":"신오사카 (新大阪)","mins":50,"fare":2900,"badge":"추정","note":"약 50분 · 특급권+운임 별도 · 2026 요금은 JR서일본 공식 확인","src":"https://www.westjr.co.jp/","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"신오사카 (新大阪)"}}]},{"id":"fuk","ccy":"jp","kind":"airport","code":"FUK","ko":"후쿠오카공항","nat":"福岡空港 (Fukuoka)","city":"fukuoka","ll":[33.5859,130.4507],"addr":"福岡県福岡市博多区","official":"https://www.fukuoka-airport.jp/","station":"후쿠오카공항 (福岡空港)","hub":"하카타 (博多)","hubStation":"하카타 (博多)","note":"지하철 공항선 국내선 터미널 직결 · 국제선→국내선 무료 셔틀 10~15분","transfers":[{"mode":"지하철 공항선","to":"하카타 (博多)","mins":5,"fare":260,"badge":"공식","note":"5분 · 어른 ¥260(구간제) · 국내선 터미널 지하 직결","src":"http://access.jal.co.jp/en/dom/japan/fuk/fuk_00.html","jump":{"city":"fukuoka","from":"후쿠오카공항 (福岡空港)","to":"하카타 (博多)"}},{"mode":"지하철 공항선","to":"덴진 (天神)","mins":11,"fare":260,"badge":"공식","note":"11분 · 어른 ¥260","src":"http://access.jal.co.jp/en/dom/japan/fuk/fuk_00.html","jump":{"city":"fukuoka","from":"후쿠오카공항 (福岡空港)","to":"덴진 (天神)"}},{"mode":"국제선↔국내선 셔틀버스","to":"국내선 터미널","mins":12,"fare":0,"badge":"공식","note":"무료 셔틀 약 10~15분 · 지하철은 국내선 터미널에서만 탑승","src":"https://www.fukuoka-airport.jp/"}]},{"id":"cts","ccy":"jp","kind":"airport","code":"CTS","ko":"신치토세공항","nat":"新千歳空港 (New Chitose)","city":"sapporo","ll":[42.7752,141.6923],"addr":"北海道千歳市","official":"https://www.new-chitose-airport.jp/","station":null,"hub":"삿포로 (札幌)","hubStation":"삿포로 (札幌)","note":"JR 쾌속 에어포트 삿포로 직결 · 앱 내 삿포로 지하철 노선과는 별도 JR","transfers":[{"mode":"JR 쾌속 에어포트","to":"삿포로 (札幌)","mins":37,"fare":1230,"badge":"추정","note":"최속 33분·쾌속 37분 · 기본운임 약 ¥1,230(2026 JR홋카이도 확인) · IC카드 이용 가능","src":"https://www.jrhokkaido.co.jp/global/english/travel/airport.html"},{"mode":"JR 쾌속 에어포트","to":"오타루","mins":73,"fare":1400,"badge":"추정","note":"최속 73분 · 일부 직통 운행","src":"https://www.jrhokkaido.co.jp/global/english/travel/airport.html"}]},{"id":"ngo","ccy":"jp","kind":"airport","code":"NGO","ko":"주부국제공항","nat":"中部国際空港 セントレア (Chubu Centrair)","city":"nagoya","ll":[34.8584,136.8054],"addr":"愛知県常滑市","official":"https://www.centrair.jp/","station":null,"hub":"나고야 (名古屋)","hubStation":"나고야 (名古屋)","note":"메이테쓰 뮤스카이 직결 · 철도역은 名鉄名古屋","transfers":[{"mode":"메이테쓰 뮤스카이","to":"나고야 (名古屋)","mins":28,"fare":1430,"badge":"추정","note":"최속 28분 · 특급 μSKY 약 ¥1,430(특급권 포함) · 2026 요금은 메이테쓰 확인","src":"https://www.meitetsu.co.jp/"},{"mode":"메이테쓰 일반 특급","to":"나고야 (名古屋)","mins":35,"fare":890,"badge":"추정","note":"약 35분 · 특급권 별도","src":"https://www.meitetsu.co.jp/"}]},{"id":"oka","ccy":"jp","kind":"airport","code":"OKA","ko":"나하공항","nat":"那覇空港 (Naha)","city":"okinawa","ll":[26.1958,127.6459],"addr":"沖縄県那覇市","official":"https://www.naha-airport.co.jp/","station":"나하 공항 (那覇空港)","hub":"겐초마에 (県庁前)","hubStation":"겐초마에 (県庁前)","note":"유이레일(沖縄ゆいレール) 직결","transfers":[{"mode":"유이레일","to":"겐초마에 (県庁前)","mins":13,"fare":260,"badge":"추정","note":"약 13분 · ¥260 내외 · 국제거리方向","src":"https://www.yui-rail.co.jp/","jump":{"city":"okinawa","from":"나하 공항 (那覇空港)","to":"겐초마에 (県庁前)"}},{"mode":"유이레일","to":"슈리 (首里)","mins":27,"fare":340,"badge":"추정","note":"약 27분 · ¥340 내외","src":"https://www.yui-rail.co.jp/"}]},{"id":"yokohama_port","ccy":"jp","kind":"port","code":"요코하마항","ko":"요코하마항 오산바시 국제여객터미널","nat":"横浜港 大さん橋国際客船ターミナル","city":"yokohama","ll":[35.4517,139.648],"addr":"神奈川県横浜市中区海岸通1-1-4","official":"https://osanbashi.jp/","station":"니혼오도리 (日本大通り)","hub":"니혼오도리 (日本大通り)","hubStation":"니혼오도리 (日本大通り)","note":"대형 크루즈 발착 · 미나토미라이선 니혼오도리역 도보","transfers":[{"mode":"도보","to":"니혼오도리 (日本大通り)","mins":10,"fare":0,"badge":"추정","note":"미나토미라이선 니혼오도리역에서 도보 약 8~10분","src":"https://osanbashi.jp/","jump":{"city":"yokohama","from":"니혼오도리 (日本大通り)","to":"요코하마 (横浜)"}},{"mode":"버스·택시","to":"사쿠라기초 (桜木町)","mins":10,"fare":600,"badge":"추정","note":"버스 약 10분 · 택시 기본요금 수준","src":"https://osanbashi.jp/"}]},{"id":"osakaport","ccy":"jp","kind":"port","code":"오사카항","ko":"오사카항 국제페리터미널","nat":"大阪港国際フェリーターミナル","city":"osaka","ll":[34.654,135.432],"addr":"大阪府大阪市港区海岸通3-9-6","official":"https://www.pref.osaka.lg.jp/","station":"오사카코 (大阪港)","hub":"오사카코 (大阪港)","hubStation":"오사카코 (大阪港)","note":"오사카메트로 중앙선 오사카코역 도보 약 10분","transfers":[{"mode":"도보","to":"오사카코 (大阪港)","mins":10,"fare":0,"badge":"추정","note":"오사카메트로 중앙선 오사카코역 1번 출구 도보 약 10분","src":"https://www.osaka-info.jp/","jump":{"city":"osaka","from":"오사카코 (大阪港)","to":"우메다 (梅田)"}}]},{"id":"jfk","ccy":"us","kind":"airport","code":"JFK","ko":"존 F. 케네디 국제공항","nat":"John F. Kennedy International Airport","city":"nyc","ll":[40.6413,-73.7781],"addr":"Queens, NY 11430","official":"https://www.jfkairport.com/","station":"JFK 공항 (JFK Airport)","hub":"34번가–펜 스테이션 (34 St–Penn Station)","hubStation":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))","note":"T1~T8 · AirTrain으로 Jamaica/Howard Beach 연결 · 맨해튼행 철도","transfers":[{"mode":"AirTrain + LIRR","to":"펜 스테이션","mins":45,"fare":14,"badge":"공식","note":"Jamaica역 환승 · AirTrain $8.75 + LIRR CityTicket 오프피크 $5.25(피크 $7.25) · 약 45~55분","src":"https://www.jfkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}},{"mode":"AirTrain + 지하철","to":"미드타운 맨해튼","mins":70,"fare":11.75,"badge":"공식","note":"AirTrain $8.75 + 서브웨이 $3.00(E/A선) · 약 60~75분 · 가장 저렴","src":"https://www.jfkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"그랜드 센트럴–42번가 (Grand Central–42 St)"}},{"mode":"옐로우 택시","to":"맨해튼","mins":50,"fare":70,"badge":"공식","note":"맨해튼행 정액 $70 + 톨·할증·팁 별도 · 교통에 따라 40~70분","src":"https://www.jfkairport.com/transportation/taxis","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}}]},{"id":"ewr","ccy":"us","kind":"airport","code":"EWR","ko":"뉴어크 리버티 국제공항","nat":"Newark Liberty International Airport","city":"nyc","ll":[40.6895,-74.1745],"addr":"Newark, NJ 07114","official":"https://www.newarkairport.com/","station":"뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))","hub":"펜 스테이션","hubStation":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))","note":"NJ · AirTrain + NJ Transit으로 뉴욕 펜 스테이션 직결","transfers":[{"mode":"AirTrain + NJ Transit","to":"뉴욕 펜 스테이션","mins":30,"fare":17.25,"badge":"공식","note":"AirTrain+열차 통합 $17.25 · 약 30분 · 앱/역 발매기에서 사전 구매(차내 $5 할증)","src":"https://www.newarkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}},{"mode":"NJ Transit + PATH","to":"WTC","mins":50,"fare":15.3,"badge":"공식","note":"뉴어크 펜 스테이션에서 PATH 환승 · 약 45~55분 · $15.30","src":"https://www.newarkairport.com/transportation/public-transport"}]},{"id":"lga","ccy":"us","kind":"airport","code":"LGA","ko":"라과디아 공항","nat":"LaGuardia Airport","city":"nyc","ll":[40.7769,-73.874],"addr":"Queens, NY 11371","official":"https://www.laguardiaairport.com/","station":"라과디아 공항 (LaGuardia (LGA))","hub":"그랜드 센트럴–42번가","hubStation":"그랜드 센트럴–42번가 (Grand Central–42 St)","note":"지하철 직결 없음 · 무료 Q70 버스로 서브웨이/라과디아 연계","transfers":[{"mode":"Q70 무료버스 + 지하철","to":"미드타운 맨해튼","mins":50,"fare":3.0,"badge":"공식","note":"Q70은 무료(B·C 터미널) · 서브웨이 $3.00(OMNY) · 약 45~60분","src":"https://www.laguardiaairport.com/transportation/public-transport","jump":{"city":"nyc","from":"라과디아 공항 (LaGuardia (LGA))","to":"그랜드 센트럴–42번가 (Grand Central–42 St)"}},{"mode":"택시","to":"맨해튼","mins":35,"fare":45,"badge":"추정","note":"미터 요금 + 공항 할증 $5 · 톨·팁 별도 · 교통에 따라 변동","src":"https://www.laguardiaairport.com/transportation/taxis"}]},{"id":"bos","ccy":"us","kind":"airport","code":"BOS","ko":"보스턴 로건 국제공항","nat":"Boston Logan International Airport","city":"boston","ll":[42.3656,-71.0096],"addr":"Boston, MA 02128","official":"https://www.massport.com/logan-airport/","station":"에어포트 (Airport)","hub":"사우스 스테이션 (South Station)","hubStation":"사우스 스테이션 (South Station)","note":"Silver Line SL1(무료)·블루라인 · 사우스 스테이션 연결","transfers":[{"mode":"Silver Line SL1","to":"사우스 스테이션 (South Station)","mins":20,"fare":0,"badge":"공식","note":"공항에서 탑승 무료 · 약 15~25분 · 레드라인·통근열차 환승","src":"https://www.mbta.com/destinations/logan-airport","jump":{"city":"boston","from":"에어포트 (Airport)","to":"사우스 스테이션 (South Station)"}},{"mode":"블루라인","to":"다운타운","mins":12,"fare":2.4,"badge":"추정","note":"무료 Massport 셔틀로 Airport역 → 블루라인 · 지하철 기본요금 수준","src":"https://www.mbta.com/destinations/logan-airport","jump":{"city":"boston","from":"에어포트 (Airport)","to":"스테이트 (State)"}}]},{"id":"ord","ccy":"us","kind":"airport","code":"ORD","ko":"시카고 오헤어 국제공항","nat":"Chicago O'Hare International Airport","city":"chicago","ll":[41.9742,-87.9073],"addr":"Chicago, IL 60666","official":"https://www.flychicago.com/ohare/","station":"오헤어 (O'Hare)","hub":"잭슨 (Jackson)","hubStation":"잭슨 (Jackson)","note":"CTA 블루라인 24시간 · 다운타운 직결","transfers":[{"mode":"CTA 블루라인","to":"다운타운 (잭슨)","mins":45,"fare":5.0,"badge":"공식","note":"24시간 운행 · 약 40~45분 · O'Hare 승차 $5.00(Ventra/컨택리스)","src":"https://www.transitchicago.com/airports/default.aspx","jump":{"city":"chicago","from":"오헤어 (O'Hare)","to":"잭슨 (Jackson)"}}]},{"id":"sfo","ccy":"us","kind":"airport","code":"SFO","ko":"샌프란시스코 국제공항","nat":"San Francisco International Airport","city":"sf","ll":[37.6213,-122.379],"addr":"San Francisco, CA 94128","official":"https://www.flysfo.com/","station":null,"hub":"파월 스트리트 (Powell Street)","hubStation":"파월 스트리트 (Powell Street)","note":"BART 직결(국제선 터미널) · 다운타운까지 약 30분","transfers":[{"mode":"BART","to":"다운타운 (파월 스트리트)","mins":30,"fare":10.25,"badge":"추정","note":"국제선 터미널 내 BART역 · 약 30분 · 거리 요금제(2026 요금은 BART 확인)","src":"https://www.bart.gov/guide/airport/sfo"}]},{"id":"lax","ccy":"us","kind":"airport","code":"LAX","ko":"로스앤젤레스 국제공항","nat":"Los Angeles International Airport","city":"la","ll":[33.9416,-118.4085],"addr":"Los Angeles, CA 90045","official":"https://www.flylax.com/","station":null,"hub":"유니언 스테이션 (Union Station)","hubStation":"유니언 스테이션 (Union Station)","note":"FlyAway 버스로 유니언 스테이션 직결 · LAX/Metro Transit Center 연결 개통 진행","transfers":[{"mode":"FlyAway 버스","to":"유니언 스테이션 (Union Station)","mins":50,"fare":12.0,"badge":"추정","note":"교통에 따라 35~70분 · 요금은 LAWA 공식 확인 · 24시간 운행","src":"https://www.flylax.com/flyaway-bus"},{"mode":"택시·라이드셰어","to":"다운타운","mins":40,"fare":55,"badge":"추정","note":"교통에 따라 30~70분 · 시간대별 요금 변동","src":"https://www.flylax.com/"}]},{"id":"iad","ccy":"us","kind":"airport","code":"IAD","ko":"워싱턴 덜레스 국제공항","nat":"Washington Dulles International Airport","city":"washingtondc","ll":[38.9531,-77.4565],"addr":"Dulles, VA 20166","official":"https://www.flydulles.com/","station":"워싱턴 덜레스 국제공항 (Washington Dulles International Airport)","hub":"메트로 센터 (Metro Center)","hubStation":"메트로 센터 (Metro Center)","note":"WMATA 실버라인 직결 · 다운타운까지 약 50분","transfers":[{"mode":"Metro 실버라인","to":"메트로 센터 (Metro Center)","mins":50,"fare":3.9,"badge":"추정","note":"약 50분 · WMATA 거리 요금제(피크·거리별 상이) · 2026 요금은 WMATA 확인","src":"https://www.wmata.com/service/airports/","jump":{"city":"washingtondc","from":"워싱턴 덜레스 국제공항 (Washington Dulles International Airport)","to":"메트로 센터 (Metro Center)"}}]},{"id":"portmiami","ccy":"us","kind":"port","code":"PortMiami","ko":"포트마이애미 크루즈터미널","nat":"PortMiami Cruise Terminals","city":"miami","ll":[25.7743,-80.186],"addr":"1015 N America Way, Miami, FL 33132","official":"https://www.miamidade.gov/portmiami/","station":null,"hub":"다운타운 마이애미","hubStation":null,"note":"크루즈 터미널 A~J · 택시·셔틀·버스","transfers":[{"mode":"택시","to":"다운타운 마이애미","mins":15,"fare":18,"badge":"추정","note":"약 15분 · 미터 요금 + 항만 할증 수준","src":"https://www.miamidade.gov/portmiami/"},{"mode":"셔틀·버스","to":"다운타운 마이애미","mins":25,"fare":3,"badge":"추정","note":"터미널별 셔틀·대중버스 상이 · 현장 안내 확인","src":"https://www.miamidade.gov/portmiami/"}]},{"id":"manhattan_cruise","ccy":"us","kind":"port","code":"NYC Cruise","ko":"맨해튼 크루즈터미널","nat":"Manhattan Cruise Terminal (Pier 88–90)","city":"nyc","ll":[40.7685,-73.995],"addr":"12th Ave & W 48th St, New York, NY","official":"https://www.nycruise.com/","station":null,"hub":"타임스 스퀘어–42번가","hubStation":"타임스 스퀘어–42번가 (Times Sq–42 St)","note":"Pier 88–90 · 미드타운 12번가","transfers":[{"mode":"도보+지하철","to":"타임스 스퀘어–42번가","mins":20,"fare":3.0,"badge":"추정","note":"12번가 도보 약 12분 + 서브웨이 1정거장/도보 · 서브웨이 $3.00","src":"https://www.nycruise.com/"},{"mode":"택시","to":"미드타운","mins":10,"fare":15,"badge":"추정","note":"약 10분 · 미터 요금","src":"https://www.nycruise.com/"}]},{"id":"lhr","ccy":"uk","kind":"airport","code":"LHR","ko":"히드로공항","nat":"London Heathrow Airport","city":"london","ll":[51.47,-0.4543],"addr":"Hounslow, TW6","official":"https://www.heathrow.com/","station":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","hub":"패딩턴 (Paddington)","hubStation":"패딩턴 (Paddington)","note":"T2·T3·T4·T5 · Elizabeth line·Heathrow Express·Piccadilly line","transfers":[{"mode":"Elizabeth line","to":"패딩턴 (Paddington)","mins":30,"fare":14.6,"badge":"공식","note":"약 28~30분 · Zone 1행 £15.50(2026-03 개정) · 패딩턴 £14.60 · 컨택리스/Oyster","src":"https://tfl.gov.uk/modes/elizabeth-line/","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"패딩턴 (Paddington)"}},{"mode":"Heathrow Express","to":"패딩턴 (Paddington)","mins":15,"fare":26.0,"badge":"공식","note":"15분 직행 · 당일 £26(30일+ 사전예약 £10~) · 데일리 캡 제외","src":"https://www.heathrowexpress.com/ticket-fares","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"패딩턴 (Paddington)"}},{"mode":"Piccadilly line","to":"킹스크로스","mins":55,"fare":5.9,"badge":"공식","note":"약 50~60분 · Zone 1행 £5.90(전 시간) · 가장 저렴","src":"https://tfl.gov.uk/maps/track/tube","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"킹스크로스 (King's Cross St. Pancras)"}}]},{"id":"lgw","ccy":"uk","kind":"airport","code":"LGW","ko":"개트윅공항","nat":"London Gatwick Airport","city":"london","ll":[51.1537,-0.1821],"addr":"Horley, RH6 0NP","official":"https://www.gatwickairport.com/","station":"개트윅 공항 (Gatwick Airport)","hub":"빅토리아 (Victoria)","hubStation":"빅토리아 (Victoria)","note":"North·South 터미널 · Southern/Thameslink·Gatwick Express","transfers":[{"mode":"Southern / Thameslink","to":"빅토리아 (Victoria)","mins":40,"fare":10.7,"badge":"공식","note":"약 35~45분 · 오프피크 £10.70(피크 £19.20) · 컨택리스/Oyster","src":"https://tfl.gov.uk/","jump":{"city":"london","from":"개트윅 공항 (Gatwick Airport)","to":"빅토리아 (Victoria)"}},{"mode":"Gatwick Express","to":"빅토리아 (Victoria)","mins":30,"fare":24.0,"badge":"공식","note":"약 30분 무정차 · £24 · 데일리 캡 제외","src":"https://www.gatwickexpress.com/","jump":{"city":"london","from":"개트윅 공항 (Gatwick Airport)","to":"빅토리아 (Victoria)"}}]},{"id":"stn","ccy":"uk","kind":"airport","code":"STN","ko":"스탠스테드공항","nat":"London Stansted Airport","city":"london","ll":[51.885,0.235],"addr":"Stansted, CM24 1QW","official":"https://www.stanstedairport.com/","station":null,"hub":"리버풀 스트리트 (Liverpool Street)","hubStation":"리버풀 스트리트 (Liverpool Street)","note":"Stansted Express · 사전예약 할인","transfers":[{"mode":"Stansted Express","to":"리버풀 스트리트 (Liverpool Street)","mins":48,"fare":21.0,"badge":"공식","note":"약 47~50분 · 오프피크 £21(피크 £23) · 사전예약 £9.90~ · Oyster 불가(컨택리스 가능)","src":"https://www.stanstedairport.com/getting-to-and-from/by-stansted-express/"}]},{"id":"ltn","ccy":"uk","kind":"airport","code":"LTN","ko":"루턴공항","nat":"London Luton Airport","city":"london","ll":[51.8747,-0.3683],"addr":"Luton, LU2 9LY","official":"https://www.london-luton.co.uk/","station":null,"hub":"세인트 판크라스","hubStation":null,"note":"DART 셔틀 + Luton Airport Express/Thameslink","transfers":[{"mode":"Luton Airport Express + DART","to":"세인트 판크라스","mins":32,"fare":10.0,"badge":"공식","note":"DART 3분 + 기차 약 29분 · 사전예약 £10~(현장 요금 상이) · DART 단독 £4.90","src":"https://www.london-luton.co.uk/to-and-from-lla/use-our-farefinder"}]},{"id":"lcy","ccy":"uk","kind":"airport","code":"LCY","ko":"런던 시티 공항","nat":"London City Airport","city":"london","ll":[51.5048,0.0495],"addr":"London E16 2PX","official":"https://www.londoncityairport.com/","station":"런던 시티 공항 (London City Airport)","hub":"뱅크 (Bank)","hubStation":"뱅크 (Bank)","note":"DLR 직결 · 도심까지 최단","transfers":[{"mode":"DLR","to":"뱅크 (Bank)","mins":22,"fare":3.3,"badge":"공식","note":"약 20~25분 · 오프피크 £3.30(피크 £3.90) · 컨택리스/Oyster","src":"https://tfl.gov.uk/modes/dlr/","jump":{"city":"london","from":"런던 시티 공항 (London City Airport)","to":"뱅크 (Bank)"}}]},{"id":"man","ccy":"uk","kind":"airport","code":"MAN","ko":"맨체스터 공항","nat":"Manchester Airport","city":"manchester","ll":[53.3537,-2.275],"addr":"Manchester M90 1QX","official":"https://www.manchesterairport.co.uk/","station":"맨체스터 공항 (Manchester Airport)","hub":"피카딜리 (Piccadilly)","hubStation":"피카딜리 (Piccadilly)","note":"기차·Metrolink 트램으로 피카딜리 연결","transfers":[{"mode":"Northern / TransPennine 기차","to":"피카딜리 (Piccadilly)","mins":18,"fare":6.0,"badge":"추정","note":"약 15~20분 · 2026 요금은 National Rail 확인","src":"https://www.manchesterairport.co.uk/to-and-from/","jump":{"city":"manchester","from":"맨체스터 공항 (Manchester Airport)","to":"피카딜리 (Piccadilly)"}},{"mode":"Metrolink 트램","to":"피카딜리 가든스","mins":45,"fare":3.8,"badge":"추정","note":"약 45분 · 요금은 Transport for Greater Manchester 확인","src":"https://www.manchesterairport.co.uk/to-and-from/"}]},{"id":"portsmouth","ccy":"uk","kind":"port","code":"Portsmouth","ko":"포츠머스 국제항","nat":"Portsmouth International Port","city":null,"ll":[50.812,-1.092],"addr":"Portsmouth PO6 4ST","official":"https://www.portsmouth-port.co.uk/","station":null,"hub":"포츠머스 하버역","hubStation":null,"note":"영국 남부 국제 페리(프랑스·스페인 등) · 앱 59개 도시 범위 밖","transfers":[{"mode":"도보","to":"포츠머스 하버역","mins":10,"fare":0,"badge":"추정","note":"페리터미널에서 하버역 도보 약 10분 · 런던 워털루행 기차 환승","src":"https://www.portsmouth-port.co.uk/"}]},{"id":"dover","ccy":"uk","kind":"port","code":"Dover","ko":"도버항","nat":"Port of Dover","city":null,"ll":[51.1279,1.3134],"addr":"Dover CT16 1JA","official":"https://www.portofdover.com/","station":null,"hub":"도버 프라이어리역","hubStation":null,"note":"크루즈·페리 · 앱 59개 도시 범위 밖","transfers":[{"mode":"도보·택시","to":"도버 프라이어리역","mins":15,"fare":8,"badge":"추정","note":"약 1.5km · 도보 20분 내외 · 페리 승객 셔틀 운영","src":"https://www.portofdover.com/"}]},{"id":"ber","ccy":"de","kind":"airport","code":"BER","ko":"베를린 브란덴부르크 공항","nat":"Flughafen Berlin Brandenburg (BER)","city":"berlin","ll":[52.3667,13.5033],"addr":"12529 Schönefeld","official":"https://ber.berlin-airport.de/","station":"BER 공항 (Flughafen BER)","hub":"베를린 중앙역 (Hauptbahnhof)","hubStation":"베를린 중앙역 (Hauptbahnhof)","note":"T1·T2 · FEX 공항특급·S9·지역열차 · BER는 베를린 요금구역 C","transfers":[{"mode":"FEX 공항특급","to":"베를린 중앙역 (Hauptbahnhof)","mins":23,"fare":5.0,"badge":"공식","note":"23분 · 15분 간격(04~01시) · 단일권 ABC €5.00(2026-01-01) · 정차: 포츠다머 플라츠·쥐트크로이츠","src":"https://www.dbregio-berlin-brandenburg.de/db-regio-no/Fahren/flughafenexpress/flughafenexpress-en","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 중앙역 (Hauptbahnhof)"}},{"mode":"FEX 공항특급","to":"베를린 포츠다머 플라츠","mins":19,"fare":5.0,"badge":"공식","note":"19분 · 단일권 ABC €5.00","src":"https://www.dbregio-berlin-brandenburg.de/db-regio-no/Fahren/flughafenexpress/flughafenexpress-en","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 포츠다머 플라츠 (Berlin Potsdamer Platz)"}},{"mode":"S-Bahn S9/S45","to":"베를린 중앙역","mins":45,"fare":5.0,"badge":"추정","note":"약 45분 · S9(스판다우 방면)·S45 · 단일권 ABC €5.00","src":"https://www.vbb.de/en/driving-information/ber-airport/","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 중앙역 (Hauptbahnhof)"}}]},{"id":"fra","ccy":"de","kind":"airport","code":"FRA","ko":"프랑크푸르트 공항","nat":"Flughafen Frankfurt am Main","city":"frankfurt","ll":[50.0379,8.5622],"addr":"60549 Frankfurt am Main","official":"https://www.fraport.com/","station":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","hub":"프랑크푸르트 중앙역 (Hauptbahnhof)","hubStation":"프랑크푸르트 중앙역 (Hauptbahnhof)","note":"T1 아래 지역역(S-Bahn)과 장거리역(Fernbahnhof) 구분 · 공항은 별도 요금구역(5090)","transfers":[{"mode":"S-Bahn S8 / S9","to":"프랑크푸르트 중앙역 (Hauptbahnhof)","mins":15,"fare":6.9,"badge":"공식","note":"약 13~15분 · 합쳐 약 15분 간격 · 성인 단일권 €6.90(도시 단일권 €3.80은 공항 미적용)","src":"https://frankfurt-guide.de/en/articles/s-bahn-from-frankfurt-airport-lines-prices-times/","jump":{"city":"frankfurt","from":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","to":"프랑크푸르트 중앙역 (Hauptbahnhof)"}},{"mode":"ICE 장거리열차","to":"프랑크푸르트 중앙역","mins":12,"fare":20,"badge":"추정","note":"Fernbahnhof에서 ICE 약 12분 · DB 장거리 승차권 별도 구매","src":"https://www.fraport.com/","jump":{"city":"frankfurt","from":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","to":"프랑크푸르트 중앙역 (Hauptbahnhof)"}}]},{"id":"muc","ccy":"de","kind":"airport","code":"MUC","ko":"뮌헨 공항","nat":"Flughafen München (Franz Josef Strauß)","city":"munich","ll":[48.3538,11.7861],"addr":"85356 München-Flughafen","official":"https://www.munich-airport.com/","station":"뮌헨 공항 (Flughafen München)","hub":"뮌헨 중앙역 (Hauptbahnhof)","hubStation":"뮌헨 중앙역 (Hauptbahnhof)","note":"S1·S8 · 공항은 MVV 외곽 요금구역","transfers":[{"mode":"S-Bahn S1 / S8","to":"뮌헨 중앙역 (Hauptbahnhof)","mins":42,"fare":17.5,"badge":"공식","note":"약 40~45분 · 합쳐 약 10분 간격 · Airport-City-Day-Ticket €17.50(성인 1인, 익일 06시까지)","src":"https://www.munich-airport.com/","jump":{"city":"munich","from":"뮌헨 공항 (Flughafen München)","to":"뮌헨 중앙역 (Hauptbahnhof)"}},{"mode":"Lufthansa Express Bus","to":"뮌헨 중앙역","mins":45,"fare":13.6,"badge":"추정","note":"약 45분 · 교통 상황에 따라 변동","src":"https://www.munich-airport.com/"}]},{"id":"dus","ccy":"de","kind":"airport","code":"DUS","ko":"뒤셀도르프 공항","nat":"Flughafen Düsseldorf","city":"dusseldorf","ll":[51.2895,6.7668],"addr":"40474 Düsseldorf","official":"https://www.dus.com/","station":"뒤셀도르프 공항 터미널 (Düsseldorf Flughafen Terminal)","hub":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","hubStation":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","note":"SkyTrain + S11 · 터미널역은 S11만 정차","transfers":[{"mode":"SkyTrain + S11","to":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","mins":25,"fare":3.6,"badge":"추정","note":"SkyTrain 3분 + S11 약 12~20분 · 2026 VRR 요금은 확인 필요","src":"https://www.dus.com/","jump":{"city":"dusseldorf","from":"뒤셀도르프 공항 터미널 (Düsseldorf Flughafen Terminal)","to":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)"}}]},{"id":"ham","ccy":"de","kind":"airport","code":"HAM","ko":"함부르크 공항","nat":"Hamburg Airport (Helmut Schmidt)","city":"hamburg","ll":[53.6304,9.9882],"addr":"22335 Hamburg","official":"https://www.hamburg-airport.de/","station":"공항 (Flughafen)","hub":"함부르크 중앙역 (Hauptbahnhof)","hubStation":"함부르크 중앙역 (Hauptbahnhof)","note":"S1 · 중앙역까지 직통","transfers":[{"mode":"S-Bahn S1","to":"함부르크 중앙역 (Hauptbahnhof)","mins":25,"fare":3.6,"badge":"추정","note":"약 25분 · 10분 간격 · 2026 HVV 요금은 확인 필요","src":"https://www.hamburg-airport.de/","jump":{"city":"hamburg","from":"공항 (Flughafen)","to":"함부르크 중앙역 (Hauptbahnhof)"}}]},{"id":"cgn","ccy":"de","kind":"airport","code":"CGN","ko":"쾰른/본 공항","nat":"Flughafen Köln/Bonn","city":"cologne","ll":[50.8659,7.1427],"addr":"51147 Köln","official":"https://www.koeln-bonn-airport.de/","station":"쾰른/본 공항 (Köln/Bonn Flughafen)","hub":"쾰른 중앙역 (대성당) (Dom/Hbf)","hubStation":"쾰른 중앙역 (대성당) (Dom/Hbf)","note":"S19·RE6 · 쾰른 중앙역 약 15~20분","transfers":[{"mode":"S-Bahn S19 / RE6","to":"쾰른 중앙역 (대성당) (Dom/Hbf)","mins":18,"fare":3.3,"badge":"추정","note":"약 15~20분 · 2026 VRS 요금은 확인 필요","src":"https://www.koeln-bonn-airport.de/","jump":{"city":"cologne","from":"쾰른/본 공항 (Köln/Bonn Flughafen)","to":"쾰른 중앙역 (대성당) (Dom/Hbf)"}}]},{"id":"hamburg_port","ccy":"de","kind":"port","code":"Hamburg Cruise","ko":"함부르크 크루즈센터 (슈타인베르더)","nat":"Hamburg Cruise Center Steinwerder","city":"hamburg","ll":[53.533,9.958],"addr":"Buchheisterstraße 16, 20457 Hamburg","official":"https://www.hamburg-tourism.de/","station":null,"hub":"함부르크 중앙역","hubStation":"함부르크 중앙역 (Hauptbahnhof)","note":"함부르크항 크루즈 터미널(슈타인베르더·알토나) · S-Bahn+버스·택시","transfers":[{"mode":"택시","to":"함부르크 중앙역","mins":25,"fare":30,"badge":"추정","note":"약 25분 · 미터 요금","src":"https://www.hamburg-tourism.de/"},{"mode":"S-Bahn + 버스","to":"함부르크 중앙역","mins":35,"fare":3.6,"badge":"추정","note":"S3 알토나 + 버스 또는 페리 · 약 35~45분","src":"https://www.hamburg-tourism.de/"}]}],"fx":{"kr":1,"jp":9.5,"us":1450,"uk":1850,"de":1600},"fxNote":"환율 참고 추정 2026-12: 1$=1,450원 · 100¥=950원 · £1=1,850원 · €1=1,600원"};
@@ -22433,6 +22529,7 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
   function openTab() {
     try { if (window.__v18Tools && typeof window.__v18Tools.deactivate === "function") window.__v18Tools.deactivate(); } catch (_) {}
     try { if (window.__v20Tools && typeof window.__v20Tools.deactivate === "function") window.__v20Tools.deactivate(); } catch (_) {}
+    try { if (window.__v21Tools && typeof window.__v21Tools.deactivate === "function") window.__v21Tools.deactivate(); } catch (_) {}
     var old = document.querySelectorAll("#v17Modal [data-v17tab], #v17Modal [data-v18tab]");
     for (var i = 0; i < old.length; i++) { old[i].classList.remove("on"); old[i].setAttribute("aria-selected", "false"); }
     var modal = $("v17Modal"); if (!modal) return;
@@ -22471,6 +22568,7 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     var t = e.target; if (!t || !t.closest) return;
 
     if (t.closest("[data-v20tab]")) { deactivate(); return; }
+    if (t.closest("[data-v21tab]")) { deactivate(); return; }
     if (t.closest("[data-v17tab]") || t.closest("[data-v18tab]") || t.closest("[data-v17close]") || t.closest("[data-v17open]") || t.id === "v17Modal") { deactivate(); return; }
 
     var tab = t.closest("[data-v19tab]");
@@ -22643,10 +22741,11 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
       return '<div class="v20-verdict idle" id="v20CostVerdict"><b class="v20-vbig">' + esc(msg) + '</b><span class="v20-vsub">' + esc(sub) + '</span></div>';
     }
     var badge, cls;
-    if (c.winner === "car") { cls = "better-car"; badge = c.bestCar.label + "가 더 유리 · " + won(c.diff) + " 절약"; }
-    else if (c.winner === "pub") { cls = "better-pub"; badge = c.bestPub.label + "가 더 유리 · " + won(c.diff) + " 절약"; }
-    else { cls = "tie"; badge = "🎯 동점 — 자차와 대중교통 총액이 같습니다"; }
-    var h = '<div class="v20-verdict ' + cls + '" id="v20CostVerdict"><b class="v20-vbig">' + (c.winner === "car" ? "🚗 " : c.winner === "pub" ? "🚌 " : "🎯 ") + esc(badge) + '</b>' +
+    var winEmoji = c.winner === "car" ? (c.bestCar.id === "rent" ? "🔑" : "🚗") : (c.winner === "pub" ? c.bestPub.label.split(" ")[0] : "🎯");
+    if (c.winner === "car") { cls = "better-car"; badge = c.bestCar.label.replace(/^\S+\s/, "") + "가 더 유리 · " + won(c.diff) + " 절약"; }
+    else if (c.winner === "pub") { cls = "better-pub"; badge = c.bestPub.label.replace(/^\S+\s/, "") + "가 더 유리 · " + won(c.diff) + " 절약"; }
+    else { cls = "tie"; badge = "동점 — 자차와 대중교통 총액이 같습니다"; }
+    var h = '<div class="v20-verdict ' + cls + '" id="v20CostVerdict"><b class="v20-vbig">' + winEmoji + ' ' + esc(badge) + '</b>' +
       '<span class="v20-vsub">' + (c.winner === "tie" ? "금액은 같지만 이동 시간·휴식·주차 편의까지 비교해 보세요." : ("더 비싼 쪽 대비 <b>총 " + won(c.diff) + " · 1인당 " + won(c.perDiff) + "</b> 차이 (" + c.ppl + "명 기준)")) + '</span></div>';
 
     h += '<div class="v20-bars" id="v20CostBars" role="img" aria-label="자차·대중교통 총비용 막대 비교">';
@@ -23184,7 +23283,7 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     var t = e.target; if (!t || !t.closest) return;
 
     // 다른 탭/닫기/열기 → v20 비활성
-    if (t.closest("[data-v17tab]") || t.closest("[data-v18tab]") || t.closest("[data-v19tab]") || t.closest("[data-v17close]") || t.closest("[data-v17open]") || t.id === "v17Modal") { deactivate(); return; }
+    if (t.closest("[data-v17tab]") || t.closest("[data-v18tab]") || t.closest("[data-v19tab]") || t.closest("[data-v21tab]") || t.closest("[data-v17close]") || t.closest("[data-v17open]") || t.id === "v17Modal") { deactivate(); return; }
 
     var tab = t.closest("[data-v20tab]");
     if (tab) { e.preventDefault(); openTab(tab.getAttribute("data-v20tab")); return; }
@@ -23292,6 +23391,711 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
   };
 
   clearV20TabUI();
+})();
+
+  </script>
+
+  <!-- ═══════════ v21 — 👟 사이즈 변환 · 💊 4개국 비상약 · 🎒 짐 싸기 · 🧥 월별 옷차림 ═══════════ -->
+  <script id="v21-tools">
+/* ══════════════════════════════════════════════════════════════════
+   🧳 v21 — 여행 도구 4차
+   ① 👟 사이즈 변환 — 신발(남/여/키즈) · 상의(남/여) · 하의 허리 · 반지 호수 (KR ↔ JP ↔ US ↔ UK ↔ EU)
+   ② 💊 4개국 비상약 도감 — 🇺🇸 🇩🇪 🇬🇧 🇯🇵 · 9증상 · 성분/대표약 + 큰 글씨 약국 카드 + 🔊 TTS + 복사
+   ③ 🎒 기내/위탁 자동 분류 짐 싸기 체크리스트 — 44품목 · 2026-04-20 ICAO·국토부 기준 · localStorage(collabRouter.packing.v1)
+   ④ 🧥 5개국 월별 옷차림 가이드 — 11도시 × 12월 평년 기후(1991–2020) + 겉옷/이너/하의/신발/소품
+   100% 오프라인 · 외부 API 0
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+
+  var KEY = "collab_v21_tools_v1";
+  var PACK_KEY = "collabRouter.packing.v1";
+  var TABS = ["size", "otc", "pack", "outfit"];
+
+  var CLIMATE = [{"id":"seoul","cc":"🇰🇷","name":"서울","en":"Seoul","src":"기상청 1991–2020 평년값","m":[{"hi":2,"lo":-6,"di":8,"pr":16,"note":"한파·건조한 겨울(체감 -10℃ 이하 잦음)"},{"hi":5,"lo":-3,"di":8,"pr":28,"note":"한파·건조, 일교차 큼"},{"hi":10,"lo":1,"di":9,"pr":37,"note":"환절기 큰 일교차·황사 시작"},{"hi":18,"lo":7,"di":11,"pr":72,"note":"황사·미세먼지 잦음, 아침 쌀쌀"},{"hi":23,"lo":13,"di":10,"pr":104,"note":"따뜻, 일교차 큼"},{"hi":27,"lo":18,"di":9,"pr":130,"note":"장마 시작(중순 이후)"},{"hi":29,"lo":22,"di":7,"pr":414,"note":"장마·집중호우(평년 414mm)"},{"hi":30,"lo":23,"di":7,"pr":348,"note":"무더위·열대야·집중호우"},{"hi":26,"lo":18,"di":8,"pr":142,"note":"선선해지는 초가을, 큰 일교차"},{"hi":20,"lo":10,"di":10,"pr":52,"note":"큰 일교차, 맑고 건조"},{"hi":12,"lo":4,"di":8,"pr":51,"note":"쌀쌀한 아침, 첫 추위"},{"hi":4,"lo":-4,"di":8,"pr":24,"note":"한파·건조, 눈 가능"}]},{"id":"busan","cc":"🇰🇷","name":"부산","en":"Busan","src":"기상청 1991–2020 평년값","m":[{"hi":8,"lo":0,"di":8,"pr":34,"note":"바다 영향으로 서울보다 온화, 강풍"},{"hi":10,"lo":1,"di":9,"pr":50,"note":"온화하지만 바람"},{"hi":14,"lo":5,"di":9,"pr":90,"note":"꽃샘추위·바람"},{"hi":18,"lo":10,"di":8,"pr":141,"note":"따뜻, 비 증가"},{"hi":22,"lo":14,"di":8,"pr":154,"note":"따뜻·습함"},{"hi":25,"lo":18,"di":7,"pr":188,"note":"장마 시작"},{"hi":28,"lo":22,"di":6,"pr":327,"note":"장마·집중호우"},{"hi":29,"lo":23,"di":6,"pr":266,"note":"무더위·열대야·태풍"},{"hi":26,"lo":20,"di":6,"pr":160,"note":"태풍 시즌, 남은 더위"},{"hi":22,"lo":14,"di":8,"pr":80,"note":"선선·맑음"},{"hi":17,"lo":8,"di":9,"pr":51,"note":"쌀쌀, 큰 일교차"},{"hi":10,"lo":2,"di":8,"pr":33,"note":"강풍·한파"}]},{"id":"tokyo","cc":"🇯🇵","name":"도쿄","en":"Tokyo","src":"일본 기상청(JMA) 1991–2020 평년값","m":[{"hi":10,"lo":1,"di":9,"pr":60,"note":"건조·맑은 겨울, 아침 영하권"},{"hi":11,"lo":2,"di":9,"pr":56,"note":"건조, 봄 기운"},{"hi":14,"lo":5,"di":9,"pr":116,"note":"환절기·비 시작"},{"hi":19,"lo":10,"di":9,"pr":134,"note":"온화, 꽃놀이 시즌"},{"hi":24,"lo":15,"di":9,"pr":140,"note":"따뜻·습함"},{"hi":26,"lo":18,"di":8,"pr":168,"note":"장마 시작(중순 전후)"},{"hi":30,"lo":22,"di":8,"pr":156,"note":"무더위·장마 후반 소나기"},{"hi":31,"lo":24,"di":7,"pr":155,"note":"최고 33℃ 무더위"},{"hi":28,"lo":20,"di":8,"pr":225,"note":"태풍·비 많음"},{"hi":22,"lo":15,"di":7,"pr":235,"note":"선선·맑음(비 잦음)"},{"hi":17,"lo":9,"di":8,"pr":96,"note":"쌀쌀·건조"},{"hi":12,"lo":4,"di":8,"pr":58,"note":"맑고 건조, 아침 추움"}]},{"id":"osaka","cc":"🇯🇵","name":"오사카","en":"Osaka","src":"일본 기상청(JMA) 1991–2020 평년값","m":[{"hi":10,"lo":3,"di":7,"pr":47,"note":"건조·아침 영하권 드묾"},{"hi":10,"lo":3,"di":7,"pr":60,"note":"온화·건조"},{"hi":14,"lo":6,"di":8,"pr":103,"note":"환절기, 비"},{"hi":20,"lo":11,"di":9,"pr":102,"note":"온화"},{"hi":25,"lo":16,"di":9,"pr":136,"note":"따뜻·습함"},{"hi":28,"lo":20,"di":8,"pr":185,"note":"장마 시작"},{"hi":32,"lo":25,"di":7,"pr":174,"note":"무더위·장마"},{"hi":34,"lo":26,"di":8,"pr":113,"note":"최고 34℃ 매운 더위"},{"hi":30,"lo":22,"di":8,"pr":153,"note":"태풍·잔여 더위"},{"hi":24,"lo":16,"di":8,"pr":136,"note":"선선·맑음"},{"hi":18,"lo":10,"di":8,"pr":72,"note":"쌀쌀"},{"hi":12,"lo":5,"di":7,"pr":56,"note":"건조·아침 추움"}]},{"id":"sapporo","cc":"🇯🇵","name":"삿포로","en":"Sapporo","src":"일본 기상청(JMA) 1991–2020 평년값","m":[{"hi":0,"lo":-6,"di":6,"pr":108,"note":"폭설·적설, 최저 -6℃"},{"hi":0,"lo":-6,"di":6,"pr":92,"note":"눈 많음, 한파"},{"hi":4,"lo":-2,"di":6,"pr":78,"note":"눈·진눈깨비"},{"hi":12,"lo":3,"di":9,"pr":55,"note":"잔여 적설, 쌀쌀"},{"hi":18,"lo":9,"di":9,"pr":56,"note":"선선·맑음"},{"hi":22,"lo":13,"di":9,"pr":60,"note":"장마 없음, 선선"},{"hi":25,"lo":18,"di":7,"pr":91,"note":"비 적고 선선(최고 25℃)"},{"hi":26,"lo":19,"di":7,"pr":127,"note":"습한 여름(최고 26℃)"},{"hi":23,"lo":15,"di":8,"pr":142,"note":"비 잦음, 아침 쌀쌀"},{"hi":16,"lo":8,"di":8,"pr":110,"note":"일교차 큼, 첫 추위"},{"hi":9,"lo":2,"di":7,"pr":114,"note":"눈 시작, 영하권"},{"hi":2,"lo":-4,"di":6,"pr":114,"note":"폭설·한파"}]},{"id":"naha","cc":"🇯🇵","name":"오키나와(나하)","en":"Naha","src":"일본 기상청(JMA) 1991–2020 평년값","m":[{"hi":20,"lo":15,"di":5,"pr":102,"note":"온난(최저 15℃), 비"},{"hi":20,"lo":15,"di":5,"pr":114,"note":"온난·바람"},{"hi":22,"lo":17,"di":5,"pr":143,"note":"온난"},{"hi":24,"lo":19,"di":5,"pr":161,"note":"비·습함"},{"hi":27,"lo":22,"di":5,"pr":245,"note":"장마 시작(중순 전후)"},{"hi":30,"lo":25,"di":5,"pr":284,"note":"장마·강수 최다"},{"hi":32,"lo":27,"di":5,"pr":188,"note":"태풍 시즌·무더위"},{"hi":32,"lo":27,"di":5,"pr":240,"note":"태풍·무더위"},{"hi":31,"lo":26,"di":5,"pr":275,"note":"태풍·비 많음"},{"hi":28,"lo":24,"di":4,"pr":179,"note":"선선해짐·건조"},{"hi":25,"lo":20,"di":5,"pr":119,"note":"온난·비"},{"hi":22,"lo":17,"di":5,"pr":110,"note":"온난(최저 17℃)"}]},{"id":"nyc","cc":"🇺🇸","name":"뉴욕","en":"New York","src":"NOAA/WMO 1991–2020 평년값(JFK)","m":[{"hi":4,"lo":-3,"di":7,"pr":82,"note":"한파·눈, 체감 온도 낮음"},{"hi":5,"lo":-2,"di":7,"pr":70,"note":"눈·비, 한파"},{"hi":9,"lo":1,"di":8,"pr":100,"note":"환절기·비"},{"hi":15,"lo":6,"di":9,"pr":90,"note":"꽃샘추위·온화"},{"hi":20,"lo":11,"di":9,"pr":93,"note":"따뜻"},{"hi":26,"lo":17,"di":9,"pr":98,"note":"따뜻·소나기"},{"hi":29,"lo":20,"di":9,"pr":98,"note":"무더위·습함(最高 29℃)"},{"hi":28,"lo":20,"di":8,"pr":104,"note":"무더위·습함"},{"hi":24,"lo":16,"di":8,"pr":91,"note":"선선한 초가을"},{"hi":18,"lo":10,"di":8,"pr":94,"note":"큰 일교차"},{"hi":12,"lo":4,"di":8,"pr":78,"note":"쌀쌀·추위 시작"},{"hi":7,"lo":0,"di":7,"pr":101,"note":"눈 가능, 한파"}]},{"id":"la","cc":"🇺🇸","name":"로스앤젤레스","en":"Los Angeles","src":"NOAA/WMO 1991–2020 평년값(LAX)","m":[{"hi":19,"lo":10,"di":9,"pr":73,"note":"비 시즌, 낮 19℃·밤 10℃"},{"hi":19,"lo":10,"di":9,"pr":76,"note":"비 잦고 선선"},{"hi":19,"lo":11,"di":8,"pr":44,"note":"비 줄고 온화"},{"hi":20,"lo":12,"di":8,"pr":15,"note":"건조·맑음"},{"hi":21,"lo":14,"di":7,"pr":7,"note":"건조·맑음, 아침 서늘"},{"hi":22,"lo":16,"di":6,"pr":2,"note":"비 거의 없음(산불 주의)"},{"hi":24,"lo":18,"di":6,"pr":1,"note":"가장 건조·더움"},{"hi":25,"lo":18,"di":7,"pr":0,"note":"건조·더움"},{"hi":25,"lo":18,"di":7,"pr":3,"note":"건조·더움"},{"hi":24,"lo":15,"di":9,"pr":12,"note":"건조·맑음, 큰 일교차"},{"hi":22,"lo":12,"di":10,"pr":21,"note":"건조·온화"},{"hi":19,"lo":10,"di":9,"pr":57,"note":"비 시작, 선선"}]},{"id":"london","cc":"🇬🇧","name":"런던","en":"London","src":"영국 기상청(Met Office)·WMO 1991–2020 평년값(LHR)","m":[{"hi":8,"lo":3,"di":5,"pr":59,"note":"비 잦고 흐림, 짧은 낮"},{"hi":9,"lo":3,"di":6,"pr":45,"note":"비·추위"},{"hi":12,"lo":4,"di":8,"pr":39,"note":"꽃샘추위·비"},{"hi":15,"lo":6,"di":9,"pr":42,"note":"비 잦음, 온화"},{"hi":18,"lo":9,"di":9,"pr":46,"note":"선선·맑음"},{"hi":22,"lo":12,"di":10,"pr":47,"note":"온화·선선"},{"hi":24,"lo":14,"di":10,"pr":46,"note":"가장 따뜻(최고 24℃)"},{"hi":23,"lo":14,"di":9,"pr":53,"note":"따뜻·비"},{"hi":20,"lo":12,"di":8,"pr":50,"note":"선선·비"},{"hi":16,"lo":9,"di":7,"pr":65,"note":"비 잦음, 서늘"},{"hi":12,"lo":5,"di":7,"pr":67,"note":"비·추위"},{"hi":9,"lo":3,"di":6,"pr":57,"note":"비·어두움"}]},{"id":"berlin","cc":"🇩🇪","name":"베를린","en":"Berlin","src":"독일 기상청(DWD)·WMO 1991–2020 평년값(BER)","m":[{"hi":3,"lo":-2,"di":5,"pr":42,"note":"영하권·눈, 건조"},{"hi":5,"lo":-2,"di":7,"pr":30,"note":"영하권·한파"},{"hi":9,"lo":0,"di":9,"pr":36,"note":"환절기·비"},{"hi":15,"lo":4,"di":11,"pr":28,"note":"온화·일교차 큼"},{"hi":20,"lo":8,"di":12,"pr":53,"note":"따뜻·비"},{"hi":23,"lo":12,"di":11,"pr":60,"note":"온화"},{"hi":25,"lo":14,"di":11,"pr":70,"note":"가장 따뜻(최고 25℃)"},{"hi":25,"lo":14,"di":11,"pr":52,"note":"온화·비"},{"hi":20,"lo":10,"di":10,"pr":44,"note":"선선·비"},{"hi":14,"lo":6,"di":8,"pr":40,"note":"서늘·안개"},{"hi":8,"lo":2,"di":6,"pr":39,"note":"추위 시작"},{"hi":4,"lo":-1,"di":5,"pr":39,"note":"영하권·눈"}]},{"id":"munich","cc":"🇩🇪","name":"뮌헨","en":"Munich","src":"독일 기상청(DWD)·WMO 1991–2020 평년값(MUC)","m":[{"hi":3,"lo":-4,"di":7,"pr":44,"note":"영하권·눈, 알프스 바람"},{"hi":5,"lo":-3,"di":8,"pr":35,"note":"한파·눈"},{"hi":10,"lo":0,"di":10,"pr":48,"note":"환절기·비"},{"hi":15,"lo":3,"di":12,"pr":46,"note":"온화·비"},{"hi":19,"lo":8,"di":11,"pr":83,"note":"비 잦음·뇌우"},{"hi":23,"lo":11,"di":12,"pr":98,"note":"비 잦음·뇌우"},{"hi":24,"lo":13,"di":11,"pr":101,"note":"여름·뇌우(최고 25℃)"},{"hi":24,"lo":12,"di":12,"pr":85,"note":"비 잦음·뇌우"},{"hi":19,"lo":8,"di":11,"pr":63,"note":"선선·비"},{"hi":14,"lo":4,"di":10,"pr":56,"note":"큰 일교차·안개"},{"hi":7,"lo":0,"di":7,"pr":47,"note":"추움·눈 가능"},{"hi":4,"lo":-2,"di":6,"pr":49,"note":"영하권·눈"}]}];
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+  function toast(msg, ms) {
+    try { if (typeof window.v8Toast === "function") { window.v8Toast(msg, ms); return; } } catch (_) {}
+    var el = document.getElementById("v8Toast");
+    if (!el) { el = document.createElement("div"); el.id = "v8Toast"; el.className = "v8-toast"; el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite"); document.body.appendChild(el); }
+    el.textContent = msg; el.classList.add("show");
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.classList.remove("show"); }, ms || 2300);
+  }
+  function load(key) { try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : null; } catch (_) { return null; } }
+  function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {} }
+  function copyText(txt, label) {
+    if (!txt) { toast("복사할 내용이 없습니다"); return; }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", "true");
+        ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+        var ok = document.execCommand("copy"); document.body.removeChild(ta);
+        toast(ok ? ("📋 " + (label || "복사") + " 완료") : "복사에 실패했습니다 — 길게 눌러 선택해 복사하세요");
+      } catch (_) { toast("복사에 실패했습니다 — 길게 눌러 선택해 복사하세요"); }
+    }
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(txt).then(function () { toast("📋 " + (label || "복사") + " 완료"); }, fallback);
+    } else fallback();
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     상태
+     ══════════════════════════════════════════════════════════════════ */
+  var NOW_MONTH = (function () { try { var m = new Date().getMonth(); return (m >= 0 && m <= 11) ? m : 0; } catch (_) { return 0; } })();
+  var S = {
+    active: false, tab: "size",
+    size: { cat: "shoe_m", idx: 0 },
+    otc: { sym: "headache", ctry: "us" },
+    outfit: { city: "seoul", month: NOW_MONTH },
+    tts: { speaking: false }
+  };
+  var PACK = { checked: {}, filter: "all", q: "" };
+
+  function saveState() { save(KEY, { tab: S.tab, size: S.size, otc: S.otc, outfit: S.outfit }); }
+  function savePack() {
+    var out = { checked: {} };
+    for (var k in PACK.checked) if (PACK.checked[k]) out.checked[k] = true;
+    out.filter = PACK.filter;
+    save(PACK_KEY, out);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     ① 👟 사이즈 변환 데이터
+     ══════════════════════════════════════════════════════════════════ */
+  var SIZES = [
+    { id: "shoe_m", label: "👟 신발 남성", cols: ["KR(mm)", "JP(cm)", "US", "UK", "EU"],
+      rows: [["240", "24.0", "6", "5", "38.5"], ["245", "24.5", "6.5", "5.5", "39"], ["250", "25.0", "7", "6", "40"], ["255", "25.5", "7.5", "6.5", "40.5"], ["260", "26.0", "8", "7", "41"], ["265", "26.5", "8.5", "7.5", "42"], ["270", "27.0", "9", "8", "42.5"], ["275", "27.5", "9.5", "8.5", "43"], ["280", "28.0", "10", "9", "44"], ["285", "28.5", "10.5", "9.5", "44.5"], ["290", "29.0", "11", "10", "45"], ["295", "29.5", "11.5", "10.5", "45.5"], ["300", "30.0", "12", "11", "46"]],
+      note: "나이키·아디다스 등 스포츠 브랜드 공개 표 기반 대표값. 브랜드·모델별로 US/UK/EU가 0.5~1 차이 납니다." },
+    { id: "shoe_w", label: "👟 신발 여성", cols: ["KR(mm)", "JP(cm)", "US", "UK", "EU"],
+      rows: [["210", "21.0", "4", "1.5", "34.5"], ["215", "21.5", "4.5", "2", "35"], ["220", "22.0", "5", "2.5", "35.5"], ["225", "22.5", "5.5", "3", "36"], ["230", "23.0", "6", "3.5", "36.5"], ["235", "23.5", "6.5", "4", "37"], ["240", "24.0", "7", "4.5", "38"], ["245", "24.5", "7.5", "5", "38.5"], ["250", "25.0", "8", "5.5", "39"], ["255", "25.5", "8.5", "6", "40"], ["260", "26.0", "9", "6.5", "40.5"], ["265", "26.5", "9.5", "7", "41"], ["270", "27.0", "10", "7.5", "42"], ["275", "27.5", "10.5", "8", "42.5"], ["280", "28.0", "11", "8.5", "43"]],
+      note: "남성 260 = US 8인데 여성 260 = US 9 — 같은 KR(mm)라도 성별 표가 다릅니다. 브랜드별 0.5~1 차이." },
+    { id: "shoe_k", label: "🧒 신발 키즈", cols: ["KR(mm)", "JP(cm)", "US", "UK", "EU"],
+      rows: [["100", "10.0", "4C", "3.5", "17.5"], ["110", "11.0", "5C", "4.5", "19"], ["120", "12.0", "6C", "5.5", "20.5"], ["130", "13.0", "7C", "6.5", "22"], ["140", "14.0", "8C", "7.5", "23.5"], ["150", "15.0", "9C", "8.5", "25"], ["160", "16.0", "10C", "9.5", "26.5"], ["170", "17.0", "11C", "10.5", "28"], ["180", "18.0", "12C", "11.5", "29.5"], ["190", "19.0", "13C", "12.5", "31"], ["200", "20.0", "1Y", "13.5", "32.5"], ["215", "21.5", "2.5Y", "2", "34.5"]],
+      note: "키즈는 브랜드·연령 편차가 커서 참고용입니다. 발길이 실측 후 그 브랜드의 키즈 표를 확인하세요(C = 유아, Y = 아동)." },
+    { id: "top_m", label: "👕 상의 남성", cols: ["KR", "US", "UK", "EU", "JP"],
+      rows: [["85", "XS (34)", "34", "44", "XS"], ["90", "S (36)", "36", "46", "S"], ["95", "M (38)", "38", "48", "M"], ["100", "L (40)", "40", "50", "L"], ["105", "XL (42)", "42", "52", "XL(LL)"], ["110", "XXL (44)", "44", "54", "3L(XXL)"], ["115", "3XL (46)", "46", "56", "4L"]],
+      note: "KR 숫자는 가슴둘레(cm) 기준. US/UK 숫자는 셔츠 가슴둘레(inch)입니다. 미국 캐주얼 브랜드는 한 단계 크게 나오는 경우가 많습니다." },
+    { id: "top_w", label: "👚 상의 여성", cols: ["KR", "US", "UK", "EU", "JP"],
+      rows: [["44 (85)", "0–2 (XS)", "4–6", "32–34", "7号"], ["55 (90)", "4–6 (S)", "8–10", "36–38", "9–11号"], ["66 (95)", "8–10 (M)", "12", "40", "13–15号"], ["77 (100)", "10–12 (L)", "14", "42", "17号"], ["88 (105)", "12–14 (XL)", "16", "44", "19号"], ["99 (110)", "14–16 (XXL)", "18", "46", "21号"]],
+      note: "한국 44·55·66은 시장 호칭(가슴둘레 85/90/95cm 기준). 여성복은 브랜드 편차가 가장 커서 실측(가슴둘레)이 기준입니다." },
+    { id: "bot_m", label: "👖 하의 남성", cols: ["허리(in)", "허리(cm)", "KR", "JP", "EU"],
+      rows: [["28", "71.1", "71~72", "S", "44"], ["29", "73.7", "73~74", "S", "44"], ["30", "76.2", "76", "M", "46"], ["31", "78.7", "78~79", "M", "46"], ["32", "81.3", "81~82", "M–L", "48"], ["33", "83.8", "83~84", "L", "48"], ["34", "86.4", "86", "L", "50"], ["36", "91.4", "91", "L–XL", "52"], ["38", "96.5", "96", "XL–XXL", "54"], ["40", "101.6", "101", "XXL", "56"]],
+      note: "1인치 = 2.54cm. 바지 라벨 W32 L30 = 허리 32인치·인심 30인치. KR 표기는 허리둘레 cm(76·81·86…)입니다." },
+    { id: "bot_w", label: "👖 하의 여성", cols: ["허리(in)", "허리(cm)", "KR", "JP", "EU"],
+      rows: [["24", "61.0", "44 (XS)", "1–3", "32"], ["25", "63.5", "44–55", "3–5", "32"], ["26", "66.0", "55 (S)", "5–7", "34"], ["27", "68.6", "55–66", "7", "34–36"], ["28", "71.1", "66 (M)", "7–9", "36"], ["29", "73.7", "66–77", "9", "38"], ["30", "76.2", "77 (M–L)", "9–11", "38"], ["31", "78.7", "77", "11", "40"], ["32", "81.3", "77–88 (L)", "11–13", "40"], ["34", "86.4", "88 (XL)", "13–15", "42"]],
+      note: "여성 하의는 US 숫자 사이즈(0·2·4…)와 청바지 허리 인치가 함께 쓰입니다. 브랜드별 편차가 크니 허리둘레 실측을 기준으로 하세요." },
+    { id: "ring", label: "💍 반지 호수", cols: ["KR·JP(호)", "내경(mm)", "US", "UK", "EU(내주)"],
+      rows: [["4", "14.0", "3", "F½", "44"], ["5", "14.4", "3.5", "G½", "45"], ["7", "14.9", "4", "H½", "47"], ["8", "15.3", "4.5", "I½", "48"], ["9", "15.7", "5", "J½", "49"], ["10", "16.0", "5.5", "K½", "51"], ["12", "16.5", "6", "L½", "52"], ["13", "16.9", "6.5", "M½", "53"], ["14", "17.3", "7", "N½", "54"], ["15", "17.7", "7.5", "O½", "56"], ["16", "18.1", "8", "P½", "57"], ["18", "18.5", "8.5", "Q½", "58"], ["19", "18.9", "9", "R½", "60"], ["20", "19.4", "9.5", "S½", "61"], ["21", "19.8", "10", "T½", "62"], ["23", "20.2", "10.5", "U½", "63"], ["24", "20.6", "11", "V½", "65"], ["25", "21.0", "11.5", "W½", "66"], ["26", "21.4", "12", "X½", "67"], ["27", "21.8", "12.5", "Y½", "68"], ["29", "22.2", "13", "Z½", "70"]],
+      note: "KR·JP 호수는 같은 号 기준(내경 13.0mm = 1호, 1호마다 +1/3mm). 일부 한국 매장은 내주(mm) 표기(예: 54)를 쓰니 구매처 표기를 확인하세요. EU/ISO = 내주(mm)." }
+  ];
+  function findSize(id) { for (var i = 0; i < SIZES.length; i++) if (SIZES[i].id === id) return SIZES[i]; return null; }
+  function sizeCat() { return findSize(S.size.cat) || SIZES[0]; }
+
+  function sizeOutHTML() {
+    var cat = sizeCat(), row = cat.rows[S.size.idx] || cat.rows[0];
+    var h = '<div class="v21-sizeout" id="v21SizeOut"><div class="v21-sizehead">' + esc(cat.label) + ' · ' + esc(cat.cols[0]) + ' <b>' + esc(row[0]) + '</b> 기준 → 5개국 비교</div><div class="v21-sizegrid">';
+    for (var i = 0; i < 5; i++) {
+      h += '<div class="v21-szcell' + (i === 0 ? " here" : "") + '" data-v21szcell="' + i + '"><small>' + esc(cat.cols[i]) + '</small><b>' + esc(row[i]) + '</b></div>';
+    }
+    h += '</div></div>';
+    return h;
+  }
+
+  function sizeHTML() {
+    var cat = sizeCat();
+    var h = '<div class="v21-wrap" id="v21SizeWrap">';
+    h += '<section class="v17-sec v21-sec">';
+    h += '<div class="v17-h">👟 사이즈 변환 <small>KR ↔ JP ↔ US ↔ UK ↔ EU · 100% 오프라인</small></div>';
+    h += '<div class="v17-note">카테고리를 고르고 표에서 한 줄을 누르면 <b>5개국 등가 사이즈가 바로</b> 표시됩니다. 빠른 선택 칸으로도 바꿀 수 있습니다.</div>';
+    h += '<div class="v20-chips" role="group" aria-label="사이즈 카테고리">';
+    SIZES.forEach(function (c) { var on = c.id === S.size.cat; h += '<button type="button" class="v20-chip' + (on ? " on" : "") + '" data-v21size-cat="' + c.id + '" aria-pressed="' + on + '">' + esc(c.label) + '</button>'; });
+    h += '</div>';
+    h += '<div class="v17-field"><label class="v17-lbl" for="v21SizeSel">빠른 선택 (' + esc(cat.cols[0]) + ')</label><select id="v21SizeSel" class="v17-sel">';
+    cat.rows.forEach(function (r, i) { h += '<option value="' + i + '"' + (i === S.size.idx ? " selected" : "") + '>' + esc(r[0]) + ' (' + esc(r[1]) + ')</option>'; });
+    h += '</select></div>';
+    h += '<div class="v17-field"><span class="v17-lbl">빠른 선택 칩 — 누르면 바로 5개국 사이즈가 바뀝니다</span><div class="v20-chips" role="group" aria-label="빠른 사이즈 선택">';
+    cat.rows.forEach(function (r, i) { var on = i === S.size.idx; h += '<button type="button" class="v20-chip v21-qchip' + (on ? " on" : "") + '" data-v21size-idx="' + i + '" aria-pressed="' + on + '">' + esc(r[0]) + '</button>'; });
+    h += '</div></div>';
+    h += '<div id="v21SizeOutWrap">' + sizeOutHTML() + '</div>';
+    h += '<div class="v17-h2">📋 전체 변환표 — 줄을 누르면 위 카드가 바뀝니다</div>';
+    h += '<table class="v21-tbl" id="v21SizeTbl" aria-label="' + esc(cat.label) + ' 변환표"><thead><tr>';
+    cat.cols.forEach(function (c) { h += '<th scope="col">' + esc(c) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    cat.rows.forEach(function (r, i) {
+      h += '<tr data-v21size-idx="' + i + '"' + (i === S.size.idx ? ' class="sel"' : "") + '>';
+      r.forEach(function (v) { h += '<td>' + esc(v) + '</td>'; });
+      h += '</tr>';
+    });
+    h += '</tbody></table>';
+    h += '<div class="v17-note"><b>※ 브랜드·모델·핏에 따라 조금씩 다릅니다.</b> ' + esc(cat.note) + ' 신발은 발길이(mm) 실측 후 브랜드 표 확인이 가장 정확하고, 상의·하의는 가슴둘레·허리둘레 실측을 비교하세요. 반지 호수는 미국 3~13(UK F½~Z½) 범위를 담았습니다.</div>';
+    h += '</section></div>';
+    return h;
+  }
+
+  function updateSize() {
+    var wrap = $("v21SizeOutWrap"); if (!wrap) return;
+    wrap.innerHTML = sizeOutHTML();
+    var cat = sizeCat();
+    var trs = document.querySelectorAll("#v21SizeTbl tbody tr");
+    for (var i = 0; i < trs.length; i++) trs[i].classList.toggle("sel", i === S.size.idx);
+    var chips = document.querySelectorAll("[data-v21size-idx].v20-chip");
+    for (var j = 0; j < chips.length; j++) { var on = parseInt(chips[j].getAttribute("data-v21size-idx"), 10) === S.size.idx; chips[j].classList.toggle("on", on); chips[j].setAttribute("aria-pressed", on ? "true" : "false"); }
+    var sel = $("v21SizeSel"); if (sel) sel.value = String(S.size.idx);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     ② 💊 4개국 비상약 데이터
+     ══════════════════════════════════════════════════════════════════ */
+  var OTC_CTRY = {
+    us: { flag: "🇺🇸", name: "미국", lang: "en-US", tip: "CVS·Walgreens·Target 등 약국·드럭스토어에서 처방전 없이 OTC로 구매. 계산대 밖 진열이 일반약." },
+    de: { flag: "🇩🇪", name: "독일", lang: "de-DE", tip: "약국(Apotheke)에서만 의약품 구매(드럭스토어 dm에는 일반약 없음). 처방전 없이 구매 가능." },
+    uk: { flag: "🇬🇧", name: "영국", lang: "en-GB", tip: "Boots·Superdrug·약국·대형 슈퍼마켓에서 구매. 일부 제품(P)은 약국 카운터에서 약사에게 요청." },
+    jp: { flag: "🇯🇵", name: "일본", lang: "ja-JP", tip: "드럭스토어(마츠모토키요시·코코카라 등)에서 구매. 第1類医薬品은 약사 상대 판매, 성분표(成分) 확인 필수." }
+  };
+  var OTC_SYMS = [
+    { id: "headache", icon: "🤕", kr: "두통",
+      w: { us: "a headache", uk: "a headache", de: "Kopfschmerzen", jp: "頭痛" },
+      rom: { us: "어 헤드에이크", uk: "어 헤드에이크", de: "코프슈메르첸", jp: "즈쓰" },
+      e: {
+        us: { ing: "Acetaminophen (paracetamol) 325–500mg · Ibuprofen 200mg · Aspirin 325mg", ex: "Tylenol · Advil / Motrin · Bayer Aspirin", note: "Acetaminophen 1일 최대 3,000~4,000mg(제품 표기) 초과 금지·음주 시 간 손상 주의. 속쓰림·천식·신장질환자는 NSAIDs(이부프로펜) 주의." },
+        de: { ing: "Paracetamol 500mg · Ibuprofen 400mg · Acetylsalicylsäure (ASS) 500mg", ex: "Paracetamol-ratiopharm · Ibu 400 akut · Aspirin", note: "Apotheke 약사에게 성분명(예: „Paracetamol“)을 말하면 처방전 없이 구매 가능." },
+        uk: { ing: "Paracetamol 500mg · Ibuprofen 200/400mg · Aspirin 300mg", ex: "Panadol · Nurofen · Anadin", note: "Paracetamol·Ibuprofen은 슈퍼마켓에도 소용량 판매, 대용량은 약국(Boots 등)." },
+        jp: { ing: "アセトアミノフェン (acetaminophen) · イブプロフェン (ibuprofen) · ロキソプロフェンNa (loxoprofen) · アスピリン (aspirin)", ex: "タイレノールA · バファリンプレミアム · ロキソニンS(第1類) · バファリンA", note: "❗EVE(イブ) 시리즈는 알릴이소프로필아세틸우레아 함유 → 한국 반입 제한. ロキソニンS는 第1類(약사 상대)." }
+      } },
+    { id: "fever", icon: "🌡️", kr: "발열",
+      w: { us: "a fever", uk: "a fever", de: "Fieber", jp: "発熱" },
+      rom: { us: "어 피버", uk: "어 피버", de: "피버", jp: "하쓰네쓰" },
+      e: {
+        us: { ing: "Acetaminophen (Children's Tylenol) · Ibuprofen (Children's Motrin)", ex: "Tylenol · Motrin · Children's Tylenol · Children's Motrin", note: "영아·어린이는 몸무게 기준 용량. 3개월 미만 영아 발열은 바로 진료." },
+        de: { ing: "Paracetamol · Ibuprofen (Saft für Kinder)", ex: "ben-u-ron · Paracetamol-ratiopharm · Nurofen Junior Fieber- und Schmerzsaft · Ibuflam Saft", note: "어린이 시럽은 몸무게 기준. 고열 3일 이상 지속 시 Arzt(의사) 진료." },
+        uk: { ing: "Paracetamol 120mg/5ml suspension · Ibuprofen 100mg/5ml suspension", ex: "Calpol · Nurofen for Children", note: "어린이 체중 기준 용량. 3개월 미만은 의사 상담." },
+        jp: { ing: "アセトアミノフェン · イブプロフェン · (보조) 冷却シート", ex: "タイレノールA · 小児用アセトアミノフェンシロップ · 熱さまシート", note: "아세트아미노펜 단일제가 보존제·착색료 부담이 적음. 대상 연령은 添付文書 확인." }
+      } },
+    { id: "diarrhea", icon: "🚽", kr: "배탈·설사",
+      w: { us: "diarrhea", uk: "diarrhoea", de: "Durchfall", jp: "下痢" },
+      rom: { us: "다이어리아", uk: "다이어리어", de: "두르히팔", jp: "게리" },
+      e: {
+        us: { ing: "Loperamide HCl 2mg · Bismuth subsalicylate 262mg · Oral rehydration salts", ex: "Imodium A-D · Pepto-Bismol · Pedialyte", note: "Pepto-Bismol(비스무트살리실산): 아스피린 알레르기·18세 미만 감염성 설사 시 피함(검은 변·혀). 탈수 예방이 먼저." },
+        de: { ing: "Loperamid-HCl 2mg · Elektrolyt-Glukose-Lösung", ex: "Imodium akut · Loperamid akut · Elotrans · Oralpädon", note: "설사 2일 이상 지속·발열·혈변 시 진료." },
+        uk: { ing: "Loperamide 2mg · Oral rehydration salts (ORS)", ex: "Imodium Classic · Dioralyte", note: "ORS가 탈수 예방의 기본. 어린이는 의사·약사 상담." },
+        jp: { ing: "ロペラミド塩酸塩 (loperamide) · 整腸剤(ビフィズス菌) · 木クレオソート (creosote)", ex: "ストッパ下痢止めEX(第2類) · ビオフェルミンS · 正露丸(第2類)", note: "正露丸 주성분은 木クレオソート(생약). 발열·혈변 동반 시 바로 진료." }
+      } },
+    { id: "indigestion", icon: "🍽️", kr: "소화불량",
+      w: { us: "indigestion", uk: "indigestion", de: "Verdauungsbeschwerden", jp: "消化不良" },
+      rom: { us: "인다이제스천", uk: "인다이제스천", de: "페어다우웅스베슈베어덴", jp: "쇼카후료" },
+      e: {
+        us: { ing: "Calcium carbonate · Famotidine 10–20mg · Omeprazole 20mg · Simethicone", ex: "Tums · Pepcid AC · Prilosec OTC · Gas-X", note: "PPI(오메프라졸)는 14일 연속 최대. 2주 이상 증상 지속 시 진료." },
+        de: { ing: "Antazida · Famotidin · Pantoprazol 20mg (OTC) · Simeticon", ex: "Maaloxan · Talcid · Pantoprazol-1A Pharma bei Sodbrennen · Lefax", note: "PPI는 2주 이상 복용 전 약사 상담." },
+        uk: { ing: "Antacid/alginate · Omeprazole 20mg OTC", ex: "Rennie · Gaviscon Advance · Pyrocalm Control 20mg", note: "제산제는 1~2주 이상 지속되면 의사·약사 상담." },
+        jp: { ing: "ファモチジン (famotidine) · 制酸剤 · 健胃生薬", ex: "ガスター10(第1類) · 太田胃散 · パンシロン", note: "ガスター10은 第1類(약사 상대). 2주 이상 지속 시 진료." }
+      } },
+    { id: "cold", icon: "🤧", kr: "감기",
+      w: { us: "a cold", uk: "a cold", de: "eine Erkältung", jp: "かぜ" },
+      rom: { us: "어 콜드", uk: "어 콜드", de: "아이네 에어캘퉁", jp: "카제" },
+      jpCard: { text: "かぜの症状に効く市販薬のうち、デキストロメトルファンとジヒドロコデインが入っていないものをください。", rom: "카제노 쇼죠니 키쿠 시한야쿠노 우치, 데키스토로메토루판토 지히드로코데인가 하잇테이나이 모노오 쿠다사이.", ko: "감기 증상에 듣는 시판약 중 덱스트로메토르판과 디히드로코데인이 들어 있지 않은 것으로 주세요." },
+      e: {
+        us: { ing: "Acetaminophen + phenylephrine + dextromethorphan · Guaifenesin · Naproxen", ex: "DayQuil / NyQuil · Mucinex DM · Robitussin · Aleve", note: "❗DM(덱스트로메토판) 함유 감기약 대부분은 한국 향정신성의약품 → 반입 금지. 한국에 가져갈 거면 acetaminophen/ibuprofen 단일제만." },
+        de: { ing: "Paracetamol · Ibuprofen · Xylometazolin 0,1% Nasenspray · Ambroxol Hustensaft", ex: "Paracetamol-ratiopharm · Ibu 400 akut · Otriven / NasenSpray-ratiopharm · Mucosolvan Hustensaft", note: "❗Dextromethorphan(일부 독일 기침약·감기약 성분) 함유 제품은 한국 반입 금지. Apotheke에서 성분 확인." },
+        uk: { ing: "Paracetamol · Ibuprofen · Xylometazoline nasal spray · (기침약은 DM 확인)", ex: "Panadol · Nurofen · Otrivine · Beechams · Robitussin Dry Cough", note: "❗Robitussin 등 덱스트로메토판 감기약은 한국 반입 금지. Sudafed(슈도에페드린)는 약국 카운터 판매." },
+        jp: { ing: "総合感冒薬 성분 예: アセトアミノフェン · ジヒドロコデイン · デキストロメトルファン · メチルエフェドリン", ex: "パブロンゴールドA · パブロンS · 新ルルA錠s · エスタック", note: "❗일본 종합감기약 대부분이 디히드로코데인·덱스트로메토르판 함유 → 한국 반입 제한. 대안은 アセトアミノフェン単剤(タイレノールA), 成分 표 확인." }
+      } },
+    { id: "allergy", icon: "🌿", kr: "알레르기",
+      w: { us: "an allergy", uk: "an allergy", de: "eine Allergie", jp: "アレルギー" },
+      rom: { us: "앤 앨러지", uk: "앤 앨러지", de: "아이네 알레르기", jp: "아레루기" },
+      e: {
+        us: { ing: "Cetirizine 10mg · Loratadine 10mg · Fexofenadine 180mg · Diphenhydramine 25mg", ex: "Zyrtec · Claritin · Allegra · Benadryl", note: "Diphenhydramine(1세대)은 졸림·운전 금지. 2세대(세티리진·로라타딘·펙소페나딘)를 권장." },
+        de: { ing: "Cetirizin 10mg · Loratadin 10mg · Desloratadin 5mg · Dimetinden", ex: "Ceterizin-ratiopharm · Lorano · Aerius · Fenistil Tropfen", note: "일부 1세대 항히스타민(디메틴덴)은 졸음 주의." },
+        uk: { ing: "Cetirizine 10mg · Loratadine 10mg · Chlorphenamine 4mg · Fexofenadine 120/180mg", ex: "Piriteze · Clarityn · Piriton · Allevia", note: "Piriton(클로르페나민)은 졸음 심함·운전 금지. Allevia는 P(약사 상대)." },
+        jp: { ing: "フェキソフェナジン 60mg · ロラタジン 10mg · セチリジン 10mg · ベポタスチン", ex: "アレグラFX · クラリチンEX · ストナリニZ / コンタック鼻炎Z · タリオンAR", note: "セチリジン은 운전 금지(졸음). アレグラFX는 第1類(약사 상대)." }
+      } },
+    { id: "burn", icon: "🔥", kr: "화상",
+      w: { us: "a burn", uk: "a burn", de: "eine Verbrennung", jp: "やけど" },
+      rom: { us: "어 번", uk: "어 번", de: "아이네 페어브레눙", jp: "야케도" },
+      e: {
+        us: { ing: "먼저 흐르는 서늘한 물 20분 · Lidocaine topical · Bacitracin (minor) · Aloe gel", ex: "Lanacane · Neosporin · Water-Jel Burn Gel", note: "얼음·버터·치약 금지. 물집·하얗거나 검은 피부·5cm 초과·얼굴·관절 화상은 응급실." },
+        de: { ing: "20 Min. kühlen · Dexpanthenol 5% Salbe · Octenidin Spray", ex: "Bepanthen Wund- und Heilsalbe · Octenisept · Combudoron Gel/Spray", note: "2도 이상·넓은 화상은 Notaufnahme(응급실)." },
+        uk: { ing: "Cool running water 20 min · Antiseptic healing cream · Paracetamol for pain", ex: "Sudocrem · Bepanthen · (Flamazine은 처방)", note: "NHS: 얼음·버터 금지, 물집 터뜨리지 않기, 큰 화상은 999." },
+        jp: { ing: "流水で20分冷却 · クロルヘキシジン軟膏(軽いやけど) · 創傷被覆", ex: "オロナインH軟膏 · キズパワーパッド · 熱さまシート(冷却補助)", note: "軽いやけど(1度)에만. 물집·넓은 부위·低温やけど는 즉시 受診." }
+      } },
+    { id: "motion", icon: "🚗", kr: "멀미",
+      w: { us: "motion sickness", uk: "travel sickness", de: "Reiseübelkeit", jp: "乗り物酔い" },
+      rom: { us: "모션 시크니스", uk: "트래블 시크니스", de: "라이제위벨카이트", jp: "노리모노요이" },
+      e: {
+        us: { ing: "Meclizine 25mg · Dimenhydrinate 50mg · Scopolamine 패치(처방)", ex: "Dramamine Less Drowsy · Dramamine Original · Transderm Scop(처방)", note: "출발 30~60분 전 복용. 운전·음주 금지, 졸음 주의." },
+        de: { ing: "Dimenhydrinat 50mg", ex: "Vomex A Dragees · Vomacur · Reisetabletten ratiopharm · Superpep Kaugummi", note: "운전·음주 금지. 녹내장·전립선비대·임신 중은 약사 상담." },
+        uk: { ing: "Hyoscine hydrobromide 150–300mcg · Cinnarizine 15mg", ex: "Kwells · Joy-Rides · Stugeron 15", note: "출발 30분 전 복용. 입 마름·졸음 주의, 운전 금지." },
+        jp: { ing: "マレイン酸フェニラミン + スコポラミン · ジフェンヒドラミンサリチル酸塩 + ジプロフィリン · メクリジン + スコポラミン", ex: "アネロン「ニスキャップ」 · トラベルミン · トラベルミン1", note: "승차 30분 전 복용. 일부 제품은 15세 미만 복용 불가, 운전 금지." }
+      } },
+    { id: "wound", icon: "🩹", kr: "상처·소독",
+      w: { us: "a cut", uk: "a cut", de: "eine Wunde", jp: "切り傷" },
+      rom: { us: "어 컷", uk: "어 컷", de: "아이네 분데", jp: "키리키즈" },
+      e: {
+        us: { ing: "Povidone-iodine 10% · Bacitracin / Neomycin / Polymyxin B · Hydrogen peroxide 3%", ex: "Betadine · Neosporin · Hydrogen Peroxide · Alcohol wipes", note: "깊은 창상에는 알코올·과산화수소 자극 주의. 동물 물림·깊은 상처는 진료." },
+        de: { ing: "Povidon-Iod · Octenidin-Dihydrochlorid · Chlorhexidin", ex: "Betaisodona · Octenisept Spray · Octenisept Wunddesinfektion", note: "요오드 알레르기 주의. 깊은 상처는 Arzt 진료." },
+        uk: { ing: "Chlorhexidine + cetrimide · Povidone-iodine · Antiseptic cream", ex: "Savlon · Betadine · Germolene", note: "깨끗한 물로 세척 후 소독. 깊은 상처·파상풍 예방 접종 이력 확인." },
+        jp: { ing: "クロルヘキシジングルコン酸塩 · 塩化ベンザルコニウム · ポビドンヨード", ex: "オロナインH軟膏 · マキロン · イソジン消毒液", note: "オロナインH軟膏는 きずの消毒·化膿予防. 깊은 상처·5~6일 후 염증 시 受診." }
+      } }
+  ];
+  function findOtcSym(id) { for (var i = 0; i < OTC_SYMS.length; i++) if (OTC_SYMS[i].id === id) return OTC_SYMS[i]; return null; }
+  function otcPhrase(cid, sym) {
+    if (cid === "jp" && sym.jpCard) return sym.jpCard;
+    if (cid === "us") return { text: "Hello, I have " + sym.w.us + ". Which over-the-counter medicine do you recommend?", rom: "헬로, 아이 해브 " + sym.rom.us + ". 위치 오버더카운터 메디신 두 유 레커멘드?", ko: sym.kr + "에 듣는 처방전 없이 살 수 있는 약이 있나요? 어떤 걸 추천하시나요?" };
+    if (cid === "uk") return { text: "Hi, do you have anything over the counter for " + sym.w.uk + "?", rom: "하이, 두 유 해브 애니씽 오버 더 카운터 포 " + sym.rom.uk + "?", ko: "실례합니다, " + sym.kr + "에 듣는 처방전 없이 살 수 있는 약이 있나요?" };
+    if (cid === "de") return { text: "Guten Tag, ich habe " + sym.w.de + ". Welches rezeptfreie Medikament empfehlen Sie mir?", rom: "구텐 탁, 이히 하베 " + sym.rom.de + ". 벨헤스 레첩트프라이어 메디카멘트 엠프펠렌 지 미어?", ko: "안녕하세요, " + sym.kr + " 증상이 있는데 처방전 없이 살 수 있는 약 중 무엇을 추천하시나요?" };
+    return { text: sym.w.jp + "に効く市販薬をください。おすすめを教えてください。", rom: sym.rom.jp + "니 키쿠 시한야쿠오 쿠다사이. 오스스메오 오시에테 쿠다사이.", ko: sym.kr + "에 듣는 시판약을 주세요. 추천해 주세요." };
+  }
+  function otcOutHTML() {
+    var sym = findOtcSym(S.otc.sym) || OTC_SYMS[0], cid = S.otc.ctry, C = OTC_CTRY[cid] || OTC_CTRY.us;
+    var e = sym.e[cid], ph = otcPhrase(cid, sym);
+    var h = '<div class="v21-block" id="v21OtcOut">';
+    h += '<div class="v21-symline"><span>' + sym.icon + ' <b>' + esc(sym.kr) + '</b></span><span>·</span><span>' + C.flag + ' <b>' + esc(C.name) + '</b> 약국</span></div>';
+    h += '<div class="v21-drug" id="v21OtcDrug"><div class="v21-drug-top"><b>' + C.flag + ' ' + esc(C.name) + ' — ' + esc(sym.kr) + ' 성분·대표약</b></div>';
+    h += '<div class="v21-drug-line"><em>유효성분 (성분명·현지어)</em><span>' + esc(e.ing) + '</span></div>';
+    h += '<div class="v21-drug-line ex"><em>대표 OTC 예시</em><span>' + esc(e.ex) + '</span></div>';
+    h += '<small>' + esc(e.note) + '</small></div>';
+    h += '<div class="v17-note">' + esc(C.tip) + '</div>';
+    h += '<div class="v20-bigcard" id="v21OtcCard" lang="' + C.lang + '"><div class="v20-bc-top">' + C.flag + ' ' + esc(C.name) + ' 약국 제시 카드 — 화면을 보여주세요</div>' +
+         '<div class="v20-bc-big" id="v21OtcBig">' + esc(ph.text) + '</div>' +
+         '<div class="v20-bc-rom" id="v21OtcRom">[발음] ' + esc(ph.rom) + '</div>' +
+         '<div class="v20-bc-ko" id="v21OtcKo">[뜻] ' + esc(ph.ko) + '</div></div>';
+    h += '<div class="v20-ttsrow"><button type="button" class="v17-btn" data-v21tts="' + esc(ph.text) + '" data-v21lang="' + C.lang + '" id="v21OtcTts">🔊 크게 듣기 (' + C.lang + ')</button>' +
+         '<button type="button" class="v17-btn" data-v21copy="' + esc(ph.text) + '" data-v21copylbl="약국 제시 문장" id="v21OtcCopy">📋 복사</button></div>';
+    h += '</div>';
+    return h;
+  }
+  function otcHTML() {
+    var sym = findOtcSym(S.otc.sym) || OTC_SYMS[0];
+    var h = '<div class="v21-wrap" id="v21OtcWrap">';
+    h += '<section class="v17-sec v21-sec">';
+    h += '<div class="v17-h">💊 4개국 비상약 도감 <small>🇺🇸 🇩🇪 🇬🇧 🇯🇵 · 2026-12 기준 · 오프라인</small></div>';
+    h += '<div class="v20-honest"><span aria-hidden="true">⚠️</span><span><b>복용 전 확인:</b> 약 성분 알레르기·임신·수유·기저질환(간·신장·심장·천식·궤양)·복용 중인 약(상호작용)이 있으면 약사·의사에게 먼저 확인하세요. 해열진통제는 성분·함량이 겹치지 않게(1일 최대량) 복용하고, 처방전·반입 제한을 확인하세요.</span></div>';
+    h += '<div class="v17-h2">① 증상 선택</div><div class="v20-chips" role="group" aria-label="증상 선택">';
+    OTC_SYMS.forEach(function (s) { var on = s.id === S.otc.sym; h += '<button type="button" class="v20-chip' + (on ? " on" : "") + '" data-v21sym="' + s.id + '" aria-pressed="' + on + '"><span aria-hidden="true">' + s.icon + '</span> ' + esc(s.kr) + '</button>'; });
+    h += '</div>';
+    h += '<div class="v17-h2">② 국가 선택</div><div class="v20-chips" role="group" aria-label="국가 선택">';
+    ["us", "de", "uk", "jp"].forEach(function (cid) { var C = OTC_CTRY[cid]; var on = cid === S.otc.ctry; h += '<button type="button" class="v20-chip' + (on ? " on" : "") + '" data-v21ctry="' + cid + '" aria-pressed="' + on + '">' + C.flag + ' ' + esc(C.name) + '</button>'; });
+    h += '</div>';
+    h += '<div id="v21OtcOutWrap" aria-live="polite">' + otcOutHTML() + '</div>';
+    h += '<div class="v21-krwarn"><span aria-hidden="true">🚫</span><span><b>한국 반입 주의:</b> 덱스트로메토판(DM) 함유 감기약(미국 NyQuil·DayQuil·Mucinex DM·Robitussin·Delsym 등), 코데인·디히드로코데인(일본 파브론 골드A·파브론S골드W·루루 등), 알릴이소프로필아세틸우레아(일본 EVE 시리즈)는 한국에서 마약류·향정신성의약품으로 분류되어 <b>사전 승인 없이는 반입 금지</b>입니다. 성분표의 <b>성분 이름</b>으로 확인하세요.</span></div>';
+    h += '<div class="v17-note">※ 자가치료용 해외 의약품은 <b>2026-11-12부터 총 6병(초과 시 3개월 복용량)</b>까지 휴대 반입이 허용되지만(해당 국가 정식 허가품), 마약·향정신성 성분은 식약처 사전 승인 필수입니다. 근거: 식약처·관세청 2026-11-11 보도자료, 관세청 「마약성분 함유 의약품 주의사항」, 일본 총영사관 안내(2026-05·07), 각국 OTC 제품 표기·공식 허가 정보. 약 이름·함량은 국가·제조사·시기에 따라 달라지므로 <b>구매 전 포장 성분표를 확인</b>하세요.</div>';
+    h += '</section></div>';
+    return h;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     ③ 🎒 짐 싸기 체크리스트 데이터 (44품목)
+     ══════════════════════════════════════════════════════════════════ */
+  var PACK_CATS = {
+    ok: { s: "기내 가능", f: "기내 가능 · 위탁도 가능" },
+    conly: { s: "기내 필수", f: "기내 필수(위탁 금지)" },
+    chk: { s: "위탁 필수", f: "위탁 필수(기내 반입 불가)" },
+    cond: { s: "조건부 가능", f: "조건부 가능" },
+    ban: { s: "반입 금지", f: "기내·위탁 모두 반입 금지" }
+  };
+  var PACK_ITEMS = [
+    { id: "power_bank", ic: "🔋", n: "보조배터리 (파워뱅크)", c: "conly", r: "2026-04-20 ICAO·국토부 기준: 1인 최대 2개, 1개 160Wh 이하(100Wh 초과~160Wh는 항공사 승인). 위탁 금지·기내 휴대만, 기내에서 충전·사용 금지, 선반 보관 금지(몸에 소지), 단자 절연테이프·비닐봉투로 단락 방지." },
+    { id: "spare_batt", ic: "🔋", n: "여분 리튬이온 배터리 (노트북·카메라)", c: "conly", r: "여분·스페어 배터리는 기내 휴대만. 100Wh 이하(100~160Wh는 항공사 승인·1인 2개), 단락 방지. 기기에 장착된 배터리는 기내·위탁 모두 가능(위탁 시 전원 완전 차단)." },
+    { id: "laptop", ic: "💻", n: "노트북 · 태블릿 (배터리 장착)", c: "ok", r: "기내·위탁 모두 가능. 위탁 시 전원을 완전히 끄고(수면 모드 아님) 보호 포장. 분실·파손 위험이 있어 기내 휴대 권장." },
+    { id: "camera", ic: "📷", n: "카메라 · 짐벌 (배터리 장착)", c: "ok", r: "기내·위탁 모두 가능. 위탁 시 전원 차단·충격 보호. 여분 배터리는 기내 휴대(위탁 금지)." },
+    { id: "cosmetics", ic: "🧴", n: "화장품 · 액체 (100ml 초과)", c: "cond", r: "국제선 기내: 100ml 이하 용기만, 1L 지퍼백 1인 1개. 100ml를 넘으면 위탁. 국내선은 액체 용량 제한 없음." },
+    { id: "zipper_bag", ic: "🛍️", n: "1L 지퍼백 (20.5×20.5cm / 15×25cm)", c: "ok", r: "액체류 기내 휴대용 투명 지퍼백, 1인 1개." },
+    { id: "disposable_razor", ic: "🪒", n: "일회용 면도기", c: "ok", r: "기내·위탁 모두 가능. 날을 교체하는 일자 면도날은 위탁." },
+    { id: "electric_razor", ic: "🪒", n: "전기면도기", c: "ok", r: "기내·위탁 모두 가능(리튬 배터리 내장 시 전원 보호)." },
+    { id: "razor_blade", ic: "🔪", n: "면도날 · 커터칼날 (교체용)", c: "chk", r: "기내 반입 불가, 위탁 가능." },
+    { id: "wireless_iron", ic: "🔥", n: "무선 고데기 (리튬 배터리 내장)", c: "cond", r: "배터리 분리형은 배터리(기내)·본체(위탁)로 분리. 일체형은 물리적 배터리 차단 스위치가 있어야 기내 가능(항공사 승인). 버튼식 잠금만 있는 제품은 반입 불가. 유선 고데기는 기내·위탁 모두 가능." },
+    { id: "corded_iron", ic: "💨", n: "유선 고데기 · 드라이어", c: "ok", r: "기내·위탁 모두 가능." },
+    { id: "e_cig", ic: "💨", n: "전자담배 (액상 100ml 이하)", c: "conly", r: "기내 휴대만 가능, 위탁 금지. 기내 사용·충전 금지, 선반 대신 몸에 소지. 액상은 100ml 이하 용기." },
+    { id: "lighter", ic: "🔥", n: "일회용 라이터 (1인 1개)", c: "conly", r: "기내 휴대만(가방 아닌 신체 소지), 위탁 금지. 토치·플라즈마 라이터는 반입 금지. 중국 출발 항공편은 휴대·위탁 모두 금지." },
+    { id: "kimchi", ic: "🥬", n: "김치 (액체·젤 음식)", c: "cond", r: "국제선 기내는 100ml 이하 용기만(사실상 불가), 위탁은 용량 제한 없음. 누수 방지 포장 필수." },
+    { id: "gochujang", ic: "🌶️", n: "고추장 · 된장 (페이스트)", c: "cond", r: "액체·젤 음식으로 분류: 국제선 기내 100ml 이하 용기만, 위탁 가능(용량 제한 없음)." },
+    { id: "cup_noodle", ic: "🍜", n: "컵라면 (건조)", c: "ok", r: "기내·위탁 가능. 물은 보안검색 후 공항에서 구매." },
+    { id: "water", ic: "💧", n: "생수 (500ml)", c: "cond", r: "국제선 보안검색 전 기내 반입 불가(100ml 초과). 검색 후 구매 가능, 위탁 가능." },
+    { id: "umbrella_fold", ic: "☂️", n: "접이식 우산", c: "ok", r: "기내·위탁 모두 가능." },
+    { id: "umbrella_long", ic: "☂️", n: "장우산", c: "ok", r: "기내·위탁 가능. 끝이 뾰족하면 현장 보안 판단으로 제한될 수 있어 위탁 권장." },
+    { id: "selfie", ic: "🤳", n: "셀카봉", c: "ok", r: "기내·위탁 가능. 기내 가방 길이 규격 확인." },
+    { id: "tripod", ic: "📐", n: "삼각대", c: "ok", r: "기내 가능. 끝이 날카로우면 제한될 수 있어 위탁 권장." },
+    { id: "nail_clipper", ic: "💅", n: "손톱깎이", c: "ok", r: "기내·위탁 가능(접이식 칼이 달린 제품은 제한될 수 있음)." },
+    { id: "scissors", ic: "✂️", n: "가위", c: "cond", r: "날 길이 6cm 이하만 기내 가능, 6cm 초과는 위탁. 전정가위는 기내 불가." },
+    { id: "meds_otc", ic: "💊", n: "상비약 (처방전 없는 일반약)", c: "ok", r: "기내·위탁 가능. 해외에서 구매한 자가치료용 의약품은 2026-11-12부터 6병(초과 시 3개월 복용량)까지 휴대 반입 허용(해당 국가 정식 허가품)." },
+    { id: "rx_meds", ic: "📄", n: "처방약 + 영문 처방전·진단서", c: "cond", r: "영문 처방전·진단서 지참 권장. 마약류(코데인·모르핀 등)·향정신성 성분은 식약처 사전 승인 없으면 반입 불가." },
+    { id: "dm_cold", ic: "🚫", n: "해외 감기약 (덱스트로메토판·디히드로코데인 함유)", c: "ban", r: "한국은 덱스트로메토판을 향정신성의약품으로 분류 → 반입 금지: 미국 NyQuil·DayQuil·Mucinex DM·Robitussin·Delsym, 일본 파브론 골드A·파브론S골드W·루루 등. EVE의 알릴이소프로필아세틸우레아도 반입 제한." },
+    { id: "dry_ice", ic: "🧊", n: "드라이아이스", c: "cond", r: "항공사 승인 필요, 1인 2.5kg 이하, 상하기 쉬운 물품 포장용만. 위탁 수하물로 반입." },
+    { id: "aerosol", ic: "🧴", n: "에어로졸 스프레이 (헤어·제모·의약)", c: "cond", r: "기내: 100ml 이하 용기·1L 지퍼백. 위탁: 1개 500ml 이하, 총 2kg(2L) 이하. 인화성 표시 제품은 위탁 제한." },
+    { id: "butane", ic: "🔥", n: "부탄가스 · 캠핑용 가스 카트리지", c: "ban", r: "기내·위탁 모두 반입 금지." },
+    { id: "camping_stove", ic: "🍳", n: "캠핑 버너 (연료 완전히 비움)", c: "chk", r: "연료를 완전히 비우고 세척한 버너는 위탁만 가능(항공사 확인). 연료 카트리지·토치 라이터는 금지." },
+    { id: "power_strip", ic: "🔌", n: "멀티탭 · 충전기 · 케이블", c: "ok", r: "기내·위탁 모두 가능." },
+    { id: "perfume", ic: "🧴", n: "향수 (100ml 초과)", c: "cond", r: "국제선 기내: 100ml 이하 용기·1L 지퍼백. 위탁 가능(인화성 라벨 주의)." },
+    { id: "nail_polish", ic: "💅", n: "매니큐어 · 리무버", c: "cond", r: "인화성: 기내 100ml 이하 지퍼백, 위탁 가능(항공사 확인)." },
+    { id: "golf_club", ic: "🏌️", n: "골프채 · 야구배트", c: "chk", r: "기내 반입 불가, 위탁 가능." },
+    { id: "tools", ic: "🔨", n: "망치 · 전동드릴 · 톱", c: "chk", r: "기내 반입 불가, 위탁 가능. 드라이버(날 6cm 이하)·렌치(10cm 이하)는 기내 가능." },
+    { id: "heated_food", ic: "🍱", n: "즉석발열식품 (자열식 도시락)", c: "ban", r: "발열 화학물질 포함: 기내·위탁 모두 반입 금지." },
+    { id: "alcohol_high", ic: "🍾", n: "도수 70% 이상 술", c: "ban", r: "기내·위탁 모두 금지. 70% 미만은 위탁 가능, 기내는 100ml 이하 용기." },
+    { id: "hot_pack", ic: "🔥", n: "핫팩 (일회용 철가루형)", c: "ok", r: "기내·위탁 모두 가능." },
+    { id: "dry_battery", ic: "🔋", n: "건전지 (AA·AAA)", c: "ok", r: "기내·위탁 가능(단락 방지·여분은 포장)." },
+    { id: "hiking_pole", ic: "🥾", n: "등산스틱", c: "ok", r: "기내·위탁 가능(끝에 안전캡 권장)." },
+    { id: "drone", ic: "🛸", n: "드론 (리튬 배터리)", c: "cond", r: "배터리 100Wh 이하 기내 휴대, 위탁 시 배터리 분리. 항공사·목적지 규정 확인." },
+    { id: "hair_dryer", ic: "💨", n: "헤어 드라이어", c: "ok", r: "기내·위탁 모두 가능." },
+    { id: "cordless_warmer", ic: "🔥", n: "충전식 손난로 (보조배터리 일체형)", c: "conly", r: "보조배터리 규정 적용: 기내 휴대만, 160Wh 이하·1인 2개, 위탁 금지, 기내 사용 금지." },
+    { id: "dried_food", ic: "🥜", n: "견과·과자 등 건조 식품", c: "ok", r: "기내·위탁 가능. 목적지 농산물·육류 반입 규정(미국 등) 확인." }
+  ];
+  function packStats() {
+    var done = 0; for (var k in PACK.checked) if (PACK.checked[k]) done++;
+    return { done: done, total: PACK_ITEMS.length };
+  }
+  function packRowHTML(it) {
+    var on = !!PACK.checked[it.id];
+    var cat = PACK_CATS[it.c];
+    return '<label class="v21-prow' + (on ? " done" : "") + '" data-v21packrow="' + it.id + '"><input type="checkbox" id="v21pk_' + it.id + '" data-v21packid="' + it.id + '"' + (on ? " checked" : "") + '><span class="v21-pbody"><span class="v21-ptop"><span class="v21-pname">' + it.ic + ' ' + esc(it.n) + '</span><span class="v21-badge b-' + it.c + '">' + esc(cat.s) + '</span></span><span class="v21-prule">' + esc(it.r) + '</span></span></label>';
+  }
+  function packListHTML() {
+    var q = String(PACK.q || "").trim().toLowerCase();
+    var out = [], i;
+    for (i = 0; i < PACK_ITEMS.length; i++) {
+      var it = PACK_ITEMS[i];
+      if (PACK.filter === "todo") { if (PACK.checked[it.id]) continue; }
+      else if (PACK.filter !== "all") { if (it.c !== PACK.filter) continue; }
+      if (q && (it.n + " " + it.r + " " + (PACK_CATS[it.c] || {}).f).toLowerCase().indexOf(q) < 0) continue;
+      out.push(packRowHTML(it));
+    }
+    if (!out.length) return '<div class="v21-pempty">조건에 맞는 품목이 없습니다. 검색어를 지우거나 다른 분류를 선택하세요.</div>';
+    return out.join("");
+  }
+  function packMetaHTML() {
+    var st = packStats();
+    var pct = Math.round(st.done / st.total * 100);
+    return '<div class="v21-progmeta"><span id="v21PackCount">' + st.done + ' / ' + st.total + ' 완료</span><small>체크 상태는 이 기기의 localStorage(' + esc(PACK_KEY) + ')에 저장</small></div><div class="v21-prog" role="progressbar" aria-valuemin="0" aria-valuemax="' + st.total + '" aria-valuenow="' + st.done + '" aria-label="짐 싸기 체크 진행률"><i id="v21PackBar" style="width:' + pct + '%"></i></div>';
+  }
+  function packHTML() {
+    var filters = [["all", "전체"], ["conly", "기내 필수"], ["chk", "위탁 필수"], ["ban", "반입 금지"], ["cond", "조건부"], ["ok", "기내 가능"], ["todo", "미체크"]];
+    var h = '<div class="v21-wrap" id="v21PackWrap">';
+    h += '<section class="v17-sec v21-sec">';
+    h += '<div class="v17-h">🎒 기내/위탁 자동 분류 짐 싸기 <small>2026-04-20 ICAO·국토부 기준 · ' + PACK_ITEMS.length + '품목</small></div>';
+    h += '<div class="v17-note">품목을 검색하거나 분류를 누르면 <b>기내 가능 / 기내 필수(위탁 금지) / 위탁 필수 / 조건부 / 반입 금지</b>로 자동 분류된 규정을 보여줍니다. 체크한 품목은 이 기기에 저장됩니다.</div>';
+    h += '<div class="v21-searchrow"><input id="v21PackQ" class="v21-search" type="search" inputmode="search" autocomplete="off" placeholder="품목 검색 — 예: 보조배터리, 가위, 김치, 라이터" aria-label="짐 품목 검색" value="' + esc(PACK.q) + '"><button type="button" class="v17-btn" data-v21packreset="1" id="v21PackReset" style="flex:0 0 auto;min-height:40px;padding:0 10px;font-size:11px">↺ 체크 초기화</button></div>';
+    h += '<div class="v20-chips" role="group" aria-label="분류 필터">';
+    filters.forEach(function (f) { var on = f[0] === PACK.filter; h += '<button type="button" class="v20-chip' + (on ? " on" : "") + '" data-v21packfilter="' + f[0] + '" aria-pressed="' + on + '">' + f[1] + '</button>'; });
+    h += '</div>';
+    h += '<div id="v21PackMeta">' + packMetaHTML() + '</div>';
+    h += '<div class="v21-block" id="v21PackList" aria-live="polite">' + packListHTML() + '</div>';
+    h += '<div class="v17-note">※ 근거: 국토교통부·인천국제공항공사 「제한물품」 안내, 한국교통안전공단 「항공보안365」 위해물품·위험물 목록, 국토교통부 고시 「항공기 내 반입금지 위해물품」(제2021-1274호), 국토교통부 2026-04-08 보도자료 및 ICAO Doc 9284 2025–2026 Addendum No.1(2026-03-27 승인 → 2026-04-20 국내 시행), 식약처·관세청 2026-11-11 보도자료. 항공사·보안검색 감독자 판단에 따라 달라질 수 있으니 출발 전 항공사 확인.</div>';
+    h += '</section></div>';
+    return h;
+  }
+  function updatePackMeta() {
+    var meta = $("v21PackMeta"); if (meta) meta.innerHTML = packMetaHTML();
+  }
+  function refreshPackList() {
+    var list = $("v21PackList"); if (!list) return;
+    list.innerHTML = packListHTML();
+    updatePackMeta();
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     ④ 🧥 월별 옷차림 데이터·규칙
+     ══════════════════════════════════════════════════════════════════ */
+  function getCity(id) { for (var i = 0; i < CLIMATE.length; i++) if (CLIMATE[i].id === id) return CLIMATE[i]; return CLIMATE[0]; }
+  var RAIN_LV = ["건조·적음", "보통", "비 잦음", "비 많음", "장마·집중호우급"];
+  function rainLv(pr) { return pr >= 250 ? 4 : pr >= 150 ? 3 : pr >= 80 ? 2 : pr >= 30 ? 1 : 0; }
+  function addU(arr, s) { if (arr.indexOf(s) < 0) arr.push(s); }
+  function outfitFor(cid, mk) {
+    var city = getCity(cid); var m = city.m[mk];
+    var hi = m.hi, lo = m.lo, di = m.di, pr = m.pr, note = m.note, lv = rainLv(pr);
+    var outer, inner, bottom, shoes, extra = [];
+    if (hi <= 2) {
+      outer = ["두꺼운 다운 패딩·롱파카 (방풍)", "목도리·장갑·귀도리"];
+      inner = ["히트텍·기모 내복", "두꺼운 니트·후드"];
+      bottom = ["기모 데님·방한 바지", "두꺼운 양말"];
+      shoes = ["방한 부츠(미끄럼 주의)", "방수 신발"];
+      extra = ["핫팩", "보온병", "립밤"];
+    } else if (hi <= 8) {
+      outer = ["울 코트·경량 패딩", "바람막이"];
+      inner = ["니트·스웨트셔츠", "긴팔 티(레이어드)"];
+      bottom = ["두꺼운 바지·데님"];
+      shoes = ["부츠·운동화"];
+      extra = ["목도리·핫팩"];
+    } else if (hi <= 14) {
+      outer = ["트렌치코트·자켓·가디건", "아침저녁용 얇은 패딩"];
+      inner = ["맨투맨·셔츠·긴팔"];
+      bottom = ["긴 바지"];
+      shoes = ["스니커즈·로퍼"];
+      extra = ["얇은 스카프"];
+    } else if (hi <= 19) {
+      outer = ["가벼운 재킷·바람막이", "얇은 가디건"];
+      inner = ["긴팔 티·셔츠"];
+      bottom = ["면바지·청바지"];
+      shoes = ["운동화·스니커즈"];
+      extra = ["얇은 스카프·모자"];
+    } else if (hi <= 24) {
+      outer = ["셔츠·얇은 가디건(아침저녁)"];
+      inner = ["반팔·긴팔 티"];
+      bottom = ["얇은 면바지·데님·슬랙스"];
+      shoes = ["운동화·로퍼·샌들"];
+      extra = ["선글라스·모자"];
+    } else if (hi <= 28) {
+      outer = ["얇은 셔츠·자외선 차단 겉옷"];
+      inner = ["반팔·린넨·쿨링 소재"];
+      bottom = ["반바지·슬랙스·린넨"];
+      shoes = ["샌들·운동화"];
+      extra = ["모자·선글라스"];
+    } else {
+      outer = ["초경량 자외선 차단 후드"];
+      inner = ["민소매·반팔·쿨링 티"];
+      bottom = ["반바지·린넨"];
+      shoes = ["샌들·슬라이드"];
+      extra = ["양산·모자·쿨링 타월"];
+    }
+    if (di >= 10) addU(extra, "겉옷 필수 — 일교차 " + di + "℃(아침저녁 한 겹 더)");
+    if (lv >= 3) { addU(outer, "방수 겉옷·우비"); addU(extra, "우산(접이식)·방수 신발·가방 커버"); }
+    else if (lv === 2) addU(extra, "우산 챙기기");
+    if (lv === 0 && hi >= 15) addU(extra, "우산 거의 불필요 — 자외선 차단");
+    if (/눈|폭설|적설/.test(note)) addU(extra, "방수 부츠·장갑·목도리(눈길 미끄럼 주의)");
+    if (/장마|집중호우|우기|태풍/.test(note)) addU(extra, "우산·우비·방수 신발");
+    if (/태풍/.test(note)) addU(extra, "항공·배편 일정 확인");
+    if (/황사/.test(note)) addU(extra, "KF94 마스크·선글라스");
+    if (/한파/.test(note)) addU(extra, "핫팩·기모 내복·보습제");
+    if (/뇌우/.test(note)) addU(extra, "우산·방수 겉옷");
+    if (/적설|폭설/.test(note)) addU(shoes, "코팅 방수 부츠");
+    if (/산불|건조/.test(note) && hi >= 20) addU(extra, "자외선 차단·선글라스·생수");
+    if (cid === "naha" && hi >= 24 && lv >= 3) addU(extra, "여분 옷·속건 소재(습도 높음)");
+    if (cid === "naha" && hi <= 22) addU(outer, "얇은 바람막이(바닷바람)");
+    if (cid === "london" && pr >= 45) addU(extra, "우산·방수 재킷(갑작스러운 소나기)");
+    if (cid === "la" && lv === 0 && hi >= 20) addU(extra, "선글라스·자외선 차단");
+    if (!extra.length) addU(extra, "얇은 스카프·모자(아침저녁 대비)");
+    return { lv: lv, hi: hi, lo: lo, di: di, pr: pr, note: note, outer: outer, inner: inner, bottom: bottom, shoes: shoes, extra: extra };
+  }
+  function monthName(mk) { return (mk + 1) + "월"; }
+  function outfitOutHTML() {
+    var city = getCity(S.outfit.city), mk = S.outfit.month, o = outfitFor(city.id, mk);
+    var h = '<div class="v21-block" id="v21OutfitOut">';
+    h += '<div class="v21-outhead"><b id="v21OutfitHead">' + city.cc + ' ' + esc(city.name) + ' · ' + monthName(mk) + '</b><span>평년 기후 참고값</span></div>';
+    h += '<div class="v21-temprow">';
+    h += '<div class="v21-temp"><small>평균 최저</small><b>' + o.lo + '℃</b></div>';
+    h += '<div class="v21-temp"><small>평균 최고</small><b>' + o.hi + '℃</b></div>';
+    h += '<div class="v21-temp"><small>일교차</small><b>' + o.di + '℃</b></div>';
+    h += '</div>';
+    h += '<div class="v21-temprow"><div class="v21-temp rain" style="grid-column:1 / -1"><small>평년 강수 경향 · ' + esc(RAIN_LV[o.lv]) + '</small><b class="lv' + o.lv + '">월 ' + o.pr + 'mm</b><span class="v17-note" style="font-size:9.5px;color:var(--v10-tx2)">' + esc(o.note) + '</span></div></div>';
+    h += '<div class="v21-outhead"><span>이 달의 추천 옷차림 (겉옷 · 이너 · 하의 · 신발 · 소품 체크리스트)</span></div>';
+    function look(icon, title, arr, id) {
+      var s = '<div class="v21-look" id="' + id + '"><h4><span aria-hidden="true">' + icon + '</span>' + title + '</h4><ul>';
+      arr.forEach(function (it) { s += '<li>' + esc(it) + '</li>'; });
+      return s + '</ul></div>';
+    }
+    h += look("🧥", "겉옷", o.outer, "v21LookOuter");
+    h += look("👕", "이너(상의)", o.inner, "v21LookInner");
+    h += look("👖", "하의", o.bottom, "v21LookBottom");
+    h += look("👟", "신발", o.shoes, "v21LookShoes");
+    h += look("☂️", "우산 · 방한/방수 소품", o.extra, "v21LookExtra");
+    h += '<div class="v17-note">※ 출처: ' + esc(city.src) + ' (기상청·일본 기상청·NOAA/WMO·Met Office·DWD 1991–2020 평년값을 반올림한 <b>참고값</b>). 실제 여행 날씨는 평년과 다를 수 있으니 출발 3~7일 전 기상 예보를 확인하세요.</div>';
+    h += '</div>';
+    return h;
+  }
+  function outfitHTML() {
+    var h = '<div class="v21-wrap" id="v21OutfitWrap">';
+    h += '<section class="v17-sec v21-sec">';
+    h += '<div class="v17-h">🧥 5개국 월별 옷차림 가이드 <small>11도시 × 12월 · 평년 기후 참고값</small></div>';
+    h += '<div class="v17-note">도시와 월을 고르면 <b>평균 최저/최고 기온·일교차·강수 경향</b>과 <b>겉옷·이너·하의·신발·우산/소품</b> 추천을 보여줍니다.</div>';
+    h += '<div class="v17-h2">① 도시</div><div class="v20-chips" role="group" aria-label="도시 선택">';
+    CLIMATE.forEach(function (c) { var on = c.id === S.outfit.city; h += '<button type="button" class="v20-chip' + (on ? " on" : "") + '" data-v21city="' + c.id + '" aria-pressed="' + on + '">' + c.cc + ' ' + esc(c.name) + '</button>'; });
+    h += '</div>';
+    h += '<div class="v17-h2">② 월</div><div class="v20-chips" role="group" aria-label="월 선택">';
+    for (var i = 0; i < 12; i++) { var on = i === S.outfit.month; h += '<button type="button" class="v20-chip' + (on ? " on" : "") + '" data-v21month="' + i + '" aria-pressed="' + on + '">' + (i + 1) + '월</button>'; }
+    h += '</div>';
+    h += '<div id="v21OutfitOutWrap" aria-live="polite">' + outfitOutHTML() + '</div>';
+    h += '</section></div>';
+    return h;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     🔊 TTS
+     ══════════════════════════════════════════════════════════════════ */
+  function ttsAvailable() { return (typeof window.speechSynthesis !== "undefined") && (typeof window.SpeechSynthesisUtterance !== "undefined"); }
+  function stopTTS() {
+    S.tts.speaking = false;
+    try { if (ttsAvailable()) window.speechSynthesis.cancel(); } catch (_) {}
+  }
+  function speak(text, lang) {
+    if (!text) return;
+    if (!ttsAvailable()) { toast("이 기기에서는 음성 읽기를 지원하지 않습니다"); return; }
+    if (S.tts.speaking) { stopTTS(); return; }
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+    try {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || "en-US"; u.rate = 0.92; u.pitch = 1;
+      u.onend = function () { S.tts.speaking = false; };
+      u.onerror = function () { S.tts.speaking = false; };
+      S.tts.speaking = true;
+      window.speechSynthesis.speak(u);
+      clearTimeout(speak.timer);
+      speak.timer = setTimeout(function () { S.tts.speaking = false; }, 90000);
+    } catch (_) { S.tts.speaking = false; toast("음성 읽기를 시작하지 못했습니다"); }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     렌더 · 탭 전환
+     ══════════════════════════════════════════════════════════════════ */
+  function clearOtherTabs() {
+    try { if (window.__v20Tools && typeof window.__v20Tools.deactivate === "function") window.__v20Tools.deactivate(); } catch (_) {}
+    try { if (window.__v19Seat && typeof window.__v19Seat.deactivate === "function") window.__v19Seat.deactivate(); } catch (_) {}
+    try { if (window.__v18Tools && typeof window.__v18Tools.deactivate === "function") window.__v18Tools.deactivate(); } catch (_) {}
+    try {
+      var p = document.querySelectorAll("#v17Modal [data-v17tab]");
+      for (var i = 0; i < p.length; i++) { p[i].classList.remove("on"); p[i].setAttribute("aria-selected", "false"); }
+    } catch (_) {}
+  }
+  function clearV21TabUI() {
+    var b = document.querySelectorAll("#v17Modal [data-v21tab]");
+    for (var i = 0; i < b.length; i++) { b[i].classList.remove("on"); b[i].setAttribute("aria-selected", "false"); }
+  }
+  function render(scrollTop) {
+    var body = $("v17Body"); if (!body) return;
+    clearOtherTabs();
+    var tabs = document.querySelectorAll("#v17Modal [data-v21tab]");
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-v21tab") === S.tab;
+      tabs[i].classList.toggle("on", on); tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+    if (S.tab === "size") body.innerHTML = sizeHTML();
+    else if (S.tab === "otc") body.innerHTML = otcHTML();
+    else if (S.tab === "pack") body.innerHTML = packHTML();
+    else body.innerHTML = outfitHTML();
+    if (!scrollTop) { var card = $("v17ModalCard"); if (card) card.scrollTop = 0; }
+  }
+  function openTab(k) {
+    if (TABS.indexOf(k) < 0) return;
+    stopTTS();
+    var modal = $("v17Modal"), body = $("v17Body"); if (!modal || !body) return;
+    if (modal.hidden) { modal.hidden = false; document.body.classList.add("v6-modal-lock"); }
+    S.active = true; S.tab = k; saveState();
+    render(true);
+    var x = modal.querySelector(".v6-modal-x"); if (x && x.focus) { try { x.focus(); } catch (_) {} }
+  }
+  function deactivate() {
+    S.active = false; stopTTS(); clearV21TabUI();
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     이벤트
+     ══════════════════════════════════════════════════════════════════ */
+  document.addEventListener("click", function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+
+    if (t.closest("[data-v17tab]") || t.closest("[data-v18tab]") || t.closest("[data-v19tab]") || t.closest("[data-v20tab]") || t.closest("[data-v17close]") || t.closest("[data-v17open]") || t.id === "v17Modal") { deactivate(); return; }
+
+    var tab = t.closest("[data-v21tab]");
+    if (tab) { e.preventDefault(); openTab(tab.getAttribute("data-v21tab")); return; }
+    if (!S.active) return;
+
+    // ── 👟 사이즈 ──
+    var sc = t.closest("[data-v21size-cat]");
+    if (sc) { e.preventDefault(); S.size.cat = sc.getAttribute("data-v21size-cat"); S.size.idx = 0; saveState(); render(true); return; }
+    var si = t.closest("[data-v21size-idx]");
+    if (si) { e.preventDefault(); var ni = parseInt(si.getAttribute("data-v21size-idx"), 10); if (isFinite(ni)) { S.size.idx = ni; saveState(); updateSize(); } return; }
+
+    // ── 💊 비상약 ──
+    var sy = t.closest("[data-v21sym]");
+    if (sy) { e.preventDefault(); stopTTS(); S.otc.sym = sy.getAttribute("data-v21sym"); saveState();
+      var cs = document.querySelectorAll("[data-v21sym].v20-chip"); for (var a = 0; a < cs.length; a++) { var o1 = cs[a].getAttribute("data-v21sym") === S.otc.sym; cs[a].classList.toggle("on", o1); cs[a].setAttribute("aria-pressed", o1 ? "true" : "false"); }
+      var ow = $("v21OtcOutWrap"); if (ow) ow.innerHTML = otcOutHTML(); return; }
+    var ct = t.closest("[data-v21ctry]");
+    if (ct) { e.preventDefault(); stopTTS(); S.otc.ctry = ct.getAttribute("data-v21ctry"); saveState();
+      var cc = document.querySelectorAll("[data-v21ctry].v20-chip"); for (var b = 0; b < cc.length; b++) { var o2 = cc[b].getAttribute("data-v21ctry") === S.otc.ctry; cc[b].classList.toggle("on", o2); cc[b].setAttribute("aria-pressed", o2 ? "true" : "false"); }
+      var ow2 = $("v21OtcOutWrap"); if (ow2) ow2.innerHTML = otcOutHTML(); return; }
+
+    // ── 🔊 TTS / 📋 복사 ──
+    var tts = t.closest("[data-v21tts]"); if (tts) { e.preventDefault(); speak(tts.getAttribute("data-v21tts"), tts.getAttribute("data-v21lang")); toast("🔊 음성 읽기 " + (S.tts.speaking ? "시작" : "정지")); return; }
+    var cp = t.closest("[data-v21copy]"); if (cp) { e.preventDefault(); copyText(cp.getAttribute("data-v21copy"), cp.getAttribute("data-v21copylbl")); return; }
+
+    // ── 🎒 짐 싸기 ──
+    var pf = t.closest("[data-v21packfilter]");
+    if (pf) { e.preventDefault(); PACK.filter = pf.getAttribute("data-v21packfilter"); savePack();
+      var fb = document.querySelectorAll("[data-v21packfilter].v20-chip"); for (var c = 0; c < fb.length; c++) { var o3 = fb[c].getAttribute("data-v21packfilter") === PACK.filter; fb[c].classList.toggle("on", o3); fb[c].setAttribute("aria-pressed", o3 ? "true" : "false"); }
+      refreshPackList(); return; }
+    if (t.closest("[data-v21packreset]")) { e.preventDefault(); PACK.checked = {}; savePack(); refreshPackList(); toast("↺ 짐 싸기 체크를 초기화했습니다"); return; }
+
+    // ── 🧥 옷차림 ──
+    var oc = t.closest("[data-v21city]");
+    if (oc) { e.preventDefault(); S.outfit.city = oc.getAttribute("data-v21city"); saveState();
+      var ocb = document.querySelectorAll("[data-v21city].v20-chip"); for (var d = 0; d < ocb.length; d++) { var o4 = ocb[d].getAttribute("data-v21city") === S.outfit.city; ocb[d].classList.toggle("on", o4); ocb[d].setAttribute("aria-pressed", o4 ? "true" : "false"); }
+      var owo = $("v21OutfitOutWrap"); if (owo) owo.innerHTML = outfitOutHTML(); return; }
+    var om = t.closest("[data-v21month]");
+    if (om) { e.preventDefault(); var nm = parseInt(om.getAttribute("data-v21month"), 10); if (nm >= 0 && nm <= 11) S.outfit.month = nm; saveState();
+      var omb = document.querySelectorAll("[data-v21month].v20-chip"); for (var e2 = 0; e2 < omb.length; e2++) { var o5 = parseInt(omb[e2].getAttribute("data-v21month"), 10) === S.outfit.month; omb[e2].classList.toggle("on", o5); omb[e2].setAttribute("aria-pressed", o5 ? "true" : "false"); }
+      var owo2 = $("v21OutfitOutWrap"); if (owo2) owo2.innerHTML = outfitOutHTML(); return; }
+  });
+
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t || !t.id) return;
+    if (!S.active) return;
+    if (t.id === "v21SizeSel" && S.tab === "size") {
+      var ni = parseInt(t.value, 10); if (isFinite(ni)) { S.size.idx = ni; saveState(); updateSize(); }
+      return;
+    }
+    if (t.getAttribute && t.getAttribute("data-v21packid")) {
+      var id = t.getAttribute("data-v21packid");
+      if (t.checked) PACK.checked[id] = true; else delete PACK.checked[id];
+      savePack();
+      var row = t.closest ? t.closest("[data-v21packrow]") : null;
+      if (row) row.classList.toggle("done", !!t.checked);
+      if (PACK.filter === "todo" || PACK.filter === "all") {
+        if (PACK.filter === "todo" && t.checked) { refreshPackList(); } else { updatePackMeta(); }
+      } else { updatePackMeta(); }
+      return;
+    }
+  });
+
+  document.addEventListener("input", function (e) {
+    var t = e.target; if (!t || !t.id) return;
+    if (!S.active) return;
+    if (t.id === "v21PackQ" && S.tab === "pack") {
+      PACK.q = String(t.value || "");
+      var list = $("v21PackList"); if (list) list.innerHTML = packListHTML();
+      return;
+    }
+  });
+
+  /* ══════════════════════════════════════════════════════════════════
+     QA · 디버그 API
+     ══════════════════════════════════════════════════════════════════ */
+  (function restore() {
+    var st = load(KEY);
+    if (st && typeof st === "object") {
+      if (st.size && typeof st.size === "object") {
+        if (st.size.cat && findSize(st.size.cat)) S.size.cat = st.size.cat;
+        if (typeof st.size.idx === "number") S.size.idx = st.size.idx;
+      }
+      if (st.otc && typeof st.otc === "object") {
+        if (st.otc.sym && findOtcSym(st.otc.sym)) S.otc.sym = st.otc.sym;
+        if (st.otc.ctry && OTC_CTRY[st.otc.ctry]) S.otc.ctry = st.otc.ctry;
+      }
+      if (st.outfit && typeof st.outfit === "object") {
+        if (st.outfit.city && getCity(st.outfit.city)) S.outfit.city = st.outfit.city;
+        if (typeof st.outfit.month === "number" && st.outfit.month >= 0 && st.outfit.month <= 11) S.outfit.month = st.outfit.month;
+      }
+      if (TABS.indexOf(st.tab) >= 0) S.tab = st.tab;
+    }
+    var pk = load(PACK_KEY);
+    if (pk && typeof pk === "object") {
+      if (pk.checked && typeof pk.checked === "object") { for (var k in pk.checked) if (pk.checked[k]) PACK.checked[k] = true; }
+      if (pk.filter && ["all", "ok", "conly", "chk", "cond", "ban", "todo"].indexOf(pk.filter) >= 0) PACK.filter = pk.filter;
+    }
+    var cur = sizeCat(); if (S.size.idx < 0 || S.size.idx >= cur.rows.length) S.size.idx = 0;
+  })();
+
+  window.__v21Tools = {
+    openTab: openTab, deactivate: deactivate, render: render,
+    state: function () { return JSON.parse(JSON.stringify(S)); },
+    tabs: TABS, key: KEY, packKey: PACK_KEY,
+    sizes: SIZES, sizeCat: sizeCat,
+    otcSyms: OTC_SYMS, otcCtry: OTC_CTRY, otcPhrase: otcPhrase,
+    packItems: PACK_ITEMS, packCats: PACK_CATS,
+    packState: function () { return { checked: JSON.parse(JSON.stringify(PACK.checked)), filter: PACK.filter, q: PACK.q }; },
+    climate: CLIMATE, outfit: outfitFor, rainLv: rainLv
+  };
+
+  clearV21TabUI();
 })();
 
   </script>
