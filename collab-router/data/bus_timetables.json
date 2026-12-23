@@ -1,0 +1,5462 @@
+{
+ "updatedAt": "2026-12-23",
+ "note": "5개국 7개 도시(서울·부산·도쿄·오사카·뉴욕·런던·베를린) 공식/공개 데이터에서 수집·검증한 버스 노선표. stops는 공식 정류장 순서에서 뽑은 주요 정류장(major_ordered)이며 totalStops는 1개 방향 전체 정류장 수. 실시간 도착은 각 도시 공식 링크에서 확인.",
+ "cities": {
+  "seoul": {
+   "label": "서울",
+   "officialUrl": "https://bus.go.kr/",
+   "note": "실시간 도착은 bus.go.kr·topis.seoul.go.kr에서 확인. 첫차·막차·배차는 서울 T-data(노선 정보, 2026-12-23 갱신)와 서울시 심야버스 공고(2026-03-20) 기준. 정류장은 서울 열린데이터광장 OA-1095(2026-06-02)를 BIS 회차정류장 기준으로 기점→종점 1개 방향만 잘라 사용.",
+   "sources": [
+    {
+     "name": "T Data 서울교통빅데이터플랫폼 — 노선 정보",
+     "url": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "서울 열린데이터광장 — 서울시 버스노선별 정류소 정보 (OA-1095)",
+     "url": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "retrieved": "2026-12-23",
+     "dataDate": "2026-06-02"
+    },
+    {
+     "name": "T Data — 노선 부가정보(회차정류장)",
+     "url": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=54",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "서울특별시 — 심야 전용 시내버스(올빼미버스) 운행 (수정 2026-03-20)",
+     "url": "https://news.seoul.go.kr/traffic/archives/27974",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "Wikimedia Commons — 버스 사진 (파일별 저작자·라이선스는 busTypes 항목 참조)",
+     "url": "https://commons.wikimedia.org/",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "busTypes": [
+    {
+     "type": "간선",
+     "label": "간선버스 (파랑)",
+     "color": "#3366CC",
+     "photo": "./vehicles/bus/seoul_blue.jpg",
+     "photoTitle": "File:20260626 서울특별시의 간선버스 506.jpg",
+     "photoCredit": "Striker9498",
+     "photoLicense": "CC0",
+     "photoLicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3A20260626_%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%EC%9D%98_%EA%B0%84%EC%84%A0%EB%B2%84%EC%8A%A4_506.jpg",
+     "note": "서울 도심↔외곽을 잇는 장거리 간선 (예: 506·150)"
+    },
+    {
+     "type": "지선",
+     "label": "지선버스 (초록)",
+     "color": "#53B332",
+     "photo": "./vehicles/bus/seoul_green.jpg",
+     "photoTitle": "File:20260623 서울 지선버스 5522A.jpg",
+     "photoCredit": "Striker9498",
+     "photoLicense": "CC0",
+     "photoLicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3A20260623_%EC%84%9C%EC%9A%B8_%EC%A7%80%EC%84%A0%EB%B2%84%EC%8A%A4_5522A.jpg",
+     "note": "주택가↔지하철역 연결 (예: 5522A)"
+    },
+    {
+     "type": "순환",
+     "label": "순환버스 (노랑, 남산 01A/01B)",
+     "color": "#F2B705",
+     "photo": "./vehicles/bus/seoul_yellow.jpg",
+     "photoTitle": "File:Seoul Bus 01A.jpg",
+     "photoCredit": "Wikiwater2020",
+     "photoLicense": "CC BY-SA 3.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3ASeoul_Bus_01A.jpg",
+     "note": "남산 순환 01A/01B 차량(실제 도색은 초록·노랑 계열)"
+    },
+    {
+     "type": "광역",
+     "label": "광역버스 (빨강)",
+     "color": "#E60012",
+     "photo": "./vehicles/bus/seoul_red.jpg",
+     "photoTitle": "File:Seoul 9707.jpg",
+     "photoCredit": "JiYeong",
+     "photoLicense": "CC BY-SA 3.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3ASeoul_9707.jpg",
+     "note": "분당·일산 등 광역 (예: 9707)"
+    },
+    {
+     "type": "심야(올빼미)",
+     "label": "심야 올빼미버스 (남색)",
+     "color": "#1B3B8C",
+     "photo": null,
+     "photoTitle": null,
+     "photoCredit": null,
+     "photoLicense": null,
+     "photoLicenseUrl": null,
+     "photoSourceUrl": null,
+     "note": "실사 차량 사진 미확인 — N866 정류소 노선도 사진만 Commons에 있음(차량 사진 아님)"
+    },
+    {
+     "type": "공항리무진",
+     "label": "공항리무진 (남청)",
+     "color": "#1F4E79",
+     "photo": "./vehicles/bus/seoul_airport.jpg",
+     "photoTitle": "File:20240902 서울공항리무진 6017번.jpg",
+     "photoCredit": "Striker9498",
+     "photoLicense": "CC0",
+     "photoLicenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3A20240902_%EC%84%9C%EC%9A%B8%EA%B3%B5%ED%95%AD%EB%A6%AC%EB%AC%B4%EC%A7%84_6017%EB%B2%88.jpg",
+     "note": "인천공항 리무진 (예: 6017)"
+    }
+   ],
+   "routes": [
+    {
+     "number": "100",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "하계동",
+     "destination": "용산구청",
+     "firstBus": {
+      "weekday": "04:00",
+      "sat": "04:00",
+      "sun": "04:00"
+     },
+     "lastBus": {
+      "weekday": "22:30",
+      "sat": "22:30",
+      "sun": "22:30"
+     },
+     "intervalMin": "8~13",
+     "intervalDetail": {
+      "weekday": "8~13",
+      "sat": "11",
+      "sun": "12"
+     },
+     "stops": [
+      "한성여객종점",
+      "중계역2번출구",
+      "하계1동주민센터",
+      "인덕대학교후문입구",
+      "꿈의숲주차장입구",
+      "길음2동주민센터",
+      "삼선교.한성대학교",
+      "광장시장",
+      "북창동.남대문시장",
+      "숙대입구역",
+      "이촌동한강맨션.이촌역",
+      "용산구청"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 56,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "101",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "우이동",
+     "destination": "서소문",
+     "firstBus": {
+      "weekday": "04:00",
+      "sat": "04:00",
+      "sun": "04:00"
+     },
+     "lastBus": {
+      "weekday": "23:00",
+      "sat": "23:00",
+      "sun": "23:00"
+     },
+     "intervalMin": "5~14",
+     "intervalDetail": {
+      "weekday": "5~14",
+      "sat": "12",
+      "sun": "12"
+     },
+     "stops": [
+      "우이동도선사입구.북한산우이역",
+      "쌍문동우이빌라",
+      "청구아파트",
+      "쌍문역",
+      "우이교.한일병원입구",
+      "수유시장.성신여대미아캠퍼스앞",
+      "성가복지병원",
+      "종암동주민센터",
+      "신설동역오거리",
+      "종로6가.동대문종합시장",
+      "종로3가.탑골공원",
+      "시청역9번출구.시청서소문2청사"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 43,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "143",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "정릉",
+     "destination": "개포동",
+     "firstBus": {
+      "weekday": "04:00",
+      "sat": "04:00",
+      "sun": "04:00"
+     },
+     "lastBus": {
+      "weekday": "22:10",
+      "sat": "22:10",
+      "sun": "22:10"
+     },
+     "intervalMin": "4~10",
+     "intervalDetail": {
+      "weekday": "4~10",
+      "sat": "7",
+      "sun": "9"
+     },
+     "stops": [
+      "정릉산장아파트",
+      "정릉시장입구",
+      "돈암사거리.성신여대입구",
+      "창경궁.서울대학교병원",
+      "롯데백화점",
+      "용산구청",
+      "고속터미널",
+      "롯데캐슬아파트",
+      "한양아파트.압구정로데오역",
+      "청담역.경기고교",
+      "삼성역3번출구",
+      "수도전기공고후문"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 56,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "150",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "도봉산역",
+     "destination": "시흥대교",
+     "firstBus": {
+      "weekday": "03:57",
+      "sat": "03:57",
+      "sun": "03:57"
+     },
+     "lastBus": {
+      "weekday": "22:00",
+      "sat": "22:00",
+      "sun": "22:00"
+     },
+     "intervalMin": "6~14",
+     "intervalDetail": {
+      "weekday": "6~14",
+      "sat": "10",
+      "sun": "13"
+     },
+     "stops": [
+      "도봉산역광역환승센터",
+      "신도봉사거리",
+      "쌍문역",
+      "수유시장.성신여대미아캠퍼스앞",
+      "길음2동주민센터",
+      "창경궁.서울대학교병원",
+      "종로3가.탑골공원",
+      "서울역버스환승센터",
+      "신용산역",
+      "노량진수산시장.CTS기독교TV",
+      "보라매역.동작세무서",
+      "시흥사거리.시흥대교"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 60,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "160",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "도봉산역광역환승센터",
+     "destination": "온수동종점",
+     "firstBus": {
+      "weekday": "03:57",
+      "sat": "03:57",
+      "sun": "03:57"
+     },
+     "lastBus": {
+      "weekday": "22:10",
+      "sat": "22:10",
+      "sun": "22:10"
+     },
+     "intervalMin": "6~13",
+     "intervalDetail": {
+      "weekday": "6~13",
+      "sat": "10",
+      "sun": "12"
+     },
+     "stops": [
+      "도봉산역광역환승센터",
+      "신도봉사거리",
+      "쌍문역",
+      "수유시장.성신여대미아캠퍼스앞",
+      "길음2동주민센터",
+      "창경궁.서울대학교병원",
+      "종로3가.탑골공원",
+      "서대문역사거리",
+      "공덕역",
+      "영등포역",
+      "동양미래대학.구로성심병원",
+      "온수동종점"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 59,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "260",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "중랑차고지",
+     "destination": "국회의사당역",
+     "firstBus": {
+      "weekday": "03:55",
+      "sat": "03:55",
+      "sun": "03:55"
+     },
+     "lastBus": {
+      "weekday": "22:40",
+      "sat": "22:40",
+      "sun": "22:40"
+     },
+     "intervalMin": "7~14",
+     "intervalDetail": {
+      "weekday": "7~14",
+      "sat": "11",
+      "sun": "13"
+     },
+     "stops": [
+      "중랑공영차고지삼거리",
+      "신내SKV1센터",
+      "중랑공영차고지.신내역",
+      "우림시장.망우사거리",
+      "상봉역.중랑우체국",
+      "시조사삼거리.회기역",
+      "청량리청과물도매시장",
+      "신설동역",
+      "종로5가.광장시장",
+      "광화문역",
+      "충정로역",
+      "국회의사당역5번출구"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 49,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "272",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "면목동",
+     "destination": "남가좌동",
+     "firstBus": {
+      "weekday": "04:15",
+      "sat": "04:15",
+      "sun": "04:15"
+     },
+     "lastBus": {
+      "weekday": "22:30",
+      "sat": "22:30",
+      "sun": "22:30"
+     },
+     "intervalMin": "4~7",
+     "intervalDetail": {
+      "weekday": "4~7",
+      "sat": "10",
+      "sun": "10"
+     },
+     "stops": [
+      "방약국앞",
+      "면목우체국.녹색병원",
+      "상봉역3번출구",
+      "삼육서울병원.삼육보건대학교",
+      "청량리역환승센터",
+      "신설동역3번출구",
+      "보문역6번출구",
+      "삼선교.한성대학교",
+      "안국역.서울공예박물관",
+      "경복궁역1번출구",
+      "연희104고지앞.궁동근린공원",
+      "명지대사거리.백련시장"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 48,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "401",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "장지공영차고지",
+     "destination": "서울역",
+     "firstBus": {
+      "weekday": "04:00",
+      "sat": "04:00",
+      "sun": "04:00"
+     },
+     "lastBus": {
+      "weekday": "22:30",
+      "sat": "22:30",
+      "sun": "22:30"
+     },
+     "intervalMin": "8~16",
+     "intervalDetail": {
+      "weekday": "8~16",
+      "sat": "13",
+      "sun": "15"
+     },
+     "stops": [
+      "서울버스종점",
+      "송파파인타운3단지.한림예고",
+      "건너말공원입구",
+      "수서역1번출구",
+      "일원본동주민센터",
+      "대치아파트.대모산입구역3번출구",
+      "봉은사역3번출구.삼성1파출소",
+      "강남구청역3번출구",
+      "논현역7번출구",
+      "반포대교남단.한강시민공원입구",
+      "남산3호터널.정화예술대학교",
+      "서울역버스환승센터"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 53,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "470",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "상암차고지",
+     "destination": "안골마을",
+     "firstBus": {
+      "weekday": "04:00",
+      "sat": "04:00",
+      "sun": "04:00"
+     },
+     "lastBus": {
+      "weekday": "22:30",
+      "sat": "22:30",
+      "sun": "22:30"
+     },
+     "intervalMin": "7~14",
+     "intervalDetail": {
+      "weekday": "7~14",
+      "sat": "12",
+      "sun": "13"
+     },
+     "stops": [
+      "서부면허시험장",
+      "월드컵파크2단지.에스플렉스센터",
+      "DMC첨단산업센터",
+      "디지털미디어시티역",
+      "연희104고지앞.궁동근린공원",
+      "세브란스병원앞",
+      "서대문역사거리.농협중앙회",
+      "광화문역",
+      "순천향대학병원.한남오거리",
+      "지하철2호선강남역",
+      "양재역.서초문화예술회관",
+      "안골마을"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 45,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "502",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "월암공영차고지",
+     "destination": "한국은행.신세계",
+     "firstBus": {
+      "weekday": "04:10",
+      "sat": "04:10",
+      "sun": "04:10"
+     },
+     "lastBus": {
+      "weekday": "22:50",
+      "sat": "22:50",
+      "sun": "22:50"
+     },
+     "intervalMin": "10~15",
+     "intervalDetail": {
+      "weekday": "10~15",
+      "sat": "12",
+      "sun": "13"
+     },
+     "stops": [
+      "월암종점",
+      "부곡체육공원.부곡중학교",
+      "재활용센터",
+      "오전동주민센터",
+      "호계사거리",
+      "농수산물시장.포일단지입구",
+      "인덕원역3번출구",
+      "정부과천청사역2번출구",
+      "과천동행정복지센터",
+      "총신대입구역.남성사계시장입구앞",
+      "국립중앙박물관.용산가족공원",
+      "한국은행앞"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 67,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "600",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "온수동",
+     "destination": "광화문",
+     "firstBus": {
+      "weekday": "04:00",
+      "sat": "04:00",
+      "sun": "04:00"
+     },
+     "lastBus": {
+      "weekday": "23:30",
+      "sat": "23:30",
+      "sun": "23:30"
+     },
+     "intervalMin": "7~12",
+     "intervalDetail": {
+      "weekday": "7~12",
+      "sat": "10",
+      "sun": "11"
+     },
+     "stops": [
+      "온수동종점",
+      "온수역",
+      "오류동삼거리",
+      "개봉1동사거리",
+      "고척근린공원",
+      "고척시장",
+      "구일역.제일제당",
+      "신도림역",
+      "영등포역",
+      "마포역",
+      "아현동주민센터",
+      "광화문역6번출구"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 36,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "701",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "진관차고지",
+     "destination": "종로2가",
+     "firstBus": {
+      "weekday": "04:00",
+      "sat": "04:00",
+      "sun": "04:00"
+     },
+     "lastBus": {
+      "weekday": "23:00",
+      "sat": "23:00",
+      "sun": "23:00"
+     },
+     "intervalMin": "8~22",
+     "intervalDetail": {
+      "weekday": "8~22",
+      "sat": "13",
+      "sun": "18"
+     },
+     "stops": [
+      "진관공영차고지",
+      "은덕교.금암문화공원",
+      "푸르지오625동앞.관음사입구",
+      "제각말5단지.은평뉴타운도서관",
+      "은평경찰서",
+      "연서시장",
+      "불광역3.6호선",
+      "녹번역",
+      "홍제역.서대문세무서",
+      "독립문역.한성과학고",
+      "경찰청.동북아역사재단",
+      "종로2가.삼일교"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 38,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "740",
+     "type": "간선",
+     "color": "#3366CC",
+     "origin": "덕은동",
+     "destination": "삼성역",
+     "firstBus": {
+      "weekday": "04:00",
+      "sat": "04:00",
+      "sun": "04:00"
+     },
+     "lastBus": {
+      "weekday": "22:40",
+      "sat": "22:40",
+      "sun": "22:40"
+     },
+     "intervalMin": "6~12",
+     "intervalDetail": {
+      "weekday": "6~12",
+      "sat": "12",
+      "sun": "12"
+     },
+     "stops": [
+      "덕은동종점",
+      "대덕동행정복지센터",
+      "디지털미디어시티역",
+      "모래내시장.가좌역",
+      "신촌역8번출구",
+      "대흥역",
+      "공덕역7번출구",
+      "효창공원앞역.이봉창역사울림관",
+      "용산구청",
+      "서울지방조달청.서울성모병원",
+      "강남역1번출구.역삼세무서",
+      "한국무역센터.삼성역"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 47,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_blue.jpg"
+    },
+    {
+     "number": "1111",
+     "type": "지선",
+     "color": "#53B332",
+     "origin": "번동",
+     "destination": "성북동",
+     "firstBus": {
+      "weekday": "04:20",
+      "sat": "04:20",
+      "sun": "04:20"
+     },
+     "lastBus": {
+      "weekday": "23:20",
+      "sat": "23:20",
+      "sun": "23:20"
+     },
+     "intervalMin": "8~12",
+     "intervalDetail": {
+      "weekday": "8~12",
+      "sat": "10",
+      "sun": "10"
+     },
+     "stops": [
+      "북부수도사업소",
+      "번동주공4단지",
+      "월계2교.참누리아파트",
+      "성북청소년센터",
+      "돌곶이역1번출구",
+      "상월곡역.한국과학기술연구원",
+      "종암동주민센터",
+      "안암역2번출구",
+      "안암동주민센터",
+      "삼선동주민센터",
+      "성북동주민센터.서울동구고",
+      "서울다원학교.한용운활동터"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 37,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_green.jpg"
+    },
+    {
+     "number": "2012",
+     "type": "지선",
+     "color": "#53B332",
+     "origin": "중랑공영차고지",
+     "destination": "동대문역사문화공원",
+     "firstBus": {
+      "weekday": "04:00",
+      "sat": "04:00",
+      "sun": "04:00"
+     },
+     "lastBus": {
+      "weekday": "22:40",
+      "sat": "22:40",
+      "sun": "22:40"
+     },
+     "intervalMin": "9~19",
+     "intervalDetail": {
+      "weekday": "9~19",
+      "sat": "13",
+      "sun": "17"
+     },
+     "stops": [
+      "중랑공영차고지.신내역",
+      "봉화산역3번출구",
+      "중랑구청사거리",
+      "상봉터미널",
+      "중화중학교,중랑구가족센터",
+      "용마산역",
+      "신성시장앞",
+      "중곡2동주민센터앞",
+      "군자동주민센터",
+      "제인병원",
+      "왕십리역",
+      "동대문역사문화공원"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 57,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_green.jpg"
+    },
+    {
+     "number": "2227",
+     "type": "지선",
+     "color": "#53B332",
+     "origin": "중랑차고지",
+     "destination": "광장동",
+     "firstBus": {
+      "weekday": "04:20",
+      "sat": "04:20",
+      "sun": "04:20"
+     },
+     "lastBus": {
+      "weekday": "22:40",
+      "sat": "22:40",
+      "sun": "22:40"
+     },
+     "intervalMin": "9~16",
+     "intervalDetail": {
+      "weekday": "9~16",
+      "sat": "12",
+      "sun": "14"
+     },
+     "stops": [
+      "중랑공영차고지삼거리",
+      "신내SKV1센터",
+      "신내역프라디움더테라스후문",
+      "경남아파트.서울특별시북부병원",
+      "용마공원입구",
+      "면목역2번출구",
+      "사가정역3번출구",
+      "용마폭포공원",
+      "대원고교앞",
+      "중곡2동주민센터앞",
+      "한아름공원",
+      "광진청소년센터"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 55,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_green.jpg"
+    },
+    {
+     "number": "4211",
+     "type": "지선",
+     "color": "#53B332",
+     "origin": "염곡동차고지",
+     "destination": "한양대동문앞",
+     "firstBus": {
+      "weekday": "03:55",
+      "sat": "03:55",
+      "sun": "03:55"
+     },
+     "lastBus": {
+      "weekday": "23:00",
+      "sat": "23:00",
+      "sun": "23:00"
+     },
+     "intervalMin": "10~16",
+     "intervalDetail": {
+      "weekday": "10~16",
+      "sat": "14",
+      "sun": "15"
+     },
+     "stops": [
+      "염곡동구룡사",
+      "국악고교사거리",
+      "도곡한신아파트",
+      "역삼역7번출구.GS타워",
+      "언주역6번출구.차병원",
+      "학동역",
+      "압구정역3번출구",
+      "금남시장앞.백범학원터",
+      "응봉사거리",
+      "한양대앞.한양시장",
+      "사근동주민센터",
+      "한양대후문앞"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 34,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_green.jpg"
+    },
+    {
+     "number": "5511",
+     "type": "지선",
+     "color": "#53B332",
+     "origin": "신림2동차고지",
+     "destination": "중앙대학교",
+     "firstBus": {
+      "weekday": "05:30",
+      "sat": "05:30",
+      "sun": "05:30"
+     },
+     "lastBus": {
+      "weekday": "23:30",
+      "sat": "23:30",
+      "sun": "23:30"
+     },
+     "intervalMin": "6~15",
+     "intervalDetail": {
+      "weekday": "6~15",
+      "sat": "11",
+      "sun": "13"
+     },
+     "stops": [
+      "신림2동차고지",
+      "대학동고시촌입구",
+      "서울대학교",
+      "공대입구",
+      "제2공학관",
+      "공대입구",
+      "문화관입구",
+      "서울대학교",
+      "관악구청",
+      "봉천사거리.봉천중앙시장",
+      "상도1동주민센터.상도3차래미안",
+      "중앙대학교"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 38,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_green.jpg"
+    },
+    {
+     "number": "6514",
+     "type": "지선",
+     "color": "#53B332",
+     "origin": "양천공영차고지",
+     "destination": "서울대학교",
+     "firstBus": {
+      "weekday": "04:00",
+      "sat": "04:00",
+      "sun": "04:00"
+     },
+     "lastBus": {
+      "weekday": "22:00",
+      "sat": "22:00",
+      "sun": "22:00"
+     },
+     "intervalMin": "8~14",
+     "intervalDetail": {
+      "weekday": "8~14",
+      "sat": "14",
+      "sun": "14"
+     },
+     "stops": [
+      "양천공영차고지",
+      "강월초교입구사거리",
+      "신정네거리.신정119안전센터",
+      "화곡역4번출구",
+      "강서구청사거리.서울디지털대학교",
+      "염창역.서울도시가스",
+      "당산119안전센터.당산역",
+      "영등포시장역4번출구",
+      "대윤병원",
+      "대방초등학교",
+      "당곡역2번출구.롯데백화점관악점",
+      "서울대학교"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 55,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_green.jpg"
+    },
+    {
+     "number": "7016",
+     "type": "지선",
+     "color": "#53B332",
+     "origin": "은평차고지",
+     "destination": "상명대",
+     "firstBus": {
+      "weekday": "04:30",
+      "sat": "04:30",
+      "sun": "04:30"
+     },
+     "lastBus": {
+      "weekday": "22:30",
+      "sat": "22:30",
+      "sun": "22:30"
+     },
+     "intervalMin": "5~18",
+     "intervalDetail": {
+      "weekday": "5~18",
+      "sat": "11",
+      "sun": "14"
+     },
+     "stops": [
+      "은평공영차고지",
+      "DMC첨단산업센터",
+      "월드컵파크2단지.에스플렉스센터",
+      "성산2동주민센터",
+      "서서울농협홍대역점",
+      "신촌역8번출구",
+      "대흥역",
+      "마포역",
+      "원효로2가사거리",
+      "숙대입구역",
+      "광화문역2번출구.KT광화문지사",
+      "상명대정문"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 54,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_green.jpg"
+    },
+    {
+     "number": "01A",
+     "type": "순환",
+     "color": "#F2B705",
+     "origin": "예장주차장",
+     "destination": "예장주차장",
+     "firstBus": {
+      "weekday": "06:30",
+      "sat": "06:30",
+      "sun": "06:30"
+     },
+     "lastBus": {
+      "weekday": "23:00",
+      "sat": "23:00",
+      "sun": "23:00"
+     },
+     "intervalMin": "5~12",
+     "intervalDetail": {
+      "weekday": "5~12",
+      "sat": "10",
+      "sun": "10"
+     },
+     "stops": [
+      "남산예장버스환승주차장",
+      "충무로역2번출구",
+      "장충문화체육센터.권기옥활동터",
+      "동대입구역.장충동",
+      "남산서울타워",
+      "백범광장",
+      "숭례문.남대문시장8번출입구",
+      "소공동주민센터",
+      "광화문역2번출구.KT광화문지사",
+      "경복궁.국립민속박물관",
+      "안국역6번출구.인사동문화의거리",
+      "남산예장버스환승주차장"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 25,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_yellow.jpg"
+    },
+    {
+     "number": "01B",
+     "type": "순환",
+     "color": "#F2B705",
+     "origin": "예장주차장",
+     "destination": "예장주차장",
+     "firstBus": {
+      "weekday": "06:30",
+      "sat": "06:30",
+      "sun": "06:30"
+     },
+     "lastBus": {
+      "weekday": "23:00",
+      "sat": "23:00",
+      "sun": "23:00"
+     },
+     "intervalMin": "10~18",
+     "intervalDetail": {
+      "weekday": "10~18",
+      "sat": "14",
+      "sun": "14"
+     },
+     "stops": [
+      "남산예장버스환승주차장",
+      "충무로역2번출구",
+      "동대입구역.장충동",
+      "남산서울타워",
+      "남산도서관.용산도서관",
+      "충무로역2번출구",
+      "동대입구역.장충동",
+      "남산서울타워",
+      "남산예장버스환승주차장"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 15,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_yellow.jpg"
+    },
+    {
+     "number": "9401",
+     "type": "광역",
+     "color": "#E60012",
+     "origin": "구미동차고지",
+     "destination": "서울역",
+     "firstBus": {
+      "weekday": "04:30",
+      "sat": "04:30",
+      "sun": "04:30"
+     },
+     "lastBus": {
+      "weekday": "23:00",
+      "sat": "23:00",
+      "sun": "23:00"
+     },
+     "intervalMin": "3~8",
+     "intervalDetail": {
+      "weekday": "3~8",
+      "sat": "9",
+      "sun": "10"
+     },
+     "stops": [
+      "구미동차고지앞",
+      "LG아파트.무지개마을사거리.신한아파트",
+      "하얀마을.그랜드빌.벽산빌라",
+      "대원사거리.까치마을",
+      "정자3동행정복지센터",
+      "한솔마을.LG아파트",
+      "중앙공원.샛별마을.라이프아파트",
+      "서현중학교",
+      "이매촌한신.서현역.AK프라자",
+      "판교역.낙생육교.현대백화점",
+      "순천향대학병원",
+      "서울역버스환승센터"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 30,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_red.jpg"
+    },
+    {
+     "number": "9404",
+     "type": "광역",
+     "color": "#E60012",
+     "origin": "분당구미동",
+     "destination": "신사역",
+     "firstBus": {
+      "weekday": "04:00",
+      "sat": "04:00",
+      "sun": "04:00"
+     },
+     "lastBus": {
+      "weekday": "23:30",
+      "sat": "23:30",
+      "sun": "23:30"
+     },
+     "intervalMin": "6~11",
+     "intervalDetail": {
+      "weekday": "6~11",
+      "sat": "10",
+      "sun": "10"
+     },
+     "stops": [
+      "농수산물센터사거리.LG트윈하우스",
+      "LG아파트.무지개마을사거리.신한아파트",
+      "오리초등학교",
+      "대원사거리.까치마을",
+      "정자2동행정복지센터",
+      "주공7단지앞.한솔종합사회복지관.치매안심센터",
+      "분당구청입구.수내교",
+      "염곡마을.서초50플러스센터",
+      "매헌시민의숲사거리",
+      "양재역.서초문화예술회관",
+      "신분당선강남역",
+      "신사역6번출구"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 30,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_red.jpg"
+    },
+    {
+     "number": "9408",
+     "type": "광역",
+     "color": "#E60012",
+     "origin": "분당구.구미동",
+     "destination": "고속터미널",
+     "firstBus": {
+      "weekday": "04:00",
+      "sat": "04:00",
+      "sun": "04:00"
+     },
+     "lastBus": {
+      "weekday": "22:40",
+      "sat": "22:40",
+      "sun": "22:40"
+     },
+     "intervalMin": "10~18",
+     "intervalDetail": {
+      "weekday": "10~18",
+      "sat": "14",
+      "sun": "17"
+     },
+     "stops": [
+      "구미동차고지앞",
+      "LG아파트.무지개마을사거리.신한아파트",
+      "정자3동행정복지센터",
+      "중앙공원.샛별마을.라이프아파트",
+      "이매역.진흥아파트.동신아파트",
+      "야탑역.종합버스터미널(광역버스)",
+      "성남농협영농종합지원센터",
+      "오야동.신촌동행정복지센터",
+      "헌인마을.서울농업기술센터",
+      "염곡마을.서초50플러스센터",
+      "양재역.서초문화예술회관",
+      "구반포역.세화고등학교"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 62,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_red.jpg"
+    },
+    {
+     "number": "9409",
+     "type": "광역",
+     "color": "#E60012",
+     "origin": "구미동차고지",
+     "destination": "신사역",
+     "firstBus": {
+      "weekday": "05:00",
+      "sat": "05:00",
+      "sun": "05:00"
+     },
+     "lastBus": {
+      "weekday": "23:00",
+      "sat": "23:00",
+      "sun": "23:00"
+     },
+     "intervalMin": "20~30",
+     "intervalDetail": {
+      "weekday": "20~30",
+      "sat": "27",
+      "sun": "28"
+     },
+     "stops": [
+      "구미동차고지",
+      "미금역.2001아울렛",
+      "판교풍경채5단지",
+      "판교퍼스트힐푸르지오1단지",
+      "운중동행정복지센터",
+      "판교유스센터.판교종합사회복지관",
+      "지역난방공사",
+      "화랑공원동편",
+      "서울특별시어린이병원.강동송파과학화예비군훈련장",
+      "염곡마을.서초50플러스센터",
+      "말죽거리공원사거리",
+      "신사역"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 43,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_red.jpg"
+    },
+    {
+     "number": "9707",
+     "type": "광역",
+     "color": "#E60012",
+     "origin": "고양.가좌동",
+     "destination": "영등포역",
+     "firstBus": {
+      "weekday": "05:00",
+      "sat": "05:00",
+      "sun": "05:00"
+     },
+     "lastBus": {
+      "weekday": "24:00",
+      "sat": "24:00",
+      "sun": "24:00"
+     },
+     "intervalMin": "6~20",
+     "intervalDetail": {
+      "weekday": "6~20",
+      "sat": "13",
+      "sun": "14"
+     },
+     "stops": [
+      "가좌동종점",
+      "덕이동문2차아파트",
+      "농수산물도매시장후문",
+      "대화역(중)",
+      "주엽역(중)",
+      "마두역(중)",
+      "백석역.고양종합터미널",
+      "섬말다리",
+      "대곡역두산위브",
+      "능곡시장",
+      "난지한강공원",
+      "CM병원"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 40,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "overnight": true,
+     "photo": "./vehicles/bus/seoul_red.jpg"
+    },
+    {
+     "number": "9711",
+     "type": "광역",
+     "color": "#E60012",
+     "origin": "일산동부경찰서",
+     "destination": "양재역",
+     "firstBus": {
+      "weekday": "04:50",
+      "sat": "04:50",
+      "sun": "04:50"
+     },
+     "lastBus": {
+      "weekday": "23:30",
+      "sat": "23:30",
+      "sun": "23:30"
+     },
+     "intervalMin": "7~21",
+     "intervalDetail": {
+      "weekday": "7~21",
+      "sat": "16",
+      "sun": "16"
+     },
+     "stops": [
+      "일산동부경찰서(중)",
+      "마두역(중)",
+      "백석역(중)",
+      "행신초등학교.더자인병원(중)",
+      "서정마을(중)",
+      "DMC첨단산업센터",
+      "월드컵파크5단지",
+      "DMC상암센트럴파크",
+      "마포농수산물시장.월드컵공원",
+      "신논현역7번출구.교보타워사거리",
+      "강남역5번출구",
+      "매헌시민의숲.양재꽃시장"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 30,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_red.jpg"
+    },
+    {
+     "number": "6001",
+     "type": "공항리무진",
+     "color": "#1F4E79",
+     "origin": "인천공항",
+     "destination": "동대문",
+     "firstBus": {
+      "weekday": "04:30",
+      "sat": "04:30",
+      "sun": "04:30"
+     },
+     "lastBus": {
+      "weekday": "22:50",
+      "sat": "22:50",
+      "sun": "22:50"
+     },
+     "intervalMin": "10~15",
+     "intervalDetail": {
+      "weekday": "10~15",
+      "sat": "13",
+      "sun": "13"
+     },
+     "stops": [
+      "인천공항T2-B1층",
+      "인천공항1층입국장",
+      "공항입구JC",
+      "신용산역",
+      "삼각지역.전쟁기념관",
+      "숙대입구역",
+      "남대문시장.회현역",
+      "명동역4번출구",
+      "충무로역2번출구",
+      "아카시아호텔.웨스턴코업레지던스",
+      "토요코인호텔.이비스버젯호텔"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 21,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_airport.jpg"
+    },
+    {
+     "number": "6015",
+     "type": "공항리무진",
+     "color": "#1F4E79",
+     "origin": "인천공항",
+     "destination": "동대문",
+     "firstBus": {
+      "weekday": "04:25",
+      "sat": "04:25",
+      "sun": "04:25"
+     },
+     "lastBus": {
+      "weekday": "23:00",
+      "sat": "23:00",
+      "sun": "23:00"
+     },
+     "intervalMin": "11~15",
+     "intervalDetail": {
+      "weekday": "11~15",
+      "sat": "13",
+      "sun": "13"
+     },
+     "stops": [
+      "인천공항T2-B1층",
+      "인천공항1층입국장",
+      "공항입구JC",
+      "마포역",
+      "공덕역",
+      "아현동주민센터",
+      "남대문시장",
+      "을지로입구.로얄호텔",
+      "중구청앞.덕수중학교",
+      "명동역.세종호텔"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 19,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_airport.jpg"
+    },
+    {
+     "number": "6701",
+     "type": "공항리무진",
+     "color": "#1F4E79",
+     "origin": "인천공항",
+     "destination": "서울가든호텔",
+     "firstBus": {
+      "weekday": "04:05",
+      "sat": "04:05",
+      "sun": "04:05"
+     },
+     "lastBus": {
+      "weekday": "22:25",
+      "sat": "22:25",
+      "sun": "22:25"
+     },
+     "intervalMin": "20~45",
+     "intervalDetail": {
+      "weekday": "20~45",
+      "sat": "33",
+      "sun": "33"
+     },
+     "stops": [
+      "인천공항T2-B1층",
+      "인천공항1층입국장",
+      "공항입구JC",
+      "영종대교",
+      "마포역",
+      "공덕역",
+      "시청역더플라자호텔",
+      "을지로입구역롯데호텔",
+      "시청역1호선.서울시청",
+      "광화문코리아나호텔",
+      "마포역서울가든호텔"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 17,
+     "verified": true,
+     "sourceUrl": "https://t-data.seoul.go.kr/dataprovide/trafficdataviewfile.do?data_id=53",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "photo": "./vehicles/bus/seoul_airport.jpg"
+    },
+    {
+     "number": "N13",
+     "type": "심야(올빼미)",
+     "color": "#1B3B8C",
+     "origin": "상계동",
+     "destination": "장지동",
+     "firstBus": {
+      "weekday": "23:30",
+      "sat": "23:30",
+      "sun": "23:30"
+     },
+     "lastBus": {
+      "weekday": "03:40",
+      "sat": "03:40",
+      "sun": "03:40"
+     },
+     "intervalMin": "20~30",
+     "intervalDetail": {
+      "weekday": "20~30",
+      "sat": "20~30",
+      "sun": "20~30"
+     },
+     "stops": [
+      "온곡중학교.노원중앙도서관",
+      "중계역",
+      "공릉시장",
+      "장위동동원베네스트.온누리병원",
+      "래미안라그란데아파트",
+      "떡전교사거리.동대문노인복지관",
+      "신설동역",
+      "약수역10번출구",
+      "순천향대학병원.한남오거리",
+      "역삼역.포스코타워역삼",
+      "종합운동장사거리",
+      "복정역환승센터3번승강장"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 77,
+     "verified": true,
+     "sourceUrl": "https://news.seoul.go.kr/traffic/archives/27974",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "overnight": true,
+     "note": "심야버스 첫차·막차는 기점 출발 기준(서울시 2026-03-20 공고). 첫차·막차 모두 매일 동일 운행.",
+     "photo": null
+    },
+    {
+     "number": "N15",
+     "type": "심야(올빼미)",
+     "color": "#1B3B8C",
+     "origin": "우이동",
+     "destination": "사당역",
+     "firstBus": {
+      "weekday": "23:30",
+      "sat": "23:30",
+      "sun": "23:30"
+     },
+     "lastBus": {
+      "weekday": "03:30",
+      "sat": "03:30",
+      "sun": "03:30"
+     },
+     "intervalMin": "15~30",
+     "intervalDetail": {
+      "weekday": "15~30",
+      "sat": "15~30",
+      "sun": "15~30"
+     },
+     "stops": [
+      "우이동성원아파트",
+      "방학동신동아타워",
+      "쌍문역",
+      "미아역.신일중고",
+      "돈암사거리.성신여대입구",
+      "신설동역오거리",
+      "종로3가.탑골공원",
+      "서울역버스환승센터",
+      "노들역",
+      "동작구청.장승배기역4번출구",
+      "관악우체국.에이치플러스양지병원",
+      "남태령역"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 75,
+     "verified": true,
+     "sourceUrl": "https://news.seoul.go.kr/traffic/archives/27974",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "overnight": true,
+     "note": "심야버스 첫차·막차는 기점 출발 기준(서울시 2026-03-20 공고). 첫차·막차 모두 매일 동일 운행.",
+     "photo": null
+    },
+    {
+     "number": "N16",
+     "type": "심야(올빼미)",
+     "color": "#1B3B8C",
+     "origin": "도봉산",
+     "destination": "온수동",
+     "firstBus": {
+      "weekday": "23:50",
+      "sat": "23:50",
+      "sun": "23:50"
+     },
+     "lastBus": {
+      "weekday": "03:45",
+      "sat": "03:45",
+      "sun": "03:45"
+     },
+     "intervalMin": "20~30",
+     "intervalDetail": {
+      "weekday": "20~30",
+      "sat": "20~30",
+      "sun": "20~30"
+     },
+     "stops": [
+      "도봉산역광역환승센터",
+      "신도봉시장.도봉구청.방학역북부",
+      "우이교.한일병원입구",
+      "미아사거리역",
+      "혜화역.서울연극센터(장면총리가옥)",
+      "동대문역사문화공원",
+      "충무로역.한옥마을.한국의집",
+      "광화문역6번출구.광화문빌딩",
+      "손기정체육공원입구",
+      "여의도공원1번출입구",
+      "구일역.중앙유통상가",
+      "온수동종점"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 70,
+     "verified": true,
+     "sourceUrl": "https://news.seoul.go.kr/traffic/archives/27974",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "overnight": true,
+     "note": "심야버스 첫차·막차는 기점 출발 기준(서울시 2026-03-20 공고). 첫차·막차 모두 매일 동일 운행.",
+     "photo": null
+    },
+    {
+     "number": "N26",
+     "type": "심야(올빼미)",
+     "color": "#1B3B8C",
+     "origin": "방화동",
+     "destination": "신내동",
+     "firstBus": {
+      "weekday": "00:00",
+      "sat": "00:00",
+      "sun": "00:00"
+     },
+     "lastBus": {
+      "weekday": "03:25",
+      "sat": "03:25",
+      "sun": "03:25"
+     },
+     "intervalMin": "20~25",
+     "intervalDetail": {
+      "weekday": "20~25",
+      "sat": "20~25",
+      "sun": "20~25"
+     },
+     "stops": [
+      "개화역광역환승센터",
+      "방신전통시장정문.방화사거리",
+      "공항중학교.마곡엠밸리9,10단지",
+      "발산역",
+      "염창역.서울도시가스",
+      "홍대입구역",
+      "이대역",
+      "광화문역",
+      "종로6가.동대문종합시장",
+      "제기동역.서울약령시",
+      "삼육서울병원.삼육보건대학교",
+      "중랑공영차고지.신내역"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 65,
+     "verified": true,
+     "sourceUrl": "https://news.seoul.go.kr/traffic/archives/27974",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "overnight": true,
+     "note": "심야버스 첫차·막차는 기점 출발 기준(서울시 2026-03-20 공고). 첫차·막차 모두 매일 동일 운행.",
+     "photo": null
+    },
+    {
+     "number": "N37",
+     "type": "심야(올빼미)",
+     "color": "#1B3B8C",
+     "origin": "장지동",
+     "destination": "진관동",
+     "firstBus": {
+      "weekday": "00:00",
+      "sat": "00:00",
+      "sun": "00:00"
+     },
+     "lastBus": {
+      "weekday": "03:10",
+      "sat": "03:10",
+      "sun": "03:10"
+     },
+     "intervalMin": "25~30",
+     "intervalDetail": {
+      "weekday": "25~30",
+      "sat": "25~30",
+      "sun": "25~30"
+     },
+     "stops": [
+      "복정역환승센터3번승강장",
+      "가락시장.가락몰",
+      "일원본동주민센터",
+      "대치아파트.대모산입구역3번출구",
+      "도곡역2번출구.동부센트레빌",
+      "뱅뱅사거리",
+      "논현역",
+      "종로2가사거리",
+      "서울역사박물관.강북삼성병원",
+      "무악재역",
+      "불광역3호선.서울혁신파크",
+      "진관공영차고지"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 54,
+     "verified": true,
+     "sourceUrl": "https://news.seoul.go.kr/traffic/archives/27974",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "overnight": true,
+     "note": "심야버스 첫차·막차는 기점 출발 기준(서울시 2026-03-20 공고). 첫차·막차 모두 매일 동일 운행.",
+     "photo": null
+    },
+    {
+     "number": "N61",
+     "type": "심야(올빼미)",
+     "color": "#1B3B8C",
+     "origin": "신정동",
+     "destination": "상계동",
+     "firstBus": {
+      "weekday": "23:40",
+      "sat": "23:40",
+      "sun": "23:40"
+     },
+     "lastBus": {
+      "weekday": "04:10",
+      "sat": "04:10",
+      "sun": "04:10"
+     },
+     "intervalMin": "10~30",
+     "intervalDetail": {
+      "weekday": "10~30",
+      "sat": "10~30",
+      "sun": "10~30"
+     },
+     "stops": [
+      "양천공영차고지",
+      "개봉역",
+      "호림박물관",
+      "서울대입구역1번출구.샤로수길",
+      "방배동래미안타워.동덕여중고",
+      "교대역2번출구",
+      "선릉역",
+      "영동교골목시장",
+      "군자역6번출구",
+      "면목2동사거리",
+      "먹골역.묵동자이아파트",
+      "상계주공7단지.광림교회앞"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 93,
+     "verified": true,
+     "sourceUrl": "https://news.seoul.go.kr/traffic/archives/27974",
+     "stopsSourceUrl": "https://data.seoul.go.kr/dataList/OA-1095/S/1/datasetView.do",
+     "overnight": true,
+     "note": "심야버스 첫차·막차는 기점 출발 기준(서울시 2026-03-20 공고). 첫차·막차 모두 매일 동일 운행.",
+     "photo": null
+    }
+   ]
+  },
+  "busan": {
+   "label": "부산",
+   "officialUrl": "https://bus.busan.go.kr/",
+   "note": "부산 BIMS 공식 노선정보(Ajax busLineList, 2026-12-23 조회)에서 노선·첫차/막차·배차·정류장 순서를 가져옴. 부산은 토요일·공휴일 별도 첫차/막차 값을 공개하지 않아 sat/sun=null. 정류장 순서는 BIMS 왕복 나열에서 1개 방향(기점→종점)만 분리.",
+   "sources": [
+    {
+     "name": "부산 버스정보시스템(BIMS) — 노선별 정보 (busLineList.asp)",
+     "url": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "부산 버스정보시스템 — 전체 노선도·운행정보 다운로드(LineInfo/StationInfo, 2026-12-23 기준)",
+     "url": "https://bus.busan.go.kr/busanBIMS/StationInfo.asp",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "Wikimedia Commons — 버스 사진 (파일별 저작자·라이선스는 busTypes 항목 참조)",
+     "url": "https://commons.wikimedia.org/",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "busTypes": [
+    {
+     "type": "일반",
+     "label": "부산 일반버스 (파랑)",
+     "color": "#2A65B4",
+     "photo": "./vehicles/bus/busan_regular.jpg",
+     "photoTitle": "File:Busan City Bus 27.jpg",
+     "photoCredit": "STA3816",
+     "photoLicense": "CC BY-SA 3.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3ABusan_City_Bus_27.jpg"
+    },
+    {
+     "type": "급행",
+     "label": "부산 급행버스 (빨강)",
+     "color": "#E03A3E",
+     "photo": "./vehicles/bus/busan_express.jpg",
+     "photoTitle": "File:부산급행버스1001번.JPG",
+     "photoCredit": "정문기",
+     "photoLicense": "CC BY-SA 3.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3A%EB%B6%80%EC%82%B0%EA%B8%89%ED%96%89%EB%B2%84%EC%8A%A41001%EB%B2%88.JPG"
+    },
+    {
+     "type": "심야",
+     "label": "부산 심야버스 (남색)",
+     "color": "#1B3B8C",
+     "photo": null,
+     "photoTitle": null,
+     "photoCredit": null,
+     "photoLicense": null,
+     "photoLicenseUrl": null,
+     "photoSourceUrl": null,
+     "note": "실사 차량 사진 미확인"
+    },
+    {
+     "type": "공항리무진",
+     "label": "김해공항 리무진",
+     "color": "#1F4E79",
+     "photo": "./vehicles/bus/busan_airport.jpg",
+     "photoTitle": "File:Gimhae Int'l Airport Limousine Route 1.jpg",
+     "photoCredit": "Minseong Kim",
+     "photoLicense": "CC BY-SA 4.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3AGimhae_Int%27l_Airport_Limousine_Route_1.jpg"
+    }
+   ],
+   "routes": [
+    {
+     "number": "2",
+     "type": "일반",
+     "color": "#2A65B4",
+     "origin": "다대포",
+     "destination": "부산역",
+     "firstBus": {
+      "weekday": "05:00",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "22:05",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "7~11",
+     "intervalDetail": {
+      "weekday": "7~11분(출퇴근~평상시)",
+      "holiday": "11분"
+     },
+     "stops": [
+      "다대포",
+      "다대회센터",
+      "낫개역",
+      "신장림역",
+      "장림시장",
+      "신평2동교차로",
+      "가락타운2.3단지",
+      "에덴공원",
+      "사하구청.당리역",
+      "괴정역.괴정사거리",
+      "(구)괴정2치안센터",
+      "영주동"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 57,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100061153",
+     "photo": "./vehicles/bus/busan_regular.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "10",
+     "type": "일반",
+     "color": "#2A65B4",
+     "origin": "연제공용차고지",
+     "destination": "감만현대아파트사거리",
+     "firstBus": {
+      "weekday": "04:30",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "22:15",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "12",
+     "intervalDetail": {
+      "weekday": "12~12분(출퇴근~평상시)",
+      "holiday": "16분"
+     },
+     "stops": [
+      "연제공용버스차고지",
+      "부산의료원",
+      "사직119안전센터",
+      "국민시장",
+      "교대역",
+      "법원공소청.거제역",
+      "송상현광장",
+      "범내골역",
+      "문현3동행정복지센터",
+      "대연역",
+      "경성대학교입구",
+      "현대오일뱅크"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 62,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100062328",
+     "photo": "./vehicles/bus/busan_regular.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "15",
+     "type": "일반",
+     "color": "#2A65B4",
+     "origin": "금곡동",
+     "destination": "충무동",
+     "firstBus": {
+      "weekday": "05:00",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "22:05",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "7",
+     "intervalDetail": {
+      "weekday": "7~7분(출퇴근~평상시)",
+      "holiday": "9분"
+     },
+     "stops": [
+      "금곡주공1단지",
+      "금곡중학교",
+      "금곡동행정복지센터",
+      "화신중학교.화명역",
+      "수정역",
+      "북구청",
+      "동원아파트",
+      "덕포시장",
+      "감전시장",
+      "학장교차로",
+      "동대신역",
+      "자갈치역.비프광장"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 62,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100061168",
+     "photo": "./vehicles/bus/busan_regular.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "27",
+     "type": "일반",
+     "color": "#2A65B4",
+     "origin": "용호동",
+     "destination": "충무동",
+     "firstBus": {
+      "weekday": "04:40",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "22:35",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "7",
+     "intervalDetail": {
+      "weekday": "7~7분(출퇴근~평상시)",
+      "holiday": "9분"
+     },
+     "stops": [
+      "백운포",
+      "오륙도스카이워크",
+      "부산성모병원",
+      "용호사거리",
+      "경성대학교입구",
+      "경성대학교",
+      "남구청.못골역",
+      "부산진성공원",
+      "부산진역 (해양수산부.동구청)",
+      "초량역.초량교차로",
+      "중앙역.부산우체국",
+      "신동아시장"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 40,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100061179",
+     "photo": "./vehicles/bus/busan_regular.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "40",
+     "type": "일반",
+     "color": "#2A65B4",
+     "origin": "청강리공영차고지",
+     "destination": "구덕운동장",
+     "firstBus": {
+      "weekday": "04:40",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "21:50",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "8~13",
+     "intervalDetail": {
+      "weekday": "8~13분(출퇴근~평상시)",
+      "holiday": "14분"
+     },
+     "stops": [
+      "청강리공영차고지",
+      "동해선송정역",
+      "부흥고.해운대백병원",
+      "양운초등학교",
+      "우일시장",
+      "동백역",
+      "수영교차로.수영역",
+      "대남교차로.남천역",
+      "지게골역",
+      "부산진역 (해양수산부.동구청)",
+      "국제시장",
+      "서대시장.동대신역"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 75,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100061190",
+     "photo": "./vehicles/bus/busan_regular.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "41",
+     "type": "일반",
+     "color": "#2A65B4",
+     "origin": "민락동",
+     "destination": "충무동",
+     "firstBus": {
+      "weekday": "05:00",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "22:45",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "5~8",
+     "intervalDetail": {
+      "weekday": "5~8분(출퇴근~평상시)",
+      "holiday": "11분"
+     },
+     "stops": [
+      "민락동차고지",
+      "민락수변공원",
+      "센텀비치푸르지오",
+      "민락동골목시장",
+      "수영구청",
+      "대남교차로.남천역",
+      "못골시장",
+      "지게골역",
+      "부산진시장",
+      "부산진역 (해양수산부.동구청)",
+      "부산역",
+      "자갈치역.비프광장"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 41,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100061191",
+     "photo": "./vehicles/bus/busan_regular.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "68",
+     "type": "일반",
+     "color": "#2A65B4",
+     "origin": "용당동",
+     "destination": "하단역",
+     "firstBus": {
+      "weekday": "04:45",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "22:30",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "5~6",
+     "intervalDetail": {
+      "weekday": "5~6분(출퇴근~평상시)",
+      "holiday": "8분"
+     },
+     "stops": [
+      "용당동",
+      "유엔공원.부산문화회관",
+      "남광시장",
+      "우암도서관",
+      "문현교차로",
+      "범내골역",
+      "부암역",
+      "개금역",
+      "주례사거리",
+      "학장교차로",
+      "엄궁동행정복지센터",
+      "하단교차로"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 52,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100061307",
+     "photo": "./vehicles/bus/busan_regular.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "81",
+     "type": "일반",
+     "color": "#2A65B4",
+     "origin": "연제공용차고지",
+     "destination": "서대신금호아파트",
+     "firstBus": {
+      "weekday": "04:40",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "22:40",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "3~6",
+     "intervalDetail": {
+      "weekday": "3~6분(출퇴근~평상시)",
+      "holiday": "6분"
+     },
+     "stops": [
+      "연제공용버스차고지",
+      "어린이대공원",
+      "성곡시장입구",
+      "부암교차로",
+      "서면역.서면지하상가",
+      "범일역",
+      "부산진역 (해양수산부.동구청)",
+      "부산역",
+      "국제시장",
+      "보수사거리",
+      "구덕운동장",
+      "대신중학교"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 40,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100061224",
+     "photo": "./vehicles/bus/busan_regular.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "100",
+     "type": "일반",
+     "color": "#2A65B4",
+     "origin": "청강리공영차고지",
+     "destination": "장전역",
+     "firstBus": {
+      "weekday": "04:50",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "21:50",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "15~16",
+     "intervalDetail": {
+      "weekday": "15~16분(출퇴근~평상시)",
+      "holiday": "19분"
+     },
+     "stops": [
+      "청강리공영차고지",
+      "동암후문",
+      "당사.공수마을",
+      "부흥고.해운대백병원",
+      "해운대구청",
+      "해운대도시철도역",
+      "동해선벡스코역",
+      "연산9동행정복지센터",
+      "연산8치안센터",
+      "동래봉생병원",
+      "동래구청",
+      "장전역"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 66,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100061271",
+     "photo": "./vehicles/bus/busan_regular.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "139",
+     "type": "일반",
+     "color": "#2A65B4",
+     "origin": "기장교리",
+     "destination": "신해운대역",
+     "firstBus": {
+      "weekday": "05:00",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "21:30",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "19~22",
+     "intervalDetail": {
+      "weekday": "19~22분(출퇴근~평상시)",
+      "holiday": "22분"
+     },
+     "stops": [
+      "차고지",
+      "기장경찰서",
+      "동해선일광역광장",
+      "자이푸르지오1단지",
+      "교리초등학교",
+      "기장시장",
+      "대라리사거리",
+      "연화교차로",
+      "동해선송정역",
+      "부흥고.해운대백병원",
+      "한마음스포츠센터",
+      "교리입구"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 46,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100061234",
+     "photo": "./vehicles/bus/busan_regular.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "1001",
+     "type": "급행",
+     "color": "#E03A3E",
+     "origin": "청강리공영차고지",
+     "destination": "하단",
+     "firstBus": {
+      "weekday": "04:30",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "22:00",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "11~12",
+     "intervalDetail": {
+      "weekday": "11~12분(출퇴근~평상시)",
+      "holiday": "12분"
+     },
+     "stops": [
+      "청강리공영차고지",
+      "오시리아역.국립부산과학관입구",
+      "신도시시장.아세안문화원",
+      "좌동재래시장",
+      "해운대구청어귀삼거리",
+      "센텀시티역.벡스코",
+      "대남교차로.남천역",
+      "문현교차로",
+      "부산진역 (해양수산부.동구청)",
+      "부산역",
+      "괴정시장.괴정역",
+      "동아대입구"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 45,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100091288",
+     "photo": "./vehicles/bus/busan_express.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "1002",
+     "type": "급행",
+     "color": "#E03A3E",
+     "origin": "용당공영차고지",
+     "destination": "해운대구문화복합센터",
+     "firstBus": {
+      "weekday": "04:50",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "22:00",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "17",
+     "intervalDetail": {
+      "weekday": "17~17분(출퇴근~평상시)",
+      "holiday": "19분"
+     },
+     "stops": [
+      "용당공영차고지",
+      "서창동주민센터",
+      "소남마을",
+      "웅상문화체육센터입구",
+      "혜인병원",
+      "덕계사거리",
+      "월평교차로",
+      "남산역",
+      "부곡시장",
+      "동래시장",
+      "동해선센텀역",
+      "해운대구문화복합센터"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 55,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100091312",
+     "photo": "./vehicles/bus/busan_express.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "1003",
+     "type": "급행",
+     "color": "#E03A3E",
+     "origin": "기장교리",
+     "destination": "부산대학병원",
+     "firstBus": {
+      "weekday": "04:20",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "22:20",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "8~11",
+     "intervalDetail": {
+      "weekday": "8~11분(출퇴근~평상시)",
+      "holiday": "13분"
+     },
+     "stops": [
+      "차고지",
+      "기장시장",
+      "아름공원",
+      "청강사거리",
+      "부흥고.해운대백병원",
+      "해운대온천사거리",
+      "동백섬입구",
+      "광안역",
+      "못골시장",
+      "부산진역 (해양수산부.동구청)",
+      "중앙역.부산우체국",
+      "충무동교차로"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 56,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100091284",
+     "photo": "./vehicles/bus/busan_express.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "1004",
+     "type": "급행",
+     "color": "#E03A3E",
+     "origin": "김해",
+     "destination": "부산항국제여객터미널",
+     "firstBus": {
+      "weekday": "04:50",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "21:40",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "31~33",
+     "intervalDetail": {
+      "weekday": "31~33분(출퇴근~평상시)",
+      "holiday": "37분"
+     },
+     "stops": [
+      "구산동",
+      "김해시청소년센터",
+      "금강병원",
+      "인제대역",
+      "지내역",
+      "평강역",
+      "모라119안전센터",
+      "국제프라자아파트",
+      "가야역",
+      "범내골역",
+      "부산진역 (해양수산부.동구청)",
+      "부산항국제여객터미널입구"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 52,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100091170",
+     "photo": "./vehicles/bus/busan_express.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    },
+    {
+     "number": "1001(심야)",
+     "type": "심야",
+     "color": "#1B3B8C",
+     "origin": "청강리공영차고지",
+     "destination": "하단",
+     "firstBus": {
+      "weekday": "22:20",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "23:00",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "15",
+     "intervalDetail": {
+      "weekday": "15~15분(출퇴근~평상시)",
+      "holiday": "15분"
+     },
+     "stops": [
+      "청강리공영차고지",
+      "오시리아역.국립부산과학관입구",
+      "신도시시장.아세안문화원",
+      "좌동재래시장",
+      "해운대구청어귀삼거리",
+      "센텀시티역.벡스코",
+      "대남교차로.남천역",
+      "문현교차로",
+      "부산진역 (해양수산부.동구청)",
+      "부산역",
+      "괴정시장.괴정역",
+      "동아대입구"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 45,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100092335",
+     "photo": null,
+     "note": "부산 BIMS 심야 노선(22시대~23시대). 토·일 구분값 미공개.",
+     "overnight": true
+    },
+    {
+     "number": "15(심야)",
+     "type": "심야",
+     "color": "#1B3B8C",
+     "origin": "금곡동",
+     "destination": "충무동",
+     "firstBus": {
+      "weekday": "22:35",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "22:56",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "21",
+     "intervalDetail": {
+      "weekday": "21~21분(출퇴근~평상시)",
+      "holiday": "21분"
+     },
+     "stops": [
+      "금곡주차장",
+      "유림아파트",
+      "금곡동행정복지센터",
+      "화신중학교.화명역",
+      "수정역",
+      "구포역",
+      "모라역",
+      "덕포시장",
+      "감전시장",
+      "학장교차로",
+      "동대신역",
+      "자갈치역.비프광장"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 63,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100062340",
+     "photo": null,
+     "note": "부산 BIMS 심야 노선(22시대~23시대). 토·일 구분값 미공개.",
+     "overnight": true
+    },
+    {
+     "number": "공항리무진2",
+     "type": "공항리무진",
+     "color": "#1F4E79",
+     "origin": "부전역",
+     "destination": "김해공항",
+     "firstBus": {
+      "weekday": "06:00",
+      "sat": null,
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "20:00",
+      "sat": null,
+      "sun": null
+     },
+     "intervalMin": "60",
+     "intervalDetail": {
+      "weekday": "60~60분(출퇴근~평상시)",
+      "holiday": "60분"
+     },
+     "stops": [
+      "부전역",
+      "부전시장.부전몰",
+      "서면역.롯데호텔백화점",
+      "동의대역",
+      "주례역",
+      "국제선청사",
+      "국내선",
+      "국제선청사"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 8,
+     "verified": true,
+     "sourceUrl": "https://bus.busan.go.kr/busanBIMS/Ajax/busLineList.asp?optBusNum=2100094338",
+     "photo": "./vehicles/bus/busan_airport.jpg",
+     "note": "부산 BIMS 공식 노선정보(2026-12-23 조회). 부산은 토·일 첫차/막차 구분값을 공개하지 않아 null."
+    }
+   ]
+  },
+  "tokyo": {
+   "label": "도쿄",
+   "officialUrl": "https://tobus.jp/",
+   "note": "도에이버스 공식 운행정보(tobus.jp, 2026-12-23 조회)에서 기점 정류장 시간표를 읽어 첫차·막차·배차를 계산. 시간표 화면의 실제 표기 기준이며, 휴일 다이아가 없는 노선(市01)은 sun=null. 정류장은 같은 사이트의 계통도 순서(↓방향)에서 주요 정류장만 샘플링.",
+   "sources": [
+    {
+     "name": "都バス運行情報サービス(tobus.jp) — 系統一覧/運行状況/時刻表",
+     "url": "https://tobus.jp/blsys/navi?LCD=&VCD=ctop&ECD=rsinfo",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "都バス運行情報サービス — ルート図 / 系統図",
+     "url": "https://tobus.jp/blsys/navi",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "Wikimedia Commons — 버스 사진 (파일별 저작자·라이선스는 busTypes 항목 참조)",
+     "url": "https://commons.wikimedia.org/",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "busTypes": [
+    {
+     "type": "都営バス",
+     "label": "도에이 버스 (都営バス)",
+     "color": "#009944",
+     "photo": "./vehicles/bus/tokyo_toei.jpg",
+     "photoTitle": "File:Toei-Bus B-G832.jpg",
+     "photoCredit": "MaedaAkihiko",
+     "photoLicense": "CC BY-SA 4.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3AToei-Bus_B-G832.jpg",
+     "note": "도쿄도 교통국 도에이버스 (녹색·흰색 차량)"
+    },
+    {
+     "type": "공항리무진",
+     "label": "도쿄 공항 리무진 (Airport Limousine)",
+     "color": "#E8622A",
+     "photo": "./vehicles/bus/tokyo_limousine.jpg",
+     "photoTitle": "File:Airport Limousine bus 419-70455R2.jpg",
+     "photoCredit": "JobanLineE531 (TC411-507)",
+     "photoLicense": "CC BY-SA 3.0",
+     "photoLicenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3AAirport_Limousine_bus_419-70455R2.jpg",
+     "note": "도쿄공항교통 리무진버스 — 현재 노선 데이터에는 미포함(사진은 타입용)"
+    }
+   ],
+   "routes": [
+    {
+     "number": "都01",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "渋谷駅前",
+     "destination": "新橋駅前",
+     "firstBus": {
+      "weekday": "06:30",
+      "sat": "06:30",
+      "sun": "06:30"
+     },
+     "lastBus": {
+      "weekday": "22:11",
+      "sat": "21:56",
+      "sun": "21:41"
+     },
+     "intervalMin": "3~5",
+     "intervalDetail": {
+      "weekday": "3~5",
+      "sat": "5~8",
+      "sun": "7~9"
+     },
+     "stops": [
+      "渋谷駅前",
+      "青山学院中等部前",
+      "南青山七丁目",
+      "西麻布",
+      "EXシアター六本木前",
+      "六本木駅前",
+      "六本木一丁目駅前",
+      "赤坂アークヒルズ前",
+      "溜池",
+      "商船三井本社ビル前",
+      "東亞合成本社前",
+      "新橋駅前"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 15,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=636&pl=6&RTMCD=6&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "都02",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "大塚駅前",
+     "destination": "錦糸町駅前",
+     "firstBus": {
+      "weekday": "06:00",
+      "sat": "06:00",
+      "sun": "06:00"
+     },
+     "lastBus": {
+      "weekday": "22:50",
+      "sat": "22:50",
+      "sun": "22:40"
+     },
+     "intervalMin": "5~10",
+     "intervalDetail": {
+      "weekday": "5~10",
+      "sat": "5~10",
+      "sun": "5~10"
+     },
+     "stops": [
+      "大塚駅前",
+      "大塚四丁目",
+      "窪町小学校",
+      "小石川四丁目",
+      "富坂上",
+      "本郷三丁目駅前",
+      "上野広小路",
+      "東上野一丁目",
+      "三筋二丁目",
+      "本所一丁目",
+      "石原三丁目",
+      "錦糸町駅前"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 35,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=241&pl=1&RTMCD=20&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "都03",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "晴海五丁目ターミナル",
+     "destination": "四谷駅",
+     "firstBus": {
+      "weekday": "06:40",
+      "sat": "06:40",
+      "sun": "07:10"
+     },
+     "lastBus": {
+      "weekday": "21:40",
+      "sat": "21:40",
+      "sun": "21:40"
+     },
+     "intervalMin": "38~56",
+     "intervalDetail": {
+      "weekday": "38~56",
+      "sat": "50~65",
+      "sun": "38~100"
+     },
+     "stops": [
+      "四谷駅",
+      "麹町五丁目",
+      "麹町二丁目",
+      "三宅坂",
+      "日比谷",
+      "東京国際フォーラム前",
+      "銀座四丁目",
+      "築地三丁目",
+      "勝どき橋南詰",
+      "晴海トリトンスクエア前",
+      "ホテルマリナーズコート東京前",
+      "晴海五丁目ターミナル"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 24,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=1592&pl=1&RTMCD=23&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "都04",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "豊海水産埠頭",
+     "destination": "東京駅丸の内南口",
+     "firstBus": {
+      "weekday": "06:50",
+      "sat": "06:50",
+      "sun": "06:50"
+     },
+     "lastBus": {
+      "weekday": "22:00",
+      "sat": "22:00",
+      "sun": "22:00"
+     },
+     "intervalMin": "6~13",
+     "intervalDetail": {
+      "weekday": "6~13",
+      "sat": "10~12",
+      "sun": "12~13"
+     },
+     "stops": [
+      "東京駅丸の内南口",
+      "東京国際フォーラム前",
+      "有楽町駅前",
+      "銀座四丁目",
+      "築地三丁目",
+      "築地六丁目",
+      "勝どき三丁目",
+      "新島橋",
+      "晴海トリトンスクエア前",
+      "有明小中学校前",
+      "かえつ学園西",
+      "有明一丁目"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 19,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=966&pl=2&RTMCD=26&lrid=1&tgo=2",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "都05-1",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "晴海埠頭",
+     "destination": "東京駅丸の内南口",
+     "firstBus": {
+      "weekday": "06:55",
+      "sat": "06:56",
+      "sun": "06:55"
+     },
+     "lastBus": {
+      "weekday": "22:09",
+      "sat": "22:30",
+      "sun": "22:30"
+     },
+     "intervalMin": "5~10",
+     "intervalDetail": {
+      "weekday": "5~10",
+      "sat": "8~10",
+      "sun": "9~11"
+     },
+     "stops": [
+      "東京駅丸の内南口",
+      "東京国際フォーラム前",
+      "有楽町駅前",
+      "数寄屋橋",
+      "築地",
+      "築地三丁目",
+      "築地六丁目",
+      "勝どき駅前",
+      "晴海トリトンスクエア前",
+      "晴海三丁目",
+      "はるみらい前",
+      "晴海埠頭"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 16,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=966&pl=3&RTMCD=184&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "都06",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "渋谷駅前",
+     "destination": "新橋駅前",
+     "firstBus": {
+      "weekday": "06:30",
+      "sat": "06:30",
+      "sun": "06:30"
+     },
+     "lastBus": {
+      "weekday": "21:40",
+      "sat": "21:40",
+      "sun": "21:40"
+     },
+     "intervalMin": "6~8",
+     "intervalDetail": {
+      "weekday": "6~8",
+      "sat": "8~10",
+      "sun": "8~11"
+     },
+     "stops": [
+      "渋谷駅前",
+      "渋谷車庫前",
+      "東三丁目",
+      "恵比寿橋",
+      "広尾五丁目",
+      "天現寺橋",
+      "四ノ橋",
+      "三ノ橋",
+      "麻布十番駅前",
+      "赤羽橋駅前",
+      "金杉橋",
+      "新橋駅前"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 25,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=636&pl=2&RTMCD=31&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "都08",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "日暮里駅前",
+     "destination": "錦糸町駅前",
+     "firstBus": {
+      "weekday": "06:30",
+      "sat": "06:30",
+      "sun": "06:30"
+     },
+     "lastBus": {
+      "weekday": "22:18",
+      "sat": "22:18",
+      "sun": "22:18"
+     },
+     "intervalMin": "5~9",
+     "intervalDetail": {
+      "weekday": "5~9",
+      "sat": "8~12",
+      "sun": "10~12"
+     },
+     "stops": [
+      "日暮里駅前",
+      "東日暮里五丁目",
+      "下根岸",
+      "下谷警察署前",
+      "千束",
+      "奥浅草",
+      "浅草二丁目",
+      "東武浅草駅前",
+      "本所吾妻橋",
+      "押上",
+      "横川三丁目",
+      "錦糸町駅前"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 22,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=1178&pl=2&RTMCD=38&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "海01",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "門前仲町",
+     "destination": "東京テレポート駅前",
+     "firstBus": {
+      "weekday": "06:40",
+      "sat": "06:40",
+      "sun": "06:40"
+     },
+     "lastBus": {
+      "weekday": "22:20",
+      "sat": "22:20",
+      "sun": "22:20"
+     },
+     "intervalMin": "7~10",
+     "intervalDetail": {
+      "weekday": "7~10",
+      "sat": "10~12",
+      "sun": "11~13"
+     },
+     "stops": [
+      "門前仲町",
+      "東京海洋大学越中島校舎前",
+      "浜園橋",
+      "豊洲四丁目",
+      "深川五中前",
+      "東雲一丁目",
+      "都橋住宅前",
+      "かえつ学園西",
+      "有明一丁目",
+      "台場二丁目",
+      "台場駅前",
+      "東京テレポート駅前"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 29,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=1544&pl=5&RTMCD=18&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "東42-1",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "南千住駅西口",
+     "destination": "東京駅八重洲口",
+     "firstBus": {
+      "weekday": "06:39",
+      "sat": "07:07",
+      "sun": "07:15"
+     },
+     "lastBus": {
+      "weekday": "20:55",
+      "sat": "21:16",
+      "sun": "21:06"
+     },
+     "intervalMin": "5~24",
+     "intervalDetail": {
+      "weekday": "5~24",
+      "sat": "12~36",
+      "sun": "36~60"
+     },
+     "stops": [
+      "南千住駅西口",
+      "南千住車庫前",
+      "清川二丁目",
+      "今戸",
+      "隅田公園",
+      "東武浅草駅前",
+      "蔵前駅前",
+      "蔵前一丁目",
+      "浅草橋",
+      "小伝馬町",
+      "室町三丁目",
+      "東京駅八重洲口"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 23,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=2582&pl=1&RTMCD=102&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "渋66",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "阿佐ヶ谷駅前",
+     "destination": "渋谷駅前",
+     "firstBus": {
+      "weekday": "06:30",
+      "sat": "06:32",
+      "sun": "06:52"
+     },
+     "lastBus": {
+      "weekday": "21:55",
+      "sat": "22:02",
+      "sun": "21:55"
+     },
+     "intervalMin": "9~16",
+     "intervalDetail": {
+      "weekday": "9~16",
+      "sat": "8~15",
+      "sun": "15"
+     },
+     "stops": [
+      "阿佐ヶ谷駅前",
+      "杉並区役所前",
+      "新高円寺",
+      "セシオン杉並前",
+      "和田堀橋",
+      "和泉一丁目",
+      "笹塚駅前",
+      "幡ヶ谷駅前",
+      "東京オペラシティ南",
+      "初台坂下",
+      "富ヶ谷",
+      "渋谷駅前"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 35,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=29&pl=1&RTMCD=130&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "渋88",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "渋谷駅前",
+     "destination": "新橋駅前",
+     "firstBus": {
+      "weekday": "06:30",
+      "sat": "06:30",
+      "sun": "06:40"
+     },
+     "lastBus": {
+      "weekday": "21:00",
+      "sat": "20:50",
+      "sun": "20:50"
+     },
+     "intervalMin": "23~37",
+     "intervalDetail": {
+      "weekday": "23~37",
+      "sat": "35~46",
+      "sun": "29~45"
+     },
+     "stops": [
+      "渋谷駅前",
+      "渋谷二丁目",
+      "青山学院前",
+      "南青山六丁目",
+      "南青山七丁目",
+      "EXシアター六本木前",
+      "六本木駅前",
+      "麻布台ヒルズ",
+      "虎ノ門五丁目",
+      "虎ノ門三丁目",
+      "虎ノ門",
+      "新橋駅前"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 18,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=636&pl=1&RTMCD=154&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "市01",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "新橋駅前",
+     "destination": "豊洲市場",
+     "firstBus": {
+      "weekday": "05:02",
+      "sat": "05:02",
+      "sun": null
+     },
+     "lastBus": {
+      "weekday": "17:40",
+      "sat": "17:40",
+      "sun": null
+     },
+     "intervalMin": "11~34",
+     "intervalDetail": {
+      "weekday": "11~34",
+      "sat": "11~34",
+      "sun": null
+     },
+     "stops": [
+      "新橋駅前",
+      "浜離宮前",
+      "築地五丁目",
+      "国立がん研究センター前",
+      "築地六丁目",
+      "勝どき駅前",
+      "晴海トリトンスクエア前",
+      "市場前駅前",
+      "水産仲卸棟",
+      "豊洲市場"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 10,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=737&pl=1&RTMCD=3&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg",
+     "note": "豊洲市場行き：土曜は運行、日曜・休日は運休(공식 시간표 없음 → sun null)."
+    },
+    {
+     "number": "上23",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "平井駅前",
+     "destination": "上野松坂屋前",
+     "firstBus": {
+      "weekday": "06:27",
+      "sat": "06:27",
+      "sun": "06:27"
+     },
+     "lastBus": {
+      "weekday": "22:00",
+      "sat": "22:00",
+      "sun": "22:00"
+     },
+     "intervalMin": "11~28",
+     "intervalDetail": {
+      "weekday": "11~28",
+      "sat": "9~20",
+      "sun": "7~19"
+     },
+     "stops": [
+      "平井駅前",
+      "平井六丁目",
+      "平井七丁目北公園前",
+      "東墨田一丁目",
+      "東墨田会館前",
+      "八広二丁目",
+      "文花三丁目",
+      "押上",
+      "本所吾妻橋",
+      "浅草一丁目",
+      "菊屋橋",
+      "上野松坂屋前"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 30,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=1341&pl=1&RTMCD=70&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "秋26",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "葛西駅前",
+     "destination": "秋葉原駅前",
+     "firstBus": {
+      "weekday": "06:20",
+      "sat": "06:20",
+      "sun": "06:25"
+     },
+     "lastBus": {
+      "weekday": "20:40",
+      "sat": "20:40",
+      "sun": "20:40"
+     },
+     "intervalMin": "16~26",
+     "intervalDetail": {
+      "weekday": "16~26",
+      "sat": "18~27",
+      "sun": "19~29"
+     },
+     "stops": [
+      "葛西駅前",
+      "江戸川車庫前",
+      "宇喜田",
+      "旧葛西橋",
+      "北砂四丁目",
+      "南砂一丁目",
+      "扇橋二丁目",
+      "白河",
+      "清澄一丁目",
+      "浜町中の橋",
+      "堀留町",
+      "秋葉原駅前"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 31,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=307&pl=4&RTMCD=81&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    },
+    {
+     "number": "草41",
+     "type": "都営バス",
+     "color": "#009944",
+     "origin": "足立梅田町",
+     "destination": "浅草寿町",
+     "firstBus": {
+      "weekday": "06:30",
+      "sat": "06:30",
+      "sun": "06:30"
+     },
+     "lastBus": {
+      "weekday": "21:30",
+      "sat": "21:30",
+      "sun": "21:22"
+     },
+     "intervalMin": "16~23",
+     "intervalDetail": {
+      "weekday": "16~23",
+      "sat": "15~18",
+      "sun": "14~16"
+     },
+     "stops": [
+      "足立梅田町",
+      "梅島第二小学校通り",
+      "放水路土手下",
+      "尾竹橋",
+      "一本松",
+      "荒川五丁目",
+      "三河島駅前",
+      "東日暮里三丁目",
+      "上根岸",
+      "入谷鬼子母神",
+      "入谷二丁目",
+      "浅草寿町"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 27,
+     "verified": true,
+     "sourceUrl": "https://tobus.jp/blsys/navi?LCD=&VCD=cresultttbl&ECD=show&slst=48&pl=2&RTMCD=101&lrid=1&tgo=1",
+     "photo": "./vehicles/bus/tokyo_toei.jpg"
+    }
+   ]
+  },
+  "osaka": {
+   "label": "오사카",
+   "officialUrl": "https://bus.osakametro.co.jp/",
+   "note": "Osaka Metro 공식 버스 위치정보(Bus-Vision, 2026-12-23 조회)에서 각 노선의 기점 정류장 시간표를 平日(2026-12-23)·土曜(2026-12-26)·休日(2026-12-27) 날짜로 조회해 첫차·막차·배차를 계산. 정류장 순서는 같은 사이트의 운행 다이어그램(1개 운행)에서 추출.",
+   "sources": [
+    {
+     "name": "Osaka Metro 버스 위치정보(Bus-Vision) — 오사카 시티버스",
+     "url": "https://oc.bus-vision.jp/osakacitybus/view/searchDiagram.html",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "부산/오사카 공통 — Osaka Metro 버스 노선도 PDF",
+     "url": "https://bus.osakametro.co.jp/guide/routemap.php",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "Wikimedia Commons — 버스 사진 (파일별 저작자·라이선스는 busTypes 항목 참조)",
+     "url": "https://commons.wikimedia.org/",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "busTypes": [
+    {
+     "type": "大阪シティバス",
+     "label": "오사카 시티버스 (Osaka City Bus)",
+     "color": "#0072BC",
+     "photo": "./vehicles/bus/osaka_city.jpg",
+     "photoTitle": "File:Osaka City Bus 20-1491 at Osaka Station.jpg",
+     "photoCredit": "KishujiRapid",
+     "photoLicense": "CC BY-SA 4.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3AOsaka_City_Bus_20-1491_at_Osaka_Station.jpg"
+    },
+    {
+     "type": "공항리무진",
+     "label": "간사이공항 리무진 (KATE)",
+     "color": "#1F3F9E",
+     "photo": "./vehicles/bus/osaka_limousine.jpg",
+     "photoTitle": "File:KATE selega-GD.jpg",
+     "photoCredit": "Comyu",
+     "photoLicense": "CC BY-SA 3.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3AKATE_selega-GD.jpg",
+     "note": "간사이공항 교통 리무진버스 — 현재 노선 데이터에는 미포함(사진은 타입용)"
+    }
+   ],
+   "routes": [
+    {
+     "number": "8",
+     "type": "大阪シティバス",
+     "color": "#0072BC",
+     "origin": "大阪駅前",
+     "destination": "なんば",
+     "firstBus": {
+      "weekday": "07:19",
+      "sat": "07:34",
+      "sun": "07:46"
+     },
+     "lastBus": {
+      "weekday": "19:32",
+      "sat": "18:41",
+      "sun": "18:10"
+     },
+     "intervalMin": "31~46",
+     "intervalDetail": {
+      "weekday": "31~46",
+      "sat": "29~56",
+      "sun": "28~37"
+     },
+     "stops": [
+      "大阪駅前",
+      "梅田新道",
+      "大江橋",
+      "淀屋橋",
+      "道修町",
+      "本町",
+      "北久宝寺町",
+      "心斎橋筋一丁目",
+      "道頓堀橋",
+      "なんば"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 10,
+     "verified": true,
+     "sourceUrl": "https://oc.bus-vision.jp/osakacitybus/view/diagramDetail.html?revYmd=20261215&corpCd=1&diaCd=435&lineCd=8&routeCd=800&updownCd=1&dateDivCd=11&timetableDateDivCd=-1&opeYmd=20261223&lang=0",
+     "photo": "./vehicles/bus/osaka_city.jpg"
+    },
+    {
+     "number": "36",
+     "type": "大阪シティバス",
+     "color": "#0072BC",
+     "origin": "大阪駅前",
+     "destination": "地下鉄門真南",
+     "firstBus": {
+      "weekday": "05:42",
+      "sat": "05:50",
+      "sun": "05:42"
+     },
+     "lastBus": {
+      "weekday": "23:15",
+      "sat": "23:32",
+      "sun": "23:25"
+     },
+     "intervalMin": "10~15",
+     "intervalDetail": {
+      "weekday": "10~15",
+      "sat": "9~12",
+      "sun": "8~12"
+     },
+     "stops": [
+      "大阪駅前",
+      "太融寺町",
+      "南森町",
+      "桜の宮橋",
+      "京橋北口",
+      "地下鉄蒲生四丁目",
+      "今福大橋",
+      "鶴見",
+      "鶴見区役所前",
+      "浜",
+      "茨田東小学校前",
+      "地下鉄門真南"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 34,
+     "verified": true,
+     "sourceUrl": "https://oc.bus-vision.jp/osakacitybus/view/diagramDetail.html?revYmd=20261215&corpCd=1&diaCd=1915&lineCd=36&routeCd=3600&updownCd=1&dateDivCd=11&timetableDateDivCd=-1&opeYmd=20261223&lang=0",
+     "photo": "./vehicles/bus/osaka_city.jpg"
+    },
+    {
+     "number": "52",
+     "type": "大阪シティバス",
+     "color": "#0072BC",
+     "origin": "なんば",
+     "destination": "あべの橋",
+     "firstBus": {
+      "weekday": "07:12",
+      "sat": "08:28",
+      "sun": "07:15"
+     },
+     "lastBus": {
+      "weekday": "20:33",
+      "sat": "19:50",
+      "sun": "20:04"
+     },
+     "intervalMin": "30~64",
+     "intervalDetail": {
+      "weekday": "30~64",
+      "sat": "47~60",
+      "sun": "33~65"
+     },
+     "stops": [
+      "なんば",
+      "ＪＲ難波駅前",
+      "難波中学校前",
+      "塩草",
+      "浪速東二丁目",
+      "長橋二丁目",
+      "西成障害者会館",
+      "旭二丁目",
+      "西成区老人福祉センター",
+      "地下鉄花園町",
+      "今池駅前",
+      "あべの橋"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 20,
+     "verified": true,
+     "sourceUrl": "https://oc.bus-vision.jp/osakacitybus/view/diagramDetail.html?revYmd=20261215&corpCd=1&diaCd=2781&lineCd=52&routeCd=5200&updownCd=1&dateDivCd=11&timetableDateDivCd=-1&opeYmd=20261223&lang=0",
+     "photo": "./vehicles/bus/osaka_city.jpg"
+    },
+    {
+     "number": "60",
+     "type": "大阪シティバス",
+     "color": "#0072BC",
+     "origin": "なんば",
+     "destination": "天保山",
+     "firstBus": {
+      "weekday": "06:00",
+      "sat": "06:20",
+      "sun": "07:24"
+     },
+     "lastBus": {
+      "weekday": "22:27",
+      "sat": "22:47",
+      "sun": "22:27"
+     },
+     "intervalMin": "20~31",
+     "intervalDetail": {
+      "weekday": "20~31",
+      "sat": "13~20",
+      "sun": "10~18"
+     },
+     "stops": [
+      "なんば",
+      "ＪＲ難波駅前",
+      "地下鉄桜川",
+      "大正橋",
+      "境川",
+      "市岡元町",
+      "港区役所前",
+      "三先",
+      "地下鉄朝潮橋",
+      "港晴",
+      "築港一丁目",
+      "天保山"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 21,
+     "verified": true,
+     "sourceUrl": "https://oc.bus-vision.jp/osakacitybus/view/diagramDetail.html?revYmd=20261215&corpCd=1&diaCd=3453&lineCd=60&routeCd=6000&updownCd=2&dateDivCd=11&timetableDateDivCd=-1&opeYmd=20261223&lang=0",
+     "photo": "./vehicles/bus/osaka_city.jpg"
+    },
+    {
+     "number": "73",
+     "type": "大阪シティバス",
+     "color": "#0072BC",
+     "origin": "なんば",
+     "destination": "出戸バスターミナル",
+     "firstBus": {
+      "weekday": "06:07",
+      "sat": "06:28",
+      "sun": "06:28"
+     },
+     "lastBus": {
+      "weekday": "21:50",
+      "sat": "21:50",
+      "sun": "21:50"
+     },
+     "intervalMin": "27~35",
+     "intervalDetail": {
+      "weekday": "27~35",
+      "sat": "26~39",
+      "sun": "19~36"
+     },
+     "stops": [
+      "なんば",
+      "日本橋一丁目",
+      "上本町六丁目",
+      "鶴橋駅前",
+      "勝山四丁目",
+      "大池橋",
+      "田島五丁目",
+      "今林東部市場前",
+      "今川二丁目",
+      "中野中学校前",
+      "流町",
+      "出戸バスターミナル"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 35,
+     "verified": true,
+     "sourceUrl": "https://oc.bus-vision.jp/osakacitybus/view/diagramDetail.html?revYmd=20261215&corpCd=1&diaCd=4397&lineCd=73&routeCd=7300&updownCd=1&dateDivCd=11&timetableDateDivCd=-1&opeYmd=20261223&lang=0",
+     "photo": "./vehicles/bus/osaka_city.jpg"
+    },
+    {
+     "number": "31",
+     "type": "大阪シティバス",
+     "color": "#0072BC",
+     "origin": "天満橋",
+     "destination": "花博記念公園北口",
+     "firstBus": {
+      "weekday": "06:38",
+      "sat": "06:41",
+      "sun": "06:41"
+     },
+     "lastBus": {
+      "weekday": "23:04",
+      "sat": "23:05",
+      "sun": "21:51"
+     },
+     "intervalMin": "25~45",
+     "intervalDetail": {
+      "weekday": "25~45",
+      "sat": "30~47",
+      "sun": "37~57"
+     },
+     "stops": [
+      "天満橋",
+      "京阪東口",
+      "東野田",
+      "京橋北口",
+      "蒲生三丁目",
+      "今福西四丁目",
+      "今福西六丁目",
+      "関目二丁目",
+      "新森二丁目",
+      "新森公園前",
+      "地下鉄新森古市",
+      "花博記念公園北口"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 20,
+     "verified": true,
+     "sourceUrl": "https://oc.bus-vision.jp/osakacitybus/view/diagramDetail.html?revYmd=20261215&corpCd=1&diaCd=1289&lineCd=31&routeCd=3100&updownCd=1&dateDivCd=11&timetableDateDivCd=-1&opeYmd=20261223&lang=0",
+     "photo": "./vehicles/bus/osaka_city.jpg"
+    },
+    {
+     "number": "1",
+     "type": "大阪シティバス",
+     "color": "#0072BC",
+     "origin": "あべの橋",
+     "destination": "出戸バスターミナル",
+     "firstBus": {
+      "weekday": "06:26",
+      "sat": "06:26",
+      "sun": "06:29"
+     },
+     "lastBus": {
+      "weekday": "23:00",
+      "sat": "23:00",
+      "sun": "23:00"
+     },
+     "intervalMin": "15~20",
+     "intervalDetail": {
+      "weekday": "15~20",
+      "sat": "15~21",
+      "sun": "12~20"
+     },
+     "stops": [
+      "あべの橋",
+      "鉄道病院",
+      "天王寺町南二丁目",
+      "中桑津",
+      "杭全",
+      "平野馬場二丁目",
+      "ＪＲ平野駅筋",
+      "平野宮町二丁目",
+      "平野東二丁目",
+      "平野公園前",
+      "北出戸",
+      "出戸バスターミナル"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 21,
+     "verified": true,
+     "sourceUrl": "https://oc.bus-vision.jp/osakacitybus/view/diagramDetail.html?revYmd=20261215&corpCd=1&diaCd=1&lineCd=1&routeCd=100&updownCd=1&dateDivCd=11&timetableDateDivCd=-1&opeYmd=20261223&lang=0",
+     "photo": "./vehicles/bus/osaka_city.jpg"
+    },
+    {
+     "number": "13",
+     "type": "大阪シティバス",
+     "color": "#0072BC",
+     "origin": "あべの橋",
+     "destination": "北巽バスターミナル",
+     "firstBus": {
+      "weekday": "06:39",
+      "sat": "06:41",
+      "sun": "06:32"
+     },
+     "lastBus": {
+      "weekday": "22:15",
+      "sat": "21:49",
+      "sun": "21:40"
+     },
+     "intervalMin": "30~46",
+     "intervalDetail": {
+      "weekday": "30~46",
+      "sat": "29~47",
+      "sun": "28~43"
+     },
+     "stops": [
+      "あべの橋",
+      "南河堀町",
+      "寺田町",
+      "源ケ橋",
+      "林寺一丁目",
+      "百済",
+      "林寺三丁目",
+      "舎利寺",
+      "田島三丁目",
+      "大池橋",
+      "巽北一丁目",
+      "北巽バスターミナル"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 18,
+     "verified": true,
+     "sourceUrl": "https://oc.bus-vision.jp/osakacitybus/view/diagramDetail.html?revYmd=20261215&corpCd=1&diaCd=741&lineCd=13&routeCd=1300&updownCd=1&dateDivCd=11&timetableDateDivCd=-1&opeYmd=20261223&lang=0",
+     "photo": "./vehicles/bus/osaka_city.jpg"
+    },
+    {
+     "number": "85",
+     "type": "大阪シティバス",
+     "color": "#0072BC",
+     "origin": "杭全",
+     "destination": "なんば",
+     "firstBus": {
+      "weekday": "06:27",
+      "sat": "07:20",
+      "sun": "07:21"
+     },
+     "lastBus": {
+      "weekday": "20:35",
+      "sat": "18:46",
+      "sun": "18:42"
+     },
+     "intervalMin": "54~76",
+     "intervalDetail": {
+      "weekday": "54~76",
+      "sat": "57~75",
+      "sun": "46~65"
+     },
+     "stops": [
+      "杭全",
+      "田島六丁目",
+      "田島三丁目",
+      "大池橋",
+      "中川二丁目",
+      "猪飼野橋",
+      "中道",
+      "清水谷高校前",
+      "谷町六丁目",
+      "長堀橋",
+      "心斎橋",
+      "なんば"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 24,
+     "verified": true,
+     "sourceUrl": "https://oc.bus-vision.jp/osakacitybus/view/diagramDetail.html?revYmd=20261215&corpCd=1&diaCd=4920&lineCd=85&routeCd=8500&updownCd=1&dateDivCd=11&timetableDateDivCd=-1&opeYmd=20261223&lang=0",
+     "photo": "./vehicles/bus/osaka_city.jpg"
+    }
+   ]
+  },
+  "nyc": {
+   "label": "뉴욕",
+   "officialUrl": "https://new.mta.info/bus",
+   "note": "MTA 공식 GTFS 정적 피드(2026-10-12~2027-01-02, 2026-12-23 다운로드)에서 노선별 첫차/막차·배차(평일 10~15시 중앙값)·정류장 순서를 계산. 막차가 24시를 넘는 노선은 익일 표기(예: 25:45→01:45, overnight=true).",
+   "sources": [
+    {
+     "name": "MTA — Bus GTFS (NYCT Manhattan/Bronx/Brooklyn/Queens/Staten Island)",
+     "url": "https://web.mta.info/developers/data/nyct/bus/google_transit_manhattan.zip",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "MTA — Developer resources",
+     "url": "https://new.mta.info/developers",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "Wikimedia Commons — 버스 사진 (파일별 저작자·라이선스는 busTypes 항목 참조)",
+     "url": "https://commons.wikimedia.org/",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "busTypes": [
+    {
+     "type": "일반",
+     "label": "MTA Local Bus",
+     "color": "#006CB7",
+     "photo": "./vehicles/bus/nyc_local.jpg",
+     "photoTitle": "File:MTA New York City Bus Nova Bus LFS articulated (2010 - non-Select Bus Service).jpg",
+     "photoCredit": "AEMoreira042281",
+     "photoLicense": "CC BY-SA 3.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3AMTA_New_York_City_Bus_Nova_Bus_LFS_articulated_%282010_-_non-Select_Bus_Service%29.jpg"
+    },
+    {
+     "type": "SBS",
+     "label": "MTA Select Bus Service (SBS)",
+     "color": "#6CBE45",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "photoTitle": "File:MTA NYC Bus M15 Select Bus Service bus at South Ferry.jpg",
+     "photoCredit": "Mtattrain",
+     "photoLicense": "CC BY-SA 4.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3AMTA_NYC_Bus_M15_Select_Bus_Service_bus_at_South_Ferry.jpg"
+    }
+   ],
+   "routes": [
+    {
+     "number": "M15",
+     "type": "일반",
+     "color": "#006CB7",
+     "origin": "South Ferry",
+     "destination": "East Harlem (E 126 St)",
+     "firstBus": {
+      "weekday": "00:20",
+      "sat": "00:20",
+      "sun": "00:20"
+     },
+     "lastBus": {
+      "weekday": "01:45",
+      "sat": "01:25",
+      "sun": "01:45"
+     },
+     "intervalMin": "4~16",
+     "intervalDetail": {
+      "weekday": "4~16"
+     },
+     "stops": [
+      "SOUTH ST/WHITEHALL ST",
+      "PEARL ST/FULTON ST",
+      "PIKE ST/MADISON ST",
+      "1 AV/E 3 ST",
+      "1 AV/E 17 ST",
+      "1 AV/E 28 ST",
+      "1 AV/E 42 ST",
+      "1 AV/E 55 ST",
+      "1 AV/E 67 ST",
+      "1 AV/E 82 ST",
+      "1 AV/E 99 ST",
+      "E 126 ST/2 AV"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 59,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_local.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기.",
+     "overnight": true
+    },
+    {
+     "number": "M15-SBS",
+     "type": "SBS",
+     "color": "#6CBE45",
+     "origin": "South Ferry",
+     "destination": "East Harlem (E 126 St)",
+     "firstBus": {
+      "weekday": "04:45",
+      "sat": "06:50",
+      "sun": "07:00"
+     },
+     "lastBus": {
+      "weekday": "23:15",
+      "sat": "23:07",
+      "sun": "23:13"
+     },
+     "intervalMin": "7",
+     "intervalDetail": {
+      "weekday": "7"
+     },
+     "stops": [
+      "SOUTH FERRY TERM/SOUTH FERRY TERM",
+      "WATER ST/PINE ST",
+      "MADISON ST/CATHERINE ST",
+      "1 AV/E 1 ST",
+      "1 AV/E 15 ST",
+      "1 AV/E 29 ST",
+      "1 AV/E 43 ST",
+      "1 AV/E 57 ST",
+      "1 AV/E 67 ST",
+      "1 AV/E 86 ST",
+      "1 AV/E 106 ST",
+      "E 126 ST/2 AV"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 21,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기."
+    },
+    {
+     "number": "M42",
+     "type": "일반",
+     "color": "#006CB7",
+     "origin": "W 42 St Pier",
+     "destination": "United Nations",
+     "firstBus": {
+      "weekday": "01:03",
+      "sat": "01:03",
+      "sun": "01:05"
+     },
+     "lastBus": {
+      "weekday": "01:00",
+      "sat": "01:20",
+      "sun": "01:05"
+     },
+     "intervalMin": "9",
+     "intervalDetail": {
+      "weekday": "9"
+     },
+     "stops": [
+      "12 AV/W 42 ST",
+      "W 42 ST/12 AV",
+      "W 42 ST/11 AV",
+      "W 42 ST/10 AV",
+      "W 42 ST/8 AV",
+      "W 42 ST/7 AV",
+      "W 42 ST/6 AV",
+      "W 42 ST/5 AV",
+      "E 42 ST/PARK AV",
+      "E 42 ST/LEXINGTON AV",
+      "E 42 ST/3 AV",
+      "E 41 ST/1 AV"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 17,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_local.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기.",
+     "overnight": true
+    },
+    {
+     "number": "M34-SBS",
+     "type": "SBS",
+     "color": "#6CBE45",
+     "origin": "Javits Center",
+     "destination": "Waterside (East Side)",
+     "firstBus": {
+      "weekday": "05:26",
+      "sat": "06:15",
+      "sun": "06:03"
+     },
+     "lastBus": {
+      "weekday": "01:13",
+      "sat": "00:15",
+      "sun": "00:16"
+     },
+     "intervalMin": "13",
+     "intervalDetail": {
+      "weekday": "13"
+     },
+     "stops": [
+      "W 34 ST/12 AV",
+      "W 34 ST/11 AV",
+      "W 34 ST/10 AV",
+      "W 34 ST/9 AV",
+      "W 34 ST/7 AV",
+      "W 34 ST/BROADWAY",
+      "E 34 ST/5 AV",
+      "E 34 ST/3 AV",
+      "E 34 ST/2 AV",
+      "2 AV/E 28 ST",
+      "E 23 ST/1 AV",
+      "WATERSIDE/WATERSIDE"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 16,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기.",
+     "overnight": true
+    },
+    {
+     "number": "M60-SBS",
+     "type": "SBS",
+     "color": "#6CBE45",
+     "origin": "West Side (Broadway–106 St)",
+     "destination": "LaGuardia Airport (Terminal B)",
+     "firstBus": {
+      "weekday": "01:30",
+      "sat": "01:30",
+      "sun": "01:30"
+     },
+     "lastBus": {
+      "weekday": "01:40",
+      "sat": "01:34",
+      "sun": "01:39"
+     },
+     "intervalMin": "10",
+     "intervalDetail": {
+      "weekday": "10"
+     },
+     "stops": [
+      "BROADWAY/W 106 ST",
+      "BROADWAY/W 116 ST",
+      "AMSTERDAM AV/W 120 ST",
+      "AMSTERDAM AV/LA SALLE ST",
+      "W 125 ST/MALCOLM X  BLVD",
+      "E 125 ST/LEXINGTON AV",
+      "E 125 ST/2 AV",
+      "HOYT AV SOUTH/31 ST",
+      "ASTORIA BLVD SOUTH/77 ST",
+      "23 AV/82 ST",
+      "94 ST/23 AV",
+      "LGA/TERMINAL B"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 20,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기.",
+     "overnight": true
+    },
+    {
+     "number": "M79-SBS",
+     "type": "SBS",
+     "color": "#6CBE45",
+     "origin": "West Side (Riverside Dr)",
+     "destination": "Yorkville (East End Av)",
+     "firstBus": {
+      "weekday": "01:00",
+      "sat": "01:00",
+      "sun": "01:00"
+     },
+     "lastBus": {
+      "weekday": "01:02",
+      "sat": "01:05",
+      "sun": "01:05"
+     },
+     "intervalMin": "5~8",
+     "intervalDetail": {
+      "weekday": "5~8"
+     },
+     "stops": [
+      "W 79 ST/RIVERSIDE DR",
+      "W 79 ST/BROADWAY",
+      "AMSTERDAM AV/W 79 ST",
+      "W 81 ST/COLUMBUS AV",
+      "E 79 ST TRANSVERSE/CENTRAL PARK",
+      "E 79 ST/MADISON AV",
+      "E 79 ST/LEXINGTON AV",
+      "E 79 ST/3 AV",
+      "E 79 ST/2 AV",
+      "E 79 ST/1 AV",
+      "E 80 ST/EAST END AV",
+      "E 79 ST/5 AV"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 13,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기.",
+     "overnight": true
+    },
+    {
+     "number": "M86-SBS",
+     "type": "SBS",
+     "color": "#6CBE45",
+     "origin": "West Side (West End Av)",
+     "destination": "Yorkville (1 Av–92 St)",
+     "firstBus": {
+      "weekday": "01:00",
+      "sat": "01:00",
+      "sun": "01:00"
+     },
+     "lastBus": {
+      "weekday": "01:40",
+      "sat": "02:20",
+      "sun": "01:25"
+     },
+     "intervalMin": "6",
+     "intervalDetail": {
+      "weekday": "6"
+     },
+     "stops": [
+      "W 86 ST/WEST END AV",
+      "W 86 ST/BROADWAY",
+      "W 86 ST/AMSTERDAM AV",
+      "W 86 ST/COLUMBUS AV",
+      "86 ST TRANSVERSE /CENTRAL PARK",
+      "E 84 ST/5 AV",
+      "E 86 ST/MADISON AV",
+      "E 86 ST/3 AV",
+      "E 86 ST/2 AV",
+      "E 86 ST/1 AV",
+      "YORK AV/E 88 ST",
+      "1 AV/E 91 ST"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 16,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기.",
+     "overnight": true
+    },
+    {
+     "number": "M14A-SBS",
+     "type": "SBS",
+     "color": "#6CBE45",
+     "origin": "Abingdon Sq (8 Av)",
+     "destination": "Lower East Side (Grand St/FDR)",
+     "firstBus": {
+      "weekday": "01:03",
+      "sat": "01:03",
+      "sun": "01:04"
+     },
+     "lastBus": {
+      "weekday": "01:08",
+      "sat": "01:05",
+      "sun": "01:10"
+     },
+     "intervalMin": "12",
+     "intervalDetail": {
+      "weekday": "12"
+     },
+     "stops": [
+      "8 AV/BLEECKER ST",
+      "W 14 ST/8 AV",
+      "W 14 ST/6 AV",
+      "E 14 ST/UNIVERSITY PL",
+      "E 14 ST/3 AV",
+      "E 14 ST/1 AV",
+      "E 14 ST/AVENUE A",
+      "AVENUE A/E 5 ST",
+      "ESSEX ST/DELANCEY ST",
+      "GRAND ST/ESSEX ST",
+      "GRAND ST/PITT ST",
+      "GRAND ST/FDR DR"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 20,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기.",
+     "overnight": true
+    },
+    {
+     "number": "M14D-SBS",
+     "type": "SBS",
+     "color": "#6CBE45",
+     "origin": "Chelsea Piers (W 18 St)",
+     "destination": "Lower East Side (Delancey St)",
+     "firstBus": {
+      "weekday": "00:30",
+      "sat": "00:29",
+      "sun": "00:30"
+     },
+     "lastBus": {
+      "weekday": "01:32",
+      "sat": "01:30",
+      "sun": "01:25"
+     },
+     "intervalMin": "6",
+     "intervalDetail": {
+      "weekday": "6"
+     },
+     "stops": [
+      "W 18 ST/11 AV",
+      "W 18 ST/10 AV",
+      "W 14 ST/HUDSON ST",
+      "W 14 ST/7 AV",
+      "E 14 ST/UNIVERSITY PL",
+      "E 14 ST/3 AV",
+      "E 14 ST/1 AV",
+      "E 14 ST/AVENUE B",
+      "AVENUE C/E 12 ST",
+      "AVENUE D/E 6 ST",
+      "EAST HOUSTON ST/MANGIN ST",
+      "DELANCEY ST/COLUMBIA ST"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 23,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기.",
+     "overnight": true
+    },
+    {
+     "number": "M23-SBS",
+     "type": "SBS",
+     "color": "#6CBE45",
+     "origin": "Chelsea Piers (12 Av)",
+     "destination": "East Side (Avenue C)",
+     "firstBus": {
+      "weekday": "02:00",
+      "sat": "02:00",
+      "sun": "02:00"
+     },
+     "lastBus": {
+      "weekday": "01:40",
+      "sat": "01:40",
+      "sun": "01:40"
+     },
+     "intervalMin": "6~9",
+     "intervalDetail": {
+      "weekday": "6~9"
+     },
+     "stops": [
+      "12 AV/W 23 ST",
+      "W 24 ST/12 AV",
+      "W 23 ST/11 AV",
+      "W 23 ST/10 AV",
+      "W 23 ST/9 AV",
+      "W 23 ST/8 AV",
+      "W 23 ST/6 AV",
+      "E 23 ST/BROADWAY",
+      "E 23 ST/PARK AV SOUTH",
+      "E 23 ST/3 AV",
+      "E 23 ST/1 AV",
+      "AVENUE C/E 20 ST"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 15,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기.",
+     "overnight": true
+    },
+    {
+     "number": "Bx12-SBS",
+     "type": "SBS",
+     "color": "#6CBE45",
+     "origin": "Inwood (Broadway–Isham St)",
+     "destination": "Bay Plaza (Co-op City)",
+     "firstBus": {
+      "weekday": "05:02",
+      "sat": "06:00",
+      "sun": "06:00"
+     },
+     "lastBus": {
+      "weekday": "22:53",
+      "sat": "23:25",
+      "sun": "22:55"
+     },
+     "intervalMin": "6",
+     "intervalDetail": {
+      "weekday": "6"
+     },
+     "stops": [
+      "BROADWAY/ISHAM ST",
+      "W 207 ST/10 AV",
+      "WEST FORDHAM RD/CEDAR AV",
+      "WEST FORDHAM RD/ SEDGWICK AV",
+      "EAST FORDHAM RD/WALTON AV",
+      "EAST FORDHAM RD/VALENTINE AV",
+      "EAST FORDHAM RD/3 AV",
+      "PELHAM PKWY/WHITE PLAINS RD",
+      "PELHAM PKWY/WILLIAMSBRIDGE RD",
+      "PELHAM PKWY/EASTCHESTER RD",
+      "WESTCHESTER AV/BRUCKNER BLVD",
+      "MALL/BAY PLAZA"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 16,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기."
+    },
+    {
+     "number": "B46",
+     "type": "일반",
+     "color": "#006CB7",
+     "origin": "Kings Plaza",
+     "destination": "Williamsburg Bridge Plaza",
+     "firstBus": {
+      "weekday": "01:18",
+      "sat": "01:18",
+      "sun": "01:18"
+     },
+     "lastBus": {
+      "weekday": "02:00",
+      "sat": "02:00",
+      "sun": "02:00"
+     },
+     "intervalMin": "9",
+     "intervalDetail": {
+      "weekday": "9"
+     },
+     "stops": [
+      "KINGS PLAZA/AVENUE U",
+      "UTICA AV/AVENUE N",
+      "UTICA AV/AVENUE J",
+      "UTICA AV/FOSTER AV",
+      "UTICA AV/TILDEN AV",
+      "UTICA AV/WINTHROP ST",
+      "UTICA AV/CARROLL ST",
+      "UTICA AV/ATLANTIC AV",
+      "MALCOLM X BLVD/PUTNAM AV",
+      "BROADWAY/LAWTON ST",
+      "BROADWAY/PARK ST",
+      "WILLIAMSBURG BRIDGE PLAZA/LANE 4"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 54,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_local.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기.",
+     "overnight": true
+    },
+    {
+     "number": "B46-SBS",
+     "type": "SBS",
+     "color": "#6CBE45",
+     "origin": "Kings Plaza",
+     "destination": "Williamsburg Bridge Plaza",
+     "firstBus": {
+      "weekday": "05:19",
+      "sat": "05:59",
+      "sun": "05:59"
+     },
+     "lastBus": {
+      "weekday": "22:44",
+      "sat": "23:37",
+      "sun": "23:37"
+     },
+     "intervalMin": "6~9",
+     "intervalDetail": {
+      "weekday": "6~9"
+     },
+     "stops": [
+      "KINGS PLAZA/AVENUE U",
+      "UTICA AV/AVENUE N",
+      "UTICA AV/AVENUE K",
+      "UTICA AV/AVENUE H",
+      "UTICA AV/AVENUE D",
+      "UTICA AV/WINTHROP ST",
+      "UTICA AV/EMPIRE BLVD",
+      "UTICA AV/EASTERN PKWY",
+      "UTICA AV/FULTON ST",
+      "MALCOLM X BLVD/HALSEY ST",
+      "MALCOLM X BLVD/DE KALB AV",
+      "UTICA AV/CHURCH AV"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 13,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기."
+    },
+    {
+     "number": "B44-SBS",
+     "type": "SBS",
+     "color": "#6CBE45",
+     "origin": "Sheepshead Bay (Knapp St)",
+     "destination": "Williamsburg Bridge Plaza",
+     "firstBus": {
+      "weekday": "05:20",
+      "sat": "06:00",
+      "sun": "05:58"
+     },
+     "lastBus": {
+      "weekday": "23:03",
+      "sat": "23:05",
+      "sun": "22:05"
+     },
+     "intervalMin": "1~18",
+     "intervalDetail": {
+      "weekday": "1~18"
+     },
+     "stops": [
+      "KNAPP ST/SHORE PKWY",
+      "EMMONS AV/NOSTRAND AV",
+      "NOSTRAND AV/AVENUE U",
+      "NOSTRAND AV/AVENUE R",
+      "NOSTRAND AV/AVENUE L",
+      "ROGERS AV/AVENUE D",
+      "ROGERS AV/CHURCH AV",
+      "ROGERS AV/EMPIRE BLVD",
+      "BEDFORD AV/FULTON ST",
+      "BEDFORD AV/GATES AV",
+      "BEDFORD AV/FLUSHING AV",
+      "WILLIAMSBURG BRIDGE PLAZA/LANE 4"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 20,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기."
+    },
+    {
+     "number": "Q44-SBS",
+     "type": "SBS",
+     "color": "#6CBE45",
+     "origin": "Jamaica (Merrick Blvd)",
+     "destination": "Bronx Zoo (E 180 St)",
+     "firstBus": {
+      "weekday": "00:05",
+      "sat": "00:05",
+      "sun": "00:05"
+     },
+     "lastBus": {
+      "weekday": "02:20",
+      "sat": "02:20",
+      "sun": "02:20"
+     },
+     "intervalMin": "4~8",
+     "intervalDetail": {
+      "weekday": "4~8"
+     },
+     "stops": [
+      "MERRICK BLVD/ARCHER AV",
+      "ARCHER AV/SUTPHIN BLVD",
+      "SUTPHIN BLVD/HILLSIDE AV",
+      "MAIN ST/73 AV",
+      "MAIN ST/146 ST",
+      "MAIN ST/BOOTH MEMORIAL AV",
+      "MAIN ST/38 AV",
+      "UNION ST/BAYSIDE AV",
+      "PARSONS BLVD/14 AV",
+      "BRUSH AV/BRUCKNER BLVD",
+      "CROSS BRONX EXPWY SERVICE RD/NEWBOLD AV",
+      "E 180 ST/DEVOE AV"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 31,
+     "verified": true,
+     "sourceUrl": "https://new.mta.info/developers",
+     "photo": "./vehicles/bus/nyc_sbs.jpg",
+     "note": "MTA GTFS(2026-10-12~2027-01-02 피드, 2026-12-23 다운로드)에서 계산. 24시간 노선은 첫차 00시대·막차 익일 00시대로 표기.",
+     "overnight": true
+    }
+   ]
+  },
+  "london": {
+   "label": "런던",
+   "officialUrl": "https://tfl.gov.uk/buses",
+   "note": "TfL 공개 API(Route/Sequence·Timetable, 2026-12-23 조회)에서 노선 정류장 순서와 요일별 시간표(월~목·금·토·일)를 가져와 첫차·막차·배차를 계산. 첫차·막차는 기점 정류장 출발 기준.",
+   "sources": [
+    {
+     "name": "TfL Unified API — Line Route/Sequence",
+     "url": "https://api.tfl.gov.uk/Line/9/Route/Sequence/outbound",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "TfL Unified API — Line Timetable",
+     "url": "https://api.tfl.gov.uk/Line/9/Timetable/490000372Z",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "Wikimedia Commons — 버스 사진 (파일별 저작자·라이선스는 busTypes 항목 참조)",
+     "url": "https://commons.wikimedia.org/",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "busTypes": [
+    {
+     "type": "일반",
+     "label": "TfL Red Double-Decker (New Routemaster)",
+     "color": "#DC241F",
+     "photo": "./vehicles/bus/london_deck.jpg",
+     "photoTitle": "File:LTZ1328-19-20241030-160332.jpg",
+     "photoCredit": "SIA321",
+     "photoLicense": "CC BY-SA 4.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3ALTZ1328-19-20241030-160332.jpg"
+    },
+    {
+     "type": "심야(N)",
+     "label": "TfL Night Bus (N)",
+     "color": "#1B3B8C",
+     "photo": "./vehicles/bus/london_night.jpg",
+     "photoTitle": "File:London United RATP - LT75 - Route N9.jpg",
+     "photoCredit": "Aubrey",
+     "photoLicense": "CC BY 2.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3ALondon_United_RATP_-_LT75_-_Route_N9.jpg",
+     "note": "N9 심야 노선 차량(London United New Routemaster)"
+    }
+   ],
+   "routes": [
+    {
+     "number": "9",
+     "type": "일반",
+     "color": "#DC241F",
+     "origin": "Aldwych / Bush House",
+     "destination": "Hammersmith Bus Station",
+     "firstBus": {
+      "weekday": "05:35",
+      "sat": "05:35",
+      "sun": "07:05"
+     },
+     "lastBus": {
+      "weekday": "23:50",
+      "sat": "23:50",
+      "sun": "23:50"
+     },
+     "intervalMin": "11",
+     "intervalDetail": {
+      "weekday": "11",
+      "sat": "11",
+      "sun": "13"
+     },
+     "stops": [
+      "Aldwych / Bush House",
+      "Charing Cross Station",
+      "Trafalgar Square",
+      "Piccadilly Circus",
+      "Green Park / Constitution Hill",
+      "Knightsbridge Station / Harrods",
+      "Prince of Wales Gate",
+      "Palace Gate",
+      "High Street Kensington Station",
+      "Kensington Olympia Station",
+      "Hammersmith Bus Station",
+      "Savoy Street"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 28,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/9/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_deck.jpg"
+    },
+    {
+     "number": "11",
+     "type": "일반",
+     "color": "#DC241F",
+     "origin": "Fulham Town Hall",
+     "destination": "Waterloo Station / Upper Taxi Road",
+     "firstBus": {
+      "weekday": "05:10",
+      "sat": "05:10",
+      "sun": "05:10"
+     },
+     "lastBus": {
+      "weekday": "00:25",
+      "sat": "00:25",
+      "sun": "00:25"
+     },
+     "intervalMin": "10",
+     "intervalDetail": {
+      "weekday": "10",
+      "sat": "10",
+      "sun": "12"
+     },
+     "stops": [
+      "Fulham Town Hall",
+      "Worlds End Health Centre",
+      "Beaufort Street",
+      "Carlyle Square",
+      "Duke of York Square",
+      "Cadogan Gardens / Sloane Square",
+      "Ebury Bridge Road",
+      "Eccleston Bridge",
+      "Victoria Station",
+      "St James's Park Station",
+      "Waterloo Station / Upper Taxi Road",
+      "Tyrawley Road"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 26,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/11/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_deck.jpg",
+     "overnight": true
+    },
+    {
+     "number": "15",
+     "type": "일반",
+     "color": "#DC241F",
+     "origin": "Blackwall Station",
+     "destination": "Charing Cross Station",
+     "firstBus": {
+      "weekday": "05:30",
+      "sat": "05:30",
+      "sun": "05:30"
+     },
+     "lastBus": {
+      "weekday": "00:30",
+      "sat": "00:30",
+      "sun": "00:30"
+     },
+     "intervalMin": "12",
+     "intervalDetail": {
+      "weekday": "12",
+      "sat": "12",
+      "sun": "12"
+     },
+     "stops": [
+      "Blackwall Station",
+      "Bazely Street / All Saints Dlr",
+      "University of Cumbria In London",
+      "Limehouse Station",
+      "St Mary's & St Michael's Church",
+      "Watney Market",
+      "Aldgate East Station",
+      "Tower of London / Tower Hill Station",
+      "Monument Station",
+      "St Paul's Cathedral",
+      "Chancery Lane",
+      "Charing Cross Station"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 35,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/15/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_deck.jpg",
+     "overnight": true
+    },
+    {
+     "number": "24",
+     "type": "일반",
+     "color": "#DC241F",
+     "origin": "Grosvenor Road",
+     "destination": "Royal Free Hospital",
+     "firstBus": {
+      "weekday": "00:00",
+      "sat": "00:03",
+      "sun": "00:12"
+     },
+     "lastBus": {
+      "weekday": "23:46",
+      "sat": "23:56",
+      "sun": "23:47"
+     },
+     "intervalMin": "11",
+     "intervalDetail": {
+      "weekday": "11",
+      "sat": "11",
+      "sun": "13"
+     },
+     "stops": [
+      "Grosvenor Road",
+      "St George's Square / Pimlico Station",
+      "Victoria Station",
+      "Westminster Stn / Parliament Square",
+      "Leicester Square Station",
+      "Cambridge Circus",
+      "Goodge Street Station",
+      "Mornington Crescent Station",
+      "Camden Town Station",
+      "Prince of Wales Road",
+      "Royal Free Hospital",
+      "Claverton Street / Churchill Gardens"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 35,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/24/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_deck.jpg"
+    },
+    {
+     "number": "25",
+     "type": "일반",
+     "color": "#DC241F",
+     "origin": "Hainault Street",
+     "destination": "Holborn Circus",
+     "firstBus": {
+      "weekday": "04:10",
+      "sat": "04:10",
+      "sun": "04:10"
+     },
+     "lastBus": {
+      "weekday": "00:07",
+      "sat": "00:07",
+      "sun": "00:07"
+     },
+     "intervalMin": "8",
+     "intervalDetail": {
+      "weekday": "8",
+      "sat": "7",
+      "sun": "10"
+     },
+     "stops": [
+      "Hainault Street",
+      "Dersingham Avenue",
+      "First Avenue",
+      "Green Street",
+      "Atherton Leisure Centre",
+      "Stratford High St / Carpenters Road",
+      "Bow Church Station",
+      "Mile End Station",
+      "Stepney Green Station",
+      "Altab Ali Park",
+      "St Katharine Cree",
+      "Holborn Circus"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 50,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/25/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_deck.jpg",
+     "overnight": true
+    },
+    {
+     "number": "38",
+     "type": "일반",
+     "color": "#DC241F",
+     "origin": "Clapton Pond",
+     "destination": "High Holborn",
+     "firstBus": {
+      "weekday": "05:10",
+      "sat": "05:10",
+      "sun": "05:10"
+     },
+     "lastBus": {
+      "weekday": "00:10",
+      "sat": "00:10",
+      "sun": "00:10"
+     },
+     "intervalMin": "10",
+     "intervalDetail": {
+      "weekday": "10",
+      "sat": "10",
+      "sun": "12"
+     },
+     "stops": [
+      "Clapton Pond",
+      "Clapton Girls' Academy",
+      "Clapton Square",
+      "Graham Road / Hackney Central",
+      "Dalston Junction Station",
+      "Essex Road / Newington Green Road",
+      "Essex Road Station",
+      "Angel Station",
+      "St John Street / Goswell Road",
+      "Finsbury Town Hall",
+      "High Holborn",
+      "Millfields Road"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 30,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/38/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_deck.jpg",
+     "overnight": true
+    },
+    {
+     "number": "73",
+     "type": "일반",
+     "color": "#DC241F",
+     "origin": "Oxford Circus Station / Great Titchfiel",
+     "destination": "Stoke Newington Common",
+     "firstBus": {
+      "weekday": "05:30",
+      "sat": "05:37",
+      "sun": "05:38"
+     },
+     "lastBus": {
+      "weekday": "01:15",
+      "sat": "01:15",
+      "sun": "01:15"
+     },
+     "intervalMin": "6",
+     "intervalDetail": {
+      "weekday": "6",
+      "sat": "7",
+      "sun": "8"
+     },
+     "stops": [
+      "Oxford Circus Station / Great Titchfiel",
+      "Tottenham Court Road Station",
+      "Euston Square Station",
+      "King's Cross Station",
+      "Baron Street / Chapel Market",
+      "Angel Station",
+      "Essex Road Station",
+      "Newington Green Road / Balls Pond Road",
+      "Newington Green",
+      "Abney Park",
+      "Stoke Newington Common",
+      "Goodge Street Station"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 32,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/73/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_deck.jpg"
+    },
+    {
+     "number": "139",
+     "type": "일반",
+     "color": "#DC241F",
+     "origin": "Golders Green Station",
+     "destination": "Waterloo Station / Waterloo Road",
+     "firstBus": {
+      "weekday": "00:03",
+      "sat": "00:25",
+      "sun": "00:25"
+     },
+     "lastBus": {
+      "weekday": "23:54",
+      "sat": "23:54",
+      "sun": "23:54"
+     },
+     "intervalMin": "10",
+     "intervalDetail": {
+      "weekday": "10",
+      "sat": "10",
+      "sun": "12"
+     },
+     "stops": [
+      "Golders Green Station",
+      "Lyndale Avenue",
+      "West Hampstead Police Station",
+      "West Hampstead Station",
+      "Boundary Road",
+      "St John's Wood Road / Lord's Cricket Grd",
+      "Park Road / London Business School",
+      "Baker Street Station",
+      "Oxford Circus Station / Regent Street",
+      "Piccadilly Circus",
+      "Waterloo Station / Waterloo Road",
+      "Golders Green / Finchley Road"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 43,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/139/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_deck.jpg"
+    },
+    {
+     "number": "148",
+     "type": "일반",
+     "color": "#DC241F",
+     "origin": "Denmark Hill / Camberwell Green",
+     "destination": "White City Bus Station",
+     "firstBus": {
+      "weekday": "00:11",
+      "sat": "00:11",
+      "sun": "00:11"
+     },
+     "lastBus": {
+      "weekday": "23:59",
+      "sat": "23:59",
+      "sun": "23:59"
+     },
+     "intervalMin": "12",
+     "intervalDetail": {
+      "weekday": "12",
+      "sat": "12",
+      "sun": "12"
+     },
+     "stops": [
+      "Denmark Hill / Camberwell Green",
+      "Wyndham Road",
+      "East Street",
+      "Elephant & Castle Station",
+      "St Thomas' Hospital / County Hall",
+      "St James's Park Station",
+      "Hyde Park Corner",
+      "Marble Arch Station / Park Lane",
+      "Lancaster Gate Station",
+      "Queensway Station",
+      "Holland Park",
+      "White City Bus Station"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 45,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/148/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_deck.jpg"
+    },
+    {
+     "number": "205",
+     "type": "일반",
+     "color": "#DC241F",
+     "origin": "Portman Street / Selfridges",
+     "destination": "Bow Church",
+     "firstBus": {
+      "weekday": "05:40",
+      "sat": "05:40",
+      "sun": "05:40"
+     },
+     "lastBus": {
+      "weekday": "00:35",
+      "sat": "00:35",
+      "sun": "00:35"
+     },
+     "intervalMin": "12",
+     "intervalDetail": {
+      "weekday": "12",
+      "sat": "12",
+      "sun": "12"
+     },
+     "stops": [
+      "Portman Street / Selfridges",
+      "Baker Street Station",
+      "Great Portland St Stn / Euston Rd",
+      "Euston Station",
+      "King's Cross Station",
+      "Central Street",
+      "Old Street Station",
+      "Shoreditch High Street Station",
+      "Aldgate East Station",
+      "Whitechapel Stn / Royal London Hosp",
+      "Stepney Green Station",
+      "Bow Church"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 44,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/205/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_deck.jpg",
+     "overnight": true
+    },
+    {
+     "number": "453",
+     "type": "일반",
+     "color": "#DC241F",
+     "origin": "Deptford Bridge Station",
+     "destination": "Great Central Street",
+     "firstBus": {
+      "weekday": "00:05",
+      "sat": "00:05",
+      "sun": "00:05"
+     },
+     "lastBus": {
+      "weekday": "23:55",
+      "sat": "23:55",
+      "sun": "23:55"
+     },
+     "intervalMin": "8",
+     "intervalDetail": {
+      "weekday": "8",
+      "sat": "7~10",
+      "sun": "10"
+     },
+     "stops": [
+      "Deptford Bridge Station",
+      "New Cross Station",
+      "New Cross Road / Besson Street",
+      "Peckham Park Road",
+      "Trafalgar Avenue",
+      "Bricklayer's Arms",
+      "St George's Road / Imperial War Museum",
+      "Lambeth North Station",
+      "Trafalgar Square",
+      "Piccadilly Circus",
+      "Oxford Circus Station / Margaret Street",
+      "Great Central Street"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 40,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/453/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_deck.jpg"
+    },
+    {
+     "number": "N9",
+     "type": "심야(N)",
+     "color": "#1B3B8C",
+     "origin": "Aldwych / Bush House",
+     "destination": "Heathrow Terminal 5",
+     "firstBus": {
+      "weekday": null,
+      "sat": "00:05",
+      "sun": "00:05"
+     },
+     "lastBus": {
+      "weekday": null,
+      "sat": "06:35",
+      "sun": "05:05"
+     },
+     "intervalMin": "30",
+     "intervalDetail": {
+      "weekday": null,
+      "sat": "30",
+      "sun": "20"
+     },
+     "stops": [
+      "Aldwych / Bush House",
+      "Piccadilly Circus",
+      "Knightsbridge Station / Harrods",
+      "High Street Kensington Station",
+      "Hammersmith Broadway",
+      "Ravenscourt Park",
+      "Brentford Fountain Leisure Centre",
+      "Market Place",
+      "Isleworth Station",
+      "Treaty Centre",
+      "Hounslow West Station",
+      "Heathrow Terminal 5"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 80,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/N9/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_night.jpg",
+     "note": "N9는 TfL 시간표상 Mo-Th Nights(=화~금 새벽)·금밤·토밤·일밤 4종. 평일(월~목) 심야 스케줄은 TfL API 일정명이 달라 미반영(null). 금요일(금밤) 값은 sat로 대체하지 않음."
+    },
+    {
+     "number": "N15",
+     "type": "심야(N)",
+     "color": "#1B3B8C",
+     "origin": "Romford Market",
+     "destination": "Oxford Circus Station / Margaret Street",
+     "firstBus": {
+      "weekday": "00:23",
+      "sat": "00:23",
+      "sun": "00:23"
+     },
+     "lastBus": {
+      "weekday": "04:35",
+      "sat": "04:35",
+      "sun": "04:35"
+     },
+     "intervalMin": "10",
+     "intervalDetail": {
+      "weekday": "10",
+      "sat": "10",
+      "sun": "10"
+     },
+     "stops": [
+      "Romford Market",
+      "Norwood Avenue",
+      "Becontree Heath Leisure Centre",
+      "Thurlestone Avenue",
+      "Barking Town Centre",
+      "Aintree Avenue",
+      "Plaistow Police Station",
+      "Canning Town Bus Station",
+      "Limehouse Station",
+      "Aldgate Station",
+      "City Thameslink Stn / Ludgate Circus",
+      "Oxford Circus Station / Margaret Street"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 94,
+     "verified": true,
+     "sourceUrl": "https://api.tfl.gov.uk/Line/N15/Route/Sequence/outbound",
+     "photo": "./vehicles/bus/london_night.jpg"
+    }
+   ]
+  },
+  "berlin": {
+   "label": "베를린",
+   "officialUrl": "https://www.bvg.de/",
+   "note": "VBB 공식 GTFS(2026-12-17~2027-12-11 피드, 2026-12-23 다운로드, VBB CC BY 4.0)에서 노선별 첫차/막차·배차(평일 10~15시 중앙값)·정류장 순서를 계산.",
+   "sources": [
+    {
+     "name": "VBB — Offene Datensätze / GTFS",
+     "url": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "VBB GTFS 정적 데이터 (GTFS.zip)",
+     "url": "https://unternehmen.vbb.de/fileadmin/user_upload/VBB/Dokumente/API-Datensaetze/gtfs-mastscharf/GTFS.zip",
+     "retrieved": "2026-12-23"
+    },
+    {
+     "name": "Wikimedia Commons — 버스 사진 (파일별 저작자·라이선스는 busTypes 항목 참조)",
+     "url": "https://commons.wikimedia.org/",
+     "retrieved": "2026-12-23"
+    }
+   ],
+   "busTypes": [
+    {
+     "type": "일반",
+     "label": "BVG 일반버스 (노랑 더블데커)",
+     "color": "#F2C500",
+     "photo": "./vehicles/bus/berlin_double.jpg",
+     "photoTitle": "File:MAN ND313 Lion`s City DD, -3225, BVG Berlin (27166046523).jpg",
+     "photoCredit": "Janusz Jakubowski from Warsaw, Poland",
+     "photoLicense": "CC BY 2.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3AMAN_ND313_Lion%60s_City_DD%2C_-3225%2C_BVG_Berlin_%2827166046523%29.jpg",
+     "note": "BVG 노란 2층버스(MAN Lion's City DD, M41)"
+    },
+    {
+     "type": "메트로버스",
+     "label": "BVG MetroBus (M)",
+     "color": "#F39200",
+     "photo": "./vehicles/bus/berlin_metro.jpg",
+     "photoTitle": "File:BVG bus line M32 in Spandau.JPG",
+     "photoCredit": "Leif Jørgensen",
+     "photoLicense": "CC BY-SA 4.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3ABVG_bus_line_M32_in_Spandau.JPG",
+     "note": "BVG 메트로버스(M32) — 10분 간격 간선"
+    },
+    {
+     "type": "익스프레스",
+     "label": "BVG ExpressBus (X)",
+     "color": "#2E9E4F",
+     "photo": "./vehicles/bus/berlin_metro.jpg",
+     "photoTitle": "File:BVG bus line M32 in Spandau.JPG",
+     "photoCredit": "Leif Jørgensen",
+     "photoLicense": "CC BY-SA 4.0",
+     "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "photoSourceUrl": "https://commons.wikimedia.org/wiki/File%3ABVG_bus_line_M32_in_Spandau.JPG",
+     "note": "BVG X버스 — 사진은 BVG 메트로버스 차량(동일 노란 버스 계열)"
+    }
+   ],
+   "routes": [
+    {
+     "number": "100",
+     "type": "일반",
+     "color": "#F2C500",
+     "origin": "S+U Alexanderplatz Bhf/Memhardstr.",
+     "destination": "S+U Zoologischer Garten Bhf",
+     "firstBus": {
+      "weekday": "06:03",
+      "sat": "08:03",
+      "sun": "08:03"
+     },
+     "lastBus": {
+      "weekday": "00:03",
+      "sat": "00:03",
+      "sun": "00:03"
+     },
+     "intervalMin": "15",
+     "intervalDetail": {
+      "weekday": "15",
+      "sat": "10",
+      "sun": "10"
+     },
+     "stops": [
+      "S+U Alexanderplatz Bhf/Memhardstr.",
+      "Spandauer Str./Marienkirche",
+      "U Museumsinsel",
+      "Staatsoper",
+      "S+U Brandenburger Tor",
+      "Reichstag/Bundestag",
+      "Haus der Kulturen der Welt",
+      "Schloss Bellevue",
+      "Nordische Botschaften/Adenauer-Stiftung",
+      "Lützowplatz",
+      "Schillstr.",
+      "S+U Zoologischer Garten Bhf"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 17,
+     "verified": true,
+     "sourceUrl": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "photo": "./vehicles/bus/berlin_double.jpg",
+     "note": "VBB GTFS(2026-12-17~2027-12-11 피드, VBB CC BY 4.0)에서 계산. 메트로버스는 심야~이른 아침까지 운행(첫차 03시대·막차 익일 02시대 표기).",
+     "overnight": true
+    },
+    {
+     "number": "200",
+     "type": "일반",
+     "color": "#F2C500",
+     "origin": "Michelangelostr.",
+     "destination": "S+U Zoologischer Garten Bhf",
+     "firstBus": {
+      "weekday": "04:43",
+      "sat": "06:32",
+      "sun": "06:32"
+     },
+     "lastBus": {
+      "weekday": "00:29",
+      "sat": "00:29",
+      "sun": "00:29"
+     },
+     "intervalMin": "12",
+     "intervalDetail": {
+      "weekday": "12",
+      "sat": "12",
+      "sun": "12"
+     },
+     "stops": [
+      "Michelangelostr.",
+      "Kniprodestr./Storkower Str.",
+      "Kniprodestr./Danziger Str.",
+      "Bötzowstr.",
+      "Mollstr./Prenzlauer Allee",
+      "Spandauer Str./Marienkirche",
+      "Nikolaiviertel",
+      "Jerusalemer Str.",
+      "Leipziger Str./Wilhelmstr.",
+      "Varian-Fry-Str./Potsdamer Platz",
+      "Nordische Botschaften/Adenauer-Stiftung",
+      "S+U Zoologischer Garten Bhf"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 28,
+     "verified": true,
+     "sourceUrl": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "photo": "./vehicles/bus/berlin_double.jpg",
+     "note": "VBB GTFS(2026-12-17~2027-12-11 피드, VBB CC BY 4.0)에서 계산. 메트로버스는 심야~이른 아침까지 운행(첫차 03시대·막차 익일 02시대 표기).",
+     "overnight": true
+    },
+    {
+     "number": "300",
+     "type": "일반",
+     "color": "#F2C500",
+     "origin": "Philharmonie Süd",
+     "destination": "S+U Warschauer Str.",
+     "firstBus": {
+      "weekday": "05:59",
+      "sat": "08:53",
+      "sun": "08:53"
+     },
+     "lastBus": {
+      "weekday": "00:40",
+      "sat": "00:40",
+      "sun": "00:40"
+     },
+     "intervalMin": "20",
+     "intervalDetail": {
+      "weekday": "20",
+      "sat": "20",
+      "sun": "20"
+     },
+     "stops": [
+      "Philharmonie Süd",
+      "Varian-Fry-Str./Potsdamer Platz",
+      "Leipziger Str./Wilhelmstr.",
+      "Behrenstr./Wilhelmstr.",
+      "Staatsoper",
+      "U Rotes Rathaus",
+      "Jüdenstr.",
+      "S+U Alexanderplatz Bhf/Grunerstr.",
+      "S+U Jannowitzbrücke",
+      "Stralauer Platz",
+      "Rummelsburger Platz",
+      "S+U Warschauer Str."
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 22,
+     "verified": true,
+     "sourceUrl": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "photo": "./vehicles/bus/berlin_double.jpg",
+     "note": "VBB GTFS(2026-12-17~2027-12-11 피드, VBB CC BY 4.0)에서 계산. 메트로버스는 심야~이른 아침까지 운행(첫차 03시대·막차 익일 02시대 표기).",
+     "overnight": true
+    },
+    {
+     "number": "M19",
+     "type": "메트로버스",
+     "color": "#F39200",
+     "origin": "S Grunewald",
+     "destination": "U Mehringdamm",
+     "firstBus": {
+      "weekday": "03:08",
+      "sat": "03:08",
+      "sun": "03:08"
+     },
+     "lastBus": {
+      "weekday": "02:38",
+      "sat": "02:38",
+      "sun": "02:38"
+     },
+     "intervalMin": "8~12",
+     "intervalDetail": {
+      "weekday": "8~12",
+      "sat": "7~12",
+      "sun": "7~12"
+     },
+     "stops": [
+      "S Grunewald",
+      "Hasensprung",
+      "Herbertstr.",
+      "S Halensee",
+      "Lehniner Platz/Schaubühne",
+      "Olivaer Platz",
+      "Europa-Center",
+      "U Nollendorfplatz",
+      "Dennewitzplatz",
+      "S+U Yorckstr. (Großgörschenstr.)",
+      "U Mehringdamm",
+      "Taubertstr."
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 26,
+     "verified": true,
+     "sourceUrl": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "photo": "./vehicles/bus/berlin_metro.jpg",
+     "note": "VBB GTFS(2026-12-17~2027-12-11 피드, VBB CC BY 4.0)에서 계산. 메트로버스는 심야~이른 아침까지 운행(첫차 03시대·막차 익일 02시대 표기).",
+     "overnight": true
+    },
+    {
+     "number": "M29",
+     "type": "메트로버스",
+     "color": "#F39200",
+     "origin": "Roseneck",
+     "destination": "U Hermannplatz/Urbanstr.",
+     "firstBus": {
+      "weekday": "03:17",
+      "sat": "03:17",
+      "sun": "03:17"
+     },
+     "lastBus": {
+      "weekday": "02:47",
+      "sat": "02:47",
+      "sun": "02:47"
+     },
+     "intervalMin": "2~12",
+     "intervalDetail": {
+      "weekday": "2~12",
+      "sat": "10",
+      "sun": "10"
+     },
+     "stops": [
+      "Roseneck",
+      "Delbrückstr.",
+      "Rathenauplatz",
+      "U Adenauerplatz",
+      "Europa-Center",
+      "U Mendelssohn-Bartholdy-Park",
+      "S Anhalter Bahnhof",
+      "Charlottenstr.",
+      "U Moritzplatz",
+      "U Görlitzer Bahnhof",
+      "U Hermannplatz/Urbanstr.",
+      "Roseneck/Teplitzer Str."
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 45,
+     "verified": true,
+     "sourceUrl": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "photo": "./vehicles/bus/berlin_metro.jpg",
+     "note": "VBB GTFS(2026-12-17~2027-12-11 피드, VBB CC BY 4.0)에서 계산. 메트로버스는 심야~이른 아침까지 운행(첫차 03시대·막차 익일 02시대 표기).",
+     "overnight": true
+    },
+    {
+     "number": "M41",
+     "type": "메트로버스",
+     "color": "#F39200",
+     "origin": "Sonnenallee/Baumschulenstr.",
+     "destination": "S+U Berlin Hauptbahnhof",
+     "firstBus": {
+      "weekday": "03:29",
+      "sat": "03:28",
+      "sun": "03:28"
+     },
+     "lastBus": {
+      "weekday": "02:59",
+      "sat": "02:58",
+      "sun": "02:58"
+     },
+     "intervalMin": "5",
+     "intervalDetail": {
+      "weekday": "5",
+      "sat": "7~10",
+      "sun": "7~10"
+     },
+     "stops": [
+      "Sonnenallee/Baumschulenstr.",
+      "Michael-Bohnen-Ring",
+      "Berlin, Dammweg/Sonnenallee",
+      "S Sonnenallee",
+      "Hertzbergplatz",
+      "Berlin, Fuldastr.",
+      "U Hermannplatz/Sonnenallee",
+      "Körtestr.",
+      "Urbanstr./Baerwaldstr.",
+      "U Hallesches Tor",
+      "S Anhalter Bahnhof",
+      "S+U Berlin Hauptbahnhof"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 30,
+     "verified": true,
+     "sourceUrl": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "photo": "./vehicles/bus/berlin_metro.jpg",
+     "note": "VBB GTFS(2026-12-17~2027-12-11 피드, VBB CC BY 4.0)에서 계산. 메트로버스는 심야~이른 아침까지 운행(첫차 03시대·막차 익일 02시대 표기).",
+     "overnight": true
+    },
+    {
+     "number": "M48",
+     "type": "메트로버스",
+     "color": "#F39200",
+     "origin": "U Anton-Wilhelm-Amo-Str.",
+     "destination": "Busseallee",
+     "firstBus": {
+      "weekday": "03:02",
+      "sat": "03:02",
+      "sun": "03:02"
+     },
+     "lastBus": {
+      "weekday": "02:47",
+      "sat": "02:47",
+      "sun": "02:32"
+     },
+     "intervalMin": "10",
+     "intervalDetail": {
+      "weekday": "10",
+      "sat": "10",
+      "sun": "10"
+     },
+     "stops": [
+      "U Anton-Wilhelm-Amo-Str.",
+      "S+U Potsdamer Platz Bhf",
+      "Lützowstr./Potsdamer Str.",
+      "Goebenstr.",
+      "Albertstr.",
+      "S+U Innsbrucker Platz",
+      "Berlin, Kaisereiche",
+      "S+U Rathaus Steglitz",
+      "Unter den Eichen/Botanischer Garten",
+      "Unter den Eichen/Drakestr.",
+      "Holländische Mühle",
+      "Busseallee"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 36,
+     "verified": true,
+     "sourceUrl": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "photo": "./vehicles/bus/berlin_metro.jpg",
+     "note": "VBB GTFS(2026-12-17~2027-12-11 피드, VBB CC BY 4.0)에서 계산. 메트로버스는 심야~이른 아침까지 운행(첫차 03시대·막차 익일 02시대 표기).",
+     "overnight": true
+    },
+    {
+     "number": "X11",
+     "type": "익스프레스",
+     "color": "#2E9E4F",
+     "origin": "S Schöneweide/Sterndamm",
+     "destination": "U Krumme Lanke",
+     "firstBus": {
+      "weekday": "04:06",
+      "sat": "06:58",
+      "sun": "06:58"
+     },
+     "lastBus": {
+      "weekday": "23:58",
+      "sat": "23:58",
+      "sun": "23:58"
+     },
+     "intervalMin": "8~20",
+     "intervalDetail": {
+      "weekday": "8~20",
+      "sat": "13~20",
+      "sun": "13~20"
+     },
+     "stops": [
+      "S Schöneweide/Sterndamm",
+      "Westweg",
+      "Stelzenweg",
+      "Buchfinkweg",
+      "Mariendorfer Damm/Buckower Chaussee",
+      "Nahmitzer Damm/Marienfelder Allee",
+      "Stanzer Zeile",
+      "Goerzallee/Drakestr.",
+      "Altdorfer Str./Baseler Str.",
+      "Bolchener Str.",
+      "Winfriedstr.",
+      "U Krumme Lanke"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 34,
+     "verified": true,
+     "sourceUrl": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "photo": "./vehicles/bus/berlin_metro.jpg",
+     "note": "VBB GTFS(2026-12-17~2027-12-11 피드, VBB CC BY 4.0)에서 계산. 메트로버스는 심야~이른 아침까지 운행(첫차 03시대·막차 익일 02시대 표기)."
+    },
+    {
+     "number": "X10",
+     "type": "익스프레스",
+     "color": "#2E9E4F",
+     "origin": "Hertzallee",
+     "destination": "Teltow, Rammrath-Brücke",
+     "firstBus": {
+      "weekday": "04:56",
+      "sat": "08:10",
+      "sun": "08:10"
+     },
+     "lastBus": {
+      "weekday": "23:47",
+      "sat": "23:47",
+      "sun": "23:47"
+     },
+     "intervalMin": "10",
+     "intervalDetail": {
+      "weekday": "10",
+      "sat": "20",
+      "sun": "20"
+     },
+     "stops": [
+      "Hertzallee",
+      "U Kurfürstendamm",
+      "Olivaer Platz",
+      "Bismarckplatz",
+      "Brücke-Museum/Kunsthaus Dahlem",
+      "U Oskar-Helene-Heim",
+      "S Zehlendorf",
+      "Schweizerhofpark",
+      "Am Birkenknick",
+      "Beeskowdamm",
+      "Teltow, Badstr.",
+      "Teltow, Rammrath-Brücke"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 31,
+     "verified": true,
+     "sourceUrl": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "photo": "./vehicles/bus/berlin_metro.jpg",
+     "note": "VBB GTFS(2026-12-17~2027-12-11 피드, VBB CC BY 4.0)에서 계산. 메트로버스는 심야~이른 아침까지 운행(첫차 03시대·막차 익일 02시대 표기)."
+    },
+    {
+     "number": "128",
+     "type": "일반",
+     "color": "#F2C500",
+     "origin": "U Kurt-Schumacher-Platz",
+     "destination": "U Osloer Str.",
+     "firstBus": {
+      "weekday": "04:27",
+      "sat": "05:27",
+      "sun": "05:27"
+     },
+     "lastBus": {
+      "weekday": "00:17",
+      "sat": "00:17",
+      "sun": "00:17"
+     },
+     "intervalMin": "10",
+     "intervalDetail": {
+      "weekday": "10",
+      "sat": "20",
+      "sun": "20"
+     },
+     "stops": [
+      "U Kurt-Schumacher-Platz",
+      "Kapweg",
+      "Gotthardstr./Holländerstr.",
+      "Septimerstr.",
+      "Londoner Str.",
+      "Dubliner Str.",
+      "Holländerstr./Aroser Allee",
+      "Brienzer Str.",
+      "U Franz-Neumann-Platz",
+      "Ritterlandweg",
+      "U Osloer Str./Tromsöer Str.",
+      "U Osloer Str."
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 12,
+     "verified": true,
+     "sourceUrl": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "photo": "./vehicles/bus/berlin_double.jpg",
+     "note": "VBB GTFS(2026-12-17~2027-12-11 피드, VBB CC BY 4.0)에서 계산. 메트로버스는 심야~이른 아침까지 운행(첫차 03시대·막차 익일 02시대 표기).",
+     "overnight": true
+    },
+    {
+     "number": "M49",
+     "type": "메트로버스",
+     "color": "#F39200",
+     "origin": "Hertzallee",
+     "destination": "Berlin, Heerstr./Nennhauser Damm",
+     "firstBus": {
+      "weekday": "03:14",
+      "sat": "03:14",
+      "sun": "03:14"
+     },
+     "lastBus": {
+      "weekday": "02:44",
+      "sat": "02:44",
+      "sun": "02:44"
+     },
+     "intervalMin": "10",
+     "intervalDetail": {
+      "weekday": "10",
+      "sat": "10",
+      "sun": "10"
+     },
+     "stops": [
+      "Hertzallee",
+      "Theater des Westens",
+      "Berlin, Schlüterstr.",
+      "Berlin, Kaiser-Friedrich-Str./Kantstr.",
+      "S Messe Nord",
+      "U Theodor-Heuss-Platz",
+      "Mohrunger Allee",
+      "Scholzplatz",
+      "Freybrücke",
+      "Berlin, Gatower Str./Heerstr.",
+      "Berlin, Heerstr./Magistratsweg",
+      "Berlin, Heerstr./Nennhauser Damm"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 36,
+     "verified": true,
+     "sourceUrl": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "photo": "./vehicles/bus/berlin_metro.jpg",
+     "note": "VBB GTFS(2026-12-17~2027-12-11 피드, VBB CC BY 4.0)에서 계산. 메트로버스는 심야~이른 아침까지 운행(첫차 03시대·막차 익일 02시대 표기).",
+     "overnight": true
+    },
+    {
+     "number": "M85",
+     "type": "메트로버스",
+     "color": "#F39200",
+     "origin": "S+U Berlin Hauptbahnhof",
+     "destination": "S Lichterfelde Süd",
+     "firstBus": {
+      "weekday": "03:05",
+      "sat": "03:02",
+      "sun": "03:02"
+     },
+     "lastBus": {
+      "weekday": "02:32",
+      "sat": "02:32",
+      "sun": "02:35"
+     },
+     "intervalMin": "10",
+     "intervalDetail": {
+      "weekday": "10",
+      "sat": "10",
+      "sun": "10"
+     },
+     "stops": [
+      "S+U Berlin Hauptbahnhof",
+      "Varian-Fry-Str./Potsdamer Platz",
+      "U Kurfürstenstr.",
+      "U Kleistpark",
+      "Berlin, Dominicusstr./Hauptstr.",
+      "Hähnelstr.",
+      "U Walther-Schreiber-Platz",
+      "Händelplatz",
+      "Charité - Campus Benjamin Franklin",
+      "Goerzallee/Drakestr.",
+      "Berlin, Appenzeller Str.",
+      "S Lichterfelde Süd"
+     ],
+     "stopsScope": "major_ordered",
+     "totalStops": 36,
+     "verified": true,
+     "sourceUrl": "https://unternehmen.vbb.de/digitale-services/datensaetze/",
+     "photo": "./vehicles/bus/berlin_metro.jpg",
+     "note": "VBB GTFS(2026-12-17~2027-12-11 피드, VBB CC BY 4.0)에서 계산. 메트로버스는 심야~이른 아침까지 운행(첫차 03시대·막차 익일 02시대 표기).",
+     "overnight": true
+    }
+   ]
+  }
+ }
+}
