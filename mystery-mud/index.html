@@ -604,10 +604,12 @@
   font-family: "Do Hyeon", "Pretendard", sans-serif; font-weight: 400;
   font-size: clamp(27px, 8.6vw, 44px); line-height: 1.08; color: #fff; margin: 5px 0 7px;
   letter-spacing: 0.01em; text-shadow: 0 2px 26px rgba(0, 0, 0, 0.92), 0 0 34px var(--cut, #22d3ee);
+  word-break: keep-all; overflow-wrap: break-word; text-wrap: balance; max-width: 100%;
 }
 #climaxLayer .cx-s {
   font-size: 12.5px; line-height: 1.5; color: #e2e8f0; max-width: 92%;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.95);
+  word-break: keep-all; overflow-wrap: break-word;
 }
 #climaxLayer .cx-tag {
   position: absolute; top: calc(16px + env(safe-area-inset-top)); right: 16px;
