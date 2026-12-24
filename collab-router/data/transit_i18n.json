@@ -1,0 +1,7713 @@
+{
+ "meta": {
+  "updatedAt": "2026-12-24",
+  "version": 1,
+  "scope": "해외 4개국(일본·미국·영국·독일) — 한국(kr) 제외",
+  "note": "지하철·고속열차·고속버스·공항/항구 환승 이름의 한글 번역/읽기(ko) + 영어/로마자 발음 힌트(en). 원본 데이터(subway_timetables.json · express_routes.json · index.html V15_DATA.gateways)는 수정하지 않는 읽기 전용 사이드카.",
+  "sources": [
+   "apps/collab-router/data/subway_timetables.json (tokyo 122 · nyc 151 · london 138 · berlin 230)",
+   "apps/collab-router/data/express_routes.json (country != 'kr' 정차역 61)",
+   "apps/collab-router/index.html #V15_DATA.gateways (해외 공항·항구 34곳, 읽기 전용 스캔)"
+  ],
+  "schema": {
+   "subway[city][stationKey]": "{ ko, en } — stationKey는 subway_timetables.json cities[city].stations 키와 동일 (지하철 시간표 4도시 641역 — 핵심 범위)",
+   "subwayNetwork[city][stationKey]": "{ ko, en } — 전체 노선도(지도) data/{city}.json subway.order·geo에만 있는 추가 역 878개(641역과 겹치지 않음)",
+   "express[stopName]": "{ ko, en } — express_routes.json 비한국 구간 stops[].name과 동일",
+   "lines[city][label]": "{ type: line|branch|service|direction, ko, en, (ja, roma) } — 노선명·지점명·서비스명·방면 라벨과 동일",
+   "transfers.gateways[gatewayId]": "{ id, ccy, kind, code, ko, en, nat, natKo, natEn, station/stationKo/stationEn, hub/hubKo/hubEn } — V15_DATA.gateways[].id",
+   "transfers.places[rawName]": "{ ko, en } — 게이트웨이 카드·환승 상세에 표시되는 외국어 원문 문자열 그대로"
+  },
+  "enFormat": "도쿄·신칸센 = 공식 로마자(ASCII) / 미국·영국 = 원문 영어 / 독일 = 영어권 읽기용 발음 힌트(강세 대문자, 예: Alexanderplatz → ah-lek-SAHN-der-plahts) / 일본어 = 헵번식 로마자",
+  "counts": {
+   "subway": {
+    "tokyo": 122,
+    "nyc": 151,
+    "london": 138,
+    "berlin": 230,
+    "total": 641
+   },
+   "subwayTotal": 641,
+   "subwayNetwork": {
+    "tokyo": 246,
+    "nyc": 262,
+    "london": 284,
+    "berlin": 86,
+    "total": 878
+   },
+   "subwayNetworkTotal": 878,
+   "express": 61,
+   "lines": {
+    "tokyo": 11,
+    "nyc": 21,
+    "london": 14,
+    "berlin": 31
+   },
+   "linesTotal": 77,
+   "transfers": 34,
+   "transferPlaces": 89
+  }
+ },
+ "subway": {
+  "tokyo": {
+   "도쿄 (東京)": {
+    "ko": "도쿄",
+    "en": "Tokyo"
+   },
+   "간다 (神田)": {
+    "ko": "간다",
+    "en": "Kanda"
+   },
+   "아키하바라 (秋葉原)": {
+    "ko": "아키하바라",
+    "en": "Akihabara"
+   },
+   "오카치마치 (御徒町)": {
+    "ko": "오카치마치",
+    "en": "Okachimachi"
+   },
+   "우에노 (上野)": {
+    "ko": "우에노",
+    "en": "Ueno"
+   },
+   "우구이스다니 (鶯谷)": {
+    "ko": "우구이스다니",
+    "en": "Uguisudani"
+   },
+   "닛포리 (日暮里)": {
+    "ko": "닛포리",
+    "en": "Nippori"
+   },
+   "니시닛포리 (西日暮里)": {
+    "ko": "니시닛포리",
+    "en": "Nishi-Nippori"
+   },
+   "다바타 (田端)": {
+    "ko": "다바타",
+    "en": "Tabata"
+   },
+   "고마고메 (駒込)": {
+    "ko": "고마고메",
+    "en": "Komagome"
+   },
+   "스가모 (巣鴨)": {
+    "ko": "스가모",
+    "en": "Sugamo"
+   },
+   "오쓰카 (大塚)": {
+    "ko": "오쓰카",
+    "en": "Otsuka"
+   },
+   "이케부쿠로 (池袋)": {
+    "ko": "이케부쿠로",
+    "en": "Ikebukuro"
+   },
+   "메지로 (目白)": {
+    "ko": "메지로",
+    "en": "Mejiro"
+   },
+   "다카다노바바 (高田馬場)": {
+    "ko": "다카다노바바",
+    "en": "Takadanobaba"
+   },
+   "신오쿠보 (新大久保)": {
+    "ko": "신오쿠보",
+    "en": "Shin-Okubo"
+   },
+   "신주쿠 (新宿)": {
+    "ko": "신주쿠",
+    "en": "Shinjuku"
+   },
+   "요요기 (代々木)": {
+    "ko": "요요기",
+    "en": "Yoyogi"
+   },
+   "하라주쿠 (原宿)": {
+    "ko": "하라주쿠",
+    "en": "Harajuku"
+   },
+   "시부야 (渋谷)": {
+    "ko": "시부야",
+    "en": "Shibuya"
+   },
+   "에비스 (恵比寿)": {
+    "ko": "에비스",
+    "en": "Ebisu"
+   },
+   "메구로 (目黒)": {
+    "ko": "메구로",
+    "en": "Meguro"
+   },
+   "고탄다 (五反田)": {
+    "ko": "고탄다",
+    "en": "Gotanda"
+   },
+   "오사키 (大崎)": {
+    "ko": "오사키",
+    "en": "Osaki"
+   },
+   "시나가와 (品川)": {
+    "ko": "시나가와",
+    "en": "Shinagawa"
+   },
+   "다카나와게이트웨이 (高輪ゲートウェイ)": {
+    "ko": "다카나와 게이트웨이",
+    "en": "Takanawa Gateway"
+   },
+   "다마치 (田町)": {
+    "ko": "다마치",
+    "en": "Tamachi"
+   },
+   "하마마쓰초 (浜松町)": {
+    "ko": "하마마쓰초",
+    "en": "Hamamatsucho"
+   },
+   "신바시 (新橋)": {
+    "ko": "신바시",
+    "en": "Shinbashi"
+   },
+   "유라쿠초 (有楽町)": {
+    "ko": "유라쿠초",
+    "en": "Yurakucho"
+   },
+   "오모테산도 (表参道)": {
+    "ko": "오모테산도",
+    "en": "Omotesando"
+   },
+   "가이엔마에 (外苑前)": {
+    "ko": "가이엔마에",
+    "en": "Gaienmae"
+   },
+   "아오야마1초메 (青山一丁目)": {
+    "ko": "아오야마 잇초메",
+    "en": "Aoyama-itchome"
+   },
+   "아카사카미쓰케 (赤坂見附)": {
+    "ko": "아카사카미쓰케",
+    "en": "Akasaka-mitsuke"
+   },
+   "다메이케산노 (溜池山王)": {
+    "ko": "다메이케 산노",
+    "en": "Tameike-sanno"
+   },
+   "도라노몬 (虎ノ門)": {
+    "ko": "도라노몬",
+    "en": "Toranomon"
+   },
+   "긴자 (銀座)": {
+    "ko": "긴자",
+    "en": "Ginza"
+   },
+   "교바시 (京橋)": {
+    "ko": "교바시",
+    "en": "Kyobashi"
+   },
+   "니혼바시 (日本橋)": {
+    "ko": "니혼바시",
+    "en": "Nihonbashi"
+   },
+   "미쓰코시마에 (三越前)": {
+    "ko": "미쓰코시마에",
+    "en": "Mitsukoshimae"
+   },
+   "스에히로초 (末広町)": {
+    "ko": "스에히로초",
+    "en": "Suehirocho"
+   },
+   "우에노히로코지 (上野広小路)": {
+    "ko": "우에노히로코지",
+    "en": "Ueno-hirokoji"
+   },
+   "이나리초 (稲荷町)": {
+    "ko": "이나리초",
+    "en": "Inaricho"
+   },
+   "다와라마치 (田原町)": {
+    "ko": "다와라마치",
+    "en": "Tawaramachi"
+   },
+   "아사쿠사 (浅草)": {
+    "ko": "아사쿠사",
+    "en": "Asakusa"
+   },
+   "오기쿠보 (荻窪)": {
+    "ko": "오기쿠보",
+    "en": "Ogikubo"
+   },
+   "미나미아사가야 (南阿佐ケ谷)": {
+    "ko": "미나미아사가야",
+    "en": "Minami-Asagaya"
+   },
+   "신코엔지 (新高円寺)": {
+    "ko": "신코엔지",
+    "en": "Shin-Koenji"
+   },
+   "히가시코엔지 (東高円寺)": {
+    "ko": "히가시코엔지",
+    "en": "Higashi-Koenji"
+   },
+   "신나카노 (新中野)": {
+    "ko": "신나카노",
+    "en": "Shin-Nakano"
+   },
+   "나카노사카우에 (中野坂上)": {
+    "ko": "나카노사카우에",
+    "en": "Nakano-sakaue"
+   },
+   "니시신주쿠 (西新宿)": {
+    "ko": "니시신주쿠",
+    "en": "Nishi-Shinjuku"
+   },
+   "신주쿠3초메 (新宿三丁目)": {
+    "ko": "신주쿠 산초메",
+    "en": "Shinjuku-sanchome"
+   },
+   "신주쿠교엔마에 (新宿御苑前)": {
+    "ko": "신주쿠교엔마에",
+    "en": "Shinjuku-gyoemmae"
+   },
+   "요쓰야3초메 (四谷三丁目)": {
+    "ko": "요쓰야 산초메",
+    "en": "Yotsuya-sanchome"
+   },
+   "요쓰야 (四ツ谷)": {
+    "ko": "요쓰야",
+    "en": "Yotsuya"
+   },
+   "곳카이기지도마에 (国会議事堂前)": {
+    "ko": "곳카이기지도마에",
+    "en": "Kokkai-gijidomae"
+   },
+   "가스미가세키 (霞ケ関)": {
+    "ko": "가스미가세키",
+    "en": "Kasumigaseki"
+   },
+   "오테마치 (大手町)": {
+    "ko": "오테마치",
+    "en": "Otemachi"
+   },
+   "아와지초 (淡路町)": {
+    "ko": "아와지초",
+    "en": "Awajicho"
+   },
+   "오차노미즈 (御茶ノ水)": {
+    "ko": "오차노미즈",
+    "en": "Ochanomizu"
+   },
+   "혼고3초메 (本郷三丁目)": {
+    "ko": "혼고 산초메",
+    "en": "Hongo-sanchome"
+   },
+   "고라쿠엔 (後楽園)": {
+    "ko": "고라쿠엔",
+    "en": "Korakuen"
+   },
+   "묘가다니 (茗荷谷)": {
+    "ko": "묘가다니",
+    "en": "Myogadani"
+   },
+   "신오쓰카 (新大塚)": {
+    "ko": "신오쓰카",
+    "en": "Shin-Otsuka"
+   },
+   "요요기우에하라 (代々木上原)": {
+    "ko": "요요기우에하라",
+    "en": "Yoyogi-Uehara"
+   },
+   "요요기코엔 (代々木公園)": {
+    "ko": "요요기코엔",
+    "en": "Yoyogi-Koen"
+   },
+   "메이지진구마에 (明治神宮前)": {
+    "ko": "메이지진구마에",
+    "en": "Meiji-jingumae"
+   },
+   "노기자카 (乃木坂)": {
+    "ko": "노기자카",
+    "en": "Nogizaka"
+   },
+   "아카사카 (赤坂)": {
+    "ko": "아카사카",
+    "en": "Akasaka"
+   },
+   "히비야 (日比谷)": {
+    "ko": "히비야",
+    "en": "Hibiya"
+   },
+   "니주바시마에 (二重橋前)": {
+    "ko": "니주바시마에",
+    "en": "Nijubashimae"
+   },
+   "신오차노미즈 (新御茶ノ水)": {
+    "ko": "신오차노미즈",
+    "en": "Shin-Ochanomizu"
+   },
+   "유시마 (湯島)": {
+    "ko": "유시마",
+    "en": "Yushima"
+   },
+   "네즈 (根津)": {
+    "ko": "네즈",
+    "en": "Nezu"
+   },
+   "센다기 (千駄木)": {
+    "ko": "센다기",
+    "en": "Sendagi"
+   },
+   "마치야 (町屋)": {
+    "ko": "마치야",
+    "en": "Machiya"
+   },
+   "기타센주 (北千住)": {
+    "ko": "기타센주",
+    "en": "Kita-senju"
+   },
+   "아야세 (綾瀬)": {
+    "ko": "아야세",
+    "en": "Ayase"
+   },
+   "나카메구로 (中目黒)": {
+    "ko": "나카메구로",
+    "en": "Naka-meguro"
+   },
+   "히로오 (広尾)": {
+    "ko": "히로오",
+    "en": "Hiroo"
+   },
+   "롯폰기 (六本木)": {
+    "ko": "롯폰기",
+    "en": "Roppongi"
+   },
+   "가미야초 (神谷町)": {
+    "ko": "가미야초",
+    "en": "Kamiyacho"
+   },
+   "도라노몬힐스 (虎ノ門ヒルズ)": {
+    "ko": "도라노몬 힐스",
+    "en": "Toranomon Hills"
+   },
+   "히가시긴자 (東銀座)": {
+    "ko": "히가시긴자",
+    "en": "Higashi-ginza"
+   },
+   "쓰키지 (築地)": {
+    "ko": "쓰키지",
+    "en": "Tsukiji"
+   },
+   "핫초보리 (八丁堀)": {
+    "ko": "핫초보리",
+    "en": "Hatchobori"
+   },
+   "가야바초 (茅場町)": {
+    "ko": "가야바초",
+    "en": "Kayabacho"
+   },
+   "닌교초 (人形町)": {
+    "ko": "닌교초",
+    "en": "Ningyocho"
+   },
+   "고덴마초 (小伝馬町)": {
+    "ko": "고덴마초",
+    "en": "Kodenmacho"
+   },
+   "나카오카치마치 (仲御徒町)": {
+    "ko": "나카오카치마치",
+    "en": "Naka-Okachimachi"
+   },
+   "이리야 (入谷)": {
+    "ko": "이리야",
+    "en": "Iriya"
+   },
+   "미노와 (三ノ輪)": {
+    "ko": "미노와",
+    "en": "Minowa"
+   },
+   "미나미센주 (南千住)": {
+    "ko": "미나미센주",
+    "en": "Minami-senju"
+   },
+   "나가타초 (永田町)": {
+    "ko": "나가타초",
+    "en": "Nagatacho"
+   },
+   "한조몬 (半蔵門)": {
+    "ko": "한조몬",
+    "en": "Hanzomon"
+   },
+   "구단시타 (九段下)": {
+    "ko": "구단시타",
+    "en": "Kudanshita"
+   },
+   "진보초 (神保町)": {
+    "ko": "진보초",
+    "en": "Jinbocho"
+   },
+   "스이텐구마에 (水天宮前)": {
+    "ko": "스이텐구마에",
+    "en": "Suitengumae"
+   },
+   "기요스미시라카와 (清澄白河)": {
+    "ko": "기요스미시라카와",
+    "en": "Kiyosumi-shirakawa"
+   },
+   "스미요시 (住吉)": {
+    "ko": "스미요시",
+    "en": "Sumiyoshi"
+   },
+   "긴시초 (錦糸町)": {
+    "ko": "긴시초",
+    "en": "Kinshicho"
+   },
+   "오시아게 (押上)": {
+    "ko": "오시아게",
+    "en": "Oshiage"
+   },
+   "요츠야 (四ツ谷)": {
+    "ko": "요쓰야",
+    "en": "Yotsuya"
+   },
+   "나카노 (中野)": {
+    "ko": "나카노",
+    "en": "Nakano"
+   },
+   "고엔지 (高円寺)": {
+    "ko": "고엔지",
+    "en": "Koenji"
+   },
+   "아사가야 (阿佐ケ谷)": {
+    "ko": "아사가야",
+    "en": "Asagaya"
+   },
+   "니시오기쿠보 (西荻窪)": {
+    "ko": "니시오기쿠보",
+    "en": "Nishi-Ogikubo"
+   },
+   "기치조지 (吉祥寺)": {
+    "ko": "기치조지",
+    "en": "Kichijoji"
+   },
+   "미타카 (三鷹)": {
+    "ko": "미타카",
+    "en": "Mitaka"
+   },
+   "무사시사카이 (武蔵境)": {
+    "ko": "무사시사카이",
+    "en": "Musashi-Sakai"
+   },
+   "히가시코가네이 (東小金井)": {
+    "ko": "히가시코가네이",
+    "en": "Higashi-Koganei"
+   },
+   "무사시코가네이 (武蔵小金井)": {
+    "ko": "무사시코가네이",
+    "en": "Musashi-Koganei"
+   },
+   "고쿠분지 (国分寺)": {
+    "ko": "고쿠분지",
+    "en": "Kokubunji"
+   },
+   "니시고쿠분지 (西国分寺)": {
+    "ko": "니시고쿠분지",
+    "en": "Nishi-Kokubunji"
+   },
+   "구니타치 (国立)": {
+    "ko": "구니타치",
+    "en": "Kunitachi"
+   },
+   "다치카와 (立川)": {
+    "ko": "다치카와",
+    "en": "Tachikawa"
+   },
+   "히노 (日野)": {
+    "ko": "히노",
+    "en": "Hino"
+   },
+   "도요다 (豊田)": {
+    "ko": "도요다",
+    "en": "Toyoda"
+   },
+   "하치오지 (八王子)": {
+    "ko": "하치오지",
+    "en": "Hachioji"
+   },
+   "니시하치오지 (西八王子)": {
+    "ko": "니시하치오지",
+    "en": "Nishi-Hachioji"
+   },
+   "다카오 (高尾)": {
+    "ko": "다카오",
+    "en": "Takao"
+   }
+  },
+  "nyc": {
+   "밴코트랜드 파크-242번가 (Van Cortlandt Park-242 St)": {
+    "ko": "밴코트랜드 파크-242번가",
+    "en": "Van Cortlandt Park-242 St"
+   },
+   "238번가 (238 St)": {
+    "ko": "238번가",
+    "en": "238 St"
+   },
+   "231번가 (231 St)": {
+    "ko": "231번가",
+    "en": "231 St"
+   },
+   "마블 힐-225번가 (Marble Hill-225 St)": {
+    "ko": "마블 힐-225번가",
+    "en": "Marble Hill-225 St"
+   },
+   "215번가 (215 St)": {
+    "ko": "215번가",
+    "en": "215 St"
+   },
+   "207번가 (207 St)": {
+    "ko": "207번가",
+    "en": "207 St"
+   },
+   "딕먼 스트리트 (Dyckman St)": {
+    "ko": "딕먼 스트리트",
+    "en": "Dyckman St"
+   },
+   "191번가 (191 St)": {
+    "ko": "191번가",
+    "en": "191 St"
+   },
+   "181번가 (181 St)": {
+    "ko": "181번가",
+    "en": "181 St"
+   },
+   "168번가-워싱턴 하이츠 (168 St-Washington Hts)": {
+    "ko": "168번가-워싱턴 하이츠",
+    "en": "168 St-Washington Hts"
+   },
+   "157번가 (157 St)": {
+    "ko": "157번가",
+    "en": "157 St"
+   },
+   "145번가 (145 St)": {
+    "ko": "145번가",
+    "en": "145 St"
+   },
+   "137번가-시티 칼리지 (137 St-City College)": {
+    "ko": "137번가-시티 칼리지",
+    "en": "137 St-City College"
+   },
+   "125번가 (125 St)": {
+    "ko": "125번가",
+    "en": "125 St"
+   },
+   "116번가-컬럼비아 대학 (116 St-Columbia University)": {
+    "ko": "116번가-컬럼비아 대학",
+    "en": "116 St-Columbia University"
+   },
+   "캐시드럴 파크웨이 (110번가) (Cathedral Pkwy (110 St))": {
+    "ko": "캐시드럴 파크웨이 (110번가)",
+    "en": "Cathedral Pkwy (110 St)"
+   },
+   "103번가 (103 St)": {
+    "ko": "103번가",
+    "en": "103 St"
+   },
+   "96번가 (96 St)": {
+    "ko": "96번가",
+    "en": "96 St"
+   },
+   "86번가 (86 St)": {
+    "ko": "86번가",
+    "en": "86 St"
+   },
+   "79번가 (79 St)": {
+    "ko": "79번가",
+    "en": "79 St"
+   },
+   "72번가 (72 St)": {
+    "ko": "72번가",
+    "en": "72 St"
+   },
+   "66번가-링컨 센터 (66 St-Lincoln Center)": {
+    "ko": "66번가-링컨 센터",
+    "en": "66 St-Lincoln Center"
+   },
+   "59번가-콜럼버스 서클 (59 St-Columbus Circle)": {
+    "ko": "59번가-콜럼버스 서클",
+    "en": "59 St-Columbus Circle"
+   },
+   "50번가 (50 St)": {
+    "ko": "50번가",
+    "en": "50 St"
+   },
+   "타임스 스퀘어-42번가 (Times Sq-42 St)": {
+    "ko": "타임스 스퀘어-42번가",
+    "en": "Times Sq-42 St"
+   },
+   "34번가-펜역 (34 St-Penn Station)": {
+    "ko": "34번가-펜역",
+    "en": "34 St-Penn Station"
+   },
+   "28번가 (28 St)": {
+    "ko": "28번가",
+    "en": "28 St"
+   },
+   "23번가 (23 St)": {
+    "ko": "23번가",
+    "en": "23 St"
+   },
+   "18번가 (18 St)": {
+    "ko": "18번가",
+    "en": "18 St"
+   },
+   "14번가 (14 St)": {
+    "ko": "14번가",
+    "en": "14 St"
+   },
+   "크리스토퍼 스트리트-스톤월 (Christopher St-Stonewall)": {
+    "ko": "크리스토퍼 스트리트-스톤월",
+    "en": "Christopher St-Stonewall"
+   },
+   "휴스턴 스트리트 (Houston St)": {
+    "ko": "휴스턴 스트리트",
+    "en": "Houston St"
+   },
+   "캐널 스트리트 (Canal St)": {
+    "ko": "캐널 스트리트",
+    "en": "Canal St"
+   },
+   "프랭클린 스트리트 (Franklin St)": {
+    "ko": "프랭클린 스트리트",
+    "en": "Franklin St"
+   },
+   "체임버스 스트리트 (Chambers St)": {
+    "ko": "체임버스 스트리트",
+    "en": "Chambers St"
+   },
+   "WTC 코틀랜드 (WTC Cortlandt)": {
+    "ko": "WTC 코틀랜드",
+    "en": "WTC Cortlandt"
+   },
+   "렉터 스트리트 (Rector St)": {
+    "ko": "렉터 스트리트",
+    "en": "Rector St"
+   },
+   "사우스 페리 (South Ferry)": {
+    "ko": "사우스 페리",
+    "en": "South Ferry"
+   },
+   "웨이크필드-241번가 (Wakefield-241 St)": {
+    "ko": "웨이크필드-241번가",
+    "en": "Wakefield-241 St"
+   },
+   "네레이드 애비뉴 (Nereid Av)": {
+    "ko": "네레이드 애비뉴",
+    "en": "Nereid Av"
+   },
+   "233번가 (233 St)": {
+    "ko": "233번가",
+    "en": "233 St"
+   },
+   "225번가 (225 St)": {
+    "ko": "225번가",
+    "en": "225 St"
+   },
+   "219번가 (219 St)": {
+    "ko": "219번가",
+    "en": "219 St"
+   },
+   "건 힐 로드 (Gun Hill Rd)": {
+    "ko": "건 힐 로드",
+    "en": "Gun Hill Rd"
+   },
+   "버크 애비뉴 (Burke Av)": {
+    "ko": "버크 애비뉴",
+    "en": "Burke Av"
+   },
+   "앨러턴 애비뉴 (Allerton Av)": {
+    "ko": "앨러턴 애비뉴",
+    "en": "Allerton Av"
+   },
+   "펠럼 파크웨이 (Pelham Pkwy)": {
+    "ko": "펠럼 파크웨이",
+    "en": "Pelham Pkwy"
+   },
+   "브롱크스 파크 이스트 (Bronx Park East)": {
+    "ko": "브롱크스 파크 이스트",
+    "en": "Bronx Park East"
+   },
+   "E 180번가 (E 180 St)": {
+    "ko": "E 180번가",
+    "en": "E 180 St"
+   },
+   "웨스트 팜스 스퀘어-E 트레몬트 애비뉴 (West Farms Sq-E Tremont Av)": {
+    "ko": "웨스트 팜스 스퀘어-E 트레몬트 애비뉴",
+    "en": "West Farms Sq-E Tremont Av"
+   },
+   "174번가 (174 St)": {
+    "ko": "174번가",
+    "en": "174 St"
+   },
+   "프리먼 스트리트 (Freeman St)": {
+    "ko": "프리먼 스트리트",
+    "en": "Freeman St"
+   },
+   "심슨 스트리트 (Simpson St)": {
+    "ko": "심슨 스트리트",
+    "en": "Simpson St"
+   },
+   "인터베일 애비뉴 (Intervale Av)": {
+    "ko": "인터베일 애비뉴",
+    "en": "Intervale Av"
+   },
+   "프로스펙트 애비뉴 (Prospect Av)": {
+    "ko": "프로스펙트 애비뉴",
+    "en": "Prospect Av"
+   },
+   "잭슨 애비뉴 (Jackson Av)": {
+    "ko": "잭슨 애비뉴",
+    "en": "Jackson Av"
+   },
+   "3번가-149번가 (3 Av-149 St)": {
+    "ko": "3번가-149번가",
+    "en": "3 Av-149 St"
+   },
+   "149번가-호스토스 (149 St-Hostos)": {
+    "ko": "149번가-호스토스",
+    "en": "149 St-Hostos"
+   },
+   "135번가 (135 St)": {
+    "ko": "135번가",
+    "en": "135 St"
+   },
+   "116 St": {
+    "ko": "116번가",
+    "en": "116 St",
+    "note": "원본 데이터 키가 한글 없이 '116 St'로만 표기됨"
+   },
+   "110번가-맬컴 X 플라자 (110 St-Malcolm X Plaza)": {
+    "ko": "110번가-맬컴 X 플라자",
+    "en": "110 St-Malcolm X Plaza"
+   },
+   "파크 플레이스 (Park Place)": {
+    "ko": "파크 플레이스",
+    "en": "Park Place"
+   },
+   "풀턴 스트리트 (Fulton St)": {
+    "ko": "풀턴 스트리트",
+    "en": "Fulton St"
+   },
+   "월 스트리트 (Wall St)": {
+    "ko": "월 스트리트",
+    "en": "Wall St"
+   },
+   "클라크 스트리트 (Clark St)": {
+    "ko": "클라크 스트리트",
+    "en": "Clark St"
+   },
+   "보로 홀 (Borough Hall)": {
+    "ko": "보로 홀",
+    "en": "Borough Hall"
+   },
+   "호이트 스트리트 (Hoyt St)": {
+    "ko": "호이트 스트리트",
+    "en": "Hoyt St"
+   },
+   "네빈스 스트리트 (Nevins St)": {
+    "ko": "네빈스 스트리트",
+    "en": "Nevins St"
+   },
+   "애틀랜틱 애비뉴-바클레이스 센터 (Atlantic Av-Barclays Ctr)": {
+    "ko": "애틀랜틱 애비뉴-바클레이스 센터",
+    "en": "Atlantic Av-Barclays Ctr"
+   },
+   "버겐 스트리트 (Bergen St)": {
+    "ko": "버겐 스트리트",
+    "en": "Bergen St"
+   },
+   "그랜드 아미 플라자 (Grand Army Plaza)": {
+    "ko": "그랜드 아미 플라자",
+    "en": "Grand Army Plaza"
+   },
+   "이스턴 파크웨이-브루클린 박물관 (Eastern Pkwy-Brooklyn Museum)": {
+    "ko": "이스턴 파크웨이-브루클린 박물관",
+    "en": "Eastern Pkwy-Brooklyn Museum"
+   },
+   "프랭클린 애비뉴-메드가 에버스 칼리지 (Franklin Av-Medgar Evers College)": {
+    "ko": "프랭클린 애비뉴-메드거 에버스 칼리지",
+    "en": "Franklin Av-Medgar Evers College"
+   },
+   "프레지던트 스트리트-메드가 에버스 칼리지 (President St-Medgar Evers College)": {
+    "ko": "프레지던트 스트리트-메드거 에버스 칼리지",
+    "en": "President St-Medgar Evers College"
+   },
+   "스털링 스트리트 (Sterling St)": {
+    "ko": "스털링 스트리트",
+    "en": "Sterling St"
+   },
+   "윈스럽 스트리트 (Winthrop St)": {
+    "ko": "윈스럽 스트리트",
+    "en": "Winthrop St"
+   },
+   "처치 애비뉴 (Church Av)": {
+    "ko": "처치 애비뉴",
+    "en": "Church Av"
+   },
+   "베벌리 로드 (Beverly Rd)": {
+    "ko": "베벌리 로드",
+    "en": "Beverly Rd"
+   },
+   "뉴커크 애비뉴-리틀 아이티 (Newkirk Av-Little Haiti)": {
+    "ko": "뉴커크 애비뉴-리틀 아이티",
+    "en": "Newkirk Av-Little Haiti"
+   },
+   "플랫부시 애비뉴-브루클린 칼리지 (Flatbush Av-Brooklyn College)": {
+    "ko": "플랫부시 애비뉴-브루클린 칼리지",
+    "en": "Flatbush Av-Brooklyn College"
+   },
+   "할렘-148번가 (Harlem-148 St)": {
+    "ko": "할렘-148번가",
+    "en": "Harlem-148 St"
+   },
+   "노스트랜드 애비뉴 (Nostrand Av)": {
+    "ko": "노스트랜드 애비뉴",
+    "en": "Nostrand Av"
+   },
+   "킹스턴 애비뉴 (Kingston Av)": {
+    "ko": "킹스턴 애비뉴",
+    "en": "Kingston Av"
+   },
+   "크라운 하이츠-유티카 애비뉴 (Crown Hts-Utica Av)": {
+    "ko": "크라운 하이츠-유티카 애비뉴",
+    "en": "Crown Hts-Utica Av"
+   },
+   "서터 애비뉴-러틀랜드 로드 (Sutter Av-Rutland Rd)": {
+    "ko": "서터 애비뉴-러틀랜드 로드",
+    "en": "Sutter Av-Rutland Rd"
+   },
+   "새러토가 애비뉴 (Saratoga Av)": {
+    "ko": "새러토가 애비뉴",
+    "en": "Saratoga Av"
+   },
+   "록어웨이 애비뉴 (Rockaway Av)": {
+    "ko": "록어웨이 애비뉴",
+    "en": "Rockaway Av"
+   },
+   "주니어스 스트리트 (Junius St)": {
+    "ko": "주니어스 스트리트",
+    "en": "Junius St"
+   },
+   "펜실베이니아 애비뉴 (Pennsylvania Av)": {
+    "ko": "펜실베이니아 애비뉴",
+    "en": "Pennsylvania Av"
+   },
+   "밴 시클렌 애비뉴 (Van Siclen Av)": {
+    "ko": "밴 시클렌 애비뉴",
+    "en": "Van Siclen Av"
+   },
+   "뉴 로츠 애비뉴 (New Lots Av)": {
+    "ko": "뉴 로츠 애비뉴",
+    "en": "New Lots Av"
+   },
+   "인우드-207번가 (Inwood-207 St)": {
+    "ko": "인우드-207번가",
+    "en": "Inwood-207 St"
+   },
+   "190번가 (190 St)": {
+    "ko": "190번가",
+    "en": "190 St"
+   },
+   "175번가 (175 St)": {
+    "ko": "175번가",
+    "en": "175 St"
+   },
+   "168번가 (168 St)": {
+    "ko": "168번가",
+    "en": "168 St"
+   },
+   "163번가-암스테르담 애비뉴 (163 St-Amsterdam Av)": {
+    "ko": "163번가-암스테르담 애비뉴",
+    "en": "163 St-Amsterdam Av"
+   },
+   "155번가 (155 St)": {
+    "ko": "155번가",
+    "en": "155 St"
+   },
+   "81번가-자연사 박물관 (81 St-Museum of Natural History)": {
+    "ko": "81번가-자연사 박물관",
+    "en": "81 St-Museum of Natural History"
+   },
+   "42번가-포트 오소리티 버스 터미널 (42 St-Port Authority Bus Terminal)": {
+    "ko": "42번가-포트 오소리티 버스 터미널",
+    "en": "42 St-Port Authority Bus Terminal"
+   },
+   "W 4번가-워싱턴 스퀘어 (W 4 St-Wash Sq)": {
+    "ko": "W 4번가-워싱턴 스퀘어",
+    "en": "W 4 St-Wash Sq"
+   },
+   "Spring St": {
+    "ko": "스프링 스트리트",
+    "en": "Spring St",
+    "note": "원본 데이터 키가 한글 없이 'Spring St'로만 표기됨"
+   },
+   "하이 스트리트 (High St)": {
+    "ko": "하이 스트리트",
+    "en": "High St"
+   },
+   "제이 스트리트-메트로테크 (Jay St-MetroTech)": {
+    "ko": "제이 스트리트-메트로테크",
+    "en": "Jay St-MetroTech"
+   },
+   "호이트-셔머혼 스트리트 (Hoyt-Schermerhorn Sts)": {
+    "ko": "호이트-셔머혼 스트리트",
+    "en": "Hoyt-Schermerhorn Sts"
+   },
+   "라파예트 애비뉴 (Lafayette Av)": {
+    "ko": "라파예트 애비뉴",
+    "en": "Lafayette Av"
+   },
+   "클린턴-워싱턴 애비뉴 (Clinton-Washington Avs)": {
+    "ko": "클린턴-워싱턴 애비뉴",
+    "en": "Clinton-Washington Avs"
+   },
+   "Franklin Av": {
+    "ko": "프랭클린 애비뉴",
+    "en": "Franklin Av",
+    "note": "원본 데이터 키가 한글 없이 'Franklin Av'로만 표기됨"
+   },
+   "킹스턴-스루프 애비뉴 (Kingston-Throop Avs)": {
+    "ko": "킹스턴-스루프 애비뉴",
+    "en": "Kingston-Throop Avs"
+   },
+   "유티카 애비뉴 (Utica Av)": {
+    "ko": "유티카 애비뉴",
+    "en": "Utica Av"
+   },
+   "랄프 애비뉴 (Ralph Av)": {
+    "ko": "랄프 애비뉴",
+    "en": "Ralph Av"
+   },
+   "브로드웨이 정션 (Broadway Junction)": {
+    "ko": "브로드웨이 정션",
+    "en": "Broadway Junction"
+   },
+   "리버티 애비뉴 (Liberty Av)": {
+    "ko": "리버티 애비뉴",
+    "en": "Liberty Av"
+   },
+   "셰퍼드 애비뉴 (Shepherd Av)": {
+    "ko": "셰퍼드 애비뉴",
+    "en": "Shepherd Av"
+   },
+   "유클리드 애비뉴 (Euclid Av)": {
+    "ko": "유클리드 애비뉴",
+    "en": "Euclid Av"
+   },
+   "그랜트 애비뉴 (Grant Av)": {
+    "ko": "그랜트 애비뉴",
+    "en": "Grant Av"
+   },
+   "80번가 (80 St)": {
+    "ko": "80번가",
+    "en": "80 St"
+   },
+   "88번가 (88 St)": {
+    "ko": "88번가",
+    "en": "88 St"
+   },
+   "록어웨이 블러바드 (Rockaway Blvd)": {
+    "ko": "록어웨이 블러바드",
+    "en": "Rockaway Blvd"
+   },
+   "아쿠아덕트-N 콘두이트 애비뉴 (Aqueduct-N Conduit Av)": {
+    "ko": "아쿠아덕트-N 콘두이트 애비뉴",
+    "en": "Aqueduct-N Conduit Av"
+   },
+   "하워드 비치-JFK 공항 (Howard Beach-JFK Airport)": {
+    "ko": "하워드 비치-JFK 공항",
+    "en": "Howard Beach-JFK Airport"
+   },
+   "브로드 채널 (Broad Channel)": {
+    "ko": "브로드 채널",
+    "en": "Broad Channel"
+   },
+   "비치 67번가 (Beach 67 St)": {
+    "ko": "비치 67번가",
+    "en": "Beach 67 St"
+   },
+   "비치 60번가 (Beach 60 St)": {
+    "ko": "비치 60번가",
+    "en": "Beach 60 St"
+   },
+   "비치 44번가 (Beach 44 St)": {
+    "ko": "비치 44번가",
+    "en": "Beach 44 St"
+   },
+   "비치 36번가 (Beach 36 St)": {
+    "ko": "비치 36번가",
+    "en": "Beach 36 St"
+   },
+   "비치 25번가 (Beach 25 St)": {
+    "ko": "비치 25번가",
+    "en": "Beach 25 St"
+   },
+   "패러 라커웨이-모트 애비뉴 (Far Rockaway-Mott Av)": {
+    "ko": "파 락어웨이-모트 애비뉴",
+    "en": "Far Rockaway-Mott Av"
+   },
+   "자메이카 센터-요크 칼리지 (Jamaica Center-York College)": {
+    "ko": "자메이카 센터-요크 칼리지",
+    "en": "Jamaica Center-York College"
+   },
+   "서트핀 블러바드-아처 애비뉴-JFK 공항 (Sutphin Blvd-Archer Av-JFK Airport)": {
+    "ko": "서트핀 블러바드-아처 애비뉴-JFK 공항",
+    "en": "Sutphin Blvd-Archer Av-JFK Airport"
+   },
+   "자메이카-밴 윅 (Jamaica-Van Wyck)": {
+    "ko": "자메이카-밴 윅",
+    "en": "Jamaica-Van Wyck"
+   },
+   "브라이어우드 (Briarwood)": {
+    "ko": "브라이어우드",
+    "en": "Briarwood"
+   },
+   "큐 가든스-유니언 턴파이크 (Kew Gardens-Union Tpke)": {
+    "ko": "큐 가든스-유니언 턴파이크",
+    "en": "Kew Gardens-Union Tpke"
+   },
+   "75번가 (75 Av)": {
+    "ko": "75번가",
+    "en": "75 Av"
+   },
+   "포레스트 힐스-71번가 (Forest Hills-71 Av)": {
+    "ko": "포레스트 힐스-71번가",
+    "en": "Forest Hills-71 Av"
+   },
+   "67번가 (67 Av)": {
+    "ko": "67번가",
+    "en": "67 Av"
+   },
+   "63 드라이브-레고 파크 (63 Dr-Rego Park)": {
+    "ko": "63 드라이브-레고 파크",
+    "en": "63 Dr-Rego Park"
+   },
+   "우드헤이븐 블러바드 (Woodhaven Blvd)": {
+    "ko": "우드헤이븐 블러바드",
+    "en": "Woodhaven Blvd"
+   },
+   "그랜드 애비뉴-뉴타운 (Grand Av-Newtown)": {
+    "ko": "그랜드 애비뉴-뉴타운",
+    "en": "Grand Av-Newtown"
+   },
+   "엘름허스트 애비뉴 (Elmhurst Av)": {
+    "ko": "엘름허스트 애비뉴",
+    "en": "Elmhurst Av"
+   },
+   "잭슨 하이츠-루스벨트 애비뉴 (Jackson Hts-Roosevelt Av)": {
+    "ko": "잭슨 하이츠-루스벨트 애비뉴",
+    "en": "Jackson Hts-Roosevelt Av"
+   },
+   "65번가 (65 St)": {
+    "ko": "65번가",
+    "en": "65 St"
+   },
+   "노던 블러바드 (Northern Blvd)": {
+    "ko": "노던 블러바드",
+    "en": "Northern Blvd"
+   },
+   "46번가 (46 St)": {
+    "ko": "46번가",
+    "en": "46 St"
+   },
+   "스타인웨이 스트리트 (Steinway St)": {
+    "ko": "스타인웨이 스트리트",
+    "en": "Steinway St"
+   },
+   "36 St": {
+    "ko": "36번가",
+    "en": "36 St",
+    "note": "원본 데이터 키가 한글 없이 '36 St'로만 표기됨"
+   },
+   "퀸스 플라자 (Queens Plaza)": {
+    "ko": "퀸스 플라자",
+    "en": "Queens Plaza"
+   },
+   "코트 스퀘어-23번가 (Court Sq-23 St)": {
+    "ko": "코트 스퀘어-23번가",
+    "en": "Court Sq-23 St"
+   },
+   "렉싱턴 애비뉴/53번가 (Lexington Av/53 St)": {
+    "ko": "렉싱턴 애비뉴/53번가",
+    "en": "Lexington Av/53 St"
+   },
+   "5번가/53번가 (5 Av/53 St)": {
+    "ko": "5번가/53번가",
+    "en": "5 Av/53 St"
+   },
+   "7번가 (7 Av)": {
+    "ko": "7번가",
+    "en": "7 Av"
+   },
+   "세계무역센터 (World Trade Center)": {
+    "ko": "세계무역센터",
+    "en": "World Trade Center"
+   }
+  },
+  "london": {
+   "스탠모어 (Stanmore)": {
+    "ko": "스탠모어",
+    "en": "Stanmore"
+   },
+   "카논즈 파크 (Canons Park)": {
+    "ko": "카논즈 파크",
+    "en": "Canons Park"
+   },
+   "퀸즈버리 (Queensbury)": {
+    "ko": "퀸즈버리",
+    "en": "Queensbury"
+   },
+   "킹스버리 (Kingsbury)": {
+    "ko": "킹스버리",
+    "en": "Kingsbury"
+   },
+   "웸블리 파크 (Wembley Park)": {
+    "ko": "웸블리 파크",
+    "en": "Wembley Park"
+   },
+   "니즈던 (Neasden)": {
+    "ko": "니즈던",
+    "en": "Neasden"
+   },
+   "돌리스 힐 (Dollis Hill)": {
+    "ko": "돌리스 힐",
+    "en": "Dollis Hill"
+   },
+   "윌즈던 그린 (Willesden Green)": {
+    "ko": "윌즈던 그린",
+    "en": "Willesden Green"
+   },
+   "킬번 (Kilburn)": {
+    "ko": "킬번",
+    "en": "Kilburn"
+   },
+   "웨스트 햄스테드 (West Hampstead)": {
+    "ko": "웨스트 햄스테드",
+    "en": "West Hampstead"
+   },
+   "핀츨리 로드 (Finchley Road)": {
+    "ko": "핀츨리 로드",
+    "en": "Finchley Road"
+   },
+   "스위스 코티지 (Swiss Cottage)": {
+    "ko": "스위스 코티지",
+    "en": "Swiss Cottage"
+   },
+   "세인트 존 우드 (St. John's Wood)": {
+    "ko": "세인트 존 우드",
+    "en": "St. John's Wood"
+   },
+   "베이커 스트리트 (Baker Street)": {
+    "ko": "베이커 스트리트",
+    "en": "Baker Street"
+   },
+   "본드 스트리트 (Bond Street)": {
+    "ko": "본드 스트리트",
+    "en": "Bond Street"
+   },
+   "그린 파크 (Green Park)": {
+    "ko": "그린 파크",
+    "en": "Green Park"
+   },
+   "웨스트민스터 (Westminster)": {
+    "ko": "웨스트민스터",
+    "en": "Westminster"
+   },
+   "워털루 (Waterloo)": {
+    "ko": "워털루",
+    "en": "Waterloo"
+   },
+   "서더크 (Southwark)": {
+    "ko": "서더크",
+    "en": "Southwark"
+   },
+   "런던 브리지 (London Bridge)": {
+    "ko": "런던 브리지",
+    "en": "London Bridge"
+   },
+   "버몬지 (Bermondsey)": {
+    "ko": "버몬지",
+    "en": "Bermondsey"
+   },
+   "캐나다 워터 (Canada Water)": {
+    "ko": "캐나다 워터",
+    "en": "Canada Water"
+   },
+   "카나리워프 (Canary Wharf)": {
+    "ko": "카나리워프",
+    "en": "Canary Wharf"
+   },
+   "노스 그리니치 (North Greenwich)": {
+    "ko": "노스 그리니치",
+    "en": "North Greenwich"
+   },
+   "캐닝 타운 (Canning Town)": {
+    "ko": "캐닝 타운",
+    "en": "Canning Town"
+   },
+   "웨스트 햄 (West Ham)": {
+    "ko": "웨스트 햄",
+    "en": "West Ham"
+   },
+   "스트랫퍼드 (Stratford)": {
+    "ko": "스트랫퍼드",
+    "en": "Stratford"
+   },
+   "애비 우드 (Abbey Wood)": {
+    "ko": "애비 우드",
+    "en": "Abbey Wood"
+   },
+   "울리치 (Woolwich)": {
+    "ko": "울리치",
+    "en": "Woolwich"
+   },
+   "커스텀하우스 (Custom House)": {
+    "ko": "커스텀하우스",
+    "en": "Custom House"
+   },
+   "화이트채플 (Whitechapel)": {
+    "ko": "화이트채플",
+    "en": "Whitechapel"
+   },
+   "리버풀 스트리트 (Liverpool Street)": {
+    "ko": "리버풀 스트리트",
+    "en": "Liverpool Street"
+   },
+   "패링던 (Farringdon)": {
+    "ko": "패링던",
+    "en": "Farringdon"
+   },
+   "토트넘 코트 로드 (Tottenham Court Road)": {
+    "ko": "토트넘 코트 로드",
+    "en": "Tottenham Court Road"
+   },
+   "패딩턴 (Paddington)": {
+    "ko": "패딩턴",
+    "en": "Paddington"
+   },
+   "액턴 메인 라인 (Acton Main Line)": {
+    "ko": "액턴 메인 라인",
+    "en": "Acton Main Line"
+   },
+   "일링 브로드웨이 (Ealing Broadway)": {
+    "ko": "일링 브로드웨이",
+    "en": "Ealing Broadway"
+   },
+   "웨스트 일링 (West Ealing)": {
+    "ko": "웨스트 일링",
+    "en": "West Ealing"
+   },
+   "해너웰 (Hanwell)": {
+    "ko": "해너웰",
+    "en": "Hanwell"
+   },
+   "사우스올 (Southall)": {
+    "ko": "사우스올",
+    "en": "Southall"
+   },
+   "헤이스 & 할링턴 (Hayes & Harlington)": {
+    "ko": "헤이스 & 할링턴",
+    "en": "Hayes & Harlington"
+   },
+   "웨스트 드레이턴 (West Drayton)": {
+    "ko": "웨스트 드레이턴",
+    "en": "West Drayton"
+   },
+   "아이버 (Iver)": {
+    "ko": "아이버",
+    "en": "Iver"
+   },
+   "랭글리 (Langley)": {
+    "ko": "랭글리",
+    "en": "Langley"
+   },
+   "슬라우 (Slough)": {
+    "ko": "슬라우",
+    "en": "Slough"
+   },
+   "번햄 (Burnham)": {
+    "ko": "번햄",
+    "en": "Burnham"
+   },
+   "태플로 (Taplow)": {
+    "ko": "태플로",
+    "en": "Taplow"
+   },
+   "메이든헤드 (Maidenhead)": {
+    "ko": "메이든헤드",
+    "en": "Maidenhead"
+   },
+   "트와이퍼드 (Twyford)": {
+    "ko": "트와이퍼드",
+    "en": "Twyford"
+   },
+   "레딩 (Reading)": {
+    "ko": "레딩",
+    "en": "Reading"
+   },
+   "셴필드 (Shenfield)": {
+    "ko": "셴필드",
+    "en": "Shenfield"
+   },
+   "브렌트우드 (Brentwood)": {
+    "ko": "브렌트우드",
+    "en": "Brentwood"
+   },
+   "해럴드 우드 (Harold Wood)": {
+    "ko": "해럴드 우드",
+    "en": "Harold Wood"
+   },
+   "기디아 파크 (Gidea Park)": {
+    "ko": "기디아 파크",
+    "en": "Gidea Park"
+   },
+   "롬퍼드 (Romford)": {
+    "ko": "롬퍼드",
+    "en": "Romford"
+   },
+   "채드웰 히스 (Chadwell Heath)": {
+    "ko": "채드웰 히스",
+    "en": "Chadwell Heath"
+   },
+   "굿메이스 (Goodmayes)": {
+    "ko": "굿메이스",
+    "en": "Goodmayes"
+   },
+   "세븐 킹스 (Seven Kings)": {
+    "ko": "세븐 킹스",
+    "en": "Seven Kings"
+   },
+   "일퍼드 (Ilford)": {
+    "ko": "일퍼드",
+    "en": "Ilford"
+   },
+   "매너 파크 (Manor Park)": {
+    "ko": "매너 파크",
+    "en": "Manor Park"
+   },
+   "포리스트 게이트 (Forest Gate)": {
+    "ko": "포리스트 게이트",
+    "en": "Forest Gate"
+   },
+   "메릴랜드 (Maryland)": {
+    "ko": "메릴랜드",
+    "en": "Maryland"
+   },
+   "히스로 터미널 2·3 (Heathrow Terminals 2 & 3)": {
+    "ko": "히스로 터미널 2·3",
+    "en": "Heathrow Terminals 2 & 3"
+   },
+   "히스로 제4 터미널 (Heathrow Terminal 4)": {
+    "ko": "히스로 제4 터미널",
+    "en": "Heathrow Terminal 4"
+   },
+   "히스로 제5 터미널 (Heathrow Terminal 5)": {
+    "ko": "히스로 제5 터미널",
+    "en": "Heathrow Terminal 5"
+   },
+   "해턴 크로스 (Hatton Cross)": {
+    "ko": "해턴 크로스",
+    "en": "Hatton Cross"
+   },
+   "하운슬로 웨스트 (Hounslow West)": {
+    "ko": "하운슬로 웨스트",
+    "en": "Hounslow West"
+   },
+   "하운슬로 센트럴 (Hounslow Central)": {
+    "ko": "하운슬로 센트럴",
+    "en": "Hounslow Central"
+   },
+   "하운슬로 이스트 (Hounslow East)": {
+    "ko": "하운슬로 이스트",
+    "en": "Hounslow East"
+   },
+   "오스털리 (Osterley)": {
+    "ko": "오스털리",
+    "en": "Osterley"
+   },
+   "보스턴 매너 (Boston Manor)": {
+    "ko": "보스턴 매너",
+    "en": "Boston Manor"
+   },
+   "노스필즈 (Northfields)": {
+    "ko": "노스필즈",
+    "en": "Northfields"
+   },
+   "사우스 일링 (South Ealing)": {
+    "ko": "사우스 일링",
+    "en": "South Ealing"
+   },
+   "액턴 타운 (Acton Town)": {
+    "ko": "액턴 타운",
+    "en": "Acton Town"
+   },
+   "터넘 그린 (Turnham Green)": {
+    "ko": "터넘 그린",
+    "en": "Turnham Green"
+   },
+   "해머스미스 (Hammersmith (District & Piccadilly))": {
+    "ko": "해머스미스",
+    "en": "Hammersmith"
+   },
+   "바론스 코트 (Barons Court)": {
+    "ko": "바론스 코트",
+    "en": "Barons Court"
+   },
+   "얼스 코트 (Earl's Court)": {
+    "ko": "얼스 코트",
+    "en": "Earl's Court"
+   },
+   "글로스터 로드 (Gloucester Road)": {
+    "ko": "글로스터 로드",
+    "en": "Gloucester Road"
+   },
+   "사우스 켄싱턴 (South Kensington)": {
+    "ko": "사우스 켄싱턴",
+    "en": "South Kensington"
+   },
+   "나이츠브리지 (Knightsbridge)": {
+    "ko": "나이츠브리지",
+    "en": "Knightsbridge"
+   },
+   "하이드 파크 코너 (Hyde Park Corner)": {
+    "ko": "하이드 파크 코너",
+    "en": "Hyde Park Corner"
+   },
+   "피카딜리 서커스 (Piccadilly Circus)": {
+    "ko": "피카딜리 서커스",
+    "en": "Piccadilly Circus"
+   },
+   "레스터 스퀘어 (Leicester Square)": {
+    "ko": "레스터 스퀘어",
+    "en": "Leicester Square"
+   },
+   "코벤트 가든 (Covent Garden)": {
+    "ko": "코벤트 가든",
+    "en": "Covent Garden"
+   },
+   "홀본 (Holborn)": {
+    "ko": "홀본",
+    "en": "Holborn"
+   },
+   "러셀 스퀘어 (Russell Square)": {
+    "ko": "러셀 스퀘어",
+    "en": "Russell Square"
+   },
+   "킹스크로스 (King's Cross St. Pancras)": {
+    "ko": "킹스크로스",
+    "en": "King's Cross St. Pancras"
+   },
+   "칼레도니안 로드 (Caledonian Road)": {
+    "ko": "칼레도니안 로드",
+    "en": "Caledonian Road"
+   },
+   "홀로웨이 로드 (Holloway Road)": {
+    "ko": "홀로웨이 로드",
+    "en": "Holloway Road"
+   },
+   "아스날 (Arsenal)": {
+    "ko": "아스널",
+    "en": "Arsenal"
+   },
+   "핀즈버리 파크 (Finsbury Park)": {
+    "ko": "핀즈버리 파크",
+    "en": "Finsbury Park"
+   },
+   "매너 하우스 (Manor House)": {
+    "ko": "매너 하우스",
+    "en": "Manor House"
+   },
+   "턴파이크 레인 (Turnpike Lane)": {
+    "ko": "턴파이크 레인",
+    "en": "Turnpike Lane"
+   },
+   "우드 그린 (Wood Green)": {
+    "ko": "우드 그린",
+    "en": "Wood Green"
+   },
+   "바운즈 그린 (Bounds Green)": {
+    "ko": "바운즈 그린",
+    "en": "Bounds Green"
+   },
+   "아노스 그로브 (Arnos Grove)": {
+    "ko": "아노스 그로브",
+    "en": "Arnos Grove"
+   },
+   "사우스게이트 (Southgate)": {
+    "ko": "사우스게이트",
+    "en": "Southgate"
+   },
+   "오크우드 (Oakwood)": {
+    "ko": "오크우드",
+    "en": "Oakwood"
+   },
+   "콕포스터즈 (Cockfosters)": {
+    "ko": "콕포스터즈",
+    "en": "Cockfosters"
+   },
+   "브릭스턴 (Brixton)": {
+    "ko": "브릭스턴",
+    "en": "Brixton"
+   },
+   "스톡웰 (Stockwell)": {
+    "ko": "스톡웰",
+    "en": "Stockwell"
+   },
+   "복스홀 (Vauxhall)": {
+    "ko": "복스홀",
+    "en": "Vauxhall"
+   },
+   "핌리코 (Pimlico)": {
+    "ko": "핌리코",
+    "en": "Pimlico"
+   },
+   "빅토리아 (Victoria)": {
+    "ko": "빅토리아",
+    "en": "Victoria"
+   },
+   "옥스퍼드 서커스 (Oxford Circus)": {
+    "ko": "옥스퍼드 서커스",
+    "en": "Oxford Circus"
+   },
+   "워렌 스트리트 (Warren Street)": {
+    "ko": "워렌 스트리트",
+    "en": "Warren Street"
+   },
+   "유스턴 (Euston)": {
+    "ko": "유스턴",
+    "en": "Euston"
+   },
+   "하이버리 & 이즐링턴 (Highbury & Islington)": {
+    "ko": "하이버리 & 이즐링턴",
+    "en": "Highbury & Islington"
+   },
+   "세븐 시스터즈 (Seven Sisters)": {
+    "ko": "세븐 시스터즈",
+    "en": "Seven Sisters"
+   },
+   "토트넘 헤일 (Tottenham Hale)": {
+    "ko": "토트넘 헤일",
+    "en": "Tottenham Hale"
+   },
+   "블랙호스 로드 (Blackhorse Road)": {
+    "ko": "블랙호스 로드",
+    "en": "Blackhorse Road"
+   },
+   "월섬스토 센트럴 (Walthamstow Central)": {
+    "ko": "월섬스토 센트럴",
+    "en": "Walthamstow Central"
+   },
+   "웨스트 액턴 (West Acton)": {
+    "ko": "웨스트 액턴",
+    "en": "West Acton"
+   },
+   "노스 액턴 (North Acton)": {
+    "ko": "노스 액턴",
+    "en": "North Acton"
+   },
+   "이스트 액턴 (East Acton)": {
+    "ko": "이스트 액턴",
+    "en": "East Acton"
+   },
+   "화이트 시티 (White City)": {
+    "ko": "화이트 시티",
+    "en": "White City"
+   },
+   "셰퍼즈 부시 (Shepherd's Bush (Central))": {
+    "ko": "셰퍼즈 부시",
+    "en": "Shepherd's Bush"
+   },
+   "홀랜드 파크 (Holland Park)": {
+    "ko": "홀랜드 파크",
+    "en": "Holland Park"
+   },
+   "노팅힐 게이트 (Notting Hill Gate)": {
+    "ko": "노팅힐 게이트",
+    "en": "Notting Hill Gate"
+   },
+   "퀸즈웨이 (Queensway)": {
+    "ko": "퀸즈웨이",
+    "en": "Queensway"
+   },
+   "랭커스터 게이트 (Lancaster Gate)": {
+    "ko": "랭커스터 게이트",
+    "en": "Lancaster Gate"
+   },
+   "마블 아치 (Marble Arch)": {
+    "ko": "마블 아치",
+    "en": "Marble Arch"
+   },
+   "찬서리 레인 (Chancery Lane)": {
+    "ko": "찬서리 레인",
+    "en": "Chancery Lane"
+   },
+   "세인트 폴 (St. Paul's)": {
+    "ko": "세인트 폴",
+    "en": "St. Paul's"
+   },
+   "뱅크 (Bank)": {
+    "ko": "뱅크",
+    "en": "Bank"
+   },
+   "베스널 그린 (Bethnal Green)": {
+    "ko": "베스널 그린",
+    "en": "Bethnal Green"
+   },
+   "마일 엔드 (Mile End)": {
+    "ko": "마일 엔드",
+    "en": "Mile End"
+   },
+   "레이턴 (Leyton)": {
+    "ko": "레이턴",
+    "en": "Leyton"
+   },
+   "레이턴스톤 (Leytonstone)": {
+    "ko": "레이턴스톤",
+    "en": "Leytonstone"
+   },
+   "스네이스브룩 (Snaresbrook)": {
+    "ko": "스네이스브룩",
+    "en": "Snaresbrook"
+   },
+   "사우스 우드퍼드 (South Woodford)": {
+    "ko": "사우스 우드퍼드",
+    "en": "South Woodford"
+   },
+   "우드퍼드 (Woodford)": {
+    "ko": "우드퍼드",
+    "en": "Woodford"
+   },
+   "버크허스트 힐 (Buckhurst Hill)": {
+    "ko": "버크허스트 힐",
+    "en": "Buckhurst Hill"
+   },
+   "라우턴 (Loughton)": {
+    "ko": "라우턴",
+    "en": "Loughton"
+   },
+   "데브던 (Debden)": {
+    "ko": "데브던",
+    "en": "Debden"
+   },
+   "세이돈 보이즈 (Theydon Bois)": {
+    "ko": "테이던 보이스",
+    "en": "Theydon Bois"
+   },
+   "에핑 (Epping)": {
+    "ko": "에핑",
+    "en": "Epping"
+   }
+  },
+  "berlin": {
+   "울란트슈트라세 (Uhlandstraße)": {
+    "ko": "울란트슈트라세",
+    "en": "oo-LANT-shtrah-seh"
+   },
+   "쿠르퓌르스텐담 (Kurfürstendamm)": {
+    "ko": "쿠르퓌르스텐담",
+    "en": "koor-FEWRS-ten-dahm"
+   },
+   "비텐베르크플라츠 (Wittenbergplatz)": {
+    "ko": "비텐베르크플라츠",
+    "en": "VIT-ten-berk-plahts"
+   },
+   "놀렌도르프플라츠 (Nollendorfplatz)": {
+    "ko": "놀렌도르프플라츠",
+    "en": "NOL-len-dorf-plahts"
+   },
+   "쿠르퓌르스텐슈트라세 (Kurfürstenstraße)": {
+    "ko": "쿠르퓌르스텐슈트라세",
+    "en": "koor-FEWRS-ten-shtrah-seh"
+   },
+   "글라이스드라이에크 (Gleisdreieck)": {
+    "ko": "글라이스드라이에크",
+    "en": "GLICE-dry-ek"
+   },
+   "뫼케른브뤼케 (Möckernbrücke)": {
+    "ko": "뫼케른브뤼케",
+    "en": "MER-kern-brew-keh"
+   },
+   "할레셰스 토어 (Hallesches Tor)": {
+    "ko": "할레셰스 토어",
+    "en": "HAH-leh-shes TOHR"
+   },
+   "프린첸슈트라세 (Prinzenstraße)": {
+    "ko": "프린첸슈트라세",
+    "en": "PRIN-tsen-shtrah-seh"
+   },
+   "코트부서 토어 (Kottbusser Tor)": {
+    "ko": "코트부서 토어",
+    "en": "KOT-boo-ser TOHR"
+   },
+   "괴를리츠 (Görlitzer Bahnhof)": {
+    "ko": "괴를리츠",
+    "en": "GER-lit-ser BAHN-hohf"
+   },
+   "슐레지셰스 토어 (Schlesisches Tor)": {
+    "ko": "슐레지셰스 토어",
+    "en": "SHLEH-zi-shes TOHR"
+   },
+   "베를린 바르샤우어 슈트라세 (Warschauer Straße)": {
+    "ko": "베를린 바르샤우어 슈트라세",
+    "en": "VAR-shower SHTRAH-seh"
+   },
+   "베를린 팡코 (Pankow)": {
+    "ko": "베를린 팡코",
+    "en": "PAHN-koh"
+   },
+   "피네타슈트라세 (Vinetastraße)": {
+    "ko": "피네타슈트라세",
+    "en": "vee-NEH-tah-shtrah-seh"
+   },
+   "베를린 쇤하우저 알레 (Schönhauser Allee)": {
+    "ko": "베를린 쇤하우저 알레",
+    "en": "SHERN-how-zer ah-LEH"
+   },
+   "에베르스발더 슈트라세 (Eberswalder Straße)": {
+    "ko": "에베르스발더 슈트라세",
+    "en": "EH-bers-val-der SHTRAH-seh"
+   },
+   "제네펠더플라츠 (Senefelderplatz)": {
+    "ko": "제네펠더플라츠",
+    "en": "ZEH-neh-fel-der-plahts"
+   },
+   "로자룩셈부르크플라츠 (Rosa-Luxemburg-Platz)": {
+    "ko": "로자룩셈부르크플라츠",
+    "en": "ROH-zah LOOK-sem-boork PLAHTS"
+   },
+   "베를린 알렉산더플라츠 (Alexanderplatz)": {
+    "ko": "베를린 알렉산더플라츠",
+    "en": "ah-lek-SAHN-der-plahts"
+   },
+   "클로스터슈트라세 (Klosterstraße)": {
+    "ko": "클로스터슈트라세",
+    "en": "KLOHS-ter-shtrah-seh"
+   },
+   "메르키셰스 무제움 (Märkisches Museum)": {
+    "ko": "메르키셰스 무제움",
+    "en": "MEHR-ki-shes moo-ZEH-um"
+   },
+   "슈피텔마르크트 (Spittelmarkt)": {
+    "ko": "슈피텔마르크트",
+    "en": "SHPIT-tel-markt"
+   },
+   "하우스포그타이플라츠 (Hausvogteiplatz)": {
+    "ko": "하우스포그타이플라츠",
+    "en": "HOWS-fohk-ty-plahts"
+   },
+   "슈타트미테 (Stadtmitte)": {
+    "ko": "슈타트미테",
+    "en": "SHTAHT-mit-teh"
+   },
+   "모렌슈트라세 (Anton-Wilhelm-Amo-Straße)": {
+    "ko": "안톤빌헬름아모슈트라세",
+    "en": "AHN-ton VIL-helm AH-moh SHTRAH-seh",
+    "note": "2025년 개명 — 원본 데이터 키는 옛 이름 '모렌슈트라세 (Anton-Wilhelm-Amo-Straße)' 표기"
+   },
+   "베를린 포츠다머 플라츠 (Berlin Potsdamer Platz)": {
+    "ko": "베를린 포츠다머 플라츠",
+    "en": "ber-LEEN POTS-dah-mer PLAHTS"
+   },
+   "멘델스존바르톨디파르크 (Mendelssohn-Bartholdy-Park)": {
+    "ko": "멘델스존바르톨디파르크",
+    "en": "MEN-del-sohn bar-TOL-dee PARK"
+   },
+   "뷜로슈트라세 (Bülowstraße)": {
+    "ko": "뷜로슈트라세",
+    "en": "BEW-loh-shtrah-seh"
+   },
+   "베를린 동물원 (Zoologischer Garten)": {
+    "ko": "베를린 동물원(초올로기셔 가르텐)",
+    "en": "tsoh-oh-LOH-gi-sher GAR-ten"
+   },
+   "에른스트로이터플라츠 (Ernst-Reuter-Platz)": {
+    "ko": "에른스트로이터플라츠",
+    "en": "ERNST ROY-ter PLAHTS"
+   },
+   "도이체 오퍼 (Deutsche Oper)": {
+    "ko": "도이체 오퍼",
+    "en": "DOY-cheh OH-per"
+   },
+   "비스마르크슈트라세 (Bismarckstraße)": {
+    "ko": "비스마르크슈트라세",
+    "en": "BIS-mark-shtrah-seh"
+   },
+   "조피샤를로테플라츠 (Sophie-Charlotte-Platz)": {
+    "ko": "조피샤를로테플라츠",
+    "en": "ZOH-fee shar-LOT-teh PLAHTS"
+   },
+   "카이저담 (Kaiserdamm)": {
+    "ko": "카이저담",
+    "en": "KY-zer-dahm"
+   },
+   "테오도어호이스플라츠 (Theodor-Heuss-Platz)": {
+    "ko": "테오도어호이스플라츠",
+    "en": "TEH-oh-dor HOYS PLAHTS"
+   },
+   "노이베스트엔트 (Neu-Westend)": {
+    "ko": "노이베스트엔트",
+    "en": "noy VES-tent"
+   },
+   "올림피아슈타디온 (Olympia-Stadion)": {
+    "ko": "올림피아슈타디온",
+    "en": "oh-LIM-pee-ah SHTAH-dee-on"
+   },
+   "룰레벤 (Ruhleben)": {
+    "ko": "룰레벤",
+    "en": "ROO-leh-ben"
+   },
+   "크루메 랑케 (Krumme Lanke)": {
+    "ko": "크루메 랑케",
+    "en": "KROOM-meh LAHN-keh"
+   },
+   "옹켈 톰스 휘테 (Onkel Toms Hütte)": {
+    "ko": "옹켈 톰스 휘테",
+    "en": "ON-kel TOHMS HEW-teh"
+   },
+   "오스카어헬레네하임 (Oskar-Helene-Heim)": {
+    "ko": "오스카어헬레네하임",
+    "en": "OS-kar heh-LEH-neh HYME"
+   },
+   "자유대학교 (Freie Universität (Thielplatz))": {
+    "ko": "자유대학교(틸플라츠)",
+    "en": "FRY-eh oo-nee-ver-zi-TAYT (TEEL-plahts)"
+   },
+   "달렘도르프 (Dahlem-Dorf)": {
+    "ko": "달렘도르프",
+    "en": "DAH-lem DORF"
+   },
+   "포드비엘스키알레 (Podbielskiallee)": {
+    "ko": "포드비엘스키알레",
+    "en": "pot-BEEL-skee-ah-LEH"
+   },
+   "브라이텐바흐플라츠 (Breitenbachplatz)": {
+    "ko": "브라이텐바흐플라츠",
+    "en": "BRY-ten-bahk-plahts"
+   },
+   "뤼데스하이머 플라츠 (Rüdesheimer Platz)": {
+    "ko": "뤼데스하이머 플라츠",
+    "en": "REW-des-hy-mer PLAHTS"
+   },
+   "베를린 하이델베르거 플라츠 (Heidelberger Platz)": {
+    "ko": "베를린 하이델베르거 플라츠",
+    "en": "HY-del-ber-ger PLAHTS"
+   },
+   "페어벨리너 플라츠 (Fehrbelliner Platz)": {
+    "ko": "페어벨리너 플라츠",
+    "en": "FEHR-bel-lee-ner PLAHTS"
+   },
+   "호엔촐레른플라츠 (Hohenzollernplatz)": {
+    "ko": "호엔촐레른플라츠",
+    "en": "hoh-en-TSOL-lern-plahts"
+   },
+   "슈피헤른슈트라세 (Spichernstraße)": {
+    "ko": "슈피헤른슈트라세",
+    "en": "SHPISH-ern-shtrah-seh"
+   },
+   "아우크스부르거 슈트라세 (Augsburger Straße)": {
+    "ko": "아우크스부르거 슈트라세",
+    "en": "OWKS-boor-ger SHTRAH-seh"
+   },
+   "회노 (Hönow)": {
+    "ko": "회노",
+    "en": "HER-noh"
+   },
+   "루이스레빈슈트라세 (Louis-Lewin-Straße)": {
+    "ko": "루이스레빈슈트라세",
+    "en": "LOO-ee LEH-vin SHTRAH-seh"
+   },
+   "헬러스도르프 (Hellersdorf)": {
+    "ko": "헬러스도르프",
+    "en": "HEL-lers-dorf"
+   },
+   "코트부서 플라츠 (Cottbusser Platz)": {
+    "ko": "코트부서 플라츠",
+    "en": "KOT-boo-ser PLAHTS"
+   },
+   "킨베르크 (Kienberg (Gärten der Welt))": {
+    "ko": "킨베르크",
+    "en": "KEEN-berk (GEHR-ten dair VELT)"
+   },
+   "카울스도르프노르트 (Kaulsdorf-Nord)": {
+    "ko": "카울스도르프노르트",
+    "en": "KOWLS-dorf NORT"
+   },
+   "베를린 불레탈 (Wuhletal)": {
+    "ko": "베를린 불레탈",
+    "en": "VOO-leh-tahl"
+   },
+   "엘스터베르다어 플라츠 (Elsterwerdaer Platz)": {
+    "ko": "엘스터베르다어 플라츠",
+    "en": "EL-ster-ver-dah-er PLAHTS"
+   },
+   "비스도르프쥐트 (Biesdorf-Süd)": {
+    "ko": "비스도르프쥐트",
+    "en": "BEES-dorf ZEWT"
+   },
+   "티어파르크 (Tierpark)": {
+    "ko": "티어파르크",
+    "en": "TEER-park"
+   },
+   "프리드리히스펠데 (Friedrichsfelde)": {
+    "ko": "프리드리히스펠데",
+    "en": "FREE-driks-fel-deh"
+   },
+   "베를린 리히텐베르크 (Lichtenberg)": {
+    "ko": "베를린 리히텐베르크",
+    "en": "LISH-ten-berk"
+   },
+   "마그달레넨슈트라세 (Magdalenenstraße)": {
+    "ko": "마그달레넨슈트라세",
+    "en": "mahk-dah-LEH-nen-shtrah-seh"
+   },
+   "베를린 프랑크푸르터 알레 (Frankfurter Allee)": {
+    "ko": "베를린 프랑크푸르터 알레",
+    "en": "frank-FOOR-ter ah-LEH"
+   },
+   "자마리터슈트라세 (Samariterstraße)": {
+    "ko": "자마리터슈트라세",
+    "en": "zah-mah-REE-ter-shtrah-seh"
+   },
+   "프랑크푸르터 토어 (Frankfurter Tor)": {
+    "ko": "프랑크푸르터 토어",
+    "en": "frank-FOOR-ter TOHR"
+   },
+   "베버비제 (Weberwiese)": {
+    "ko": "베버비제",
+    "en": "VEH-ber-vee-zeh"
+   },
+   "슈트라우스베르거 플라츠 (Strausberger Platz)": {
+    "ko": "슈트라우스베르거 플라츠",
+    "en": "SHTROWS-ber-ger PLAHTS"
+   },
+   "실링슈트라세 (Schillingstraße)": {
+    "ko": "실링슈트라세",
+    "en": "SHIL-ling-shtrah-seh"
+   },
+   "로테스 라트하우스 (Rotes Rathaus)": {
+    "ko": "로테스 라트하우스",
+    "en": "ROH-tes RAHT-hows"
+   },
+   "무제움스인젤 (Museumsinsel)": {
+    "ko": "무제움스인젤",
+    "en": "moo-ZEH-ums-in-zel"
+   },
+   "운터 덴 린덴 (Unter den Linden)": {
+    "ko": "운터 덴 린덴",
+    "en": "OON-ter den LIN-den"
+   },
+   "베를린 브란덴부르거 토어 (Brandenburger Tor)": {
+    "ko": "베를린 브란덴부르거 토어",
+    "en": "BRAN-den-boor-ger TOHR"
+   },
+   "분데스타크 (Bundestag)": {
+    "ko": "분데스타크",
+    "en": "BOON-des-tahk"
+   },
+   "베를린 중앙역 (Hauptbahnhof)": {
+    "ko": "베를린 중앙역",
+    "en": "HOWPT-bahn-hohf"
+   },
+   "슈판다우 구청 (Rathaus Spandau)": {
+    "ko": "슈판다우 구청",
+    "en": "RAHT-hows SHPAN-dow"
+   },
+   "알트슈타트 슈판다우 (Altstadt Spandau)": {
+    "ko": "알트슈타트 슈판다우",
+    "en": "ALT-shtaht SHPAN-dow"
+   },
+   "치타델레 (Zitadelle)": {
+    "ko": "치타델레",
+    "en": "tsee-tah-DEL-leh"
+   },
+   "하젤호르스트 (Haselhorst)": {
+    "ko": "하젤호르스트",
+    "en": "HAH-zel-horst"
+   },
+   "파울슈테른슈트라세 (Paulsternstraße)": {
+    "ko": "파울슈테른슈트라세",
+    "en": "POWL-shtairn-shtrah-seh"
+   },
+   "로어담 (Rohrdamm)": {
+    "ko": "로어담",
+    "en": "ROHR-dahm"
+   },
+   "지멘스담 (Siemensdamm)": {
+    "ko": "지멘스담",
+    "en": "ZEE-mens-dahm"
+   },
+   "할렘베크 (Halemweg)": {
+    "ko": "할렘베크",
+    "en": "HAH-lem-vehk"
+   },
+   "야콥카이저플라츠 (Jakob-Kaiser-Platz)": {
+    "ko": "야콥카이저플라츠",
+    "en": "YAH-kob KY-zer PLAHTS"
+   },
+   "베를린 융페른하이데 (Berlin Jungfernheide)": {
+    "ko": "베를린 융페른하이데",
+    "en": "ber-LEEN YOONG-fern-hy-deh"
+   },
+   "미렌도르프플라츠 (Mierendorffplatz)": {
+    "ko": "미렌도르프플라츠",
+    "en": "MEE-ren-dorf-plahts"
+   },
+   "리하르트바그너플라츠 (Richard-Wagner-Platz)": {
+    "ko": "리하르트바그너플라츠",
+    "en": "REE-shart VAHG-ner PLAHTS"
+   },
+   "빌머스도르퍼 슈트라세 (Wilmersdorfer Straße)": {
+    "ko": "빌머스도르퍼 슈트라세",
+    "en": "VIL-mers-dor-fer SHTRAH-seh"
+   },
+   "아데나워플라츠 (Adenauerplatz)": {
+    "ko": "아데나워플라츠",
+    "en": "AH-deh-now-er-plahts"
+   },
+   "콘스탄처 슈트라세 (Konstanzer Straße)": {
+    "ko": "콘스탄처 슈트라세",
+    "en": "KON-stahn-tser SHTRAH-seh"
+   },
+   "블리세슈트라세 (Blissestraße)": {
+    "ko": "블리세슈트라세",
+    "en": "BLIS-seh-shtrah-seh"
+   },
+   "베를리너 슈트라세 (Berliner Straße)": {
+    "ko": "베를리너 슈트라세",
+    "en": "ber-LEE-ner SHTRAH-seh"
+   },
+   "바이에리셔 플라츠 (Bayerischer Platz)": {
+    "ko": "바이에리셔 플라츠",
+    "en": "BY-eh-ri-sher PLAHTS"
+   },
+   "아이제나허 슈트라세 (Eisenacher Straße)": {
+    "ko": "아이제나허 슈트라세",
+    "en": "Y-zeh-nah-her SHTRAH-seh"
+   },
+   "클라이스트파르크 (Kleistpark)": {
+    "ko": "클라이스트파르크",
+    "en": "KLYST-park"
+   },
+   "요르크슈트라세 (Yorckstraße)": {
+    "ko": "요르크슈트라세",
+    "en": "YORK-shtrah-seh"
+   },
+   "메링담 (Mehringdamm)": {
+    "ko": "메링담",
+    "en": "MEH-ring-dahm"
+   },
+   "그나이제나우슈트라세 (Gneisenaustraße)": {
+    "ko": "그나이제나우슈트라세",
+    "en": "gny-ZEH-now-shtrah-seh"
+   },
+   "쥐트슈테른 (Südstern)": {
+    "ko": "쥐트슈테른",
+    "en": "ZEWT-shtairn"
+   },
+   "헤르만플라츠 (Hermannplatz)": {
+    "ko": "헤르만플라츠",
+    "en": "HER-mahn-plahts"
+   },
+   "라트하우스 노이쾰른 (Rathaus Neukölln)": {
+    "ko": "라트하우스 노이쾰른",
+    "en": "RAHT-hows NOY-kern"
+   },
+   "카를마르크스슈트라세 (Karl-Marx-Straße)": {
+    "ko": "카를마르크스슈트라세",
+    "en": "KARL MARKS SHTRAH-seh"
+   },
+   "베를린 노이쾰른 (Neukölln)": {
+    "ko": "베를린 노이쾰른",
+    "en": "NOY-kern"
+   },
+   "그렌츠알레 (Grenzallee)": {
+    "ko": "그렌츠알레",
+    "en": "GRENTS-ah-leh"
+   },
+   "블라슈코알레 (Blaschkoallee)": {
+    "ko": "블라슈코알레",
+    "en": "BLAHSH-koh-ah-leh"
+   },
+   "파르히머 알레 (Parchimer Allee)": {
+    "ko": "파르히머 알레",
+    "en": "PAR-shi-mer ah-LEH"
+   },
+   "브리츠쥐트 (Britz-Süd)": {
+    "ko": "브리츠쥐트",
+    "en": "BRITS ZEWT"
+   },
+   "요하니스탈러 쇼세 (Johannisthaler Chaussee)": {
+    "ko": "요하니스탈러 쇼세",
+    "en": "yoh-HAH-nis-tah-ler shoh-SEH"
+   },
+   "립시츠알레 (Lipschitzallee)": {
+    "ko": "립시츠알레",
+    "en": "LIP-shits-ah-leh"
+   },
+   "부츠키알레 (Wutzkyallee)": {
+    "ko": "부츠키알레",
+    "en": "VOOTS-kee-ah-leh"
+   },
+   "츠비카우어 담 (Zwickauer Damm)": {
+    "ko": "츠비카우어 담",
+    "en": "TSVIK-ow-er DAHM"
+   },
+   "루도 (Rudow)": {
+    "ko": "루도",
+    "en": "ROO-doh"
+   },
+   "오라니엔부르크 (Oranienburg)": {
+    "ko": "오라니엔부르크",
+    "en": "oh-RAH-nee-en-boork"
+   },
+   "레니츠 (Lehnitz)": {
+    "ko": "레니츠",
+    "en": "LEH-nits"
+   },
+   "보르크스도르프 (Borgsdorf)": {
+    "ko": "보르크스도르프",
+    "en": "BORKS-dorf"
+   },
+   "비르켄베르더 (Birkenwerder)": {
+    "ko": "비르켄베르더",
+    "en": "BIR-ken-ver-der"
+   },
+   "호엔 노이엔도르프 (Hohen Neuendorf)": {
+    "ko": "호엔 노이엔도르프",
+    "en": "HOH-en NOY-en-dorf"
+   },
+   "베를린 프로나우 (Frohnau)": {
+    "ko": "베를린 프로나우",
+    "en": "FROH-now"
+   },
+   "베를린 헤름스도르프 (Hermsdorf)": {
+    "ko": "베를린 헤름스도르프",
+    "en": "HERMS-dorf"
+   },
+   "베를린 바이트만슬루스트 (Waidmannslust)": {
+    "ko": "베를린 바이트만슬루스트",
+    "en": "VYT-mahns-loost"
+   },
+   "베를린 비테나우 (Wittenau)": {
+    "ko": "베를린 비테나우",
+    "en": "VIT-teh-now"
+   },
+   "베를린 빌헬름스루 (Wilhelmsruh)": {
+    "ko": "베를린 빌헬름스루",
+    "en": "VIL-helms-roo"
+   },
+   "베를린 쇤홀츠 (Schönholz)": {
+    "ko": "베를린 쇤홀츠",
+    "en": "SHERN-holts"
+   },
+   "베를린 볼랑크슈트라세 (Wollankstraße)": {
+    "ko": "베를린 볼랑크슈트라세",
+    "en": "VOL-lahnk-shtrah-seh"
+   },
+   "베를린 보른홀머 슈트라세 (Bornholmer Straße)": {
+    "ko": "베를린 보른홀머 슈트라세",
+    "en": "BORN-hol-mer SHTRAH-seh"
+   },
+   "베를린 게준트브루넨 (Gesundbrunnen)": {
+    "ko": "베를린 게준트브루넨",
+    "en": "geh-ZOONT-broo-nen"
+   },
+   "베를린 훔볼트하인 (Humboldthain)": {
+    "ko": "베를린 훔볼트하인",
+    "en": "HOOM-bolts-hyn"
+   },
+   "베를린 북 (Nordbahnhof)": {
+    "ko": "베를린 북역(노르트반호프)",
+    "en": "NORT-bahn-hohf"
+   },
+   "베를린 오라니엔부르거 슈트라세 (Oranienburger Straße)": {
+    "ko": "베를린 오라니엔부르거 슈트라세",
+    "en": "oh-RAH-nee-en-boor-ger SHTRAH-seh"
+   },
+   "베를린 프리드리히슈트라세 (Friedrichstraße)": {
+    "ko": "베를린 프리드리히슈트라세",
+    "en": "FREE-driks-shtrah-seh"
+   },
+   "베를린 안할트 (Anhalter Bahnhof)": {
+    "ko": "베를린 안할트",
+    "en": "AHN-hal-ter BAHN-hohf"
+   },
+   "베를린 요르크슈트라세 (Yorckstraße (Großgörschenstraße))": {
+    "ko": "베를린 요르크슈트라세",
+    "en": "YORK-shtrah-seh (GROHS-ger-shen-shtrah-seh)"
+   },
+   "베를린 율리우스레버브뤼케 (Julius-Leber-Brücke)": {
+    "ko": "베를린 율리우스레버브뤼케",
+    "en": "YOO-lee-oos LEH-ber BREW-keh"
+   },
+   "베를린 쇠네베르크 (Schöneberg)": {
+    "ko": "베를린 쇠네베르크",
+    "en": "SHER-neh-berk"
+   },
+   "베를린 프리데나우 (Friedenau)": {
+    "ko": "베를린 프리데나우",
+    "en": "FREE-deh-now"
+   },
+   "베를린 포이어바흐슈트라세 (Feuerbachstraße)": {
+    "ko": "베를린 포이어바흐슈트라세",
+    "en": "FOY-er-bahk-shtrah-seh"
+   },
+   "베를린 라트하우스 슈테글리츠 (Rathaus Steglitz)": {
+    "ko": "베를린 라트하우스 슈테글리츠",
+    "en": "RAHT-hows SHTAY-glits"
+   },
+   "베를린 보타니셔 가르텐 (Botanischer Garten)": {
+    "ko": "베를린 보타니셔 가르텐",
+    "en": "boh-TAH-ni-sher GAR-ten"
+   },
+   "베를린 리히터펠데 베스트 (Lichterfelde West)": {
+    "ko": "베를린 리히터펠데 베스트",
+    "en": "LISH-ter-fel-deh VEST"
+   },
+   "베를린 준트가우어 슈트라세 (Sundgauer Straße)": {
+    "ko": "베를린 준트가우어 슈트라세",
+    "en": "ZOONT-gow-er SHTRAH-seh"
+   },
+   "베를린 첼렌도르프 (Zehlendorf/Machnower Straße)": {
+    "ko": "베를린 첼렌도르프",
+    "en": "TSEH-len-dorf / MAHKH-noh-er SHTRAH-seh"
+   },
+   "베를린 멕시코플라츠 (Mexikoplatz)": {
+    "ko": "베를린 멕시코플라츠",
+    "en": "MEK-see-koh-plahts"
+   },
+   "베를린 슐라흐텐제 (Schlachtensee)": {
+    "ko": "베를린 슐라흐텐제",
+    "en": "SHLAHK-ten-zeh"
+   },
+   "베를린 니콜라스제 (Nikolassee)": {
+    "ko": "베를린 니콜라스제",
+    "en": "NEE-koh-lah-zeh"
+   },
+   "베를린 반제 (Wannsee)": {
+    "ko": "베를린 반제",
+    "en": "VAHN-zeh"
+   },
+   "베르나우 바이 베를린 (Bernau)": {
+    "ko": "베르나우 바이 베를린",
+    "en": "BER-now"
+   },
+   "베르나우 프리덴스탈 (Bernau-Friedenstal)": {
+    "ko": "베르나우 프리덴스탈",
+    "en": "BER-now FREE-den-shtahl"
+   },
+   "체퍼니크 (Zepernick)": {
+    "ko": "체퍼니크",
+    "en": "TSEH-per-nik"
+   },
+   "뢴트겐탈 (Röntgental)": {
+    "ko": "뢴트겐탈",
+    "en": "RERNT-gen-tahl"
+   },
+   "베를린 부흐 (Buch)": {
+    "ko": "베를린 부흐",
+    "en": "bookh"
+   },
+   "베를린 카로 (Karow)": {
+    "ko": "베를린 카로",
+    "en": "KAH-roh"
+   },
+   "베를린 블랑켄부르크 (Blankenburg)": {
+    "ko": "베를린 블랑켄부르크",
+    "en": "BLAHN-ken-boork"
+   },
+   "베를린 팡코하이너스도르프 (Pankow-Heinersdorf)": {
+    "ko": "베를린 팡코하이너스도르프",
+    "en": "PAHN-koh HY-ners-dorf"
+   },
+   "베를린 쥐트크로이츠 (Südkreuz)": {
+    "ko": "베를린 쥐트크로이츠",
+    "en": "ZEWT-kroyts"
+   },
+   "베를린 프리스터베크 (Priesterweg)": {
+    "ko": "베를린 프리스터베크",
+    "en": "PREES-ter-vehk"
+   },
+   "베를린 아틸라슈트라세 (Attilastraße)": {
+    "ko": "베를린 아틸라슈트라세",
+    "en": "ah-TIL-lah-shtrah-seh"
+   },
+   "베를린 마리엔펠데 (Marienfelde)": {
+    "ko": "베를린 마리엔펠데",
+    "en": "mah-REE-en-fel-deh"
+   },
+   "베를린 부코어 쇼세 (Buckower Chaussee)": {
+    "ko": "베를린 부코어 쇼세",
+    "en": "BOO-koh-ver shoh-SEH"
+   },
+   "베를린 시하우베크 (Schichauweg)": {
+    "ko": "베를린 시하우베크",
+    "en": "SHEE-show-vehk"
+   },
+   "베를린 리히텐라데 (Lichtenrade)": {
+    "ko": "베를린 리히텐라데",
+    "en": "LISH-ten-rah-deh"
+   },
+   "말로 (Mahlow)": {
+    "ko": "말로",
+    "en": "MAH-loh"
+   },
+   "블랑켄펠데 (Blankenfelde (Teltow-Fläming))": {
+    "ko": "블랑켄펠데",
+    "en": "BLAHN-ken-fel-deh (TEL-toh FLEH-ming)"
+   },
+   "베스트크로이츠 (Westkreuz)": {
+    "ko": "베스트크로이츠",
+    "en": "VEST-kroyts"
+   },
+   "베를린 샤를로텐부르크 (Charlottenburg)": {
+    "ko": "베를린 샤를로텐부르크",
+    "en": "shar-LOT-ten-boork"
+   },
+   "베를린 사비니플라츠 (Savignyplatz)": {
+    "ko": "베를린 사비니플라츠",
+    "en": "zah-veen-YEE-plahts"
+   },
+   "베를린 티어가르텐 (Tiergarten)": {
+    "ko": "베를린 티어가르텐",
+    "en": "TEER-gar-ten"
+   },
+   "베를린 벨뷔 (Bellevue)": {
+    "ko": "베를린 벨뷔",
+    "en": "BEL-leh-voo"
+   },
+   "베를린 하케셔 마르크트 (Hackescher Markt)": {
+    "ko": "베를린 하케셔 마르크트",
+    "en": "HAH-keh-sher MARKT"
+   },
+   "베를린 야노비츠브뤼케 (Jannowitzbrücke)": {
+    "ko": "베를린 야노비츠브뤼케",
+    "en": "YAH-noh-vits-brew-keh"
+   },
+   "베를린 동 (Ostbahnhof)": {
+    "ko": "베를린 동역(오스트반호프)",
+    "en": "OST-bahn-hohf"
+   },
+   "베를린 오스트크로이츠 (Ostkreuz)": {
+    "ko": "베를린 오스트크로이츠",
+    "en": "OST-kroyts"
+   },
+   "베를린 뇔드너플라츠 (Nöldnerplatz)": {
+    "ko": "베를린 뇔드너플라츠",
+    "en": "NERLD-ner-plahts"
+   },
+   "프리드리크스펠데 오스트 (Friedrichsfelde Ost)": {
+    "ko": "프리드리히스펠데 오스트",
+    "en": "FREE-driks-fel-deh OST"
+   },
+   "비스도르프 (Biesdorf)": {
+    "ko": "비스도르프",
+    "en": "BEES-dorf"
+   },
+   "카울스도르프 (Kaulsdorf)": {
+    "ko": "카울스도르프",
+    "en": "KOWLS-dorf"
+   },
+   "말스도르프 (Mahlsdorf)": {
+    "ko": "말스도르프",
+    "en": "MAHLS-dorf"
+   },
+   "비르켄슈타인 (Birkenstein)": {
+    "ko": "비르켄슈타인",
+    "en": "BIR-ken-shtyn"
+   },
+   "호페가르텐 (Hoppegarten)": {
+    "ko": "호페가르텐",
+    "en": "HOP-peh-gar-ten"
+   },
+   "노이엔하겐 (브 베를린) (Neuenhagen (b Berlin))": {
+    "ko": "노이엔하겐(베를린 교외)",
+    "en": "NOY-en-hah-gen (by ber-LEEN)"
+   },
+   "프레데르스도르프 (Fredersdorf)": {
+    "ko": "프레데르스도르프",
+    "en": "FREH-ders-dorf"
+   },
+   "페테르스하겐 노르트 (Petershagen Nord)": {
+    "ko": "페테르스하겐 노르트",
+    "en": "PEH-ters-hah-gen NORT"
+   },
+   "슈트라우스베르크 (Strausberg)": {
+    "ko": "슈트라우스베르크",
+    "en": "SHTROWS-berk"
+   },
+   "헤게르뮈흘레 (Hegermühle)": {
+    "ko": "헤게르뮈흘레",
+    "en": "HEH-ger-mew-leh"
+   },
+   "슈트라우스베르크 슈타트 (Strausberg Stadt)": {
+    "ko": "슈트라우스베르크 슈타트",
+    "en": "SHTROWS-berk SHTAHT"
+   },
+   "슈트라우스베르크 노르트 (Strausberg Nord)": {
+    "ko": "슈트라우스베르크 노르트",
+    "en": "SHTROWS-berk NORT"
+   },
+   "포츠담 중앙역 (Potsdam Hauptbahnhof)": {
+    "ko": "포츠담 중앙역",
+    "en": "POTS-dahm HOWPT-bahn-hohf"
+   },
+   "포츠담 바벨스베르크 (Babelsberg)": {
+    "ko": "포츠담 바벨스베르크",
+    "en": "BAH-bels-berk"
+   },
+   "포츠담 그리브니츠제 (Griebnitzsee)": {
+    "ko": "포츠담 그리브니츠제",
+    "en": "GREEB-nits-zeh"
+   },
+   "베를린 그루네발트 (Grunewald)": {
+    "ko": "베를린 그루네발트",
+    "en": "GROO-neh-vahlt"
+   },
+   "슈프링풀 (Springpfuhl)": {
+    "ko": "슈프링풀",
+    "en": "SHPRING-pool"
+   },
+   "푈히아우슈트라세 (Poelchaustraße)": {
+    "ko": "푈히아우슈트라세",
+    "en": "PERL-khow-shtrah-seh"
+   },
+   "마르찬 (Marzahn)": {
+    "ko": "마르찬",
+    "en": "MAR-tsahn"
+   },
+   "라오울-바렌베르크-슈트라세 (Raoul-Wallenberg-Straße)": {
+    "ko": "라오울-바렌베르크-슈트라세",
+    "en": "rah-OOL VAL-len-berk SHTRAH-seh"
+   },
+   "메로버 알레 (Mehrower Allee)": {
+    "ko": "메로버 알레",
+    "en": "MEH-roh-ver ah-LEH"
+   },
+   "아렌스펠데 (Ahrensfelde)": {
+    "ko": "아렌스펠데",
+    "en": "AH-rens-fel-deh"
+   },
+   "베를린 슈판다우 (Spandau)": {
+    "ko": "베를린 슈판다우",
+    "en": "SHPAN-dow"
+   },
+   "베를린 슈트레소 (Stresow)": {
+    "ko": "베를린 슈트레소",
+    "en": "SHTREH-zoh"
+   },
+   "베를린 피헬스베르크 (Pichelsberg)": {
+    "ko": "베를린 피헬스베르크",
+    "en": "PIH-kels-berk"
+   },
+   "베를린 올림피아슈타디온 (Olympiastadion)": {
+    "ko": "베를린 올림피아슈타디온",
+    "en": "oh-LIM-pee-ah-shtah-dee-on"
+   },
+   "베를린 헤어슈트라세 (Heerstraße)": {
+    "ko": "베를린 헤어슈트라세",
+    "en": "HAIR-shtrah-seh"
+   },
+   "베를린 메세 쥐트 (Messe Süd)": {
+    "ko": "베를린 메세 쥐트",
+    "en": "MES-seh ZEWT"
+   },
+   "베를린 트레프토어 파르크 (Treptower Park)": {
+    "ko": "베를린 트레프토어 파르크",
+    "en": "TREP-toh-ver PARK"
+   },
+   "베를린 플렌터발트 (Plänterwald)": {
+    "ko": "베를린 플렌터발트",
+    "en": "PLEN-ter-vahlt"
+   },
+   "베를린 바움슐렌베크 (Baumschulenweg)": {
+    "ko": "베를린 바움슐렌베크",
+    "en": "BOWM-shoo-len-vehk"
+   },
+   "베를린 쇠네바이데 (Schöneweide)": {
+    "ko": "베를린 쇠네바이데",
+    "en": "SHER-neh-vy-deh"
+   },
+   "베를린 요하니스탈 (Johannisthal)": {
+    "ko": "베를린 요하니스탈",
+    "en": "yoh-HAH-nis-tahl"
+   },
+   "베를린 아들러스호프 (Adlershof)": {
+    "ko": "베를린 아들러스호프",
+    "en": "AHD-lers-hohf"
+   },
+   "베를린 알트글리니케 (Altglienicke)": {
+    "ko": "베를린 알트글리니케",
+    "en": "ALT-glee-ni-keh"
+   },
+   "베를린 그륀베르크알레 (Grünbergallee)": {
+    "ko": "베를린 그륀베르크알레",
+    "en": "GREWN-berk-ah-LEH"
+   },
+   "쇠네펠트 (Schönefeld (bei Berlin))": {
+    "ko": "쇠네펠트(베를린 교외)",
+    "en": "SHER-neh-felt (by ber-LEEN)"
+   },
+   "바스만스도르프 (Waßmannsdorf)": {
+    "ko": "바스만스도르프",
+    "en": "VAS-mahns-dorf"
+   },
+   "BER 공항 (Flughafen BER)": {
+    "ko": "BER 공항(플루크하펜 BER)",
+    "en": "FLOOG-hah-fen bay-ER"
+   },
+   "베를린 보이셀슈트라세 (Beusselstraße)": {
+    "ko": "베를린 보이셀슈트라세",
+    "en": "BOY-zel-shtrah-seh"
+   },
+   "베를린 베스트하펜 (Westhafen)": {
+    "ko": "베를린 베스트하펜",
+    "en": "VEST-hah-fen"
+   },
+   "베를린 베딩 (Wedding)": {
+    "ko": "베를린 베딩",
+    "en": "VED-ding"
+   },
+   "베를린 프렌츨라우어 알레 (Prenzlauer Allee)": {
+    "ko": "베를린 프렌츨라우어 알레",
+    "en": "PRENTS-low-er ah-LEH"
+   },
+   "베를린 그라이프스발더 슈트라세 (Greifswalder Straße)": {
+    "ko": "베를린 그라이프스발더 슈트라세",
+    "en": "GRYFS-val-der SHTRAH-seh"
+   },
+   "베를린 란츠베르거 알레 (Landsberger Allee)": {
+    "ko": "베를린 란츠베르거 알레",
+    "en": "LAHNTS-ber-ger ah-LEH"
+   },
+   "베를린 슈토르코어 슈트라세 (Storkower Straße)": {
+    "ko": "베를린 슈토르코어 슈트라세",
+    "en": "SHTOR-koh-ver SHTRAH-seh"
+   },
+   "베를린 존넨알레 (Sonnenallee)": {
+    "ko": "베를린 존넨알레",
+    "en": "ZON-nen-ah-leh"
+   },
+   "베를린 헤르만슈트라세 (Hermannstraße)": {
+    "ko": "베를린 헤르만슈트라세",
+    "en": "HER-mahn-shtrah-seh"
+   },
+   "베를린 템펠호프 (Tempelhof)": {
+    "ko": "베를린 템펠호프",
+    "en": "TEM-pel-hohf"
+   },
+   "베를린 인스브루커 플라츠 (Innsbrucker Platz)": {
+    "ko": "베를린 인스브루커 플라츠",
+    "en": "INS-broo-ker PLAHTS"
+   },
+   "베를린 분데스플라츠 (Bundesplatz)": {
+    "ko": "베를린 분데스플라츠",
+    "en": "BOON-des-plahts"
+   },
+   "베를린 호엔촐레른담 (Hohenzollerndamm)": {
+    "ko": "베를린 호엔촐레른담",
+    "en": "hoh-en-TSOL-lern-dahm"
+   },
+   "베를린 할렌제 (Halensee)": {
+    "ko": "베를린 할렌제",
+    "en": "HAH-len-zeh"
+   },
+   "베를린 메세 노르트/ZOB (Messe Nord/ZOB)": {
+    "ko": "베를린 메세 노르트/ZOB",
+    "en": "MES-seh NORT / TSEH-OH-BEH"
+   },
+   "베를린 베스트엔트 (Westend)": {
+    "ko": "베를린 베스트엔트",
+    "en": "VES-tent"
+   }
+  }
+ },
+ "subwayNetwork": {
+  "tokyo": {
+   "가구라자카 (神楽坂)": {
+    "ko": "가구라자카",
+    "en": "Kagurazaka"
+   },
+   "가나메초 (要町)": {
+    "ko": "가나메초",
+    "en": "Kanamecho"
+   },
+   "가사이 (葛西)": {
+    "ko": "가사이",
+    "en": "Kasai"
+   },
+   "가스가 (春日)": {
+    "ko": "가스가",
+    "en": "Kasuga"
+   },
+   "가야마 (栢山)": {
+    "ko": "가야마",
+    "en": "Kayama"
+   },
+   "가이세이 (開成)": {
+    "ko": "가이세이",
+    "en": "Kaisei"
+   },
+   "가치도키 (勝どき)": {
+    "ko": "가치도키",
+    "en": "Kachidoki"
+   },
+   "가쿠게이대학 (学芸大学)": {
+    "ko": "가쿠게이 대학",
+    "en": "Gakugei-daigaku"
+   },
+   "가키오 (柿生)": {
+    "ko": "가키오",
+    "en": "Kakio"
+   },
+   "고마 (高麗)": {
+    "ko": "고마",
+    "en": "Koma"
+   },
+   "고마에 (狛江)": {
+    "ko": "고마에",
+    "en": "Komae"
+   },
+   "고지마치 (麹町)": {
+    "ko": "고지마치",
+    "en": "Kojimachi"
+   },
+   "고코쿠지 (護国寺)": {
+    "ko": "고코쿠지",
+    "en": "Gokokuji"
+   },
+   "고쿠리쓰쿄기조 (国立競技場)": {
+    "ko": "고쿠리쓰쿄기조",
+    "en": "Kokuritsukyogijo"
+   },
+   "고쿠사이텐지조 (国際展示場)": {
+    "ko": "고쿠사이텐지조",
+    "en": "Kokusai-tenjijo"
+   },
+   "고타케무카이하라 (小竹向原)": {
+    "ko": "고타케무카이하라",
+    "en": "Kotake-mukaihara"
+   },
+   "고테사시 (小手指)": {
+    "ko": "고테사시",
+    "en": "Kotesashi"
+   },
+   "고토쿠지 (豪徳寺)": {
+    "ko": "고토쿠지",
+    "en": "Gotokuji"
+   },
+   "교도 (経堂)": {
+    "ko": "교도",
+    "en": "Kyodo"
+   },
+   "교토쿠 (行徳)": {
+    "ko": "교토쿠",
+    "en": "Gyotoku"
+   },
+   "구라마에 (蔵前)": {
+    "ko": "구라마에",
+    "en": "Kuramae"
+   },
+   "기바 (木場)": {
+    "ko": "기바",
+    "en": "Kiba"
+   },
+   "기요세 (清瀬)": {
+    "ko": "기요세",
+    "en": "Kiyose"
+   },
+   "기쿠나 (菊名)": {
+    "ko": "기쿠나",
+    "en": "Kikuna"
+   },
+   "기쿠카와 (菊川)": {
+    "ko": "기쿠카와",
+    "en": "Kikukawa"
+   },
+   "기타미 (喜多見)": {
+    "ko": "기타미",
+    "en": "Kitami"
+   },
+   "기타산도 (北参道)": {
+    "ko": "기타산도",
+    "en": "Kitasando"
+   },
+   "기타아야세 (北綾瀬)": {
+    "ko": "기타아야세",
+    "en": "Kita-Ayase"
+   },
+   "긴자1초메 (銀座一丁目)": {
+    "ko": "긴자 1초메",
+    "en": "Ginza-itchome"
+   },
+   "나리타 공항 제1터미널 (成田空港第1ターミナル)": {
+    "ko": "나리타 공항 제1터미널",
+    "en": "Narita Airport Terminal 1"
+   },
+   "나리타 공항 제2·3터미널 (空港第2ビル)": {
+    "ko": "나리타 공항 제2·3터미널",
+    "en": "Narita Airport Terminal 2·3 (Kuko Dai-ni Building)"
+   },
+   "나카노부 (中延)": {
+    "ko": "나카노부",
+    "en": "Nakanobu"
+   },
+   "나카노신바시 (中野新橋)": {
+    "ko": "나카노신바시",
+    "en": "Nakanoshinbashi"
+   },
+   "나카노후지미초 (中野富士見町)": {
+    "ko": "나카노후지미초",
+    "en": "Nakanofujimicho"
+   },
+   "나카무라바시 (中村橋)": {
+    "ko": "나카무라바시",
+    "en": "Nakamurabashi"
+   },
+   "나카이 (中井)": {
+    "ko": "나카이",
+    "en": "Nakai"
+   },
+   "네리마 (練馬)": {
+    "ko": "네리마",
+    "en": "Nerima"
+   },
+   "네리마카스가초 (練馬春日町)": {
+    "ko": "네리마카스가초",
+    "en": "Nerimakasugacho"
+   },
+   "네리마타카노다이 (練馬高野台)": {
+    "ko": "네리마타카노다이",
+    "en": "Nerima-Takanodai"
+   },
+   "노보리토 (登戸)": {
+    "ko": "노보리토",
+    "en": "Noborito"
+   },
+   "니시가하라 (西ケ原)": {
+    "ko": "니시가하라",
+    "en": "Nishigahara"
+   },
+   "니시다이 (西台)": {
+    "ko": "니시다이",
+    "en": "Nishidai"
+   },
+   "니시마고메 (西馬込)": {
+    "ko": "니시마고메",
+    "en": "Nishimagome"
+   },
+   "니시스가모 (西巣鴨)": {
+    "ko": "니시스가모",
+    "en": "Nishisugamo"
+   },
+   "니시신주쿠5초메 (西新宿五丁目)": {
+    "ko": "니시신주쿠 5초메",
+    "en": "Nishishinjukugochome"
+   },
+   "니시아가노 (西吾野)": {
+    "ko": "니시아가노",
+    "en": "Nishiagano"
+   },
+   "니시오지마 (西大島)": {
+    "ko": "니시오지마",
+    "en": "Nishiojima"
+   },
+   "니시와세다 (西早稲田)": {
+    "ko": "니시와세다",
+    "en": "Nishiwaseda"
+   },
+   "니시카사이 (西葛西)": {
+    "ko": "니시카사이",
+    "en": "Nishikasai"
+   },
+   "니시타카시마다이라 (西高島平)": {
+    "ko": "니시타카시마다이라",
+    "en": "Nishitakashimadaira"
+   },
+   "니시토코로자와 (西所沢)": {
+    "ko": "니시토코로자와",
+    "en": "Nishitokorozawa"
+   },
+   "니시후나바시 (西船橋)": {
+    "ko": "니시후나바시",
+    "en": "Nishifunabashi"
+   },
+   "다마가와 (多摩川)": {
+    "ko": "다마가와",
+    "en": "Tamagawa"
+   },
+   "다마가와가쿠엔마에 (玉川学園前)": {
+    "ko": "다마가와가쿠엔마에",
+    "en": "Tamagawa-gakuenmae"
+   },
+   "다쓰미 (辰巳)": {
+    "ko": "다쓰미",
+    "en": "Tatsumi"
+   },
+   "다이몬 (大門)": {
+    "ko": "다이몬",
+    "en": "Daimon"
+   },
+   "다이바 (台場)": {
+    "ko": "다이바",
+    "en": "Daiba"
+   },
+   "다이칸야마 (代官山)": {
+    "ko": "다이칸야마",
+    "en": "Daikanyama"
+   },
+   "다카나와다이 (高輪台)": {
+    "ko": "다카나와다이",
+    "en": "Takanawadai"
+   },
+   "다카라초 (宝町)": {
+    "ko": "다카라초",
+    "en": "Takaracho"
+   },
+   "다카시마다이라 (高島平)": {
+    "ko": "다카시마다이라",
+    "en": "Takashimadaira"
+   },
+   "다케바시 (竹橋)": {
+    "ko": "다케바시",
+    "en": "Takebashi"
+   },
+   "다케시바 (竹芝)": {
+    "ko": "다케시바",
+    "en": "Takeshiba"
+   },
+   "단마치 (反町)": {
+    "ko": "단마치",
+    "en": "Tanmachi"
+   },
+   "덴노즈아일 (天王洲アイル)": {
+    "ko": "덴노즈아일",
+    "en": "Tennozu Isle"
+   },
+   "덴엔초후 (田園調布)": {
+    "ko": "덴엔초후",
+    "en": "Denenchofu"
+   },
+   "도고시 (戸越)": {
+    "ko": "도고시",
+    "en": "Togoshi"
+   },
+   "도다이마에 (東大前)": {
+    "ko": "도다이마에",
+    "en": "Todaimae"
+   },
+   "도립대학 (都立大学)": {
+    "ko": "도립대학",
+    "en": "Toritsu-daigaku"
+   },
+   "도미즈 (富水)": {
+    "ko": "도미즈",
+    "en": "Tomizu"
+   },
+   "도시마엔 (豊島園)": {
+    "ko": "도시마엔",
+    "en": "Toshimaen"
+   },
+   "도요스 (豊洲)": {
+    "ko": "도요스",
+    "en": "Toyosu"
+   },
+   "도요초 (東陽町)": {
+    "ko": "도요초",
+    "en": "Toyocho"
+   },
+   "도청앞 (都庁前)": {
+    "ko": "도청 앞",
+    "en": "Tochomae"
+   },
+   "도카이다이가쿠마에 (東海大学前)": {
+    "ko": "도카이다이가쿠마에",
+    "en": "Tokai-daigakumae"
+   },
+   "도코로자와 (所沢)": {
+    "ko": "도코로자와",
+    "en": "Tokorozawa"
+   },
+   "도쿄국제크루즈터미널 (東京国際クルーズターミナル)": {
+    "ko": "도쿄 국제 크루즈터미널",
+    "en": "Tokyo International Cruise Terminal"
+   },
+   "도쿄빅사이트 (東京ビッグサイト)": {
+    "ko": "도쿄 빅사이트",
+    "en": "Tokyo Big Sight"
+   },
+   "도쿄텔레포트 (東京テレポート)": {
+    "ko": "도쿄 텔레포트",
+    "en": "Tokyo Teleport"
+   },
+   "롯폰기1초메 (六本木一丁目)": {
+    "ko": "롯폰기 1초메",
+    "en": "Roppongi-itchome"
+   },
+   "료고쿠 (両国)": {
+    "ko": "료고쿠",
+    "en": "Ryogoku"
+   },
+   "마고메 (馬込)": {
+    "ko": "마고메",
+    "en": "Magome"
+   },
+   "마치다 (町田)": {
+    "ko": "마치다",
+    "en": "Machida"
+   },
+   "모리시타 (森下)": {
+    "ko": "모리시타",
+    "en": "Morishita"
+   },
+   "모토스미요시 (元住吉)": {
+    "ko": "모토스미요시",
+    "en": "Motosumiyoshi"
+   },
+   "모토야와타 (本八幡)": {
+    "ko": "모토야와타",
+    "en": "Motoyawata"
+   },
+   "모토카지 (元加治)": {
+    "ko": "모토카지",
+    "en": "Motokaji"
+   },
+   "모토하스누마 (本蓮沼)": {
+    "ko": "모토하스누마",
+    "en": "Motohasunuma"
+   },
+   "몬젠나카초 (門前仲町)": {
+    "ko": "몬젠나카초",
+    "en": "Monzennakacho"
+   },
+   "묘덴 (妙典)": {
+    "ko": "묘덴",
+    "en": "Myoden"
+   },
+   "묘렌지 (妙蓮寺)": {
+    "ko": "묘렌지",
+    "en": "Myorenji"
+   },
+   "무사시요코테 (武蔵横手)": {
+    "ko": "무사시요코테",
+    "en": "Musashiyokote"
+   },
+   "무사시코스기 (武蔵小杉)": {
+    "ko": "무사시코스기",
+    "en": "Musashikosugi"
+   },
+   "무사시후지사와 (武蔵藤沢)": {
+    "ko": "무사시후지사와",
+    "en": "Musashifujisawa"
+   },
+   "무코가오카유엔 (向ヶ丘遊園)": {
+    "ko": "무코가오카유엔",
+    "en": "Mukogaoka-yuen"
+   },
+   "미나미교토쿠 (南行徳)": {
+    "ko": "미나미교토쿠",
+    "en": "Minamigyotoku"
+   },
+   "미나미스나마치 (南砂町)": {
+    "ko": "미나미스나마치",
+    "en": "Minamisunamachi"
+   },
+   "미나미신주쿠 (南新宿)": {
+    "ko": "미나미신주쿠",
+    "en": "Minamishinjuku"
+   },
+   "미즈에 (瑞江)": {
+    "ko": "미즈에",
+    "en": "Mizue"
+   },
+   "미타 (三田)": {
+    "ko": "미타",
+    "en": "Mita"
+   },
+   "바라키나카야마 (原木中山)": {
+    "ko": "바라키나카야마",
+    "en": "Barakinakayama"
+   },
+   "바쿠로요코야마 (馬喰横山)": {
+    "ko": "바쿠로요코야마",
+    "en": "Bakuroyokoyama"
+   },
+   "부시 (仏子)": {
+    "ko": "부시",
+    "en": "Bushi"
+   },
+   "사가미오노 (相模大野)": {
+    "ko": "사가미오노",
+    "en": "Sagamiono"
+   },
+   "사야마가오카 (狭山ヶ丘)": {
+    "ko": "사야마가오카",
+    "en": "Sayamagaoka"
+   },
+   "사쿠라다몬 (桜田門)": {
+    "ko": "사쿠라다몬",
+    "en": "Sakuradamon"
+   },
+   "사쿠라다이 (桜台)": {
+    "ko": "사쿠라다이",
+    "en": "Sakuradai"
+   },
+   "산구바시 (参宮橋)": {
+    "ko": "산구바시",
+    "en": "Sangubashi"
+   },
+   "샤쿠지이코엔 (石神井公園)": {
+    "ko": "샤쿠지이코엔",
+    "en": "Shakujii-koen"
+   },
+   "세이부지치부 (西武秩父)": {
+    "ko": "세이부지치부",
+    "en": "Seibu-Chichibu"
+   },
+   "세이조가쿠엔마에 (成城学園前)": {
+    "ko": "세이조가쿠엔마에",
+    "en": "Seijo-gakuenmae"
+   },
+   "세타가야다이타 (世田谷代田)": {
+    "ko": "세타가야다이타",
+    "en": "Setagayadaita"
+   },
+   "센가쿠지 (泉岳寺)": {
+    "ko": "센가쿠지",
+    "en": "Sengakuji"
+   },
+   "센고쿠 (千石)": {
+    "ko": "센고쿠",
+    "en": "Sengoku"
+   },
+   "센카와 (千川)": {
+    "ko": "센카와",
+    "en": "Senkawa"
+   },
+   "소부다이마에 (相武台前)": {
+    "ko": "소부다이마에",
+    "en": "Sobudaimae"
+   },
+   "소시가야오쿠라 (祖師ヶ谷大蔵)": {
+    "ko": "소시가야오쿠라",
+    "en": "Soshigayaokura"
+   },
+   "쇼마루 (正丸)": {
+    "ko": "쇼마루",
+    "en": "Shomaru"
+   },
+   "스이도바시 (水道橋)": {
+    "ko": "스이도바시",
+    "en": "Suidobashi"
+   },
+   "시나가와시사이드 (品川シーサイド)": {
+    "ko": "시나가와 시사이드",
+    "en": "Shinagawa Seaside"
+   },
+   "시나마치 (椎名町)": {
+    "ko": "시나마치",
+    "en": "Shinamachi"
+   },
+   "시노노메 (東雲)": {
+    "ko": "시노노메",
+    "en": "Shinonome"
+   },
+   "시노자키 (篠崎)": {
+    "ko": "시노자키",
+    "en": "Shinozaki"
+   },
+   "시로카네다이 (白金台)": {
+    "ko": "시로카네다이",
+    "en": "Shirokanedai"
+   },
+   "시로카네타카나와 (白金高輪)": {
+    "ko": "시로카네타카나와",
+    "en": "Shirokanetakanawa"
+   },
+   "시모 (志茂)": {
+    "ko": "시모",
+    "en": "Shimo"
+   },
+   "시모키타자와 (下北沢)": {
+    "ko": "시모키타자와",
+    "en": "Shimokitazawa"
+   },
+   "시무라3초메 (志村三丁目)": {
+    "ko": "시무라 3초메",
+    "en": "Shimurasanchome"
+   },
+   "시무라사카우에 (志村坂上)": {
+    "ko": "시무라사카우에",
+    "en": "Shimurasakaue"
+   },
+   "시바우라후토 (芝浦ふ頭)": {
+    "ko": "시바우라 후토",
+    "en": "Shibaura-futo"
+   },
+   "시바코엔 (芝公園)": {
+    "ko": "시바코엔",
+    "en": "Shibakoen"
+   },
+   "시부사와 (渋沢)": {
+    "ko": "시부사와",
+    "en": "Shibusawa"
+   },
+   "시오도메 (汐留)": {
+    "ko": "시오도메",
+    "en": "Shiodome"
+   },
+   "시조마에 (市場前)": {
+    "ko": "시조마에",
+    "en": "Shijomae"
+   },
+   "신마루코 (新丸子)": {
+    "ko": "신마루코",
+    "en": "Shinmaruko"
+   },
+   "신마쓰다 (新松田)": {
+    "ko": "신마쓰다",
+    "en": "Shinmatsuda"
+   },
+   "신에고타 (新江古田)": {
+    "ko": "신에고타",
+    "en": "Shinegota"
+   },
+   "신오카치마치 (新御徒町)": {
+    "ko": "신오카치마치",
+    "en": "Shinokachimachi"
+   },
+   "신유리가오카 (新百合ヶ丘)": {
+    "ko": "신유리가오카",
+    "en": "Shin-Yurigaoka"
+   },
+   "신이타바시 (新板橋)": {
+    "ko": "신이타바시",
+    "en": "Shinitabashi"
+   },
+   "신주쿠니시구치 (新宿西口)": {
+    "ko": "신주쿠니시구치",
+    "en": "Shinjukunishiguchi"
+   },
+   "신키바 (新木場)": {
+    "ko": "신키바",
+    "en": "Shinkiba"
+   },
+   "신타카시마다이라 (新高島平)": {
+    "ko": "신타카시마다이라",
+    "en": "Shintakashimadaira"
+   },
+   "신토미초 (新富町)": {
+    "ko": "신토미초",
+    "en": "Shintomicho"
+   },
+   "신토요스 (新豊洲)": {
+    "ko": "신토요스",
+    "en": "Shin-Toyosu"
+   },
+   "쓰나시마 (綱島)": {
+    "ko": "쓰나시마",
+    "en": "Tsunashima"
+   },
+   "쓰루마키온센 (鶴巻温泉)": {
+    "ko": "쓰루마키온센",
+    "en": "Tsurumaki-onsen"
+   },
+   "쓰루카와 (鶴川)": {
+    "ko": "쓰루카와",
+    "en": "Tsurukawa"
+   },
+   "쓰키시마 (月島)": {
+    "ko": "쓰키시마",
+    "en": "Tsukishima"
+   },
+   "쓰키지시조 (築地市場)": {
+    "ko": "쓰키지시조",
+    "en": "Tsukijishijo"
+   },
+   "아가노 (吾野)": {
+    "ko": "아가노",
+    "en": "Agano"
+   },
+   "아리아케 (有明)": {
+    "ko": "아리아케",
+    "en": "Ariake"
+   },
+   "아리아케테니스노모리 (有明テニスの森)": {
+    "ko": "아리아케 테니스노모리",
+    "en": "Ariake-tennis-no-mori"
+   },
+   "아사쿠사바시 (浅草橋)": {
+    "ko": "아사쿠사바시",
+    "en": "Asakusabashi"
+   },
+   "아시가라 (足柄)": {
+    "ko": "아시가라",
+    "en": "Ashigara"
+   },
+   "아시가쿠보 (芦ヶ久保)": {
+    "ko": "아시가쿠보",
+    "en": "Ashigakubo"
+   },
+   "아쓰기 (厚木)": {
+    "ko": "아쓰기",
+    "en": "Atsugi"
+   },
+   "아오미 (青海)": {
+    "ko": "아오미",
+    "en": "Aomi"
+   },
+   "아이코이시다 (愛甲石田)": {
+    "ko": "아이코이시다",
+    "en": "Aikoishida"
+   },
+   "아자부주반 (麻布十番)": {
+    "ko": "아자부주반",
+    "en": "Azabujuban"
+   },
+   "아카바네바시 (赤羽橋)": {
+    "ko": "아카바네바시",
+    "en": "Akabanebashi"
+   },
+   "아카바네이와부치 (赤羽岩淵)": {
+    "ko": "아카바네이와부치",
+    "en": "Akabaneiwabuchi"
+   },
+   "아케보노바시 (曙橋)": {
+    "ko": "아케보노바시",
+    "en": "Akebonobashi"
+   },
+   "아키쓰 (秋津)": {
+    "ko": "아키쓰",
+    "en": "Akitsu"
+   },
+   "에도가와바시 (江戸川橋)": {
+    "ko": "에도가와바시",
+    "en": "Edogawabashi"
+   },
+   "에비나 (海老名)": {
+    "ko": "에비나",
+    "en": "Ebina"
+   },
+   "에코다 (江古田)": {
+    "ko": "에코다",
+    "en": "Ekoda"
+   },
+   "오가와마치 (小川町)": {
+    "ko": "오가와마치",
+    "en": "Ogawamachi"
+   },
+   "오나리몬 (御成門)": {
+    "ko": "오나리몬",
+    "en": "Onarimon"
+   },
+   "오다와라 (小田原)": {
+    "ko": "오다와라",
+    "en": "Odawara"
+   },
+   "오다이바카이힌코엔 (お台場海浜公園)": {
+    "ko": "오다이바 카이힌코엔",
+    "en": "Odaiba-kaihinkoen"
+   },
+   "오다큐사가미하라 (小田急相模原)": {
+    "ko": "오다큐사가미하라",
+    "en": "Odakyu-Sagamihara"
+   },
+   "오이마치 (大井町)": {
+    "ko": "오이마치",
+    "en": "Oimachi"
+   },
+   "오이즈미가쿠엔 (大泉学園)": {
+    "ko": "오이즈미가쿠엔",
+    "en": "Oizumigakuen"
+   },
+   "오지 (王子)": {
+    "ko": "오지",
+    "en": "Oji"
+   },
+   "오지마 (大島)": {
+    "ko": "오지마",
+    "en": "Ojima"
+   },
+   "오지카미야 (王子神谷)": {
+    "ko": "오지카미야",
+    "en": "Ojikamiya"
+   },
+   "오치아이 (落合)": {
+    "ko": "오치아이",
+    "en": "Ochiai"
+   },
+   "오치아이미나미나가사키 (落合南長崎)": {
+    "ko": "오치아이미나미나가사키",
+    "en": "Ochiaiminaminagasaki"
+   },
+   "오쿠라야마 (大倉山)": {
+    "ko": "오쿠라야마",
+    "en": "Okurayama"
+   },
+   "와세다 (早稲田)": {
+    "ko": "와세다",
+    "en": "Waseda"
+   },
+   "와카마쓰카와다 (若松河田)": {
+    "ko": "와카마쓰카와다",
+    "en": "Wakamatsukawada"
+   },
+   "와코시 (和光市)": {
+    "ko": "와코시",
+    "en": "Wakoshi"
+   },
+   "요미우리랜드마에 (読売ランド前)": {
+    "ko": "요미우리랜드마에",
+    "en": "Yomiuri-Land-mae"
+   },
+   "요요기하치만 (代々木八幡)": {
+    "ko": "요요기하치만",
+    "en": "Yoyogi-Hachiman"
+   },
+   "요코제 (横瀬)": {
+    "ko": "요코제",
+    "en": "Yokoze"
+   },
+   "요코하마 (横浜)": {
+    "ko": "요코하마",
+    "en": "Yokohama"
+   },
+   "우라야스 (浦安)": {
+    "ko": "우라야스",
+    "en": "Urayasu"
+   },
+   "우메가오카 (梅ヶ丘)": {
+    "ko": "우메가오카",
+    "en": "Umegaoka"
+   },
+   "우시고메야나기초 (牛込柳町)": {
+    "ko": "우시고메야나기초",
+    "en": "Ushigomeyanagicho"
+   },
+   "우시고메카구라자카 (牛込神楽坂)": {
+    "ko": "우시고메카구라자카",
+    "en": "Ushigomekagurazaka"
+   },
+   "우에노오카치마치 (上野御徒町)": {
+    "ko": "우에노오카치마치",
+    "en": "Ueno-okachimachi"
+   },
+   "우치사이와이초 (内幸町)": {
+    "ko": "우치사이와이초",
+    "en": "Uchisaiwaicho"
+   },
+   "유리가오카 (百合ヶ丘)": {
+    "ko": "유리가오카",
+    "en": "Yurigaoka"
+   },
+   "유텐지 (祐天寺)": {
+    "ko": "유텐지",
+    "en": "Yutenji"
+   },
+   "이나리야마코엔 (稲荷山公園)": {
+    "ko": "이나리야마코엔",
+    "en": "Inariyamakoen"
+   },
+   "이다바시 (飯田橋)": {
+    "ko": "이다바시",
+    "en": "Idabashi"
+   },
+   "이루마시 (入間市)": {
+    "ko": "이루마시",
+    "en": "Irumashi"
+   },
+   "이세하라 (伊勢原)": {
+    "ko": "이세하라",
+    "en": "Isehara"
+   },
+   "이와모토초 (岩本町)": {
+    "ko": "이와모토초",
+    "en": "Iwamotocho"
+   },
+   "이즈미타마가와 (和泉多摩川)": {
+    "ko": "이즈미타마가와",
+    "en": "Izumitamagawa"
+   },
+   "이치가야 (市ケ谷)": {
+    "ko": "이치가야",
+    "en": "Ichigaya"
+   },
+   "이치노에 (一之江)": {
+    "ko": "이치노에",
+    "en": "Ichinoe"
+   },
+   "이쿠타 (生田)": {
+    "ko": "이쿠타",
+    "en": "Ikuta"
+   },
+   "이타바시쿠야쿠쇼마에 (板橋区役所前)": {
+    "ko": "이타바시쿠야쿠쇼마에",
+    "en": "Itabashikuyakushomae"
+   },
+   "이타바시혼초 (板橋本町)": {
+    "ko": "이타바시혼초",
+    "en": "Itabashihoncho"
+   },
+   "자마 (座間)": {
+    "ko": "자마",
+    "en": "Zama"
+   },
+   "조시가야 (雑司が谷)": {
+    "ko": "조시가야",
+    "en": "Zoshigaya"
+   },
+   "지유가오카 (自由が丘)": {
+    "ko": "지유가오카",
+    "en": "Jiyugaoka"
+   },
+   "지카테쓰나리마스 (地下鉄成増)": {
+    "ko": "지카테쓰나리마스",
+    "en": "Chikatetsu-narimasu"
+   },
+   "지카테쓰아카쓰카 (地下鉄赤塚)": {
+    "ko": "지카테쓰아카쓰카",
+    "en": "Chikatetsu-akatsuka"
+   },
+   "지토세후나바시 (千歳船橋)": {
+    "ko": "지토세후나바시",
+    "en": "Chitose-Funabashi"
+   },
+   "텔레컴센터 (テレコムセンター)": {
+    "ko": "텔레컴 센터",
+    "en": "Telecom Center"
+   },
+   "하네다 공항 제1·2터미널 (羽田空港第1・第2ターミナル)": {
+    "ko": "하네다 공항 제1·2터미널",
+    "en": "Haneda Airport Terminal 1·2"
+   },
+   "하네다 공항 제3터미널 (羽田空港第3ターミナル)": {
+    "ko": "하네다 공항 제3터미널",
+    "en": "Haneda Airport Terminal 3"
+   },
+   "하다노 (秦野)": {
+    "ko": "하다노",
+    "en": "Hadano"
+   },
+   "하마초 (浜町)": {
+    "ko": "하마초",
+    "en": "Hamacho"
+   },
+   "하스네 (蓮根)": {
+    "ko": "하스네",
+    "en": "Hasune"
+   },
+   "하쿠라쿠 (白楽)": {
+    "ko": "하쿠라쿠",
+    "en": "Hakuraku"
+   },
+   "하쿠산 (白山)": {
+    "ko": "하쿠산",
+    "en": "Hakusan"
+   },
+   "한노 (飯能)": {
+    "ko": "한노",
+    "en": "Hanno"
+   },
+   "헤이와다이 (平和台)": {
+    "ko": "헤이와다이",
+    "en": "Heiwadai"
+   },
+   "호난초 (方南町)": {
+    "ko": "호난초",
+    "en": "Honancho"
+   },
+   "호야 (保谷)": {
+    "ko": "호야",
+    "en": "Hoya"
+   },
+   "호타루다 (螢田)": {
+    "ko": "호타루다",
+    "en": "Hotaruda"
+   },
+   "혼아쓰기 (本厚木)": {
+    "ko": "혼아쓰기",
+    "en": "Honatsugi"
+   },
+   "혼조아즈마바시 (本所吾妻橋)": {
+    "ko": "혼조아즈마바시",
+    "en": "Honjoazumabashi"
+   },
+   "혼코마고메 (本駒込)": {
+    "ko": "혼코마고메",
+    "en": "Honkomagome"
+   },
+   "후나보리 (船堀)": {
+    "ko": "후나보리",
+    "en": "Funabori"
+   },
+   "후지미다이 (富士見台)": {
+    "ko": "후지미다이",
+    "en": "Fujimidai"
+   },
+   "히가시나가사키 (東長崎)": {
+    "ko": "히가시나가사키",
+    "en": "Higashinagasaki"
+   },
+   "히가시나카노 (東中野)": {
+    "ko": "히가시나카노",
+    "en": "Higashinakano"
+   },
+   "히가시니혼바시 (東日本橋)": {
+    "ko": "히가시니혼바시",
+    "en": "Higashinihonbashi"
+   },
+   "히가시신주쿠 (東新宿)": {
+    "ko": "히가시신주쿠",
+    "en": "Higashishinjuku"
+   },
+   "히가시아가노 (東吾野)": {
+    "ko": "히가시아가노",
+    "en": "Higashiagano"
+   },
+   "히가시오지마 (東大島)": {
+    "ko": "히가시오지마",
+    "en": "Higashiojima"
+   },
+   "히가시이케부쿠로 (東池袋)": {
+    "ko": "히가시이케부쿠로",
+    "en": "Higashi-Ikebukuro"
+   },
+   "히가시쿠루메 (東久留米)": {
+    "ko": "히가시쿠루메",
+    "en": "Higashi-Kurume"
+   },
+   "히가시키타자와 (東北沢)": {
+    "ko": "히가시키타자와",
+    "en": "Higashikitazawa"
+   },
+   "히가시하쿠라쿠 (東白楽)": {
+    "ko": "히가시하쿠라쿠",
+    "en": "Higashihakuraku"
+   },
+   "히가시한노 (東飯能)": {
+    "ko": "히가시한노",
+    "en": "Higashihanno"
+   },
+   "히노데 (日の出)": {
+    "ko": "히노데",
+    "en": "Hinode"
+   },
+   "히바리가오카 (ひばりヶ丘)": {
+    "ko": "히바리가오카",
+    "en": "Hibarigaoka"
+   },
+   "히요시 (日吉)": {
+    "ko": "히요시",
+    "en": "Hiyoshi"
+   },
+   "히카리가오카 (光が丘)": {
+    "ko": "히카리가오카",
+    "en": "Hikarigaoka"
+   },
+   "히카와다이 (氷川台)": {
+    "ko": "히카와다이",
+    "en": "Hikawadai"
+   }
+  },
+  "nyc": {
+   "103번가 (1) (103 St (1))": {
+    "ko": "103번가 (1)",
+    "en": "103 St (1)"
+   },
+   "103번가 (4) (103 St (4))": {
+    "ko": "103번가 (4)",
+    "en": "103 St (4)"
+   },
+   "103번가 (A/B) (103 St (A/B))": {
+    "ko": "103번가 (A/B)",
+    "en": "103 St (A/B)"
+   },
+   "103번가–코로나 플라자 (103 St–Corona Plaza)": {
+    "ko": "103번가–코로나 플라자",
+    "en": "103 St–Corona Plaza"
+   },
+   "104번가 (A) (104 St (A))": {
+    "ko": "104번가 (A)",
+    "en": "104 St (A)"
+   },
+   "104번가 (J) (104 St (J))": {
+    "ko": "104번가 (J)",
+    "en": "104 St (J)"
+   },
+   "110번가 (110 St)": {
+    "ko": "110번가",
+    "en": "110 St"
+   },
+   "111번가 (7) (111 St (7))": {
+    "ko": "111번가 (7)",
+    "en": "111 St (7)"
+   },
+   "111번가 (A) (111 St (A))": {
+    "ko": "111번가 (A)",
+    "en": "111 St (A)"
+   },
+   "111번가 (J) (111 St (J))": {
+    "ko": "111번가 (J)",
+    "en": "111 St (J)"
+   },
+   "116번가 (4) (116 St (4))": {
+    "ko": "116번가 (4)",
+    "en": "116 St (4)"
+   },
+   "116번가 (A/B) (116 St (A/B))": {
+    "ko": "116번가 (A/B)",
+    "en": "116 St (A/B)"
+   },
+   "116번가–컬럼비아 대학교 (116 St–Columbia University)": {
+    "ko": "116번가–컬럼비아 대학교",
+    "en": "116 St–Columbia University"
+   },
+   "121번가 (121 St)": {
+    "ko": "121번가",
+    "en": "121 St"
+   },
+   "125번가 (1) (125 St (1))": {
+    "ko": "125번가 (1)",
+    "en": "125 St (1)"
+   },
+   "125번가 (4) (125 St (4))": {
+    "ko": "125번가 (4)",
+    "en": "125 St (4)"
+   },
+   "125번가 (A/B) (125 St (A/B))": {
+    "ko": "125번가 (A/B)",
+    "en": "125 St (A/B)"
+   },
+   "137번가–시티 칼리지 (137 St–City College)": {
+    "ko": "137번가–시티 칼리지",
+    "en": "137 St–City College"
+   },
+   "138번가–그랜드 콘코스 (138 St–Grand Concourse)": {
+    "ko": "138번가–그랜드 콘코스",
+    "en": "138 St–Grand Concourse"
+   },
+   "145번가 (1) (145 St (1))": {
+    "ko": "145번가 (1)",
+    "en": "145 St (1)"
+   },
+   "145번가 (A/B) (145 St (A/B))": {
+    "ko": "145번가 (A/B)",
+    "en": "145 St (A/B)"
+   },
+   "149번가–오스토스 (149 St–Hostos)": {
+    "ko": "149번가–호스토스",
+    "en": "149 St–Hostos"
+   },
+   "14번가 (1) (14 St (1))": {
+    "ko": "14번가 (1)",
+    "en": "14 St (1)"
+   },
+   "14번가 (A) (14 St (A))": {
+    "ko": "14번가 (A)",
+    "en": "14 St (A)"
+   },
+   "14번가–유니언 스퀘어 (14 St–Union Sq)": {
+    "ko": "14번가–유니언 스퀘어",
+    "en": "14 St–Union Sq"
+   },
+   "155번가 (A) (155 St (A))": {
+    "ko": "155번가 (A)",
+    "en": "155 St (A)"
+   },
+   "155번가 (B) (155 St (B))": {
+    "ko": "155번가 (B)",
+    "en": "155 St (B)"
+   },
+   "15번가–프로스펙트 파크 (15 St–Prospect Park)": {
+    "ko": "15번가–프로스펙트 파크",
+    "en": "15 St–Prospect Park"
+   },
+   "161번가–양키 스타디움 (161 St–Yankee Stadium)": {
+    "ko": "161번가–양키 스타디움",
+    "en": "161 St–Yankee Stadium"
+   },
+   "163번가–암스테르담 애비뉴 (163 St–Amsterdam Av)": {
+    "ko": "163번가–암스테르담 애비뉴",
+    "en": "163 St–Amsterdam Av"
+   },
+   "167번가 (4) (167 St (4))": {
+    "ko": "167번가 (4)",
+    "en": "167 St (4)"
+   },
+   "167번가 (B) (167 St (B))": {
+    "ko": "167번가 (B)",
+    "en": "167 St (B)"
+   },
+   "168번가–워싱턴 하이츠 (168 St–Washington Hts)": {
+    "ko": "168번가–워싱턴 하이츠",
+    "en": "168 St–Washington Hts"
+   },
+   "170번가 (4) (170 St (4))": {
+    "ko": "170번가 (4)",
+    "en": "170 St (4)"
+   },
+   "170번가 (B) (170 St (B))": {
+    "ko": "170번가 (B)",
+    "en": "170 St (B)"
+   },
+   "174–175번가 (174–175 Sts)": {
+    "ko": "174–175번가",
+    "en": "174–175 Sts"
+   },
+   "176번가 (176 St)": {
+    "ko": "176번가",
+    "en": "176 St"
+   },
+   "181번가 (1) (181 St (1))": {
+    "ko": "181번가 (1)",
+    "en": "181 St (1)"
+   },
+   "181번가 (A) (181 St (A))": {
+    "ko": "181번가 (A)",
+    "en": "181 St (A)"
+   },
+   "182–183번가 (182–183 Sts)": {
+    "ko": "182–183번가",
+    "en": "182–183 Sts"
+   },
+   "183번가 (183 St)": {
+    "ko": "183번가",
+    "en": "183 St"
+   },
+   "18번가 (18 Av)": {
+    "ko": "18번가",
+    "en": "18 Av"
+   },
+   "1번가 (1 Av)": {
+    "ko": "1번가",
+    "en": "1 Av"
+   },
+   "20번가 (20 Av)": {
+    "ko": "20번가",
+    "en": "20 Av"
+   },
+   "21번가 (21 St)": {
+    "ko": "21번가",
+    "en": "21 St"
+   },
+   "23번가 (1) (23 St (1))": {
+    "ko": "23번가 (1)",
+    "en": "23 St (1)"
+   },
+   "23번가 (A) (23 St (A))": {
+    "ko": "23번가 (A)",
+    "en": "23 St (A)"
+   },
+   "23번가 (N) (23 St (N))": {
+    "ko": "23번가 (N)",
+    "en": "23 St (N)"
+   },
+   "23번가–바루크 칼리지 (23 St–Baruch College)": {
+    "ko": "23번가–바루크 칼리지",
+    "en": "23 St–Baruch College"
+   },
+   "25번가 (25 St)": {
+    "ko": "25번가",
+    "en": "25 St"
+   },
+   "28번가 (1) (28 St (1))": {
+    "ko": "28번가 (1)",
+    "en": "28 St (1)"
+   },
+   "28번가 (4) (28 St (4))": {
+    "ko": "28번가 (4)",
+    "en": "28 St (4)"
+   },
+   "28번가 (N) (28 St (N))": {
+    "ko": "28번가 (N)",
+    "en": "28 St (N)"
+   },
+   "30번가 (30 Av)": {
+    "ko": "30번가",
+    "en": "30 Av"
+   },
+   "33번가 (33 St)": {
+    "ko": "33번가",
+    "en": "33 St"
+   },
+   "33번가–로슨 스트리트 (33 St–Rawson St)": {
+    "ko": "33번가–로슨 스트리트",
+    "en": "33 St–Rawson St"
+   },
+   "34번가–펜 스테이션 (1) (34 St–Penn Station (1))": {
+    "ko": "34번가–펜 스테이션 (1)",
+    "en": "34 St–Penn Station (1)"
+   },
+   "34번가–펜 스테이션 (A) (34 St–Penn Station (A))": {
+    "ko": "34번가–펜 스테이션 (A)",
+    "en": "34 St–Penn Station (A)"
+   },
+   "34번가–허드슨 야즈 (34 St–Hudson Yards)": {
+    "ko": "34번가–허드슨 야즈",
+    "en": "34 St–Hudson Yards"
+   },
+   "34번가–헤럴드 스퀘어 (34 St–Herald Sq)": {
+    "ko": "34번가–헤럴드 스퀘어",
+    "en": "34 St–Herald Sq"
+   },
+   "36번가 (36 Av)": {
+    "ko": "36번가",
+    "en": "36 Av"
+   },
+   "36번가 (36 St)": {
+    "ko": "36번가",
+    "en": "36 St"
+   },
+   "39번가–더치 킬스 (39 Av–Dutch Kills)": {
+    "ko": "39번가–더치 킬스",
+    "en": "39 Av–Dutch Kills"
+   },
+   "3번가 (3 Av)": {
+    "ko": "3번가",
+    "en": "3 Av"
+   },
+   "40번가–로어리 스트리트 (40 St–Lowery St)": {
+    "ko": "40번가–로어리 스트리트",
+    "en": "40 St–Lowery St"
+   },
+   "42번가–브라이언트 파크 (42 St–Bryant Pk)": {
+    "ko": "42번가–브라이언트 파크",
+    "en": "42 St–Bryant Pk"
+   },
+   "42번가–포트 오소리티 버스 터미널 (42 St–Port Authority Bus Terminal)": {
+    "ko": "42번가–포트 오소리티 버스 터미널",
+    "en": "42 St–Port Authority Bus Terminal"
+   },
+   "45번가 (45 St)": {
+    "ko": "45번가",
+    "en": "45 St"
+   },
+   "46번가–블리스 스트리트 (46 St–Bliss St)": {
+    "ko": "46번가–블리스 스트리트",
+    "en": "46 St–Bliss St"
+   },
+   "47–50번가–록펠러 센터 (47–50 Sts–Rockefeller Ctr)": {
+    "ko": "47–50번가–록펠러 센터",
+    "en": "47–50 Sts–Rockefeller Ctr"
+   },
+   "49번가 (49 St)": {
+    "ko": "49번가",
+    "en": "49 St"
+   },
+   "4번가–9번가 (4 Av–9 St)": {
+    "ko": "4번가–9번가",
+    "en": "4 Av–9 St"
+   },
+   "50번가 (1) (50 St (1))": {
+    "ko": "50번가 (1)",
+    "en": "50 St (1)"
+   },
+   "50번가 (A) (50 St (A))": {
+    "ko": "50번가 (A)",
+    "en": "50 St (A)"
+   },
+   "51번가 (51 St)": {
+    "ko": "51번가",
+    "en": "51 St"
+   },
+   "52번가 (52 St)": {
+    "ko": "52번가",
+    "en": "52 St"
+   },
+   "53번가 (53 St)": {
+    "ko": "53번가",
+    "en": "53 St"
+   },
+   "57번가–7번가 (57 St–7 Av)": {
+    "ko": "57번가–7번가",
+    "en": "57 St–7 Av"
+   },
+   "59번가 (4) (59 St (4))": {
+    "ko": "59번가 (4)",
+    "en": "59 St (4)"
+   },
+   "59번가 (N) (59 St (N))": {
+    "ko": "59번가 (N)",
+    "en": "59 St (N)"
+   },
+   "59번가–콜럼버스 서클 (59 St–Columbus Circle)": {
+    "ko": "59번가–콜럼버스 서클",
+    "en": "59 St–Columbus Circle"
+   },
+   "5번가 (5 Av)": {
+    "ko": "5번가",
+    "en": "5 Av"
+   },
+   "5번가/59번가 (5 Av/59 St)": {
+    "ko": "5번가/59번가",
+    "en": "5 Av/59 St"
+   },
+   "61번가–우드사이드 (61 St–Woodside)": {
+    "ko": "61번가–우드사이드",
+    "en": "61 St–Woodside"
+   },
+   "66번가–링컨 센터 (66 St–Lincoln Center)": {
+    "ko": "66번가–링컨 센터",
+    "en": "66 St–Lincoln Center"
+   },
+   "68번가–헌터 칼리지 (68 St–Hunter College)": {
+    "ko": "68번가–헌터 칼리지",
+    "en": "68 St–Hunter College"
+   },
+   "69번가 (69 St)": {
+    "ko": "69번가",
+    "en": "69 St"
+   },
+   "6번가 (6 Av)": {
+    "ko": "6번가",
+    "en": "6 Av"
+   },
+   "72번가 (1) (72 St (1))": {
+    "ko": "72번가 (1)",
+    "en": "72 St (1)"
+   },
+   "72번가 (A/B) (72 St (A/B))": {
+    "ko": "72번가 (A/B)",
+    "en": "72 St (A/B)"
+   },
+   "74번가–브로드웨이 (74 St–Broadway)": {
+    "ko": "74번가–브로드웨이",
+    "en": "74 St–Broadway"
+   },
+   "75번가–엘더츠 레인 (75 St–Elderts Ln)": {
+    "ko": "75번가–엘더츠 레인",
+    "en": "75 St–Elderts Ln"
+   },
+   "77번가 (77 St)": {
+    "ko": "77번가",
+    "en": "77 St"
+   },
+   "7번가 (B) (7 Av (B))": {
+    "ko": "7번가 (B)",
+    "en": "7 Av (B)"
+   },
+   "7번가 (B·2) (7 Av (B·2))": {
+    "ko": "7번가 (B·2)",
+    "en": "7 Av (B·2)"
+   },
+   "7번가 (G) (7 Av (G))": {
+    "ko": "7번가 (G)",
+    "en": "7 Av (G)"
+   },
+   "81번가–미국 자연사 박물관 (81 St–Museum of Natural History)": {
+    "ko": "81번가–미국 자연사 박물관",
+    "en": "81 St–Museum of Natural History"
+   },
+   "82번가–잭슨 하이츠 (82 St–Jackson Hts)": {
+    "ko": "82번가–잭슨 하이츠",
+    "en": "82 St–Jackson Hts"
+   },
+   "85번가–포레스트 파크웨이 (85 St–Forest Pkwy)": {
+    "ko": "85번가–포레스트 파크웨이",
+    "en": "85 St–Forest Pkwy"
+   },
+   "86번가 (1) (86 St (1))": {
+    "ko": "86번가 (1)",
+    "en": "86 St (1)"
+   },
+   "86번가 (4) (86 St (4))": {
+    "ko": "86번가 (4)",
+    "en": "86 St (4)"
+   },
+   "86번가 (A/B) (86 St (A/B))": {
+    "ko": "86번가 (A/B)",
+    "en": "86 St (A/B)"
+   },
+   "86번가 (N) (86 St (N))": {
+    "ko": "86번가 (N)",
+    "en": "86 St (N)"
+   },
+   "8번가 (L) (8 Av (L))": {
+    "ko": "8번가 (L)",
+    "en": "8 Av (L)"
+   },
+   "8번가 (N) (8 Av (N))": {
+    "ko": "8번가 (N)",
+    "en": "8 Av (N)"
+   },
+   "8번가–뉴욕대(NYU) (8 St–NYU)": {
+    "ko": "8번가–뉴욕대(NYU)",
+    "en": "8 St–NYU"
+   },
+   "90번가–엘름허스트 애비뉴 (90 St–Elmhurst Av)": {
+    "ko": "90번가–엘름허스트 애비뉴",
+    "en": "90 St–Elmhurst Av"
+   },
+   "96번가 (1) (96 St (1))": {
+    "ko": "96번가 (1)",
+    "en": "96 St (1)"
+   },
+   "96번가 (4) (96 St (4))": {
+    "ko": "96번가 (4)",
+    "en": "96 St (4)"
+   },
+   "96번가 (A/B) (96 St (A/B))": {
+    "ko": "96번가 (A/B)",
+    "en": "96 St (A/B)"
+   },
+   "JFK 공항 (JFK Airport)": {
+    "ko": "JFK 공항",
+    "en": "JFK Airport"
+   },
+   "W 4번가–워싱턴 스퀘어 (W 4 St–Wash Sq)": {
+    "ko": "W 4번가–워싱턴 스퀘어",
+    "en": "W 4 St–Wash Sq"
+   },
+   "게이츠 애비뉴 (Gates Av)": {
+    "ko": "게이츠 애비뉴",
+    "en": "Gates Av"
+   },
+   "그랜드 센트럴–42번가 (Grand Central–42 St)": {
+    "ko": "그랜드 센트럴–42번가",
+    "en": "Grand Central–42 St"
+   },
+   "그랜드 스트리트 (B) (Grand St (B))": {
+    "ko": "그랜드 스트리트 (B)",
+    "en": "Grand St (B)"
+   },
+   "그랜드 스트리트 (L) (Grand St (L))": {
+    "ko": "그랜드 스트리트 (L)",
+    "en": "Grand St (L)"
+   },
+   "그레이엄 애비뉴 (Graham Av)": {
+    "ko": "그레이엄 애비뉴",
+    "en": "Graham Av"
+   },
+   "그린포인트 애비뉴 (Greenpoint Av)": {
+    "ko": "그린포인트 애비뉴",
+    "en": "Greenpoint Av"
+   },
+   "내소 애비뉴 (Nassau Av)": {
+    "ko": "내소 애비뉴",
+    "en": "Nassau Av"
+   },
+   "노스트랜드 애비뉴 (4) (Nostrand Av (4))": {
+    "ko": "노스트랜드 애비뉴 (4)",
+    "en": "Nostrand Av (4)"
+   },
+   "노스트랜드 애비뉴 (A) (Nostrand Av (A))": {
+    "ko": "노스트랜드 애비뉴 (A)",
+    "en": "Nostrand Av (A)"
+   },
+   "노우드 애비뉴 (Norwood Av)": {
+    "ko": "노우드 애비뉴",
+    "en": "Norwood Av"
+   },
+   "뉴 로츠 애비뉴 (4) (New Lots Av (4))": {
+    "ko": "뉴 로츠 애비뉴 (4)",
+    "en": "New Lots Av (4)"
+   },
+   "뉴 로츠 애비뉴 (L) (New Lots Av (L))": {
+    "ko": "뉴 로츠 애비뉴 (L)",
+    "en": "New Lots Av (L)"
+   },
+   "뉴 유트렉트 애비뉴 (New Utrecht Av)": {
+    "ko": "뉴 유트렉트 애비뉴",
+    "en": "New Utrecht Av"
+   },
+   "뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))": {
+    "ko": "뉴어크 리버티 국제공항",
+    "en": "Newark Liberty Intl (EWR)"
+   },
+   "뉴커크 플라자 (Newkirk Plaza)": {
+    "ko": "뉴커크 플라자",
+    "en": "Newkirk Plaza"
+   },
+   "디캘브 애비뉴 (B/N) (DeKalb Av (B/N))": {
+    "ko": "디캘브 애비뉴 (B/N)",
+    "en": "DeKalb Av (B/N)"
+   },
+   "디캘브 애비뉴 (L) (DeKalb Av (L))": {
+    "ko": "디캘브 애비뉴 (L)",
+    "en": "DeKalb Av (L)"
+   },
+   "딕먼 스트리트 (1) (Dyckman St (1))": {
+    "ko": "딕먼 스트리트 (1)",
+    "en": "Dyckman St (1)"
+   },
+   "딕먼 스트리트 (A) (Dyckman St (A))": {
+    "ko": "딕먼 스트리트 (A)",
+    "en": "Dyckman St (A)"
+   },
+   "딜랜시 스트리트–에식스 스트리트 (Delancey St–Essex St)": {
+    "ko": "딜랜시 스트리트–에식스 스트리트",
+    "en": "Delancey St–Essex St"
+   },
+   "라과디아 공항 (LaGuardia (LGA))": {
+    "ko": "라과디아 공항",
+    "en": "LaGuardia (LGA)"
+   },
+   "랠프 애비뉴 (Ralph Av)": {
+    "ko": "랠프 애비뉴",
+    "en": "Ralph Av"
+   },
+   "렉싱턴 애비뉴/59번가 (Lexington Av/59 St)": {
+    "ko": "렉싱턴 애비뉴/59번가",
+    "en": "Lexington Av/59 St"
+   },
+   "로리머 스트리트 (J) (Lorimer St (J))": {
+    "ko": "로리머 스트리트 (J)",
+    "en": "Lorimer St (J)"
+   },
+   "로리머 스트리트 (L) (Lorimer St (L))": {
+    "ko": "로리머 스트리트 (L)",
+    "en": "Lorimer St (L)"
+   },
+   "록어웨이 애비뉴 (4) (Rockaway Av (4))": {
+    "ko": "록어웨이 애비뉴 (4)",
+    "en": "Rockaway Av (4)"
+   },
+   "록어웨이 애비뉴 (A) (Rockaway Av (A))": {
+    "ko": "록어웨이 애비뉴 (A)",
+    "en": "Rockaway Av (A)"
+   },
+   "록어웨이 파크–비치 116번가 (Rockaway Park–Beach 116 St)": {
+    "ko": "록어웨이 파크–비치 116번가",
+    "en": "Rockaway Park–Beach 116 St"
+   },
+   "리보니아 애비뉴 (Livonia Av)": {
+    "ko": "리보니아 애비뉴",
+    "en": "Livonia Av"
+   },
+   "마블 힐–225번가 (Marble Hill–225 St)": {
+    "ko": "마블 힐–225번가",
+    "en": "Marble Hill–225 St"
+   },
+   "마시 애비뉴 (Marcy Av)": {
+    "ko": "마시 애비뉴",
+    "en": "Marcy Av"
+   },
+   "마운트 이든 애비뉴 (Mt Eden Av)": {
+    "ko": "마운트 이든 애비뉴",
+    "en": "Mt Eden Av"
+   },
+   "머틀 애비뉴 (Myrtle Av)": {
+    "ko": "머틀 애비뉴",
+    "en": "Myrtle Av"
+   },
+   "머틀–와이코프 애비뉴스 (Myrtle–Wyckoff Avs)": {
+    "ko": "머틀–와이코프 애비뉴스",
+    "en": "Myrtle–Wyckoff Avs"
+   },
+   "머틀–윌러비 애비뉴스 (Myrtle–Willoughby Avs)": {
+    "ko": "머틀–윌러비 애비뉴스",
+    "en": "Myrtle–Willoughby Avs"
+   },
+   "메츠–윌릿츠 포인트 (Mets–Willets Point)": {
+    "ko": "메츠–윌릿츠 포인트",
+    "en": "Mets–Willets Point"
+   },
+   "메트로폴리탄 애비뉴 (Metropolitan Av)": {
+    "ko": "메트로폴리탄 애비뉴",
+    "en": "Metropolitan Av"
+   },
+   "모건 애비뉴 (Morgan Av)": {
+    "ko": "모건 애비뉴",
+    "en": "Morgan Av"
+   },
+   "모슈올루 파크웨이 (Mosholu Pkwy)": {
+    "ko": "모슈올루 파크웨이",
+    "en": "Mosholu Pkwy"
+   },
+   "몬트로즈 애비뉴 (Montrose Av)": {
+    "ko": "몬트로즈 애비뉴",
+    "en": "Montrose Av"
+   },
+   "바우어리 (Bowery)": {
+    "ko": "바우어리",
+    "en": "Bowery"
+   },
+   "밴 시클렌 애비뉴 (4) (Van Siclen Av (4))": {
+    "ko": "밴 시클렌 애비뉴 (4)",
+    "en": "Van Siclen Av (4)"
+   },
+   "밴 시클렌 애비뉴 (A) (Van Siclen Av (A))": {
+    "ko": "밴 시클렌 애비뉴 (A)",
+    "en": "Van Siclen Av (A)"
+   },
+   "밴 시클렌 애비뉴 (J) (Van Siclen Av (J))": {
+    "ko": "밴 시클렌 애비뉴 (J)",
+    "en": "Van Siclen Av (J)"
+   },
+   "밴 코틀랜드 파크–242번가 (Van Cortlandt Park–242 St)": {
+    "ko": "밴 코틀랜드 파크–242번가",
+    "en": "Van Cortlandt Park–242 St"
+   },
+   "버건 스트리트 (4) (Bergen St (4))": {
+    "ko": "버건 스트리트 (4)",
+    "en": "Bergen St (4)"
+   },
+   "버건 스트리트 (G) (Bergen St (G))": {
+    "ko": "버건 스트리트 (G)",
+    "en": "Bergen St (G)"
+   },
+   "버넌 블러바드–잭슨 애비뉴 (Vernon Blvd–Jackson Av)": {
+    "ko": "버넌 블러바드–잭슨 애비뉴",
+    "en": "Vernon Blvd–Jackson Av"
+   },
+   "버러 홀 (Borough Hall)": {
+    "ko": "버러 홀",
+    "en": "Borough Hall"
+   },
+   "번사이드 애비뉴 (Burnside Av)": {
+    "ko": "번사이드 애비뉴",
+    "en": "Burnside Av"
+   },
+   "베드퍼드 애비뉴 (Bedford Av)": {
+    "ko": "베드퍼드 애비뉴",
+    "en": "Bedford Av"
+   },
+   "베드퍼드 파크 불러바드 (Bedford Park Blvd)": {
+    "ko": "베드퍼드 파크 블러바드",
+    "en": "Bedford Park Blvd"
+   },
+   "베드퍼드 파크 불러바드–리먼 칼리지 (Bedford Park Blvd–Lehman College)": {
+    "ko": "베드퍼드 파크 블러바드–리먼 칼리지",
+    "en": "Bedford Park Blvd–Lehman College"
+   },
+   "베드퍼드–노스트랜드 애비뉴스 (Bedford–Nostrand Avs)": {
+    "ko": "베드퍼드–노스트랜드 애비뉴스",
+    "en": "Bedford–Nostrand Avs"
+   },
+   "베이 파크웨이 (Bay Pkwy)": {
+    "ko": "베이 파크웨이",
+    "en": "Bay Pkwy"
+   },
+   "볼링 그린 (Bowling Green)": {
+    "ko": "볼링 그린",
+    "en": "Bowling Green"
+   },
+   "부시윅 애비뉴–애버딘 스트리트 (Bushwick Av–Aberdeen St)": {
+    "ko": "부시윅 애비뉴–애버딘 스트리트",
+    "en": "Bushwick Av–Aberdeen St"
+   },
+   "브라이턴 비치 (Brighton Beach)": {
+    "ko": "브라이턴 비치",
+    "en": "Brighton Beach"
+   },
+   "브로드 스트리트 (Broad St)": {
+    "ko": "브로드 스트리트",
+    "en": "Broad St"
+   },
+   "브로드웨이 (G) (Broadway (G))": {
+    "ko": "브로드웨이 (G)",
+    "en": "Broadway (G)"
+   },
+   "브로드웨이 (N) (Broadway (N))": {
+    "ko": "브로드웨이 (N)",
+    "en": "Broadway (N)"
+   },
+   "브로드웨이–라파예트 스트리트 (Broadway–Lafayette St)": {
+    "ko": "브로드웨이–라파예트 스트리트",
+    "en": "Broadway–Lafayette St"
+   },
+   "브루클린 브리지–시티 홀 (Brooklyn Bridge–City Hall)": {
+    "ko": "브루클린 브리지–시티 홀",
+    "en": "Brooklyn Bridge–City Hall"
+   },
+   "블리커 스트리트 (Bleecker St)": {
+    "ko": "블리커 스트리트",
+    "en": "Bleecker St"
+   },
+   "비치 105번가 (Beach 105 St)": {
+    "ko": "비치 105번가",
+    "en": "Beach 105 St"
+   },
+   "비치 90번가 (Beach 90 St)": {
+    "ko": "비치 90번가",
+    "en": "Beach 90 St"
+   },
+   "비치 98번가 (Beach 98 St)": {
+    "ko": "비치 98번가",
+    "en": "Beach 98 St"
+   },
+   "사이프러스 힐스 (Cypress Hills)": {
+    "ko": "사이프러스 힐스",
+    "en": "Cypress Hills"
+   },
+   "서터 애비뉴 (Sutter Av)": {
+    "ko": "서터 애비뉴",
+    "en": "Sutter Av"
+   },
+   "서터 애비뉴–러틀랜드 로드 (Sutter Av–Rutland Rd)": {
+    "ko": "서터 애비뉴–러틀랜드 로드",
+    "en": "Sutter Av–Rutland Rd"
+   },
+   "서트핀 블러바드–아처 애비뉴–JFK 공항 (Sutphin Blvd–Archer Av–JFK Airport)": {
+    "ko": "서트핀 블러바드–아처 애비뉴–JFK 공항",
+    "en": "Sutphin Blvd–Archer Av–JFK Airport"
+   },
+   "쉽스헤드 베이 (Sheepshead Bay)": {
+    "ko": "쉽스헤드 베이",
+    "en": "Sheepshead Bay"
+   },
+   "스미스–9번가 (Smith–9 Sts)": {
+    "ko": "스미스–9번가",
+    "en": "Smith–9 Sts"
+   },
+   "스프링 스트리트 (4) (Spring St (4))": {
+    "ko": "스프링 스트리트 (4)",
+    "en": "Spring St (4)"
+   },
+   "스프링 스트리트 (A) (Spring St (A))": {
+    "ko": "스프링 스트리트 (A)",
+    "en": "Spring St (A)"
+   },
+   "시티 홀 (City Hall)": {
+    "ko": "시티 홀",
+    "en": "City Hall"
+   },
+   "아스토리아 블러바드 (Astoria Blvd)": {
+    "ko": "아스토리아 블러바드",
+    "en": "Astoria Blvd"
+   },
+   "아스토리아–딧마스 블러바드 (Astoria–Ditmars Blvd)": {
+    "ko": "아스토리아–딧마스 블러바드",
+    "en": "Astoria–Ditmars Blvd"
+   },
+   "아쿠아덕트–노스 콘두이트 애비뉴 (Aqueduct–N Conduit Av)": {
+    "ko": "아쿠아덕트–노스 콘두이트 애비뉴",
+    "en": "Aqueduct–N Conduit Av"
+   },
+   "애비뉴 U (Avenue U)": {
+    "ko": "애비뉴 U",
+    "en": "Avenue U"
+   },
+   "애스터 플레이스 (Astor Pl)": {
+    "ko": "애스터 플레이스",
+    "en": "Astor Pl"
+   },
+   "애크워더크트 레이스트래크 (Aqueduct Racetrack)": {
+    "ko": "아쿠아덕트 레이스트랙",
+    "en": "Aqueduct Racetrack"
+   },
+   "애틀랜틱 애비뉴 (Atlantic Av)": {
+    "ko": "애틀랜틱 애비뉴",
+    "en": "Atlantic Av"
+   },
+   "애틀랜틱 애비뉴–바클레이스 센터 (Atlantic Av–Barclays Ctr)": {
+    "ko": "애틀랜틱 애비뉴–바클레이스 센터",
+    "en": "Atlantic Av–Barclays Ctr"
+   },
+   "앨라배마 애비뉴 (Alabama Av)": {
+    "ko": "앨라배마 애비뉴",
+    "en": "Alabama Av"
+   },
+   "오존 파크–레퍼츠 불러바드 (Ozone Park–Lefferts Blvd)": {
+    "ko": "오존 파크–레퍼츠 블러바드",
+    "en": "Ozone Park–Lefferts Blvd"
+   },
+   "우드론 (Woodlawn)": {
+    "ko": "우드론",
+    "en": "Woodlawn"
+   },
+   "윌슨 애비뉴 (Wilson Av)": {
+    "ko": "윌슨 애비뉴",
+    "en": "Wilson Av"
+   },
+   "유니언 스트리트 (Union St)": {
+    "ko": "유니언 스트리트",
+    "en": "Union St"
+   },
+   "이스턴 파크웨이–브루클린 뮤지엄 (Eastern Pkwy–Brooklyn Museum)": {
+    "ko": "이스턴 파크웨이–브루클린 뮤지엄",
+    "en": "Eastern Pkwy–Brooklyn Museum"
+   },
+   "이스트 105번가 (East 105 St)": {
+    "ko": "이스트 105번가",
+    "en": "East 105 St"
+   },
+   "인우드–207번가 (Inwood–207 St)": {
+    "ko": "인우드–207번가",
+    "en": "Inwood–207 St"
+   },
+   "자메이카 센터–요크 칼리지 (Jamaica Center–York College)": {
+    "ko": "자메이카 센터–요크 칼리지",
+    "en": "Jamaica Center–York College"
+   },
+   "정션 불러바드 (Junction Blvd)": {
+    "ko": "정션 블러바드",
+    "en": "Junction Blvd"
+   },
+   "제이 스트리트–메트로테크 (Jay St–MetroTech)": {
+    "ko": "제이 스트리트–메트로테크",
+    "en": "Jay St–MetroTech"
+   },
+   "제퍼슨 스트리트 (Jefferson St)": {
+    "ko": "제퍼슨 스트리트",
+    "en": "Jefferson St"
+   },
+   "챈시 스트리트 (Chauncey St)": {
+    "ko": "챈시 스트리트",
+    "en": "Chauncey St"
+   },
+   "처치 애비뉴 (B) (Church Av (B))": {
+    "ko": "처치 애비뉴 (B)",
+    "en": "Church Av (B)"
+   },
+   "처치 애비뉴 (G) (Church Av (G))": {
+    "ko": "처치 애비뉴 (G)",
+    "en": "Church Av (G)"
+   },
+   "체임버스 스트리트 (1/A) (Chambers St (1/A))": {
+    "ko": "체임버스 스트리트 (1/A)",
+    "en": "Chambers St (1/A)"
+   },
+   "체임버스 스트리트 (J) (Chambers St (J))": {
+    "ko": "체임버스 스트리트 (J)",
+    "en": "Chambers St (J)"
+   },
+   "카나시–록어웨이 파크웨이 (Canarsie–Rockaway Pkwy)": {
+    "ko": "커나시–락어웨이 파크웨이",
+    "en": "Canarsie–Rockaway Pkwy"
+   },
+   "캐널 스트리트 (1) (Canal St (1))": {
+    "ko": "캐널 스트리트 (1)",
+    "en": "Canal St (1)"
+   },
+   "캐널 스트리트 (4/J/N) (Canal St (4/J/N))": {
+    "ko": "캐널 스트리트 (4/J/N)",
+    "en": "Canal St (4/J/N)"
+   },
+   "캐널 스트리트 (A) (Canal St (A))": {
+    "ko": "캐널 스트리트 (A)",
+    "en": "Canal St (A)"
+   },
+   "캐럴 스트리트 (Carroll St)": {
+    "ko": "캐럴 스트리트",
+    "en": "Carroll St"
+   },
+   "캐시드럴 파크웨이 (110번가) (1) (Cathedral Pkwy (110 St) (1))": {
+    "ko": "캐시드럴 파크웨이 (110번가) (1)",
+    "en": "Cathedral Pkwy (110 St) (1)"
+   },
+   "캐시드럴 파크웨이 (110번가) (A/B) (Cathedral Pkwy (110 St) (A/B))": {
+    "ko": "캐시드럴 파크웨이 (110번가) (A/B)",
+    "en": "Cathedral Pkwy (110 St) (A/B)"
+   },
+   "코니아일랜드–스틸웰 애비뉴 (Coney Island–Stillwell Av)": {
+    "ko": "코니아일랜드–스틸웰 애비뉴",
+    "en": "Coney Island–Stillwell Av"
+   },
+   "코시우슈코 스트리트 (Kosciuszko St)": {
+    "ko": "코시우슈코 스트리트",
+    "en": "Kosciuszko St"
+   },
+   "코트 스퀘어 (Court Sq)": {
+    "ko": "코트 스퀘어",
+    "en": "Court Sq"
+   },
+   "코트 스트리트 (Court St)": {
+    "ko": "코트 스트리트",
+    "en": "Court St"
+   },
+   "코틀랜드 스트리트 (Cortlandt St)": {
+    "ko": "코틀랜드 스트리트",
+    "en": "Cortlandt St"
+   },
+   "퀸즈보로 플라자 (Queensboro Plaza)": {
+    "ko": "퀸즈보로 플라자",
+    "en": "Queensboro Plaza"
+   },
+   "크라운 하이츠–유티카 애비뉴 (Crown Hts–Utica Av)": {
+    "ko": "크라운 하이츠–유티카 애비뉴",
+    "en": "Crown Hts–Utica Av"
+   },
+   "크레슨트 스트리트 (Crescent St)": {
+    "ko": "크레슨트 스트리트",
+    "en": "Crescent St"
+   },
+   "크리스토퍼 스트리트–스톤월 (Christopher St–Stonewall)": {
+    "ko": "크리스토퍼 스트리트–스톤월",
+    "en": "Christopher St–Stonewall"
+   },
+   "클래슨 애비뉴 (Classon Av)": {
+    "ko": "클래슨 애비뉴",
+    "en": "Classon Av"
+   },
+   "클리블랜드 스트리트 (Cleveland St)": {
+    "ko": "클리블랜드 스트리트",
+    "en": "Cleveland St"
+   },
+   "클린턴–워싱턴 애비뉴스 (A) (Clinton–Washington Avs (A))": {
+    "ko": "클린턴–워싱턴 애비뉴스 (A)",
+    "en": "Clinton–Washington Avs (A)"
+   },
+   "클린턴–워싱턴 애비뉴스 (G) (Clinton–Washington Avs (G))": {
+    "ko": "클린턴–워싱턴 애비뉴스 (G)",
+    "en": "Clinton–Washington Avs (G)"
+   },
+   "킹스 하이웨이 (B) (Kings Hwy (B))": {
+    "ko": "킹스 하이웨이 (B)",
+    "en": "Kings Hwy (B)"
+   },
+   "킹스 하이웨이 (N) (Kings Hwy (N))": {
+    "ko": "킹스 하이웨이 (N)",
+    "en": "Kings Hwy (N)"
+   },
+   "킹스브리지 로드 (4) (Kingsbridge Rd (4))": {
+    "ko": "킹스브리지 로드 (4)",
+    "en": "Kingsbridge Rd (4)"
+   },
+   "킹스브리지 로드 (B) (Kingsbridge Rd (B))": {
+    "ko": "킹스브리지 로드 (B)",
+    "en": "Kingsbridge Rd (B)"
+   },
+   "킹스턴–스루프 애비뉴스 (Kingston–Throop Avs)": {
+    "ko": "킹스턴–스루프 애비뉴스",
+    "en": "Kingston–Throop Avs"
+   },
+   "타임스 스퀘어–42번가 (Times Sq–42 St)": {
+    "ko": "타임스 스퀘어–42번가",
+    "en": "Times Sq–42 St"
+   },
+   "트리몬트 애비뉴 (Tremont Av)": {
+    "ko": "트리몬트 애비뉴",
+    "en": "Tremont Av"
+   },
+   "페어 록어웨이–모트 애비뉴 (Far Rockaway–Mott Av)": {
+    "ko": "파 락어웨이–모트 애비뉴",
+    "en": "Far Rockaway–Mott Av"
+   },
+   "포드햄 로드 (4) (Fordham Rd (4))": {
+    "ko": "포드햄 로드 (4)",
+    "en": "Fordham Rd (4)"
+   },
+   "포드햄 로드 (B) (Fordham Rd (B))": {
+    "ko": "포드햄 로드 (B)",
+    "en": "Fordham Rd (B)"
+   },
+   "포트 해밀턴 파크웨이 (G) (Fort Hamilton Pkwy (G))": {
+    "ko": "포트 해밀턴 파크웨이 (G)",
+    "en": "Fort Hamilton Pkwy (G)"
+   },
+   "포트 해밀턴 파크웨이 (N) (Fort Hamilton Pkwy (N))": {
+    "ko": "포트 해밀턴 파크웨이 (N)",
+    "en": "Fort Hamilton Pkwy (N)"
+   },
+   "풀턴 스트리트 (4/A/J) (Fulton St (4/A/J))": {
+    "ko": "풀턴 스트리트 (4/A/J)",
+    "en": "Fulton St (4/A/J)"
+   },
+   "풀턴 스트리트 (G) (Fulton St (G))": {
+    "ko": "풀턴 스트리트 (G)",
+    "en": "Fulton St (G)"
+   },
+   "프랭클린 애비뉴 (Franklin Av)": {
+    "ko": "프랭클린 애비뉴",
+    "en": "Franklin Av"
+   },
+   "프랭클린 애비뉴–메드가 에버스 칼리지 (Franklin Av–Medgar Evers College)": {
+    "ko": "프랭클린 애비뉴–메드거 에버스 칼리지",
+    "en": "Franklin Av–Medgar Evers College"
+   },
+   "프로스펙트 파크 (Prospect Park)": {
+    "ko": "프로스펙트 파크",
+    "en": "Prospect Park"
+   },
+   "프린스 스트리트 (Prince St)": {
+    "ko": "프린스 스트리트",
+    "en": "Prince St"
+   },
+   "플러싱 애비뉴 (G) (Flushing Av (G))": {
+    "ko": "플러싱 애비뉴 (G)",
+    "en": "Flushing Av (G)"
+   },
+   "플러싱 애비뉴 (J) (Flushing Av (J))": {
+    "ko": "플러싱 애비뉴 (J)",
+    "en": "Flushing Av (J)"
+   },
+   "플러싱–메인 스트리트 (Flushing–Main St)": {
+    "ko": "플러싱–메인 스트리트",
+    "en": "Flushing–Main St"
+   },
+   "하우스턴 스트리트 (Houston St)": {
+    "ko": "하우스턴 스트리트",
+    "en": "Houston St"
+   },
+   "하워드 비치–JFK 공항 (Howard Beach–JFK Airport)": {
+    "ko": "하워드 비치–JFK 공항",
+    "en": "Howard Beach–JFK Airport"
+   },
+   "핼시 스트리트 (J) (Halsey St (J))": {
+    "ko": "핼시 스트리트 (J)",
+    "en": "Halsey St (J)"
+   },
+   "핼시 스트리트 (L) (Halsey St (L))": {
+    "ko": "핼시 스트리트 (L)",
+    "en": "Halsey St (L)"
+   },
+   "헌터스 포인트 애비뉴 (Hunters Point Av)": {
+    "ko": "헌터스 포인트 애비뉴",
+    "en": "Hunters Point Av"
+   },
+   "호이트–셔머혼 스트리츠 (Hoyt–Schermerhorn Sts)": {
+    "ko": "호이트–셔머혼 스트리츠",
+    "en": "Hoyt–Schermerhorn Sts"
+   },
+   "화이트홀 스트리트–사우스 페리 (Whitehall St–South Ferry)": {
+    "ko": "화이트홀 스트리트–사우스 페리",
+    "en": "Whitehall St–South Ferry"
+   },
+   "휴스 스트리트 (Hewes St)": {
+    "ko": "휴스 스트리트",
+    "en": "Hewes St"
+   }
+  },
+  "london": {
+   "가스펠 오크 (Gospel Oak)": {
+    "ko": "가스펠 오크",
+    "en": "Gospel Oak"
+   },
+   "개트윅 공항 (Gatwick Airport)": {
+    "ko": "개트윅 공항",
+    "en": "Gatwick Airport"
+   },
+   "갠츠 힐 (Gants Hill)": {
+    "ko": "갠츠 힐",
+    "en": "Gants Hill"
+   },
+   "갤리언즈 리치 (Gallions Reach)": {
+    "ko": "갤리언즈 리치",
+    "en": "Gallions Reach"
+   },
+   "거너스버리 (Gunnersbury)": {
+    "ko": "거너스버리",
+    "en": "Gunnersbury"
+   },
+   "골더스 그린 (Golders Green)": {
+    "ko": "골더스 그린",
+    "en": "Golders Green"
+   },
+   "골드호크 로드 (Goldhawk Road)": {
+    "ko": "골드호크 로드",
+    "en": "Goldhawk Road"
+   },
+   "구지 스트리트 (Goodge Street)": {
+    "ko": "구지 스트리트",
+    "en": "Goodge Street"
+   },
+   "그레이트 포틀랜드 스트리트 (Great Portland Street)": {
+    "ko": "그레이트 포틀랜드 스트리트",
+    "en": "Great Portland Street"
+   },
+   "그레인지 힐 (Grange Hill)": {
+    "ko": "그레인지 힐",
+    "en": "Grange Hill"
+   },
+   "그리니치 (Greenwich)": {
+    "ko": "그리니치",
+    "en": "Greenwich"
+   },
+   "그린퍼드 (Greenford)": {
+    "ko": "그린퍼드",
+    "en": "Greenford"
+   },
+   "나인 엘름스 (Nine Elms)": {
+    "ko": "나인 엘름스",
+    "en": "Nine Elms"
+   },
+   "노솔트 (Northolt)": {
+    "ko": "노솔트",
+    "en": "Northolt"
+   },
+   "노스 웸블리 (North Wembley)": {
+    "ko": "노스 웸블리",
+    "en": "North Wembley"
+   },
+   "노스 일링 (North Ealing)": {
+    "ko": "노스 일링",
+    "en": "North Ealing"
+   },
+   "노스 해로우 (North Harrow)": {
+    "ko": "노스 해로우",
+    "en": "North Harrow"
+   },
+   "노스우드 (Northwood)": {
+    "ko": "노스우드",
+    "en": "Northwood"
+   },
+   "노스우드 힐즈 (Northwood Hills)": {
+    "ko": "노스우드 힐즈",
+    "en": "Northwood Hills"
+   },
+   "노스윅 파크 (Northwick Park)": {
+    "ko": "노스윅 파크",
+    "en": "Northwick Park"
+   },
+   "노우드 정션 (Norwood Junction)": {
+    "ko": "노우드 정션",
+    "en": "Norwood Junction"
+   },
+   "뉴버리 파크 (Newbury Park)": {
+    "ko": "뉴버리 파크",
+    "en": "Newbury Park"
+   },
+   "뉴크로스 (New Cross Station)": {
+    "ko": "뉴크로스",
+    "en": "New Cross Station"
+   },
+   "뉴크로스 게이트 (New Cross Gate)": {
+    "ko": "뉴크로스 게이트",
+    "en": "New Cross Gate"
+   },
+   "다거넘 이스트 (Dagenham East)": {
+    "ko": "다거넘 이스트",
+    "en": "Dagenham East"
+   },
+   "다거넘 히스웨이 (Dagenham Heathway)": {
+    "ko": "다거넘 히스웨이",
+    "en": "Dagenham Heathway"
+   },
+   "달스턴 정션 (Dalston Junction)": {
+    "ko": "달스턴 정션",
+    "en": "Dalston Junction"
+   },
+   "달스턴 킹스랜드 (Dalston Kingsland)": {
+    "ko": "달스턴 킹스랜드",
+    "en": "Dalston Kingsland"
+   },
+   "데번즈 로드 (Devons Road)": {
+    "ko": "데번즈 로드",
+    "en": "Devons Road"
+   },
+   "덴마크 힐 (Denmark Hill)": {
+    "ko": "덴마크 힐",
+    "en": "Denmark Hill"
+   },
+   "뎁트퍼드 브리지 (Deptford Bridge)": {
+    "ko": "뎁트퍼드 브리지",
+    "en": "Deptford Bridge"
+   },
+   "라드브로크 그로브 (Ladbroke Grove)": {
+    "ko": "라드브로크 그로브",
+    "en": "Ladbroke Grove"
+   },
+   "라이슬립 (Ruislip)": {
+    "ko": "라이슬립",
+    "en": "Ruislip"
+   },
+   "라이슬립 가든스 (Ruislip Gardens)": {
+    "ko": "라이슬립 가든스",
+    "en": "Ruislip Gardens"
+   },
+   "라이슬립 매너 (Ruislip Manor)": {
+    "ko": "라이슬립 매너",
+    "en": "Ruislip Manor"
+   },
+   "라임하우스 (Limehouse)": {
+    "ko": "라임하우스",
+    "en": "Limehouse"
+   },
+   "라티머 로드 (Latimer Road)": {
+    "ko": "라티머 로드",
+    "en": "Latimer Road"
+   },
+   "램버스 노스 (Lambeth North)": {
+    "ko": "램버스 노스",
+    "en": "Lambeth North"
+   },
+   "랭던 파크 (Langdon Park)": {
+    "ko": "랭던 파크",
+    "en": "Langdon Park"
+   },
+   "런던 시티 공항 (London City Airport)": {
+    "ko": "런던 시티 공항",
+    "en": "London City Airport"
+   },
+   "런던 필즈 (London Fields)": {
+    "ko": "런던 필즈",
+    "en": "London Fields"
+   },
+   "레드브리지 (Redbridge)": {
+    "ko": "레드브리지",
+    "en": "Redbridge"
+   },
+   "레이너즈 레인 (Rayners Lane)": {
+    "ko": "레이너즈 레인",
+    "en": "Rayners Lane"
+   },
+   "레이븐스코트 파크 (Ravenscourt Park)": {
+    "ko": "레이븐스코트 파크",
+    "en": "Ravenscourt Park"
+   },
+   "레이턴 미들랜드 로드 (Leyton Midland Road)": {
+    "ko": "레이턴 미들랜드 로드",
+    "en": "Leyton Midland Road"
+   },
+   "레이턴스톤 하이 로드 (Leytonstone High Road)": {
+    "ko": "레이턴스톤 하이 로드",
+    "en": "Leytonstone High Road"
+   },
+   "렉터리 로드 (Rectory Road)": {
+    "ko": "렉터리 로드",
+    "en": "Rectory Road"
+   },
+   "로더하이드 (Rotherhithe)": {
+    "ko": "로더하이드",
+    "en": "Rotherhithe"
+   },
+   "로딩 밸리 (Roding Valley)": {
+    "ko": "로딩 밸리",
+    "en": "Roding Valley"
+   },
+   "로얄 알버트 (Royal Albert)": {
+    "ko": "로얄 알버트",
+    "en": "Royal Albert"
+   },
+   "로열 빅토리아 (Royal Victoria)": {
+    "ko": "로열 빅토리아",
+    "en": "Royal Victoria"
+   },
+   "로열 오크 (Royal Oak)": {
+    "ko": "로열 오크",
+    "en": "Royal Oak"
+   },
+   "루이셤 (Lewisham)": {
+    "ko": "루이셤",
+    "en": "Lewisham"
+   },
+   "리젠트 파크 (Regent's Park)": {
+    "ko": "리젠트 파크",
+    "en": "Regent's Park"
+   },
+   "리치몬드 (Richmond)": {
+    "ko": "리치몬드",
+    "en": "Richmond"
+   },
+   "릭먼즈워스 (Rickmansworth)": {
+    "ko": "릭먼즈워스",
+    "en": "Rickmansworth"
+   },
+   "말리본 (Marylebone)": {
+    "ko": "말리본",
+    "en": "Marylebone"
+   },
+   "맨션 하우스 (Mansion House)": {
+    "ko": "맨션 하우스",
+    "en": "Mansion House"
+   },
+   "머드슈트 (Mudchute)": {
+    "ko": "머드슈트",
+    "en": "Mudchute"
+   },
+   "메이다 베일 (Maida Vale)": {
+    "ko": "메이다 베일",
+    "en": "Maida Vale"
+   },
+   "모뉴먼트 (Monument)": {
+    "ko": "모뉴먼트",
+    "en": "Monument"
+   },
+   "모닝턴 크레센트 (Mornington Crescent)": {
+    "ko": "모닝턴 크레센트",
+    "en": "Mornington Crescent"
+   },
+   "모든 (Morden)": {
+    "ko": "모든",
+    "en": "Morden"
+   },
+   "무어 파크 (Moor Park)": {
+    "ko": "무어 파크",
+    "en": "Moor Park"
+   },
+   "무어게이트 (Moorgate)": {
+    "ko": "무어게이트",
+    "en": "Moorgate"
+   },
+   "밀 힐 이스트 (Mill Hill East)": {
+    "ko": "밀 힐 이스트",
+    "en": "Mill Hill East"
+   },
+   "바비칸 (Barbican)": {
+    "ko": "바비칸",
+    "en": "Barbican"
+   },
+   "바킹 (Barking)": {
+    "ko": "바킹",
+    "en": "Barking"
+   },
+   "바킹 리버사이드 (Barking Riverside)": {
+    "ko": "바킹 리버사이드",
+    "en": "Barking Riverside"
+   },
+   "바킹사이드 (Barkingside)": {
+    "ko": "바킹사이드",
+    "en": "Barkingside"
+   },
+   "발럼 (Balham)": {
+    "ko": "발럼",
+    "en": "Balham"
+   },
+   "배터시 파워 스테이션 (Battersea Power Station)": {
+    "ko": "배터시 파워 스테이션",
+    "en": "Battersea Power Station"
+   },
+   "번트 오크 (Burnt Oak)": {
+    "ko": "번트 오크",
+    "en": "Burnt Oak"
+   },
+   "베이즈워터 (Bayswater)": {
+    "ko": "베이즈워터",
+    "en": "Bayswater"
+   },
+   "벡턴 (Beckton)": {
+    "ko": "벡턴",
+    "en": "Beckton"
+   },
+   "벡턴 파크 (Beckton Park)": {
+    "ko": "벡턴 파크",
+    "en": "Beckton Park"
+   },
+   "벨사이즈 파크 (Belsize Park)": {
+    "ko": "벨사이즈 파크",
+    "en": "Belsize Park"
+   },
+   "보로 (Borough)": {
+    "ko": "보로",
+    "en": "Borough"
+   },
+   "보우 로드 (Bow Road)": {
+    "ko": "보우 로드",
+    "en": "Bow Road"
+   },
+   "보우 처치 (Bow Church)": {
+    "ko": "보우 처치",
+    "en": "Bow Church"
+   },
+   "부쉬 (Bushey)": {
+    "ko": "부쉬",
+    "en": "Bushey"
+   },
+   "부시 힐 파크 (Bush Hill Park)": {
+    "ko": "부시 힐 파크",
+    "en": "Bush Hill Park"
+   },
+   "브렌트 크로스 (Brent Cross)": {
+    "ko": "브렌트 크로스",
+    "en": "Brent Cross"
+   },
+   "브록리 (Brockley)": {
+    "ko": "브록리",
+    "en": "Brockley"
+   },
+   "브론즈버리 (Brondesbury)": {
+    "ko": "브론즈버리",
+    "en": "Brondesbury"
+   },
+   "브론즈버리 파크 (Brondesbury Park)": {
+    "ko": "브론즈버리 파크",
+    "en": "Brondesbury Park"
+   },
+   "브롬리-바이-보우 (Bromley-by-Bow)": {
+    "ko": "브롬리-바이-보우",
+    "en": "Bromley-by-Bow"
+   },
+   "브루스 그로브 (Bruce Grove)": {
+    "ko": "브루스 그로브",
+    "en": "Bruce Grove"
+   },
+   "블랙월 (Blackwall)": {
+    "ko": "블랙월",
+    "en": "Blackwall"
+   },
+   "블랙프라이어스 (Blackfriars)": {
+    "ko": "블랙프라이어스",
+    "en": "Blackfriars"
+   },
+   "비컨트리 (Becontree)": {
+    "ko": "비컨트리",
+    "en": "Becontree"
+   },
+   "사우스 라이슬립 (South Ruislip)": {
+    "ko": "사우스 라이슬립",
+    "en": "South Ruislip"
+   },
+   "사우스 액턴 (South Acton)": {
+    "ko": "사우스 액턴",
+    "en": "South Acton"
+   },
+   "사우스 윔블던 (South Wimbledon)": {
+    "ko": "사우스 윔블던",
+    "en": "South Wimbledon"
+   },
+   "사우스 켄턴 (South Kenton)": {
+    "ko": "사우스 켄턴",
+    "en": "South Kenton"
+   },
+   "사우스 키 (South Quay)": {
+    "ko": "사우스 키",
+    "en": "South Quay"
+   },
+   "사우스 토트넘 (South Tottenham)": {
+    "ko": "사우스 토트넘",
+    "en": "South Tottenham"
+   },
+   "사우스 해로우 (South Harrow)": {
+    "ko": "사우스 해로우",
+    "en": "South Harrow"
+   },
+   "사우스 햄스테드 (South Hampstead)": {
+    "ko": "사우스 햄스테드",
+    "en": "South Hampstead"
+   },
+   "사우스버리 (Southbury)": {
+    "ko": "사우스버리",
+    "en": "Southbury"
+   },
+   "사우스필즈 (Southfields)": {
+    "ko": "사우스필즈",
+    "en": "Southfields"
+   },
+   "사이프러스 (Cyprus)": {
+    "ko": "사이프러스",
+    "en": "Cyprus"
+   },
+   "섀드웰 (Shadwell)": {
+    "ko": "섀드웰",
+    "en": "Shadwell"
+   },
+   "섀퍼즈 부시 마켓 (Shepherd's Bush Market)": {
+    "ko": "셰퍼즈 부시 마켓",
+    "en": "Shepherd's Bush Market"
+   },
+   "서드버리 타운 (Sudbury Town)": {
+    "ko": "서드버리 타운",
+    "en": "Sudbury Town"
+   },
+   "서드버리 힐 (Sudbury Hill)": {
+    "ko": "서드버리 힐",
+    "en": "Sudbury Hill"
+   },
+   "서리 키즈 (Surrey Quays)": {
+    "ko": "서리 키즈",
+    "en": "Surrey Quays"
+   },
+   "세인트 제임스 스트리트 (St James Street)": {
+    "ko": "세인트 제임스 스트리트",
+    "en": "St James Street"
+   },
+   "세인트 제임스 파크 (St James's Park)": {
+    "ko": "세인트 제임스 파크",
+    "en": "St James's Park"
+   },
+   "셰퍼즈 부시 (Shepherds Bush)": {
+    "ko": "셰퍼즈 부시",
+    "en": "Shepherds Bush"
+   },
+   "쇼디치 하이 스트리트 (Shoreditch High Street)": {
+    "ko": "쇼디치 하이 스트리트",
+    "en": "Shoreditch High Street"
+   },
+   "스타 레인 (Star Lane)": {
+    "ko": "스타 레인",
+    "en": "Star Lane"
+   },
+   "스탬퍼드 힐 (Stamford Hill)": {
+    "ko": "스탬퍼드 힐",
+    "en": "Stamford Hill"
+   },
+   "스템퍼드 브룩 (Stamford Brook)": {
+    "ko": "스탬퍼드 브룩",
+    "en": "Stamford Brook"
+   },
+   "스텝니 그린 (Stepney Green)": {
+    "ko": "스텝니 그린",
+    "en": "Stepney Green"
+   },
+   "스토크 뉴잉턴 (Stoke Newington)": {
+    "ko": "스토크 뉴잉턴",
+    "en": "Stoke Newington"
+   },
+   "스톤브릿지 파크 (Stonebridge Park)": {
+    "ko": "스톤브리지 파크",
+    "en": "Stonebridge Park"
+   },
+   "스트랫퍼드 인터내셔널 (Stratford International)": {
+    "ko": "스트랫퍼드 인터내셔널",
+    "en": "Stratford International"
+   },
+   "스트랫퍼드 하이 스트리트 (Stratford High Street)": {
+    "ko": "스트랫퍼드 하이 스트리트",
+    "en": "Stratford High Street"
+   },
+   "슬론 스퀘어 (Sloane Square)": {
+    "ko": "슬론 스퀘어",
+    "en": "Sloane Square"
+   },
+   "시드넘 (Sydenham)": {
+    "ko": "시드넘",
+    "en": "Sydenham"
+   },
+   "시벌즈 그로브 (Theobalds Grove)": {
+    "ko": "시벌즈 그로브",
+    "en": "Theobalds Grove"
+   },
+   "실버 스트리트 (Silver Street)": {
+    "ko": "실버 스트리트",
+    "en": "Silver Street"
+   },
+   "아너 오크 파크 (Honor Oak Park)": {
+    "ko": "아너 오크 파크",
+    "en": "Honor Oak Park"
+   },
+   "아머셤 (Amersham)": {
+    "ko": "아머셤",
+    "en": "Amersham"
+   },
+   "아일랜드 가든스 (Island Gardens)": {
+    "ko": "아일랜드 가든스",
+    "en": "Island Gardens"
+   },
+   "아치웨이 (Archway)": {
+    "ko": "아치웨이",
+    "en": "Archway"
+   },
+   "알퍼톤 (Alperton)": {
+    "ko": "알퍼톤",
+    "en": "Alperton"
+   },
+   "애널리 (Anerley)": {
+    "ko": "애널리",
+    "en": "Anerley"
+   },
+   "애비 로드 (Abbey Road)": {
+    "ko": "애비 로드",
+    "en": "Abbey Road"
+   },
+   "액턴 센트럴 (Acton Central)": {
+    "ko": "액턴 센트럴",
+    "en": "Acton Central"
+   },
+   "어퍼 홀로웨이 (Upper Holloway)": {
+    "ko": "어퍼 홀로웨이",
+    "en": "Upper Holloway"
+   },
+   "억스브리지 (Uxbridge)": {
+    "ko": "억스브리지",
+    "en": "Uxbridge"
+   },
+   "업니 (Upney)": {
+    "ko": "업니",
+    "en": "Upney"
+   },
+   "업민스터 (Upminster)": {
+    "ko": "업민스터",
+    "en": "Upminster"
+   },
+   "업민스터 브리지 (Upminster Bridge)": {
+    "ko": "업민스터 브리지",
+    "en": "Upminster Bridge"
+   },
+   "업톤 파크 (Upton Park)": {
+    "ko": "업톤 파크",
+    "en": "Upton Park"
+   },
+   "에드먼턴 그린 (Edmonton Green)": {
+    "ko": "에드먼턴 그린",
+    "en": "Edmonton Green"
+   },
+   "에머슨 파크 (Emerson Park)": {
+    "ko": "에머슨 파크",
+    "en": "Emerson Park"
+   },
+   "에지웨어 (Edgware)": {
+    "ko": "에지웨어",
+    "en": "Edgware"
+   },
+   "에지웨어 로드 (Edgware Road (Bakerloo))": {
+    "ko": "에지웨어 로드",
+    "en": "Edgware Road (Bakerloo)"
+   },
+   "에지웨어 로드 (Edgware Road)": {
+    "ko": "에지웨어 로드",
+    "en": "Edgware Road"
+   },
+   "엔젤 (Angel)": {
+    "ko": "엔젤",
+    "en": "Angel"
+   },
+   "엔필드 타운 (Enfield Town)": {
+    "ko": "엔필드 타운",
+    "en": "Enfield Town"
+   },
+   "엘름 파크 (Elm Park)": {
+    "ko": "엘름 파크",
+    "en": "Elm Park"
+   },
+   "엘리펀트 & 캐슬 (Elephant & Castle)": {
+    "ko": "엘리펀트 & 캐슬",
+    "en": "Elephant & Castle"
+   },
+   "엘버슨 로드 (Elverson Road)": {
+    "ko": "엘버슨 로드",
+    "en": "Elverson Road"
+   },
+   "오벌 (Oval)": {
+    "ko": "오벌",
+    "en": "Oval"
+   },
+   "올 세인츠 (All Saints)": {
+    "ko": "올 세인츠",
+    "en": "All Saints"
+   },
+   "올드 스트리트 (Old Street)": {
+    "ko": "올드 스트리트",
+    "en": "Old Street"
+   },
+   "올드게이트 (Aldgate)": {
+    "ko": "올드게이트",
+    "en": "Aldgate"
+   },
+   "올드게이트 이스트 (Aldgate East)": {
+    "ko": "올드게이트 이스트",
+    "en": "Aldgate East"
+   },
+   "와핑 (Wapping)": {
+    "ko": "와핑",
+    "en": "Wapping"
+   },
+   "완스테드 파크 (Wanstead Park)": {
+    "ko": "완스테드 파크",
+    "en": "Wanstead Park"
+   },
+   "완즈워스 로드 (Wandsworth Road)": {
+    "ko": "완즈워스 로드",
+    "en": "Wandsworth Road"
+   },
+   "왓포드 (Watford)": {
+    "ko": "왓포드",
+    "en": "Watford"
+   },
+   "왓포드 정션 (Watford Junction)": {
+    "ko": "왓포드 정션",
+    "en": "Watford Junction"
+   },
+   "왓포드 하이 스트리트 (Watford High Street)": {
+    "ko": "왓포드 하이 스트리트",
+    "en": "Watford High Street"
+   },
+   "우드 레인 (Wood Lane)": {
+    "ko": "우드 레인",
+    "en": "Wood Lane"
+   },
+   "우드 스트리트 (Wood Street)": {
+    "ko": "우드 스트리트",
+    "en": "Wood Street"
+   },
+   "우드그랜지 파크 (Woodgrange Park)": {
+    "ko": "우드그랜지 파크",
+    "en": "Woodgrange Park"
+   },
+   "우드사이드 파크 (Woodside Park)": {
+    "ko": "우드사이드 파크",
+    "en": "Woodside Park"
+   },
+   "울리치 아스널 (Woolwich Arsenal)": {
+    "ko": "울리치 아스널",
+    "en": "Woolwich Arsenal"
+   },
+   "워윅 애비뉴 (Warwick Avenue)": {
+    "ko": "워윅 애비뉴",
+    "en": "Warwick Avenue"
+   },
+   "원스테드 (Wanstead)": {
+    "ko": "원스테드",
+    "en": "Wanstead"
+   },
+   "월섬스토 퀸즈 로드 (Walthamstow Queens Road)": {
+    "ko": "월섬스토 퀸즈 로드",
+    "en": "Walthamstow Queens Road"
+   },
+   "웨스트 라이슬립 (West Ruislip)": {
+    "ko": "웨스트 라이슬립",
+    "en": "West Ruislip"
+   },
+   "웨스트 브롬튼 (West Brompton)": {
+    "ko": "웨스트 브롬튼",
+    "en": "West Brompton"
+   },
+   "웨스트 실버타운 (West Silvertown)": {
+    "ko": "웨스트 실버타운",
+    "en": "West Silvertown"
+   },
+   "웨스트 인디아 키 (West India Quay)": {
+    "ko": "웨스트 인디아 키",
+    "en": "West India Quay"
+   },
+   "웨스트 켄싱턴 (West Kensington)": {
+    "ko": "웨스트 켄싱턴",
+    "en": "West Kensington"
+   },
+   "웨스트 크로이든 (West Croydon)": {
+    "ko": "웨스트 크로이든",
+    "en": "West Croydon"
+   },
+   "웨스트 핀칠리 (West Finchley)": {
+    "ko": "웨스트 핀츨리",
+    "en": "West Finchley"
+   },
+   "웨스트 해로우 (West Harrow)": {
+    "ko": "웨스트 해로우",
+    "en": "West Harrow"
+   },
+   "웨스트본 파크 (Westbourne Park)": {
+    "ko": "웨스트본 파크",
+    "en": "Westbourne Park"
+   },
+   "웨스트페리 (Westferry)": {
+    "ko": "웨스트페리",
+    "en": "Westferry"
+   },
+   "웸블리 센트럴 (Wembley Central)": {
+    "ko": "웸블리 센트럴",
+    "en": "Wembley Central"
+   },
+   "윌즈던 정션 (Willesden Junction)": {
+    "ko": "윌즈던 정션",
+    "en": "Willesden Junction"
+   },
+   "윔블던 (Wimbledon)": {
+    "ko": "윔블던",
+    "en": "Wimbledon"
+   },
+   "윔블던 파크 (Wimbledon Park)": {
+    "ko": "윔블던 파크",
+    "en": "Wimbledon Park"
+   },
+   "유스턴 스퀘어 (Euston Square)": {
+    "ko": "유스턴 스퀘어",
+    "en": "Euston Square"
+   },
+   "이스트 인디아 (East India)": {
+    "ko": "이스트 인디아",
+    "en": "East India"
+   },
+   "이스트 퍼트니 (East Putney)": {
+    "ko": "이스트 퍼트니",
+    "en": "East Putney"
+   },
+   "이스트 핀칠리 (East Finchley)": {
+    "ko": "이스트 핀츨리",
+    "en": "East Finchley"
+   },
+   "이스트 햄 (East Ham)": {
+    "ko": "이스트 햄",
+    "en": "East Ham"
+   },
+   "이스트코트 (Eastcote)": {
+    "ko": "이스트코트",
+    "en": "Eastcote"
+   },
+   "이크넘 (Ickenham)": {
+    "ko": "이크넘",
+    "en": "Ickenham"
+   },
+   "일링 커먼 (Ealing Common)": {
+    "ko": "일링 커먼",
+    "en": "Ealing Common"
+   },
+   "임뱅크먼트 (Embankment)": {
+    "ko": "임뱅크먼트",
+    "en": "Embankment"
+   },
+   "임피리얼 워프 (Imperial Wharf)": {
+    "ko": "임피리얼 워프",
+    "en": "Imperial Wharf"
+   },
+   "찰폰트 & 라티머 (Chalfont & Latimer)": {
+    "ko": "찰폰트 & 라티머",
+    "en": "Chalfont & Latimer"
+   },
+   "채링 크로스 (Charing Cross)": {
+    "ko": "채링 크로스",
+    "en": "Charing Cross"
+   },
+   "채셤 (Chesham)": {
+    "ko": "채셤",
+    "en": "Chesham"
+   },
+   "체션트 (Cheshunt)": {
+    "ko": "체션트",
+    "en": "Cheshunt"
+   },
+   "초크 팜 (Chalk Farm)": {
+    "ko": "초크 팜",
+    "en": "Chalk Farm"
+   },
+   "촐리우드 (Chorleywood)": {
+    "ko": "촐리우드",
+    "en": "Chorleywood"
+   },
+   "치그웰 (Chigwell)": {
+    "ko": "치그웰",
+    "en": "Chigwell"
+   },
+   "치즈윅 파크 (Chiswick Park)": {
+    "ko": "치즈윅 파크",
+    "en": "Chiswick Park"
+   },
+   "칭퍼드 (Chingford)": {
+    "ko": "칭퍼드",
+    "en": "Chingford"
+   },
+   "카펜더즈 파크 (Carpenders Park)": {
+    "ko": "카펜더즈 파크",
+    "en": "Carpenders Park"
+   },
+   "칼레도니언 로드 & 반즈버리 (Caledonian Road & Barnsbury)": {
+    "ko": "칼레도니언 로드 & 반즈버리",
+    "en": "Caledonian Road & Barnsbury"
+   },
+   "캐넌버리 (Canonbury)": {
+    "ko": "캐넌버리",
+    "en": "Canonbury"
+   },
+   "캐논 스트리트 (Cannon Street)": {
+    "ko": "캐논 스트리트",
+    "en": "Cannon Street"
+   },
+   "캠던 로드 (Camden Road)": {
+    "ko": "캠던 로드",
+    "en": "Camden Road"
+   },
+   "캠든 타운 (Camden Town)": {
+    "ko": "캠든 타운",
+    "en": "Camden Town"
+   },
+   "커티 삭 (Cutty Sark)": {
+    "ko": "커티 삭",
+    "en": "Cutty Sark"
+   },
+   "케닝턴 (Kennington)": {
+    "ko": "케닝턴",
+    "en": "Kennington"
+   },
+   "케임브리지 히스 (Cambridge Heath)": {
+    "ko": "케임브리지 히스",
+    "en": "Cambridge Heath"
+   },
+   "켄싱턴 (올림피아) (Kensington (Olympia))": {
+    "ko": "켄싱턴 (올림피아)",
+    "en": "Kensington (Olympia)"
+   },
+   "켄절 그린 (Kensal Green)": {
+    "ko": "켄설 그린",
+    "en": "Kensal Green"
+   },
+   "켄절 라이즈 (Kensal Rise)": {
+    "ko": "켄설 라이즈",
+    "en": "Kensal Rise"
+   },
+   "켄턴 (Kenton)": {
+    "ko": "켄턴",
+    "en": "Kenton"
+   },
+   "켄티시 타운 (Kentish Town)": {
+    "ko": "켄티시 타운",
+    "en": "Kentish Town"
+   },
+   "켄티시 타운 웨스트 (Kentish Town West)": {
+    "ko": "켄티시 타운 웨스트",
+    "en": "Kentish Town West"
+   },
+   "콜리어스 우드 (Colliers Wood)": {
+    "ko": "콜리어스 우드",
+    "en": "Colliers Wood"
+   },
+   "콜린데일 (Colindale)": {
+    "ko": "콜린데일",
+    "en": "Colindale"
+   },
+   "퀸즈 로드 페컴 (Queens Road Peckham)": {
+    "ko": "퀸즈 로드 페컴",
+    "en": "Queens Road Peckham"
+   },
+   "퀸즈 파크 (Queen's Park)": {
+    "ko": "퀸즈 파크",
+    "en": "Queen's Park"
+   },
+   "큐 가든 (Kew Gardens)": {
+    "ko": "큐 가든",
+    "en": "Kew Gardens"
+   },
+   "크라우치 힐 (Crouch Hill)": {
+    "ko": "크라우치 힐",
+    "en": "Crouch Hill"
+   },
+   "크로스하버 (Crossharbour)": {
+    "ko": "크로스하버",
+    "en": "Crossharbour"
+   },
+   "크록슬리 (Croxley)": {
+    "ko": "크록슬리",
+    "en": "Croxley"
+   },
+   "크리스털 팰리스 (Crystal Palace)": {
+    "ko": "크리스털 팰리스",
+    "en": "Crystal Palace"
+   },
+   "클래펌 노스 (Clapham North)": {
+    "ko": "클래펌 노스",
+    "en": "Clapham North"
+   },
+   "클래펌 사우스 (Clapham South)": {
+    "ko": "클래펌 사우스",
+    "en": "Clapham South"
+   },
+   "클래펌 커먼 (Clapham Common)": {
+    "ko": "클래펌 커먼",
+    "en": "Clapham Common"
+   },
+   "클래펌 하이 스트리트 (Clapham High Street)": {
+    "ko": "클래펌 하이 스트리트",
+    "en": "Clapham High Street"
+   },
+   "클래펌정션 (Clapham Junction)": {
+    "ko": "클래펌 정션",
+    "en": "Clapham Junction"
+   },
+   "클랩턴 (Clapton)": {
+    "ko": "클랩턴",
+    "en": "Clapton"
+   },
+   "킬번 파크 (Kilburn Park)": {
+    "ko": "킬번 파크",
+    "en": "Kilburn Park"
+   },
+   "킬번 하이 로드 (Kilburn High Road)": {
+    "ko": "킬번 하이 로드",
+    "en": "Kilburn High Road"
+   },
+   "킹 조지 5세 (King George V)": {
+    "ko": "킹 조지 5세",
+    "en": "King George V"
+   },
+   "타워 게이트웨이 (Tower Gateway)": {
+    "ko": "타워 게이트웨이",
+    "en": "Tower Gateway"
+   },
+   "타워 힐 (Tower Hill)": {
+    "ko": "타워 힐",
+    "en": "Tower Hill"
+   },
+   "터키 스트리트 (Turkey Street)": {
+    "ko": "터키 스트리트",
+    "en": "Turkey Street"
+   },
+   "터프널 파크 (Tufnell Park)": {
+    "ko": "터프널 파크",
+    "en": "Tufnell Park"
+   },
+   "템플 (Temple)": {
+    "ko": "템플",
+    "en": "Temple"
+   },
+   "토터리지 & 웻스톤 (Totteridge & Whetstone)": {
+    "ko": "토터리지 & 웻스톤",
+    "en": "Totteridge & Whetstone"
+   },
+   "투팅 벡 (Tooting Bec)": {
+    "ko": "투팅 벡",
+    "en": "Tooting Bec"
+   },
+   "투팅 브로드웨이 (Tooting Broadway)": {
+    "ko": "투팅 브로드웨이",
+    "en": "Tooting Broadway"
+   },
+   "파슨스 그린 (Parsons Green)": {
+    "ko": "파슨스 그린",
+    "en": "Parsons Green"
+   },
+   "파크 로열 (Park Royal)": {
+    "ko": "파크 로열",
+    "en": "Park Royal"
+   },
+   "페리베일 (Perivale)": {
+    "ko": "페리베일",
+    "en": "Perivale"
+   },
+   "페어로프 (Fairlop)": {
+    "ko": "페어롭",
+    "en": "Fairlop"
+   },
+   "페컴 라이 (Peckham Rye)": {
+    "ko": "페컴 라이",
+    "en": "Peckham Rye"
+   },
+   "펜지 웨스트 (Penge West)": {
+    "ko": "펜지 웨스트",
+    "en": "Penge West"
+   },
+   "포리스트 힐 (Forest Hill)": {
+    "ko": "포리스트 힐",
+    "en": "Forest Hill"
+   },
+   "포플러 (Poplar)": {
+    "ko": "포플러",
+    "en": "Poplar"
+   },
+   "푸딩 밀 레인 (Pudding Mill Lane)": {
+    "ko": "푸딩 밀 레인",
+    "en": "Pudding Mill Lane"
+   },
+   "푸트니 브리지 (Putney Bridge)": {
+    "ko": "푸트니 브리지",
+    "en": "Putney Bridge"
+   },
+   "푼툰 독 (Pontoon Dock)": {
+    "ko": "푼툰 독",
+    "en": "Pontoon Dock"
+   },
+   "풀럼 브로드웨이 (Fulham Broadway)": {
+    "ko": "풀럼 브로드웨이",
+    "en": "Fulham Broadway"
+   },
+   "프레스턴 로드 (Preston Road)": {
+    "ko": "프레스턴 로드",
+    "en": "Preston Road"
+   },
+   "프린스 리젠트 (Prince Regent)": {
+    "ko": "프린스 리젠트",
+    "en": "Prince Regent"
+   },
+   "플라이스토우 (Plaistow)": {
+    "ko": "플라이스토우",
+    "en": "Plaistow"
+   },
+   "피너 (Pinner)": {
+    "ko": "피너",
+    "en": "Pinner"
+   },
+   "핀츨리 로드 & 프로그널 (Finchley Road & Frognal)": {
+    "ko": "핀츨리 로드 & 프로그널",
+    "en": "Finchley Road & Frognal"
+   },
+   "핀칠리 센트럴 (Finchley Central)": {
+    "ko": "핀츨리 센트럴",
+    "en": "Finchley Central"
+   },
+   "하이 바넷 (High Barnet)": {
+    "ko": "하이 바넷",
+    "en": "High Barnet"
+   },
+   "하이 스트리트 켄싱턴 (High Street Kensington)": {
+    "ko": "하이 스트리트 켄싱턴",
+    "en": "High Street Kensington"
+   },
+   "하이게이트 (Highgate)": {
+    "ko": "하이게이트",
+    "en": "Highgate"
+   },
+   "하이엄스 파크 (Highams Park)": {
+    "ko": "하이엄스 파크",
+    "en": "Highams Park"
+   },
+   "할즈덴 (Harlesden)": {
+    "ko": "할즈덴",
+    "en": "Harlesden"
+   },
+   "해거스턴 (Haggerston)": {
+    "ko": "해거스턴",
+    "en": "Haggerston"
+   },
+   "해로우 & 윌드스턴 (Harrow & Wealdstone)": {
+    "ko": "해로우 & 윌드스턴",
+    "en": "Harrow & Wealdstone"
+   },
+   "해로우-온-더-힐 (Harrow-on-the-Hill)": {
+    "ko": "해로우-온-더-힐",
+    "en": "Harrow-on-the-Hill"
+   },
+   "해링게이 그린 레인즈 (Harringay Green Lanes)": {
+    "ko": "해링게이 그린 레인즈",
+    "en": "Harringay Green Lanes"
+   },
+   "해머스미스 (Hammersmith (H&C))": {
+    "ko": "해머스미스",
+    "en": "Hammersmith (H&C)"
+   },
+   "해치 엔드 (Hatch End)": {
+    "ko": "해치 엔드",
+    "en": "Hatch End"
+   },
+   "해크니 다운스 (Hackney Downs)": {
+    "ko": "해크니 다운스",
+    "en": "Hackney Downs"
+   },
+   "해크니 센트럴 (Hackney Central)": {
+    "ko": "해크니 센트럴",
+    "en": "Hackney Central"
+   },
+   "해크니 윅 (Hackney Wick)": {
+    "ko": "해크니 윅",
+    "en": "Hackney Wick"
+   },
+   "햄스테드 히스 (Hampstead Heath)": {
+    "ko": "햄스테드 히스",
+    "en": "Hampstead Heath"
+   },
+   "햄프스테드 (Hampstead)": {
+    "ko": "햄프스테드",
+    "en": "Hampstead"
+   },
+   "행어 레인 (Hanger Lane)": {
+    "ko": "행어 레인",
+    "en": "Hanger Lane"
+   },
+   "헤드스톤 레인 (Headstone Lane)": {
+    "ko": "헤드스톤 레인",
+    "en": "Headstone Lane"
+   },
+   "헤론 키즈 (Heron Quays)": {
+    "ko": "헤론 키즈",
+    "en": "Heron Quays"
+   },
+   "헤이놀트 (Hainault)": {
+    "ko": "헤이놀트",
+    "en": "Hainault"
+   },
+   "헨든 센트럴 (Hendon Central)": {
+    "ko": "헨든 센트럴",
+    "en": "Hendon Central"
+   },
+   "호머턴 (Homerton)": {
+    "ko": "호머턴",
+    "en": "Homerton"
+   },
+   "혹스턴 (Hoxton)": {
+    "ko": "혹스턴",
+    "en": "Hoxton"
+   },
+   "혼처치 (Hornchurch)": {
+    "ko": "혼처치",
+    "en": "Hornchurch"
+   },
+   "화이트 하트 레인 (White Hart Lane)": {
+    "ko": "화이트 하트 레인",
+    "en": "White Hart Lane"
+   },
+   "힐링던 (Hillingdon)": {
+    "ko": "힐링던",
+    "en": "Hillingdon"
+   }
+  },
+  "berlin": {
+   "게렌세슈트라세 (Gehrenseestraße)": {
+    "ko": "게렌세슈트라세",
+    "en": "geh-REH-nen-zeh-shtrah-seh"
+   },
+   "귄첼슈트라세 (Güntzelstraße)": {
+    "ko": "귄첼슈트라세",
+    "en": "GEWNT-tsel-shtrah-seh"
+   },
+   "그뤼나우 (Grünau)": {
+    "ko": "그뤼나우",
+    "en": "GREW-now"
+   },
+   "나우에너 플라츠 (Nauener Platz)": {
+    "ko": "나우에너 플라츠",
+    "en": "NOW-eh-ner PLAHTS"
+   },
+   "나투어쿤데무제움 (Naturkundemuseum)": {
+    "ko": "나투어쿤데무제움",
+    "en": "nah-TOOR-koon-deh-moo-ZEH-um"
+   },
+   "라이네슈트라세 (Leinestraße)": {
+    "ko": "라이네슈트라세",
+    "en": "LY-neh-shtrah-seh"
+   },
+   "라이니켄도르퍼 슈트라세 (Reinickendorfer Straße)": {
+    "ko": "라이니켄도르퍼 슈트라세",
+    "en": "RY-ni-ken-dor-fer SHTRAH-seh"
+   },
+   "라트하우스 라이니켄도르프 (Rathaus Reinickendorf)": {
+    "ko": "라트하우스 라이니켄도르프",
+    "en": "RAHT-hows RY-ni-ken-dorf"
+   },
+   "라트하우스 쇠네베르크 (Rathaus Schöneberg)": {
+    "ko": "라트하우스 쇠네베르크",
+    "en": "RAHT-hows SHER-neh-berk"
+   },
+   "란스도르프 (Rahnsdorf)": {
+    "ko": "란스도르프",
+    "en": "RAHNS-dorf"
+   },
+   "레베르게 (Rehberge)": {
+    "ko": "레베르게",
+    "en": "REH-ber-geh"
+   },
+   "레오폴트플라츠 (Leopoldplatz)": {
+    "ko": "레오폴트플라츠",
+    "en": "LEH-oh-polt-plahts"
+   },
+   "레지덴츠슈트라세 (Residenzstraße)": {
+    "ko": "레지덴츠슈트라세",
+    "en": "reh-zee-DENTS-shtrah-seh"
+   },
+   "로젠탈러 플라츠 (Rosenthaler Platz)": {
+    "ko": "로젠탈러 플라츠",
+    "en": "ROH-zen-tah-ler PLAHTS"
+   },
+   "루멜스부르크 (Rummelsburg)": {
+    "ko": "루멜스부르크",
+    "en": "ROOM-mels-boork"
+   },
+   "린다우어 알레 (Lindauer Allee)": {
+    "ko": "린다우어 알레",
+    "en": "LIN-dow-er ah-LEH"
+   },
+   "모리츠플라츠 (Moritzplatz)": {
+    "ko": "모리츠플라츠",
+    "en": "MOH-rits-plahts"
+   },
+   "뮐렌베크묀히뮐레 (Mühlenbeck-Mönchmühle)": {
+    "ko": "뮐렌베크-묀히뮐레",
+    "en": "MEW-len-bek MERNKH-mew-leh"
+   },
+   "바르텐베르크 (Wartenberg)": {
+    "ko": "바르텐베르크",
+    "en": "VAR-ten-berk"
+   },
+   "바인마이스터슈트라세 (Weinmeisterstraße)": {
+    "ko": "바인마이스터슈트라세",
+    "en": "VYN-mys-ter-shtrah-seh"
+   },
+   "발터슈라이버플라츠 (Walther-Schreiber-Platz)": {
+    "ko": "발터슈라이버플라츠",
+    "en": "VAL-ter SHRY-ber PLAHTS"
+   },
+   "베르나우어 슈트라세 (Bernauer Straße)": {
+    "ko": "베르나우어 슈트라세",
+    "en": "ber-NOW-er SHTRAH-seh"
+   },
+   "베르크펠데 (Bergfelde)": {
+    "ko": "베르크펠데",
+    "en": "BERK-fel-deh"
+   },
+   "베를린 랑크비츠 (Lankwitz)": {
+    "ko": "베를린 랑크비츠",
+    "en": "LAHNK-vits"
+   },
+   "베를린 리히터펠데 오스트 (Lichterfelde Ost)": {
+    "ko": "베를린 리히터펠데 오스트",
+    "en": "LISH-ter-fel-deh OST"
+   },
+   "베를린 리히터펠데 쥐트 (Lichterfelde Süd)": {
+    "ko": "베를린 리히터펠데 쥐트",
+    "en": "LISH-ter-fel-deh ZEWT"
+   },
+   "베를린 슈핀들러스펠트 (Spindlersfeld)": {
+    "ko": "베를린 슈핀들러스펠트",
+    "en": "SHPIN-dlers-felt"
+   },
+   "베를린 슐첸도르프 (Schulzendorf)": {
+    "ko": "베를린 슐첸도르프",
+    "en": "SHOOL-tsen-dorf"
+   },
+   "베를린 아이히보른담 (Eichborndamm)": {
+    "ko": "베를린 아이히보른담",
+    "en": "YSH-born-dahm"
+   },
+   "베를린 알트라이니켄도르프 (Alt-Reinickendorf)": {
+    "ko": "베를린 알트라이니켄도르프",
+    "en": "ALT RY-ni-ken-dorf"
+   },
+   "베를린 오버슈프레 (Oberspree)": {
+    "ko": "베를린 오버슈프레",
+    "en": "OH-ber-shpreh"
+   },
+   "베를린 오스도르퍼 슈트라세 (Osdorfer Straße)": {
+    "ko": "베를린 오스도르퍼 슈트라세",
+    "en": "OS-dor-fer SHTRAH-seh"
+   },
+   "베를린 쥐트엔데 (Südende)": {
+    "ko": "베를린 쥐트엔데",
+    "en": "ZEWT-en-deh"
+   },
+   "베를린 카를본회퍼네르펜클리니크 (Karl-Bonhoeffer-Nervenklinik)": {
+    "ko": "베를린 카를본회퍼-네르펜클리니크",
+    "en": "KARL BON-hef-fer ner-VEN-klee-nik"
+   },
+   "베를린 쾰니셰 하이데 (Köllnische Heide)": {
+    "ko": "베를린 쾰니셰 하이데",
+    "en": "KERL-ni-she HY-deh"
+   },
+   "베를린 테겔 (Tegel)": {
+    "ko": "베를린 테겔",
+    "en": "TEH-gel"
+   },
+   "베를린 하일리겐제 (Heiligensee)": {
+    "ko": "베를린 하일리겐제",
+    "en": "HY-li-gen-zeh"
+   },
+   "베스트팔베크 (Westphalweg)": {
+    "ko": "베스트팔베크",
+    "en": "VEST-fahl-vehk"
+   },
+   "베트리브스반호프 루멜스부르크 (Betriebsbahnhof Rummelsburg)": {
+    "ko": "베트리브스반호프 루멜스부르크",
+    "en": "beh-TREEBs-bahn-hohf ROOM-mels-boork"
+   },
+   "보딘슈트라세 (Boddinstraße)": {
+    "ko": "보딘슈트라세",
+    "en": "BOD-din-shtrah-seh"
+   },
+   "보르지히베르케 (Borsigwerke)": {
+    "ko": "보르지히베르케",
+    "en": "BOR-zik-ver-keh"
+   },
+   "볼타슈트라세 (Voltastraße)": {
+    "ko": "볼타슈트라세",
+    "en": "VOL-tah-shtrah-seh"
+   },
+   "불하이데 (Wuhlheide)": {
+    "ko": "불하이데",
+    "en": "VOOL-hy-deh"
+   },
+   "비르켄슈트라세 (Birkenstraße)": {
+    "ko": "비르켄슈트라세",
+    "en": "BIR-ken-shtrah-seh"
+   },
+   "빅토리아루이제플라츠 (Viktoria-Luise-Platz)": {
+    "ko": "빅토리아루이제플라츠",
+    "en": "vik-TOH-ree-ah LOO-ee-zeh PLAHTS"
+   },
+   "빌다우 (Wildau)": {
+    "ko": "빌다우",
+    "en": "VIL-dow"
+   },
+   "빌헬름스하겐 (Wilhelmshagen)": {
+    "ko": "빌헬름스하겐",
+    "en": "VIL-helms-hah-gen"
+   },
+   "샤른베버슈트라세 (Scharnweberstraße)": {
+    "ko": "샤른베버슈트라세",
+    "en": "SHARN-veh-ber-shtrah-seh"
+   },
+   "쇤라인슈트라세 (Schönleinstraße)": {
+    "ko": "쇤라인슈트라세",
+    "en": "SHERN-lyn-shtrah-seh"
+   },
+   "쇤플리스 (Schönfließ)": {
+    "ko": "쇤플리스",
+    "en": "SHERN-flees"
+   },
+   "슈바르츠코프슈트라세 (Schwartzkopffstraße)": {
+    "ko": "슈바르츠코프슈트라세",
+    "en": "SHVARTS-kopf-shtrah-seh"
+   },
+   "슐로스슈트라세 (Schloßstraße)": {
+    "ko": "슐로스슈트라세",
+    "en": "SHLOS-shtrah-seh"
+   },
+   "아이히발데 (Eichwalde)": {
+    "ko": "아이히발데",
+    "en": "YSH-val-deh"
+   },
+   "아프리카니셰 슈트라세 (Afrikanische Straße)": {
+    "ko": "아프리카니셰 슈트라세",
+    "en": "ah-free-KAH-ni-she SHTRAH-seh"
+   },
+   "알트마리엔도르프 (Alt-Mariendorf)": {
+    "ko": "알트마리엔도르프",
+    "en": "ALT mah-REE-en-dorf"
+   },
+   "알트테겔 (Alt-Tegel)": {
+    "ko": "알트테겔",
+    "en": "ALT TEH-gel"
+   },
+   "알트템펠호프 (Alt-Tempelhof)": {
+    "ko": "알트템펠호프",
+    "en": "ALT TEM-pel-hohf"
+   },
+   "암루머 슈트라세 (Amrumer Straße)": {
+    "ko": "암루머 슈트라세",
+    "en": "AM-roo-mer SHTRAH-seh"
+   },
+   "에르크너 (Erkner)": {
+    "ko": "에르크너",
+    "en": "ERK-ner"
+   },
+   "오라니엔부르거 토어 (Oranienburger Tor)": {
+    "ko": "오라니엔부르거 토어",
+    "en": "oh-RAH-nee-en-boor-ger TOHR"
+   },
+   "오슬로어 슈트라세 (Osloer Straße)": {
+    "ko": "오슬로어 슈트라세",
+    "en": "OS-loh-er SHTRAH-seh"
+   },
+   "오티스슈트라세 (Otisstraße)": {
+    "ko": "오티스슈트라세",
+    "en": "OH-tis-shtrah-seh"
+   },
+   "울슈타인슈트라세 (Ullsteinstraße)": {
+    "ko": "울슈타인슈트라세",
+    "en": "OOL-shtyn-shtrah-seh"
+   },
+   "제슈트라세 (Seestraße)": {
+    "ko": "제슈트라세",
+    "en": "ZEH-shtrah-seh"
+   },
+   "초이텐 (Zeuthen)": {
+    "ko": "초이텐",
+    "en": "TSOY-ten"
+   },
+   "카를스호르스트 (Karlshorst)": {
+    "ko": "카를스호르스트",
+    "en": "KARLS-horst"
+   },
+   "카이저린아우구스타슈트라세 (Kaiserin-Augusta-Straße)": {
+    "ko": "카이저린아우구스타슈트라세",
+    "en": "ky-zeh-RIN ow-GOOS-tah SHTRAH-seh"
+   },
+   "코흐슈트라세 (Kochstraße (Checkpoint Charlie))": {
+    "ko": "코흐슈트라세(체크포인트 찰리)",
+    "en": "KOKH-shtrah-seh (CHEK-point CHAR-lee)"
+   },
+   "쾨니히스부스터하우젠 (Königs Wusterhausen)": {
+    "ko": "쾨니히스부스터하우젠",
+    "en": "KER-niks VOOS-ter-how-zen"
+   },
+   "쾨페니크 (Köpenick)": {
+    "ko": "쾨페니크",
+    "en": "KER-peh-nik"
+   },
+   "쿠르트슈마허플라츠 (Kurt-Schumacher-Platz)": {
+    "ko": "쿠르트슈마허플라츠",
+    "en": "KOORT SHOO-mah-kher PLAHTS"
+   },
+   "텔토 슈타트 (Teltow Stadt/Mahlower Straße)": {
+    "ko": "텔토 슈타트",
+    "en": "TEL-toh SHTAHT / MAH-loh-ver SHTRAH-seh"
+   },
+   "투름슈트라세 (Turmstraße)": {
+    "ko": "투름슈트라세",
+    "en": "TOORM-shtrah-seh"
+   },
+   "파라데슈트라세 (Paradestraße)": {
+    "ko": "파라데슈트라세",
+    "en": "pah-RAH-deh-shtrah-seh"
+   },
+   "파라첼수스바트 (Paracelsus-Bad)": {
+    "ko": "파라첼수스바트",
+    "en": "pah-rah-TSEL-zoos BAHT"
+   },
+   "팡크슈트라세 (Pankstraße)": {
+    "ko": "팡크슈트라세",
+    "en": "PAHNK-shtrah-seh"
+   },
+   "프란츠노이만플라츠 (Franz-Neumann-Platz)": {
+    "ko": "프란츠노이만플라츠",
+    "en": "FRANTS NOY-mahn PLAHTS"
+   },
+   "프리드리크스하겐 (Friedrichshagen)": {
+    "ko": "프리드리크스하겐",
+    "en": "FREE-driks-hah-gen"
+   },
+   "프리드리히빌헬름플라츠 (Friedrich-Wilhelm-Platz)": {
+    "ko": "프리드리히빌헬름플라츠",
+    "en": "FREE-drikh VIL-helm PLAHTS"
+   },
+   "플라츠 데어 루프트브뤼케 (Platz der Luftbrücke)": {
+    "ko": "플라츠 데어 루프트브뤼케",
+    "en": "PLAHTS dair LOOFT-brew-keh"
+   },
+   "하인리히하이네슈트라세 (Heinrich-Heine-Straße)": {
+    "ko": "하인리히하이네슈트라세",
+    "en": "HYN-rikh HY-neh SHTRAH-seh"
+   },
+   "한자플라츠 (Hansaplatz)": {
+    "ko": "한자플라츠",
+    "en": "HAHN-zah-plahts"
+   },
+   "헤니히스도르프 (Hennigsdorf)": {
+    "ko": "헤니히스도르프",
+    "en": "HEN-niks-dorf"
+   },
+   "호엔쇤하우젠 (Hohenschönhausen)": {
+    "ko": "호엔쇤하우젠",
+    "en": "HOH-en-SHERN-how-zen"
+   },
+   "홀츠하우저 슈트라세 (Holzhauser Straße)": {
+    "ko": "홀츠하우저 슈트라세",
+    "en": "HOLTS-how-zer SHTRAH-seh"
+   },
+   "히르슈가르텐 (Hirschgarten)": {
+    "ko": "히르슈가르텐",
+    "en": "HIRSH-gar-ten"
+   }
+  }
+ },
+ "express": {
+  "BWI 공항 (BWI)": {
+   "ko": "BWI 공항",
+   "en": "BWI Airport (Baltimore/Washington)"
+  },
+  "가케가와 (掛川)": {
+   "ko": "가케가와",
+   "en": "Kakegawa"
+  },
+  "교토 (京都)": {
+   "ko": "교토",
+   "en": "Kyoto"
+  },
+  "기후하시마 (岐阜羽島)": {
+   "ko": "기후하시마",
+   "en": "Gifu-Hashima"
+  },
+  "나고야 (名古屋)": {
+   "ko": "나고야",
+   "en": "Nagoya"
+  },
+  "뉘른베르크 중앙역": {
+   "ko": "뉘른베르크 중앙역",
+   "en": "Nürnberg Hauptbahnhof (NEWRN-berg HOWPT-bahn-hohf)"
+  },
+  "뉴런던 (NLC)": {
+   "ko": "뉴런던",
+   "en": "New London"
+  },
+  "뉴로셸 (NRO)": {
+   "ko": "뉴로셸",
+   "en": "New Rochelle"
+  },
+  "뉴어크 펜 (NWK)": {
+   "ko": "뉴어크 펜역",
+   "en": "Newark Penn Station"
+  },
+  "뉴욕 펜 (NYP)": {
+   "ko": "뉴욕 펜역",
+   "en": "New York Penn Station"
+  },
+  "뉴캐슬 (Newcastle)": {
+   "ko": "뉴캐슬",
+   "en": "Newcastle"
+  },
+  "뉴헤이븐 (NHV)": {
+   "ko": "뉴헤이븐",
+   "en": "New Haven"
+  },
+  "다링턴 (Darlington)": {
+   "ko": "다링턴",
+   "en": "Darlington"
+  },
+  "더럼 (Durham)": {
+   "ko": "더럼",
+   "en": "Durham"
+  },
+  "도요하시 (豊橋)": {
+   "ko": "도요하시",
+   "en": "Toyohashi"
+  },
+  "도쿄 (東京)": {
+   "ko": "도쿄",
+   "en": "Tokyo"
+  },
+  "돈캐스터 (Doncaster)": {
+   "ko": "돈캐스터",
+   "en": "Doncaster"
+  },
+  "라우트 128 (RTE)": {
+   "ko": "라우트 128",
+   "en": "Route 128"
+  },
+  "라이프치히 중앙역": {
+   "ko": "라이프치히 중앙역",
+   "en": "Leipzig Hauptbahnhof (LYP-tsig HOWPT-bahn-hohf)"
+  },
+  "런던 세인트 판크라스 (St Pancras Int’l)": {
+   "ko": "런던 세인트 판크라스역",
+   "en": "London St Pancras International"
+  },
+  "런던 킹스크로스": {
+   "ko": "런던 킹스크로스역",
+   "en": "London King's Cross"
+  },
+  "루트비히슬루스트": {
+   "ko": "루트비히슬루스트",
+   "en": "Ludwigslust (LOOT-viks-loost)"
+  },
+  "마이바라 (米原)": {
+   "ko": "마이바라",
+   "en": "Maibara"
+  },
+  "메트로파크 (MET)": {
+   "ko": "메트로파크",
+   "en": "Metropark"
+  },
+  "뮌헨 중앙역 (Hbf)": {
+   "ko": "뮌헨 중앙역",
+   "en": "München Hauptbahnhof (MEWN-shen HOWPT-bahn-hohf)"
+  },
+  "미스틱 (MYS)": {
+   "ko": "미스틱",
+   "en": "Mystic"
+  },
+  "미시마 (三島)": {
+   "ko": "미시마",
+   "en": "Mishima"
+  },
+  "미카와안조 (三河安城)": {
+   "ko": "미카와안조",
+   "en": "Mikawa-Anjo"
+  },
+  "베를린 슈판다우": {
+   "ko": "베를린 슈판다우",
+   "en": "Berlin-Spandau (ber-LEEN SHPAN-dow)"
+  },
+  "베를린 중앙역 (Hbf)": {
+   "ko": "베를린 중앙역",
+   "en": "Berlin Hauptbahnhof (HOWPT-bahn-hohf)"
+  },
+  "베를린 쥐트크로이츠": {
+   "ko": "베를린 쥐트크로이츠",
+   "en": "Berlin Südkreuz (ZEWT-kroyts)"
+  },
+  "베릭어폰트위드 (Berwick-upon-Tweed)": {
+   "ko": "베릭어폰트위드",
+   "en": "Berwick-upon-Tweed"
+  },
+  "보스턴 백베이 (BBY)": {
+   "ko": "보스턴 백베이",
+   "en": "Boston Back Bay"
+  },
+  "보스턴 사우스 (BOS)": {
+   "ko": "보스턴 사우스역",
+   "en": "Boston South Station"
+  },
+  "볼티모어 펜 (BAL)": {
+   "ko": "볼티모어 펜역",
+   "en": "Baltimore Penn Station"
+  },
+  "브리지포트 (BRP)": {
+   "ko": "브리지포트",
+   "en": "Bridgeport"
+  },
+  "비텐베르게": {
+   "ko": "비텐베르게",
+   "en": "Wittenberge (VIT-ten-ber-geh)"
+  },
+  "스탬퍼드 (STM)": {
+   "ko": "스탬퍼드",
+   "en": "Stamford"
+  },
+  "시나가와 (品川)": {
+   "ko": "시나가와",
+   "en": "Shinagawa"
+  },
+  "시즈오카 (静岡)": {
+   "ko": "시즈오카",
+   "en": "Shizuoka"
+  },
+  "신오사카 (新大阪)": {
+   "ko": "신오사카",
+   "en": "Shin-Osaka"
+  },
+  "신요코하마 (新横浜)": {
+   "ko": "신요코하마",
+   "en": "Shin-Yokohama"
+  },
+  "신후지 (新富士)": {
+   "ko": "신후지",
+   "en": "Shin-Fuji"
+  },
+  "아타미 (熱海)": {
+   "ko": "아타미",
+   "en": "Atami"
+  },
+  "에든버러 웨이벌리 (Waverley)": {
+   "ko": "에든버러 웨이벌리역",
+   "en": "Edinburgh Waverley"
+  },
+  "에르푸르트 중앙역": {
+   "ko": "에르푸르트 중앙역",
+   "en": "Erfurt Hauptbahnhof (AIR-foort HOWPT-bahn-hohf)"
+  },
+  "오다와라 (小田原)": {
+   "ko": "오다와라",
+   "en": "Odawara"
+  },
+  "요크 (York)": {
+   "ko": "요크",
+   "en": "York"
+  },
+  "워싱턴 유니언 (WAS)": {
+   "ko": "워싱턴 유니언역",
+   "en": "Washington Union Station"
+  },
+  "웨스털리 (WLY)": {
+   "ko": "웨스털리",
+   "en": "Westerly"
+  },
+  "윌밍턴 (WIL)": {
+   "ko": "윌밍턴",
+   "en": "Wilmington"
+  },
+  "킹스턴 (KIN)": {
+   "ko": "킹스턴",
+   "en": "Kingston"
+  },
+  "트렌턴 (TRE)": {
+   "ko": "트렌턴",
+   "en": "Trenton"
+  },
+  "파리 북역 (Gare du Nord)": {
+   "ko": "파리 북역",
+   "en": "Paris Gare du Nord"
+  },
+  "프로비던스 (PVD)": {
+   "ko": "프로비던스",
+   "en": "Providence"
+  },
+  "피터버러 (Peterborough)": {
+   "ko": "피터버러",
+   "en": "Peterborough"
+  },
+  "필라델피아 30th St (PHL)": {
+   "ko": "필라델피아 30번가역",
+   "en": "Philadelphia 30th Street Station"
+  },
+  "하마마쓰 (浜松)": {
+   "ko": "하마마쓰",
+   "en": "Hamamatsu"
+  },
+  "할레(Saale) 중앙역": {
+   "ko": "할레(Saale) 중앙역",
+   "en": "Halle (Saale) Hauptbahnhof (HAH-leh ZAH-leh HOWPT-bahn-hohf)"
+  },
+  "함부르크 중앙역 (Hbf)": {
+   "ko": "함부르크 중앙역",
+   "en": "Hamburg Hauptbahnhof (HAHM-boork HOWPT-bahn-hohf)"
+  },
+  "함부르크-하르부르크": {
+   "ko": "함부르크-하르부르크",
+   "en": "Hamburg-Harburg (HAHM-boork HAR-boork)"
+  }
+ },
+ "lines": {
+  "tokyo": {
+   "야마노테선": {
+    "type": "line",
+    "ko": "야마노테선",
+    "en": "JR Yamanote Line",
+    "ja": "山手線",
+    "roma": "Yamanote-sen"
+   },
+   "긴자선": {
+    "type": "line",
+    "ko": "긴자선",
+    "en": "Tokyo Metro Ginza Line",
+    "ja": "銀座線",
+    "roma": "Ginza-sen"
+   },
+   "마루노우치선": {
+    "type": "line",
+    "ko": "마루노우치선",
+    "en": "Tokyo Metro Marunouchi Line",
+    "ja": "丸ノ内線",
+    "roma": "Marunouchi-sen"
+   },
+   "치요다선": {
+    "type": "line",
+    "ko": "치요다선",
+    "en": "Tokyo Metro Chiyoda Line",
+    "ja": "千代田線",
+    "roma": "Chiyoda-sen"
+   },
+   "히비야선": {
+    "type": "line",
+    "ko": "히비야선",
+    "en": "Tokyo Metro Hibiya Line",
+    "ja": "日比谷線",
+    "roma": "Hibiya-sen"
+   },
+   "한조몬선": {
+    "type": "line",
+    "ko": "한조몬선",
+    "en": "Tokyo Metro Hanzomon Line",
+    "ja": "半蔵門線",
+    "roma": "Hanzomon-sen"
+   },
+   "주오선 쾌속": {
+    "type": "line",
+    "ko": "주오선 쾌속",
+    "en": "JR Chuo Line Rapid",
+    "ja": "中央線快速",
+    "roma": "Chuo-sen Kaisoku"
+   },
+   "도쿄~다카오": {
+    "type": "branch",
+    "ko": "도쿄~다카오",
+    "en": "Tokyo – Takao"
+   },
+   "쾌속 (평일)": {
+    "type": "service",
+    "ko": "쾌속 (평일)",
+    "en": "Rapid (Weekdays)"
+   },
+   "쾌속 (토·일·공휴일)": {
+    "type": "service",
+    "ko": "쾌속 (토·일·공휴일)",
+    "en": "Rapid (Sat, Sun & Holidays)"
+   },
+   "중앙특급": {
+    "type": "service",
+    "ko": "중앙특급",
+    "en": "Chuo Special Rapid"
+   }
+  },
+  "nyc": {
+   "1호선": {
+    "type": "line",
+    "ko": "1호선",
+    "en": "1 Train – Broadway–7 Avenue Local"
+   },
+   "Broadway - 7 Avenue Local": {
+    "type": "branch",
+    "ko": "브로드웨이–7번가 완행",
+    "en": "Broadway – 7 Avenue Local"
+   },
+   "2호선": {
+    "type": "line",
+    "ko": "2호선",
+    "en": "2 Train – 7 Avenue Express"
+   },
+   "7 Avenue Express": {
+    "type": "branch",
+    "ko": "7번가 급행",
+    "en": "7 Avenue Express"
+   },
+   "주간 급행 (지배 패턴)": {
+    "type": "service",
+    "ko": "주간 급행 (지배 패턴)",
+    "en": "Weekday Express (dominant pattern)"
+   },
+   "3호선": {
+    "type": "line",
+    "ko": "3호선",
+    "en": "3 Train – 7 Avenue Express"
+   },
+   "A선": {
+    "type": "line",
+    "ko": "A선",
+    "en": "A Train – 8 Avenue Express"
+   },
+   "8 Avenue Express": {
+    "type": "branch",
+    "ko": "8번가 급행",
+    "en": "8 Avenue Express"
+   },
+   "C선": {
+    "type": "line",
+    "ko": "C선",
+    "en": "C Train – 8 Avenue Local"
+   },
+   "8 Avenue Local": {
+    "type": "branch",
+    "ko": "8번가 완행",
+    "en": "8 Avenue Local"
+   },
+   "E선": {
+    "type": "line",
+    "ko": "E선",
+    "en": "E Train – 8 Avenue Local"
+   },
+   "사우스 페리 (South Ferry) 방면": {
+    "type": "direction",
+    "ko": "사우스 페리 방면",
+    "en": "To South Ferry"
+   },
+   "밴코트랜드 파크-242번가 (Van Cortlandt Park-242 St) 방면": {
+    "type": "direction",
+    "ko": "밴코트랜드 파크-242번가 방면",
+    "en": "To Van Cortlandt Park-242 St"
+   },
+   "플랫부시 애비뉴-브루클린 칼리지 (Flatbush Av-Brooklyn College) 방면": {
+    "type": "direction",
+    "ko": "플랫부시 애비뉴-브루클린 칼리지 방면",
+    "en": "To Flatbush Av-Brooklyn College"
+   },
+   "웨이크필드-241번가 (Wakefield-241 St) 방면": {
+    "type": "direction",
+    "ko": "웨이크필드-241번가 방면",
+    "en": "To Wakefield-241 St"
+   },
+   "뉴 로츠 애비뉴 (New Lots Av) 방면": {
+    "type": "direction",
+    "ko": "뉴 로츠 애비뉴 방면",
+    "en": "To New Lots Av"
+   },
+   "할렘-148번가 (Harlem-148 St) 방면": {
+    "type": "direction",
+    "ko": "할렘-148번가 방면",
+    "en": "To Harlem-148 St"
+   },
+   "패러 라커웨이-모트 애비뉴 (Far Rockaway-Mott Av) 방면": {
+    "type": "direction",
+    "ko": "파 락어웨이-모트 애비뉴 방면",
+    "en": "To Far Rockaway-Mott Av"
+   },
+   "인우드-207번가 (Inwood-207 St) 방면": {
+    "type": "direction",
+    "ko": "인우드-207번가 방면",
+    "en": "To Inwood-207 St"
+   },
+   "세계무역센터 (World Trade Center) 방면": {
+    "type": "direction",
+    "ko": "세계무역센터 방면",
+    "en": "To World Trade Center"
+   },
+   "자메이카 센터-요크 칼리지 (Jamaica Center-York College) 방면": {
+    "type": "direction",
+    "ko": "자메이카 센터-요크 칼리지 방면",
+    "en": "To Jamaica Center-York College"
+   }
+  },
+  "london": {
+   "Jubilee선": {
+    "type": "line",
+    "ko": "주빌리선",
+    "en": "Jubilee line"
+   },
+   "Jubilee line": {
+    "type": "branch",
+    "ko": "주빌리선",
+    "en": "Jubilee line"
+   },
+   "Elizabeth선": {
+    "type": "line",
+    "ko": "엘리자베스선",
+    "en": "Elizabeth line"
+   },
+   "Elizabeth line": {
+    "type": "branch",
+    "ko": "엘리자베스선",
+    "en": "Elizabeth line"
+   },
+   "Elizabeth-Shenfield": {
+    "type": "branch",
+    "ko": "엘리자베스선 — 셴필드 지선",
+    "en": "Elizabeth line – Shenfield branch"
+   },
+   "Elizabeth-HeathrowT4": {
+    "type": "branch",
+    "ko": "엘리자베스선 — 히스로 T4 지선",
+    "en": "Elizabeth line – Heathrow Terminal 4 branch"
+   },
+   "Elizabeth-HeathrowT5": {
+    "type": "branch",
+    "ko": "엘리자베스선 — 히스로 T5 지선",
+    "en": "Elizabeth line – Heathrow Terminal 5 branch"
+   },
+   "세미-패스트 (Reading·Heathrow T5 등 서부 일부 열차)": {
+    "type": "service",
+    "ko": "세미-패스트 (Reading·Heathrow T5 등 서부 일부 열차)",
+    "en": "Semi-fast (some western trains — Reading, Heathrow T5, etc.)"
+   },
+   "Piccadilly선": {
+    "type": "line",
+    "ko": "피카딜리선",
+    "en": "Piccadilly line"
+   },
+   "Piccadilly line": {
+    "type": "branch",
+    "ko": "피카딜리선",
+    "en": "Piccadilly line"
+   },
+   "Victoria선": {
+    "type": "line",
+    "ko": "빅토리아선",
+    "en": "Victoria line"
+   },
+   "Victoria line": {
+    "type": "branch",
+    "ko": "빅토리아선",
+    "en": "Victoria line"
+   },
+   "Central선": {
+    "type": "line",
+    "ko": "센트럴선",
+    "en": "Central line"
+   },
+   "Central line": {
+    "type": "branch",
+    "ko": "센트럴선",
+    "en": "Central line"
+   }
+  },
+  "berlin": {
+   "U1": {
+    "type": "line",
+    "ko": "U1",
+    "en": "U-Bahn U1"
+   },
+   "U-Bahn U1": {
+    "type": "branch",
+    "ko": "U1",
+    "en": "U-Bahn U1"
+   },
+   "Uhlandstr.": {
+    "type": "direction",
+    "ko": "울란트슈트라세",
+    "en": "Uhlandstraße (oo-LANT-shtrah-seh)"
+   },
+   "Nollendorfplatz": {
+    "type": "direction",
+    "ko": "놀렌도르프플라츠",
+    "en": "Nollendorfplatz (NOL-len-dorf-plahts)"
+   },
+   "U2": {
+    "type": "line",
+    "ko": "U2",
+    "en": "U-Bahn U2"
+   },
+   "U-Bahn U2": {
+    "type": "branch",
+    "ko": "U2",
+    "en": "U-Bahn U2"
+   },
+   "Pankow": {
+    "type": "direction",
+    "ko": "팡코",
+    "en": "Pankow (PAHN-koh)"
+   },
+   "Ruhleben": {
+    "type": "direction",
+    "ko": "룰레벤",
+    "en": "Ruhleben (ROO-leh-ben)"
+   },
+   "U3": {
+    "type": "line",
+    "ko": "U3",
+    "en": "U-Bahn U3"
+   },
+   "U-Bahn U3": {
+    "type": "branch",
+    "ko": "U3",
+    "en": "U-Bahn U3"
+   },
+   "U5": {
+    "type": "line",
+    "ko": "U5",
+    "en": "U-Bahn U5"
+   },
+   "U-Bahn U5": {
+    "type": "branch",
+    "ko": "U5",
+    "en": "U-Bahn U5"
+   },
+   "U7": {
+    "type": "line",
+    "ko": "U7",
+    "en": "U-Bahn U7"
+   },
+   "U-Bahn U7": {
+    "type": "branch",
+    "ko": "U7",
+    "en": "U-Bahn U7"
+   },
+   "S1": {
+    "type": "line",
+    "ko": "S1",
+    "en": "S-Bahn S1"
+   },
+   "S-Bahn S1": {
+    "type": "branch",
+    "ko": "S1",
+    "en": "S-Bahn S1"
+   },
+   "S2": {
+    "type": "line",
+    "ko": "S2",
+    "en": "S-Bahn S2"
+   },
+   "S-Bahn S2": {
+    "type": "branch",
+    "ko": "S2",
+    "en": "S-Bahn S2"
+   },
+   "S5": {
+    "type": "line",
+    "ko": "S5",
+    "en": "S-Bahn S5"
+   },
+   "S-Bahn S5": {
+    "type": "branch",
+    "ko": "S5",
+    "en": "S-Bahn S5"
+   },
+   "S7": {
+    "type": "line",
+    "ko": "S7",
+    "en": "S-Bahn S7"
+   },
+   "S-Bahn S7": {
+    "type": "branch",
+    "ko": "S7",
+    "en": "S-Bahn S7"
+   },
+   "S9": {
+    "type": "line",
+    "ko": "S9",
+    "en": "S-Bahn S9"
+   },
+   "S-Bahn S9": {
+    "type": "branch",
+    "ko": "S9",
+    "en": "S-Bahn S9"
+   },
+   "S41": {
+    "type": "line",
+    "ko": "S41 (링반)",
+    "en": "S-Bahn S41 (Ringbahn)"
+   },
+   "S-Bahn S41 (Ringbahn)": {
+    "type": "branch",
+    "ko": "S41 (링반)",
+    "en": "S-Bahn S41 (Ringbahn)"
+   },
+   "S42": {
+    "type": "line",
+    "ko": "S42 (링반)",
+    "en": "S-Bahn S42 (Ringbahn)"
+   },
+   "S-Bahn S42 (Ringbahn)": {
+    "type": "branch",
+    "ko": "S42 (링반)",
+    "en": "S-Bahn S42 (Ringbahn)"
+   },
+   "FEX": {
+    "type": "line",
+    "ko": "FEX (공항특급)",
+    "en": "Flughafen-Express (Airport Express)"
+   },
+   "Flughafen BER~Hauptbahnhof": {
+    "type": "branch",
+    "ko": "BER 공항~베를린 중앙역",
+    "en": "Flughafen BER – Hauptbahnhof"
+   },
+   "FEX (BER 공항~ Hauptbahnhof)": {
+    "type": "service",
+    "ko": "FEX (BER 공항~베를린 중앙역)",
+    "en": "FEX (Flughafen BER – Hauptbahnhof)"
+   }
+  }
+ },
+ "transfers": {
+  "gateways": {
+   "hnd": {
+    "ccy": "jp",
+    "kind": "airport",
+    "code": "HND",
+    "ko": "하네다 공항",
+    "en": "Haneda Airport",
+    "nat": "羽田空港 (Tokyo Haneda)",
+    "natKo": "하네다 공항 (도쿄 하네다)",
+    "natEn": "Haneda Kuko (Tokyo Haneda)",
+    "station": "하네다 공항 제3터미널 (羽田空港第3ターミナル)",
+    "stationKo": "하네다 공항 제3터미널",
+    "stationEn": "Haneda Airport Terminal 3",
+    "hub": "시나가와 (品川)",
+    "hubKo": "시나가와",
+    "hubEn": "Shinagawa",
+    "id": "hnd"
+   },
+   "nrt": {
+    "ccy": "jp",
+    "kind": "airport",
+    "code": "NRT",
+    "ko": "나리타 공항",
+    "en": "Narita International Airport",
+    "nat": "成田国際空港 (Narita)",
+    "natKo": "나리타 국제공항 (나리타)",
+    "natEn": "Narita Kokusai Kuko (Narita)",
+    "station": "나리타 공항 제1터미널 (成田空港第1ターミナル)",
+    "stationKo": "나리타 공항 제1터미널",
+    "stationEn": "Narita Airport Terminal 1",
+    "hub": "우에노 (上野)",
+    "hubKo": "우에노",
+    "hubEn": "Ueno",
+    "id": "nrt"
+   },
+   "kix": {
+    "ccy": "jp",
+    "kind": "airport",
+    "code": "KIX",
+    "ko": "간사이 국제공항",
+    "en": "Kansai International Airport",
+    "nat": "関西国際空港 (Kansai)",
+    "natKo": "간사이 국제공항 (간사이)",
+    "natEn": "Kansai Kokusai Kuko (Kansai)",
+    "station": "간사이 공항 (関西空港)",
+    "stationKo": "간사이 공항",
+    "stationEn": "Kansai Airport",
+    "hub": "난바 (難波)",
+    "hubKo": "난바",
+    "hubEn": "Namba",
+    "id": "kix"
+   },
+   "fuk": {
+    "ccy": "jp",
+    "kind": "airport",
+    "code": "FUK",
+    "ko": "후쿠오카 공항",
+    "en": "Fukuoka Airport",
+    "nat": "福岡空港 (Fukuoka)",
+    "natKo": "후쿠오카 공항 (후쿠오카)",
+    "natEn": "Fukuoka Kuko (Fukuoka)",
+    "station": "후쿠오카공항 (福岡空港)",
+    "stationKo": "후쿠오카 공항",
+    "stationEn": "Fukuoka Airport",
+    "hub": "하카타 (博多)",
+    "hubKo": "하카타",
+    "hubEn": "Hakata",
+    "id": "fuk"
+   },
+   "cts": {
+    "ccy": "jp",
+    "kind": "airport",
+    "code": "CTS",
+    "ko": "신치토세 공항",
+    "en": "New Chitose Airport",
+    "nat": "新千歳空港 (New Chitose)",
+    "natKo": "신치토세 공항 (뉴 치토세)",
+    "natEn": "Shin-Chitose Kuko (New Chitose)",
+    "hub": "삿포로 (札幌)",
+    "hubKo": "삿포로",
+    "hubEn": "Sapporo",
+    "id": "cts"
+   },
+   "ngo": {
+    "ccy": "jp",
+    "kind": "airport",
+    "code": "NGO",
+    "ko": "주부 국제공항 (센트레아)",
+    "en": "Chubu Centrair International Airport",
+    "nat": "中部国際空港 セントレア (Chubu Centrair)",
+    "natKo": "주부 국제공항 센트레아 (주부 센트레아)",
+    "natEn": "Chubu Kokusai Kuko Centrair (Chubu Centrair)",
+    "hub": "나고야 (名古屋)",
+    "hubKo": "나고야",
+    "hubEn": "Nagoya",
+    "id": "ngo"
+   },
+   "oka": {
+    "ccy": "jp",
+    "kind": "airport",
+    "code": "OKA",
+    "ko": "나하 공항",
+    "en": "Naha Airport",
+    "nat": "那覇空港 (Naha)",
+    "natKo": "나하 공항 (나하)",
+    "natEn": "Naha Kuko (Naha)",
+    "station": "나하 공항 (那覇空港)",
+    "stationKo": "나하 공항",
+    "stationEn": "Naha Airport",
+    "hub": "겐초마에 (県庁前)",
+    "hubKo": "겐초마에",
+    "hubEn": "Kencho-mae",
+    "id": "oka"
+   },
+   "yokohama_port": {
+    "ccy": "jp",
+    "kind": "port",
+    "code": "요코하마항",
+    "ko": "요코하마항 오산바시 국제여객터미널",
+    "en": "Yokohama Port Osanbashi International Passenger Terminal",
+    "nat": "横浜港 大さん橋国際客船ターミナル",
+    "natKo": "요코하마항 오산바시 국제 여객선 터미널",
+    "natEn": "Yokohama-ko Osanbashi Kokusai Kyakusen Terminal",
+    "station": "니혼오도리 (日本大通り)",
+    "stationKo": "니혼오도리",
+    "stationEn": "Nihon-odori",
+    "hub": "니혼오도리 (日本大通り)",
+    "hubKo": "니혼오도리",
+    "hubEn": "Nihon-odori",
+    "id": "yokohama_port"
+   },
+   "osakaport": {
+    "ccy": "jp",
+    "kind": "port",
+    "code": "오사카항",
+    "ko": "오사카항 국제 페리 터미널",
+    "en": "Osaka Port International Ferry Terminal",
+    "nat": "大阪港国際フェリーターミナル",
+    "natKo": "오사카항 국제 페리 터미널",
+    "natEn": "Osaka-ko Kokusai Ferry Terminal",
+    "station": "오사카코 (大阪港)",
+    "stationKo": "오사카코",
+    "stationEn": "Osakako",
+    "hub": "오사카코 (大阪港)",
+    "hubKo": "오사카코",
+    "hubEn": "Osakako",
+    "id": "osakaport"
+   },
+   "jfk": {
+    "ccy": "us",
+    "kind": "airport",
+    "code": "JFK",
+    "ko": "존 F. 케네디 국제공항",
+    "en": "John F. Kennedy International Airport",
+    "nat": "John F. Kennedy International Airport",
+    "natKo": "존 F. 케네디 국제공항",
+    "natEn": "John F. Kennedy International Airport",
+    "station": "JFK 공항 (JFK Airport)",
+    "stationKo": "JFK 공항",
+    "stationEn": "JFK Airport",
+    "hub": "34번가–펜 스테이션 (34 St–Penn Station)",
+    "hubKo": "34번가–펜 스테이션",
+    "hubEn": "34 St–Penn Station",
+    "id": "jfk"
+   },
+   "ewr": {
+    "ccy": "us",
+    "kind": "airport",
+    "code": "EWR",
+    "ko": "뉴어크 리버티 국제공항",
+    "en": "Newark Liberty International Airport",
+    "nat": "Newark Liberty International Airport",
+    "natKo": "뉴어크 리버티 국제공항",
+    "natEn": "Newark Liberty International Airport",
+    "station": "뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))",
+    "stationKo": "뉴어크 리버티 국제공항",
+    "stationEn": "Newark Liberty International Airport (EWR)",
+    "hub": "펜 스테이션",
+    "hubKo": "펜 스테이션",
+    "hubEn": "Penn Station",
+    "id": "ewr"
+   },
+   "lga": {
+    "ccy": "us",
+    "kind": "airport",
+    "code": "LGA",
+    "ko": "라과디아 공항",
+    "en": "LaGuardia Airport",
+    "nat": "LaGuardia Airport",
+    "natKo": "라과디아 공항",
+    "natEn": "LaGuardia Airport",
+    "station": "라과디아 공항 (LaGuardia (LGA))",
+    "stationKo": "라과디아 공항",
+    "stationEn": "LaGuardia Airport (LGA)",
+    "hub": "그랜드 센트럴–42번가",
+    "hubKo": "그랜드 센트럴–42번가",
+    "hubEn": "Grand Central–42 St",
+    "id": "lga"
+   },
+   "bos": {
+    "ccy": "us",
+    "kind": "airport",
+    "code": "BOS",
+    "ko": "보스턴 로건 국제공항",
+    "en": "Boston Logan International Airport",
+    "nat": "Boston Logan International Airport",
+    "natKo": "보스턴 로건 국제공항",
+    "natEn": "Boston Logan International Airport",
+    "station": "에어포트 (Airport)",
+    "stationKo": "에어포트",
+    "stationEn": "Airport",
+    "hub": "사우스 스테이션 (South Station)",
+    "hubKo": "사우스 스테이션",
+    "hubEn": "South Station",
+    "id": "bos"
+   },
+   "ord": {
+    "ccy": "us",
+    "kind": "airport",
+    "code": "ORD",
+    "ko": "시카고 오헤어 국제공항",
+    "en": "Chicago O'Hare International Airport",
+    "nat": "Chicago O'Hare International Airport",
+    "natKo": "시카고 오헤어 국제공항",
+    "natEn": "Chicago O'Hare International Airport",
+    "station": "오헤어 (O'Hare)",
+    "stationKo": "오헤어",
+    "stationEn": "O'Hare",
+    "hub": "잭슨 (Jackson)",
+    "hubKo": "잭슨",
+    "hubEn": "Jackson",
+    "id": "ord"
+   },
+   "sfo": {
+    "ccy": "us",
+    "kind": "airport",
+    "code": "SFO",
+    "ko": "샌프란시스코 국제공항",
+    "en": "San Francisco International Airport",
+    "nat": "San Francisco International Airport",
+    "natKo": "샌프란시스코 국제공항",
+    "natEn": "San Francisco International Airport",
+    "hub": "파월 스트리트 (Powell Street)",
+    "hubKo": "파월 스트리트",
+    "hubEn": "Powell Street",
+    "id": "sfo"
+   },
+   "lax": {
+    "ccy": "us",
+    "kind": "airport",
+    "code": "LAX",
+    "ko": "로스앤젤레스 국제공항",
+    "en": "Los Angeles International Airport",
+    "nat": "Los Angeles International Airport",
+    "natKo": "로스앤젤레스 국제공항",
+    "natEn": "Los Angeles International Airport",
+    "hub": "유니언 스테이션 (Union Station)",
+    "hubKo": "유니언 스테이션",
+    "hubEn": "Union Station",
+    "id": "lax"
+   },
+   "iad": {
+    "ccy": "us",
+    "kind": "airport",
+    "code": "IAD",
+    "ko": "워싱턴 덜레스 국제공항",
+    "en": "Washington Dulles International Airport",
+    "nat": "Washington Dulles International Airport",
+    "natKo": "워싱턴 덜레스 국제공항",
+    "natEn": "Washington Dulles International Airport",
+    "station": "워싱턴 덜레스 국제공항 (Washington Dulles International Airport)",
+    "stationKo": "워싱턴 덜레스 국제공항",
+    "stationEn": "Washington Dulles International Airport",
+    "hub": "메트로 센터 (Metro Center)",
+    "hubKo": "메트로 센터",
+    "hubEn": "Metro Center",
+    "id": "iad"
+   },
+   "portmiami": {
+    "ccy": "us",
+    "kind": "port",
+    "code": "PortMiami",
+    "ko": "포트마이애미 크루즈터미널",
+    "en": "PortMiami Cruise Terminals",
+    "nat": "PortMiami Cruise Terminals",
+    "natKo": "포트마이애미 크루즈 터미널",
+    "natEn": "PortMiami Cruise Terminals",
+    "hub": "다운타운 마이애미",
+    "hubKo": "다운타운 마이애미",
+    "hubEn": "Downtown Miami",
+    "id": "portmiami"
+   },
+   "manhattan_cruise": {
+    "ccy": "us",
+    "kind": "port",
+    "code": "NYC Cruise",
+    "ko": "맨해튼 크루즈터미널",
+    "en": "Manhattan Cruise Terminal (Pier 88–90)",
+    "nat": "Manhattan Cruise Terminal (Pier 88–90)",
+    "natKo": "맨해튼 크루즈터미널 (88–90번 부두)",
+    "natEn": "Manhattan Cruise Terminal (Pier 88–90)",
+    "hub": "타임스 스퀘어–42번가",
+    "hubKo": "타임스 스퀘어–42번가",
+    "hubEn": "Times Sq–42 St",
+    "id": "manhattan_cruise"
+   },
+   "lhr": {
+    "ccy": "uk",
+    "kind": "airport",
+    "code": "LHR",
+    "ko": "히스로 공항",
+    "en": "London Heathrow Airport",
+    "nat": "London Heathrow Airport",
+    "natKo": "런던 히스로 공항",
+    "natEn": "London Heathrow Airport",
+    "station": "히스로 터미널 2·3 (Heathrow Terminals 2 & 3)",
+    "stationKo": "히스로 터미널 2·3",
+    "stationEn": "Heathrow Terminals 2 & 3",
+    "hub": "패딩턴 (Paddington)",
+    "hubKo": "패딩턴",
+    "hubEn": "Paddington",
+    "id": "lhr"
+   },
+   "lgw": {
+    "ccy": "uk",
+    "kind": "airport",
+    "code": "LGW",
+    "ko": "개트윅 공항",
+    "en": "London Gatwick Airport",
+    "nat": "London Gatwick Airport",
+    "natKo": "런던 개트윅 공항",
+    "natEn": "London Gatwick Airport",
+    "station": "개트윅 공항 (Gatwick Airport)",
+    "stationKo": "개트윅 공항",
+    "stationEn": "Gatwick Airport",
+    "hub": "빅토리아 (Victoria)",
+    "hubKo": "빅토리아",
+    "hubEn": "Victoria",
+    "id": "lgw"
+   },
+   "stn": {
+    "ccy": "uk",
+    "kind": "airport",
+    "code": "STN",
+    "ko": "스탠스테드 공항",
+    "en": "London Stansted Airport",
+    "nat": "London Stansted Airport",
+    "natKo": "런던 스탠스테드 공항",
+    "natEn": "London Stansted Airport",
+    "hub": "리버풀 스트리트 (Liverpool Street)",
+    "hubKo": "리버풀 스트리트",
+    "hubEn": "Liverpool Street",
+    "id": "stn"
+   },
+   "ltn": {
+    "ccy": "uk",
+    "kind": "airport",
+    "code": "LTN",
+    "ko": "루턴 공항",
+    "en": "London Luton Airport",
+    "nat": "London Luton Airport",
+    "natKo": "런던 루턴 공항",
+    "natEn": "London Luton Airport",
+    "hub": "세인트 판크라스",
+    "hubKo": "세인트 판크라스",
+    "hubEn": "St Pancras",
+    "id": "ltn"
+   },
+   "lcy": {
+    "ccy": "uk",
+    "kind": "airport",
+    "code": "LCY",
+    "ko": "런던 시티 공항",
+    "en": "London City Airport",
+    "nat": "London City Airport",
+    "natKo": "런던 시티 공항",
+    "natEn": "London City Airport",
+    "station": "런던 시티 공항 (London City Airport)",
+    "stationKo": "런던 시티 공항",
+    "stationEn": "London City Airport",
+    "hub": "뱅크 (Bank)",
+    "hubKo": "뱅크",
+    "hubEn": "Bank",
+    "id": "lcy"
+   },
+   "man": {
+    "ccy": "uk",
+    "kind": "airport",
+    "code": "MAN",
+    "ko": "맨체스터 공항",
+    "en": "Manchester Airport",
+    "nat": "Manchester Airport",
+    "natKo": "맨체스터 공항",
+    "natEn": "Manchester Airport",
+    "station": "맨체스터 공항 (Manchester Airport)",
+    "stationKo": "맨체스터 공항",
+    "stationEn": "Manchester Airport",
+    "hub": "피카딜리 (Piccadilly)",
+    "hubKo": "피카딜리",
+    "hubEn": "Piccadilly",
+    "id": "man"
+   },
+   "portsmouth": {
+    "ccy": "uk",
+    "kind": "port",
+    "code": "Portsmouth",
+    "ko": "포츠머스 국제항",
+    "en": "Portsmouth International Port",
+    "nat": "Portsmouth International Port",
+    "natKo": "포츠머스 국제항",
+    "natEn": "Portsmouth International Port",
+    "hub": "포츠머스 하버역",
+    "hubKo": "포츠머스 하버역",
+    "hubEn": "Portsmouth Harbour",
+    "id": "portsmouth"
+   },
+   "dover": {
+    "ccy": "uk",
+    "kind": "port",
+    "code": "Dover",
+    "ko": "도버항",
+    "en": "Port of Dover",
+    "nat": "Port of Dover",
+    "natKo": "도버항",
+    "natEn": "Port of Dover",
+    "hub": "도버 프라이어리역",
+    "hubKo": "도버 프라이어리역",
+    "hubEn": "Dover Priory",
+    "id": "dover"
+   },
+   "ber": {
+    "ccy": "de",
+    "kind": "airport",
+    "code": "BER",
+    "ko": "베를린 브란덴부르크 공항",
+    "en": "Berlin Brandenburg Airport (BER)",
+    "nat": "Flughafen Berlin Brandenburg (BER)",
+    "natKo": "플루크하펜 베를린 브란덴부르크 (BER)",
+    "natEn": "FLOOG-hah-fen ber-LEEN BRAN-den-boork (bay-ER)",
+    "station": "BER 공항 (Flughafen BER)",
+    "stationKo": "BER 공항",
+    "stationEn": "Flughafen BER (FLOOG-hah-fen bay-ER)",
+    "hub": "베를린 중앙역 (Hauptbahnhof)",
+    "hubKo": "베를린 중앙역",
+    "hubEn": "Berlin Hauptbahnhof (HOWPT-bahn-hohf)",
+    "id": "ber"
+   },
+   "fra": {
+    "ccy": "de",
+    "kind": "airport",
+    "code": "FRA",
+    "ko": "프랑크푸르트 공항",
+    "en": "Frankfurt Airport (Flughafen Frankfurt am Main)",
+    "nat": "Flughafen Frankfurt am Main",
+    "natKo": "플루크하펜 프랑크푸르트 암 마인",
+    "natEn": "FLOOG-hah-fen FRANK-foort ahm MYN",
+    "station": "프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)",
+    "stationKo": "프랑크푸르트 공항 지역역",
+    "stationEn": "Flughafen Regionalbahnhof (FLOOG-hah-fen reh-gyo-NAHL-bahn-hohf)",
+    "hub": "프랑크푸르트 중앙역 (Hauptbahnhof)",
+    "hubKo": "프랑크푸르트 중앙역",
+    "hubEn": "Frankfurt Hauptbahnhof (FRANK-foort HOWPT-bahn-hohf)",
+    "id": "fra"
+   },
+   "muc": {
+    "ccy": "de",
+    "kind": "airport",
+    "code": "MUC",
+    "ko": "뮌헨 공항",
+    "en": "Munich Airport (Franz Josef Strauss)",
+    "nat": "Flughafen München (Franz Josef Strauß)",
+    "natKo": "플루크하펜 뮌헨 (프란츠 요제프 슈트라우스)",
+    "natEn": "FLOOG-hah-fen MEWN-shen (FRANTS YOH-zef SHTROWS)",
+    "station": "뮌헨 공항 (Flughafen München)",
+    "stationKo": "뮌헨 공항",
+    "stationEn": "Flughafen München (FLOOG-hah-fen MEWN-shen)",
+    "hub": "뮌헨 중앙역 (Hauptbahnhof)",
+    "hubKo": "뮌헨 중앙역",
+    "hubEn": "München Hauptbahnhof (MEWN-shen HOWPT-bahn-hohf)",
+    "id": "muc"
+   },
+   "dus": {
+    "ccy": "de",
+    "kind": "airport",
+    "code": "DUS",
+    "ko": "뒤셀도르프 공항",
+    "en": "Düsseldorf Airport",
+    "nat": "Flughafen Düsseldorf",
+    "natKo": "플루크하펜 뒤셀도르프",
+    "natEn": "FLOOG-hah-fen DEW-sel-dorf",
+    "station": "뒤셀도르프 공항 터미널 (Düsseldorf Flughafen Terminal)",
+    "stationKo": "뒤셀도르프 공항 터미널",
+    "stationEn": "Düsseldorf Flughafen Terminal (DEW-sel-dorf FLOOG-hah-fen TER-mi-nahl)",
+    "hub": "뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)",
+    "hubKo": "뒤셀도르프 중앙역",
+    "hubEn": "Düsseldorf Hauptbahnhof (DEW-sel-dorf HOWPT-bahn-hohf)",
+    "id": "dus"
+   },
+   "ham": {
+    "ccy": "de",
+    "kind": "airport",
+    "code": "HAM",
+    "ko": "함부르크 공항",
+    "en": "Hamburg Airport (Helmut Schmidt)",
+    "nat": "Hamburg Airport (Helmut Schmidt)",
+    "natKo": "함부르크 공항 (헬무트 슈미트)",
+    "natEn": "HAHM-boork AIR-port (HEL-moot SHTMIT)",
+    "station": "공항 (Flughafen)",
+    "stationKo": "공항",
+    "stationEn": "Flughafen (FLOOG-hah-fen)",
+    "hub": "함부르크 중앙역 (Hauptbahnhof)",
+    "hubKo": "함부르크 중앙역",
+    "hubEn": "Hamburg Hauptbahnhof (HAHM-boork HOWPT-bahn-hohf)",
+    "id": "ham"
+   },
+   "cgn": {
+    "ccy": "de",
+    "kind": "airport",
+    "code": "CGN",
+    "ko": "쾰른/본 공항",
+    "en": "Cologne Bonn Airport (Flughafen Köln/Bonn)",
+    "nat": "Flughafen Köln/Bonn",
+    "natKo": "플루크하펜 쾰른/본",
+    "natEn": "FLOOG-hah-fen KERLN/BON",
+    "station": "쾰른/본 공항 (Köln/Bonn Flughafen)",
+    "stationKo": "쾰른/본 공항",
+    "stationEn": "Köln/Bonn Flughafen (KERLN/BON FLOOG-hah-fen)",
+    "hub": "쾰른 중앙역 (대성당) (Dom/Hbf)",
+    "hubKo": "쾰른 중앙역 (대성당)",
+    "hubEn": "Köln Hauptbahnhof / Dom (KERLN HOWPT-bahn-hohf)",
+    "id": "cgn"
+   },
+   "hamburg_port": {
+    "ccy": "de",
+    "kind": "port",
+    "code": "Hamburg Cruise",
+    "ko": "함부르크 크루즈센터 (슈타인베르더)",
+    "en": "Hamburg Cruise Center Steinwerder",
+    "nat": "Hamburg Cruise Center Steinwerder",
+    "natKo": "함부르크 크루즈 센터 슈타인베르더",
+    "natEn": "HAHM-boork KROOZ SEN-ter SHTYN-ver-der",
+    "hub": "함부르크 중앙역",
+    "hubKo": "함부르크 중앙역",
+    "hubEn": "Hamburg Hauptbahnhof (HAHM-boork HOWPT-bahn-hohf)",
+    "id": "hamburg_port"
+   }
+  },
+  "places": {
+   "34번가–펜 스테이션 (34 St–Penn Station)": {
+    "ko": "34번가–펜 스테이션",
+    "en": "34 St–Penn Station"
+   },
+   "BER 공항 (Flughafen BER)": {
+    "ko": "BER 공항",
+    "en": "Flughafen BER (FLOOG-hah-fen bay-ER)"
+   },
+   "Boston Logan International Airport": {
+    "ko": "보스턴 로건 국제공항",
+    "en": "Boston Logan International Airport"
+   },
+   "Chicago O'Hare International Airport": {
+    "ko": "시카고 오헤어 국제공항",
+    "en": "Chicago O'Hare International Airport"
+   },
+   "Flughafen Berlin Brandenburg (BER)": {
+    "ko": "베를린 브란덴부르크 공항 (BER)",
+    "en": "Flughafen Berlin Brandenburg (FLOOG-hah-fen ber-LEEN BRAN-den-boork)"
+   },
+   "Flughafen Düsseldorf": {
+    "ko": "뒤셀도르프 공항",
+    "en": "Flughafen Düsseldorf (FLOOG-hah-fen DEW-sel-dorf)"
+   },
+   "Flughafen Frankfurt am Main": {
+    "ko": "프랑크푸르트 암 마인 공항",
+    "en": "Flughafen Frankfurt am Main (FLOOG-hah-fen FRANK-foort ahm MYN)"
+   },
+   "Flughafen Köln/Bonn": {
+    "ko": "쾰른/본 공항",
+    "en": "Flughafen Köln/Bonn (FLOOG-hah-fen KERLN/BON)"
+   },
+   "Flughafen München (Franz Josef Strauß)": {
+    "ko": "뮌헨 공항 (프란츠 요제프 슈트라우스)",
+    "en": "Flughafen München (FLOOG-hah-fen MEWN-shen; Franz Josef Strauß: FRANTS YOH-zef SHTROWS)"
+   },
+   "Hamburg Airport (Helmut Schmidt)": {
+    "ko": "함부르크 공항 (헬무트 슈미트)",
+    "en": "Hamburg Airport (Helmut Schmidt) — HAHM-boork AIR-port"
+   },
+   "Hamburg Cruise Center Steinwerder": {
+    "ko": "함부르크 크루즈 센터 슈타인베르더",
+    "en": "Hamburg Cruise Center Steinwerder (HAHM-boork KROOZ SEN-ter SHTYN-ver-der)"
+   },
+   "JFK 공항 (JFK Airport)": {
+    "ko": "JFK 공항",
+    "en": "JFK Airport"
+   },
+   "John F. Kennedy International Airport": {
+    "ko": "존 F. 케네디 국제공항",
+    "en": "John F. Kennedy International Airport"
+   },
+   "LaGuardia Airport": {
+    "ko": "라과디아 공항",
+    "en": "LaGuardia Airport"
+   },
+   "London City Airport": {
+    "ko": "런던 시티 공항",
+    "en": "London City Airport"
+   },
+   "London Gatwick Airport": {
+    "ko": "런던 개트윅 공항",
+    "en": "London Gatwick Airport"
+   },
+   "London Heathrow Airport": {
+    "ko": "런던 히스로 공항",
+    "en": "London Heathrow Airport"
+   },
+   "London Luton Airport": {
+    "ko": "런던 루턴 공항",
+    "en": "London Luton Airport"
+   },
+   "London Stansted Airport": {
+    "ko": "런던 스탠스테드 공항",
+    "en": "London Stansted Airport"
+   },
+   "Los Angeles International Airport": {
+    "ko": "로스앤젤레스 국제공항",
+    "en": "Los Angeles International Airport"
+   },
+   "Manchester Airport": {
+    "ko": "맨체스터 공항",
+    "en": "Manchester Airport"
+   },
+   "Manhattan Cruise Terminal (Pier 88–90)": {
+    "ko": "맨해튼 크루즈터미널 (88–90번 부두)",
+    "en": "Manhattan Cruise Terminal (Pier 88–90)"
+   },
+   "Newark Liberty International Airport": {
+    "ko": "뉴어크 리버티 국제공항",
+    "en": "Newark Liberty International Airport"
+   },
+   "Port of Dover": {
+    "ko": "도버항",
+    "en": "Port of Dover"
+   },
+   "PortMiami Cruise Terminals": {
+    "ko": "포트마이애미 크루즈터미널",
+    "en": "PortMiami Cruise Terminals"
+   },
+   "Portsmouth International Port": {
+    "ko": "포츠머스 국제항",
+    "en": "Portsmouth International Port"
+   },
+   "San Francisco International Airport": {
+    "ko": "샌프란시스코 국제공항",
+    "en": "San Francisco International Airport"
+   },
+   "WTC": {
+    "ko": "세계무역센터(WTC)",
+    "en": "World Trade Center (WTC)"
+   },
+   "Washington Dulles International Airport": {
+    "ko": "워싱턴 덜레스 국제공항",
+    "en": "Washington Dulles International Airport"
+   },
+   "中部国際空港 セントレア (Chubu Centrair)": {
+    "ko": "주부 국제공항 센트레아 (주부 센트레아)",
+    "en": "Chubu Kokusai Kuko Centrair (Chubu Centrair)"
+   },
+   "大阪港国際フェリーターミナル": {
+    "ko": "오사카항 국제 페리 터미널",
+    "en": "Osaka-ko Kokusai Ferry Terminal"
+   },
+   "成田国際空港 (Narita)": {
+    "ko": "나리타 국제공항 (나리타)",
+    "en": "Narita Kokusai Kuko (Narita)"
+   },
+   "新千歳空港 (New Chitose)": {
+    "ko": "신치토세 공항 (뉴 치토세)",
+    "en": "Shin-Chitose Kuko (New Chitose)"
+   },
+   "横浜港 大さん橋国際客船ターミナル": {
+    "ko": "요코하마항 오산바시 국제 여객선 터미널",
+    "en": "Yokohama-ko Osanbashi Kokusai Kyakusen Terminal"
+   },
+   "福岡空港 (Fukuoka)": {
+    "ko": "후쿠오카 공항 (후쿠오카)",
+    "en": "Fukuoka Kuko (Fukuoka)"
+   },
+   "羽田空港 (Tokyo Haneda)": {
+    "ko": "하네다 공항 (도쿄 하네다)",
+    "en": "Haneda Kuko (Tokyo Haneda)"
+   },
+   "那覇空港 (Naha)": {
+    "ko": "나하 공항 (나하)",
+    "en": "Naha Kuko (Naha)"
+   },
+   "関西国際空港 (Kansai)": {
+    "ko": "간사이 국제공항 (간사이)",
+    "en": "Kansai Kokusai Kuko (Kansai)"
+   },
+   "간사이 공항 (関西空港)": {
+    "ko": "간사이 공항",
+    "en": "Kansai Airport"
+   },
+   "개트윅 공항 (Gatwick Airport)": {
+    "ko": "개트윅 공항",
+    "en": "Gatwick Airport"
+   },
+   "겐초마에 (県庁前)": {
+    "ko": "겐초마에",
+    "en": "Kencho-mae"
+   },
+   "공항 (Flughafen)": {
+    "ko": "공항",
+    "en": "Flughafen (FLOOG-hah-fen)"
+   },
+   "나고야 (名古屋)": {
+    "ko": "나고야",
+    "en": "Nagoya"
+   },
+   "나리타 공항 제1터미널 (成田空港第1ターミナル)": {
+    "ko": "나리타 공항 제1터미널",
+    "en": "Narita Airport Terminal 1"
+   },
+   "나하 공항 (那覇空港)": {
+    "ko": "나하 공항",
+    "en": "Naha Airport"
+   },
+   "난바 (難波)": {
+    "ko": "난바",
+    "en": "Namba"
+   },
+   "뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))": {
+    "ko": "뉴어크 리버티 국제공항",
+    "en": "Newark Liberty International Airport (EWR)"
+   },
+   "니혼오도리 (日本大通り)": {
+    "ko": "니혼오도리",
+    "en": "Nihon-odori"
+   },
+   "덴진 (天神)": {
+    "ko": "덴진",
+    "en": "Tenjin"
+   },
+   "도쿄 (東京)": {
+    "ko": "도쿄",
+    "en": "Tokyo"
+   },
+   "뒤셀도르프 공항 터미널 (Düsseldorf Flughafen Terminal)": {
+    "ko": "뒤셀도르프 공항 터미널",
+    "en": "Düsseldorf Flughafen Terminal (DEW-sel-dorf FLOOG-hah-fen TER-mi-nahl)"
+   },
+   "뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)": {
+    "ko": "뒤셀도르프 중앙역",
+    "en": "Düsseldorf Hauptbahnhof (DEW-sel-dorf HOWPT-bahn-hohf)"
+   },
+   "라과디아 공항 (LaGuardia (LGA))": {
+    "ko": "라과디아 공항",
+    "en": "LaGuardia Airport (LGA)"
+   },
+   "런던 시티 공항 (London City Airport)": {
+    "ko": "런던 시티 공항",
+    "en": "London City Airport"
+   },
+   "리버풀 스트리트 (Liverpool Street)": {
+    "ko": "리버풀 스트리트",
+    "en": "Liverpool Street"
+   },
+   "맨체스터 공항 (Manchester Airport)": {
+    "ko": "맨체스터 공항",
+    "en": "Manchester Airport"
+   },
+   "메트로 센터 (Metro Center)": {
+    "ko": "메트로 센터",
+    "en": "Metro Center"
+   },
+   "뮌헨 공항 (Flughafen München)": {
+    "ko": "뮌헨 공항",
+    "en": "Flughafen München (FLOOG-hah-fen MEWN-shen)"
+   },
+   "뮌헨 중앙역 (Hauptbahnhof)": {
+    "ko": "뮌헨 중앙역",
+    "en": "München Hauptbahnhof (MEWN-shen HOWPT-bahn-hohf)"
+   },
+   "뱅크 (Bank)": {
+    "ko": "뱅크",
+    "en": "Bank"
+   },
+   "베를린 중앙역 (Hauptbahnhof)": {
+    "ko": "베를린 중앙역",
+    "en": "Berlin Hauptbahnhof (HOWPT-bahn-hohf)"
+   },
+   "빅토리아 (Victoria)": {
+    "ko": "빅토리아",
+    "en": "Victoria"
+   },
+   "사우스 스테이션 (South Station)": {
+    "ko": "사우스 스테이션",
+    "en": "South Station"
+   },
+   "사쿠라기초 (桜木町)": {
+    "ko": "사쿠라기초",
+    "en": "Sakuragicho"
+   },
+   "삿포로 (札幌)": {
+    "ko": "삿포로",
+    "en": "Sapporo"
+   },
+   "슈리 (首里)": {
+    "ko": "슈리",
+    "en": "Shuri"
+   },
+   "시나가와 (品川)": {
+    "ko": "시나가와",
+    "en": "Shinagawa"
+   },
+   "신오사카 (新大阪)": {
+    "ko": "신오사카",
+    "en": "Shin-Osaka"
+   },
+   "신주쿠 (新宿)": {
+    "ko": "신주쿠",
+    "en": "Shinjuku"
+   },
+   "에어포트 (Airport)": {
+    "ko": "에어포트",
+    "en": "Airport"
+   },
+   "오사카코 (大阪港)": {
+    "ko": "오사카코",
+    "en": "Osakako"
+   },
+   "오헤어 (O'Hare)": {
+    "ko": "오헤어",
+    "en": "O'Hare"
+   },
+   "우에노 (上野)": {
+    "ko": "우에노",
+    "en": "Ueno"
+   },
+   "워싱턴 덜레스 국제공항 (Washington Dulles International Airport)": {
+    "ko": "워싱턴 덜레스 국제공항",
+    "en": "Washington Dulles International Airport"
+   },
+   "유니언 스테이션 (Union Station)": {
+    "ko": "유니언 스테이션",
+    "en": "Union Station"
+   },
+   "잭슨 (Jackson)": {
+    "ko": "잭슨",
+    "en": "Jackson"
+   },
+   "쾰른 중앙역 (대성당) (Dom/Hbf)": {
+    "ko": "쾰른 중앙역 (대성당)",
+    "en": "Köln Hauptbahnhof / Dom (KERLN HOWPT-bahn-hohf)"
+   },
+   "쾰른/본 공항 (Köln/Bonn Flughafen)": {
+    "ko": "쾰른/본 공항",
+    "en": "Köln/Bonn Flughafen (KERLN/BON FLOOG-hah-fen)"
+   },
+   "파월 스트리트 (Powell Street)": {
+    "ko": "파월 스트리트",
+    "en": "Powell Street"
+   },
+   "패딩턴 (Paddington)": {
+    "ko": "패딩턴",
+    "en": "Paddington"
+   },
+   "프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)": {
+    "ko": "프랑크푸르트 공항 지역역",
+    "en": "Flughafen Regionalbahnhof (FLOOG-hah-fen reh-gyo-NAHL-bahn-hohf)"
+   },
+   "프랑크푸르트 중앙역 (Hauptbahnhof)": {
+    "ko": "프랑크푸르트 중앙역",
+    "en": "Frankfurt Hauptbahnhof (FRANK-foort HOWPT-bahn-hohf)"
+   },
+   "피카딜리 (Piccadilly)": {
+    "ko": "피카딜리",
+    "en": "Piccadilly"
+   },
+   "하네다 공항 제3터미널 (羽田空港第3ターミナル)": {
+    "ko": "하네다 공항 제3터미널",
+    "en": "Haneda Airport Terminal 3"
+   },
+   "하마마쓰초 (浜松町)": {
+    "ko": "하마마쓰초",
+    "en": "Hamamatsucho"
+   },
+   "하카타 (博多)": {
+    "ko": "하카타",
+    "en": "Hakata"
+   },
+   "함부르크 중앙역 (Hauptbahnhof)": {
+    "ko": "함부르크 중앙역",
+    "en": "Hamburg Hauptbahnhof (HAHM-boork HOWPT-bahn-hohf)"
+   },
+   "후쿠오카공항 (福岡空港)": {
+    "ko": "후쿠오카 공항",
+    "en": "Fukuoka Airport"
+   },
+   "히스로 터미널 2·3 (Heathrow Terminals 2 & 3)": {
+    "ko": "히스로 터미널 2·3",
+    "en": "Heathrow Terminals 2 & 3"
+   }
+  }
+ }
+}
