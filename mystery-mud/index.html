@@ -699,6 +699,56 @@ body.neon-hit::before {
 @media (prefers-reduced-motion: reduce) {
   body.neon-hit .wrap, .sus-card.lie, .sus-lie, #climaxLayer .cx-neon, #climaxLayer .cx-ring, .scene-card.lie-ping { animation-duration: 0.01s !important; }
 }
+/* ================= 2026-12-24 (8일차) 컷인 가독성 · 모순 보드 · 추리 기록 ================= */
+#cutinLayer { top: 9%; }
+.cutin { padding: 9px 12px; gap: 10px; }
+.cutin.big { padding: 11px 14px; }
+.cutin.big .ct-t { font-size: 23px; }
+.cutin.big .ct-art { width: 100px; height: 62px; }
+.cutin.big .ct-port { width: 56px; height: 56px; }
+.cutin { animation: cutIn 0.36s cubic-bezier(0.15, 0.9, 0.2, 1) both, cutOut 0.36s 1.28s ease-in both; }
+.ct-k { letter-spacing: 0.2em; }
+.ct-s { font-size: 10.5px; }
+@media (max-width: 380px) {
+  .cutin .ct-art { width: 74px; height: 46px; }
+  .cutin.big .ct-art { width: 86px; height: 54px; }
+  .cutin.big .ct-t { font-size: 20px; }
+}
+.stg-btn { display: flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.15; }
+.stg-best { font-family: "JetBrains Mono", monospace; font-size: 8px; font-weight: 700; color: #fbbf24; opacity: 0.95; }
+.timeline-panel { gap: 7px; }
+.tl-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tl-win { font-size: 11.5px; font-weight: 800; color: #fde68a; }
+.tl-cnt { font-family: "JetBrains Mono", monospace; font-size: 10px; color: #a5f3fc; }
+.tl-legend { font-size: 10px; color: var(--sub); line-height: 1.4; }
+.tl-card { border: 1px solid var(--border); border-radius: 11px; padding: 7px 8px; background: var(--surface-2); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tl-card.contra { border-color: rgba(34, 211, 238, 0.55); }
+.tl-card.lie { border-color: rgba(239, 68, 68, 0.7); background: rgba(239, 68, 68, 0.07); }
+.tl-top { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+.tl-name { font-size: 11.5px; font-weight: 800; color: var(--text); }
+.tl-role { font-size: 9.5px; color: var(--sub); }
+.tl-flag { margin-left: auto; font-size: 9.5px; font-weight: 800; color: #a5f3fc; background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.45); border-radius: 6px; padding: 1px 5px; }
+.tl-flag.ok { color: #67e8f9; }
+.tl-card.lie .tl-flag { color: #fecaca; background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.55); }
+.tl-alibi { font-size: 11px; color: #e2e8f0; line-height: 1.4; overflow-wrap: anywhere; }
+.tl-k { font-family: "JetBrains Mono", monospace; font-size: 8.5px; letter-spacing: 0.12em; color: var(--accent); margin-right: 3px; }
+.tl-claim { display: inline-block; margin-left: 4px; font-family: "JetBrains Mono", monospace; font-size: 9.5px; color: #fbbf24; }
+.tl-clue { display: flex; gap: 6px; align-items: flex-start; padding: 4px 6px; border-radius: 8px; background: rgba(10, 13, 22, 0.7); border-left: 2px solid var(--cyan); min-width: 0; }
+.tl-clue.miss { border-left-color: #475569; opacity: 0.7; }
+.tl-clue.hit { border-left-color: var(--red); }
+.tl-time { flex: 0 0 auto; font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 700; color: #fde68a; min-width: 44px; max-width: 62px; padding-top: 1px; }
+.tl-clue-tx { flex: 1; min-width: 0; font-size: 10.5px; line-height: 1.42; color: #cbd5e1; overflow-wrap: anywhere; }
+.tl-clue-tx b { color: #f1f5f9; }
+.tl-empty { font-size: 11px; color: var(--sub); text-align: center; padding: 6px 0; }
+.rec-box { display: flex; flex-direction: column; gap: 4px; border: 1px solid var(--border); border-radius: 11px; padding: 7px 9px; background: var(--surface-2); }
+.rec-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rec-badge { font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; border: 1px solid var(--border); }
+.rec-badge.gold { color: #fde68a; border-color: rgba(251, 191, 36, 0.65); background: rgba(251, 191, 36, 0.14); }
+.rec-badge.green { color: #bbf7d0; border-color: rgba(34, 197, 94, 0.6); background: rgba(34, 197, 94, 0.14); }
+.rec-badge.amber { color: #fcd34d; border-color: rgba(245, 158, 11, 0.6); background: rgba(245, 158, 11, 0.14); }
+.rec-badge.red { color: #fecaca; border-color: rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.14); }
+.rec-new { font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 800; color: #fde68a; animation: lieGlow 1.2s ease-in-out infinite; }
+.rec-line { font-size: 10.5px; color: var(--sub); line-height: 1.4; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -716,6 +766,7 @@ body.neon-hit::before {
       <div class="head-btns">
         <button class="pill-btn" id="rankBtn" data-i18n="rank">🏆 랭킹</button>
         <button class="pill-btn" id="ttsBtn">🔊 읽기</button>
+        <button class="pill-btn" id="tlBtn" type="button" data-i18n="tlBtn">⏱️ 모순 보드</button>
         <button class="pill-btn" id="artBtn" type="button" title="키 비주얼">🖼️</button>
       </div>
       <div class="voice-bar">
@@ -739,6 +790,14 @@ body.neon-hit::before {
         <button class="pill-btn" id="rankCloseBtn" type="button" data-i18n="close">닫기</button>
       </div>
       <div id="rankList" style="display:flex; flex-direction:column; gap:5px; font-size:12.5px;" data-i18n="loading">불러오는 중...</div>
+    </section>
+
+    <section class="panel timeline-panel hidden" id="timelinePanel">
+      <div class="tl-head">
+        <strong style="font-size:13.5px;" id="tlTitle" data-i18n="tlTitle">⏱️ 알리바이·시간 모순 보드</strong>
+        <button class="pill-btn" id="tlCloseBtn" type="button" data-i18n="close">닫기</button>
+      </div>
+      <div id="timelineBody"></div>
     </section>
 
     <div class="scene-card" id="sceneCard">
@@ -769,6 +828,7 @@ body.neon-hit::before {
       </div>
       <strong id="endTitle" style="font-size:15.5px;" data-i18n="endTitleDefault">사건 종결!</strong>
       <div id="endDesc" style="font-size:12.5px; color:var(--sub); line-height:1.45;"></div>
+      <div id="endRecord" class="rec-box"></div>
       <div style="display:flex; gap:6px;">
         <input id="nickInput" class="cmd-input" maxlength="16" placeholder="닉네임 (예: 형래)" data-i18n-ph="nickPh" />
         <button class="cmd-btn" id="saveScoreBtn" type="button" data-i18n="saveScore">🏆 랭킹 등록</button>
@@ -926,6 +986,19 @@ body.neon-hit::before {
         { name: "붉은 유리 파편", hint: "기동 키 보관함의 깨진 붉은 비상등 유리가 K의 부츠와 일치한다!", culprit: 2 },
         { name: "고대 지하철 설계도", hint: "벽 뒤 숨겨진 비상 탈출 선로가 종착역 제로로 이어져 있다.", culprit: -1 },
         { name: "피클 보안 태그", hint: "벙커 콘솔에 'PICKLE-ZERO-10'이라는 암호 태그가 각인되어 있다.", culprit: -1 }
+      ]},
+      /* ===== 2026-12-24 (8일차) 신규 자체 사건 — ST11 종착 후 00:42 차량기지 검수고 ===== */
+      { id: 11, mode: "station", name: "ST11 종착 후 00:42 차량기지 검수고", intro: "종착 후 00:42, 차량기지 검수고에 정전이 왔다! 구간 봉쇄 마스터 키가 사라졌다.", suspects: [
+        { name: "강주임", role: "차량 검수원", alibi: "00:40에 검수 일지만 마감했다", tell: "장갑에서 절연유 냄새가 난다" },
+        { name: "임씨", role: "야간 기관사", alibi: "00:38에 열차를 세우고 운행 단말만 봤다", tell: "제복 소매에 노란 분필 가루" },
+        { name: "윤씨", role: "기지 야간 경비", alibi: "00:41에 순찰표에만 서명했다", tell: "손전등 배터리함이 비어 있다" }
+      ], clues: [
+        { name: "젖은 검수 일지", hint: "검수 일지 마지막 줄이 00:40이 아니라 00:46에 추가로 적혀 있다. 잉크가 아직 젖어 있다!", culprit: 0 },
+        { name: "검수함 절연유 자국", hint: "마스터 키 검수함 뚜껑에 강주임 장갑의 절연유 자국이 새로 찍혀 있다!", culprit: 0 },
+        { name: "단말 봉쇄 명령", hint: "운행 단말에 00:38~00:42 사이 임씨 사번으로 구간 봉쇄 명령이 입력됐다!", culprit: 1 },
+        { name: "제동 밸브의 분필", hint: "제동 밸브 손잡이에 임씨 제복 소매와 같은 노란 분필 가루가 묻어 있다! 단말만 봤다는 말과 어긋난다.", culprit: 1 },
+        { name: "비어 있는 손전등", hint: "윤씨 손전등 배터리함이 비어 있다. 순찰은커녕 정전 후 검수고를 돌지 않았다!", culprit: 2 },
+        { name: "기록 없는 순찰표", hint: "순찰표에는 00:41 서명만 있고 검수고 후문 도장은 찍히지 않았다!", culprit: 2 }
       ]}
     ];
 
@@ -972,7 +1045,11 @@ body.neon-hit::before {
       /* ST10 종착역 제로 */
       { accent: '#fcd34d', hair: 'short', gear: 'badge' },   // 나씨 · 총괄 관제사
       { accent: '#60a5fa', hair: 'messy', gear: 'visor' },   // 차씨 · 설계 팀장
-      { accent: '#f43f5e', hair: 'none', gear: 'hood' }      // 요원 K · 비밀 요원
+      { accent: '#f43f5e', hair: 'none', gear: 'hood' },     // 요원 K · 비밀 요원
+      /* ST11 차량기지 검수고 (2026-12-24 신규) */
+      { accent: '#f59e0b', hair: 'short', gear: 'bolt' },    // 강주임 · 차량 검수원
+      { accent: '#22d3ee', hair: 'short', gear: 'cap' },     // 임씨 · 야간 기관사
+      { accent: '#a3e635', hair: 'buzz', gear: 'flash' }     // 윤씨 · 기지 야간 경비
     ];
     
 /* =========================================================
@@ -1028,6 +1105,11 @@ const EXTRA_CLUES = [
   [
     { name: "절단면의 흑연", hint: "안테나선 절단면에 검은 흑연 가루가 묻어 있다. 도면을 만지던 차씨의 손과 같다!", culprit: 1 },
     { name: "안쪽에서 깨진 비상등", hint: "벙커 비상등 유리는 안쪽에서 깨져 있다. 누군가 일부러 깨뜨렸다.", culprit: -1 }
+  ],
+  /* ST11 차량기지 검수고 (2026-12-24 신규) */
+  [
+    { name: "00:42의 발자국", hint: "운전석에서 마스터 키 검수함까지 젖은 신발 자국이 00:42 직후 남았다. 기관사 제복 신발 밑창 무늬와 같다!", culprit: 1 },
+    { name: "꺼지지 않은 라디오", hint: "검수고 구석 라디오는 00:42 정전에도 계속 울리고 있었다. 별도 건전지로 도는 낡은 라디오다.", culprit: -1 }
   ]
 ];
 STAGES.forEach((st, i) => { if (EXTRA_CLUES[i]) st.clues = st.clues.concat(EXTRA_CLUES[i]); });
@@ -1143,6 +1225,17 @@ const SUSPECT_VOICE = [
     { calm: "시스템 방어에 집중하고 있었습니다. 다른 단말기는 보지 않았어요.",
       lie: "이 단말기의 봉쇄 로그는 작전 기록입니다. 붉은 유리는 복도에서 떨어진 걸 밟았어요.",
       rebut: "현장을 지키던 요원을 도둑으로 몰다니. 말이 되는 소리 하십시오." }
+  ],
+  [ /* ST11 차량기지 검수고 */
+    { calm: "00:40에 검수 일지 마감하고 사무실로 나왔습니다. 검수함은 열지 않았어요.",
+      lie: "일지요? 00:40에 끝냈는데… 잉크가 젖었다고요? 그건 나중에 한 줄 더 적은 겁니다. 절연유 자국은 원래 장갑에 묻어 있어요.",
+      rebut: "저는 00:40에 일지를 마감했어요! 검수함에 손댈 이유가 없습니다." },
+    { calm: "00:38에 열차를 세우고 운행 단말만 봤습니다. 제동 밸브는 만지지 않았어요.",
+      lie: "봉쇄 명령은 시스템이 자동으로 내린 겁니다. 분필 가루는 정비실에서 묻었고, 발자국은 비 오는 날 원래 생겨요.",
+      rebut: "기관사가 마스터 키를 왜 훔칩니까! 저는 단말만 보고 있었어요." },
+    { calm: "00:41에 순찰표에 서명하고 후문 쪽만 잠깐 봤습니다. 검수고 안에는 안 들어갔어요.",
+      lie: "손전등은 아까 방전돼서 교체하려던 참이었습니다. 후문은 밖에서 잠갔고 순찰표 도장은 놓고 온 겁니다.",
+      rebut: "경비가 마스터 키를 가져갈 리가 없습니다. 저는 순찰표만 적었어요." }
   ]
 ];
 function susVoice(stageId, idx) {
@@ -1162,6 +1255,82 @@ function neonHit() {
 }
 
 function susArt(stageId, idx) { return SUSPECT_ART[(stageId - 1) * 3 + idx] || SUSPECT_ART[0]; }
+
+/* =========================================================
+   2026-12-24 (8일차) — 알리바이·시간 모순 보드 데이터 + 추리 기록 저장소
+   ========================================================= */
+const TL_META = {
+  1: { window: "00:11 정전 · 1호차", claims: { 0: "정전 무렵", 1: "정전 직후", 2: "정전 직후" },
+       times: { "멈춘 시계 초침": "00:11", "깨진 시계 유리": "00:11", "꺼진 폰 화면": "10분 전 방전", "봉인된 비상벨": "정전 중" } },
+  2: { window: "신도림 직전 급정거", claims: { 0: "급정거 전", 1: "급정거 전", 2: "급정거 전" },
+       times: { "59초 전 포트 흔적": "급정거 59초 전", "뜨거운 어댑터": "급정거 직후", "꺼져 있던 조명 센서": "정전 전", "USB 단자 스크래치": "급정거 전" } },
+  3: { window: "시부야 출발 후 터널 정전", claims: { 0: "정전 전", 1: "정전 전", 2: "정전 전" },
+       times: { "사진 메타데이터": "정전 직전", "플래시 잔상": "정전 직전", "늦게 꺼진 안내방송": "정전 후 1분", "카메라 스트랩": "정전 직전" } },
+  4: { window: "맨해튼 터널 5초 정전", claims: { 0: "정전 전", 1: "정전 전", 2: "점검 중" },
+       times: { "어제 날짜 신문": "전날(어제)", "5초의 손길": "정전 5초 사이", "노란 껌 자국": "정전 직후", "검은 절연 테이프": "정전 직후" } },
+  5: { window: "폭설 · 4호선 특실", claims: { 0: "무전 중", 1: "창밖 응시", 2: "난방기 점검" },
+       times: { "깨끗한 배터리함": "수일 전부터", "녹지 않은 성에": "폭설 중", "성에 낀 창문": "폭설 중", "잠긴 난방기": "사건 전" } },
+  6: { window: "을지로3가역 셔터 봉쇄", claims: { 0: "매표소 근무", 1: "에스컬레이터 점검", 2: "벤치 수면" },
+       times: { "멈춘 역무 시계": "00:00", "녹슨 셔터 버튼": "사건 이전", "빈 역무 일지": "당일", "CCTV실 기름때": "셔터 작동 시각" } },
+  7: { window: "신주쿠역 환승통로 봉쇄", claims: { 0: "분실물 센터", 1: "자판기 보충", 2: "화장실 순찰" },
+       times: { "잠긴 분실물실 자물쇠": "전날부터", "꺼진 자판기 불빛": "보충 전", "꺼진 센서등": "20분간 무출입", "손전등 파편": "사건 무렵" } },
+  8: { window: "타임스퀘어 42번가역 봉쇄", claims: { 0: "방송 점검", 1: "바닥 청소", 2: "계단 아래 대기" },
+       times: { "내려간 앰프 스위치": "점검 전", "마른 대합실": "봉쇄 직후", "마른 바닥의 발자국": "봉쇄 직후", "막힌 계단 구역": "봉쇄 시각" } },
+  9: { window: "종각역 지하 3층 통제실", claims: { 0: "백업 중", 1: "발전기 가동", 2: "출입 카드 확인" },
+       times: { "끊긴 백업 로그인": "30분 전", "꺼진 예비 전원": "사건 시각", "멈춘 백업 콘솔": "30분 전 오류", "무력화된 리더기": "사건 전" } },
+  10: { window: "종착역 제로 벙커", claims: { 0: "교신 시도", 1: "도면 회수", 2: "시스템 방어" },
+        times: { "절단면의 흑연": "사건 직전", "타버린 도면함": "이미 소실", "안쪽에서 깨진 비상등": "사건 직후", "끊어진 안테나선": "처음부터 절단" } },
+  11: { window: "00:42 차량기지 검수고 정전", claims: { 0: "00:40 마감 주장", 1: "00:38 정지 주장", 2: "00:41 서명 주장" },
+        times: { "젖은 검수 일지": "00:46", "검수함 절연유 자국": "00:42 직후", "단말 봉쇄 명령": "00:38~00:42", "제동 밸브의 분필": "00:42 직후", "비어 있는 손전등": "00:41 이후", "기록 없는 순찰표": "00:41", "00:42의 발자국": "00:42 직후", "꺼지지 않은 라디오": "00:42" } }
+};
+
+const REC_KEY = "mud_records_v1";
+let stageRecords = {};
+try {
+  const rr = JSON.parse(localStorage.getItem(REC_KEY) || "{}");
+  if (rr && typeof rr === "object" && !Array.isArray(rr)) stageRecords = rr;
+} catch (_) { stageRecords = {}; }
+function saveStageRecords() { try { localStorage.setItem(REC_KEY, JSON.stringify(stageRecords)); } catch (_) {} }
+function accuracyBadge(solved, misjudgeCount, trustNow) {
+  if (!solved) return { key: "accFail", cls: "red", text: L("accFail") };
+  if (misjudgeCount === 0 && trustNow === 100) return { key: "accGold", cls: "gold", text: L("accGold") };
+  if (misjudgeCount === 0) return { key: "accGreen", cls: "green", text: L("accGreen") };
+  return { key: "accAmber", cls: "amber", text: L("accAmber") };
+}
+function renderTimeline() {
+  const box = document.getElementById("timelineBody");
+  if (!box) return;
+  const S = curStage();
+  const meta = TL_META[S.id] || { window: "", claims: {}, times: {} };
+  let html = `<div class="tl-head"><span class="tl-win">🕒 ${esc(S.name)} · ${esc(meta.window || "사건 시간대")}</span><span class="tl-cnt">${foundClues.length}/${S.clues.length} ${esc(L("clues"))}</span></div>`;
+  html += `<div class="tl-legend">${esc(L("tlLegend"))}</div>`;
+  if (!foundClues.length) html += `<div class="tl-empty">${esc(L("tlEmpty"))}</div>`;
+  S.suspects.forEach((s, idx) => {
+    const mine = S.clues.filter((cl) => cl.culprit === idx);
+    const got = mine.filter((cl) => foundClues.includes(cl));
+    const miss = mine.length - got.length;
+    const isLie = lieFound.has(idx);
+    const rows = got.map((cl) => {
+      const t = (meta.times && meta.times[cl.name]) || "–";
+      return `<div class="tl-clue hit"><span class="tl-time">${esc(t)}</span><span class="tl-clue-tx"><b>${esc(cl.name)}</b> · ${esc(cl.hint)}</span></div>`;
+    }).join("");
+    const missRow = miss > 0 ? `<div class="tl-clue miss"><span class="tl-time">?</span><span class="tl-clue-tx">${esc(L("tlMissing", miss))}</span></div>` : "";
+    const flag = isLie ? `<span class="tl-flag">⚠️ ${esc(L("tlLie"))}</span>` : (got.length ? `<span class="tl-flag ok">⚡ ${esc(L("tlContra", got.length))}</span>` : "");
+    html += `<div class="tl-card ${got.length ? "contra" : "none"} ${isLie ? "lie" : ""}">
+      <div class="tl-top"><span class="tl-name">${idx + 1}. ${esc(s.name)}</span><span class="tl-role">${esc(s.role)}</span>${flag}</div>
+      <div class="tl-alibi"><span class="tl-k">${esc(L("tlAlibi"))}</span>"${esc(s.alibi)}"<span class="tl-claim">${esc((meta.claims && meta.claims[idx]) || "")}</span></div>
+      ${rows}${missRow}
+    </div>`;
+  });
+  const neutrals = S.clues.filter((cl) => cl.culprit < 0 && foundClues.includes(cl));
+  if (neutrals.length) {
+    html += `<div class="tl-card neu"><div class="tl-top"><span class="tl-name">${esc(L("tlScene"))}</span></div>` + neutrals.map((cl) => {
+      const t = (meta.times && meta.times[cl.name]) || "–";
+      return `<div class="tl-clue"><span class="tl-time">${esc(t)}</span><span class="tl-clue-tx"><b>${esc(cl.name)}</b> · ${esc(cl.hint)}</span></div>`;
+    }).join("") + `</div>`;
+  }
+  box.innerHTML = html;
+}
     let curStageIdx = 0;
     let turnsLeft = 14;
     let trust = 100;
@@ -1170,6 +1339,7 @@ function susArt(stageId, idx) { return SUSPECT_ART[(stageId - 1) * 3 + idx] || S
     let foundClues = [];
     let questioned = new Set();
     let lieFound = new Set();
+    let misjudges = 0;
     let gameOver = false;
     let tts = false;
     let recognition = null;
@@ -1418,7 +1588,7 @@ function showClimax(o, col) {
     layer.classList.remove('on');
     layer.setAttribute('aria-hidden', 'true');
     setTimeout(() => { if (!layer.classList.contains('on')) layer.innerHTML = ''; }, 520);
-  }, o.ms || 2800);
+  }, o.ms || 2200);
 }
 
 /* =========================================================
@@ -1824,7 +1994,7 @@ function showCutin(o) {
   </div>`;
   layer.classList.add('on');
   if (_cutTimer) clearTimeout(_cutTimer);
-  _cutTimer = setTimeout(() => { layer.classList.remove('on'); layer.innerHTML = ''; }, o.ms || 2600);
+  _cutTimer = setTimeout(() => { layer.classList.remove('on'); layer.innerHTML = ''; }, o.ms || 1900);
   if (o.flash !== false) screenFlash(col);
   try { playSfx(o.sfx || 'good'); } catch (_) {}
 }
@@ -1852,7 +2022,7 @@ function showCutin(o) {
       ["male", "male", "female"], ["male", "female", "male"], ["male", "female", "male"],
       ["male", "male", "male"], ["male", "female", "male"], ["male", "male", "female"],
       ["male", "male", "female"], ["male", "male", "female"], ["male", "male", "male"],
-      ["female", "male", "female"]
+      ["female", "male", "female"], ["male", "male", "male"]
     ];
 
     const UI = {
@@ -1877,7 +2047,14 @@ function showCutin(o) {
         genderAutoDemo: "자동 모드. 등장인물의 성별에 맞춰 목소리를 바꿔 읽습니다.",
         genderFemaleDemo: "여성 목소리로 설정했습니다.",
         genderMaleDemo: "남성 목소리로 설정했습니다.",
-        ttsUnsupported: "⚠️ 이 앱 내 브라우저에서는 음성 읽기(TTS)가 지원되지 않아요."
+        ttsUnsupported: "⚠️ 이 앱 내 브라우저에서는 음성 읽기(TTS)가 지원되지 않아요.",
+        tlBtn: "⏱️ 모순 보드", tlTitle: "⏱️ 알리바이·시간 모순 보드",
+        tlLegend: "수집한 단서와 용의자의 알리바이·시각 주장을 나란히 비교합니다. 단서가 알리바이와 충돌하면 ⚡ 모순으로 표시됩니다.",
+        tlAlibi: "알리바이", tlMissing: "미확보 단서 {0}건 — 현장 조사 필요", tlContra: "모순 {0}건", tlLie: "거짓말 흔적",
+        tlScene: "현장 단서", tlEmpty: "아직 비교할 단서가 없습니다. 현장 단서 조사를 시작하세요.",
+        accGold: "🎯 무결점 명탐정", accGreen: "✅ 정확 추리", accAmber: "⚠️ 재추리 통과", accFail: "❌ 오판 있음",
+        recTitle: "추리 기록", recLine: "최고 {0}점 · 클리어 {1}회 · 누적 오판 {2}회", recNew: "NEW BEST",
+        stageBest: "최고 {0}점"
       },
       en: {
         rank: "🏆 Rank", ttsOff: "🔊 Read", ttsOn: "🔊 Read ON",
@@ -1900,7 +2077,14 @@ function showCutin(o) {
         genderAutoDemo: "Auto mode. The voice switches to match each character's gender.",
         genderFemaleDemo: "Female voice selected.",
         genderMaleDemo: "Male voice selected.",
-        ttsUnsupported: "⚠️ Voice reading (TTS) is not supported in this in-app browser."
+        ttsUnsupported: "⚠️ Voice reading (TTS) is not supported in this in-app browser.",
+        tlBtn: "⏱️ Contradiction", tlTitle: "⏱️ Alibi & Timeline Board",
+        tlLegend: "Compare collected clues side by side with each suspect's alibi and time claim. A clue that clashes with an alibi is marked ⚡.",
+        tlAlibi: "Alibi", tlMissing: "{0} clue(s) not secured — investigate the scene", tlContra: "{0} contradiction(s)", tlLie: "Lie trace",
+        tlScene: "Scene clues", tlEmpty: "No clues to compare yet. Start investigating the scene.",
+        accGold: "🎯 Flawless Detective", accGreen: "✅ Accurate Deduction", accAmber: "⚠️ Cleared with Retry", accFail: "❌ Misjudged",
+        recTitle: "Detective Record", recLine: "Best {0} pts · Cleared {1}× · Total misjudgments {2}", recNew: "NEW BEST",
+        stageBest: "Best {0} pts"
       },
       ja: {
         rank: "🏆 ランキング", ttsOff: "🔊 読み上げ", ttsOn: "🔊 読み上げ ON",
@@ -1923,7 +2107,14 @@ function showCutin(o) {
         genderAutoDemo: "自動モード。登場人物の性別に合わせて声を切り替えます。",
         genderFemaleDemo: "女性の声に設定しました。",
         genderMaleDemo: "男性の声に設定しました。",
-        ttsUnsupported: "⚠️ このアプリ内ブラウザでは読み上げ(TTS)に対応していません。"
+        ttsUnsupported: "⚠️ このアプリ内ブラウザでは読み上げ(TTS)に対応していません。",
+        tlBtn: "⏱️ 矛盾ボード", tlTitle: "⏱️ アリバイ・時刻矛盾ボード",
+        tlLegend: "集めた手がかりと容疑者のアリバイ・時刻の主張を並べて比べます。アリバイと衝突する手がかりは ⚡ 矛盾 と表示されます。",
+        tlAlibi: "アリバイ", tlMissing: "未確保の手がかり {0}件 — 現場調査が必要", tlContra: "矛盾 {0}件", tlLie: "嘘の痕跡",
+        tlScene: "現場の手がかり", tlEmpty: "まだ比較できる手がかりがありません。現場調査を始めましょう。",
+        accGold: "🎯 無欠の名探偵", accGreen: "✅ 正確な推理", accAmber: "⚠️ 再推理クリア", accFail: "❌ 誤審あり",
+        recTitle: "推理記録", recLine: "最高 {0}点 · クリア {1}回 · 累計誤審 {2}回", recNew: "NEW BEST",
+        stageBest: "最高 {0}点"
       }
     };
     function L(key, ...args) {
@@ -1968,7 +2159,8 @@ function showCutin(o) {
       "지하 셔터가 동시에 잠겼다! 역장실 전동 제어카드가 사라졌다.": { en: "Underground shutters locked at once! The stationmaster's power control card is gone.", ja: "地下シャッターが同時に閉まった！駅長室の電動制御カードが消えた。" },
       "폭설 경보와 함께 게이트가 봉쇄됐다! 통제실 마스터 배지가 사라졌다.": { en: "The gates locked down with a snowstorm warning! The control room master badge is gone.", ja: "大雪警報とともにゲートが封鎖された！管制室のマスターバッジが消えた。" },
       "모든 노선 신호 정지! 중앙 서버실 암호 동글이 도난당했다.": { en: "All line signals stopped! The central server room's cipher dongle was stolen.", ja: "全路線の信号が停止！中央サーバー室の暗号ドングルが盗まれた。" },
-      "모든 사건의 배후가 숨어 있는 종착역 제로! 탈출 열차 기동 키를 탈환하라.": { en: "Terminus Zero, where the mastermind behind every case hides! Recover the escape train's ignition key.", ja: "すべての事件の黒幕が潜む終着駅ゼロ！脱出列車の起動キーを取り戻せ。" }
+      "모든 사건의 배후가 숨어 있는 종착역 제로! 탈출 열차 기동 키를 탈환하라.": { en: "Terminus Zero, where the mastermind behind every case hides! Recover the escape train's ignition key.", ja: "すべての事件の黒幕が潜む終着駅ゼロ！脱出列車の起動キーを取り戻せ。" },
+      "종착 후 00:42, 차량기지 검수고에 정전이 왔다! 구간 봉쇄 마스터 키가 사라졌다.": { en: "00:42 after the last stop — power cut in the depot inspection shed! The section-lock master key is gone.", ja: "終着後00:42、車両基地の検修庫の電源が落ちた！区間封鎖マスターキーが消えた。" }
     };
 
     const TR_RULES = [
@@ -2258,7 +2450,9 @@ function showCutin(o) {
       STAGES.forEach((s, idx) => {
         const b = document.createElement("button");
         b.className = "stg-btn" + (idx === curStageIdx ? " active" : "") + (clearedStages.has(s.id) ? " cleared" : "");
-        b.textContent = `${s.mode === "train" ? "🚇" : "🏛️"} ST${s.id}${clearedStages.has(s.id) ? "✓" : ""}`;
+        const rec = stageRecords[s.id];
+        b.innerHTML = `<span>${s.mode === "train" ? "🚇" : "🏛️"} ST${s.id}${clearedStages.has(s.id) ? "✓" : ""}</span>` + (rec && rec.bestScore ? `<span class="stg-best">${rec.bestScore}</span>` : "");
+        b.title = rec && rec.bestScore ? L("stageBest", rec.bestScore) + ` · ${rec.misjudges || 0}` : "";
         b.onclick = () => startCase(idx);
         strip.appendChild(b);
       });
@@ -2312,6 +2506,8 @@ function showCutin(o) {
       document.getElementById("cluesBar").innerHTML = foundClues.length
         ? foundClues.map((cl) => `<span class="clue-chip">🔎 ${cl.name}</span>`).join("")
         : `<span style="color:var(--sub); font-size:11.5px;">${esc(L("noCluesYet"))}</span>`;
+      const tlPanelEl = document.getElementById("timelinePanel");
+      if (tlPanelEl && !tlPanelEl.classList.contains("hidden")) renderTimeline();
 
       const grid = document.getElementById("actionsGrid");
       grid.innerHTML = "";
@@ -2351,11 +2547,11 @@ function showCutin(o) {
             kicker: "OBJECTION · 단서 대조",
             title: "⚡ 이의 있음!",
             sub: `${key.name} ↔ ${S.suspects[culpritIdx].name}의 알리바이 붕괴`,
-            tag: "⚡", ms: 3800
+            tag: "⚡", ms: 2700
           });
         } else {
           addLog("🔍 아직 진범을 직접 가리키는 결정적 단서가 부족하다. 더 조사해 보자!", "clue");
-          showCutin({ kind: "info", art: caseArt.scene, kicker: "SCAN · 대조 실패", title: "결정적 단서 부족", sub: "단서를 더 모아 다시 대조하자", tag: "🔍", ms: 2200 });
+          showCutin({ kind: "info", art: caseArt.scene, kicker: "SCAN · 대조 실패", title: "결정적 단서 부족", sub: "단서를 더 모아 다시 대조하자", tag: "🔍", ms: 1500 });
         }
       };
       grid.appendChild(scanBtn);
@@ -2403,7 +2599,7 @@ function showCutin(o) {
           kicker: S.id === 10 && foundClues.length >= S.clues.length ? "TRUE ENDING · 완전 해방" : "CASE CLOSED · 사건 종결",
           title: S.id === 10 && foundClues.length >= S.clues.length ? "종착역 제로 해방" : "사건 해결",
           sub: `진범 ${S.suspects[culpritIdx].name} 검거 · 총점 ${score}점`,
-          tag: "🏆", ms: 3800
+          tag: "🏆", ms: 2900
         });
       } else {
         endingTitle = reason === "trust" ? `💀 [엔딩 D · 신뢰 붕괴 추방] (${score}점)` : `⏱️ [엔딩 E · 막차 타임오버 실종] (${score}점)`;
@@ -2416,7 +2612,7 @@ function showCutin(o) {
           kicker: reason === "trust" ? "CASE FAILED · 신뢰 붕괴" : "CASE FAILED · 타임오버",
           title: reason === "trust" ? "추방 엔딩" : "봉쇄 엔딩",
           sub: `진범은 ${S.suspects[culpritIdx].name}`,
-          tag: "💀", ms: 3800
+          tag: "💀", ms: 2400
         });
       }
 
@@ -2426,6 +2622,28 @@ function showCutin(o) {
       if (endArtEl) endArtEl.src = solved ? ART.endSolved : ART.endMystery;
       const endKickEl = document.getElementById("endArtKicker");
       if (endKickEl) endKickEl.textContent = solved ? "CASE CLOSED · FIRST TRAIN" : "CASE FAILED · SEALED";
+
+      /* 2026-12-24: 스테이지별 클리어·최고 점수·오판 횟수 기록 (별도 localStorage 키, 기존 세이브 보존) */
+      const prevRec = stageRecords[S.id] || { clears: 0, bestScore: 0, misjudges: 0 };
+      const newBest = solved && score > (prevRec.bestScore || 0);
+      const badge = accuracyBadge(solved, misjudges, trust);
+      const recNow = {
+        clears: (prevRec.clears || 0) + (solved ? 1 : 0),
+        bestScore: newBest ? score : (prevRec.bestScore || 0),
+        lastScore: score,
+        misjudges: (prevRec.misjudges || 0) + misjudges,
+        lastMisjudges: misjudges,
+        lastSolved: !!solved,
+        lastBadge: badge.key,
+        lastAt: Date.now()
+      };
+      stageRecords[S.id] = recNow;
+      saveStageRecords();
+      const endRecEl = document.getElementById("endRecord");
+      if (endRecEl) {
+        endRecEl.innerHTML = `<div class="rec-row"><span class="rec-badge ${badge.cls}">${esc(badge.text)}</span>${newBest ? `<span class="rec-new">🏆 ${esc(L("recNew"))}</span>` : ""}</div>`
+          + `<div class="rec-line"><b>${esc(L("recTitle"))}</b> · ${esc(L("recLine", recNow.bestScore, recNow.clears, recNow.misjudges))}</div>`;
+      }
       const ni = document.getElementById("nickInput");
       if (!ni.value) ni.value = localStorage.getItem("player_nick") || "";
       document.getElementById("saveScoreBtn").disabled = score <= 0;
@@ -2454,7 +2672,7 @@ function showCutin(o) {
           title: picked.name,
           sub: picked.hint,
           tag: isKey ? "⚡" : "🔎",
-          ms: isKey ? 2900 : 2300
+          ms: isKey ? 2000 : 1600
         });
       } else {
         addLog("이 스테이지의 모든 단서를 확보했다! 진범을 지목하자!", "sys");
@@ -2490,13 +2708,13 @@ function showCutin(o) {
           kicker: "LIE DETECTED · 거짓말 흔적",
           title: `⚠️ ${s.name}, 진술이 흔들린다!`,
           sub: `"${hit.name}" ↔ "${s.alibi}" 모순`,
-          tag: "⚠️", ms: 3200
+          tag: "⚠️", ms: 2400
         });
       } else {
         showCutin({
           kind: lieShown ? "obj" : "anomaly", portrait: caseArt.suspects[idx] || ART.suspect[0],
           kicker: lieShown ? `LIE TRACE · ${String(S.id).padStart(2, "0")}-${String(idx + 1).padStart(2, "0")}` : `INTERROGATION · ${String(S.id).padStart(2, "0")}-${String(idx + 1).padStart(2, "0")}`,
-          title: s.name, sub: `${reply} · ${s.tell}`, tag: lieShown ? "⚠️" : "🗣️", ms: 2600, flash: false
+          title: s.name, sub: `${reply} · ${s.tell}`, tag: lieShown ? "⚠️" : "🗣️", ms: 1800, flash: false
         });
       }
       if (turnsLeft <= 0) { finishCase(false, "time"); return; }
@@ -2512,6 +2730,7 @@ function showCutin(o) {
         finishCase(true, "solved");
       } else {
         turnsLeft -= 1;
+        misjudges += 1;
         trust = Math.max(0, trust - 40);
         const v = susVoice(S.id, idx);
         buzz([120, 60, 140]);
@@ -2520,7 +2739,7 @@ function showCutin(o) {
         showCutin({
           kind: "fail", portrait: caseArt.suspects[idx] || ART.suspect[0],
           kicker: "WRONG ACCUSATION · 오판", title: "알리바이 불일치",
-          sub: `${S.suspects[idx].name}은(는) 범인이 아니다 · 신뢰도 -40`, tag: "❌", ms: 2600
+          sub: `${S.suspects[idx].name}은(는) 범인이 아니다 · 신뢰도 -40`, tag: "❌", ms: 1800
         });
         if (trust <= 0) { finishCase(false, "trust"); return; }
         if (turnsLeft <= 0) { finishCase(false, "time"); return; }
@@ -2554,7 +2773,7 @@ function showCutin(o) {
       turnsLeft = 14; trust = 100;
       if (!keepScore) score = 0;
       culpritIdx = Math.floor(Math.random() * 3);
-      foundClues = []; questioned = new Set(); lieFound = new Set(); gameOver = false; gameSolved = false;
+      foundClues = []; questioned = new Set(); lieFound = new Set(); misjudges = 0; gameOver = false; gameSolved = false;
       const S = curStage();
       assignCaseArt(S);   /* 매 판 장면·용의자·클라이맥스 일러스트를 새 조합으로 */
       document.getElementById("logBox").innerHTML = "";
@@ -2567,7 +2786,7 @@ function showCutin(o) {
         title: blackout ? "⚡ 정전 발생!" : S.name,
         sub: S.intro,
         tag: blackout ? "⚡" : (S.mode === "station" ? "🏛️" : "🚇"),
-        ms: blackout ? 2800 : 2600
+        ms: blackout ? 2100 : 1900
       });
     }
 
@@ -2683,6 +2902,18 @@ function showCutin(o) {
       p.classList.toggle("hidden", !open); if (open) loadLeaderboard("rankList", `st${curStage().id}`);
     };
     document.getElementById("rankCloseBtn").onclick = () => document.getElementById("rankPanel").classList.add("hidden");
+    const tlBtnEl = document.getElementById("tlBtn");
+    if (tlBtnEl) tlBtnEl.onclick = () => {
+      const p = document.getElementById("timelinePanel");
+      const open = p.classList.contains("hidden");
+      p.classList.toggle("hidden", !open);
+      tlBtnEl.classList.toggle("on", open);
+      if (open) renderTimeline();
+    };
+    document.getElementById("tlCloseBtn").onclick = () => {
+      document.getElementById("timelinePanel").classList.add("hidden");
+      if (tlBtnEl) tlBtnEl.classList.remove("on");
+    };
     document.getElementById("saveScoreBtn").onclick = submitOnlineScore;
     document.getElementById("restartBtn").onclick = () => startCase(curStageIdx, false);
     document.getElementById("nextStageBtn").onclick = () => startCase(curStageIdx + 1, true);
