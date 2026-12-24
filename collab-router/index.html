@@ -1894,7 +1894,7 @@ body { background: #080c16 !important; background-image:
   radial-gradient(820px 360px at 100% 0%, rgba(255, 79, 216, .08), transparent 60%) !important;
   background-attachment: fixed; color: var(--v10-tx); }
 body::before { display: none !important; }
-html { scroll-padding-top: calc(102px + env(safe-area-inset-top)); }
+html { scroll-padding-top: calc(156px + env(safe-area-inset-top)); }
 .wrap { max-width: 600px; padding: 0 12px 28px; }
 img { max-width: 100%; }
 /* 지도 SVG는 캔버스 좌표(px)로 width/height를 직접 지정하므로 max-width 제한을 받으면 안 된다 (가로 압축→탭 좌표 어긋남 방지) */
@@ -1931,7 +1931,7 @@ svg.sch-svg { max-width: none; }
 
 /* ── 🚇 지하철 | 🚌 버스 | 🚅 고속열차 | 🚌 고속버스 — 바로 아래 고정 탭 ── */
 #fmEntry { display: contents !important; }
-.fm-entry-modes.v10-tabs { position: sticky; top: calc(48px + env(safe-area-inset-top)); z-index: 800;
+.fm-entry-modes.v10-tabs { position: sticky; top: calc(97px + env(safe-area-inset-top)); z-index: 800;
   display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px;
   margin: 0 -12px; padding: 6px 12px; background: rgba(8, 12, 22, .94);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--v10-bd); }
@@ -5300,6 +5300,13 @@ html[data-theme] #v24Modal .v23-src { display: flex; align-items: center; min-he
           <button type="button" class="v10-sos-btn" data-v8sos="open" aria-label="비상비상 SOS"><svg class="v22-ico v22-ico-btn" aria-hidden="true"><use href="#v22i-alert"/></svg><span>SOS</span></button>
         </div>
       </div>
+      <nav class="v26-country-bar" id="v26CountryBar" role="group" aria-label="국가 빠른 전환 (5개국)">
+        <button type="button" class="v26-cbtn active" data-v26country="kr" aria-pressed="true" aria-label="한국으로 전환하고 도시 선택 열기"><span class="v26-flag" aria-hidden="true">🇰🇷</span><span class="v26-nm">한국</span></button>
+        <button type="button" class="v26-cbtn" data-v26country="jp" aria-pressed="false" aria-label="일본으로 전환하고 도시 선택 열기"><span class="v26-flag" aria-hidden="true">🇯🇵</span><span class="v26-nm">일본</span></button>
+        <button type="button" class="v26-cbtn" data-v26country="us" aria-pressed="false" aria-label="미국으로 전환하고 도시 선택 열기"><span class="v26-flag" aria-hidden="true">🇺🇸</span><span class="v26-nm">미국</span></button>
+        <button type="button" class="v26-cbtn" data-v26country="uk" aria-pressed="false" aria-label="영국으로 전환하고 도시 선택 열기"><span class="v26-flag" aria-hidden="true">🇬🇧</span><span class="v26-nm">영국</span></button>
+        <button type="button" class="v26-cbtn" data-v26country="de" aria-pressed="false" aria-label="독일로 전환하고 도시 선택 열기"><span class="v26-flag" aria-hidden="true">🇩🇪</span><span class="v26-nm">독일</span></button>
+      </nav>
       <span id="ledUpdated" class="v10-sr" hidden>2026-12-19</span>
       <div class="fm-entry" id="fmEntry" aria-label="전체 노선도 열기">
         <div class="fm-entry-modes v10-tabs" id="v10Tabs" role="group" aria-label="전체 노선도 수단 선택">
@@ -5364,15 +5371,17 @@ html[data-theme] #v24Modal .v23-src { display: flex; align-items: center; min-he
       <div class="v6-fav-hint" id="v6FavHint">⭐ 현재 경로를 저장하면 인터넷 없이도 1탭으로 다시 엽니다.</div>
     </section>
 
-    <section class="panel v10-area-sheet" id="v10AreaSheet" aria-label="구역 선택" hidden>
+    <div class="v10-area-backdrop" id="v10AreaBackdrop" hidden></div>
+    <section class="panel v10-area-sheet" id="v10AreaSheet" role="dialog" aria-modal="true" aria-labelledby="v10AreaTitle" aria-label="국가·도시 선택" tabindex="-1" hidden>
       <div class="p-head">
-        <div class="p-title"><span class="dot"></span>노선권 선택</div>
-        <div class="p-sub" id="cityMeta">5개국 · 39개 도시</div>
+        <div class="p-title" id="v10AreaTitle"><span class="dot"></span>국가 · 도시 선택</div>
+        <div class="p-sub" id="cityMeta">5개국 · 59개 도시</div>
+        <button type="button" class="v26-as-close" id="v10AreaClose" aria-label="국가·도시 선택 닫기"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-x"/></svg></button>
       </div>
+      <div class="v26-as-hint">국가를 누르면 첫 도시로 바로 전환되고, 도시를 누르면 경로가 즉시 갱신됩니다.</div>
       <div class="nation-tabs" id="nationTabs" role="tablist" aria-label="국가"></div>
       <div class="city-chips" id="cityChips" role="tablist" aria-label="도시"></div>
       <div class="city-notice" id="cityNotice" role="button" tabindex="0" title="오늘의 알림 상세 열기"><span class="cn-ico">📡</span><span id="cityNoticeText">공지 확인 중…</span></div>
-
     </section>
 
     <section class="panel v10-route" id="v10RoutePanel" aria-label="경로 조건">
@@ -12410,10 +12419,18 @@ html[data-theme] #v24Modal .v23-src { display: flex; align-items: center; min-he
         if (!exList.some(x => x.key === key)) exList.push({ key: key, line: lg.line, ex: ex });
       });
       if (exList.length) {
+        /* v26: 같은 안내 문구(예: "확인된 급행 정차역 데이터가 없어…")는 노선이 달라도 1회만 출력한다(출처 링크는 첫 항목으로 병합). */
+        const exNoteSeen = {}, exNoteFirst = [];
+        exList.forEach(x => {
+          const nk = String(x.ex.note || "");
+          const prev = exNoteSeen[nk];
+          if (prev) { if (!prev.ex.source && x.ex.source) prev.ex = Object.assign({}, prev.ex, { source: x.ex.source, sourceName: x.ex.sourceName }); return; }
+          exNoteSeen[nk] = x; exNoteFirst.push(x);
+        });
         h += '<div class="v6-express-box"><div class="v6-express-chips">' + exList.map(x =>
           '<span class="v6-badge v6-' + x.ex.cls + '">' + esc(lineMeta(city, x.line).text + " · " + x.ex.badge) + '</span>'
         ).join("") + '</div>' +
-        exList.slice(0, 2).map(x => '<div class="v6-express-note">📊 완행 vs 급행: ' + esc(x.ex.note) + (x.ex.source ? ' <a class="v6-src-link" href="' + esc(x.ex.source) + '" target="_blank" rel="noopener noreferrer">' + esc(x.ex.sourceName || "공식") + ' ↗</a>' : "") + '</div>').join("") +
+        exNoteFirst.slice(0, 2).map(x => '<div class="v6-express-note">📊 완행 vs 급행: ' + esc(x.ex.note) + (x.ex.source ? ' <a class="v6-src-link" href="' + esc(x.ex.source) + '" target="_blank" rel="noopener noreferrer">' + esc(x.ex.sourceName || "공식") + ' ↗</a>' : "") + '</div>').join("") +
         '</div>';
       } else {
         h += '<div class="v6-express-box"><span class="v6-badge v6-plain">🚏 일반 정차 기준</span></div>';
@@ -16015,12 +16032,13 @@ window.__collabV9 = {
     }
     function renderCityChips() {
       const c = COUNTRIES.find(x => x.id === state.country);
-      $("cityChips").innerHTML = c.cities.map(city =>
-        '<button type="button" class="city-chip' + (city === state.city ? " active" : "") + '" data-city="' + city + '" role="tab" aria-selected="' + (city === state.city) + '">' +
-        '<span class="ko">' + esc(cityLabel(city)) + '</span><span class="nat">' + esc(cityNative(city)) + '</span></button>'
-      ).join("");
+      $("cityChips").innerHTML = c.cities.map(city => {
+        const koTxt = cityLabel(city), natTxt = cityNative(city);
+        return '<button type="button" class="city-chip' + (city === state.city ? " active" : "") + '" data-city="' + city + '" role="tab" aria-selected="' + (city === state.city) + '">' +
+          '<span class="ko">' + esc(koTxt) + '</span>' + (natTxt && natTxt !== koTxt ? '<span class="nat">' + esc(natTxt) + '</span>' : '') + '</button>';
+      }).join("");
       const total = COUNTRIES.reduce((n, x) => n + x.cities.length, 0);
-      $("cityMeta").textContent = "5개국 · " + total + "개 도시 · alerts.json 실시간";
+      $("cityMeta").textContent = "5개국 · " + total + "개 도시";
       $("ledNation").textContent = c.flag + " " + c.label;
       const ledNat = cityNative(state.city);
       $("ledCity").textContent = cityLabel(state.city) + (ledNat && ledNat !== cityLabel(state.city) && (cityLabel(state.city) + ledNat).length <= 9 ? " · " + ledNat : "");
@@ -17223,8 +17241,9 @@ window.__collabV9 = {
         const el = $("results"); if (!el) return;
         try {
           const topBar = document.getElementById("v10TopBar");
+          const ctyBar = document.getElementById("v26CountryBar");
           const tabBar = document.getElementById("v10Tabs");
-          const navH = (topBar ? topBar.getBoundingClientRect().height : 48) + (tabBar ? tabBar.getBoundingClientRect().height : 48);
+          const navH = (topBar ? topBar.getBoundingClientRect().height : 48) + (ctyBar ? ctyBar.getBoundingClientRect().height : 49) + (tabBar ? tabBar.getBoundingClientRect().height : 48);
           const y = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - navH - 10;
           window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
         } catch (e) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2) {} }
@@ -17727,8 +17746,8 @@ window.__collabV9 = {
 
   <!-- ═══════════ v15 — 🗺️ 통합 지도 · ✈️⚓ 환승 · 📋 실무 보드 · 📡 SOS 모스부호 ═══════════ -->
   <script>
-  window.__COLLAB_VERSION = "v25";
-  document.documentElement.setAttribute("data-collab-version", "v25");
+  window.__COLLAB_VERSION = "v26";
+  document.documentElement.setAttribute("data-collab-version", "v26");
   </script>
   <script id="v15-data">
 window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"ll":[35.1938,129.0592],"z":10},"daegu":{"ll":[35.8598,128.5835],"z":10},"daejeon":{"ll":[36.3537,127.385],"z":12},"gwangju":{"ll":[35.1465,126.884],"z":11},"tokyo":{"ll":[35.6863,139.7243],"z":10},"osaka":{"ll":[34.6755,135.5125],"z":11},"kyoto":{"ll":[34.9728,135.7804],"z":10},"nagoya":{"ll":[35.1575,136.9344],"z":9},"fukuoka":{"ll":[33.5525,130.4666],"z":12},"sapporo":{"ll":[43.0573,141.3423],"z":12},"yokohama":{"ll":[35.4586,139.6054],"z":11},"kobe":{"ll":[34.675,135.1787],"z":11},"sendai":{"ll":[38.2583,140.8811],"z":12},"nyc":{"ll":[40.7183,-73.9502],"z":10},"chicago":{"ll":[41.8857,-87.6691],"z":10},"washingtondc":{"ll":[38.9014,-77.0405],"z":10},"boston":{"ll":[42.3451,-71.0817],"z":11},"sf":{"ll":[37.7794,-122.2653],"z":9},"la":{"ll":[34.0332,-118.2513],"z":10},"philadelphia":{"ll":[39.9478,-75.2224],"z":11},"atlanta":{"ll":[33.7661,-84.3859],"z":10},"miami":{"ll":[25.7897,-80.2412],"z":11},"london":{"ll":[51.5269,-0.1304],"z":10},"manchester":{"ll":[53.4782,-2.2524],"z":11},"glasgow":{"ll":[55.8622,-4.2752],"z":13},"newcastle":{"ll":[54.9853,-1.5201],"z":11},"birminghammersey":{"ll":[53.3728,-2.9426],"z":12},"sheffield":{"ll":[53.3826,-1.4388],"z":12},"edinburgh":{"ll":[55.9486,-3.2116],"z":12},"berlin":{"ll":[52.5103,13.3833],"z":10},"munich":{"ll":[48.1357,11.5636],"z":10},"frankfurt":{"ll":[50.1216,8.6463],"z":10},"hamburg":{"ll":[53.5703,10.0066],"z":10},"cologne":{"ll":[50.9248,6.9588],"z":10},"nuremberg":{"ll":[49.448,11.0646],"z":9},"stuttgart":{"ll":[48.7872,9.1881],"z":10},"dusseldorf":{"ll":[51.2378,6.8147],"z":10},"hannover":{"ll":[52.3715,9.7361],"z":10},"okinawa":{"ll":[26.2192,127.6958],"z":12},"hiroshima":{"ll":[34.392,132.454],"z":11},"kagoshima":{"ll":[31.5757,130.548],"z":12},"kumamoto":{"ll":[32.7958,130.7056],"z":13},"nagasaki":{"ll":[32.7526,129.8718],"z":13},"utsunomiya":{"ll":[36.558,139.9762],"z":12},"seattle":{"ll":[47.6082,-122.2977],"z":10},"portland":{"ll":[45.5201,-122.6754],"z":10},"denver":{"ll":[39.7012,-104.9781],"z":10},"dallas":{"ll":[32.8558,-96.7985],"z":10},"sandiego":{"ll":[32.7173,-117.1136],"z":11},"saltlake":{"ll":[40.7223,-111.8968],"z":11},"nottingham":{"ll":[52.9434,-1.1782],"z":12},"blackpool":{"ll":[53.8493,-3.0518],"z":11},"belfast":{"ll":[54.647,-5.8773],"z":10},"dresden":{"ll":[51.0531,13.746],"z":11},"leipzig":{"ll":[51.3457,12.3804],"z":9},"bremen":{"ll":[53.0794,8.8372],"z":12},"karlsruhe":{"ll":[49.0058,8.4036],"z":11},"dortmund":{"ll":[51.5217,7.4697],"z":12}},"gateways":[{"id":"icn","ccy":"kr","kind":"airport","code":"ICN","ko":"인천국제공항","nat":"Incheon International Airport","city":"seoul","ll":[37.4602,126.4407],"addr":"인천 중구 공항로 272 (T1·T2)","official":"https://www.airport.kr/","station":"인천공항1터미널","hub":"서울역","hubStation":"서울역","note":"T1·T2 · 공항철도(AREX)·KTX 서울역 연계 · 24시간","transfers":[{"mode":"AREX 직통열차","to":"서울역","mins":43,"fare":13000,"badge":"공식","note":"무정차 43분(T1)·51분(T2) · 어른 13,000원(정상운임 18,500원) · 전 좌석 지정석 · 서울역 도심공항터미널","src":"https://www.airportrailroad.com/train/express/introduce","jump":{"city":"seoul","from":"인천공항1터미널","to":"서울역"}},{"mode":"AREX 일반열차","to":"서울역","mins":59,"fare":4750,"badge":"공식","note":"14개 역 정차 · 교통카드 4,750원(T1)·5,350원(T2) · 일부 열차 2~6분 추가","src":"https://www.airportrailroad.com/","jump":{"city":"seoul","from":"인천공항1터미널","to":"서울역"}},{"mode":"공항 리무진버스","to":"서울 도심","mins":70,"fare":17000,"badge":"추정","note":"지역·노선별 상이(약 60~90분) · 2026 요금은 공식 노선 안내 확인","src":"https://www.airport.kr/"}]},{"id":"gmp","ccy":"kr","kind":"airport","code":"GMP","ko":"김포국제공항","nat":"Gimpo International Airport","city":"seoul","ll":[37.5583,126.7906],"addr":"서울 강서구 하늘길 76","official":"https://www.airport.co.kr/gimpo/","station":"김포공항","hub":"서울역","hubStation":"서울역","note":"국내선 중심 · 5·9호선·공항철도·김포골드 · 도심 접근성 높음","transfers":[{"mode":"공항철도 일반열차","to":"서울역","mins":22,"fare":4750,"badge":"추정","note":"김포공항→서울역 무정차 직통은 운행하지 않음 · 일반열차 22분 내외 · 교통카드 운임 확인","src":"https://www.airportrailroad.com/","jump":{"city":"seoul","from":"김포공항","to":"서울역"}},{"mode":"5호선·9호선","to":"여의도·강남","mins":35,"fare":1550,"badge":"공식","note":"수도권 통합환승 기본요금 ₩1,550(10km) · 5km마다 ₩100 · 9호선 여의도 10분·강남 35분 내외","src":"https://www.seoulmetro.co.kr/","jump":{"city":"seoul","from":"김포공항","to":"여의도"}},{"mode":"공항 리무진버스","to":"서울 도심","mins":50,"fare":8000,"badge":"추정","note":"노선별 상이 · 2026 요금은 공식 안내 확인","src":"https://www.airport.co.kr/gimpo/"}]},{"id":"pus","ccy":"kr","kind":"airport","code":"PUS","ko":"부산 김해국제공항","nat":"Busan Gimhae International Airport","city":"busan","ll":[35.1796,128.9382],"addr":"부산 강서구 공항진입로 108","official":"https://www.airport.co.kr/gimhae/","station":null,"hub":"부산역","hubStation":"부산역","note":"부산김해경전철 공항역 · 사상(2호선)·대저(3호선) 환승","transfers":[{"mode":"경전철+도시철도","to":"부산역","mins":32,"fare":1800,"badge":"공식","note":"공항역→사상(경전철)→서면(2호선)→부산역(1호선) · 환승 2회 · 어른 교통카드 1,800원(광역환승 30분 내 2회)","src":"https://www.bglrt.com/","jump":{"city":"busan","from":"사상","to":"부산역"}},{"mode":"경전철→사상","to":"사상역","mins":7,"fare":1600,"badge":"공식","note":"공항역→사상 약 7분 · 어른 교통카드 1,600원(1회용 1,700원)","src":"https://www.bglrt.com/","jump":{"city":"busan","from":"사상","to":"서면"}},{"mode":"리무진·시내버스","to":"부산 도심","mins":40,"fare":1550,"badge":"추정","note":"307번(해운대 방면)·1009번(급행) 등 국제선 청사 정차 · 일반버스 교통카드 1,550원","src":"https://www.airport.co.kr/gimhae/"}]},{"id":"busanport","ccy":"kr","kind":"port","code":"부산항","ko":"부산항 국제여객터미널","nat":"Busan Port International Passenger Terminal","city":"busan","ll":[35.1043,129.0415],"addr":"부산 동구 충장대로 206","official":"https://www.busanpa.com/bpt/","station":null,"hub":"부산역","hubStation":"부산역","note":"국제 크루즈·페리 · 부산역과 보행데크(무빙워크) 연결","transfers":[{"mode":"도보","to":"부산역","mins":12,"fare":0,"badge":"공식","note":"부산역사 10번 출입구 → 무빙워크 → 부산항 보행데크 → 약 10~15분","src":"https://www.busanpa.com/bpt/index.bpa?menuCd=DOM_000000401008000000"},{"mode":"택시","to":"부산역","mins":5,"fare":5000,"badge":"추정","note":"2km 내외 · 기본요금·시간대별 할증에 따라 달라짐","src":"https://www.busanpa.com/bpt/"},{"mode":"지하철 1호선 초량역","to":"초량역","mins":20,"fare":1400,"badge":"공식","note":"초량역 6번 출구 → 횡단보도 → 도보 약 20분 · 부산 도시철도 기본요금","src":"https://www.humetro.busan.kr/","jump":{"city":"busan","from":"부산역","to":"초량"}}]},{"id":"incheonport","ccy":"kr","kind":"port","code":"인천항","ko":"인천항 국제여객터미널","nat":"Incheon Port International Passenger Terminal","city":"seoul","ll":[37.4527,126.6001],"addr":"인천 중구 제물량로 195","official":"https://www.icpa.or.kr/","station":"인천","hub":"인천역","hubStation":"인천","note":"인천항연안여객터미널(제주·백령도)과 인접 · 인천역 연결","transfers":[{"mode":"도보·버스","to":"인천역","mins":15,"fare":1550,"badge":"추정","note":"인천역에서 약 2.5km · 시내버스 10분 내외(교통카드 1,550원) · 도보 30분 내외","src":"https://www.icpa.or.kr/","jump":{"city":"seoul","from":"인천","to":"서울역"}},{"mode":"1호선·수인분당선","to":"서울역","mins":65,"fare":1550,"badge":"추정","note":"인천역→서울역(1호선 급행 기준 약 55~65분) · 수도권 통합환승 기본요금","src":"https://www.seoulmetro.co.kr/","jump":{"city":"seoul","from":"인천","to":"서울역"}}]},{"id":"hnd","ccy":"jp","kind":"airport","code":"HND","ko":"하네다공항","nat":"羽田空港 (Tokyo Haneda)","city":"tokyo","ll":[35.5494,139.7798],"addr":"東京都大田区羽田空港","official":"https://tokyo-haneda.com/","station":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","hub":"시나가와 (品川)","hubStation":"시나가와 (品川)","note":"T1·T2·T3 · 게이큐 공항선·도쿄 모노레일","transfers":[{"mode":"게이큐 공항선","to":"시나가와 (品川)","mins":11,"fare":330,"badge":"공식","note":"T3→시나가와 11분(T1·T2 14분) · 어른 ¥330 · 아사쿠사 관통 ¥610","src":"https://www.haneda-tokyo-access.com/en/ride/fares.html","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"시나가와 (品川)"}},{"mode":"도쿄 모노레일","to":"하마마쓰초 (浜松町)","mins":13,"fare":520,"badge":"공식","note":"공항 쾌속 13분 · 어른 ¥520 · 주말·공휴일 야마노테선 연계 할인권 ¥590","src":"https://www.tokyo-monorail.co.jp/","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"하마마쓰초 (浜松町)"}},{"mode":"게이큐+JR(시나가와 환승)","to":"도쿄 (東京)","mins":32,"fare":540,"badge":"공식","note":"게이큐→시나가와→JR 야마노테선 · 약 30~32분 · ¥540","src":"https://www.haneda-tokyo-access.com/en/ride/fares.html","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"도쿄 (東京)"}},{"mode":"공항 리무진버스","to":"신주쿠 (新宿)","mins":48,"fare":1400,"badge":"공식","note":"트래픽에 따라 40~55분 · 어른 ¥1,400 · 도쿄역행 ¥1,200","src":"https://www.limousinebus.co.jp/","jump":{"city":"tokyo","from":"하네다 공항 제3터미널 (羽田空港第3ターミナル)","to":"신주쿠 (新宿)"}}]},{"id":"nrt","ccy":"jp","kind":"airport","code":"NRT","ko":"나리타공항","nat":"成田国際空港 (Narita)","city":"tokyo","ll":[35.772,140.3929],"addr":"千葉県成田市","official":"https://www.narita-airport.jp/","station":"나리타 공항 제1터미널 (成田空港第1ターミナル)","hub":"우에노 (上野)","hubStation":"우에노 (上野)","note":"T1·T2·T3 · 스카이라이너(게이세이)·N'EX(JR)","transfers":[{"mode":"스카이라이너(게이세이)","to":"닛포리·우에노","mins":36,"fare":2580,"badge":"공식","note":"닛포리 36~40분·게이세이 우에노 41분 · ¥2,580(온라인 ¥2,310) · 전 좌석 지정석","src":"https://www.keisei.co.jp/keisei/tetudou/skyliner/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"우에노 (上野)"}},{"mode":"N'EX(JR)","to":"도쿄 (東京)","mins":53,"fare":3140,"badge":"공식","note":"도쿄역 최단 53분 · ¥3,140(그린차 ¥3,910) · 시나가와·시부야·신주쿠 ¥3,330","src":"https://www.jreast.co.jp/multi/nex/tickets/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"도쿄 (東京)"}},{"mode":"N'EX(JR)","to":"신주쿠 (新宿)","mins":80,"fare":3330,"badge":"공식","note":"환승 없음 · 약 75~100분 · ¥3,330","src":"https://www.jreast.co.jp/multi/nex/tickets/","jump":{"city":"tokyo","from":"나리타 공항 제1터미널 (成田空港第1ターミナル)","to":"신주쿠 (新宿)"}},{"mode":"TYO-NRT 공항버스","to":"도쿄역·긴자","mins":65,"fare":1500,"badge":"추정","note":"교통 상황에 따라 약 65분 · 일반 ¥1,500 · 심야 ¥3,000(요금은 운행사 확인)","src":"https://www.narita-airport.jp/"}]},{"id":"kix","ccy":"jp","kind":"airport","code":"KIX","ko":"간사이국제공항","nat":"関西国際空港 (Kansai)","city":"osaka","ll":[34.4347,135.244],"addr":"大阪府泉佐野市","official":"https://www.kansai-airport.or.jp/","station":"간사이 공항 (関西空港)","hub":"난바 (難波)","hubStation":"난바 (難波)","note":"T1·T2 · 난카이 라피트·공항급행·JR 하루카","transfers":[{"mode":"난카이 라피트","to":"난바 (難波)","mins":34,"fare":1410,"badge":"공식","note":"최단 34분 · 디지털 티켓 ¥1,410(정규 기본 ¥970+특급 ¥700) · 슈퍼시트 ¥1,590 · 전 좌석 지정석","src":"https://www.nankai.co.jp/en_railway/traffic/express/rapit.html","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"난바 (難波)"}},{"mode":"난카이 공항급행","to":"난바 (難波)","mins":45,"fare":970,"badge":"공식","note":"약 45분 · 기본운임 약 ¥970(특급권 불필요) · 좌석 지정 없음","src":"https://www.nankai.co.jp/en_railway/access-timetable","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"난바 (難波)"}},{"mode":"JR 하루카","to":"신오사카 (新大阪)","mins":50,"fare":2900,"badge":"추정","note":"약 50분 · 특급권+운임 별도 · 2026 요금은 JR서일본 공식 확인","src":"https://www.westjr.co.jp/","jump":{"city":"osaka","from":"간사이 공항 (関西空港)","to":"신오사카 (新大阪)"}}]},{"id":"fuk","ccy":"jp","kind":"airport","code":"FUK","ko":"후쿠오카공항","nat":"福岡空港 (Fukuoka)","city":"fukuoka","ll":[33.5859,130.4507],"addr":"福岡県福岡市博多区","official":"https://www.fukuoka-airport.jp/","station":"후쿠오카공항 (福岡空港)","hub":"하카타 (博多)","hubStation":"하카타 (博多)","note":"지하철 공항선 국내선 터미널 직결 · 국제선→국내선 무료 셔틀 10~15분","transfers":[{"mode":"지하철 공항선","to":"하카타 (博多)","mins":5,"fare":260,"badge":"공식","note":"5분 · 어른 ¥260(구간제) · 국내선 터미널 지하 직결","src":"http://access.jal.co.jp/en/dom/japan/fuk/fuk_00.html","jump":{"city":"fukuoka","from":"후쿠오카공항 (福岡空港)","to":"하카타 (博多)"}},{"mode":"지하철 공항선","to":"덴진 (天神)","mins":11,"fare":260,"badge":"공식","note":"11분 · 어른 ¥260","src":"http://access.jal.co.jp/en/dom/japan/fuk/fuk_00.html","jump":{"city":"fukuoka","from":"후쿠오카공항 (福岡空港)","to":"덴진 (天神)"}},{"mode":"국제선↔국내선 셔틀버스","to":"국내선 터미널","mins":12,"fare":0,"badge":"공식","note":"무료 셔틀 약 10~15분 · 지하철은 국내선 터미널에서만 탑승","src":"https://www.fukuoka-airport.jp/"}]},{"id":"cts","ccy":"jp","kind":"airport","code":"CTS","ko":"신치토세공항","nat":"新千歳空港 (New Chitose)","city":"sapporo","ll":[42.7752,141.6923],"addr":"北海道千歳市","official":"https://www.new-chitose-airport.jp/","station":null,"hub":"삿포로 (札幌)","hubStation":"삿포로 (札幌)","note":"JR 쾌속 에어포트 삿포로 직결 · 앱 내 삿포로 지하철 노선과는 별도 JR","transfers":[{"mode":"JR 쾌속 에어포트","to":"삿포로 (札幌)","mins":37,"fare":1230,"badge":"추정","note":"최속 33분·쾌속 37분 · 기본운임 약 ¥1,230(2026 JR홋카이도 확인) · IC카드 이용 가능","src":"https://www.jrhokkaido.co.jp/global/english/travel/airport.html"},{"mode":"JR 쾌속 에어포트","to":"오타루","mins":73,"fare":1400,"badge":"추정","note":"최속 73분 · 일부 직통 운행","src":"https://www.jrhokkaido.co.jp/global/english/travel/airport.html"}]},{"id":"ngo","ccy":"jp","kind":"airport","code":"NGO","ko":"주부국제공항","nat":"中部国際空港 セントレア (Chubu Centrair)","city":"nagoya","ll":[34.8584,136.8054],"addr":"愛知県常滑市","official":"https://www.centrair.jp/","station":null,"hub":"나고야 (名古屋)","hubStation":"나고야 (名古屋)","note":"메이테쓰 뮤스카이 직결 · 철도역은 名鉄名古屋","transfers":[{"mode":"메이테쓰 뮤스카이","to":"나고야 (名古屋)","mins":28,"fare":1430,"badge":"추정","note":"최속 28분 · 특급 μSKY 약 ¥1,430(특급권 포함) · 2026 요금은 메이테쓰 확인","src":"https://www.meitetsu.co.jp/"},{"mode":"메이테쓰 일반 특급","to":"나고야 (名古屋)","mins":35,"fare":890,"badge":"추정","note":"약 35분 · 특급권 별도","src":"https://www.meitetsu.co.jp/"}]},{"id":"oka","ccy":"jp","kind":"airport","code":"OKA","ko":"나하공항","nat":"那覇空港 (Naha)","city":"okinawa","ll":[26.1958,127.6459],"addr":"沖縄県那覇市","official":"https://www.naha-airport.co.jp/","station":"나하 공항 (那覇空港)","hub":"겐초마에 (県庁前)","hubStation":"겐초마에 (県庁前)","note":"유이레일(沖縄ゆいレール) 직결","transfers":[{"mode":"유이레일","to":"겐초마에 (県庁前)","mins":13,"fare":260,"badge":"추정","note":"약 13분 · ¥260 내외 · 국제거리方向","src":"https://www.yui-rail.co.jp/","jump":{"city":"okinawa","from":"나하 공항 (那覇空港)","to":"겐초마에 (県庁前)"}},{"mode":"유이레일","to":"슈리 (首里)","mins":27,"fare":340,"badge":"추정","note":"약 27분 · ¥340 내외","src":"https://www.yui-rail.co.jp/"}]},{"id":"yokohama_port","ccy":"jp","kind":"port","code":"요코하마항","ko":"요코하마항 오산바시 국제여객터미널","nat":"横浜港 大さん橋国際客船ターミナル","city":"yokohama","ll":[35.4517,139.648],"addr":"神奈川県横浜市中区海岸通1-1-4","official":"https://osanbashi.jp/","station":"니혼오도리 (日本大通り)","hub":"니혼오도리 (日本大通り)","hubStation":"니혼오도리 (日本大通り)","note":"대형 크루즈 발착 · 미나토미라이선 니혼오도리역 도보","transfers":[{"mode":"도보","to":"니혼오도리 (日本大通り)","mins":10,"fare":0,"badge":"추정","note":"미나토미라이선 니혼오도리역에서 도보 약 8~10분","src":"https://osanbashi.jp/","jump":{"city":"yokohama","from":"니혼오도리 (日本大通り)","to":"요코하마 (横浜)"}},{"mode":"버스·택시","to":"사쿠라기초 (桜木町)","mins":10,"fare":600,"badge":"추정","note":"버스 약 10분 · 택시 기본요금 수준","src":"https://osanbashi.jp/"}]},{"id":"osakaport","ccy":"jp","kind":"port","code":"오사카항","ko":"오사카항 국제페리터미널","nat":"大阪港国際フェリーターミナル","city":"osaka","ll":[34.654,135.432],"addr":"大阪府大阪市港区海岸通3-9-6","official":"https://www.pref.osaka.lg.jp/","station":"오사카코 (大阪港)","hub":"오사카코 (大阪港)","hubStation":"오사카코 (大阪港)","note":"오사카메트로 중앙선 오사카코역 도보 약 10분","transfers":[{"mode":"도보","to":"오사카코 (大阪港)","mins":10,"fare":0,"badge":"추정","note":"오사카메트로 중앙선 오사카코역 1번 출구 도보 약 10분","src":"https://www.osaka-info.jp/","jump":{"city":"osaka","from":"오사카코 (大阪港)","to":"우메다 (梅田)"}}]},{"id":"jfk","ccy":"us","kind":"airport","code":"JFK","ko":"존 F. 케네디 국제공항","nat":"John F. Kennedy International Airport","city":"nyc","ll":[40.6413,-73.7781],"addr":"Queens, NY 11430","official":"https://www.jfkairport.com/","station":"JFK 공항 (JFK Airport)","hub":"34번가–펜 스테이션 (34 St–Penn Station)","hubStation":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))","note":"T1~T8 · AirTrain으로 Jamaica/Howard Beach 연결 · 맨해튼행 철도","transfers":[{"mode":"AirTrain + LIRR","to":"펜 스테이션","mins":45,"fare":14,"badge":"공식","note":"Jamaica역 환승 · AirTrain $8.75 + LIRR CityTicket 오프피크 $5.25(피크 $7.25) · 약 45~55분","src":"https://www.jfkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}},{"mode":"AirTrain + 지하철","to":"미드타운 맨해튼","mins":70,"fare":11.75,"badge":"공식","note":"AirTrain $8.75 + 서브웨이 $3.00(E/A선) · 약 60~75분 · 가장 저렴","src":"https://www.jfkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"그랜드 센트럴–42번가 (Grand Central–42 St)"}},{"mode":"옐로우 택시","to":"맨해튼","mins":50,"fare":70,"badge":"공식","note":"맨해튼행 정액 $70 + 톨·할증·팁 별도 · 교통에 따라 40~70분","src":"https://www.jfkairport.com/transportation/taxis","jump":{"city":"nyc","from":"JFK 공항 (JFK Airport)","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}}]},{"id":"ewr","ccy":"us","kind":"airport","code":"EWR","ko":"뉴어크 리버티 국제공항","nat":"Newark Liberty International Airport","city":"nyc","ll":[40.6895,-74.1745],"addr":"Newark, NJ 07114","official":"https://www.newarkairport.com/","station":"뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))","hub":"펜 스테이션","hubStation":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))","note":"NJ · AirTrain + NJ Transit으로 뉴욕 펜 스테이션 직결","transfers":[{"mode":"AirTrain + NJ Transit","to":"뉴욕 펜 스테이션","mins":30,"fare":17.25,"badge":"공식","note":"AirTrain+열차 통합 $17.25 · 약 30분 · 앱/역 발매기에서 사전 구매(차내 $5 할증)","src":"https://www.newarkairport.com/transportation/public-transport","jump":{"city":"nyc","from":"뉴어크 리버티 국제공항 (Newark Liberty Intl (EWR))","to":"34번가–펜 스테이션 (A) (34 St–Penn Station (A))"}},{"mode":"NJ Transit + PATH","to":"WTC","mins":50,"fare":15.3,"badge":"공식","note":"뉴어크 펜 스테이션에서 PATH 환승 · 약 45~55분 · $15.30","src":"https://www.newarkairport.com/transportation/public-transport"}]},{"id":"lga","ccy":"us","kind":"airport","code":"LGA","ko":"라과디아 공항","nat":"LaGuardia Airport","city":"nyc","ll":[40.7769,-73.874],"addr":"Queens, NY 11371","official":"https://www.laguardiaairport.com/","station":"라과디아 공항 (LaGuardia (LGA))","hub":"그랜드 센트럴–42번가","hubStation":"그랜드 센트럴–42번가 (Grand Central–42 St)","note":"지하철 직결 없음 · 무료 Q70 버스로 서브웨이/라과디아 연계","transfers":[{"mode":"Q70 무료버스 + 지하철","to":"미드타운 맨해튼","mins":50,"fare":3.0,"badge":"공식","note":"Q70은 무료(B·C 터미널) · 서브웨이 $3.00(OMNY) · 약 45~60분","src":"https://www.laguardiaairport.com/transportation/public-transport","jump":{"city":"nyc","from":"라과디아 공항 (LaGuardia (LGA))","to":"그랜드 센트럴–42번가 (Grand Central–42 St)"}},{"mode":"택시","to":"맨해튼","mins":35,"fare":45,"badge":"추정","note":"미터 요금 + 공항 할증 $5 · 톨·팁 별도 · 교통에 따라 변동","src":"https://www.laguardiaairport.com/transportation/taxis"}]},{"id":"bos","ccy":"us","kind":"airport","code":"BOS","ko":"보스턴 로건 국제공항","nat":"Boston Logan International Airport","city":"boston","ll":[42.3656,-71.0096],"addr":"Boston, MA 02128","official":"https://www.massport.com/logan-airport/","station":"에어포트 (Airport)","hub":"사우스 스테이션 (South Station)","hubStation":"사우스 스테이션 (South Station)","note":"Silver Line SL1(무료)·블루라인 · 사우스 스테이션 연결","transfers":[{"mode":"Silver Line SL1","to":"사우스 스테이션 (South Station)","mins":20,"fare":0,"badge":"공식","note":"공항에서 탑승 무료 · 약 15~25분 · 레드라인·통근열차 환승","src":"https://www.mbta.com/destinations/logan-airport","jump":{"city":"boston","from":"에어포트 (Airport)","to":"사우스 스테이션 (South Station)"}},{"mode":"블루라인","to":"다운타운","mins":12,"fare":2.4,"badge":"추정","note":"무료 Massport 셔틀로 Airport역 → 블루라인 · 지하철 기본요금 수준","src":"https://www.mbta.com/destinations/logan-airport","jump":{"city":"boston","from":"에어포트 (Airport)","to":"스테이트 (State)"}}]},{"id":"ord","ccy":"us","kind":"airport","code":"ORD","ko":"시카고 오헤어 국제공항","nat":"Chicago O'Hare International Airport","city":"chicago","ll":[41.9742,-87.9073],"addr":"Chicago, IL 60666","official":"https://www.flychicago.com/ohare/","station":"오헤어 (O'Hare)","hub":"잭슨 (Jackson)","hubStation":"잭슨 (Jackson)","note":"CTA 블루라인 24시간 · 다운타운 직결","transfers":[{"mode":"CTA 블루라인","to":"다운타운 (잭슨)","mins":45,"fare":5.0,"badge":"공식","note":"24시간 운행 · 약 40~45분 · O'Hare 승차 $5.00(Ventra/컨택리스)","src":"https://www.transitchicago.com/airports/default.aspx","jump":{"city":"chicago","from":"오헤어 (O'Hare)","to":"잭슨 (Jackson)"}}]},{"id":"sfo","ccy":"us","kind":"airport","code":"SFO","ko":"샌프란시스코 국제공항","nat":"San Francisco International Airport","city":"sf","ll":[37.6213,-122.379],"addr":"San Francisco, CA 94128","official":"https://www.flysfo.com/","station":null,"hub":"파월 스트리트 (Powell Street)","hubStation":"파월 스트리트 (Powell Street)","note":"BART 직결(국제선 터미널) · 다운타운까지 약 30분","transfers":[{"mode":"BART","to":"다운타운 (파월 스트리트)","mins":30,"fare":10.25,"badge":"추정","note":"국제선 터미널 내 BART역 · 약 30분 · 거리 요금제(2026 요금은 BART 확인)","src":"https://www.bart.gov/guide/airport/sfo"}]},{"id":"lax","ccy":"us","kind":"airport","code":"LAX","ko":"로스앤젤레스 국제공항","nat":"Los Angeles International Airport","city":"la","ll":[33.9416,-118.4085],"addr":"Los Angeles, CA 90045","official":"https://www.flylax.com/","station":null,"hub":"유니언 스테이션 (Union Station)","hubStation":"유니언 스테이션 (Union Station)","note":"FlyAway 버스로 유니언 스테이션 직결 · LAX/Metro Transit Center 연결 개통 진행","transfers":[{"mode":"FlyAway 버스","to":"유니언 스테이션 (Union Station)","mins":50,"fare":12.0,"badge":"추정","note":"교통에 따라 35~70분 · 요금은 LAWA 공식 확인 · 24시간 운행","src":"https://www.flylax.com/flyaway-bus"},{"mode":"택시·라이드셰어","to":"다운타운","mins":40,"fare":55,"badge":"추정","note":"교통에 따라 30~70분 · 시간대별 요금 변동","src":"https://www.flylax.com/"}]},{"id":"iad","ccy":"us","kind":"airport","code":"IAD","ko":"워싱턴 덜레스 국제공항","nat":"Washington Dulles International Airport","city":"washingtondc","ll":[38.9531,-77.4565],"addr":"Dulles, VA 20166","official":"https://www.flydulles.com/","station":"워싱턴 덜레스 국제공항 (Washington Dulles International Airport)","hub":"메트로 센터 (Metro Center)","hubStation":"메트로 센터 (Metro Center)","note":"WMATA 실버라인 직결 · 다운타운까지 약 50분","transfers":[{"mode":"Metro 실버라인","to":"메트로 센터 (Metro Center)","mins":50,"fare":3.9,"badge":"추정","note":"약 50분 · WMATA 거리 요금제(피크·거리별 상이) · 2026 요금은 WMATA 확인","src":"https://www.wmata.com/service/airports/","jump":{"city":"washingtondc","from":"워싱턴 덜레스 국제공항 (Washington Dulles International Airport)","to":"메트로 센터 (Metro Center)"}}]},{"id":"portmiami","ccy":"us","kind":"port","code":"PortMiami","ko":"포트마이애미 크루즈터미널","nat":"PortMiami Cruise Terminals","city":"miami","ll":[25.7743,-80.186],"addr":"1015 N America Way, Miami, FL 33132","official":"https://www.miamidade.gov/portmiami/","station":null,"hub":"다운타운 마이애미","hubStation":null,"note":"크루즈 터미널 A~J · 택시·셔틀·버스","transfers":[{"mode":"택시","to":"다운타운 마이애미","mins":15,"fare":18,"badge":"추정","note":"약 15분 · 미터 요금 + 항만 할증 수준","src":"https://www.miamidade.gov/portmiami/"},{"mode":"셔틀·버스","to":"다운타운 마이애미","mins":25,"fare":3,"badge":"추정","note":"터미널별 셔틀·대중버스 상이 · 현장 안내 확인","src":"https://www.miamidade.gov/portmiami/"}]},{"id":"manhattan_cruise","ccy":"us","kind":"port","code":"NYC Cruise","ko":"맨해튼 크루즈터미널","nat":"Manhattan Cruise Terminal (Pier 88–90)","city":"nyc","ll":[40.7685,-73.995],"addr":"12th Ave & W 48th St, New York, NY","official":"https://www.nycruise.com/","station":null,"hub":"타임스 스퀘어–42번가","hubStation":"타임스 스퀘어–42번가 (Times Sq–42 St)","note":"Pier 88–90 · 미드타운 12번가","transfers":[{"mode":"도보+지하철","to":"타임스 스퀘어–42번가","mins":20,"fare":3.0,"badge":"추정","note":"12번가 도보 약 12분 + 서브웨이 1정거장/도보 · 서브웨이 $3.00","src":"https://www.nycruise.com/"},{"mode":"택시","to":"미드타운","mins":10,"fare":15,"badge":"추정","note":"약 10분 · 미터 요금","src":"https://www.nycruise.com/"}]},{"id":"lhr","ccy":"uk","kind":"airport","code":"LHR","ko":"히드로공항","nat":"London Heathrow Airport","city":"london","ll":[51.47,-0.4543],"addr":"Hounslow, TW6","official":"https://www.heathrow.com/","station":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","hub":"패딩턴 (Paddington)","hubStation":"패딩턴 (Paddington)","note":"T2·T3·T4·T5 · Elizabeth line·Heathrow Express·Piccadilly line","transfers":[{"mode":"Elizabeth line","to":"패딩턴 (Paddington)","mins":30,"fare":14.6,"badge":"공식","note":"약 28~30분 · Zone 1행 £15.50(2026-03 개정) · 패딩턴 £14.60 · 컨택리스/Oyster","src":"https://tfl.gov.uk/modes/elizabeth-line/","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"패딩턴 (Paddington)"}},{"mode":"Heathrow Express","to":"패딩턴 (Paddington)","mins":15,"fare":26.0,"badge":"공식","note":"15분 직행 · 당일 £26(30일+ 사전예약 £10~) · 데일리 캡 제외","src":"https://www.heathrowexpress.com/ticket-fares","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"패딩턴 (Paddington)"}},{"mode":"Piccadilly line","to":"킹스크로스","mins":55,"fare":5.9,"badge":"공식","note":"약 50~60분 · Zone 1행 £5.90(전 시간) · 가장 저렴","src":"https://tfl.gov.uk/maps/track/tube","jump":{"city":"london","from":"히스로 터미널 2·3 (Heathrow Terminals 2 & 3)","to":"킹스크로스 (King's Cross St. Pancras)"}}]},{"id":"lgw","ccy":"uk","kind":"airport","code":"LGW","ko":"개트윅공항","nat":"London Gatwick Airport","city":"london","ll":[51.1537,-0.1821],"addr":"Horley, RH6 0NP","official":"https://www.gatwickairport.com/","station":"개트윅 공항 (Gatwick Airport)","hub":"빅토리아 (Victoria)","hubStation":"빅토리아 (Victoria)","note":"North·South 터미널 · Southern/Thameslink·Gatwick Express","transfers":[{"mode":"Southern / Thameslink","to":"빅토리아 (Victoria)","mins":40,"fare":10.7,"badge":"공식","note":"약 35~45분 · 오프피크 £10.70(피크 £19.20) · 컨택리스/Oyster","src":"https://tfl.gov.uk/","jump":{"city":"london","from":"개트윅 공항 (Gatwick Airport)","to":"빅토리아 (Victoria)"}},{"mode":"Gatwick Express","to":"빅토리아 (Victoria)","mins":30,"fare":24.0,"badge":"공식","note":"약 30분 무정차 · £24 · 데일리 캡 제외","src":"https://www.gatwickexpress.com/","jump":{"city":"london","from":"개트윅 공항 (Gatwick Airport)","to":"빅토리아 (Victoria)"}}]},{"id":"stn","ccy":"uk","kind":"airport","code":"STN","ko":"스탠스테드공항","nat":"London Stansted Airport","city":"london","ll":[51.885,0.235],"addr":"Stansted, CM24 1QW","official":"https://www.stanstedairport.com/","station":null,"hub":"리버풀 스트리트 (Liverpool Street)","hubStation":"리버풀 스트리트 (Liverpool Street)","note":"Stansted Express · 사전예약 할인","transfers":[{"mode":"Stansted Express","to":"리버풀 스트리트 (Liverpool Street)","mins":48,"fare":21.0,"badge":"공식","note":"약 47~50분 · 오프피크 £21(피크 £23) · 사전예약 £9.90~ · Oyster 불가(컨택리스 가능)","src":"https://www.stanstedairport.com/getting-to-and-from/by-stansted-express/"}]},{"id":"ltn","ccy":"uk","kind":"airport","code":"LTN","ko":"루턴공항","nat":"London Luton Airport","city":"london","ll":[51.8747,-0.3683],"addr":"Luton, LU2 9LY","official":"https://www.london-luton.co.uk/","station":null,"hub":"세인트 판크라스","hubStation":null,"note":"DART 셔틀 + Luton Airport Express/Thameslink","transfers":[{"mode":"Luton Airport Express + DART","to":"세인트 판크라스","mins":32,"fare":10.0,"badge":"공식","note":"DART 3분 + 기차 약 29분 · 사전예약 £10~(현장 요금 상이) · DART 단독 £4.90","src":"https://www.london-luton.co.uk/to-and-from-lla/use-our-farefinder"}]},{"id":"lcy","ccy":"uk","kind":"airport","code":"LCY","ko":"런던 시티 공항","nat":"London City Airport","city":"london","ll":[51.5048,0.0495],"addr":"London E16 2PX","official":"https://www.londoncityairport.com/","station":"런던 시티 공항 (London City Airport)","hub":"뱅크 (Bank)","hubStation":"뱅크 (Bank)","note":"DLR 직결 · 도심까지 최단","transfers":[{"mode":"DLR","to":"뱅크 (Bank)","mins":22,"fare":3.3,"badge":"공식","note":"약 20~25분 · 오프피크 £3.30(피크 £3.90) · 컨택리스/Oyster","src":"https://tfl.gov.uk/modes/dlr/","jump":{"city":"london","from":"런던 시티 공항 (London City Airport)","to":"뱅크 (Bank)"}}]},{"id":"man","ccy":"uk","kind":"airport","code":"MAN","ko":"맨체스터 공항","nat":"Manchester Airport","city":"manchester","ll":[53.3537,-2.275],"addr":"Manchester M90 1QX","official":"https://www.manchesterairport.co.uk/","station":"맨체스터 공항 (Manchester Airport)","hub":"피카딜리 (Piccadilly)","hubStation":"피카딜리 (Piccadilly)","note":"기차·Metrolink 트램으로 피카딜리 연결","transfers":[{"mode":"Northern / TransPennine 기차","to":"피카딜리 (Piccadilly)","mins":18,"fare":6.0,"badge":"추정","note":"약 15~20분 · 2026 요금은 National Rail 확인","src":"https://www.manchesterairport.co.uk/to-and-from/","jump":{"city":"manchester","from":"맨체스터 공항 (Manchester Airport)","to":"피카딜리 (Piccadilly)"}},{"mode":"Metrolink 트램","to":"피카딜리 가든스","mins":45,"fare":3.8,"badge":"추정","note":"약 45분 · 요금은 Transport for Greater Manchester 확인","src":"https://www.manchesterairport.co.uk/to-and-from/"}]},{"id":"portsmouth","ccy":"uk","kind":"port","code":"Portsmouth","ko":"포츠머스 국제항","nat":"Portsmouth International Port","city":null,"ll":[50.812,-1.092],"addr":"Portsmouth PO6 4ST","official":"https://www.portsmouth-port.co.uk/","station":null,"hub":"포츠머스 하버역","hubStation":null,"note":"영국 남부 국제 페리(프랑스·스페인 등) · 앱 59개 도시 범위 밖","transfers":[{"mode":"도보","to":"포츠머스 하버역","mins":10,"fare":0,"badge":"추정","note":"페리터미널에서 하버역 도보 약 10분 · 런던 워털루행 기차 환승","src":"https://www.portsmouth-port.co.uk/"}]},{"id":"dover","ccy":"uk","kind":"port","code":"Dover","ko":"도버항","nat":"Port of Dover","city":null,"ll":[51.1279,1.3134],"addr":"Dover CT16 1JA","official":"https://www.portofdover.com/","station":null,"hub":"도버 프라이어리역","hubStation":null,"note":"크루즈·페리 · 앱 59개 도시 범위 밖","transfers":[{"mode":"도보·택시","to":"도버 프라이어리역","mins":15,"fare":8,"badge":"추정","note":"약 1.5km · 도보 20분 내외 · 페리 승객 셔틀 운영","src":"https://www.portofdover.com/"}]},{"id":"ber","ccy":"de","kind":"airport","code":"BER","ko":"베를린 브란덴부르크 공항","nat":"Flughafen Berlin Brandenburg (BER)","city":"berlin","ll":[52.3667,13.5033],"addr":"12529 Schönefeld","official":"https://ber.berlin-airport.de/","station":"BER 공항 (Flughafen BER)","hub":"베를린 중앙역 (Hauptbahnhof)","hubStation":"베를린 중앙역 (Hauptbahnhof)","note":"T1·T2 · FEX 공항특급·S9·지역열차 · BER는 베를린 요금구역 C","transfers":[{"mode":"FEX 공항특급","to":"베를린 중앙역 (Hauptbahnhof)","mins":23,"fare":5.0,"badge":"공식","note":"23분 · 15분 간격(04~01시) · 단일권 ABC €5.00(2026-01-01) · 정차: 포츠다머 플라츠·쥐트크로이츠","src":"https://www.dbregio-berlin-brandenburg.de/db-regio-no/Fahren/flughafenexpress/flughafenexpress-en","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 중앙역 (Hauptbahnhof)"}},{"mode":"FEX 공항특급","to":"베를린 포츠다머 플라츠","mins":19,"fare":5.0,"badge":"공식","note":"19분 · 단일권 ABC €5.00","src":"https://www.dbregio-berlin-brandenburg.de/db-regio-no/Fahren/flughafenexpress/flughafenexpress-en","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 포츠다머 플라츠 (Berlin Potsdamer Platz)"}},{"mode":"S-Bahn S9/S45","to":"베를린 중앙역","mins":45,"fare":5.0,"badge":"추정","note":"약 45분 · S9(스판다우 방면)·S45 · 단일권 ABC €5.00","src":"https://www.vbb.de/en/driving-information/ber-airport/","jump":{"city":"berlin","from":"BER 공항 (Flughafen BER)","to":"베를린 중앙역 (Hauptbahnhof)"}}]},{"id":"fra","ccy":"de","kind":"airport","code":"FRA","ko":"프랑크푸르트 공항","nat":"Flughafen Frankfurt am Main","city":"frankfurt","ll":[50.0379,8.5622],"addr":"60549 Frankfurt am Main","official":"https://www.fraport.com/","station":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","hub":"프랑크푸르트 중앙역 (Hauptbahnhof)","hubStation":"프랑크푸르트 중앙역 (Hauptbahnhof)","note":"T1 아래 지역역(S-Bahn)과 장거리역(Fernbahnhof) 구분 · 공항은 별도 요금구역(5090)","transfers":[{"mode":"S-Bahn S8 / S9","to":"프랑크푸르트 중앙역 (Hauptbahnhof)","mins":15,"fare":6.9,"badge":"공식","note":"약 13~15분 · 합쳐 약 15분 간격 · 성인 단일권 €6.90(도시 단일권 €3.80은 공항 미적용)","src":"https://frankfurt-guide.de/en/articles/s-bahn-from-frankfurt-airport-lines-prices-times/","jump":{"city":"frankfurt","from":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","to":"프랑크푸르트 중앙역 (Hauptbahnhof)"}},{"mode":"ICE 장거리열차","to":"프랑크푸르트 중앙역","mins":12,"fare":20,"badge":"추정","note":"Fernbahnhof에서 ICE 약 12분 · DB 장거리 승차권 별도 구매","src":"https://www.fraport.com/","jump":{"city":"frankfurt","from":"프랑크푸르트 공항 지역역 (Flughafen Regionalbahnhof)","to":"프랑크푸르트 중앙역 (Hauptbahnhof)"}}]},{"id":"muc","ccy":"de","kind":"airport","code":"MUC","ko":"뮌헨 공항","nat":"Flughafen München (Franz Josef Strauß)","city":"munich","ll":[48.3538,11.7861],"addr":"85356 München-Flughafen","official":"https://www.munich-airport.com/","station":"뮌헨 공항 (Flughafen München)","hub":"뮌헨 중앙역 (Hauptbahnhof)","hubStation":"뮌헨 중앙역 (Hauptbahnhof)","note":"S1·S8 · 공항은 MVV 외곽 요금구역","transfers":[{"mode":"S-Bahn S1 / S8","to":"뮌헨 중앙역 (Hauptbahnhof)","mins":42,"fare":17.5,"badge":"공식","note":"약 40~45분 · 합쳐 약 10분 간격 · Airport-City-Day-Ticket €17.50(성인 1인, 익일 06시까지)","src":"https://www.munich-airport.com/","jump":{"city":"munich","from":"뮌헨 공항 (Flughafen München)","to":"뮌헨 중앙역 (Hauptbahnhof)"}},{"mode":"Lufthansa Express Bus","to":"뮌헨 중앙역","mins":45,"fare":13.6,"badge":"추정","note":"약 45분 · 교통 상황에 따라 변동","src":"https://www.munich-airport.com/"}]},{"id":"dus","ccy":"de","kind":"airport","code":"DUS","ko":"뒤셀도르프 공항","nat":"Flughafen Düsseldorf","city":"dusseldorf","ll":[51.2895,6.7668],"addr":"40474 Düsseldorf","official":"https://www.dus.com/","station":"뒤셀도르프 공항 터미널 (Düsseldorf Flughafen Terminal)","hub":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","hubStation":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","note":"SkyTrain + S11 · 터미널역은 S11만 정차","transfers":[{"mode":"SkyTrain + S11","to":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)","mins":25,"fare":3.6,"badge":"추정","note":"SkyTrain 3분 + S11 약 12~20분 · 2026 VRR 요금은 확인 필요","src":"https://www.dus.com/","jump":{"city":"dusseldorf","from":"뒤셀도르프 공항 터미널 (Düsseldorf Flughafen Terminal)","to":"뒤셀도르프 중앙역 (Düsseldorf Hauptbahnhof)"}}]},{"id":"ham","ccy":"de","kind":"airport","code":"HAM","ko":"함부르크 공항","nat":"Hamburg Airport (Helmut Schmidt)","city":"hamburg","ll":[53.6304,9.9882],"addr":"22335 Hamburg","official":"https://www.hamburg-airport.de/","station":"공항 (Flughafen)","hub":"함부르크 중앙역 (Hauptbahnhof)","hubStation":"함부르크 중앙역 (Hauptbahnhof)","note":"S1 · 중앙역까지 직통","transfers":[{"mode":"S-Bahn S1","to":"함부르크 중앙역 (Hauptbahnhof)","mins":25,"fare":3.6,"badge":"추정","note":"약 25분 · 10분 간격 · 2026 HVV 요금은 확인 필요","src":"https://www.hamburg-airport.de/","jump":{"city":"hamburg","from":"공항 (Flughafen)","to":"함부르크 중앙역 (Hauptbahnhof)"}}]},{"id":"cgn","ccy":"de","kind":"airport","code":"CGN","ko":"쾰른/본 공항","nat":"Flughafen Köln/Bonn","city":"cologne","ll":[50.8659,7.1427],"addr":"51147 Köln","official":"https://www.koeln-bonn-airport.de/","station":"쾰른/본 공항 (Köln/Bonn Flughafen)","hub":"쾰른 중앙역 (대성당) (Dom/Hbf)","hubStation":"쾰른 중앙역 (대성당) (Dom/Hbf)","note":"S19·RE6 · 쾰른 중앙역 약 15~20분","transfers":[{"mode":"S-Bahn S19 / RE6","to":"쾰른 중앙역 (대성당) (Dom/Hbf)","mins":18,"fare":3.3,"badge":"추정","note":"약 15~20분 · 2026 VRS 요금은 확인 필요","src":"https://www.koeln-bonn-airport.de/","jump":{"city":"cologne","from":"쾰른/본 공항 (Köln/Bonn Flughafen)","to":"쾰른 중앙역 (대성당) (Dom/Hbf)"}}]},{"id":"hamburg_port","ccy":"de","kind":"port","code":"Hamburg Cruise","ko":"함부르크 크루즈센터 (슈타인베르더)","nat":"Hamburg Cruise Center Steinwerder","city":"hamburg","ll":[53.533,9.958],"addr":"Buchheisterstraße 16, 20457 Hamburg","official":"https://www.hamburg-tourism.de/","station":null,"hub":"함부르크 중앙역","hubStation":"함부르크 중앙역 (Hauptbahnhof)","note":"함부르크항 크루즈 터미널(슈타인베르더·알토나) · S-Bahn+버스·택시","transfers":[{"mode":"택시","to":"함부르크 중앙역","mins":25,"fare":30,"badge":"추정","note":"약 25분 · 미터 요금","src":"https://www.hamburg-tourism.de/"},{"mode":"S-Bahn + 버스","to":"함부르크 중앙역","mins":35,"fare":3.6,"badge":"추정","note":"S3 알토나 + 버스 또는 페리 · 약 35~45분","src":"https://www.hamburg-tourism.de/"}]}],"fx":{"kr":1,"jp":9.5,"us":1450,"uk":1850,"de":1600},"fxNote":"환율 참고 추정 2026-12: 1$=1,450원 · 100¥=950원 · £1=1,850원 · €1=1,600원"};
@@ -27430,6 +27449,331 @@ html[data-theme] .ex-live-link { color: #04170d !important; }
   };
 })();
 
+</script>
+<style id="v26-style">
+/* ══════════════════════════════════════════════════════════════════
+   ?v=26 — 🇰🇷🇯🇵🇺🇸🇬🇧🇩🇪 상단 5개국 즉시 전환 바 + 국가·도시 선택 유리 모달 시트
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 상단 5개국 즉시 전환 바 (#v10TopBar 바로 아래 · 스크롤해도 고정) ── */
+html[data-theme] .v26-country-bar {
+  position: sticky !important;
+  top: calc(48px + env(safe-area-inset-top)) !important;
+  z-index: 805;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  height: 49px;
+  box-sizing: border-box;
+  margin: 0 -12px;
+  padding: 4px 12px;
+  background: var(--v22-glass) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  backdrop-filter: blur(18px) saturate(1.25);
+  border-bottom: 1px solid var(--v22-hair) !important;
+}
+.v26-country-bar .v26-cbtn {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 4px;
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid var(--v22-hair);
+  background: var(--v22-tile);
+  color: var(--v22-ink-2);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: var(--v22-tile-shadow);
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease, transform .1s ease;
+}
+.v26-country-bar .v26-cbtn .v26-flag { font-size: 14px; line-height: 1; flex: 0 0 auto; }
+.v26-country-bar .v26-cbtn .v26-nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.v26-country-bar .v26-cbtn:hover { border-color: var(--v22-hair-2); color: var(--v22-ink); }
+.v26-country-bar .v26-cbtn:active { transform: scale(.96); }
+.v26-country-bar .v26-cbtn:focus-visible { outline: 2px solid var(--v22-accent-bd); outline-offset: 1px; }
+.v26-country-bar .v26-cbtn.active {
+  border-color: var(--v22-on-bd);
+  background: var(--v22-on-bg);
+  color: var(--v22-on-ink);
+  font-weight: 800;
+  box-shadow: var(--v22-glow);
+}
+@media (max-width: 365px) {
+  html[data-theme] .v26-country-bar { gap: 4px; padding-left: 10px; padding-right: 10px; }
+  .v26-country-bar .v26-cbtn { font-size: 10.5px; gap: 3px; padding: 0 2px; }
+  .v26-country-bar .v26-cbtn .v26-flag { font-size: 13px; }
+}
+
+/* ── 국가·도시 선택: 화면에 바로 뜨는 유리 모달 시트 ── */
+.v10-area-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100040;
+  background: rgba(4, 8, 16, .58);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.v10-area-backdrop[hidden] { display: none !important; }
+body.v26-area-open { overflow: hidden !important; }
+
+html[data-theme] #v10AreaSheet.v10-area-sheet {
+  position: fixed !important;
+  left: 50% !important;
+  right: auto !important;
+  top: calc(10px + env(safe-area-inset-top)) !important;
+  bottom: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(460px, calc(100vw - 16px)) !important;
+  max-height: calc(100vh - 20px - env(safe-area-inset-top)) !important;
+  max-height: calc(100dvh - 20px - env(safe-area-inset-top)) !important;
+  margin: 0 !important;
+  padding: 12px 12px 12px !important;
+  box-sizing: border-box !important;
+  border-radius: 22px !important;
+  border: 1px solid var(--v22-hair-2) !important;
+  background: var(--v22-surface) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.3) !important;
+  backdrop-filter: blur(22px) saturate(1.3) !important;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .28) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  z-index: 100041 !important;
+  outline: none;
+  animation: v26SheetIn .18s ease-out;
+}
+#v10AreaSheet::before { display: none !important; }
+@keyframes v26SheetIn {
+  from { opacity: 0; transform: translate(-50%, -8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] #v10AreaSheet.v10-area-sheet { animation: none !important; }
+  .v26-country-bar .v26-cbtn { transition: none !important; }
+}
+
+html[data-theme] #v10AreaSheet .p-head { display: flex !important; align-items: center !important; gap: 8px !important; margin-bottom: 6px !important; }
+html[data-theme] #v10AreaSheet .p-title { font-size: 13.5px !important; font-weight: 800 !important; color: var(--v22-ink) !important; letter-spacing: -.02em; }
+html[data-theme] #v10AreaSheet .p-title .dot { background: var(--v22-accent) !important; box-shadow: none !important; }
+html[data-theme] #v10AreaSheet .p-sub { font-size: 10px !important; color: var(--v22-mute) !important; margin-left: auto; white-space: nowrap; }
+.v26-as-close {
+  flex: 0 0 auto;
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  margin: 0 0 0 2px;
+  border-radius: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-theme] #v10AreaSheet .v26-as-close { border: 1px solid var(--v22-hair) !important; background: var(--v22-tile) !important; color: var(--v22-ink-2) !important; box-shadow: none !important; }
+html[data-theme] #v10AreaSheet .v26-as-close:hover { border-color: var(--v22-hair-2) !important; color: var(--v22-ink) !important; }
+html[data-theme] #v10AreaSheet .v26-as-close:focus-visible { outline: 2px solid var(--v22-accent-bd); outline-offset: 1px; }
+.v26-as-close .v22-ico { width: 18px; height: 18px; }
+.v26-as-hint { margin: 0 2px 9px; font-size: 10.5px; font-weight: 600; line-height: 1.45; color: var(--v22-mute); word-break: keep-all; }
+
+html[data-theme] #v10AreaSheet .nation-tab {
+  min-height: 60px;
+  padding: 8px 2px 7px !important;
+  border-radius: 14px !important;
+  border: 1px solid var(--v22-hair) !important;
+  background: var(--v22-tile) !important;
+  color: var(--v22-ink-2) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+html[data-theme] #v10AreaSheet .nation-tab:hover { border-color: var(--v22-hair-2) !important; }
+html[data-theme] #v10AreaSheet .nation-tab .nf { font-size: 18px !important; line-height: 1.1; }
+html[data-theme] #v10AreaSheet .nation-tab .nl { font-size: 11px !important; font-weight: 800 !important; }
+html[data-theme] #v10AreaSheet .nation-tab .nn { font-size: 7.5px !important; color: var(--v22-mute) !important; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-theme] #v10AreaSheet .nation-tab.active {
+  border-color: var(--v22-on-bd) !important;
+  background: var(--v22-on-bg) !important;
+  color: var(--v22-on-ink) !important;
+}
+html[data-theme] #v10AreaSheet .nation-tab.active .nn { color: var(--v22-on-ink) !important; }
+
+html[data-theme] #v10AreaSheet .city-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: 10px !important;
+  overflow: visible !important;
+  padding-bottom: 0 !important;
+}
+html[data-theme] #v10AreaSheet .city-chip {
+  flex: 0 1 auto;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 42px;
+  padding: 0 13px !important;
+  border-radius: 13px !important;
+  border: 1px solid var(--v22-hair) !important;
+  background: var(--v22-tile) !important;
+  color: var(--v22-ink) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+html[data-theme] #v10AreaSheet .city-chip:hover { border-color: var(--v22-hair-2) !important; }
+html[data-theme] #v10AreaSheet .city-chip .nat { font-size: 10px !important; color: var(--v22-mute) !important; }
+html[data-theme] #v10AreaSheet .city-chip.active {
+  border-color: var(--v22-on-bd) !important;
+  background: var(--v22-on-bg) !important;
+  color: var(--v22-on-ink) !important;
+}
+html[data-theme] #v10AreaSheet .city-chip.active .nat { color: var(--v22-on-ink) !important; }
+
+html[data-theme] #v10AreaSheet .city-notice {
+  margin-top: 10px !important;
+  padding: 9px 11px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--v22-hair) !important;
+  background: var(--v22-tile-2) !important;
+  color: var(--v22-ink-2) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  white-space: normal !important;
+  align-items: center !important;
+}
+html[data-theme] #v10AreaSheet .city-notice.warn {
+  border-color: var(--v11-warn-bd) !important;
+  background: var(--v11-warn-soft) !important;
+  color: var(--v11-warn-text) !important;
+}
+html[data-theme] #v10AreaSheet #cityNoticeText { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+</style>
+<script id="v26-js">
+/* ══════════════════════════════════════════════════════════════════
+   ?v=26 — 상단 5개국 즉시 전환 바(#v26CountryBar) + 국가·도시 선택 모달 시트(#v10AreaSheet)
+   - 바 클릭: 해당 국가 첫 도시(또는 같은 국가의 현재 도시)로 즉시 전환 + 도시 시트 열기
+   - 시트: 뷰포트 상단 고정(position:fixed) + 백드롭 + × 닫기 + ESC/바깥 클릭 닫기 + 본문 스크롤 잠금
+   - #nationTabs / #v10AreaSheet.hidden 변경을 감지해 바·백드롭·aria-active 를 항상 동기화
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+  function v26Boot() {
+    var R = window.__collabRouter;
+    var bar = document.getElementById("v26CountryBar");
+    var sheet = document.getElementById("v10AreaSheet");
+    var backdrop = document.getElementById("v10AreaBackdrop");
+    var areaBtn = document.getElementById("v10AreaBtn");
+    var closeBtn = document.getElementById("v10AreaClose");
+    if (!R || !bar || !sheet || !backdrop || !areaBtn) return;
+
+    var countries = R.countries || [];
+
+    function isOpen() { return !sheet.hidden; }
+    function syncOpen() {
+      var on = !sheet.hidden;
+      if (backdrop.hidden === on) backdrop.hidden = !on;
+      var exp = on ? "true" : "false";
+      if (areaBtn.getAttribute("aria-expanded") !== exp) areaBtn.setAttribute("aria-expanded", exp);
+      if (document.body.classList.contains("v26-area-open") !== on) document.body.classList.toggle("v26-area-open", on);
+    }
+    function setOpen(on) {
+      if (!on && document.activeElement && sheet.contains(document.activeElement)) {
+        try { areaBtn.focus({ preventScroll: true }); } catch (_) {}
+      }
+      sheet.hidden = !on;
+      syncOpen();
+      if (on) { try { sheet.focus({ preventScroll: true }); } catch (_) {} }
+    }
+    function syncBar() {
+      var cur = (R.state && R.state.country) || "kr";
+      var btns = bar.querySelectorAll("[data-v26country]");
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute("data-v26country") === cur;
+        if (btns[i].classList.contains("active") !== on) btns[i].classList.toggle("active", on);
+        var pr = on ? "true" : "false";
+        if (btns[i].getAttribute("aria-pressed") !== pr) btns[i].setAttribute("aria-pressed", pr);
+      }
+    }
+
+    /* v10 핸들러(sheet.hidden 토글)와 어느 쪽에서 열고 닫아도 백드롭·스크롤 잠금이 따라온다 */
+    try { new MutationObserver(syncOpen).observe(sheet, { attributes: true, attributeFilter: ["hidden"] }); } catch (_) {}
+    /* 도시 전환(국가 탭·도시 칩·빠른 검색·즐겨찾기 등 어떤 경로든)은 renderNationTabs 를 다시 그린다 → 바 active 동기화 */
+    try {
+      var nt = document.getElementById("nationTabs");
+      if (nt) new MutationObserver(syncBar).observe(nt, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "aria-selected"] });
+    } catch (_) {}
+
+    bar.addEventListener("click", function (e) {
+      var b = e.target && e.target.closest ? e.target.closest("[data-v26country]") : null;
+      if (!b) return;
+      e.preventDefault();
+      e.stopPropagation(); /* v10 전역 클릭 닫기 핸들러가 방금 연 시트를 닫지 않도록 */
+      var id = b.getAttribute("data-v26country");
+      var c = null;
+      for (var i = 0; i < countries.length; i++) if (countries[i].id === id) c = countries[i];
+      if (!c) return;
+      var keep = c.cities.indexOf(R.state.city) >= 0;
+      if (!keep && typeof R.switchCity === "function") R.switchCity(c.cities[0]);
+      syncBar();
+      setOpen(true);
+    });
+
+    backdrop.addEventListener("click", function (e) { e.preventDefault(); setOpen(false); });
+    if (closeBtn) closeBtn.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); setOpen(false); });
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === "Escape" || e.key === "Esc") && isOpen()) { e.preventDefault(); setOpen(false); }
+    });
+    /* 헤더 국가·도시 버튼(v10 토글)으로 열었을 때도 시트로 포커스 이동 */
+    areaBtn.addEventListener("click", function () {
+      setTimeout(function () {
+        if (isOpen() && !sheet.contains(document.activeElement)) { try { sheet.focus({ preventScroll: true }); } catch (_) {} }
+      }, 0);
+    });
+    /* 시트 안 공지 클릭 → 시트를 먼저 닫고 알림 패널로 이동(v10 핸들러 유지) */
+    var notice = document.getElementById("cityNotice");
+    if (notice) notice.addEventListener("click", function () { if (isOpen()) setOpen(false); }, true);
+
+    syncOpen();
+    syncBar();
+    window.__v26 = {
+      openSheet: function () { setOpen(true); },
+      closeSheet: function () { setOpen(false); },
+      isOpen: isOpen,
+      setOpen: setOpen,
+      sync: function () { syncBar(); syncOpen(); },
+      state: function () {
+        var act = bar.querySelector(".v26-cbtn.active");
+        var ntAct = document.querySelector("#nationTabs .nation-tab.active");
+        return {
+          country: R.state.country, city: R.state.city,
+          barActive: act ? act.getAttribute("data-v26country") : null,
+          nationActive: ntAct ? ntAct.getAttribute("data-country") : null,
+          barCount: bar.querySelectorAll("[data-v26country]").length,
+          open: isOpen(), backdropShown: !backdrop.hidden, bodyLocked: document.body.classList.contains("v26-area-open"),
+          sheetHidden: sheet.hidden,
+          cityChips: document.querySelectorAll("#cityChips .city-chip").length,
+          nationTabs: document.querySelectorAll("#nationTabs .nation-tab").length
+        };
+      }
+    };
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", v26Boot); else v26Boot();
+})();
 </script>
 </body>
 </html>
