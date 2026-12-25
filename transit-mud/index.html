@@ -166,6 +166,15 @@
   .syn-chip.pop{animation:synPop .45s cubic-bezier(.2,1.6,.4,1);}
   @keyframes synPop{0%{transform:scale(1.55);}100%{transform:scale(1);}}
 
+  /* ══════════ DAY 12-25: stage modifier badge / reroll ══════════ */
+  #modBadge{display:none;align-items:center;gap:3px;max-width:100%;height:16px;margin-top:1px;padding:0 5px;border-radius:5px;font-family:var(--mono);font-size:7.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap;overflow:hidden;background:rgba(8,14,26,.92);border:1px solid var(--mc,#ffd166);color:var(--mc,#ffd166);box-shadow:0 0 8px rgba(0,0,0,.55), inset 0 0 8px rgba(255,255,255,.05);}
+  #modBadge.show{display:inline-flex;}
+  #modBadge i{font-style:normal;font-size:9px;line-height:1;}
+  #modBadge span{overflow:hidden;text-overflow:ellipsis;}
+  #hudShield{color:#8fe0ff;font-weight:900;letter-spacing:.02em;font-size:8.5px;}
+  .reroll-row{display:flex;justify-content:center;margin-top:7px;}
+  .reroll-row .btn{width:auto;max-width:260px;min-height:34px;}
+
   /* ══════════ STAGE ══════════ */
   #stage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#04060a;touch-action:none;}
   canvas#cv{position:absolute;inset:0;width:100%;height:100%;display:block;}
@@ -633,6 +642,8 @@
   }
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.001s!important;transition-duration:.001s!important;}
+    #rankLetter.pop,.syn-chip.pop,.abtn.awak.ready::after{animation:none!important;}
+    #hudTimer.warn{animation:none!important;}
   }
 </style>
 </head>
@@ -680,6 +691,10 @@
     <symbol id="ic-freeze" viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M9 4l3 3 3-3M9 20l3-3 3 3"/></symbol>
     <symbol id="ic-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.5-5.5a4.5 4.5 0 0 0 5.6-6l-2.9 2.9-2.4-2.4 2.9-2.9a4.4 4.4 0 0 0-.6-.6z"/></symbol>
     <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="ic-shred" viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3z"/><path d="M4 15l16-6M7 17.5l12-4"/></symbol>
+    <symbol id="ic-aftershock" viewBox="0 0 24 24"><path d="M3 16c3-6 6-9 9-9s6 3 9 9"/><path d="M6 20c2-3 4-4.5 6-4.5s4 1.5 6 4.5"/><path d="M12 3v5M9.5 5.5L12 8l2.5-2.5"/></symbol>
+    <symbol id="ic-refund" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4"/><path d="M12 8l2.5 4-2.5 4-2.5-4L12 8z"/></symbol>
+    <symbol id="ic-parry" viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.8-5.2"/></symbol>
   </defs>
 </svg>
 
@@ -691,13 +706,14 @@
       <div class="vitals">
         <div class="vrow"><span class="vtag hp">HP</span><div class="bar"><i id="hpFill"></i><span id="hpTxt">250/250</span></div></div>
         <div class="vrow"><span class="vtag mp">MP</span><div class="bar mp"><i id="mpFill"></i><span id="mpTxt">100/100</span></div></div>
-        <div class="vsub"><span id="hudChar">KAI-07</span><span id="hudUpg">유물 0</span></div>
+        <div class="vsub"><span id="hudChar">KAI-07</span><span id="hudShield"></span><span id="hudUpg">유물 0</span></div>
       </div>
     </div>
     <div class="hud-center">
       <div id="hudStage">1호차 · 정전된 객실</div>
       <div id="hudZone">ZONE 1/2</div>
       <div id="hudTimer">07:00</div>
+      <div id="modBadge" title=""><i>⚡</i><span>고압 정전</span></div>
     </div>
     <div class="hud-right">
       <div id="hudCoin"><b>0</b></div>
@@ -801,6 +817,9 @@
     get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   };
+  LT.reducedMotion = function () {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  };
 
   /* ══════════ language ══════════ */
   LT.LANGS = ['ko', 'en', 'ja'];
@@ -856,7 +875,7 @@
       close: '닫기', back: '뒤로', confirm: '확인', yes: '예', no: '아니오',
       eliteRoomSub: 'ELITE ZONE', shopRoomSub: 'MAINTENANCE ROOM',
       eliteClearReward: '정예 격파 보상: 유물 카드 + 코인!', shopLeaveDone: '정비실을 나섭니다…',
-      enrageK: '광폭화', galeK: '질풍 일격', synergyToast: '{icon} {name} 시너지 {n}세트 발동!', bestRankFmt: '최고 랭크 {r}', bestComboFmt: '최고 콤보 {c}', newRecord: 'NEW RECORD',
+      enrageK: '광폭화', galeK: '질풍 일격', synergyToast: '{icon} {name} 시너지 {n}세트 발동!', bestRankFmt: '최고 랭크 {r}', bestComboFmt: '최고 콤보 {c}', newRecord: 'NEW RECORD', rerollBtn: '🎲 유물 리롤 · {n}', modBannerSub: '환경 변주', barrierK: 'BARRIER', parryK: 'PARRY',
       restGarble: '', bossIntroK: 'BOSS APPEAR', awakK: 'AWAKENING', skillK: 'SKILL'
     },
     en: {
@@ -897,7 +916,7 @@
       close: 'CLOSE', back: 'BACK', confirm: 'OK', yes: 'YES', no: 'NO',
       eliteRoomSub: 'ELITE ZONE', shopRoomSub: 'MAINTENANCE ROOM',
       eliteClearReward: 'Elite cleared: bonus relic + coins!', shopLeaveDone: 'Leaving maintenance room…',
-      enrageK: 'ENRAGE', galeK: 'GALE STRIKE', synergyToast: '{icon} {name} synergy {n}-set active!', bestRankFmt: 'BEST RANK {r}', bestComboFmt: 'BEST COMBO {c}', newRecord: 'NEW RECORD',
+      enrageK: 'ENRAGE', galeK: 'GALE STRIKE', synergyToast: '{icon} {name} synergy {n}-set active!', bestRankFmt: 'BEST RANK {r}', bestComboFmt: 'BEST COMBO {c}', newRecord: 'NEW RECORD', rerollBtn: '🎲 Reroll relic · {n}', modBannerSub: 'STAGE MODIFIER', barrierK: 'BARRIER', parryK: 'PARRY',
       restGarble: '', bossIntroK: 'BOSS APPEAR', awakK: 'AWAKENING', skillK: 'SKILL'
     },
     ja: {
@@ -938,7 +957,7 @@
       close: '閉じる', back: '戻る', confirm: '確認', yes: 'はい', no: 'いいえ',
       eliteRoomSub: 'ELITE ZONE', shopRoomSub: 'MAINTENANCE ROOM',
       eliteClearReward: 'エリート撃破報酬：レリックカード + コイン！', shopLeaveDone: '整備室を出ます…',
-      enrageK: '暴走', galeK: '疾風の一撃', synergyToast: '{icon} {name} シナジー{n}セット発動！', bestRankFmt: 'ベストランク {r}', bestComboFmt: 'ベストコンボ {c}', newRecord: 'NEW RECORD',
+      enrageK: '暴走', galeK: '疾風の一撃', synergyToast: '{icon} {name} シナジー{n}セット発動！', bestRankFmt: 'ベストランク {r}', bestComboFmt: 'ベストコンボ {c}', newRecord: 'NEW RECORD', rerollBtn: '🎲 レリックリロール · {n}', modBannerSub: 'ステージ変異', barrierK: 'BARRIER', parryK: 'PARRY',
       restGarble: '', bossIntroK: 'BOSS APPEAR', awakK: 'AWAKENING', skillK: 'SKILL'
     }
   };
@@ -1448,6 +1467,30 @@
     }
   ];
 
+  /* ══════════ STAGE MODIFIERS (per-run survival variant) ══════════ */
+  LT.MODIFIERS = [
+    {
+      id: 'highvolt', icon: '⚡', color: '#9fe9ff',
+      name: { ko: '고압 정전', en: 'HIGH-VOLT SURGE', ja: '高圧停電' },
+      desc: { ko: '스킬 쿨타임 -20%, MP 회복 +1.5/s. 9초마다 2.5초간 고압 전류 장판이 발생해 적과 플레이어 모두 감전된다. 점수 ×1.15', en: 'Skill cooldown -20%, MP regen +1.5/s. Every 9s a high-voltage floor arcs for 2.5s, shocking both foes and you. Score ×1.15', ja: 'スキルCT -20%、MP回復 +1.5/s。9秒ごとに2.5秒間の高圧電流床が発生し敵・自分とも感電。スコア ×1.15' },
+      short: { ko: '쿨 -20% · MP +1.5/s · 전류 장판 · 점수 ×1.15', en: 'CD -20% · MP +1.5/s · shock floor · Score ×1.15', ja: 'CT -20%・MP +1.5/s・電流床・スコア ×1.15' }
+    },
+    {
+      id: 'frostbite', icon: '❄️', color: '#bfe9ff',
+      name: { ko: '동파 결빙', en: 'DEEP FREEZE', ja: '凍結' },
+      desc: { ko: '대시 재사용 -30%, 이동속도 +10%, 대시에 빙결 파동(공격력 70%·보스 둔화). 빙결 중 적이 받는 피해 +25%. 점수 ×1.15', en: 'Dash recharge -30%, move speed +10%, dashing releases a frost wave (70% ATK, slows bosses). Frozen foes take +25% damage. Score ×1.15', ja: 'ダッシュ再使用 -30%、移動速度 +10%、ダッシュで凍結波動（攻撃力70%・ボス鈍化）。氷結中の敵へのダメージ +25%。スコア ×1.15' },
+      short: { ko: '대시 -30% · 빙결 파동 · 빙결 피해 +25% · 점수 ×1.15', en: 'Dash -30% · frost wave · frozen +25% · Score ×1.15', ja: 'ダッシュ -30%・凍結波動・氷結ダメージ +25%・スコア ×1.15' }
+    },
+    {
+      id: 'rushhour', icon: '🚨', color: '#ff5b6e',
+      name: { ko: '막차 가속', en: 'LAST TRAIN RUSH', ja: '終電加速' },
+      desc: { ko: '남은 시간 -60초로 시작한다. 대신 점수·탑승권 조각 획득 ×1.3', en: 'Start with 60s less on the clock. In exchange, score and ticket shards ×1.3', ja: '残り時間 -60秒で開始。代わりにスコア・乗車券のかけら ×1.3' },
+      short: { ko: '시간 -60초 · 점수·조각 ×1.3', en: 'Timer -60s · Score & shards ×1.3', ja: '時間 -60秒・スコア・かけら ×1.3' }
+    }
+  ];
+  LT.MODIF_MAP = {};
+  LT.MODIFIERS.forEach(function (m) { LT.MODIF_MAP[m.id] = m; });
+
   /* static room plan (9 combat rooms); branch rooms get spliced in dynamically */
   LT.ROOM_PLAN = [
     { stage: 0, waves: [[{ k: 'commuter', n: 2 }], [{ k: 'commuter', n: 2 }, { k: 'stalker', n: 1 }]] },
@@ -1485,7 +1528,11 @@
     { id: 'time', set: 'frost', icon: 'ic-time', rarity: 'rare', max: 2, name: { ko: '막차 연장', en: 'Last Train Delay', ja: '終電延長' }, desc: { ko: '남은 시간 +30초, 적 이동속도 -8%', en: 'Timer +30s, enemy speed -8%', ja: '残り時間 +30秒、敵移動速度 -8%' } },
     { id: 'rush', set: 'gale', icon: 'ic-rush', rarity: 'common', max: 3, name: { ko: '광속 연격', en: 'Flash Fists', ja: '光速連撃' }, desc: { ko: '평타 공격속도 +15%, 이동속도 +8%', en: 'Attack speed +15%, move speed +8%', ja: '攻撃速度 +15%、移動速度 +8%' } },
     { id: 'coin', set: 'vamp', icon: 'ic-coin', rarity: 'common', max: 3, name: { ko: '행운의 동전', en: 'Lucky Coin', ja: '幸運のコイン' }, desc: { ko: '획득 코인 +30%, 구역 클리어 시 HP 8% 회복', en: 'Coins +30%, heal 8% HP on zone clear', ja: 'コイン +30%、エリアクリア時HP8%回復' } },
-    { id: 'kit', set: 'vamp', icon: 'ic-kit', rarity: 'rare', max: 2, name: { ko: '비상 키트', en: 'Emergency Kit', ja: '非常キット' }, desc: { ko: '구역 클리어 시 HP 15% 회복, HP 포션 +1 (최대 5)', en: 'Heal 15% HP on zone clear, HP potion +1 (max 5)', ja: 'エリアクリア時HP15%回復、HPポーション +1（最大5）' } }
+    { id: 'kit', set: 'vamp', icon: 'ic-kit', rarity: 'rare', max: 2, name: { ko: '비상 키트', en: 'Emergency Kit', ja: '非常キット' }, desc: { ko: '구역 클리어 시 HP 15% 회복, HP 포션 +1 (최대 5)', en: 'Heal 15% HP on zone clear, HP potion +1 (max 5)', ja: 'エリアクリア時HP15%回復、HPポーション +1（最大5）' } },
+    { id: 'shred', set: 'breaker', icon: 'ic-shred', rarity: 'rare', max: 3, name: { ko: '장갑 파쇄', en: 'Armor Shred', ja: '装甲粉砕' }, desc: { ko: '방어(가드) 중인 보스에게 주는 피해 +80% (레벨당 +40%). 가드 타격 시 파쇄 1중첩 — 3중첩이면 보스 가드를 2.5초간 강제 해제', en: 'Damage to a guarding boss +80% (+40% per level). Guarded hits add a shred stack — 3 stacks shatter the boss guard for 2.5s', ja: 'ガード中のボスへのダメージ +80%（レベルごと +40%）。ガード命中で粉砕1スタック——3スタックでボスのガードを2.5秒強制解除' } },
+    { id: 'aftershock', set: 'breaker', icon: 'ic-aftershock', rarity: 'rare', max: 3, name: { ko: '공중 충격파', en: 'Aerial Shockwave', ja: '空中衝撃波' }, desc: { ko: '공중의 적을 타격하면 충격파가 퍼져 주변 적에게 공격력 50% 피해(레벨당 +25%), 공중 피해 +12%', en: 'Hitting an airborne foe releases a shockwave for 50% ATK damage to nearby foes (+25% per level), airborne damage +12%', ja: '空中の敵を攻撃すると衝撃波が広がり周囲の敵に攻撃力50%ダメージ（レベルごと +25%）、空中ダメージ +12%' } },
+    { id: 'refund', set: 'breaker', icon: 'ic-refund', rarity: 'rare', max: 3, name: { ko: '급소 환급', en: 'Crit Refund', ja: '会心還元' }, desc: { ko: '치명타 시 모든 스킬 쿨타임 0.35초 단축(레벨당 +0.25초), MP +3', en: 'On a critical hit: all skill cooldowns -0.35s (+0.25s per level), MP +3', ja: '会心時に全スキルCT 0.35秒短縮（レベルごと +0.25秒）、MP +3' } },
+    { id: 'parry', set: 'breaker', icon: 'ic-parry', rarity: 'epic', max: 2, name: { ko: '비상 반격', en: 'Emergency Parry', ja: '緊急反撃' }, desc: { ko: '피격을 1회 막고 반격 충격파(공격력 150%, 레벨당 +100%). 재사용 12초(레벨당 -2초)', en: 'Block one hit and answer with a parry shockwave (150% ATK, +100% per level). Cooldown 12s (-2s per level)', ja: '被弾を1回防ぎ反撃衝撃波（攻撃力150%、レベルごと +100%）。再使用12秒（レベルごと -2秒）' } }
   ];
 
   /* ══════════ PERMANENT META UPGRADES (ticket shards) ══════════ */
@@ -1495,7 +1542,9 @@
     { id: 'mp', icon: 'ic-potion-mp', max: 3, costs: [4, 7, 11], name: { ko: '심야 충전', en: 'Midnight Charge', ja: '深夜充電' }, desc: { ko: '최대 MP +10, MP 회복 +0.5/s', en: 'Max MP +10, MP regen +0.5/s', ja: '最大MP +10、MP回復 +0.5/s' } },
     { id: 'pot', icon: 'ic-potion', max: 2, costs: [6, 10], name: { ko: '비상 주머니', en: 'Utility Pouch', ja: '非常ポケット' }, desc: { ko: '시작 HP 포션 +1', en: 'Start with +1 HP potion', ja: '開始時HPポーション +1' } },
     { id: 'coin', icon: 'ic-coin', max: 3, costs: [4, 7, 11], name: { ko: '저금통', en: 'Piggy Bank', ja: '貯金箱' }, desc: { ko: '시작 코인 +20', en: 'Start with +20 coins', ja: '開始時コイン +20' } },
-    { id: 'cdr', icon: 'ic-cdr', max: 3, costs: [5, 9, 14], name: { ko: '정기권 할인', en: 'Pass Discount', ja: '定期券割引' }, desc: { ko: '시작 스킬 쿨타임 -6%', en: 'Skill cooldown -6% at start', ja: '開始時スキルCT -6%' } }
+    { id: 'cdr', icon: 'ic-cdr', max: 3, costs: [5, 9, 14], name: { ko: '정기권 할인', en: 'Pass Discount', ja: '定期券割引' }, desc: { ko: '시작 스킬 쿨타임 -6%', en: 'Skill cooldown -6% at start', ja: '開始時スキルCT -6%' } },
+    { id: 'barrier', icon: 'ic-armor', max: 3, costs: [6, 10, 15], name: { ko: '비상 보호막', en: 'Emergency Barrier', ja: '非常バリア' }, desc: { ko: '매 구역 시작 시 피해를 1회 막아 주는 보호막 +1장', en: 'Start each zone with +1 barrier that blocks one hit', ja: 'エリア開始時に1回ダメージを防ぐバリア +1' } },
+    { id: 'reroll', icon: 'ic-skill', max: 2, costs: [8, 14], name: { ko: '유물 리롤', en: 'Relic Reroll', ja: 'レリックリロール' }, desc: { ko: '런 시작 시 유물 리롤 토큰 +1 (카드 3택 1 다시 뽑기)', en: '+1 relic reroll token per run (redraw the 3 cards once)', ja: 'ラン開始時レリックリロールトークン +1（3択カードを引き直し）' } }
   ];
 
   /* ══════════ SHOP ITEMS ══════════ */
@@ -1546,18 +1595,28 @@
       bonus3: { ko: '대시 직후 1.5초 안 첫 공격 피해 +45% (질풍 일격)', en: 'First hit within 1.5s after a dash deals +45%', ja: 'ダッシュ後1.5秒以内の初撃ダメージ +45%' }
     },
     {
-      id: 'vamp', set: 'vamp', icon: '🧛', color: '#ff6b9a',
+      id: 'vamp', set: 'vamp', icon: '🧛', color: '#ff6b9a', max: 4,
       name: { ko: '불사', en: 'UNDYING', ja: '不死' },
       tip: { ko: '흡혈 · 비상 발전기 · 비상 키트 · 행운의 동전', en: 'Blood Drain · Generator · Kit · Lucky Coin', ja: '吸血・非常発電機・非常キット・幸運のコイン' },
       bonus2: { ko: '흡혈 +3%, 구역 클리어 회복 +8%', en: 'Lifesteal +3%, zone-clear heal +8%', ja: '吸血 +3%、エリアクリア回復 +8%' },
-      bonus3: { ko: 'HP 35% 이하일 때 받는 피해 -20%, 초당 HP +2.5 회복', en: 'At ≤35% HP: damage taken -20%, heal 2.5 HP/s', ja: 'HP35%以下で被ダメージ -20%、毎秒HP +2.5回復' }
+      bonus3: { ko: 'HP 35% 이하일 때 받는 피해 -20%, 초당 HP +2.5 회복', en: 'At ≤35% HP: damage taken -20%, heal 2.5 HP/s', ja: 'HP35%以下で被ダメージ -20%、毎秒HP +2.5回復' },
+      bonus4: { ko: '불사 4세트 — 흡혈 +8%, HP 35% 이하일 때 받는 피해 -10% 추가, 초당 HP +4 회복', en: 'UNDYING 4-set — lifesteal +8%, another -10% damage taken at ≤35% HP, heal 4 HP/s', ja: '不死4セット——吸血 +8%、HP35%以下で被ダメージさらに -10%、毎秒HP +4回復' }
     },
     {
-      id: 'core', set: 'core', icon: '⚙️', color: '#ffd166',
+      id: 'core', set: 'core', icon: '⚙️', color: '#ffd166', max: 4,
       name: { ko: '오버클럭', en: 'OVERCLOCK', ja: 'オーバークロック' },
       tip: { ko: '쿨타임 가속 · 필살의 각인 · 전력 증폭 · 연격의 달인', en: 'Cool Acceleration · Skill Sigil · Power Surge · Combo Master', ja: 'CT加速・必殺の刻印・電力増幅・連撃の達人' },
       bonus2: { ko: '스킬 피해 +15%, 쿨타임 -8%', en: 'Skill damage +15%, cooldowns -8%', ja: 'スキルダメージ +15%、CT -8%' },
-      bonus3: { ko: '스킬 발동 시 0.45초 무적 + 다른 스킬 쿨타임 0.8초 단축', en: 'Casting a skill grants 0.45s invulnerability and cuts other cooldowns by 0.8s', ja: 'スキル発動で0.45秒無敵＋他スキルCT 0.8秒短縮' }
+      bonus3: { ko: '스킬 발동 시 0.45초 무적 + 다른 스킬 쿨타임 0.8초 단축', en: 'Casting a skill grants 0.45s invulnerability and cuts other cooldowns by 0.8s', ja: 'スキル発動で0.45秒無敵＋他スキルCT 0.8秒短縮' },
+      bonus4: { ko: '오버클럭 4세트 — 스킬 발동 시 다른 스킬 쿨타임 0.8초 추가 단축 + 각성 게이지 +8', en: 'OVERCLOCK 4-set — casting a skill cuts other cooldowns by another 0.8s and grants +8 awakening gauge', ja: 'オーバークロック4セット——スキル発動で他スキルCTさらに0.8秒短縮＋覚醒ゲージ +8' }
+    },
+    {
+      id: 'breaker', set: 'breaker', icon: '🔨', color: '#ffb347', max: 4,
+      name: { ko: '파쇄', en: 'BREAKER', ja: '破砕' },
+      tip: { ko: '장갑 파쇄 · 공중 충격파 · 급소 환급 · 비상 반격', en: 'Armor Shred · Aerial Shockwave · Crit Refund · Emergency Parry', ja: '装甲粉砕・空中衝撃波・会心還元・緊急反撃' },
+      bonus2: { ko: '보스·엘리트에게 주는 피해 +20%, 치명타 확률 +10%', en: 'Damage to bosses/elites +20%, crit chance +10%', ja: 'ボス・エリートへのダメージ +20%、会心率 +10%' },
+      bonus3: { ko: '방어(가드) 중인 적에게 주는 피해 +50%, 공중 충격파 범위 +30%', en: 'Damage to guarding foes +50%, aerial shockwave radius +30%', ja: 'ガード中の敵へのダメージ +50%、空中衝撃波の範囲 +30%' },
+      bonus4: { ko: '파쇄 4세트 — 모든 타격이 25% 확률로 가드·슈퍼아머를 무시하고 보스에게 주는 피해 +25%', en: 'BREAKER 4-set — every hit has a 25% chance to ignore guard/super armor, damage to bosses +25%', ja: '破砕4セット——全攻撃が25%でガード・スーパーアーマーを無視し、ボスへのダメージ +25%' }
     }
   ];
   LT.SYN_MAP = {};
@@ -1598,7 +1657,8 @@
     chainCd: 0, bossRef: null, bossQueue: [], pendingCards: [], routeOptions: [], shopStock: [], shopCounts: {},
     lastClear: null, lastEnd: null, uid: 1, extraMaxHp: 0, extraAtk: 0,
     flash: { color: '#fff', a: 0, t: 0 }, apiOk: false,
-    hintsShown: {}, autoSnap: null
+    hintsShown: {}, autoSnap: null,
+    modifier: null, rerolls: 0, parryCd: 0, aerialShockCd: 0, shockFloorT: 9, _lastRefundPop: 0
   };
 
   LT.Layout.depthSpan = LT.Layout.laneBot - LT.Layout.laneTop;
@@ -1642,17 +1702,17 @@
     var setCount = {};
     LT.UPGRADES.forEach(function (u) { if (u.set && Lv(u.id) > 0) setCount[u.set] = (setCount[u.set] || 0) + 1; });
     var synActive = {};
-    LT.SYNERGY.forEach(function (sy) { var cnt = setCount[sy.set] || 0; if (cnt >= 2) synActive[sy.set] = cnt >= 3 ? 3 : 2; });
+    LT.SYNERGY.forEach(function (sy) { var cnt = setCount[sy.set] || 0; if (cnt >= 2) synActive[sy.set] = Math.min(cnt, sy.max || 3); });
     G.synergy = { counts: setCount, active: synActive };
     var sV = synActive.volt || 0, sP = synActive.pyro || 0, sH = synActive.hemo || 0,
-      sF = synActive.frost || 0, sG = synActive.gale || 0, sVamp = synActive.vamp || 0, sC = synActive.core || 0;
+      sF = synActive.frost || 0, sG = synActive.gale || 0, sVamp = synActive.vamp || 0, sC = synActive.core || 0, sB = synActive.breaker || 0;
     G.mods = {
       atkMul: (1 + 0.06 * M('atk')) * (1 + 0.18 * Lv('power')) * (1 + 0.08 * (G.extraAtk || 0)),
       skillDmgMul: (1 + 0.28 * Lv('skill')) * (sC >= 2 ? 1.15 : 1),
       comboDmgMul: 1 + 0.25 * Lv('combo'),
-      critChance: Math.min(0.85, 0.05 + 0.15 * Lv('crit')),
+      critChance: Math.min(0.85, 0.05 + 0.15 * Lv('crit') + (sB >= 2 ? 0.10 : 0)),
       critMul: 1.75 + 0.20 * Lv('crit'),
-      lifesteal: 0.06 * Lv('lifesteal') + (sVamp >= 2 ? 0.03 : 0),
+      lifesteal: 0.06 * Lv('lifesteal') + (sVamp >= 2 ? 0.03 : 0) + (sVamp >= 4 ? 0.08 : 0),
       bleed: Lv('bleed'), burn: Lv('burn'), shock: Lv('shock'), freeze: Lv('freeze'),
       bleedChance: 0.35 + (sH >= 2 ? 0.15 : 0), bleedDur: 3 + (sH >= 2 ? 1.5 : 0), bleedDpsMul: sH >= 2 ? 1.35 : 1,
       burnChance: 0.30 + (sP >= 2 ? 0.12 : 0), burnDur: 3 + (sP >= 2 ? 1.5 : 0), burnDpsMul: sP >= 2 ? 1.35 : 1,
@@ -1664,7 +1724,19 @@
       chainTargets: Lv('chain') ? 1 + Lv('chain') : (sV >= 2 ? 1 : 0),
       chainDmg: (Lv('chain') ? 0.42 + 0.14 * (Lv('chain') - 1) : 0.30) * (sV >= 2 ? 1.35 : 1),
       cdr: Math.max(0.35, (1 - 0.18 * Lv('cdr')) * (1 - 0.06 * M('cdr')) * (sC >= 2 ? 0.92 : 1)),
-      airMul: 1 + 0.35 * Lv('air'),
+      airMul: 1 + 0.35 * Lv('air') + 0.12 * Lv('aftershock'),
+      aerialShock: Lv('aftershock'),
+      aerialShockR: 86 + 20 * Lv('aftershock') + (sB >= 3 ? 30 : 0),
+      guardBreakMul: (Lv('shred') ? 1.8 + 0.4 * (Lv('shred') - 1) : 1) * (sB >= 3 ? 1.5 : 1),
+      guardShred: Lv('shred'),
+      critRefund: Lv('refund') ? 0.35 + 0.25 * (Lv('refund') - 1) : 0,
+      critMp: Lv('refund') ? 3 : 0,
+      parry: Lv('parry'),
+      parryCdMax: 12 - 2 * Math.max(0, Lv('parry') - 1),
+      parryDmg: 60 + 40 * Math.max(0, Lv('parry') - 1),
+      bossDmgMul: (sB >= 2 ? 1.2 : 1) * (sB >= 4 ? 1.25 : 1),
+      pierceChance: sB >= 4 ? 0.25 : 0,
+      scoreMul: 1, shardMul: 1, dashFreeze: false, shockFloor: false, synBreaker: sB,
       extraDash: Lv('dash2'),
       dashCdMul: 1 - 0.20 * Lv('dash2'),
       dashRecharge: 1.25 * (1 - 0.20 * Lv('dash2')) * (sG >= 2 ? 0.85 : 1),
@@ -1685,8 +1757,14 @@
       kitPot: Lv('kit'),
       mpRegen: 3.5 + 0.5 * M('mp'),
       clearMp: 0.25,
-      synVolt: sV, synPyro: sP, synHemo: sH, synFrost: sF, synGale: sG, synVamp: sVamp, synCore: sC
+      synVolt: sV, synPyro: sP, synHemo: sH, synFrost: sF, synGale: sG, synVamp: sVamp, synCore: sC, synBreaker: sB
     };
+    var gm = G.modifier;
+    if (gm) {
+      if (gm.id === 'highvolt') { G.mods.cdr *= 0.8; G.mods.mpRegen += 1.5; G.mods.scoreMul = 1.15; G.mods.shockFloor = true; }
+      else if (gm.id === 'frostbite') { G.mods.dashRecharge *= 0.7; G.mods.moveSpeed *= 1.1; G.mods.frozenBonus += 0.25; G.mods.dashFreeze = true; G.mods.scoreMul = 1.15; }
+      else if (gm.id === 'rushhour') { G.mods.scoreMul = 1.3; G.mods.shardMul = 1.3; }
+    }
     if (G.player) {
       G.player.maxHp = def.stats.hp + extraHp;
       G.player.maxMp = def.stats.mp + extraMp;
@@ -1711,7 +1789,7 @@
       skills: def.skills.map(function (s) { return { cd: 0, max: 0, def: s }; }),
       gauge: 0, potions: { hp: pots, mp: 2 }, potionCd: 0,
       grab: null, grabT: 0, grabAtk: null,
-      walkT: 0, idleT: 0, awakT: 0, mote: 0
+      walkT: 0, idleT: 0, awakT: 0, mote: 0, barrier: 0
     };
   }
   LT.makePlayer = makePlayer;
@@ -1725,10 +1803,14 @@
     G.extraMaxHp = 0; G.extraAtk = 0;
     G.roomList = JSON.parse(JSON.stringify(LT.ROOM_PLAN));
     G.bossQueue = LT.shuffle(LT.BOSS_KEYS);
+    G.modifier = (LT._forceModifier && LT.MODIF_MAP[LT._forceModifier]) ? LT.MODIF_MAP[LT._forceModifier] : LT.pick(LT.MODIFIERS);
+    G.rerolls = LT.metaLv('reroll');
+    G.parryCd = 0; G.aerialShockCd = 0; G.shockFloorT = 9; G._lastRefundPop = 0;
     G.enemies = []; G.projectiles = []; G.zones = []; G.fx = [];
     G.combo = 0; G.comboT = 0; G.maxCombo = 0; G.rank = 'D';
     G.flags.aerialT = G.flags.counterT = G.flags.backT = 0;
-    G.timer = LT.TOTAL_TIME; G.score = 0; G.kills = 0; G.roomsCleared = 0; G.totalHits = 0; G.endReason = null;
+    G.timer = LT.TOTAL_TIME - (G.modifier && G.modifier.id === 'rushhour' ? 60 : 0);
+    G.score = 0; G.kills = 0; G.roomsCleared = 0; G.totalHits = 0; G.endReason = null;
     G.coins = 20 * LT.metaLv('coin');
     G.hitstop = 0; G.slowmoT = 0; G.endTimer = 0; G.endType = null;
     G.chainCd = 0; G.bossRef = null; G.pendingCards = []; G.routeOptions = []; G.lastClear = null; G.lastEnd = null;
@@ -1736,6 +1818,7 @@
     G.player = makePlayer(G.charId);
     LT.recalcStats();
     G.player.hp = G.player.maxHp; G.player.mp = G.player.maxMp; G.player.dashMax = 1 + G.mods.extraDash; G.player.dashCharges = G.player.dashMax;
+    G.player.barrier = LT.metaLv('barrier');
     G.mode = 'play';
     LT.advanceTo(0);
   };
@@ -1766,6 +1849,7 @@
       pl.invulnT = 0.9; pl.grab = null; pl.grabT = 0; pl.hurtT = 0; pl.comboIdx = 0; pl.chainT = 0;
       pl.dashCharges = pl.dashMax; pl.dashRechT = 0; pl.dashT = 0; pl.bufAtk = pl.bufJump = pl.bufDash = 0; pl.galeT = 0;
       pl.airUsed = false; pl.airIdx = 0; pl.z = 0;
+      pl.barrier = LT.metaLv('barrier');
     }
     if (LT.UI && LT.UI.hideGo) LT.UI.hideGo();
     if (room.branch === 'shop') {
@@ -1923,7 +2007,7 @@
     var clearCoins = Math.round((15 + G.stageIdx * 5 + (G.roomType === 'elite' ? 60 : 0)) * G.mods.coinMul);
     G.coins += clearCoins;
     var clearScore = Math.round(120 + G.stageIdx * 40 + G.roomStats.maxCombo * 8 + (G.roomType === 'elite' ? 300 : 0) + (clearTime <= 30 ? 80 : 0));
-    G.score += clearScore;
+    G.score += Math.round(clearScore * (G.mods.scoreMul || 1));
     G.roomsCleared++;
     // heal / mp / potion bonuses
     if (G.mods.clearHeal > 0) healPlayer(pl.maxHp * G.mods.clearHeal, true);
@@ -2087,6 +2171,7 @@
     var pl = p();
     var shards = Math.floor(G.score / 400) + G.roomsCleared * 2 + (victory ? 15 : 0);
     if (shards < 1) shards = 1;
+    if (G.mods && G.mods.shardMul > 1) shards = Math.round(shards * G.mods.shardMul);
     G.meta.shards += shards;
     var endRank = computeEndRank(victory);
     var newRec = {
@@ -2120,8 +2205,8 @@
   }
 
   /* ══════════ combat helpers ══════════ */
-  function shake(n) { G.cam.shake = Math.max(G.cam.shake, n); }
-  function flashScreen(color, a) { G.flash.color = color || '#fff'; G.flash.a = a || 0.3; G.flash.t = 0.22; }
+  function shake(n) { if (LT.reducedMotion && LT.reducedMotion()) n *= 0.25; G.cam.shake = Math.max(G.cam.shake, n); }
+  function flashScreen(color, a) { if (LT.reducedMotion && LT.reducedMotion()) a = (a || 0.3) * 0.35; G.flash.color = color || '#fff'; G.flash.a = a || 0.3; G.flash.t = 0.22; }
 
   function resetCombo() {
     G.combo = 0; G.rank = 'D';
@@ -2132,7 +2217,22 @@
   function updateComboRank() {
     var c = G.combo;
     var r = c >= 90 ? 'SSS' : c >= 65 ? 'SS' : c >= 45 ? 'S' : c >= 28 ? 'A' : c >= 16 ? 'B' : c >= 6 ? 'C' : 'D';
-    if (r !== G.rank) { G.rank = r; }
+    if (r !== G.rank) {
+      var up = LT.rankOrder(r) > LT.rankOrder(G.rank);
+      G.rank = r;
+      if (up && p()) {
+        var rpl = p();
+        addRing(rpl.x, rpl.d, 10, 84, '#ffd166', 0.3);
+        addPop(rpl.x, rpl.d, rpl.z + 150, r + ' RANK!', '#ffd166', 14);
+        if (!(LT.reducedMotion && LT.reducedMotion())) {
+          flashScreen('#ffe9a8', 0.12);
+          if (r === 'SS' || r === 'SSS') {
+            G.hitstop = Math.max(G.hitstop, 0.05); shake(5);
+            if (LT.UI && LT.UI.flashCenter) LT.UI.flashCenter(r + ' RANK UP!', '#ffd166', 26);
+          }
+        }
+      }
+    }
   }
 
   function healPlayer(n, silent) {
@@ -2354,6 +2454,20 @@
     pl.invulnT = Math.max(pl.invulnT, 0.07);
     pl.dashAtkWin = 0.30; pl.dashFxT = 0;
     if (G.mods.synGale >= 3) pl.galeT = 1.5;
+    if (G.mods.dashFreeze) {
+      var frR = 96, frD = Math.round(78 * G.mods.atkMul);
+      addRing(pl.x, pl.d, 10, frR, '#9fe9ff', 0.3);
+      addPop(pl.x, pl.d, 112, 'FROST DASH', '#9fe9ff', 12);
+      for (var fi = 0; fi < G.enemies.length; fi++) {
+        var fe = G.enemies[fi];
+        if (fe.dead || fe.invulnT > 0) continue;
+        if (Math.hypot(fe.x - pl.x, (fe.d - pl.d) * L().depthSpan) <= frR) {
+          impactDamage(fe, frD, { dir: dir, color: '#9fe9ff' });
+          fe.slowT = Math.max(fe.slowT || 0, fe.boss ? 1.6 : 1.0);
+        }
+      }
+      if (LT.Sfx) LT.Sfx.slash();
+    }
     pl.atk = null;
     if (LT.Sfx) LT.Sfx.dash();
     addAfterimage(pl, pl.def.color);
@@ -2381,6 +2495,10 @@
       pl.skills.forEach(function (o, i) { if (i !== idx && o.cd > 0) o.cd = Math.max(0, o.cd - 0.8); });
       addPop(pl.x, pl.d, 126, 'OVERCLOCK', '#ffd166', 13);
       addRing(pl.x, pl.d, 10, 74, '#ffd166', 0.3);
+    }
+    if (G.mods.synCore >= 4) {
+      pl.skills.forEach(function (o, i) { if (i !== idx && o.cd > 0) o.cd = Math.max(0, o.cd - 0.8); });
+      pl.gauge = Math.min(100, pl.gauge + 8 * G.mods.awakGainMul);
     }
     if (def.cutin && LT.UI && LT.UI.cutin) LT.UI.cutin('cutin_' + pl.char + '.jpg', LT.L(def.name), LT.t('skillK'), def.color || '#22e6ff', 0.8);
     return true;
@@ -2660,14 +2778,16 @@
     if (crit) dmg *= mods.critMul;
     var galeHit = !!(mods.synGale >= 3 && pl.galeT > 0);
     if (galeHit) { dmg *= (mods.galeStrike || 1.45); pl.galeT = 0; }
+    if ((e.boss || e.elite) && mods.bossDmgMul) dmg *= mods.bossDmgMul;
+    var pierce = !!(mods.pierceChance > 0 && Math.random() < mods.pierceChance);
     // aegis front guard
     var guarded = false;
-    if (e.boss && e.def.guard && e.guardUp && !atk.unblockable && atk.type !== 'grab' && e.state !== 'stagger') {
+    if (e.boss && e.def.guard && e.guardUp && !atk.unblockable && atk.type !== 'grab' && e.state !== 'stagger' && !pierce) {
       var front = ((pl.x - e.x) * e.facing > 0);
-      if (front) { guarded = true; dmg *= 0.16; }
+      if (front) { guarded = true; dmg *= 0.16 * (mods.guardBreakMul || 1); }
     }
     dmg = Math.max(1, Math.round(dmg));
-    applyHit(pl, e, atk, dmg, { crit: crit, counter: counter && !guarded, back: behind && !guarded, guarded: guarded, dir: dir, isSkill: isSkill, airborne: airborne, gale: galeHit, hitstop: atk.hitstop, shake: atk.shake });
+    applyHit(pl, e, atk, dmg, { crit: crit, counter: counter && !guarded, back: behind && !guarded, guarded: guarded, pierce: pierce, dir: dir, isSkill: isSkill, airborne: airborne, gale: galeHit, hitstop: atk.hitstop, shake: atk.shake });
   }
 
   function applyHit(pl, e, atk, dmg, o) {
@@ -2688,6 +2808,37 @@
     if (o.back) G.flags.backT = 1.3;
     pl.gauge = Math.min(100, pl.gauge + dmg * 0.05 * mods.awakGainMul);
     if (mods.lifesteal > 0 && !guarded) healPlayer(dmg * mods.lifesteal, true);
+    // DAY 12-25 relic hooks — armored boss shred / crit refund / aerial shockwave
+    if (guarded && mods.guardShred > 0 && e.boss) {
+      e.guardShred = (e.guardShred || 0) + 1;
+      if (e.guardShred >= 3) {
+        e.guardShred = 0; e.guardUp = false; e.guardBreakT = 2.5;
+        addRing(e.x, e.d, 12, 130, '#ffd166', 0.36);
+        addPop(e.x, e.d, e.z + 132, 'GUARD SHATTER!', '#ffd166', 16);
+        shake(10); flashScreen('#ffe9a8', 0.2);
+        if (LT.Sfx) LT.Sfx.rank();
+      } else {
+        addPop(e.x, e.d, e.z + 112, 'SHRED ' + e.guardShred + '/3', '#ffd166', 11);
+      }
+    }
+    if (!guarded && o.crit && mods.critRefund > 0) {
+      pl.skills.forEach(function (sk) { if (sk.cd > 0) sk.cd = Math.max(0, sk.cd - mods.critRefund); });
+      if (mods.critMp > 0) pl.mp = Math.min(pl.maxMp, pl.mp + mods.critMp);
+      if (G.t - (G._lastRefundPop || 0) > 0.4) { G._lastRefundPop = G.t; addPop(e.x, e.d, e.z + 138, 'CD REFUND', '#9fe9ff', 11); }
+    }
+    if (o.airborne && !guarded && mods.aerialShock > 0 && (G.aerialShockCd || 0) <= 0) {
+      G.aerialShockCd = 0.6;
+      var asR = mods.aerialShockR || 86;
+      var asD = Math.round((atk.dmg || 10) * mods.atkMul * (0.5 + 0.25 * mods.aerialShock));
+      addRing(e.x, e.d, 10, asR, '#7dffb2', 0.3);
+      addPop(e.x, e.d, e.z + 120, 'AERIAL SHOCK', '#7dffb2', 12);
+      for (var ai = 0; ai < G.enemies.length; ai++) {
+        var ao = G.enemies[ai];
+        if (ao === e || ao.dead || ao.invulnT > 0) continue;
+        if (Math.hypot(ao.x - e.x, (ao.d - e.d) * L().depthSpan) <= asR) impactDamage(ao, asD, { dir: LT.sgn(ao.x - e.x) || 1, color: '#7dffb2' });
+      }
+      if (LT.Sfx) LT.Sfx.slash();
+    }
     var kind = guarded ? 'guard' : o.crit ? 'crit' : o.counter ? 'counter' : o.isSkill ? 'skill' : o.airborne ? 'air' : 'normal';
     addDmgNumber(e.x, e.d, e.z + 66, dmg, kind, o);
     spawnHitSparks(e.x, e.d, e.z + 42, guarded ? '#cfe2ff' : o.crit ? '#ffd166' : (atk.color || '#ffffff'), o.crit ? 12 : (o.isSkill ? 9 : 6));
@@ -2747,7 +2898,7 @@
         e.state = 'air'; e.z = 2; e.vz = 250; e.vx = dir * 70; e.juggle++; e.bounceCnt = 0;
         addPop(e.x, e.d, e.z + 74, LT.t('sweep'), '#ffd166', 12);
       }
-    } else if (e.def.superArmor && (e.state === 'windup' || e.state === 'attack' || e.state === 'recover')) {
+    } else if (e.def.superArmor && !o.pierce && (e.state === 'windup' || e.state === 'attack' || e.state === 'recover')) {
       // armored: no flinch
     } else if (e.state === 'air') {
       if (e.juggle < 6) { e.vz = Math.max(e.vz, 90); e.vx += dir * 20; }
@@ -2897,7 +3048,7 @@
       sc = Math.round(e.def.score * (e.elite ? 2 : 1) * (1 + Math.min(1, G.combo * 0.01)));
       coin = Math.round(e.def.coins * (e.elite ? 2 : 1) * G.mods.coinMul);
     }
-    G.score += sc; G.coins += coin;
+    G.score += Math.round(sc * (G.mods.scoreMul || 1)); G.coins += coin;
     if (pl) {
       pl.gauge = Math.min(100, pl.gauge + (e.boss ? 0 : 6) * G.mods.awakGainMul);
       if (G.mods.killRefund > 0) {
@@ -3879,7 +4030,7 @@
         }
         if (e.stateT <= 0) {
           e.state = 'chase'; e.attackCd = 0.12;
-          if (def.guard) e.guardUp = true;
+          if (def.guard && !(e.guardBreakT > 0)) e.guardUp = true;
           if (def.linked) e.forcedPat = def.linked;
           addPop(e.x, e.d, e.z + 150, LT.t('enrageK') + '!', '#ff2f4e', 18);
         }
@@ -3910,7 +4061,7 @@
         if (e.stateT <= 0) {
           e.state = 'chase';
           e.attackCd = (def.atkCd || 1.3) * (e.phase === 2 ? 0.68 : 1) * LT.rand(0.85, 1.15);
-          if (def.guard) e.guardUp = true;
+          if (def.guard && !(e.guardBreakT > 0)) e.guardUp = true;
         }
         break;
       default:
@@ -3924,8 +4075,33 @@
     if (!pl || G.mode !== 'play' || pl.dead) return false;
     if (pl.invulnT > 0) return false;
     if (G.roomCleared) return false;
+    if (pl.barrier > 0) {
+      pl.barrier--;
+      pl.invulnT = 0.9;
+      addRing(pl.x, pl.d, 12, 96, '#6ac8ff', 0.35);
+      addPop(pl.x, pl.d, pl.z + 122, 'BARRIER!', '#6ac8ff', 15);
+      shake(6); flashScreen('#6ac8ff', 0.2);
+      if (LT.Sfx) LT.Sfx.select();
+      return false;
+    }
+    if (G.mods.parry > 0 && (G.parryCd || 0) <= 0) {
+      G.parryCd = G.mods.parryCdMax || 12;
+      pl.invulnT = 0.8;
+      var prR = 132, prD = Math.round((G.mods.parryDmg || 60) * G.mods.atkMul);
+      addRing(pl.x, pl.d, 12, prR, '#ffd166', 0.4);
+      addPop(pl.x, pl.d, pl.z + 126, 'PARRY!', '#ffd166', 16);
+      for (var pi = 0; pi < G.enemies.length; pi++) {
+        var pe = G.enemies[pi];
+        if (pe.dead || pe.invulnT > 0) continue;
+        if (Math.hypot(pe.x - pl.x, (pe.d - pl.d) * L().depthSpan) <= prR) impactDamage(pe, prD, { dir: LT.sgn(pe.x - pl.x) || 1, color: '#ffd166', stun: pe.boss ? 0 : 0.8 });
+      }
+      G.hitstop = Math.max(G.hitstop, 0.05); shake(10); flashScreen('#ffe9a8', 0.25);
+      if (LT.Sfx) LT.Sfx.crit();
+      return false;
+    }
     var dmg = raw * (1 - G.mods.dmgReduce);
     if (G.mods.synVamp >= 3 && pl.hp <= pl.maxHp * 0.35) dmg *= 0.8;
+    if (G.mods.synVamp >= 4 && pl.hp <= pl.maxHp * 0.35) dmg *= 0.9;
     dmg = Math.max(1, Math.round(dmg));
     pl.hp -= dmg;
     G.totalHits = (G.totalHits || 0) + 1;
@@ -3985,6 +4161,16 @@
             }
             if (hit && !(z.jumpAvoid && pl.z > 30)) damagePlayer(z.dmg, z.x);
           }
+          if (z.hitsEnemies) {
+            for (var zi = 0; zi < G.enemies.length; zi++) {
+              var ze = G.enemies[zi];
+              if (ze.dead || ze.invulnT > 0) continue;
+              if (z.shape === 'circle' && Math.hypot(ze.x - z.x, (ze.d - z.d) * L1.depthSpan) <= z.r + 6) {
+                impactDamage(ze, z.enemyDmg || 24, { dir: LT.sgn(ze.x - z.x) || 1, color: z.color, stun: ze.boss ? 0 : 0.5 });
+                if (ze.boss) ze.slowT = Math.max(ze.slowT || 0, 0.6);
+              }
+            }
+          }
           if (z.shape === 'circle') { addRing(z.x, z.d, z.r * 0.3, z.r, z.color || '#ff4d5e', 0.3); addGroundBurst(z.x, z.d, z.r, z.color || '#ff4d5e'); }
           if (LT.Sfx && z.sfx === 'thunder') LT.Sfx.thunder(); else if (LT.Sfx && z.fx !== false) LT.Sfx[z.sfx || 'skill3'] && LT.Sfx[z.sfx || 'skill3']();
           if (z.persistent) { z.hitT = 0.4; z.life = z.life || 2.2; }
@@ -3996,6 +4182,13 @@
           if (pl && !pl.dead) {
             var hit2 = Math.hypot(pl.x - z.x, (pl.d - z.d) * L1.depthSpan) <= z.r + 6;
             if (hit2) damagePlayer(Math.round(z.dmg * 0.6), z.x);
+          }
+          if (z.hitsEnemies) {
+            for (var zj = 0; zj < G.enemies.length; zj++) {
+              var zf = G.enemies[zj];
+              if (zf.dead || zf.invulnT > 0) continue;
+              if (Math.hypot(zf.x - z.x, (zf.d - z.d) * L1.depthSpan) <= z.r + 6) impactDamage(zf, Math.round((z.enemyDmg || 24) * 0.6), { dir: LT.sgn(zf.x - z.x) || 1, color: z.color });
+            }
           }
         }
         if (z.life <= 0) z.dead = true;
@@ -4077,6 +4270,8 @@
     if (G.flags.backT > 0) G.flags.backT -= dt;
     if (G.slowmoT > 0) G.slowmoT -= dt;
     if (G.flash.t > 0) G.flash.t -= dt;
+    if (G.parryCd > 0) G.parryCd = Math.max(0, G.parryCd - dt);
+    if (G.aerialShockCd > 0) G.aerialShockCd = Math.max(0, G.aerialShockCd - dt);
   }
 
   function updatePlayer(dt) {
@@ -4093,7 +4288,7 @@
     pl.potionCd = Math.max(0, pl.potionCd - dt);
     for (var i = 0; i < pl.skills.length; i++) pl.skills[i].cd = Math.max(0, pl.skills[i].cd - dt);
     if (pl.mp < pl.maxMp) pl.mp = Math.min(pl.maxMp, pl.mp + mods.mpRegen * dt);
-    if (mods.synVamp >= 3 && pl.hp > 0 && pl.hp <= pl.maxHp * 0.35) pl.hp = Math.min(pl.maxHp, pl.hp + 2.5 * dt);
+    if (mods.synVamp >= 3 && pl.hp > 0 && pl.hp <= pl.maxHp * 0.35) pl.hp = Math.min(pl.maxHp, pl.hp + (2.5 + (mods.synVamp >= 4 ? 1.5 : 0)) * dt);
     if (pl.dashCharges < pl.dashMax) {
       pl.dashRechT -= dt;
       if (pl.dashRechT <= 0) { pl.dashCharges++; pl.dashRechT = pl.dashCharges < pl.dashMax ? mods.dashRecharge : 0; }
@@ -4205,6 +4400,10 @@
     for (var i = G.enemies.length - 1; i >= 0; i--) {
       var e = G.enemies[i];
       updateEnemy(e, edt);
+      if (e.guardBreakT > 0) {
+        e.guardBreakT -= edt;
+        if (e.guardBreakT <= 0 && !e.dead && e.def && e.def.guard) { e.guardBreakT = 0; e.guardUp = true; }
+      }
       if (e.dead && e.deadT <= 0) { G.enemies.splice(i, 1); }
     }
     separateEnemies();
@@ -4212,6 +4411,18 @@
     updateZones(edt);
     updateFx(dt);
     updateRoomFlow(dt);
+    if (G.mods && G.mods.shockFloor && G.roomActive && !G.roomCleared && p() && !p().dead) {
+      G.shockFloorT -= dt;
+      if (G.shockFloorT <= 0) {
+        G.shockFloorT = 9;
+        for (var si = 0; si < 2; si++) {
+          var sfx0 = si === 0 ? p().x + LT.rand(-70, 70) : (G.bossRef ? G.bossRef.x : p().x + LT.rand(-220, 220));
+          var sfd0 = si === 0 ? p().d + LT.rand(-0.18, 0.18) : (G.bossRef ? G.bossRef.d : p().d + LT.rand(-0.25, 0.25));
+          zoneAdd({ shape: 'circle', x: clamp(sfx0, 50, G.roomW - 50), d: clamp(sfd0, 0.1, 0.9), r: 66, dmg: 16 + G.stageIdx * 5, delay: 0.75, color: '#9fe9ff', owner: 'hazard', persistent: true, life: 2.4, hitEvery: 0.85, hitsEnemies: true, enemyDmg: 26 + G.stageIdx * 8, sfx: 'thunder' });
+        }
+        addPop(p().x, p().d, 150, 'HIGH VOLT!', '#9fe9ff', 13);
+      }
+    }
     updateCamera(dt);
     // clear hazards on cleared room
     if (G.roomCleared) { G.zones.length = 0; G.projectiles.length = 0; }
@@ -4223,6 +4434,7 @@
     var L1 = L();
     return {
       mode: G.mode, t: +G.t.toFixed(2), timer: +G.timer.toFixed(1), score: G.score, coins: G.coins, kills: G.kills,
+      modifier: G.modifier ? G.modifier.id : null, modName: G.modifier ? LT.L(G.modifier.name) : null, rerolls: G.rerolls || 0,
       combo: G.combo, maxCombo: G.maxCombo, rank: G.rank, roomsCleared: G.roomsCleared,
       roomIndex: G.roomIndex, roomType: G.roomType, stageIdx: G.stageIdx, roomW: G.roomW,
       roomActive: G.roomActive, roomCleared: G.roomCleared, goOpen: G.goOpen,
@@ -4232,15 +4444,15 @@
         char: pl.char, x: +pl.x.toFixed(1), d: +pl.d.toFixed(3), z: +pl.z.toFixed(1), hp: pl.hp, maxHp: pl.maxHp,
         mp: +pl.mp.toFixed(1), maxMp: pl.maxMp, state: pl.state, facing: pl.facing, gauge: +pl.gauge.toFixed(1),
         invulnT: +pl.invulnT.toFixed(2), dashCharges: pl.dashCharges, dashMax: pl.dashMax,
-        potions: { hp: pl.potions.hp, mp: pl.potions.mp }, atkName: pl.atk ? (LT.L(pl.atk.name) || pl.atk.id || '') : null,
+        potions: { hp: pl.potions.hp, mp: pl.potions.mp }, barrier: pl.barrier || 0, atkName: pl.atk ? (LT.L(pl.atk.name) || pl.atk.id || '') : null,
         comboIdx: pl.comboIdx, grab: pl.grab ? pl.grab.id : null,
         skills: pl.skills.map(function (s) { return { id: s.def.id, cd: +s.cd.toFixed(2), max: +s.max.toFixed(2), cost: s.def.cost }; })
       } : null,
       enemies: G.enemies.map(function (e) {
-        return { id: e.id, kind: e.kind, boss: !!e.boss, elite: !!e.elite, x: +e.x.toFixed(1), d: +e.d.toFixed(2), z: +e.z.toFixed(1), hp: Math.round(e.hp), maxHp: Math.round(e.maxHp), state: e.state, frozenT: +(e.frozenT || 0).toFixed(2), invulnT: +e.invulnT.toFixed(2), dead: e.dead, rows: e.rows || 0, phase: e.phase || 0, guardUp: !!e.guardUp, aiFlank: e.ai ? e.ai.flank : 0, aiCounter: !!(e.ai && e.ai.counter) };
+        return { id: e.id, kind: e.kind, boss: !!e.boss, elite: !!e.elite, x: +e.x.toFixed(1), d: +e.d.toFixed(2), z: +e.z.toFixed(1), hp: Math.round(e.hp), maxHp: Math.round(e.maxHp), state: e.state, frozenT: +(e.frozenT || 0).toFixed(2), invulnT: +e.invulnT.toFixed(2), dead: e.dead, rows: e.rows || 0, phase: e.phase || 0, guardUp: !!e.guardUp, guardBreakT: +(e.guardBreakT || 0).toFixed(2), shred: e.guardShred || 0, aiFlank: e.ai ? e.ai.flank : 0, aiCounter: !!(e.ai && e.ai.counter) };
       }),
       boss: G.bossRef ? { key: G.bossRef.bossKey, kind: G.bossRef.bossKind, name: LT.L(G.bossRef.def.name), hp: Math.round(G.bossRef.hp), maxHp: G.bossRef.maxHp, rows: G.bossRef.rows, rowH: G.bossRef.rowH, state: G.bossRef.state, phase: G.bossRef.phase, x: G.bossRef.x, d: G.bossRef.d, pat: G.bossRef.curPat || null, forcedPat: G.bossRef.forcedPat || null, enrage: G.bossRef.state === 'enrage' } : null,
-      upgrades: JSON.parse(JSON.stringify(G.upgrades)), mods: { atkMul: +G.mods.atkMul.toFixed(2), crit: +G.mods.critChance.toFixed(2), cdr: +G.mods.cdr.toFixed(2), dashMax: 1 + G.mods.extraDash, synVolt: G.mods.synVolt || 0, synPyro: G.mods.synPyro || 0, synHemo: G.mods.synHemo || 0, synFrost: G.mods.synFrost || 0, synGale: G.mods.synGale || 0, synVamp: G.mods.synVamp || 0, synCore: G.mods.synCore || 0 },
+      upgrades: JSON.parse(JSON.stringify(G.upgrades)), mods: { atkMul: +G.mods.atkMul.toFixed(2), crit: +G.mods.critChance.toFixed(2), cdr: +G.mods.cdr.toFixed(2), dashMax: 1 + G.mods.extraDash, synVolt: G.mods.synVolt || 0, synPyro: G.mods.synPyro || 0, synHemo: G.mods.synHemo || 0, synFrost: G.mods.synFrost || 0, synGale: G.mods.synGale || 0, synVamp: G.mods.synVamp || 0, synCore: G.mods.synCore || 0, synBreaker: G.mods.synBreaker || 0, scoreMul: +(G.mods.scoreMul || 1).toFixed(2), shardMul: +(G.mods.shardMul || 1).toFixed(2), guardBreakMul: +(G.mods.guardBreakMul || 1).toFixed(2), aerialShock: G.mods.aerialShock || 0, critRefund: +(G.mods.critRefund || 0).toFixed(2), parry: G.mods.parry || 0, dashFreeze: !!G.mods.dashFreeze, shockFloor: !!G.mods.shockFloor },
       synergy: G.synergy ? { counts: JSON.parse(JSON.stringify(G.synergy.counts)), active: JSON.parse(JSON.stringify(G.synergy.active)) } : null,
       bestRank: G.bestRank || '', bestCombo: G.bestCombo || 0, newRecord: G.lastEnd ? G.lastEnd.newRecord : null,
       cards: G.pendingCards.map(function (u) { return u.id; }),
@@ -4275,7 +4487,7 @@
       G.roomActive = false; G.roomCleared = false; G.goOpen = false; G.waveIdx = -1; G.waveDelay = 999;
       G.enemies.length = 0; G.projectiles.length = 0; G.zones.length = 0;
       if (G.player) { G.player.invulnT = 0; G.player.hurtT = 0; G.player.state = 'idle'; G.player.atk = null; G.player.vx = 0; G.player.z = 0; G.player.vz = 0; G.player.grab = null; G.player.dashCharges = G.player.dashMax; G.player.dashRechT = 0; G.player.dashT = 0; G.player.comboIdx = 0; G.player.bufAtk = 0; G.player.bufJump = 0; G.player.bufDash = 0; G.player.galeT = 0; }
-      G.bossRef = null; G.combo = 0; G.comboT = 0;
+      G.bossRef = null; G.combo = 0; G.comboT = 0; G.parryCd = 0; G.aerialShockCd = 0;
       if (LT.UI && LT.UI.hideGo) LT.UI.hideGo();
     },
     spawnDummy: function (kind, x, d, hp) { return spawnEnemy(kind || 'commuter', x, d, { dummy: true, hp: hp || 5000 }); },
@@ -4307,7 +4519,15 @@
       if (!b) return false;
       if (b.phase === 1) b.hp = Math.min(b.hp, b.maxHp * 0.5);
       return true;
-    }
+    },
+    setModifier: function (id) { LT._forceModifier = (id && LT.MODIF_MAP[id]) ? id : null; return LT._forceModifier; },
+    getModifier: function () { return G.modifier ? G.modifier.id : null; },
+    setMeta: function (id, lv) { G.meta.upg[id] = lv | 0; LT.saveMeta(); LT.recalcStats(); return G.meta.upg[id]; },
+    addShards: function (n) { G.meta.shards = Math.max(0, G.meta.shards + (n | 0)); LT.saveMeta(); return G.meta.shards; },
+    setRelic: function (id, lv) { if (LT.UPG_MAP[id]) G.upgrades[id] = lv | 0; LT.recalcStats(); return G.upgrades[id]; },
+    setBarrier: function (n) { if (p()) p().barrier = n | 0; return p() ? p().barrier : 0; },
+    setRerolls: function (n) { G.rerolls = n | 0; return G.rerolls; },
+    addTime: function (s) { G.timer += s; return G.timer; }
   };
 
   /* reset hooks used by UI restart */
@@ -5974,7 +6194,7 @@
     ['hudPortrait', 'hudLv', 'hpFill', 'hpTxt', 'mpFill', 'mpTxt', 'hudChar', 'hudUpg', 'hudStage', 'hudZone', 'hudTimer',
       'hudCoin', 'hudScore', 'btnPause', 'bossWrap', 'bossTag', 'bossName', 'bossRows', 'bossBars', 'bossLine',
       'relicBar', 'relicLabel', 'rankPanel', 'rankLetter', 'comboNum', 'comboLbl', 'tagAerial', 'tagCounter', 'tagBack',
-      'goBtn', 'banner', 'bnSub', 'bnTitle', 'cutin', 'cutImg', 'cutK', 'cutN', 'toast', 'overlay',
+      'goBtn', 'banner', 'bnSub', 'bnTitle', 'cutin', 'cutImg', 'cutK', 'cutN', 'toast', 'overlay', 'modBadge', 'hudShield',
       'qHp', 'qMp', 'qS0', 'qS1', 'qS2', 'qS3', 'qAw', 'deck', 'stick', 'cluster',
       'bATK', 'bJMP', 'bDASH', 'bS1', 'bS2', 'bS3', 'bS4', 'bAW', 'fxHurt', 'cv', 'app'].forEach(function (id) { el[id] = $(id); });
   }
@@ -6231,13 +6451,27 @@
         '<div class="udesc">' + esc(L(u.desc)) + '</div></div>' +
         '<span class="ukey">' + (i + 1) + '</span></button>';
     });
-    html += '</div><div class="cards-foot">' + esc(t('cardsFoot')) + '</div></div></div>';
+    html += '</div>';
+    if ((G().rerolls || 0) > 0) {
+      html += '<div class="reroll-row"><button class="btn ghost small" id="btnReroll">' + esc(LT.fmt(t('rerollBtn'), { n: G().rerolls })) + '</button></div>';
+    }
+    html += '<div class="cards-foot">' + esc(t('cardsFoot')) + '</div></div></div>';
     showOverlay(html);
     UI.screen = 'cards';
     Array.prototype.forEach.call(el.overlay.querySelectorAll('.ucard'), function (n) {
       n.addEventListener('click', function () { pickCardUI(+n.getAttribute('data-idx')); });
     });
+    var rrBtn = $('btnReroll');
+    if (rrBtn) rrBtn.addEventListener('click', function () { rerollCardsUI(); });
   };
+  function rerollCardsUI() {
+    if (G().mode !== 'cards' || (G().rerolls || 0) <= 0) return;
+    G().rerolls--;
+    if (LT.Sfx) LT.Sfx.card();
+    G().pendingCards = LT.rollCards(3);
+    UI.showCards(G().pendingCards);
+  }
+  UI.rerollCardsUI = rerollCardsUI;
   function pickCardUI(idx) {
     if (G().mode !== 'cards') return;
     var u = LT.pickCard(idx);
@@ -6578,6 +6812,22 @@
     setTimeout(function () { el.bossRows.style.transform = 'scale(1)'; }, 120);
   }
 
+  UI.syncModBadge = function () {
+    if (!el.modBadge) return;
+    var g = G(), m = g.modifier;
+    if (!m) { el.modBadge.classList.remove('show'); return; }
+    var sig = m.id + '|' + LT.lang;
+    if (UI._modSig !== sig) {
+      UI._modSig = sig;
+      el.modBadge.style.setProperty('--mc', m.color);
+      el.modBadge.querySelector('i').textContent = m.icon;
+      el.modBadge.querySelector('span').textContent = L(m.name);
+      el.modBadge.title = L(m.name) + ' — ' + L(m.short);
+      el.modBadge.setAttribute('data-mod', m.id);
+    }
+    el.modBadge.classList.add('show');
+  };
+
   function syncRelicBar() {
     var g = G();
     var ids = Object.keys(g.upgrades || {}).filter(function (id) { return g.upgrades[id] > 0; });
@@ -6604,10 +6854,10 @@
     });
     var sh = '';
     LT.SYNERGY.forEach(function (sy) {
-      var cnt = syn.counts[sy.id] || 0, tier = syn.active[sy.id] || 0;
+      var cnt = syn.counts[sy.id] || 0, tier = syn.active[sy.id] || 0, mx = sy.max || 3;
       if (cnt <= 0) return;
-      var tipTxt = L(tier >= 3 ? sy.bonus3 : tier >= 2 ? sy.bonus2 : sy.tip);
-      sh += '<span class="syn-chip' + (tier ? ' on' : '') + (tier >= 3 ? ' max' : '') + '" data-syn="' + sy.id + '" data-tier="' + tier + '" style="--sc:' + sy.color + '" title="' + esc(L(sy.name) + ' — ' + tipTxt) + '"><i>' + sy.icon + '</i>' + esc(L(sy.name)) + '<span class="cnt">' + cnt + '/3</span></span>';
+      var tipTxt = L(tier >= 4 ? sy.bonus4 : tier >= 3 ? sy.bonus3 : tier >= 2 ? sy.bonus2 : sy.tip);
+      sh += '<span class="syn-chip' + (tier ? ' on' : '') + (tier >= mx ? ' max' : '') + '" data-syn="' + sy.id + '" data-tier="' + tier + '" style="--sc:' + sy.color + '" title="' + esc(L(sy.name) + ' — ' + tipTxt) + '"><i>' + sy.icon + '</i>' + esc(L(sy.name)) + '<span class="cnt">' + cnt + '/' + mx + '</span></span>';
     });
     el.relicBar.innerHTML = '<span class="rlabel">' + esc(n ? t('relicsFmt', { n: n }) : t('relicNone')) + '</span>' + h + sh;
     if (gave) {
@@ -6654,6 +6904,7 @@
     el.hudLv.textContent = 'Lv.' + lv;
     el.hudChar.textContent = p.def.name;
     el.hudUpg.textContent = t('relicsFmt', { n: lv - 1 });
+    if (el.hudShield) el.hudShield.textContent = p.barrier > 0 ? ('🛡' + p.barrier) : '';
     el.hudScore.textContent = 'SCORE ' + g.score;
     el.hudCoin.innerHTML = '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px"><use href="#ic-coin"/></svg> <b>' + g.coins + '</b>';
     // timer
@@ -6711,6 +6962,7 @@
     var g = G();
     if (g.player) {
       syncQuick();
+      UI.syncModBadge();
       syncBossHud();
       syncRelicBar();
       syncRankPanel();
@@ -6910,6 +7162,7 @@
       }
       if (g.mode === 'cards') {
         if (k === '1') pickCardUI(0); else if (k === '2') pickCardUI(1); else if (k === '3') pickCardUI(2);
+        else if (k === 'r') rerollCardsUI();
         return;
       }
       if (g.mode === 'route') {
@@ -7015,6 +7268,7 @@
   };
 
   /* hook: called from sim on room load (avoid circular dependency by wrapping) */
+  var _lastModStage = -1;
   var _origLoadRoom = LT.loadRoom;
   LT.loadRoom = function (idx) {
     _origLoadRoom(idx);
@@ -7022,6 +7276,21 @@
     syncCharHud();
     UI._relicHash = ''; // force refresh
     if (el.goBtn) el.goBtn.classList.remove('show');
+    UI.syncModBadge();
+    if (G().modifier && G().mode === 'play' && G().stageIdx !== _lastModStage) {
+      _lastModStage = G().stageIdx;
+      var mm0 = G().modifier;
+      setTimeout(function () {
+        if (G().mode === 'play' && G().modifier === mm0) UI.showBanner(mm0.icon + ' ' + t('modBannerSub') + ' · ' + L(mm0.name), L(mm0.short), false, 1.9);
+      }, 1750);
+    }
+  };
+  var _origStartRunUI = LT.startRun;
+  LT.startRun = function (charId) {
+    _lastModStage = -1;
+    _origStartRunUI(charId);
+    UI._modSig = '';
+    UI.syncModBadge();
   };
   var _origAdvanceTo = LT.advanceTo;
   LT.advanceTo = function (idx) {
