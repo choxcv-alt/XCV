@@ -2224,6 +2224,75 @@ h2.sec-title em{color:#ff2e88;text-shadow:0 0 26px rgba(255,46,136,.55)}
   #neonHit .nh-inner{animation:none !important;transform:none}
 }
 
+/* =========================================================
+   11일차 — 수사 정리 보드(모순 레이더 · 알리바이 대조 · 타임라인) + 단서 필터
+   ========================================================= */
+.board-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-2px 0 10px}
+.board-bar .btn{min-height:44px;width:auto;flex:0 0 auto}
+.board-bar .bb-note{font-size:11px;color:var(--dim);line-height:1.45;min-width:0;flex:1 1 180px}
+.clue-filter{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.clue-filter .cf{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:7px 12px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.035);color:var(--dim);font-size:12px;font-weight:700;transition:.12s;max-width:100%}
+.clue-filter .cf i{font-style:normal;font-family:var(--mono);font-size:10px;opacity:.82}
+.clue-filter .cf.on{color:#03151b;background:linear-gradient(180deg,#8ce9ff,#22d3ee);border-color:transparent;box-shadow:0 0 16px -4px rgba(34,211,238,.7)}
+.clue-filter .cf:active{transform:scale(.96)}
+.bd-body{overflow-wrap:anywhere}
+.bd-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.bd-s{border:1px solid var(--line);border-radius:10px;padding:7px 6px;text-align:center;background:rgba(255,255,255,.03);min-width:0}
+.bd-s span{display:block;font-size:9.5px;color:var(--dim);letter-spacing:.04em}
+.bd-s b{display:block;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.15;color:#fff}
+.bd-s.good b{color:var(--gold)}
+.bd-s.warn b{color:#ff6b9d}
+.bd-flags{display:flex;flex-direction:column;gap:7px;margin-bottom:4px}
+.bd-flag{position:relative;border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:4px 11px 11px 4px;padding:8px 10px;background:rgba(255,255,255,.028)}
+.bd-flag.gold{border-left-color:var(--gold);background:rgba(251,191,36,.08)}
+.bd-flag.cy{border-left-color:var(--cyan);background:rgba(34,211,238,.07)}
+.bd-flag.am{border-left-color:#fbbf24}
+.bd-flag.rd{border-left-color:#ff2e88;background:rgba(255,46,136,.09)}
+.bd-flag .bd-k{display:inline-block;font-family:var(--mono);font-size:9px;letter-spacing:.08em;padding:1px 6px;border-radius:4px;border:1px solid var(--line2);color:var(--dim);margin-bottom:3px}
+.bd-flag b{display:block;font-size:12.5px;color:#fff;line-height:1.35}
+.bd-flag p{margin:2px 0 0;font-size:11.5px;color:#b9c5d8;line-height:1.5}
+.bd-kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:4px}
+.bd-kind{border:1px solid var(--line);border-radius:9px;padding:6px 4px;text-align:center;background:rgba(255,255,255,.025);min-width:0}
+.bd-kind span{display:block;font-size:9.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-kind b{font-family:var(--mono);font-size:12px;color:#dfe8f6}
+.bd-kind.part{border-color:rgba(34,211,238,.5)}
+.bd-kind.full{border-color:rgba(251,191,36,.65);background:rgba(251,191,36,.09)}
+.bd-kind.full b{color:var(--gold)}
+.bd-sus{display:flex;flex-direction:column;gap:7px;margin-bottom:4px}
+.bd-scard{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:8px 9px;background:rgba(255,255,255,.028);min-width:0}
+.bd-scard.broken{border-color:rgba(255,46,136,.55);background:rgba(255,46,136,.07)}
+.bd-scard.cleared{border-color:rgba(52,211,153,.45)}
+.bd-pav{width:48px;height:58px;flex:0 0 48px;border-radius:8px;overflow:hidden;position:relative;border:1px solid var(--line2);background:#0b0f19}
+.bd-pav img{width:100%;height:100%;object-fit:cover;display:block}
+.bd-sb{min-width:0;flex:1}
+.bd-sn{font-size:12.5px;font-weight:800;color:#fff;line-height:1.3}
+.bd-sn i{font-style:normal;font-weight:500;font-size:10px;color:var(--dim);margin-left:3px}
+.bd-sal{font-size:11.5px;color:#c9d5e6;line-height:1.45;margin-top:2px;word-break:keep-all}
+.bd-srow{display:flex;align-items:center;gap:6px;margin-top:5px;min-width:0}
+.bd-sbar{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;min-width:30px}
+.bd-sbar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#ff2e88)}
+.bd-snum{font-family:var(--mono);font-size:9.5px;color:var(--dim);white-space:nowrap}
+.bd-link{font-size:10.5px;color:#8ce9ff;margin-top:4px;line-height:1.45}
+.bd-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.bd-tag{font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:99px;border:1px solid var(--line2);color:var(--dim);white-space:nowrap}
+.bd-tag.ok{color:#6ee7b7;border-color:rgba(52,211,153,.5)}
+.bd-tag.rd{color:#ff8ab8;border-color:rgba(255,46,136,.55)}
+.bd-tag.am{color:#fcd34d;border-color:rgba(251,191,36,.5)}
+.bd-tag.cy{color:#8ce9ff;border-color:rgba(34,211,238,.5)}
+.bd-tl{list-style:none;margin:0 0 4px;padding:0 0 0 2px;display:flex;flex-direction:column;gap:0}
+.bd-tl li{position:relative;display:flex;gap:9px;padding:0 0 10px 14px;border-left:1px dashed rgba(255,255,255,.14);margin-left:4px}
+.bd-tl li:last-child{border-left-color:transparent;padding-bottom:2px}
+.bd-tl li::before{content:"";position:absolute;left:-4px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px rgba(34,211,238,.8)}
+.bd-tl .bd-tk{flex:0 0 34px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--gold);padding-top:1px}
+.bd-tl li > div{min-width:0;flex:1}
+.bd-tl b{display:block;font-size:12px;color:#eef4ff;line-height:1.4;font-weight:700}
+.bd-tl i{display:block;font-style:normal;font-size:10.5px;color:var(--dim);line-height:1.4}
+@media (max-width:400px){
+  .bd-sum,.bd-kinds{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .board-bar{gap:6px}
+  .board-bar .bb-note{flex-basis:100%}
+}
+
 </style>
 </head>
 <body>
@@ -2488,6 +2557,34 @@ const TRICKS = [
     critical: '결정적 증거 — 잠긴 문 대신 외벽 사다리로 창을 넘은 사람은 {name} 씨다. 밑창의 아연 가루가 결정적이다.',
     culpritAlibi: '문은 잠겨 있었고 창은 열지도 않았어요. 나는 복도만 지나갔어요',
     flavor: '문이 잠겨 있으면 창을 보라. 밖에서 들어올 길은 늘 있다.'
+  },
+  {
+    id: 'timer', name: '예약 차단기 타이머',
+    brief: '불이 꺼진 시각은 우연이 아니었다. 분전함 타이머가 그 시각에 맞춰 미리 예약되어 있다.',
+    labelA: '예약된 분전함 타이머',
+    labelB: '절연장갑의 흰 가루',
+    keyA: '분전함 안 예약 타이머가 사건 시각 3분 전으로 맞춰져 있다. 그 시각에 조명과 전자잠금이 함께 꺼지도록 배선되어 있다.',
+    keyB: '{name} 씨의 소매에서 절연장갑에 묻는 흰 활석 가루가 나왔고, 휴대폰에 타이머 예약 설정 알림이 남아 있다.',
+    combo: '분전함 타이머를 사건 직전으로 예약해 조명과 잠금이 그 시각에 함께 꺼지게 만들었다. 타이머를 만진 사람은 {name} 씨뿐이다.',
+    critical: '결정적 증거 — 정전은 {name} 씨가 분전함에 걸어 둔 예약 타이머였고, 소매의 절연장갑 가루가 그 손을 가리킨다.',
+    culpritAlibi: '그 시각에 나는 방 밖에 있었어요. 불이 꺼진 건 그냥 정전이었고요',
+    flavor: '정전은 우연이 아니었다. 시각을 미리 예약해 둔 사람이 있었다.',
+    crisis: '…타이머… 그걸 어떻게 알았지…',
+    partial: '타이머요? 그건 관리인만 만지는 거예요. 나는 손도 안 댔어요'
+  },
+  {
+    id: 'callback', name: '예약 통화 위조',
+    brief: '사건 시각에 누군가와 통화 중이었다는 알리바이. 그런데 목소리가 너무 반듯하게 이어졌다.',
+    labelA: '예약 발신 통화 기록',
+    labelB: '음성사서함의 같은 문장',
+    keyA: '사건 시각 통화 기록이 정각에 자동 연결로 찍혀 있다. 통화 길이 41초, 사용자가 누른 것이 아니라 예약 발신으로 걸린 전화다.',
+    keyB: '{name} 씨의 휴대폰 음성사서함에 통화와 똑같은 문장이 미리 녹음되어 있고, 저장 시각이 사건 두 시간 전이다.',
+    combo: '사건 시각에 걸려 온 전화는 미리 녹음해 예약 발신한 통화였다. 같은 문장이 {name} 씨의 음성사서함에 저장되어 있다.',
+    critical: '결정적 증거 — {name} 씨의 통화 알리바이는 예약 발신으로 틀어 둔 녹음이었고, 음성사서함의 같은 문장이 그것을 증명한다.',
+    culpritAlibi: '그 시각에 나는 통화 중이었어요. 녹음이라니 말도 안 되죠',
+    flavor: '알리바이의 목소리는 살아 있었지만, 그 말은 두 시간 전에 녹음됐다.',
+    crisis: '…녹음 파일… 지워졌을 줄 알았는데…',
+    partial: '통화 기록이 남아 있는데 뭘 의심하는 거예요. 나는 받기만 했어요'
   }
 ];
 
@@ -3798,8 +3895,17 @@ let UI = {
   pendingCase: null, selClues: [], modal: null, typing: null,
   lock: false, debTimer: null, courtTimer: null, courtLastSec: -1,
   toastT: null, fxT: null, eggTap: { logo: 0, code: 0 }, freshClueId: null, freshZone: -1,
-  onQueueEmpty: null, lastResume: null, armed: null, brokenMids: {}, stageSid: null
+  onQueueEmpty: null, lastResume: null, armed: null, brokenMids: {}, stageSid: null,
+  clueFilter: 'all'
 };
+/* 11일차 — 단서 필터 · 수사 정리 보드 */
+const CLUE_FILTERS = [
+  { k: 'all', label: '전체', match: () => true },
+  { k: 'trick', label: '트릭 파편', match: c => c.kind === 'trickA' || c.kind === 'trickB' },
+  { k: 'witness', label: '진술 모순', match: c => c.kind === 'witness' },
+  { k: 'motive', label: '동기', match: c => c.kind === 'motive' },
+  { k: 'critical', label: 'CRITICAL', match: c => c.kind === 'critical' }
+];
 const timers = new Set();
 function after(ms, fn) {
   const t = setTimeout(() => { timers.delete(t); try { fn(); } catch (e) { console.error(e); } }, ms);
@@ -4418,6 +4524,8 @@ function renderModal() {
           : '<div class="emptybox">아직 수사 기록이 없습니다.<br>첫 사건을 해결해 기록을 남겨 보세요.</div>'}</div>
         <div class="modal-actions"><button class="btn pri" data-act="modal-close">닫기</button></div>
       </div>`;
+  } else if (m.type === 'board') {
+    box.innerHTML = boardHTML(true);
   } else if (m.type === 'objection') {
     const target = susById(m.sid);
     const list = foundClues();
@@ -4664,6 +4772,7 @@ function resumeRun() {
   const info = resumeInfo(); if (!info) { showToast('이어할 사건이 없습니다.', 'bad'); return; }
   G = info.raw;
   UI.selClues = []; UI.modal = null; UI.eggTap = { logo: 0, code: 0 }; UI.freshClueId = null;
+  UI.clueFilter = 'all';
   UI.armed = null; UI.brokenMids = {}; UI.stageSid = null;
   VIEW = G.view || 'investigate';
   if (VIEW === 'night' && !G.nightEvent) { VIEW = 'investigate'; G.view = 'investigate'; }
@@ -5046,6 +5155,96 @@ function clueKindLabel(kind) {
   return { trickA: '트릭 파편 A', trickB: '트릭 파편 B', witness: '진술 모순', motive: '동기', critical: 'CRITICAL' }[kind] || '단서';
 }
 
+/* ---------------- 11일차: 수사 정리 보드 (모순 레이더 · 알리바이 대조 · 타임라인) ---------------- */
+function boardModel() {
+  if (!G) return null;
+  const loc = getLoc(G.locId), tr = getTrick(G.trickId), mo = getMotive(G.motiveId), we = getWeather(G.weatherId);
+  const found = foundClues();
+  const has = id => { const c = clueById(id); return !!(c && c.found); };
+  const crit = has('critical'), a = has('trickA'), b = has('trickB');
+  const pct = trickPct();
+  const flags = [];
+  if (has('witness')) flags.push({ k: '위증 모순', tone: 'cy', t: '진술 모순 단서 확보', d: '진술이 사원증 기록과 어긋나는 인물이 있다. 공방전에서 「진술 모순 증거」를 제시하면 위증을 반박할 수 있다.' });
+  if (a && b && !crit) flags.push({ k: '트릭 해독 가능', tone: 'gold', t: '트릭 파편 A·B 확보 — 아직 조합 전', d: '탐정 수첩의 조합 슬롯에 두 파편을 넣어 결정적 증거를 확보하자.' });
+  if (crit) flags.push({ k: '결정타', tone: 'gold', t: '결정적 증거 확보 — ' + tr.name, d: (G.debate && G.debate.perfect) ? '공방전 결정타 적중 완료.' : '공방전에서 이 증거를 진범에게 제시하면 알리바이가 붕괴한다.' });
+  if (has('motive')) flags.push({ k: '동기', tone: 'am', t: '동기 단서 확보 — ' + mo.name, d: '동기만으로는 결정타가 되지 않는다. 트릭 파편과 함께 써야 한다.' });
+  if (!crit) flags.push({ k: '미해독', tone: '', t: '밀실 트릭 미해독 (' + pct + '%)', d: (a || b) ? '파편 하나를 더 찾아 조합하면 결정적 증거가 나온다.' : '현장 구역을 조사해 트릭 파편 두 개를 모으자.' });
+  if (G.tension >= 75) flags.push({ k: '위험', tone: 'rd', t: '긴장도 ' + Math.round(G.tension) + ' — 100이 되면 재판 시간 -5초', d: '조합 실패·이의 기각·밤의 방해가 긴장도를 올린다.' });
+  else if (G.tension >= 50) flags.push({ k: '주의', tone: 'am', t: '긴장도 ' + Math.round(G.tension), d: '100에 가까워지면 수사 본부 압박으로 재판 시간이 줄어든다.' });
+
+  const tl = [{ k: '사건', t: loc.name + ' — 피해자 ' + G.victim.name + ' (' + G.victim.age + '세, ' + loc.victimRole + ')', sub: G.code + ' · ' + we.name }];
+  const timed = found.filter(c => c.foundAt).sort((x, y) => x.foundAt - y.foundAt);
+  const untimed = found.length - timed.length;
+  timed.forEach(c => {
+    if (c.kind === 'critical') tl.push({ k: '해독', t: '밀실 트릭 해독 — ' + tr.name, sub: '결정적 증거: ' + c.label });
+    else tl.push({ k: '단서', t: c.label + ' 회수', sub: (c.zoneName ? c.zoneName + ' · ' : '') + clueKindLabel(c.kind) });
+  });
+  if (untimed > 0) tl.push({ k: '단서', t: '단서 ' + untimed + '건 회수', sub: '획득 순서 기록 없음' });
+  if (G.nightEvent) tl.push({ k: '밤', t: G.nightEvent.title || '정전의 밤', sub: G.nightEvent.type === 'erase' ? '구역 봉쇄' : G.nightEvent.type === 'frame' ? '누명 · 의심 +16' : '긴장도 상승' });
+  if (G.debate) {
+    if (G.debate.witnessHit) tl.push({ k: '공방', t: '위증 반박 — ' + G.suspects[G.witnessIdx].name + ' 씨 진술 붕괴', sub: '진범 지목' });
+    if (G.debate.perfect) tl.push({ k: '공방', t: '결정타 적중 — ' + culprit().name + ' 씨 알리바이 붕괴', sub: '최종 재판으로' });
+    if (G.debate.objections) tl.push({ k: '공방', t: '이의 제기 ' + G.debate.objections + '회 · 기각 ' + G.debate.fails + '회', sub: '발언 ' + Math.min(G.debate.botLines, G.debate.maxLines) + '/' + G.debate.maxLines });
+  }
+  if (G.court && G.court.done) {
+    const v = G.court.voted ? susById(G.court.voted) : null;
+    tl.push({ k: '재판', t: v ? '지목 — ' + v.name + ' 씨' : '시간 초과 — 미제 사건', sub: G.court.timeout ? '타임아웃' : '판결 완료' });
+  }
+
+  const wc = clueById('witness');
+  const sus = G.suspects.map(s => {
+    const links = [];
+    found.forEach(c => { if (c.kind !== 'witness' && c.text && c.text.indexOf(s.name) >= 0) links.push(clueKindLabel(c.kind)); });
+    const st = [];
+    if (s.cleared) st.push({ t: '위증 반박됨', tone: 'ok' });
+    if (s.broken) st.push({ t: '알리바이 붕괴', tone: 'rd' });
+    if (s.tampered) st.push({ t: '진술 조작(누명)', tone: 'am' });
+    if (wc && wc.found && s.idx === G.witnessIdx) st.push({ t: '진술 모순 단서와 연결', tone: 'cy' });
+    return { id: s.id, name: s.name, tag: s.tag, castIdx: s.castIdx, alibi: s.alibi, suspicion: s.suspicion, stress: s.stress, links: Array.from(new Set(links)), st };
+  });
+  const kinds = [
+    { k: 'trick', label: '트릭 파편', n: (a ? 1 : 0) + (b ? 1 : 0), total: 2 },
+    { k: 'witness', label: '진술 모순', n: has('witness') ? 1 : 0, total: 1 },
+    { k: 'motive', label: '동기', n: has('motive') ? 1 : 0, total: 1 },
+    { k: 'critical', label: 'CRITICAL', n: crit ? 1 : 0, total: 1 }
+  ];
+  return { loc, tr, mo, we, pct, crit, a, b, flags, tl, sus, kinds, foundN: found.length, totalN: G.clues.length };
+}
+function boardHTML(modal) {
+  const bd = boardModel();
+  if (!bd) return '';
+  return `<div class="modal-head"><h3>🧩 수사 정리 보드</h3><button class="mx" data-act="modal-close" aria-label="닫기">✕</button></div>
+    <div class="modal-body bd-body">
+      <div class="bd-sum">
+        <div class="bd-s"><span>단서</span><b>${bd.foundN}/${bd.totalN}</b></div>
+        <div class="bd-s ${bd.crit ? 'good' : ''}"><span>해독</span><b>${bd.pct}%</b></div>
+        <div class="bd-s ${Math.round(G.tension) >= 75 ? 'warn' : ''}"><span>긴장도</span><b>${Math.round(G.tension)}</b></div>
+        <div class="bd-s"><span>남은 턴</span><b>${Math.max(0, G.turns)}</b></div>
+      </div>
+      <div class="h-sec"><span class="n">01</span> 모순 레이더 <span class="hx">${bd.flags.length}건</span></div>
+      <div class="bd-flags">${bd.flags.map(f => `<div class="bd-flag ${f.tone}"><span class="bd-k">${esc(f.k)}</span><b>${esc(f.t)}</b><p>${esc(f.d)}</p></div>`).join('') || '<div class="emptybox">아직 모순 신호가 없다.</div>'}</div>
+      <div class="h-sec"><span class="n">02</span> 단서 분류 <span class="hx">${bd.foundN}/${bd.totalN}</span></div>
+      <div class="bd-kinds">${bd.kinds.map(x => `<div class="bd-kind ${x.n >= x.total ? 'full' : (x.n ? 'part' : '')}"><span>${esc(x.label)}</span><b>${x.n}/${x.total}</b></div>`).join('')}</div>
+      <div class="h-sec"><span class="n">03</span> 용의자 · 알리바이 대조 <span class="hx">단서에 이름이 오른 단서</span></div>
+      <div class="bd-sus">${bd.sus.map(s => {
+        const isBroken = s.st.some(x => x.tone === 'rd'), isCleared = s.st.some(x => x.tone === 'ok');
+        return `<div class="bd-scard ${isBroken ? 'broken' : ''} ${isCleared ? 'cleared' : ''}">
+          <div class="bd-pav">${pcutHTML(s.castIdx, isBroken ? 'broke' : 'open', { tag: false })}</div>
+          <div class="bd-sb">
+            <div class="bd-sn">${esc(s.name)} <i>${esc(s.tag)}</i></div>
+            <div class="bd-sal">“${esc(s.alibi)}”</div>
+            <div class="bd-srow"><div class="bd-sbar"><i style="width:${Math.min(100, s.suspicion)}%"></i></div><span class="bd-snum">의심 ${s.suspicion}</span></div>
+            ${s.links.length ? `<div class="bd-link">📎 단서 지목 ×${s.links.length} — ${esc(s.links.join(' / '))}</div>` : ''}
+            ${s.st.length ? `<div class="bd-tags">${s.st.map(x => `<span class="bd-tag ${x.tone}">${esc(x.t)}</span>`).join('')}</div>` : ''}
+          </div>
+        </div>`;
+      }).join('')}</div>
+      <div class="h-sec"><span class="n">04</span> 수사 타임라인 <span class="hx">획득 순</span></div>
+      <ol class="bd-tl">${bd.tl.map(x => `<li><span class="bd-tk">${esc(x.k)}</span><div><b>${esc(x.t)}</b>${x.sub ? `<i>${esc(x.sub)}</i>` : ''}</div></li>`).join('')}</ol>
+      <div class="modal-actions"><button class="btn pri" data-act="modal-close">보드 닫기</button></div>
+    </div>`;
+}
+
 function screenInvestigate() {
   if (!G) return '';
   const guest = isGuest();
@@ -5056,6 +5255,8 @@ function screenInvestigate() {
   const selectable = found.filter(c => c.kind !== 'critical');
   const coords = HOTSPOTS[loc.id] || HOTSPOTS.lasttrain;
   const left = G.zones.filter(z => !z.searched && !z.sealed).length;
+  const curFilter = CLUE_FILTERS.find(f => f.k === UI.clueFilter) || CLUE_FILTERS[0];
+  const shownFound = found.filter(curFilter.match);
 
   /* --- 현장 일러스트 위 인터랙티브 핫스팟 핀 --- */
   const pinsHTML = G.zones.map((z, i) => {
@@ -5076,7 +5277,7 @@ function screenInvestigate() {
   /* --- 증거 카드 (탐정 수첩) --- */
   const STAMP = { trickA: 'PART A', trickB: 'PART B', witness: 'WITNESS', motive: 'MOTIVE', critical: 'CRITICAL' };
   const evcHTML = found.length
-    ? found.map((c, i) => {
+    ? (shownFound.length ? shownFound.map((c, i) => {
         const sel = UI.selClues.indexOf(c.id) >= 0;
         const fresh = UI.freshClueId === c.id ? ' fresh' : '';
         const crit = c.kind === 'critical';
@@ -5087,7 +5288,7 @@ function screenInvestigate() {
           <span class="evc-tx">${esc(c.text)}</span>
           <span class="evc-foot"><span>${esc(zoneTxt)}</span><span class="pin"></span></span>
         </button>`;
-      }).join('')
+      }).join('') : `<div class="emptybox">「${esc(curFilter.label)}」 분류의 단서가 아직 없다.<br>다른 필터를 고르거나 현장을 더 조사하라.</div>`)
     : '<div class="emptybox">수첩이 비어 있다.<br>현장 지도의 네온 핀을 탭해 단서를 회수하라.</div>';
 
   const a = UI.selClues[0] ? clueById(UI.selClues[0]) : null;
@@ -5100,6 +5301,10 @@ function screenInvestigate() {
   return `<div class="widebox">
     <div class="phase-head"><span class="kicker">DAY 01 · CRIME SCENE INVESTIGATION</span>
       <h2 class="sec-title">현장 조사 <em>— 밀실의 파편을 모아라</em></h2>
+    </div>
+    <div class="board-bar">
+      <button type="button" class="btn cyan sm" data-act="board-open">🧩 수사 정리 보드</button>
+      <span class="bb-note">모순 신호 ${(clueById('witness') && clueById('witness').found ? 1 : 0) + (critFound ? 1 : 0) + (!critFound && clueById('trickA').found && clueById('trickB').found ? 1 : 0)}건 · 해독 ${pct}% — 단서·알리바이·타임라인 한눈에</span>
     </div>
     <div class="scene map" id="sceneMap">
       <img class="map-img" src="${esc(loc.scene)}" alt="${esc(loc.name)}" decoding="sync" />
@@ -5131,6 +5336,9 @@ function screenInvestigate() {
             <div class="magnet"><i class="arc"></i><b>🧲</b></div>
             ${slot(b, 'EVIDENCE B')}
           </div>`}
+          <div class="clue-filter" role="group" aria-label="단서 필터">
+            ${CLUE_FILTERS.map(f => { const n = found.filter(f.match).length; return `<button type="button" class="cf ${curFilter.k === f.k ? 'on' : ''}" data-act="clue-filter" data-k="${f.k}" aria-pressed="${curFilter.k === f.k}">${esc(f.label)} <i>${n}</i></button>`; }).join('')}
+          </div>
           <div class="evc-list" style="margin-top:10px">${evcHTML}</div>
           <div class="row2" style="margin-top:10px">
             <button class="btn pri combo ${ready ? 'ready' : ''}" data-act="combine" ${(!guest && !critFound && ready && selectable.length >= 2) ? '' : 'disabled'}>🔗 두 단서 조합 — 트릭 해독</button>
@@ -5178,6 +5386,7 @@ function startNewGame() {
   if (!UI.pendingCase) UI.pendingCase = rollCase();
   G = buildGame(UI.pendingCase);
   UI.selClues = []; UI.eggTap = { logo: 0, code: 0 }; UI.freshClueId = null;
+  UI.clueFilter = 'all';
   UI.armed = null; UI.brokenMids = {}; UI.stageSid = null;
   VIEW = 'brief'; G.view = 'brief';
   clearTimers(); closeModal();
@@ -5189,7 +5398,7 @@ function searchZone(i) {
   const z = G.zones[i]; if (!z || z.searched || z.sealed) return;
   if (G.turns <= 0) { showToast('남은 조사 턴이 없습니다. 정전의 밤으로 넘어가세요.', 'bad'); return; }
   G.turns--; G.turnsUsed++; z.searched = true;
-  const c = clueById(z.clueId); if (c) c.found = true;
+  const c = clueById(z.clueId); if (c) { c.found = true; c.foundAt = Date.now(); }
   UI.freshClueId = c ? c.id : null; UI.freshZone = i;
   G.tension = Math.max(0, G.tension - 2);
   playSfx('clue'); haptic(22);
@@ -5218,7 +5427,7 @@ function combineClues() {
   const tr = getTrick(G.trickId);
   const cn = culprit().name;
   if (kinds === 'trickA+trickB') {
-    const crit = clueById('critical'); crit.found = true;
+    const crit = clueById('critical'); crit.found = true; crit.foundAt = Date.now();
     UI.selClues = []; UI.freshClueId = 'critical';
     G.tension = Math.max(0, G.tension - 15);
     playSfx('combo'); after(120, () => playSfx('shatter')); haptic([30, 40, 90]); shake('hard');
@@ -5338,6 +5547,7 @@ function screenDebate() {
             <button data-act="quick" data-kind="trick">🧩 밀실 트릭은?</button>
             <button data-act="quick" data-kind="who">👀 누가 수상해?</button>
             <button data-act="quick" data-kind="evidence">📎 증거에 대해</button>
+            <button data-act="board-open">🧩 수사 보드</button>
           </div>
           <div class="chatinput">
             <input id="chatInput" type="text" maxlength="80" placeholder="용의자에게 추궁할 말을 입력하세요…" autocomplete="off" />
@@ -5562,8 +5772,9 @@ function resolveObjection(sid, cid, fromWeak, mid) {
     if (mid) markBroken(mid);
     pushSys((fromWeak ? 'BREAK!! 논파 성공 — ' : '결정적 모순! ') + target.name + ' 씨의 알리바이가 무너졌다. — 진범 확정', 'obj');
     setStage({ img: 'assets/cut-interrogate.webp', kicker: 'BREAK · ALIBI DESTROYED', name: target.name, role: target.tag, quote: '…그, 그건…! (알리바이 붕괴)', tag: 'BREAK', castIdx: target.castIdx, preset: 'broke' });
-    const crisis = pickLine('crisis');
-    TQ.push({ who: target.id, text: crisis, speed: 40, gap: 600, delay: 500, onDone: () => { refreshDebateSuspects(); refreshDebateMeta(); refreshHud(); saveRun(); speak(crisis, 'sharp', target.fem); } });
+    const crisis = tr.crisis || pickLine('crisis');
+    const crisisText = fmt(crisis, ctxFor(target, pickOther(target)));
+    TQ.push({ who: target.id, text: crisisText, speed: 40, gap: 600, delay: 500, onDone: () => { refreshDebateSuspects(); refreshDebateMeta(); refreshHud(); saveRun(); speak(crisisText, 'sharp', target.fem); } });
     after(1500, () => { if (VIEW === 'debate') { TQ.push({ who: 'sys', text: '진범의 자백이 임박했다. 최종 재판에서 결정적 증거를 제시하라.', cls: 'good', speed: 16, gap: 200 }); } });
   } else if (outcome === 'witness') {
     G.debate.witnessHit = true;
@@ -5585,7 +5796,7 @@ function resolveObjection(sid, cid, fromWeak, mid) {
     G.tension = Math.min(100, G.tension + 2);
     playSfx('objection'); haptic(18);
     pushSys('트릭의 절반은 맞다. 그러나 결정타가 아니다. — ' + target.name + ' 씨 의심 +10', '');
-    const line = fmt(pickLine('partial'), ctxFor(target, pickOther(target)));
+    const line = fmt(tr.partial || pickLine('partial'), ctxFor(target, pickOther(target)));
     TQ.push({ who: target.id, text: line, speed: 24, gap: 350, delay: 380, onDone: () => { refreshDebateSuspects(); refreshHud(); saveRun(); } });
   } else if (outcome === 'motive') {
     target.suspicion = Math.min(99, target.suspicion + 6);
@@ -6065,6 +6276,8 @@ const ACTIONS = {
   'new-case': () => { UI.pendingCase = rollCase(); VIEW = 'setup'; clearTimers(); closeModal(); render(); playSfx('page'); window.scrollTo(0, 0); },
   'manual': () => { playSfx('tap'); openModal({ type: 'manual' }); },
   'records': () => { playSfx('tap'); openModal({ type: 'records' }); },
+  'board-open': () => { if (!G) return; playSfx('tap'); openModal({ type: 'board' }); },
+  'clue-filter': el => { UI.clueFilter = el.dataset.k || 'all'; playSfx('tap'); haptic(6); render(); },
   'modal-close': () => { playSfx('tap'); closeModal(); },
   'resume': () => { resumeRun(); window.scrollTo(0, 0); },
   'egg-logo': () => { tapEgg('logo'); },
