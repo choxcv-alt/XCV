@@ -19,7 +19,7 @@
   --line2:rgba(255,255,255,.16);
   --ink:#e9eef7;
   --dim:#8d99ae;
-  --dimmer:#5c667a;
+  --dimmer:#7b869c;
   --mafia:#ef4444;
   --mafia-d:#7f1d1d;
   --det:#22d3ee;
@@ -374,8 +374,8 @@ input{font-family:inherit;font-size:inherit;color:inherit}
   padding:20px 16px calc(24px + env(safe-area-inset-bottom));
   overflow-y:auto;
 }
-#overlay.on{display:flex;align-items:center;justify-content:center}
-#overlay .ov{width:100%;max-width:440px;animation:ovIn .22s ease both}
+#overlay.on{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+#overlay .ov{width:100%;max-width:440px;margin:auto 0;animation:ovIn .22s ease both}
 @keyframes ovIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
 .passbox{text-align:center;padding:12px 4px}
 .passbox .lock{font-size:40px;margin-bottom:8px}
@@ -692,6 +692,68 @@ textarea.inp{resize:none;margin-top:10px;line-height:1.5}
 .cf-s b{color:#e2e8f0;font-family:var(--mono);margin-right:5px}
 .peek-extra{margin-top:10px}
 .big-btn{font-size:16px;padding:16px}
+
+/* ============ 수사 수첩 — 알리바이·단서 매트릭스 · 타임라인 (12일차) ============ */
+.nb{width:100%}
+.nb-openbar{margin:0 0 10px}
+.nb-btn{width:100%;min-height:46px;justify-content:center;font-weight:700;letter-spacing:.01em}
+.nb .icon-btn.close{width:44px;height:44px}
+.nb-sum{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.nb-sum span{display:flex;flex-direction:column;gap:2px;padding:8px 6px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.035);text-align:center;min-width:0}
+.nb-sum i{font-style:normal;font-size:9.5px;color:var(--dim);letter-spacing:.04em}
+.nb-sum b{font-size:12.5px;color:#e9eef7;white-space:nowrap}
+.nb-sec{border:1px solid var(--line);border-radius:14px;padding:11px 11px 10px;margin-bottom:12px;background:rgba(255,255,255,.025)}
+.nb-sec-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--clue);margin-bottom:8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.nb-sec-t .nb-cnt{color:var(--dimmer);letter-spacing:0}
+.nb-legend{margin-left:auto;font-size:10px;color:var(--dim);letter-spacing:0;display:inline-flex;gap:4px;align-items:center}
+.nb-legend .nb-dot{color:var(--clue);font-style:normal}
+.nb-legend .nb-dim{color:var(--dimmer);font-style:normal}
+.nb-matrix-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;max-width:100%}
+.nb-matrix{border-collapse:separate;border-spacing:0;width:100%;min-width:max-content;font-size:11px}
+.nb-matrix th,.nb-matrix td{padding:7px 7px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap;min-width:34px}
+.nb-matrix tr:last-child td{border-bottom:0}
+.nb-matrix th{font-family:var(--mono);font-size:9.5px;color:var(--dim);background:rgba(255,255,255,.05)}
+.nb-matrix th.sticky,.nb-matrix td.sticky{position:sticky;left:0;z-index:2;text-align:left;background:#0e1320;min-width:96px;max-width:120px;padding-left:9px;border-right:1px solid var(--line)}
+.nb-matrix td.sticky b{display:block;font-size:12px;color:#eef2f9}
+.nb-sub{display:block;font-size:9.5px;color:var(--dim);white-space:normal;line-height:1.3}
+.nb-matrix td{color:var(--dimmer)}
+.nb-matrix td.hit{color:var(--clue);font-weight:800;background:rgba(245,158,11,.1)}
+.nb-matrix tr.dead td,.nb-matrix tr.dead td.sticky b{opacity:.62}
+.nb-key{margin-top:8px;font-size:11px;color:var(--dim)}
+.nb-key summary{cursor:pointer;min-height:36px;display:flex;align-items:center;padding:4px 2px;outline:none}
+.nb-krow{display:flex;gap:7px;padding:5px 2px;border-top:1px solid var(--line);line-height:1.45}
+.nb-krow b{font-family:var(--mono);color:var(--clue);flex-shrink:0;font-size:10.5px}
+.nb-empty{font-size:11.5px;color:var(--dim);line-height:1.5;padding:4px 0}
+.nb-alibi{display:flex;gap:9px;padding:8px 0;border-top:1px solid var(--line)}
+.nb-alibi:first-of-type{border-top:0}
+.nb-alibi.dead{opacity:.7}
+.nb-av{width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1px solid var(--line2);background:#151b28}
+.nb-av .port{width:100%;height:100%;object-fit:cover;display:block}
+.nb-am{min-width:0;flex:1}
+.nb-an{font-size:12.5px;font-weight:800;color:#eef2f9;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nb-an span{font-size:10px;color:var(--dim);font-weight:600}
+.nb-dead{font-style:normal;font-size:9.5px;color:#fca5a5;border:1px solid rgba(239,68,68,.4);border-radius:6px;padding:1px 5px;background:rgba(239,68,68,.1)}
+.nb-al{font-size:11.5px;color:#c6d0df;line-height:1.45;margin:2px 0 5px}
+.nb-chips{display:flex;gap:5px;flex-wrap:wrap}
+.nb-chip{font-size:10px;padding:2px 6px;border-radius:6px;border:1px solid var(--line);color:var(--dim);background:rgba(255,255,255,.03)}
+.nb-chip.hit{color:#fde68a;border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.1)}
+.nb-chip.ask{color:#a5f3fc;border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.08)}
+.nb-tl{display:flex;flex-direction:column;gap:4px}
+.nb-tlk{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--dim);margin:7px 0 3px;display:flex;justify-content:space-between;gap:8px}
+.nb-tlk:first-child{margin-top:0}
+.nb-tli{display:flex;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.03);font-size:11.5px;line-height:1.45}
+.nb-tli b{font-family:var(--mono);font-size:10px;color:var(--clue);flex-shrink:0;min-width:62px}
+.nb-tli span{color:#c9d2e1;min-width:0;word-break:break-word}
+.nb-tli.case{background:rgba(148,163,184,.06)}
+.nb-tli.case b{color:#94a3b8}
+.nb-tli.open{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.3)}
+.nb-tli.open b{color:#fbbf24}
+.nb-tli.night b{color:#a78bfa}
+.nb-tli.ask b{color:#22d3ee}
+.nb-tli.exec b{color:#f87171}
+.nb-tli.end b{color:#34d399}
+.nb-closebtn{margin-top:2px}
+@media (max-width:370px){.nb-sum{grid-template-columns:repeat(3,1fr)}}
 .foot{text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--dimmer);padding:6px 0 18px;text-transform:uppercase}
 
 /* ============ CASE FILE dossier intro ============ */
@@ -916,6 +978,8 @@ textarea.inp{resize:none;margin-top:10px;line-height:1.5}
   #hitfx .hf-wash,#hitfx .hf-slash,#hitfx .hf-in,.exec-card.hit-gold,.exec-card.hit-red,.exec-card.hit-gold .exec-stamp,.exec-card.hit-red .exec-stamp{animation:none!important}
   #hitfx .hf-ring{display:none}
   body.shake-soft #app,body.shake-hard #app,.cutin,.ci-beam,.hero-art{animation:none!important}
+  #overlay .ov,.dossier,.dossier .dos-line,.dossier .dos-cell,.reveal .rv,.ta-panel.hot,.ta-panel.crit,.ta-count,.ta-edge.on,.ta-edge.crit{animation:none!important}
+  *{scroll-behavior:auto!important}
 }
 
 /* ============ screen shake ============ */
@@ -1869,6 +1933,38 @@ const TRICKS = [
       '{name} 씨의 가방 속 공유기 설정 캡처 사진에 도어락 관리자 페이지가 떠 있다.'
     ],
     flavor: ['임시 번호는 한 번 쓰이면 흔적만 남긴다. 기계는 거짓말을 하지 않는다.', '도어락 배터리 덮개 옆 관리자 버튼에 손가락 자국이 찍혀 있다.']
+  },
+  {
+    id: 'sensor', name: '자동문 센서 테이프',
+    brief: '자동문은 안쪽에서 잠기지 않는다. 문 위 적외선 센서에 테이프를 붙이면 문은 스스로 닫히지 않는다.',
+    real: [
+      '자동문 위쪽 적외선 센서 창에 손바닥 모양 접착제 자국이 남아 있다. 테이프를 붙였다 뗀 흔적이다.',
+      '문틀 하단 고무 패킹에 반투명 테이프 조각이 끼어 있다. 센서를 가리려고 붙였던 종이다.',
+      '{name} 씨의 소매 끝에서 문틀 도료가 묻은 테이프 조각이 나왔다.',
+      '{name} 씨의 휴대폰 사진첩에 자동문 센서를 정면으로 찍은 사진이 남아 있다.'
+    ],
+    flavor: ['자동문은 사람을 기다리지 않는다. 누군가 기다리게 만들었을 뿐이다.', '문이 닫히지 않은 사이, 어둠 속에서 무언가가 빠져나갔다.'],
+    rebut: [
+      '문 위 센서에 테이프를 붙였다고요? 그 높이는 누구나 손이 닿아요. 저는 {alibi}.',
+      '문이 안 닫혔다면 그 틈으로 누가 들어갔을 수도 있죠. 제 알리바이는 {alibi}예요.',
+      '테이프 조각이 제 소매에 붙었다고 바로 범인이 되나요. 그 문 앞을 지난 사람은 여럿이에요.'
+    ]
+  },
+  {
+    id: 'echo', name: '복도 발소리 녹음',
+    brief: '복도에서 들린 발소리와 문 여닫는 소리는 사람이 낸 것이 아니었다. 문 뒤에 숨겨 둔 작은 스피커에서 흘러나왔다.',
+    real: [
+      '복도 CCTV에는 발소리가 들린 시각에 아무도 찍히지 않았다. 소리만 먼저 지나갔다.',
+      '문 아래 틈으로 작은 블루투스 스피커의 고무 받침이 굴러나왔다.',
+      '{name} 씨의 휴대폰 녹음 목록에 “복도_발소리”라는 파일이 남아 있다.',
+      '{name} 씨의 가방 안쪽에서 문 여닫는 소리와 같은 파형의 녹음 원본이 나왔다.'
+    ],
+    flavor: ['소리는 어둠 속에서 가장 믿기 쉬운 증거다. 그래서 가장 쉽게 속는다.', '발소리는 멈췄는데 복도 끝에는 아무도 없었다.'],
+    rebut: [
+      '복도에서 발소리가 났다는 거지, 사람이 거기 있었다는 말은 없잖아요. 저는 {alibi}.',
+      '녹음 파일이 제 폰에 있다고 제가 틀었다는 증거가 되나요. 지인한테 받은 음원이에요.',
+      '스피커 받침 같은 건 누구나 떨어뜨릴 수 있죠. 그걸로 저를 묶으려면 다른 증거를 가져오세요.'
+    ]
   }
 ];
 
@@ -2345,6 +2441,62 @@ _more(CHAT.accuse.high, [
   '{name} 씨만 단서 두 개와 동시에 충돌하네요. 설명이 필요해요.'
 ]);
 
+/* 2026-12-28 — 12일차: 신규 트릭(자동문 센서 테이프·복도 발소리 녹음) 심문·공방 대사 확장 */
+_more(CHAT2.rebut, [
+  '문 위 센서에 테이프를 붙였다고요? 그 높이는 누구나 손이 닿아요. 저는 {alibi}.',
+  '복도에서 발소리가 났다는 거지, 사람이 거기 있었다는 말은 없잖아요. 저는 {alibi}.',
+  '녹음 파일이 제 폰에 있다고 제가 틀었다는 증거가 되나요. 지인한테 받은 음원이에요.',
+  '스피커 받침 같은 건 누구나 떨어뜨릴 수 있어요. 그걸로 저를 묶으려면 다른 증거를 가져오세요.',
+  '문 틈으로 테이프 조각이 나왔다고요? 지난밤 그 앞을 지난 사람이 저뿐인가요.',
+  '자동문이 안 닫힌 건 문 자체가 고장 난 거예요. 왜 그걸 저한테 묻죠?'
+]);
+_more(CHAT2.pressure, [
+  '{name} 씨, 자동문 센서 얘기가 나오자마자 손을 주머니에 넣었죠.',
+  '{name} 씨, 복도 녹음 파일은 언제 지운 거예요? 대답이 느려지는데요.',
+  '{name} 씨, 소리가 났을 때 어디에 있었는지 다시 말해 봐요. 아까랑 달라요.',
+  '{name} 씨, 테이프 자국이 왜 하필 그 문 위에만 있죠?'
+]);
+_more(CHAT2.alibiq, [
+  '{name} 씨, 자동문이 닫히지 않았던 시간에 어디 있었어요?',
+  '{name} 씨, 복도에서 발소리가 들릴 때 누구랑 같이 있었어요?',
+  '{name} 씨, 그 문 앞을 마지막으로 지난 게 몇 시였어요?'
+]);
+_more(CHAT2.probe, [
+  '자동문 위에 테이프를 붙였다 떼면 접착제 자국이 남아요. 오늘 아침 그 문을 만진 사람이 있죠.',
+  '복도에서 발소리가 났는데 CCTV에 아무도 없었다면, 소리만 지나간 거예요.',
+  '문틀 아래에서 스피커 받침 같은 고무 조각이 나왔어요. 누가 떨어뜨린 걸까요.',
+  '휴대폰 녹음 목록에 복도 소리 파일이 있으면 그 사람부터 동선을 물어봐야 해요.'
+]);
+_more(CHAT2.interReact, [
+  '잠깐, 방금 테이프 얘기 나왔을 때 표정이 굳었어요.',
+  '복도 소리 녹음이라니… 그런 파일을 왜 갖고 있었어요?',
+  '자동문 센서를 가렸다는 건 문이 닫히지 않았다는 뜻이에요. 그 틈으로 누가 지나갔죠.'
+]);
+_more(CHAT2.deflect, [
+  '센서 테이프 얘기만 하면 다들 그 문만 보네요. {other} 씨가 그 시간에 어디 있었는지 먼저 물어보죠.',
+  '{name} 씨 쪽 증거가 너무 깔끔해요. 녹음 파일이 왜 하필 그 폰에만 남아 있었을까요.',
+  '복도 발소리는 누가 틀었을 수도 있죠. {other} 씨 동선부터 확인해요.'
+]);
+_more(CHAT2.partnerdef, [
+  '{name} 씨는 그 문 앞에 서 있지도 않았어요. 제가 옆에서 봤어요.',
+  '테이프 자국 하나로 {name} 씨를 몰면 오늘 밤 진짜 범인은 편해져요.',
+  '{name} 씨 대신 {other} 씨 알리바이부터 확인하는 게 순서예요.'
+]);
+_more(CHAT2.settle, [
+  '결정 전에 자동문이 왜 안 닫혔는지부터 정리해요. 그게 핵심이에요.',
+  '복도 소리가 녹음인지 사람인지부터 가려야 오늘 투표가 헛돌지 않아요.'
+]);
+_more(CHAT.forensic.normal, [
+  '자동문은 센서가 가려지면 닫히지 않아요. 문틀 위에 남은 접착제 자국이 그 증거죠.',
+  '복도 CCTV에 아무도 없는데 발소리가 들렸다면 누군가 소리를 틀어 놓은 거예요.',
+  '스피커 받침이나 녹음 파일이 남아 있으면 발소리는 증거가 아니라 함정이에요.'
+]);
+_more(CHAT.forensic.high, [
+  '센서를 가린 테이프 조각이 용의자 소매에 붙어 있었다면 그 사람이 문이 닫히지 않게 만든 거예요.',
+  '녹음 원본의 파형을 비교하면 복도 소리와 같은지 바로 알 수 있어요. 용의자 폰부터 확인하죠.',
+  '자동문이 열린 틈으로 들어갔다면 문틀 하단에 종이 섬유나 도료 자국이 묻어 있을 겁니다.'
+]);
+
 const TIER_NAME = {
   1: '1단계 · 초보', 2: '2단계 · 일반', 3: '3단계 · 보통', 4: '4단계 · 고수', 5: '5단계 · 마스터',
   low: '1단계 · 초보', normal: '3단계 · 보통', high: '5단계 · 마스터'
@@ -2371,7 +2523,7 @@ function fillLine(tpl, ctx) {
    ========================================================= */
 let G = null;
 let lastLayout = null, lastOv = null;
-const UI = { passOk: null, peek: false, codex: false, caseOpen: false, pick: null, barKey: '', typing: null, flash: null, pinSel: null, netView: 'setup', joinCode: '' };
+const UI = { passOk: null, peek: false, codex: false, notebook: false, caseOpen: false, pick: null, barKey: '', typing: null, flash: null, pinSel: null, netView: 'setup', joinCode: '' };
 let timers = [];
 function after(ms, fn) { const t = setTimeout(() => { timers = timers.filter(x => x !== t); try { fn(); } catch (e) { console.error(e); } }, ms); timers.push(t); return t; }
 function clearTimers() {
@@ -2555,14 +2707,14 @@ function startGame(cfg) {
     turn: null, winner: null, seq: 0, lastLine: '',
     said: [], claims: {}, voteHistory: [], nightMafiaTarget: null,
     openingLines: 0, openingAt: 0, debateLines: 0, debateOpen: false,
-    inv: null, inter: null,
+    inv: null, inter: null, history: [],
     stats: { days: 0, nights: 0, clues: 0, searches: 0, asks: 0 },
     startedAt: Date.now()
   };
   G.cfg.names = G.cfg.names.map((n, i) => (n || '').trim());
   buildPlayers();
   G.clues = buildClues();
-  UI.passOk = null; UI.peek = false; UI.pick = null; UI.caseOpen = false; UI.typing = null; UI.barKey = ''; UI.mafiaFake = false; UI.peekPid = null; UI.pinSel = null;
+  UI.passOk = null; UI.peek = false; UI.notebook = false; UI.pick = null; UI.caseOpen = false; UI.typing = null; UI.barKey = ''; UI.mafiaFake = false; UI.peekPid = null; UI.pinSel = null;
   resetSpeakQueue();
   lastLayout = null; lastOv = null;
   G.dealIdx = 0;
@@ -2771,6 +2923,7 @@ function ctxFor(bot, opts) {
 /* 특정 맥락이 필요한 대사는 직접 조립한다 (지목·직업 주장·투표 이력) */
 function specialLine(bot, kind, ctx) {
   const tier = TNUM(bot.tier);
+  if (kind === 'rebut' && chance(0.6)) { const tl = trickRebuttal(bot); if (tl) return claimLine(tl); }
   if (kind === 'claimPolice' && bot.role === 'police') {
     const hits = bot.intel.filter(i => { const p = byId(i.targetId); return i.verdict === 'mafia' && p && p.alive; });
     if (!hits.length) return null;
@@ -3110,6 +3263,7 @@ function runSpeakJob(job, gen, done) {
     if (st && text) {
       st.log.push({ pid: bot.id, name: bot.name, text: text, round: G.round });
       if (st.log.length > 8) st.log = st.log.slice(-8);
+      nbEvent('👉', bot.name + ' 추궁 — ' + shortText(text, 46), 'ask');
     }
   }
   if (!text) text = aiLine(bot, job.kind || chooseKind(bot));
@@ -3383,6 +3537,7 @@ function searchZone(zid, asPid) {
     st.log.push({ zid: zid, name: z.name, icon: z.icon, text: detail, clue: false });
     playSfx('tick');
   }
+  nbEvent('📎', z.name + ' 조사 — ' + shortText(found ? found.text : detail, 46), 'search');
   haptic(18);
   save(); render();
   const bots = aliveBots();
@@ -3402,6 +3557,16 @@ function questionFor(t) {
     `「${t.name} 씨, 그 시간에 본 사람이 있나요? 알리바이를 확인할 수 있게요.」`,
     `「${t.name} 씨, 아까 말한 거랑 다르지 않아요? 시간부터 다시 맞춰 봐요.」`
   ]);
+}
+/* 신규 밀실 트릭(자동문 센서·복도 발소리 녹음) 전용 반박 대사 — 피의자 1인칭 */
+function trickRebuttal(bot) {
+  if (!G || !bot || !G.cfg || !G.cfg.case) return null;
+  const tr = TRICKS.find(x => x.id === G.cfg.case.trick);
+  if (!tr || !Array.isArray(tr.rebut) || !tr.rebut.length) return null;
+  const al = alibiOf(bot);
+  const pool = tr.rebut.map(t => fillLine(t, { alibi: al, name: bot.name, zone: SC().zone, seat: bot.seat })).filter(Boolean);
+  const fresh = pool.filter(t => !isSaid(t));
+  return fresh.length ? pick(fresh) : null;
 }
 function interrogationAnswer(bot) {
   const c = clueAgainst(bot.id);
@@ -3445,7 +3610,8 @@ function interrogationAnswer(bot) {
       `왜 저부터 물어보죠? 아까 ${other} 씨가 말을 하다 만 것 같은데.`
     );
   }
-  const base = freshFrom(lines) || lines[0];
+  const trLine = (c && chance(0.6)) ? trickRebuttal(bot) : null;
+  const base = trLine || freshFrom(lines) || lines[0];
   const hem = (tier <= 2 && chance(0.45)) ? pick(['어, 그게… ', '잠깐만요, 그건— ', '아… 네? ']) : '';
   return hem + base;
 }
@@ -3528,6 +3694,7 @@ function beginOpening() {
   G.openingLines = 0; G.openingAt = Date.now(); G.debateLines = 0; G.debateOpen = false;
   G.silent = []; G.event = { type: 'scene' };
   G.stats.days = 1;
+  nbEvent('🧾', '사건 발생 — ' + SC().name + ' · 피해자 ' + SC().victim.name, 'open');
   sysChat('사건이 일어났다. 아직 아무도 움직이지 않았다 — 서로를 살펴보세요.');
   phaseFx('open', '🧾 사건 발생', `${SC().name} · 첫 정전 전의 정적`);
   save(); render();
@@ -3680,6 +3847,8 @@ function tallyNomination() {
   const max = entries.length ? entries[0][1] : 0;
   const top = entries.filter(e => e[1] === max).map(e => e[0]);
   G.nom = { counts, top, max };
+  if (max) nbEvent('🗳', '지목 집계 — ' + entries.map(e => (byId(e[0]) ? byId(e[0]).name : e[0]) + ' ' + e[1] + '표').join(' · '), 'vote');
+  else nbEvent('🗳', '지목 표가 모이지 않음 — 오늘 처형 없음', 'vote');
   if (!max) { sysChat('지목이 모이지 않았다. 아무도 재판대에 서지 않는다.'); G.phase = 'day'; G.stage = 'nomResult'; save(); render(); return; }
   let chosen = top[0];
   if (top.length > 1) {
@@ -3691,6 +3860,7 @@ function tallyNomination() {
   G.nom.target = chosen;
   target.nominatedCount = (target.nominatedCount || 0) + 1;
   if (target.role === 'politician') {
+    nbEvent('🏛️', target.name + ' 정치인 특권 발동 — 오늘 처형 면제', 'vote');
     G.phase = 'day'; G.stage = 'politician';
     queueSay(target, 0, '🏛️ 정치인 특권 발동! 오늘 저는 처형되지 않습니다.');
     playSfx('gong');
@@ -3805,6 +3975,9 @@ function tallyVerdict() {
     else if (v === 'no') no += voteWeight(p);
   });
   G.verdict = { yes, no, tie: yes === no, executed: yes >= no && (yes + no) > 0 };
+  const _vdef = byId(G.defense.pid);
+  if (yes > no && _vdef) nbEvent('⚖️', `${_vdef.name} 처형 집행 — ${R(_vdef.role).name} (찬성 ${yes} · 반대 ${no})`, 'exec');
+  else if (_vdef) nbEvent('⚖️', `${_vdef.name} 처형 무효 — 살아남음 (찬성 ${yes} · 반대 ${no})`, 'exec');
   if (yes > no) {
     const p = byId(G.defense.pid);
     p.alive = false; p.death = { round: G.round, type: 'vote' };
@@ -3943,6 +4116,11 @@ function resolveNight() {
   revealClues(2, G.round + 1);
   G.round += 1;
   G.dawn = { victim: victim ? victim.id : null, saved, bullet, forged, bulletPid: bullet ? (mAct && mAct.target) : null, newClues: G.clues.filter(c => c.round === G.round).map(c => c.id) };
+  if (victim) nbEvent('🌑', `정전 ${G.round - 1} — ${victim.name} 사망 (${R(victim.role).name})`, 'night');
+  else if (saved) nbEvent('🌑', `정전 ${G.round - 1} — 의사가 막아냄 (치료 성공)`, 'night');
+  else if (bullet) { const _bt = mAct && mAct.target ? byId(mAct.target) : null; nbEvent('🌑', `정전 ${G.round - 1} — 군인 방탄으로 생존${_bt ? ' (' + _bt.name + ')' : ''}`, 'night'); }
+  else nbEvent('🌑', `정전 ${G.round - 1} — 아무 일 없음${forged ? ' · 단서 조작 경고' : ''}`, 'night');
+  G.clues.filter(c => c.round === G.round).forEach(c => nbEvent('🔍', `EVIDENCE #${pad2(clueNoById(c.id))} 공개 — ${shortText(c.text, 46)}`, 'clue'));
   /* 사건에 맞춘 연출 이벤트 + 충격으로 말을 잃은 사람 */
   const struck = mAct && mAct.target ? byId(mAct.target) : null;
   G.event = saved ? { type: 'save', pid: struck ? struck.id : null }
@@ -3981,6 +4159,7 @@ function checkWin() {
 function endGame(winner) {
   resetSpeakQueue();
   G.phase = 'end'; G.stage = 'result'; G.winner = winner;
+  nbEvent('🏁', `게임 종료 — ${winner === 'town' ? '시민 승리' : '마피아 승리'} (${G.round}일차)`, 'end');
   const mafs = G.players.filter(p => p.role === 'mafia');
   if (G.players.some(p => !p.isBot) && mafs.length) {
     addChat(mafs[0], pick(CHAT.win.mafia), 'bot');
@@ -5259,6 +5438,7 @@ function openingScreen() {
   return `${heroHTML('night', true)}
   ${phaseBand('day', '1일차 낮 · 사건 직후', `생존 ${alive.length}/${G.players.length} · 알리바이 대면`)}
   ${tensionHTML()}
+  ${nbButtonHTML()}
   <div class="panel">
     <div class="h-sec"><span class="n">02</span> OPENING SCENE <span class="hx">${esc(sc.code)}</span></div>
     <div class="cbt">${esc(sc.title)}</div>
@@ -5297,6 +5477,13 @@ function openingScreen() {
 function clueNoById(id) {
   const i = G.clues.findIndex(x => x.id === id);
   return (i >= 0 ? i : 0) + 1;
+}
+/* ---- 수사 수첩 타임라인용 공개 진행 기록 (12일차) ---- */
+function nbEvent(icon, text, kind) {
+  if (!G) return;
+  if (!Array.isArray(G.history)) G.history = [];
+  G.history.push({ round: G.round || 1, t: Date.now(), icon: icon || '·', text: String(text || ''), kind: kind || 'log' });
+  if (G.history.length > 80) G.history = G.history.slice(-80);
 }
 /* ---- detective pins (per viewing human) ---- */
 function pinViewer() {
@@ -5490,6 +5677,7 @@ function dayScreen() {
   ${tensionHTML()}
   ${silenced.length ? `<div class="silentline">🔇 ${silenced.map(p => esc(p.name)).join(', ')} — 충격으로 오늘은 말을 잇지 못합니다. 몸짓만 봐야 합니다.</div>` : ''}
   ${caseStrip()}
+  ${nbButtonHTML()}
   <div class="daygrid">
     <div>
       <div class="panel">
@@ -5832,18 +6020,19 @@ function endScreen() {
    ========================================================= */
 function renderOverlay() {
   const ov = $('#overlay');
-  const key = UI.codex ? 'codex' : (UI.peek && G && G.phase !== 'deal') ? ('peek:' + (UI.peekPid || '')) : '';
+  const key = UI.codex ? 'codex' : (UI.notebook && G) ? 'notebook' : (UI.peek && G && G.phase !== 'deal') ? ('peek:' + (UI.peekPid || '')) : '';
   if (!key) {
     ov.classList.remove('on'); $('#ov').innerHTML = ''; lastOv = null;
     return;
   }
   if (key === lastOv) { ov.classList.add('on'); return; }
   lastOv = key;
-  $('#ov').innerHTML = key === 'codex' ? codexHTML() : peekHTML();
+  $('#ov').innerHTML = key === 'codex' ? codexHTML() : key === 'notebook' ? notebookHTML() : peekHTML();
   ov.classList.add('on');
+  ov.scrollTop = 0;
 }
 function closeOverlay() {
-  UI.codex = false; UI.peek = false; lastOv = null;
+  UI.codex = false; UI.peek = false; UI.notebook = false; lastOv = null;
   const ov = $('#overlay'); ov.classList.remove('on'); $('#ov').innerHTML = '';
 }
 
@@ -5908,6 +6097,93 @@ function peekHTML() {
     ${intel.length ? `<div class="panel tight"><div class="h-sec"><span class="n">🔍</span> 조사 기록</div>${intel.map(i => `<div class="ir"><span>${esc(i.name)}</span><b class="${i.verdict === 'mafia' ? 'bad' : 'good'}">${i.verdict === 'mafia' ? '마피아' : '시민'}</b></div>`).join('')}</div>` : ''}
     ${deadInfo ? `<div class="panel tight"><div class="h-sec"><span class="n">🕯️</span> 영매의 시야</div>${deadInfo || '<div class="muted">아직 죽은 사람이 없습니다.</div>'}</div>` : ''}
     <button class="btn ghost" data-act="closeov">닫기</button>
+  </div>`;
+}
+
+/* =========================================================
+   수사 수첩 — 알리바이·단서 매트릭스 + 진술 타임라인 (12일차)
+   공개된 단서(c.round)와 공개 기록(G.history)만 사용한다.
+   숨겨진 역할·단서 종류(real/false)·단서 대상(sub)·조작 여부는 노출하지 않는다.
+   ========================================================= */
+function nbButtonHTML() {
+  if (!G || (G.phase !== 'day' && G.phase !== 'opening')) return '';
+  return `<div class="nb-openbar"><button class="btn ghost sm nb-btn" data-act="notebook">🗂️ 수사 수첩 — 알리바이·단서 매트릭스 · 타임라인</button></div>`;
+}
+function nbMentions(c, p) {
+  /* 단서 본문에 이름이 직접 적혔는지만 본다 (내부 필드 c.sub·c.kind 사용 금지) */
+  return !!(c && p && c.text && c.text.indexOf(p.name) >= 0);
+}
+function nbDeadText(p) {
+  if (!p || p.alive) return '';
+  if (!p.death) return '사망';
+  return p.death.type === 'night' ? 'NIGHT ' + p.death.round + ' 사망' : 'DAY ' + p.death.round + ' 처형';
+}
+function notebookHTML() {
+  if (!G) return '';
+  const sc = SC();
+  const clues = G.clues.filter(c => c.round);
+  const rows = G.players.slice().sort((a, b) => (a.alive === b.alive ? a.seat - b.seat : (a.alive ? -1 : 1)));
+  const t = tensionInfo();
+  const inv = invState();
+  const iq = iqState();
+  const hist = Array.isArray(G.history) ? G.history.slice(-60) : [];
+  const matrix = `
+    <div class="nb-sec">
+      <div class="nb-sec-t">🧩 알리바이 · 단서 매트릭스 <span class="nb-legend"><i class="nb-dot">●</i> 이름 언급 <i class="nb-dim">·</i> 무관</span></div>
+      ${clues.length ? `<div class="nb-matrix-wrap"><table class="nb-matrix">
+        <thead><tr><th class="sticky">용의자</th>${clues.map(c => `<th>E${pad2(clueNoById(c.id))}</th>`).join('')}</tr></thead>
+        <tbody>${rows.map(p => `<tr class="${p.alive ? '' : 'dead'}">
+          <td class="sticky"><b>${esc(p.name)}</b><span class="nb-sub">${p.seat}번 · ${esc(p.cast.tag)}${p.alive ? '' : ' · ' + nbDeadText(p)}</span></td>
+          ${clues.map(c => { const hit = nbMentions(c, p); return `<td class="${hit ? 'hit' : ''}">${hit ? '●' : '·'}</td>`; }).join('')}
+        </tr>`).join('')}</tbody></table></div>`
+        : '<div class="nb-empty">아직 공개된 단서가 없습니다 — 첫 정전 뒤 감식 결과가 공개됩니다.</div>'}
+      ${clues.length ? `<details class="nb-key"><summary>단서 번호 · 내용 펼쳐 보기 (${clues.length}건)</summary>
+        ${clues.map(c => `<div class="nb-krow"><b>E${pad2(clueNoById(c.id))}</b><span>${esc(c.text)}</span></div>`).join('')}</details>` : ''}
+    </div>`;
+  const alibis = `
+    <div class="nb-sec">
+      <div class="nb-sec-t">🗣 용의자 알리바이 대조 <span class="nb-cnt">${rows.length}명</span></div>
+      ${rows.map(p => {
+        const hits = clues.filter(c => nbMentions(c, p));
+        const asked = iq && iq.log ? iq.log.filter(r => r.pid === p.id).length : 0;
+        return `<div class="nb-alibi${p.alive ? '' : ' dead'}">
+          <div class="nb-av">${portraitHTML(p)}</div>
+          <div class="nb-am">
+            <div class="nb-an">${esc(p.name)} <span>${p.seat}번 · ${esc(p.cast.tag)}</span>${p.alive ? '' : `<i class="nb-dead">${nbDeadText(p)}</i>`}</div>
+            <div class="nb-al">“${esc(alibiOf(p))}”</div>
+            <div class="nb-chips">${hits.length
+              ? hits.map(c => `<span class="nb-chip hit">E${pad2(clueNoById(c.id))} 지목</span>`).join('')
+              : '<span class="nb-chip">지목된 단서 없음</span>'}${asked ? `<span class="nb-chip ask">이번 라운드 추궁 ${asked}회</span>` : ''}</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  const timeline = `
+    <div class="nb-sec">
+      <div class="nb-sec-t">🕰 사건 · 진술 타임라인 <span class="nb-cnt">기록 ${hist.length}건</span></div>
+      <div class="nb-tl">
+        <div class="nb-tlk">사건 발생 타임라인</div>
+        ${(sc.timeline || []).map(x => `<div class="nb-tli case"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}
+        <div class="nb-tlk">수사 진행 기록 <span>D${G.round} · ${G.round}일차</span></div>
+        ${hist.length ? hist.map(h => `<div class="nb-tli ${esc(h.kind || 'log')}"><b>D${h.round} · ${esc(h.icon || '·')}</b><span>${esc(h.text)}</span></div>`).join('')
+          : '<div class="nb-empty">아직 진행 기록이 없습니다 — 현장 조사·알리바이 추궁·투표가 여기에 쌓입니다.</div>'}
+      </div>
+    </div>`;
+  return `<div class="nb">
+    <div class="cx-head"><div><div class="cx-k">INVESTIGATION NOTEBOOK</div><h2>🗂️ 수사 수첩</h2>
+      <div class="cx-s">${esc(sc.code)} · ${esc(sc.name)} — 공개된 단서와 기록만 정리합니다</div></div>
+      <button class="icon-btn close" data-act="closeov" aria-label="수첩 닫기">✕</button></div>
+    <div class="nb-sum">
+      <span><i>생존</i><b>${alivePlayers().length}/${G.players.length}</b></span>
+      <span><i>공개 단서</i><b>${clues.length}건</b></span>
+      <span><i>내 조사</i><b>${inv ? inv.used : 0}/2</b></span>
+      <span><i>추궁</i><b>${iq ? iq.log.length : 0}회</b></span>
+      <span><i>긴장도</i><b>${t.lv} ${t.v}%</b></span>
+    </div>
+    ${matrix}
+    ${alibis}
+    ${timeline}
+    <button class="btn pri nb-closebtn" data-act="closeov">닫기</button>
   </div>`;
 }
 
@@ -6265,6 +6541,7 @@ function netGameSnap(me) {
     openingLines: G.openingLines || 0, openingAt: G.openingAt || 0,
     inv: G.inv ? JSON.parse(JSON.stringify(G.inv)) : null,
     inter: G.inter ? JSON.parse(JSON.stringify(G.inter)) : null,
+    history: Array.isArray(G.history) ? G.history.slice(-80) : [],
     silent: G.silent || [], event: G.event || null,
     stats: G.stats, dealReady: G.dealReady || {},
     _netTyping: (typeof UI !== 'undefined' && UI.typing) ? UI.typing : null,
@@ -6445,9 +6722,10 @@ document.addEventListener('click', e => {
       try { if (history && history.replaceState) history.replaceState(null, '', location.pathname); } catch (e) {}
       wipeSave(); renderSetup(); toast('방에서 나왔습니다'); break;
     }
-    case 'resume': { const s = readSave(); if (s) { G = s; G._sc = null; UI.passOk = null; UI.peek = false; UI.pick = null; UI.barKey = ''; lastLayout = null; lastOv = null; render(); resumeTimers(); } break; }
+    case 'resume': { const s = readSave(); if (s) { G = s; G._sc = null; UI.passOk = null; UI.peek = false; UI.notebook = false; UI.pick = null; UI.barKey = ''; lastLayout = null; lastOv = null; render(); resumeTimers(); } break; }
     case 'discard': { wipeSave(); renderSetup(); toast('기록을 삭제했습니다'); break; }
-    case 'codex': UI.codex = true; renderOverlay(); break;
+    case 'codex': UI.codex = true; UI.notebook = false; renderOverlay(); break;
+    case 'notebook': UI.notebook = true; UI.codex = false; renderOverlay(); break;
     case 'mute': toggleMute(); break;
     case 'tts': { TTS.on = !TTS.on; ttsSave(); hdrKey = ''; if (G) renderHeader(); else renderSetup(); toast(TTS.on ? '🗣 읽어주기 켜짐' : '🔈 읽어주기 꺼짐'); if (TTS.on) speak('읽어주기를 시작합니다.', 'calm', true); break; }
     case 'ttslang': { TTS.lang = TTS.lang === 'ko' ? 'en' : TTS.lang === 'en' ? 'ja' : 'ko'; ttsSave(); hdrKey = ''; if (G) renderHeader(); else renderSetup(); speakEvent('open', ''); break; }
@@ -6517,6 +6795,9 @@ document.addEventListener('click', e => {
     }
     case 'settings': G = null; if (!G) wipeSave(); lastLayout = null; lastOv = null; UI.barKey = ''; UI.previewCfg = rollCase(); UI.preview = composeCase(UI.previewCfg); UI.netView = 'setup'; renderSetup(); if (isNetHost()) NET.syncSoon(); break;
   }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && UI && (UI.codex || UI.peek || UI.notebook)) closeOverlay();
 });
 document.addEventListener('input', e => {
   const n = e.target.closest('[data-name]');
