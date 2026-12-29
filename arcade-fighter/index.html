@@ -599,7 +599,7 @@
         </div>
         <div class="recLine" id="recLine">WIN STREAK 0 · 최고 0연승 · 최대 콤보 0</div>
         <div class="trialRec" id="trialRec">🎯 COMBO TRIAL 0/12 클리어</div>
-        <div class="hint"><b>4 파이터</b> · 콤보 · 필살 3종 · 초필(MAX 1/2/3) · 슈퍼 캔슬 · 중단/하단 가드 · 잡기<br>달리기 · 백스텝 · 스턴 · 콤보 트라이얼 12미션 · 연승 로그라이트 버프 · 스테이지 3종<span class="portraitOnly"> · 가로로 돌리면 더 넓게</span></div>
+        <div class="hint"><b>4 파이터</b> · 콤보 · 필살 3종 · 초필(MAX 1/2/3) · 슈퍼 캔슬 · 중단/하단 가드 · 잡기<br>달리기 · 백스텝 · 스턴 · <b>저스트 가드</b> · <b>가드 크러시</b> · <b>♾️ 서바이벌</b> · 콤보 트라이얼 12미션 · 연승 로그라이트 버프 · 스테이지 3종<span class="portraitOnly"> · 가로로 돌리면 더 넓게</span></div>
       </div>
     </div>
 
@@ -737,6 +737,8 @@
   'use strict';
 
   var DEBUG = /[?&]debug/.test(location.search);
+  var REDUCED = false;
+  try { REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { }
 
   /* ── error surfacing ─────────────────────────────── */
   function showErr(msg) {
@@ -1081,7 +1083,7 @@
   var W_VIEW = 960, H_VIEW = 540;
 
   window.NF = {
-    DEBUG: DEBUG, PI: PI, TAU: TAU, clamp: clamp, lerp: lerp, damp: damp, rand: rand, randInt: randInt,
+    DEBUG: DEBUG, REDUCED: REDUCED, PI: PI, TAU: TAU, clamp: clamp, lerp: lerp, damp: damp, rand: rand, randInt: randInt,
     pick: pick, sign: sign, dist: dist, easeOut: easeOut, easeIn: easeIn, easeInOut: easeInOut,
     roundRect: roundRect, poly: poly, shade: shade, rgba: rgba,
     Audio: AudioSys, Voice: Voice, View: View, W_VIEW: W_VIEW, H_VIEW: H_VIEW, showErr: showErr
@@ -1512,6 +1514,9 @@
     this.hitFlashT = 0; this.dashT = 0; this.dashSpeed = 0; this.dashDir = 1;
     this.running = false; this.tapDir = 0; this.tapT = -9; this.superMax = false;
     this.stun = 0; this.stunT = 0; this.grabT = 0; this.throwDone = false;
+    /* day-13: just guard (parry) + guard gauge */
+    this.justGuardT = 0; this.justGuardCd = 0; this.justGuardFlash = 0;
+    this.guardGauge = 100; this.guardRegenT = 0; this.guardFlashT = 0;
     this.jumps = 0; this.maxJumps = def.maxJumps;
     this.spdMul = 1; this.buffs = null;
     this.afterimages = []; this.dmgTaken = 0; this.hitsTaken = 0; this.maxCombo = 0;
@@ -1581,9 +1586,12 @@
   Fighter.prototype.updateInput = function (opp) {
     if (this.state === 'ko' || this.state === 'knockdown' && this.st < .4) return;
     var back = this.facing > 0 ? 'left' : 'right';
+    var wasGuard = this.guard;
     this.guard = this.onGround && this.in[back] && !this.move &&
       this.state !== 'hitstun' && this.state !== 'attack';
     this.guardLow = this.guard && !!this.in.down;
+    /* fresh guard press opens a short JUST GUARD window */
+    if (this.guard && !wasGuard && this.justGuardCd <= 0) this.justGuardT = .17;
   };
 
   Fighter.prototype.isSpecialMove = function (mv) {
@@ -1687,6 +1695,12 @@
     if (this.hitstunT > 0) this.hitstunT = Math.max(0, this.hitstunT - dt);
     if (this.blockstunT > 0) this.blockstunT = Math.max(0, this.blockstunT - dt);
     if (this.superLock > 0) this.superLock = Math.max(0, this.superLock - dt);
+    if (this.justGuardT > 0) this.justGuardT = Math.max(0, this.justGuardT - dt);
+    if (this.justGuardCd > 0) this.justGuardCd = Math.max(0, this.justGuardCd - dt);
+    if (this.justGuardFlash > 0) this.justGuardFlash = Math.max(0, this.justGuardFlash - dt);
+    if (this.guardFlashT > 0) this.guardFlashT = Math.max(0, this.guardFlashT - dt);
+    if (this.guardRegenT > 0) this.guardRegenT = Math.max(0, this.guardRegenT - dt);
+    else if (!this.guard && this.guardGauge < 100) this.guardGauge = Math.min(100, this.guardGauge + 24 * dt);
     if (this.exBuf > 0) this.exBuf = Math.max(0, this.exBuf - dt);
     if (this.comboT > 0) { this.comboT = Math.max(0, this.comboT - dt); if (this.comboT <= 0) this.combo = 0; }
     this.st += dt;
@@ -2174,7 +2188,8 @@
       this.p2 = new Fighter(p2Char, 1, 800, -1);
       this.p1.wins = 0; this.p2.wins = 0;
       this.round = 1;
-      this.stats = { maxCombo: 0, dmg: 0, hits: 0 };
+      this.winsNeeded = opts.winsNeeded || 2;
+      this.stats = { maxCombo: 0, dmg: 0, hits: 0, parries: 0 };
       if (NF.Buffs) NF.Buffs.applyMatch(this);
       this.scene = 'fight';
       this.startRound();
@@ -2205,6 +2220,8 @@
       p1.tapDir = p2.tapDir = 0; p1.tapT = p2.tapT = -9;
       p1.stun = p2.stun = 0; p1.stunT = p2.stunT = 0;
       p1.grabT = p2.grabT = 0;
+      p1.justGuardT = p2.justGuardT = 0; p1.justGuardCd = p2.justGuardCd = 0; p1.justGuardFlash = p2.justGuardFlash = 0;
+      p1.guardGauge = p2.guardGauge = 100; p1.guardRegenT = p2.guardRegenT = 0; p1.guardFlashT = p2.guardFlashT = 0;
       this.speedlineT = 0; this.koFlash = 0; this.koSlow = null;
       this.readyCalled = false; this.goCalled = false; this.winnerCalled = false;
       this.timer = this.maxTimer;
@@ -2265,6 +2282,40 @@
         sign(att.x - def.x) === def.facing &&
         ((ph.lvl === 'overhead' && def.guardLow) || (ph.lvl === 'low' && !def.guardLow));
       if (blocked) {
+        /* ── JUST GUARD (패링): 신선한 가드 입력 창 안에 막으면 무피해 + 상대 경직 ── */
+        var justGuard = def.justGuardT > 0 && def.justGuardCd <= 0;
+        if (justGuard && def.side === 1 && def.ai && (this.mode === 'ai' || this.mode === 'survival')) {
+          justGuard = Math.random() < (0.06 + 0.06 * (this.diff || 1));
+        }
+        if (justGuard) {
+          def.justGuardT = 0; def.justGuardCd = .36; def.justGuardFlash = .4;
+          def.blockstunT = 0;
+          def.guardGauge = Math.min(100, def.guardGauge + 12);
+          def.guardRegenT = 0;
+          def.addMeter(14);
+          att.addMeter(2);
+          att.combo = 0;
+          att.move = null;
+          att.hitstunT = Math.max(att.hitstunT, .42);
+          att.blockstunT = 0;
+          att.vx = (sign(att.x - def.x) || 1) * 300;
+          att.setState('hitstun');
+          if (def.side === 0) { this.stats.parries = (this.stats.parries || 0) + 1; }
+          this.spark(pt.x, pt.y, sign(def.x - att.x), 'super', '#ffd166', 22);
+          this.ring(pt.x, pt.y, '#ffd166', 130, .34);
+          this.ring(pt.x, pt.y, '#ffffff', 70, .24);
+          this.shock(def.x, GROUND, '#ffd166', 220, .42);
+          this.text('JUST GUARD!', def.x, def.y - 176, '#ffe08a', 22, 'super');
+          this.text('PARRY', pt.x, pt.y - 52, '#ffffff', 14, 'pop');
+          this.hitstop = Math.max(this.hitstop, 11);
+          this.flash = Math.max(this.flash, .5); this.flashColor = '#ffe08a';
+          this.speedline(.28, '#ffd166');
+          this.shakeIt(9);
+          Audio.sfx('bell', { pitch: 1.7 });
+          Audio.sfx('guard', { pitch: 1.5 });
+          try { if (navigator.vibrate) navigator.vibrate(14); } catch (e) { }
+          return;
+        }
         def.takeHit(ph, att, mv, true);
         att.addMeter(ph.meter * .45);
         this.spark(pt.x, pt.y, sign(def.x - att.x), 'guard', '#5ce1ff', 10);
@@ -2274,6 +2325,31 @@
         Audio.sfx('guard');
         this.shakeIt(4);
         if (att.combo > 1) att.combo = 0;
+        /* ── GUARD GAUGE: 막을 때마다 소모, 0이 되면 GUARD CRUSH ── */
+        var gdrain = ((ph.dmg || 0) * .30 + 4) * ((mv && (mv.superMove || mv.id === 'SP1' || mv.id === 'SP2' || mv.id === 'AIRSP')) ? 1.35 : 1);
+        def.guardGauge = Math.max(0, def.guardGauge - gdrain);
+        def.guardRegenT = .75;
+        def.guardFlashT = .16;
+        if (def.guardGauge <= 0) {
+          var gdir = sign(def.x - att.x) || 1;
+          def.guardGauge = 100;
+          def.stun = 0; def.stunT = 1.2;
+          def.blockstunT = 0; def.hitstunT = 0;
+          def.guard = false; def.crouch = false;
+          def.vx = gdir * 240;
+          def.setState('stunned');
+          att.addMeter(12);
+          this.text('GUARD CRUSH!', def.x, def.y - 196, '#ff5a5a', 24, 'super');
+          this.text('가드 붕괴', pt.x, pt.y - 56, '#ffe066', 13, 'pop');
+          this.ring(def.x, def.y - 100, '#ff5a5a', 170, .5);
+          this.shock(def.x, GROUND, '#ff5a5a', 300, .55);
+          this.flash = Math.max(this.flash, .55); this.flashColor = '#ff8a5a';
+          this.shakeIt(18);
+          this.hitstop = Math.max(this.hitstop, 14);
+          Audio.sfx('hitH', { pitch: .7 });
+          Audio.sfx('bell', { pitch: .78 });
+          try { if (navigator.vibrate) navigator.vibrate([16, 20, 40]); } catch (e) { }
+        }
         return;
       }
       /* combo trial : this attack connected for the player */
@@ -2531,7 +2607,7 @@
       if (this.phase === 'done') {
         this.roundEndTimer += dt;
         if (this.roundEndTimer > .5) {
-          if (this.p1.wins >= 2 || this.p2.wins >= 2) {
+          if (this.p1.wins >= (this.winsNeeded || 2) || this.p2.wins >= (this.winsNeeded || 2)) {
             this.finishMatch();
           } else {
             if (this.mode === 'training') { this.startRound(); return; }
@@ -2545,7 +2621,7 @@
     finishMatch: function () {
       this.scene = 'result';
       this.phase = 'over';
-      var win = this.p1.wins >= 2;
+      var win = this.p1.wins >= (this.winsNeeded || 2);
       Voice.say(win ? 'win' : 'lose');
       Audio.sfx(win ? 'win' : 'lose');
       if (win) this.p1.setState('win'); else this.p2.setState('win');
@@ -2574,6 +2650,7 @@
     },
     /* manga focus lines radiating from the screen edges */
     speedline: function (dur, color) {
+      if (NF.REDUCED) { this.speedlineT = 0; return; }
       dur = dur || .22;
       if (this.speedlineT < dur) {
         this.speedlineT = dur; this.speedlineDur = dur; this.speedlineColor = color || '#ffffff';
@@ -2602,7 +2679,7 @@
     text: function (str, x, y, color, size, style) {
       this.texts.push({ str: str, x: x, y: y, color: color || '#fff', size: size || 18, style: style || 'pop', life: style === 'combo' ? .8 : 1.1, maxLife: style === 'combo' ? .8 : 1.1, vy: style === 'combo' ? -26 : -14 });
     },
-    shakeIt: function (m) { this.shake = Math.max(this.shake, m); this.shakeT = .28; },
+    shakeIt: function (m) { if (NF.REDUCED) m = Math.min(3, m * .2); this.shake = Math.max(this.shake, m); this.shakeT = .28; },
 
     spawnProjectile: function (f, sp, idx) {
       var d = f.def;
@@ -4947,6 +5024,45 @@
     }
   }
 
+  /* day-13: guard gauge (just above the power gauge) — drains while blocking, 0 = GUARD CRUSH */
+  function drawGuardGauge(g, f, side, accent, s, vw) {
+    if (!f || f.guardGauge == null) return;
+    var w = 262 * s, h = 5, y = 482;
+    var x = side === 0 ? 26 : vw - 26 - w;
+    var r = clamp(f.guardGauge / 100, 0, 1);
+    var low = r <= .3;
+    g.save();
+    g.beginPath();
+    g.moveTo(x, y); g.lineTo(x + w, y); g.lineTo(x + w - 4, y + h); g.lineTo(x + 4, y + h); g.closePath();
+    g.fillStyle = 'rgba(4,7,14,.82)'; g.fill();
+    g.strokeStyle = f.guardFlashT > 0 ? 'rgba(255,255,255,.95)'
+      : (low ? 'rgba(255,90,90,' + (.55 + .4 * Math.abs(Math.sin(GAME.time * 14))) + ')' : 'rgba(140,190,255,.35)');
+    g.lineWidth = 1.1; g.stroke();
+    g.restore();
+    if (r > 0.002) {
+      g.save();
+      g.beginPath();
+      g.moveTo(x + 2, y + 1); g.lineTo(x + w - 2, y + 1); g.lineTo(x + w - 5, y + h - 1); g.lineTo(x + 5, y + h - 1); g.closePath();
+      g.clip();
+      var fx = side === 0 ? x : x + w * (1 - r);
+      var gr = g.createLinearGradient(x, 0, x + w, 0);
+      if (low) { gr.addColorStop(0, '#ff5a5a'); gr.addColorStop(1, '#ffb347'); }
+      else { gr.addColorStop(0, rgba(accent, .85)); gr.addColorStop(1, rgba(accent, .55)); }
+      g.fillStyle = gr; g.fillRect(fx, y + 1, w * r, h - 2);
+      if (f.guardFlashT > 0) { g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(fx, y + 1, w * r, h - 2); }
+      g.restore();
+    }
+    if (f.justGuardT > 0) {
+      var jx = side === 0 ? x + w * r : x + w * (1 - r);
+      g.save();
+      g.fillStyle = 'rgba(255,224,138,.95)';
+      g.fillRect(jx - 2, y - 2, 4, h + 4);
+      g.restore();
+    }
+    text(g, 'GUARD', side === 0 ? x + 2 : x + w - 2, y - 6, 8,
+      low ? 'rgba(255,120,120,.95)' : 'rgba(170,200,235,.72)', side === 0 ? 'left' : 'right', 800);
+  }
+
   function drawTimer(g, G, vw, s) {
     var cx = vw / 2, y = 32;
     s = s || 1;
@@ -4979,9 +5095,12 @@
     drawTimer(g, G, vw, s);
     drawMeter(g, G.p1, 0, G.p1.def.accent, s, vw);
     drawMeter(g, G.p2, 1, G.p2.def.accent, s, vw);
+    drawGuardGauge(g, G.p1, 0, G.p1.def.accent, s, vw);
+    drawGuardGauge(g, G.p2, 1, G.p2.def.accent, s, vw);
     comboHud(g, G.p1, 0, vw);
     comboHud(g, G.p2, 1, vw);
     if (G.mode === 'trial' && NF.drawTrialHud) NF.drawTrialHud(g, G, vw);
+    if (G.mode === 'survival' && NF.drawSurvivalHud) NF.drawSurvivalHud(g, G, vw);
     if (NF.drawBuffIcons) NF.drawBuffIcons(g, G, vw);
   }
   function comboHud(g, f, side, vw) {
@@ -5757,8 +5876,8 @@
     }
     g.restore();
 
-    /* full-screen impact layers: manga focus lines + K.O. negative flash */
-    if (GAME.scene === 'fight') {
+    /* full-screen impact layers: manga focus lines + K.O. negative flash (skipped in reduced-motion) */
+    if (GAME.scene === 'fight' && !NF.REDUCED) {
       NF.drawSpeedlines(g, GAME, VWID);
       if (GAME.koFlash > 0) {
         var kf = GAME.koFlash, KT = .16;
@@ -5797,7 +5916,7 @@
     }
     /* flash */
     if (GAME.flash > 0) {
-      g.fillStyle = rgba(GAME.flashColor || '#fff', GAME.flash * .55);
+      g.fillStyle = rgba(GAME.flashColor || '#fff', GAME.flash * .55 * (NF.REDUCED ? .35 : 1));
       g.fillRect(0, 0, VWID, 540);
     }
     g.restore();
@@ -6512,6 +6631,137 @@
   NF.Trial = T;
 })();
 /* ══════════════════════════════════════════════════════════════════
+   NEON FIST — ♾️ SURVIVAL : endless wave challenge (day 13)
+   one health bar, one round per opponent, 15% heal between waves,
+   difficulty climbs every two waves up to MASTER.
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var NF = window.NF, GAME = NF.GAME;
+  var clamp = NF.clamp, rgba = NF.rgba, roundRect = NF.roundRect;
+  var FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  var KEY = 'neonfist.survival.v1';
+
+  function load() {
+    try {
+      var o = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+      return { best: o.best | 0 };
+    } catch (e) { return { best: 0 }; }
+  }
+  function save(o) {
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { }
+  }
+
+  var S = {
+    active: false,
+    charId: 'kai',
+    baseDiff: 3,
+    wave: 1,
+    best: load().best,
+    phase: 'run',   /* run | next | over */
+    t: 0,
+    hpCarry: 0,
+    newBest: false,
+
+    bestOf: function () { return load().best; },
+    waveDiff: function (w) { return clamp(1 + Math.floor((w - 1) / 2), 1, 5); },
+    pickOpp: function () {
+      var pool = (NF.CHAR_ORDER || ['kai']).filter(function (id) { return id !== S.charId; });
+      if (!pool.length) pool = (NF.CHAR_ORDER || ['kai']).slice();
+      return pool[Math.floor(Math.random() * pool.length)];
+    },
+    pickStage: function (w) {
+      var st = NF.STAGES || [];
+      return st.length ? st[(w - 1) % st.length].id : 'rooftop';
+    },
+
+    start: function (charId, baseDiff) {
+      this.active = true;
+      this.charId = charId;
+      this.baseDiff = baseDiff || 3;
+      this.wave = 1;
+      this.phase = 'run';
+      this.t = 0;
+      this.hpCarry = 0;
+      this.newBest = false;
+      this.best = load().best;
+      GAME.mode = 'survival';
+      GAME.init(this.pickStage(1));
+      this.beginWave();
+    },
+
+    beginWave: function () {
+      var opp = this.pickOpp();
+      GAME.diff = this.waveDiff(this.wave);
+      GAME.mode = 'survival';
+      GAME.previewChars = [this.charId, opp];
+      GAME.newMatch(this.charId, opp, { mode: 'survival', diff: GAME.diff, winsNeeded: 1 });
+      if (this.hpCarry > 0 && GAME.p1) {
+        GAME.p1.hp = clamp(this.hpCarry, 1, GAME.p1.maxHp);
+        GAME.p1.hpGhost = GAME.p1.hp;
+      }
+      GAME.say('WAVE ' + this.wave, 'SURVIVAL · ' + NF.CHARS[opp].name + ' · LV ' + GAME.diff, 1.5);
+    },
+
+    /* called from NF.onMatchEnd while active */
+    onMatchEnd: function (win) {
+      if (!this.active) return;
+      if (win) {
+        var p1 = GAME.p1;
+        var heal = Math.round(p1.maxHp * 0.15);
+        this.hpCarry = Math.min(p1.maxHp, Math.max(p1.hp, 1) + heal);
+        this.phase = 'next';
+        this.t = 1.15;
+        GAME.say('WAVE ' + this.wave + ' CLEAR!', '+' + heal + ' HP 회복', 1.4);
+        GAME.flash = Math.max(GAME.flash, .35); GAME.flashColor = '#5bf58c';
+        GAME.ring(p1.x, p1.y - 110, '#5bf58c', 190, .5);
+        NF.Audio.sfx('win');
+      } else {
+        this.phase = 'over';
+        var b = load();
+        this.newBest = false;
+        if (this.wave > b.best) { b.best = this.wave; save(b); this.best = this.wave; this.newBest = true; }
+        if (NF.onSurvivalEnd) NF.onSurvivalEnd(this.wave, this.best, this.newBest);
+      }
+    },
+
+    tick: function (dt) {
+      if (!this.active) return;
+      if (this.phase === 'next') {
+        this.t -= dt;
+        if (this.t <= 0) {
+          this.wave++;
+          this.phase = 'run';
+          this.hpCarry = this.hpCarry || 0;
+          GAME.scene = 'fight';
+          GAME.init(this.pickStage(this.wave));
+          this.beginWave();
+          if (NF.onSurvivalNext) NF.onSurvivalNext(this.wave);
+        }
+      }
+    },
+
+    stop: function () { this.active = false; }
+  };
+
+  NF.Survival = S;
+
+  /* in-fight wave banner, centred below the round timer */
+  NF.drawSurvivalHud = function (g, G, vw) {
+    if (!S.active) return;
+    var w = 248, h = 28, x = (vw - w) / 2, y = 72;
+    g.save();
+    roundRect(g, x, y, w, h, 14);
+    g.fillStyle = 'rgba(4,8,18,.82)'; g.fill();
+    g.strokeStyle = 'rgba(91,245,140,.55)'; g.lineWidth = 1.3; g.stroke();
+    g.font = '900 12px ' + FONT;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#d7ffe6';
+    g.fillText('♾️ WAVE ' + S.wave + ' · BEST ' + Math.max(S.best, S.wave), x + w / 2, y + h / 2 + 1);
+    g.restore();
+  };
+})();
+/* ══════════════════════════════════════════════════════════════════
    NEON FIST — app: input, UI wiring, main loop
    ══════════════════════════════════════════════════════════════════ */
 (function () {
@@ -6538,7 +6788,8 @@
     try { localStorage.setItem(REC_KEY, JSON.stringify(records)); } catch (e) { }
   }
   function syncRecords() {
-    var txt = 'WIN STREAK ' + records.streak + ' · 최고 ' + records.best + '연승 · 최대 콤보 ' + records.maxCombo;
+    var txt = 'WIN STREAK ' + records.streak + ' · 최고 ' + records.best + '연승 · 최대 콤보 ' + records.maxCombo +
+      (NF.Survival ? ' · 서바이벌 ' + NF.Survival.bestOf() + 'W' : '');
     var a = $('recLine'), b = $('resRec');
     if (a) a.textContent = txt;
     if (b) b.textContent = txt;
@@ -6664,7 +6915,7 @@
     });
 
     modeEl.innerHTML = '';
-    [['ai', '🔥 아케이드'], ['training', '🕹️ 연습'], ['trial', '🎯 콤보 챌린지']].forEach(function (m) {
+    [['ai', '🔥 아케이드'], ['survival', '♾️ 서바이벌'], ['training', '🕹️ 연습'], ['trial', '🎯 콤보 챌린지']].forEach(function (m) {
       var c = document.createElement('button');
       c.className = 'chip';
       c.textContent = m[1];
@@ -6728,7 +6979,7 @@
     var p2 = sel.p2 === 'random' ? null : sel.p2;
     GAME.previewChars = [sel.p1, p2 || (NF.CHAR_ORDER.filter(function (i) { return i !== sel.p1; })[0])];
     $('btnFight').disabled = false;
-    $('btnFight').textContent = sel.mode === 'trial' ? '▶ START TRIAL' : '▶ FIGHT';
+    $('btnFight').textContent = sel.mode === 'trial' ? '▶ START TRIAL' : (sel.mode === 'survival' ? '▶ START SURVIVAL' : '▶ FIGHT');
   }
 
   function syncTrialChips() {
@@ -6793,6 +7044,7 @@
 
   function toTitle() {
     if (NF.Trial) NF.Trial.stop();
+    if (NF.Survival) NF.Survival.stop();
     GAME.scene = 'title'; GAME.phase = 'idle'; GAME.paused = false;
     GAME.p1 = null; GAME.p2 = null;
     show('scrTitle'); setPad(false);
@@ -6802,6 +7054,7 @@
   function toSelect() {
     Audio.unlock();
     if (NF.Trial) NF.Trial.stop();
+    if (NF.Survival) NF.Survival.stop();
     GAME.scene = 'select'; GAME.phase = 'idle'; GAME.paused = false;
     GAME.p1 = null; GAME.p2 = null;
     show('scrSelect'); setPad(true);
@@ -6813,6 +7066,13 @@
   }
   function startFight() {
     Audio.unlock();
+    if (sel.mode === 'survival' && NF.Survival) {
+      hideAllMenus(); setPad(true);
+      $('btnPause').classList.remove('hide');
+      NF.Survival.start(sel.p1, sel.diff);
+      toast('♾️ 서바이벌 — 체력 하나로 무한 웨이브 · 웨이브마다 15% 회복');
+      return;
+    }
     if (sel.mode === 'trial') {
       NF.Trial.start(sel.p1, sel.trial);
       hideAllMenus();
@@ -6838,6 +7098,13 @@
   var lastWin = false;
   NF.onMatchEnd = function (win) {
     lastWin = win;
+    if (NF.Survival && NF.Survival.active) {
+      records.maxCombo = Math.max(records.maxCombo, GAME.stats.maxCombo || 0);
+      saveRecords();
+      NF.Survival.onMatchEnd(win);
+      syncRecords();
+      return;
+    }
     if (win) {
       records.streak++;
       if (records.streak > records.best) records.best = records.streak;
@@ -6856,6 +7123,7 @@
     show('scrResult'); setPad(false);
     $('btnPause').classList.add('hide');
     var p1 = GAME.p1, p2 = GAME.p2;
+    var isSurv = GAME.mode === 'survival' && NF.Survival;
     /* result portraits */
     var rf1 = $('resFace1'), rf2 = $('resFace2');
     var ri1 = $('resImg1'), ri2 = $('resImg2');
@@ -6865,6 +7133,20 @@
     if (rf2) { rf2.style.setProperty('--fa', p2.def.accent); rf2.classList.toggle('win', !win); rf2.classList.toggle('lose', !!win); }
     $('resTag1').textContent = '1P';
     $('resTag2').textContent = GAME.mode === 'training' ? 'DUMMY' : 'CPU ' + GAME.diff;
+    if (isSurv) {
+      $('resTitle').textContent = 'SURVIVAL OVER';
+      $('resTitle').style.color = '#fff';
+      $('resTitle').style.textShadow = '0 0 28px rgba(255,47,110,.7),0 4px 0 rgba(0,0,0,.5)';
+      $('resSub').innerHTML = '도달 <b style="color:#5bf58c">WAVE ' + NF.Survival.wave + '</b> · 최고 기록 <b style="color:#ffd166">' + NF.Survival.best + ' WAVE</b>' +
+        (NF.Survival.newBest ? '<br><span style="color:#5bf58c">🏆 NEW RECORD!</span>' : '') +
+        '<br>' + p1.def.ko + ' vs ' + p2.def.ko + ' · 난이도 ' + GAME.diff + ' · ' + NF.DIFFS[GAME.diff - 1].name;
+      $('resStats').innerHTML =
+        '<div>도달 웨이브<b>' + NF.Survival.wave + '</b></div>' +
+        '<div>최대 콤보<b>' + (GAME.stats.maxCombo || 0) + '</b></div>' +
+        '<div>저스트 가드<b>' + (GAME.stats.parries || 0) + '</b></div>';
+      $('btnRematch').textContent = '↻ 다시 도전';
+      return;
+    }
     $('resTitle').textContent = win ? 'YOU WIN' : 'YOU LOSE';
     $('resTitle').style.color = win ? '#fff' : '#ff8aa0';
     $('resTitle').style.textShadow = win
@@ -6891,6 +7173,17 @@
       btnR.textContent = '다시 도전';
     }
   }
+
+  /* ── survival (endless waves) ─────────────────── */
+  NF.onSurvivalEnd = function (wave, best, newBest) {
+    lastWin = false;
+    showResult(false);
+  };
+  NF.onSurvivalNext = function (wave) {
+    hideAllMenus(); setPad(true);
+    $('btnPause').classList.remove('hide');
+    toast('♾️ WAVE ' + wave + ' · ' + NF.CHARS[GAME.p2.charId].name + ' · LV ' + GAME.diff);
+  };
 
   /* ── moves sheet ───────────────────────────────── */
   function openMoves() {
@@ -6920,6 +7213,9 @@
       ['슈퍼 캔슬', '<b>필살 적중 직후 EX</b> · 스톡으로 초필 즉시 캔슬 연결!'],
       ['스턴', '짧은 시간 연속 피격 시 STUNNED! 1.4초 무방비'],
       ['🎯 콤보 트라이얼', '타이틀 → 콤보 챌린지 · 캐릭터별 T1~T3 미션 · 상단 시퀀스가 실시간 체크'],
+      ['저스트 가드 (패링)', '상대 공격이 닿기 직전 가드를 눌러 막으면 <b>JUST GUARD!</b> — 무피해·가드 게이지 회복·상대 0.4초 경직'],
+      ['가드 게이지 · 가드 크러시', '막을 때마다 게이지가 줄고 0이 되면 <b>GUARD CRUSH!</b> 1.2초 무방비 · 가드를 내리면 회복'],
+      ['♾️ 서바이벌', '체력 하나로 무한 웨이브 · 웨이브마다 15% 회복 · 2웨이브마다 난이도 상승 · 최고 기록 저장'],
       ['🔥 연승 버프', '아케이드에서 1승마다 3장 중 1장 선택 · 패배하면 리셋'],
       ['트레이닝 옵션', '일시정지(❚❚) → 상대 AI 더미/가드/무작위 · 파워 자동 회복 · 콤보 리셋'],
       ['스테이지', '선택 화면에서 3종 (옥상 / 지하철 / 사이버 돔)'],
@@ -7110,7 +7406,8 @@
   $('btnRestart').addEventListener('click', function () {
     GAME.paused = false;
     hideAllMenus();
-    if (GAME.mode === 'trial') { NF.Trial.start(sel.p1, sel.trial); }
+    if (GAME.mode === 'survival' && NF.Survival) { NF.Survival.start(sel.p1, sel.diff); }
+    else if (GAME.mode === 'trial') { NF.Trial.start(sel.p1, sel.trial); }
     else if (GAME.mode === 'training') GAME.newMatch(sel.p1, resolveP2(), { mode: 'training', diff: sel.diff });
     else GAME.newMatch(sel.p1, resolveP2(), { mode: sel.mode, diff: sel.diff });
     setPad(true);
@@ -7122,6 +7419,12 @@
   });
   $('btnRematch').addEventListener('click', function () {
     Audio.sfx('ui');
+    if (GAME.mode === 'survival' && NF.Survival) {
+      hideAllMenus(); setPad(true);
+      $('btnPause').classList.remove('hide');
+      NF.Survival.start(sel.p1, sel.diff);
+      return;
+    }
     var run = GAME.run;
     if (GAME.mode === 'ai' && run && run.active && lastWin) {
       run.nextOpp = run.nextOpp || NF.Buffs.pickOpponent();
@@ -7356,6 +7659,7 @@
     if (GAME.scene === 'select') selectPadTick();
     if (!frozen) for (var k in buf) if (buf[k] > 0) buf[k] = Math.max(0, buf[k] - dt);
     if (NF.Trial) NF.Trial.tick(dt);
+    if (NF.Survival) NF.Survival.tick(dt);
     if (NF.tickScripted) NF.tickScripted(dt);
     if (pendingResult) {
       pendingResult.t -= dt;
