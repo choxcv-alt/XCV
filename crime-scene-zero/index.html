@@ -655,6 +655,16 @@ a{color:inherit}
 .egg-item b{display:block;font-size:12px;color:#fff}
 .egg-item span{color:var(--dim);font-size:10.5px}
 
+/* ---------- 15일차: 수사 힌트 모달 ---------- */
+.hint-list{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px}
+.hint-item{padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.028)}
+.hint-item.open{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.08)}
+.hi-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.hi-n{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--dim)}
+.hint-item b{font-size:12.5px;color:#fff}
+.hi-tx{font-size:12.5px;line-height:1.55;color:#ffe2a3;margin:2px 0 0}
+.hi-btn{width:100%;min-height:44px;justify-content:flex-start;text-align:left}
+.score-row.neg .sr-p{color:#ff5c7a}
 /* ---------- modal ---------- */
 #modal{
   position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;
@@ -2303,7 +2313,7 @@ h2.sec-title em{color:#ff2e88;text-shadow:0 0 26px rgba(255,46,136,.55)}
 <header id="hud"></header>
 <div id="app"><main id="main"></main></div>
 <div id="fx" aria-hidden="true"></div>
-<div id="modal" aria-hidden="true"><div id="modalBox"></div></div>
+<div id="modal" aria-hidden="true"><div id="modalBox" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <button id="msgFab" type="button" aria-label="비밀 메신저">💬<i id="msgBadge">0</i></button>
 <div id="msgPanel" aria-hidden="true">
@@ -2585,6 +2595,34 @@ const TRICKS = [
     flavor: '알리바이의 목소리는 살아 있었지만, 그 말은 두 시간 전에 녹음됐다.',
     crisis: '…녹음 파일… 지워졌을 줄 알았는데…',
     partial: '통화 기록이 남아 있는데 뭘 의심하는 거예요. 나는 받기만 했어요'
+  },
+  {
+    id: 'wax', name: '비누 본뜨기 열쇠 복제',
+    brief: '문은 안쪽에서 잠겨 있었다. 하지만 열쇠 구멍 주변에 하얀 비누 가루와 열쇠 날이 눌린 자국이 남아 있다.',
+    labelA: '열쇠 구멍 주변의 비누 가루',
+    labelB: '비누 조각에 찍힌 열쇠 홈',
+    keyA: '사건 현장 문 열쇠 구멍 주변과 손잡이 아래에 하얀 비누 가루가 묻어 있고, 열쇠 날을 세게 눌러 찍은 듯한 홈 자국이 남아 있다.',
+    keyB: '{name} 씨의 가방 속 비누 조각에 열쇠 날의 톱니 자국이 그대로 찍혀 있고, 휴대폰 검색 기록에 열쇠 복제 업체가 남아 있다.',
+    combo: '비누에 피해자의 열쇠를 눌러 본을 뜬 뒤 예비 열쇠를 만들어 문을 잠그고 나온 수법이다. 비누의 톱니 자국이 {name} 씨의 가방에서 나왔다.',
+    critical: '결정적 증거 — 잠긴 문은 {name} 씨가 비누로 본뜬 열쇠로 잠갔고, 가방 속 비누 조각에 열쇠 홈이 그대로 찍혀 있다.',
+    culpritAlibi: '열쇠는 하나뿐이었고 제가 가진 게 전부예요. 문은 안에서 잠긴 거예요',
+    flavor: '열쇠는 하나뿐이었다. 하지만 비누 한 조각이면 열쇠는 둘이 된다.',
+    crisis: '…비누… 그 자국을 지웠어야 했는데…',
+    partial: '비누요? 세수하라고 가져온 건데 그게 무슨 상관이에요'
+  },
+  {
+    id: 'print', name: '젤라틴 지문 복제',
+    brief: '도어락은 피해자의 지문만 인식한다. 하지만 센서 표면에 말랑한 잔여물과 미세한 유분 자국이 남아 있다.',
+    labelA: '센서의 젤라틴 잔여물',
+    labelB: '휴대폰 속 지문 확대 사진',
+    keyA: '전자 잠금장치 지문 센서 위에 젤라틴 조각을 눌렀다 뗀 듯한 잔여물과 유분 자국이 새로 남아 있다. 등록된 지문은 피해자 한 명뿐이다.',
+    keyB: '{name} 씨의 휴대폰 갤러리에 유리잔에 남은 피해자의 지문을 확대 촬영한 사진과, 젤라틴·접착제 구입 내역이 남아 있다.',
+    combo: '유리잔에 남은 피해자의 지문을 젤라틴에 옮겨 가짜 지문을 만든 뒤 도어락을 열고 잠근 수법이다. 확대 사진과 구입 내역이 {name} 씨의 휴대폰에서 나왔다.',
+    critical: '결정적 증거 — 잠긴 도어락은 {name} 씨가 피해자의 지문을 젤라틴으로 복제해 열고 잠갔다. 휴대폰의 확대 사진이 그 증거다.',
+    culpritAlibi: '그 문은 피해자 지문만 열 수 있어요. 저는 손도 못 댔어요',
+    flavor: '지문은 사람을 증명하지만, 유리잔 위의 지문은 복제할 수 있다.',
+    crisis: '…젤라틴… 유리잔까지 닦아 냈어야 했는데…',
+    partial: '지문이요? 잠금장치는 원래 지문만 열리게 되어 있는데, 제가 그걸 어떻게 열어요'
   }
 ];
 
@@ -2594,7 +2632,9 @@ const MOTIVES = [
   { id: 'jealous', name: '감춰진 관계', line: '피해자의 수첩에는 같은 이름이 반복해서 적혀 있었다.', clue: '피해자의 수첩 마지막 장에 “{name}” 이름이 세 번 반복해 적혀 있다. 마지막 글씨가 떨려 있다.' },
   { id: 'inherit', name: '유산 다툼', line: '피해자의 유산 문제로 다툰 사람이 있다.', clue: '{name} 씨의 휴대폰에 유산 분배 초안이 떠 있다. 피해자 몫이 통째로 지워져 있다.' },
   { id: 'wrong', name: '과거의 오심', line: '피해자는 누군가의 인생을 망친 결정을 내렸다.', clue: '{name} 씨의 옛 사원증 뒤편에 “{name} 씨의 인생을 망친 자”라는 낙서가 새겨져 있다.' },
-  { id: 'threat', name: '입막음', line: '피해자는 오늘 밤 무언가를 폭로하려 했다.', clue: '피해자의 휴대폰 메모에 “오늘 밤 {name} 씨 폭로”라고 적혀 있다. 작성 시각은 사건 1시간 전.' }
+  { id: 'threat', name: '입막음', line: '피해자는 오늘 밤 무언가를 폭로하려 했다.', clue: '피해자의 휴대폰 메모에 “오늘 밤 {name} 씨 폭로”라고 적혀 있다. 작성 시각은 사건 1시간 전.' },
+  { id: 'coverup', name: '사고 은폐', line: '피해자는 누군가의 중대한 과실 사고를 덮어 주고 있었다.', clue: '{name} 씨의 차량 트렁크에서 사고 차량의 깨진 부품과 수리 견적서가 나왔다. 보험 청구인 이름이 피해자로 적혀 있다.' },
+  { id: 'rival', name: '경쟁자의 몰락', line: '피해자는 오늘 밤 누군가의 경쟁사를 무너뜨릴 계획이었다.', clue: '{name} 씨의 서류 가방에서 피해자 회사의 인수 제안서와 “D-DAY”라고 표시된 일정표가 나왔다.' }
 ];
 
 const WEATHERS = [
@@ -2602,7 +2642,8 @@ const WEATHERS = [
   { id: 'fogw', name: '짙은 안개', line: '안개가 3m 앞을 가린다. 목격자도, CCTV도 믿기 어렵다.' },
   { id: 'cold', name: '한파', line: '영하 12도. 문을 열면 체온이 먼저 빠져나간다.' },
   { id: 'rain', name: '폭우', line: '폭우로 배수구가 넘쳤다. 물이 모든 흔적을 지운다.' },
-  { id: 'blackout', name: '정전', line: '예고 없는 정전. 비상등만 남은 공간에서 사건은 벌어졌다.' }
+  { id: 'blackout', name: '정전', line: '예고 없는 정전. 비상등만 남은 공간에서 사건은 벌어졌다.' },
+  { id: 'thunder', name: '뇌우', line: '번개가 칠 때마다 전원이 흔들린다. 단 한 번의 정전이면 모든 기록이 꺼진다.' }
 ];
 
 const VICTIM_NAMES = ['김태식', '박정호', '오세훈', '한기주', '문상철', '배정민', '서도현', '임창수', '고영복', '차민석'];
@@ -3896,7 +3937,7 @@ let UI = {
   lock: false, debTimer: null, courtTimer: null, courtLastSec: -1,
   toastT: null, fxT: null, eggTap: { logo: 0, code: 0 }, freshClueId: null, freshZone: -1,
   onQueueEmpty: null, lastResume: null, armed: null, brokenMids: {}, stageSid: null,
-  clueFilter: 'all'
+  clueFilter: 'all', lastFocus: null
 };
 /* 11일차 — 단서 필터 · 수사 정리 보드 */
 const CLUE_FILTERS = [
@@ -4481,18 +4522,22 @@ function shake(kind) {
 }
 
 /* ---------------- modal ---------------- */
-function openModal(m) { UI.modal = m; renderModal(); }
+function openModal(m) {
+  if (!UI.modal) { try { UI.lastFocus = document.activeElement; } catch (e) { UI.lastFocus = null; } }
+  UI.modal = m; renderModal();
+}
 function closeModal() {
   UI.modal = null;
-  const md = $('#modal'); if (md) md.classList.remove('on');
+  const md = $('#modal'); if (md) { md.classList.remove('on'); md.setAttribute('aria-hidden', 'true'); }
   const box = $('#modalBox'); if (box) box.innerHTML = '';
+  try { const f = UI.lastFocus; UI.lastFocus = null; if (f && typeof f.focus === 'function' && document.body.contains(f)) f.focus({ preventScroll: true }); } catch (e) {}
 }
 function renderModal() {
   const md = $('#modal'), box = $('#modalBox');
   if (!md || !box) return;
   const m = UI.modal;
   if (!m) { closeModal(); return; }
-  md.classList.add('on');
+  md.classList.add('on'); md.setAttribute('aria-hidden', 'false');
   if (m.type === 'manual') {
     const got = EGGS.filter(e => PROFILE.eggs[e.id]).length;
     box.innerHTML = `<div class="modal-head"><h3>📖 수사 매뉴얼</h3><button class="mx" data-act="modal-close" aria-label="닫기">✕</button></div>
@@ -4522,6 +4567,21 @@ function renderModal() {
         <div class="history-list">${PROFILE.history.length
           ? PROFILE.history.map(h => `<div class="hist-row"><div class="hr-r rank-${esc(h.rank)}">${esc(h.rank)}</div><div class="hr-m"><b>${esc(h.loc || '')} · ${esc(h.code || '')} — ${esc(h.culprit || '')} 씨</b><span>${esc(String(h.date || '').slice(0, 10))} · 정확도 ${h.accuracy}% · ${h.difficulty === 'hard' ? '하드' : '보통'}</span></div><div class="hr-s">${h.score || 0}</div></div>`).join('')
           : '<div class="emptybox">아직 수사 기록이 없습니다.<br>첫 사건을 해결해 기록을 남겨 보세요.</div>'}</div>
+        <div class="modal-actions"><button class="btn pri" data-act="modal-close">닫기</button></div>
+      </div>`;
+  } else if (m.type === 'hints') {
+    const hl = hintList();
+    const guest = isGuest();
+    box.innerHTML = `<div class="modal-head"><h3>💡 수사 힌트</h3><button class="mx" data-act="modal-close" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <p class="tiny">막혔을 때 쓰는 3단계 힌트다. 힌트를 열 때마다 <b>긴장도 +6</b>, 최종 점수 <b>−60점</b>씩 깎인다. <b>사용 ${hl.length}/3</b>${guest ? ' · 공동 수사관 모드에서는 수사반장만 열 수 있다.' : ''}</p>
+        <div class="hint-list">
+          ${HINTS.map((h, i) => {
+            const open = hl.indexOf(i) >= 0;
+            return `<div class="hint-item ${open ? 'open' : ''}"><div class="hi-head"><span class="hi-n">HINT ${i + 1}</span><b>${esc(h.name)}</b></div>
+              ${open ? `<p class="hi-tx">${esc(hintText(i))}</p>` : `<button class="btn ghost sm hi-btn" data-act="hint-reveal" data-i="${i}" ${guest ? 'disabled' : ''}>힌트 보기 — ${esc(h.cost)}</button>`}</div>`;
+          }).join('')}
+        </div>
         <div class="modal-actions"><button class="btn pri" data-act="modal-close">닫기</button></div>
       </div>`;
   } else if (m.type === 'board') {
@@ -4638,6 +4698,39 @@ function renderModal() {
         </div>
       </div>`;
   }
+  try { if (box.getAttribute('tabindex') != null) box.focus({ preventScroll: true }); } catch (e) {}
+}
+
+/* ---------------- 15일차: 수사 힌트 (3단계 · 페널티) ---------------- */
+const HINTS = [
+  { name: '단서 위치', cost: '긴장도 +6 · 점수 −60' },
+  { name: '밀실 트릭 정체', cost: '긴장도 +6 · 점수 −60' },
+  { name: '위증자 실마리', cost: '긴장도 +6 · 점수 −60' }
+];
+function hintList() {
+  if (!G) return [];
+  if (!G.hints || !Array.isArray(G.hints.list)) G.hints = { used: 0, list: [] };
+  return G.hints.list;
+}
+function hintText(i) {
+  if (!G) return '';
+  const tr = getTrick(G.trickId);
+  if (i === 0) {
+    const z = G.zones.find(zz => !zz.searched && !zz.sealed && (zz.clueId === 'trickA' || zz.clueId === 'trickB'));
+    if (z) return `아직 조사하지 않은 「${z.name}」 구역에 밀실 트릭의 파편이 남아 있다 — 다음 조사 턴을 그곳에 쓰라.`;
+    const a = clueById('trickA'), b = clueById('trickB');
+    if (a && b && a.found && b.found) return '밀실 트릭의 파편 두 개는 이미 확보했다 — 조합 슬롯에 넣어 해독하라.';
+    const sealed = G.zones.find(zz => zz.sealed && (zz.clueId === 'trickA' || zz.clueId === 'trickB'));
+    if (sealed) return `「${sealed.name}」 구역은 봉쇄되어 트릭 파편 하나를 잃었다 — 남은 단서와 공방전의 진술·채팅 추궁으로 범인을 좁혀야 한다.`;
+    return '트릭 파편은 모두 확보했거나 조사가 끝났다 — 단서 조합과 공방전에 집중하라.';
+  }
+  if (i === 1) {
+    if (clueById('critical') && clueById('critical').found) return `이미 해독한 트릭이다 — 「${tr.name}」. 공방전에서 진범에게 결정적 증거를 제시하라.`;
+    return `밀실 트릭의 정체 — 「${tr.name}」. ${tr.brief}`;
+  }
+  const w = G.suspects[G.witnessIdx];
+  const done = G.debate && (G.debate.witnessHit || G.debate.perfect);
+  return `위증자 — ${w.name} 씨(${w.tag}). ${done ? '이미 위증 반박·결정타를 적중했다.' : '진술 모순 단서 「진술 모순 증거」로 위증을 반박하거나, 결정적 증거로 진범에게 결정타를 노려라.'}`;
 }
 
 /* ---------------- eggs ---------------- */
@@ -4734,6 +4827,7 @@ function buildGame(cfg) {
     turns: cfg.difficulty === 'hard' ? 5 : 6, turnsUsed: 0,
     tension: cfg.difficulty === 'hard' ? 22 : 12,
     combineFails: 0,
+    hints: { used: 0, list: [] },
     nightEvent: null,
     msgSeq: 0, chat: [],
     debate: {
@@ -4782,6 +4876,7 @@ function resumeRun() {
   }
   if (!G.debate) G.debate = { opened: false, botLines: 0, maxLines: 11, perfect: false, witnessHit: false, objections: 0, fails: 0, used: [], order: shuffle(G.suspects.map(s => s.id)), full: false };
   if (!G.court) G.court = { started: false, timeTotal: G.difficulty === 'hard' ? 20 : 30, timeLeft: 0, voted: null, evidence: null, done: false, timeout: false, botVotes: [], botStep: 0, deadline: 0 };
+  if (!G.hints || !Array.isArray(G.hints.list)) G.hints = { used: 0, list: [] };
   clearTimers(); closeModal(); render(); playSfx('page');
   showToast('이어하기 — ' + info.label, 'good');
 }
@@ -5304,6 +5399,7 @@ function screenInvestigate() {
     </div>
     <div class="board-bar">
       <button type="button" class="btn cyan sm" data-act="board-open">🧩 수사 정리 보드</button>
+      <button type="button" class="btn amb sm" data-act="hint-open">💡 수사 힌트 ${G.hints ? G.hints.list.length : 0}/3</button>
       <span class="bb-note">모순 신호 ${(clueById('witness') && clueById('witness').found ? 1 : 0) + (critFound ? 1 : 0) + (!critFound && clueById('trickA').found && clueById('trickB').found ? 1 : 0)}건 · 해독 ${pct}% — 단서·알리바이·타임라인 한눈에</span>
     </div>
     <div class="scene map" id="sceneMap">
@@ -5538,7 +5634,7 @@ function screenDebate() {
       <div class="sticky-side">
         <div class="panel chatpanel">
           <div class="h-sec"><span class="n">LIVE</span> 공방전 기록 <span class="hx" id="debCount">${G.chat.length ? 'INTERROGATION' : 'STANDBY'}</span></div>
-          <div class="chatbox" id="chatlog"></div>
+          <div class="chatbox" id="chatlog" role="log" aria-live="polite" aria-label="공방전 기록"></div>
           <div class="typingrow" id="typingRow"></div>
           <div class="bullets" id="bullets">${bulletsHTML()}</div>
           <div class="hint" style="margin:-2px 0 6px;font-size:11px">탄환을 고르고 진술 속 <b style="color:#ff2e88">마젠타 약점</b>을 탭하면 즉시 격발됩니다.</div>
@@ -5548,6 +5644,7 @@ function screenDebate() {
             <button data-act="quick" data-kind="who">👀 누가 수상해?</button>
             <button data-act="quick" data-kind="evidence">📎 증거에 대해</button>
             <button data-act="board-open">🧩 수사 보드</button>
+            <button data-act="hint-open">💡 수사 힌트</button>
           </div>
           <div class="chatinput">
             <input id="chatInput" type="text" maxlength="80" placeholder="용의자에게 추궁할 말을 입력하세요…" autocomplete="off" />
@@ -6128,8 +6225,10 @@ function computeResult() {
     { label: '남은 재판 시간 ' + Math.round(Math.max(0, G.court.timeLeft || 0)) + '초', pts: Math.round(Math.max(0, G.court.timeLeft || 0)) * 8 },
     { label: '침착도 (긴장도 ' + Math.round(G.tension) + ')', pts: Math.max(0, 100 - Math.round(G.tension)) * 2 }
   ];
+  const hintsUsed = (G.hints && G.hints.list) ? G.hints.list.length : 0;
+  if (hintsUsed) rows.push({ label: '힌트 사용 ' + hintsUsed + '회', pts: -60 * hintsUsed });
   const score = rows.reduce((a, r) => a + r.pts, 0);
-  return { outcome: correct ? 'solved' : timeout ? 'timeout' : 'wrong', correct, timeout, criticalUsed, critFound, perfectObj, witnessHit, nClues, accuracy, rank, rows, score };
+  return { outcome: correct ? 'solved' : timeout ? 'timeout' : 'wrong', correct, timeout, criticalUsed, critFound, perfectObj, witnessHit, nClues, accuracy, rank, rows, score, hintsUsed };
 }
 function finishGame() {
   if (!G || G.recorded) {
@@ -6150,7 +6249,8 @@ function finishGame() {
   PROFILE.history.unshift({
     date: new Date().toISOString(), code: G.code, loc: getLoc(G.locId).short,
     culprit: culprit().name, rank: R.rank, accuracy: R.accuracy, score: R.score,
-    solved: R.correct, critical: R.criticalUsed, timeLeft: Math.round(G.court.timeLeft || 0), difficulty: G.difficulty
+    solved: R.correct, critical: R.criticalUsed, timeLeft: Math.round(G.court.timeLeft || 0), difficulty: G.difficulty,
+    hints: R.hintsUsed || 0
   });
   if (PROFILE.history.length > 24) PROFILE.history.length = 24;
   saveProfile();
@@ -6234,7 +6334,7 @@ function screenEnd() {
     <div class="panel report-sec">
       <h4>SCORE BREAKDOWN · 점수 산출</h4>
       <div class="score-table">
-        ${R.rows.map(r => `<div class="score-row ${r.pts ? '' : 'zero'}"><span class="sr-l">${esc(r.label)}</span><span class="sr-p">+${r.pts}</span></div>`).join('')}
+        ${R.rows.map(r => `<div class="score-row ${r.pts ? (r.pts < 0 ? 'neg' : '') : 'zero'}"><span class="sr-l">${esc(r.label)}</span><span class="sr-p">${r.pts < 0 ? '−' + Math.abs(r.pts) : '+' + r.pts}</span></div>`).join('')}
       </div>
       <div class="score-total"><span>TOTAL SCORE</span><b>${R.score}</b></div>
       ${R.newRecord ? `<p class="tiny" style="margin-top:7px;color:var(--gold)">🏆 신기록! 이전 최고 점수 ${R.prevBest}점을 넘어섰다.</p>` : ''}
@@ -6277,6 +6377,20 @@ const ACTIONS = {
   'manual': () => { playSfx('tap'); openModal({ type: 'manual' }); },
   'records': () => { playSfx('tap'); openModal({ type: 'records' }); },
   'board-open': () => { if (!G) return; playSfx('tap'); openModal({ type: 'board' }); },
+  'hint-open': () => { if (!G) return; playSfx('tap'); openModal({ type: 'hints' }); },
+  'hint-reveal': el => {
+    if (!G) return;
+    const i = parseInt((el && el.dataset ? el.dataset.i : '0') || '0', 10) || 0;
+    if (!HINTS[i]) return;
+    const hl = hintList();
+    if (hl.indexOf(i) >= 0) return;
+    hl.push(i);
+    G.hints.used = hl.length;
+    G.tension = Math.min(100, G.tension + 6);
+    playSfx('page'); haptic(10);
+    showToast('💡 힌트 열람 — 긴장도 +6 · 점수 −60', 'warn');
+    renderModal(); refreshHud(); saveRun();
+  },
   'clue-filter': el => { UI.clueFilter = el.dataset.k || 'all'; playSfx('tap'); haptic(6); render(); },
   'modal-close': () => { playSfx('tap'); closeModal(); },
   'resume': () => { resumeRun(); window.scrollTo(0, 0); },
@@ -6459,7 +6573,7 @@ const ACTIONS = {
   }
 };
 
-const GUEST_BLOCKED = ['new-case', 'reroll', 'diff', 'start-case', 'to-investigate', 'zone', 'clue', 'combine', 'to-night', 'night-confirm', 'to-debate', 'debate-end', 'debate-end-confirm', 'pick-ev', 'court-start', 'go-end', 'replay-same', 'resume', 'lslot', 'lslot-ai', 'lslot-reroll', 'lslot-clear', 'room-create', 'room-join', 'room-local'];
+const GUEST_BLOCKED = ['new-case', 'reroll', 'diff', 'start-case', 'to-investigate', 'zone', 'clue', 'combine', 'to-night', 'night-confirm', 'to-debate', 'debate-end', 'debate-end-confirm', 'pick-ev', 'court-start', 'go-end', 'replay-same', 'resume', 'lslot', 'lslot-ai', 'lslot-reroll', 'lslot-clear', 'room-create', 'room-join', 'room-local', 'hint-reveal'];
 function action(act, el) {
   if (UI.lock) return;
   if (isGuest() && GUEST_BLOCKED.indexOf(act) >= 0) return;
