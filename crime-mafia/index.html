@@ -1181,6 +1181,28 @@ body.room-on #hdr{position:static}
 /* in-game role / waiting helpers */
 .wfallsafe{margin-bottom:14px}
 
+/* ============ 16일차: 사건 재구성(진상 공개) 결과 카드 ============ */
+.rvx-panel{border-color:rgba(245,158,11,.32)}
+.rvx-trick{display:flex;gap:8px;align-items:flex-start;padding:10px 11px;border-radius:11px;background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.24);margin-bottom:10px;font-size:13px;line-height:1.6;color:#e6edf7}
+.rvx-trick b{flex-shrink:0;font-size:11.5px;color:#fbbf24;letter-spacing:.02em}
+.rvx-list{display:flex;flex-direction:column;gap:7px}
+.rvx-row{display:grid;grid-template-columns:auto auto 1fr;gap:4px 8px;align-items:start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.028);font-size:12.5px;line-height:1.55}
+.rvx-row.real{border-color:rgba(52,211,153,.34);background:rgba(52,211,153,.06)}
+.rvx-row.fake{border-color:rgba(239,68,68,.34);background:rgba(239,68,68,.06)}
+.rvx-id{font-family:var(--mono);font-size:10.5px;color:var(--dim);padding-top:1px}
+.rvx-tag{font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;white-space:nowrap;color:var(--dim);border:1px solid var(--line2);background:rgba(255,255,255,.04)}
+.rvx-tag.real{color:#6ee7b7;border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.12)}
+.rvx-tag.fake{color:#fca5a5;border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12)}
+.rvx-t{color:#dbe3ee;word-break:break-word}
+.rvx-row.fake .rvx-t{color:#f1c9c9}
+.rvx-row.mood .rvx-t{color:var(--dim)}
+.rvx-who{grid-column:3;font-size:11px;color:var(--dimmer);margin-top:1px}
+.rvx-row.real .rvx-who{color:#6ee7b7}
+.rvx-row.fake .rvx-who{color:#fca5a5}
+.rvx-note{margin-top:9px;font-size:11.5px;color:var(--dimmer);line-height:1.55}
+@media (max-width:370px){.rvx-row{grid-template-columns:auto 1fr}.rvx-tag{grid-column:2}.rvx-t{grid-column:1 / -1}.rvx-who{grid-column:1 / -1}}
+@media (prefers-reduced-motion:reduce){.rvx-panel,.rvx-row{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1965,6 +1987,38 @@ const TRICKS = [
       '녹음 파일이 제 폰에 있다고 제가 틀었다는 증거가 되나요. 지인한테 받은 음원이에요.',
       '스피커 받침 같은 건 누구나 떨어뜨릴 수 있죠. 그걸로 저를 묶으려면 다른 증거를 가져오세요.'
     ]
+  },
+  {
+    id: 'contact', name: '무선 도어센서 바꿔치기',
+    brief: '현관 보안 경보기에는 문 열림 센서가 붙어 있다. 그런데 사건 시각의 기록은 “닫힘”이다. 센서 두 개가 서로 자리를 바꿨다.',
+    real: [
+      '현관문 상단 무선 센서의 고정 스티커 자국이 두 겹이다. 떼었다가 다시 붙인 흔적이다.',
+      '보안 앱의 센서 목록에 이름이 같은 무선 센서가 두 개 잡혀 있다. 하나는 창고 문 것이다.',
+      '{name} 씨의 공구함에서 별 모양 드라이버와 새 CR2032 건전지가 나왔다.',
+      '{name} 씨의 휴대폰 보안 앱 접속 기록이 사건 40분 전 센서 재등록 시각과 겹친다.'
+    ],
+    flavor: ['센서는 문이 열렸는지만 알려 준다. 어느 문인지는 알려 주지 않는다.', '보안 기록에 “닫힘”이 찍힌 그 시각, 창고 문은 열려 있었다.'],
+    rebut: [
+      '센서를 바꿔 끼웠다고요? 그건 앱에 등록만 하면 누구나 할 수 있는 거예요. 저는 {alibi}.',
+      '보안 기록이 “닫힘”인데 제가 어떻게 문을 열었겠어요. 오히려 기록을 믿어야죠.',
+      '건전지와 드라이버가 제 공구함에 있다고요? 그건 문 잠금장치를 손볼 때 쓰는 건데요.'
+    ]
+  },
+  {
+    id: 'voicememo', name: '음성비서 예약 명령',
+    brief: '전등이 잠시 켜졌다가 꺼진 뒤 문이 열렸다. 그 시각 집 안 어디에도 사람은 없었다. 음성비서가 예약된 명령을 대신 실행했다.',
+    real: [
+      '거실 음성비서의 자동화 기록에 사건 5분 전 “취침” 장면이 실행된 로그가 남아 있다.',
+      '음성비서 계정에 등록된 보조 기기는 {name} 씨 명의 휴대폰이다.',
+      '{name} 씨의 휴대폰 음성 메모에 피해자의 “문 열어”라는 말이 그대로 저장돼 있다.',
+      '음성비서 설정 화면에 피해자의 목소리로 만든 장면이 사건 전날 추가돼 있다.'
+    ],
+    flavor: ['기계는 예약된 시각을 지켰을 뿐이다.', '스피커의 파란 불이 사건 시각에 한 번 켜졌다가 꺼졌다.'],
+    rebut: [
+      '음성비서 예약이 그 시각에 돌았다고요? 그런 건 집주인이 설정해 둔 기능이잖아요. 저는 {alibi}.',
+      '휴대폰 계정에 제 이름이 있다고 해서 제가 명령한 건 아니에요. 같은 집 네트워크일 수 있죠.',
+      '음성 메모에 그런 말이 저장돼 있다고요? 피해자분 목소리를 흉내 내는 건 어렵지 않아요.'
+    ]
   }
 ];
 
@@ -2497,6 +2551,60 @@ _more(CHAT.forensic.high, [
   '자동문이 열린 틈으로 들어갔다면 문틀 하단에 종이 섬유나 도료 자국이 묻어 있을 겁니다.'
 ]);
 
+/* 2027-01-01 — 16일차: 신규 트릭(무선 도어센서 바꿔치기 · 음성비서 예약 명령) 소재 심문·공방 대사 */
+_more(CHAT2.rebut, [
+  '센서 기록이 “닫힘”이라고요? 그 기록이 어느 문 센서였는지는 확인해 보셨어요?',
+  '음성비서 로그가 제 말을 대신하나요? 예약은 집주인이 해 둔 거예요.',
+  '보안 앱 계정에 제 이름이 찍혔다고 해서 그 명령을 제가 내렸다는 증거는 아니잖아요.',
+  '무선 센서 같은 건 배터리만 갈아도 재등록되기 마련이에요. 그걸로 저를 몰아세우지 마세요.'
+]);
+_more(CHAT2.pressure, [
+  '{name} 씨, 센서 재등록 기록이 나오자마자 휴대폰을 뒤집었죠.',
+  '{name} 씨, 그 시각 집 안에 아무도 없었다는 게 이상하지 않아요? 누가 기계를 대신 움직였겠죠.',
+  '{name} 씨, 음성 메모는 왜 지워지지 않고 남아 있었어요?',
+  '{name} 씨, 보안 앱 마지막 접속 시각이 왜 하필 사건 40분 전이죠?'
+]);
+_more(CHAT2.alibiq, [
+  '{name} 씨, 현관 센서를 마지막으로 손본 게 언제예요?',
+  '{name} 씨, 집 음성비서 계정에 왜 본인 휴대폰이 보조 기기로 등록돼 있어요?',
+  '{name} 씨, 사건 시각에 예약된 장면이 뭘 했는지 알고 있었어요?'
+]);
+_more(CHAT2.probe, [
+  '보안 기록이 “닫힘”이어도 그게 현관문 센서인지 창고 문 센서인지는 따져 봐야 해요.',
+  '음성비서 자동화 로그는 삭제해도 실행 시각은 남아요. 몇 시에 돌았는지부터 보죠.',
+  '무선 센서 스티커 자국이 두 겹이면 누가 떼었다가 다시 붙였다는 뜻이에요.',
+  '휴대폰 음성 메모에 남은 목소리는 원본인지 합성인지부터 확인해야 해요.'
+]);
+_more(CHAT2.interReact, [
+  '잠깐, 지금 센서 얘기 나왔을 때 고개를 돌렸어요.',
+  '음성비서가 대신 명령을 실행했다는 건, 그 집 구조를 아는 사람이 했다는 거죠.',
+  '기록이 “닫힘”인데 문이 열렸다? 그럼 기록을 만든 사람이 범인이에요.'
+]);
+_more(CHAT2.deflect, [
+  '센서 얘기만 나오면 다들 기계 쪽만 보네요. {other} 씨가 그 시각 어디 있었는지부터 물어보죠.',
+  '{name} 씨 쪽 증거가 너무 기계에만 쏠려 있어요. {other} 씨의 음성비서 계정은 확인했어요?',
+  '무선 센서 재등록은 누구나 흉내 낼 수 있어요. {other} 씨 동선부터 확인해요.'
+]);
+_more(CHAT2.partnerdef, [
+  '{name} 씨는 그 시각 제 옆에 있었어요. 센서를 바꿔 낄 시간이 없었다고요.',
+  '음성비서 로그 하나로 {name} 씨를 몰면 진짜 명령을 내린 사람은 편해져요.',
+  '{name} 씨 대신 {other} 씨의 스마트 기기 등록부터 확인하는 게 순서예요.'
+]);
+_more(CHAT2.settle, [
+  '결정 전에 보안 기록이 어느 문 센서였는지부터 정리해요. 그게 핵심이에요.',
+  '음성비서 예약 명령이 누구 계정에서 나왔는지부터 가려야 투표가 헛돌지 않아요.'
+]);
+_more(CHAT.forensic.normal, [
+  '무선 도어 센서는 서로 바꿔 끼우면 보안 앱에는 “닫힘”으로 찍혀요. 기록만 믿으면 안 되죠.',
+  '음성비서 자동화는 예약된 시각에 명령을 대신 실행해요. 사람이 없어도 문이 열릴 수 있죠.',
+  '센서 스티커 자국이 두 겹이거나 보안 앱에 같은 이름 센서가 두 개면 바꿔치기예요.'
+]);
+_more(CHAT.forensic.high, [
+  '보안 기록의 “닫힘”은 센서 ID까지 대조해야 해요. 같은 이름의 다른 문 센서가 대신 찍혔을 수 있어요.',
+  '음성비서 계정의 보조 기기 등록 시각과 음성 메모 저장 시각이 겹치면 그 사람이 장면을 만든 거예요.',
+  '무선 센서를 바꿔 낀 사람은 재등록 기록을 남겨요. 그 시각에 알리바이가 없는 사람이 범인이죠.'
+]);
+
 const TIER_NAME = {
   1: '1단계 · 초보', 2: '2단계 · 일반', 3: '3단계 · 보통', 4: '4단계 · 고수', 5: '5단계 · 마스터',
   low: '1단계 · 초보', normal: '3단계 · 보통', high: '5단계 · 마스터'
@@ -2707,7 +2815,7 @@ function startGame(cfg) {
     turn: null, winner: null, seq: 0, lastLine: '',
     said: [], claims: {}, voteHistory: [], nightMafiaTarget: null,
     openingLines: 0, openingAt: 0, debateLines: 0, debateOpen: false,
-    inv: null, inter: null, history: [],
+    inv: null, inter: null, history: [], tensionBoomRound: 0,
     stats: { days: 0, nights: 0, clues: 0, searches: 0, asks: 0 },
     startedAt: Date.now()
   };
@@ -5154,6 +5262,7 @@ function render() {
   }
   recordGameResult();
   maybeHitFx();
+  maybeTensionBurst();
   renderHeader();
   const lk = layoutKey();
   if (lk !== lastLayout) {
@@ -5522,6 +5631,26 @@ function tensionHTML() {
     <span class="tbar"><i style="--w:${t.v}%"></i></span>
     <span class="tval">${t.lv} ${t.v}%</span>
   </div>`;
+}
+/* =========================================================
+   16일차: 🔥 TENSION MAX — 긴장 폭발 (라운드당 1회)
+   토론 중 긴장도가 100%에 닿으면 참았던 의심이 한꺼번에 터진다:
+   화면 연출 + 생존 AI 전원이 한꺼번에 고발 + 토론 1회 가산(지목 투표에 한 발 더).
+   ========================================================= */
+function maybeTensionBurst() {
+  if (!G || G.phase !== 'day' || G.stage !== 'talk' || G.debateOpen) return;
+  if (G.tensionBoomRound === G.round) return;
+  if (tensionInfo().v < 100) return;
+  G.tensionBoomRound = G.round;
+  G.debateLines = Math.min(9, (G.debateLines || 0) + 1);
+  playSfx('alarm'); haptic([80, 40, 120]);
+  toast('🔥 긴장 폭발 — 모두가 한꺼번에 고발합니다');
+  hitFx('red', 'TENSION MAX', '🔥 긴장 폭발!', '참았던 의심이 한꺼번에 터졌다');
+  nbEvent('🔥', '긴장 폭발 — 생존자 전원이 한꺼번에 고발 (토론 +1)', 'boom');
+  const bots = shuffle(aliveBots());
+  const kinds = ['accuse', 'pressure', 'rebut'];
+  bots.slice(0, 3).forEach((b, i) => queueSpeak(b, i === 0 ? 500 : 0, kinds[i]));
+  save();
 }
 /* ---- 능동적 현장 조사 ---- */
 function invPanel() {
@@ -5962,6 +6091,26 @@ function dawnScreen() {
 /* =========================================================
    END
    ========================================================= */
+/* 16일차: 사건 재구성(진상 공개) — 게임이 끝난 뒤에만 진짜/조작 단서와 트릭의 정체를 밝힌다 */
+function caseRevealHTML() {
+  if (!G || G.phase !== 'end') return '';
+  const cfg = G.cfg && G.cfg.case;
+  const tr = cfg ? TRICKS.find(x => x.id === cfg.trick) : null;
+  const pub = G.clues.filter(c => c.round);
+  const rows = pub.map(c => {
+    const who = c.sub ? byId(c.sub) : null;
+    const cls = c.kind === 'real' ? 'real' : c.kind === 'false' ? 'fake' : 'mood';
+    const tag = cls === 'real' ? '진짜 단서' : cls === 'fake' ? '조작된 누명' : '분위기 단서';
+    const whoTxt = (cls === 'real' && who) ? `→ ${esc(who.name)}` : (cls === 'fake' && who ? `누명 → ${esc(who.name)}` : '');
+    return `<div class="rvx-row ${cls}"><span class="rvx-id">E${pad2(clueNoById(c.id))}</span><span class="rvx-tag ${cls}">${tag}</span><span class="rvx-t">${esc(c.text)}</span>${whoTxt ? `<span class="rvx-who">${whoTxt}</span>` : ''}</div>`;
+  }).join('');
+  return `<div class="panel rvx-panel">
+    <div class="h-sec"><span class="n">★</span> 사건 재구성 · 진상 공개 <span class="hx">${tr ? esc(tr.name) : ''}</span></div>
+    ${tr ? `<div class="rvx-trick"><b>🔓 밀실 트릭</b><span>${esc(tr.brief)}</span></div>` : ''}
+    <div class="rvx-list">${rows || '<div class="muted">공개된 단서가 없습니다.</div>'}</div>
+    <div class="rvx-note">진짜 단서는 범인을, 조작된 누명 단서는 마피아가 밀어붙인 무고한 사람을 가리킵니다.</div>
+  </div>`;
+}
 function endScreen() {
   const mafs = G.players.filter(p => p.role === 'mafia');
   const townWin = G.winner === 'town';
@@ -5980,6 +6129,7 @@ function endScreen() {
     </div>`).join('')}</div>
     <p class="muted small-gap">동기 — ${esc(SC().motiveLine)}<br/>트릭 — ${esc(SC().trick)} · ${esc(SC().weather)}</p>
   </div>
+  ${caseRevealHTML()}
   <div class="panel">
     <div class="h-sec"><span class="n">★</span> 전원 공개</div>
     <div class="reveal">${G.players.map(p => {
