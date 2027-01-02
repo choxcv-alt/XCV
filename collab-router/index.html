@@ -5543,8 +5543,28 @@ html[data-theme] #v24Modal .v23-src { display: flex; align-items: center; min-he
           <button type="button" class="v15-chip on" data-v15layer="rail" aria-pressed="true">🚅 고속열차</button>
           <button type="button" class="v15-chip on" data-v15layer="terminal" aria-pressed="true">🚌 고속버스</button>
           <button type="button" class="v15-chip on" data-v15layer="gateway" aria-pressed="true">✈️·⚓ 공항/항구</button>
+          <button type="button" class="v15-chip poi" data-v15layer="poi" aria-pressed="false">🏪 주변 상권·브랜드</button>
           <button type="button" class="v15-chip" data-v15layer="road" aria-pressed="false">🛣 고속도로/간선</button>
           <button type="button" class="v15-chip weather" data-v15layer="weather" aria-pressed="false">🌧️ 기상</button>
+        </div>
+        <div class="v15-poibar" id="v15PoiBar" hidden>
+          <div class="v15-poichips" id="v15PoiCats" role="group" aria-label="주변 상권·건물 카테고리 필터">
+            <button type="button" class="v15-poichip on" data-v15poicat="all" aria-pressed="true"><i class="v15-pdot all" aria-hidden="true"></i>전체</button>
+            <button type="button" class="v15-poichip" data-v15poicat="restaurant" aria-pressed="false"><i class="v15-pdot" data-cat="restaurant" aria-hidden="true"></i>식당</button>
+            <button type="button" class="v15-poichip" data-v15poicat="cafe" aria-pressed="false"><i class="v15-pdot" data-cat="cafe" aria-hidden="true"></i>카페</button>
+            <button type="button" class="v15-poichip" data-v15poicat="shopping" aria-pressed="false"><i class="v15-pdot" data-cat="shopping" aria-hidden="true"></i>백화점·쇼핑</button>
+            <button type="button" class="v15-poichip" data-v15poicat="convenience" aria-pressed="false"><i class="v15-pdot" data-cat="convenience" aria-hidden="true"></i>편의점</button>
+            <button type="button" class="v15-poichip" data-v15poicat="pharmacy" aria-pressed="false"><i class="v15-pdot" data-cat="pharmacy" aria-hidden="true"></i>약국</button>
+            <button type="button" class="v15-poichip" data-v15poicat="medical" aria-pressed="false"><i class="v15-pdot" data-cat="medical" aria-hidden="true"></i>병원·의원</button>
+            <button type="button" class="v15-poichip" data-v15poicat="bank" aria-pressed="false"><i class="v15-pdot" data-cat="bank" aria-hidden="true"></i>은행·ATM</button>
+            <button type="button" class="v15-poichip" data-v15poicat="hotel" aria-pressed="false"><i class="v15-pdot" data-cat="hotel" aria-hidden="true"></i>호텔·숙박</button>
+            <button type="button" class="v15-poichip" data-v15poicat="building" aria-pressed="false"><i class="v15-pdot" data-cat="building" aria-hidden="true"></i>주요 건물</button>
+          </div>
+          <div class="v15-poibar-row">
+            <button type="button" class="v15-poi-reload" id="v15PoiReload">↻ 이 지역 상권 불러오기</button>
+            <span class="v15-poi-count" id="v15PoiCount">반경 550m · 탭하면 조회</span>
+          </div>
+          <div class="v15-poi-note" id="v15PoiNote">주요 건물·상권(OSM) · 누락 매장·리뷰는 구글/카카오/네이버 원탭 연동</div>
         </div>
       </div>
       <div class="v15-stage" id="v15Stage" aria-label="통합 지도 — 끌어서 이동, 두 손가락 확대, 핀을 눌러 상세">
@@ -5563,7 +5583,7 @@ html[data-theme] #v24Modal .v23-src { display: flex; align-items: center; min-he
         <div class="v15-geores" id="v15GeoRes" hidden></div>
         <div class="v15-card" id="v15Card" hidden></div>
         <div class="v15-favpanel" id="v15FavPanel" hidden></div>
-        <div class="v15-attrib">지도 타일 © OpenStreetMap contributors (ODbL) · 레이어: 각 운영기관·OSM · 실시간 기상: RainViewer · Open-Meteo · NASA EONET</div>
+        <div class="v15-attrib">지도 © OpenStreetMap (ODbL) · 상권·건물: OSM Overpass · 기상: RainViewer·Open-Meteo·NASA EONET</div>
       </div>
     </div>
   </div>
@@ -12281,16 +12301,16 @@ html[data-theme] #v24Modal .v23-src { display: flex; align-items: center; min-he
     }
     function v6FareDE(days, rides) {
       const sym = "€", dec = 2, total = days * rides, rate = 4.00, base = total * rate;
-      const dayT = days * Math.min(rides * rate, 11.20);
+      const dayT = days * Math.min(rides * rate, 11.50);
       const wcTable = { 2: 28.50, 3: 39.50, 4: 49.50, 5: 53.50, 6: 58.50 };
       const wc = wcTable[days] != null ? wcTable[days] : null;
       const rows = [];
-      rows.push(v6Row("BVG 단일 요금 (AB)", "€4.00 × " + total + "회 (120분 편도 · 2026.1.1 BVG 요금)", base, base, sym, dec, {}, true));
-      rows.push(v6Row("BVG 24시간권 (AB)", "€11.20 × " + days + "일 (성인 1명 + 어린이 최대 3명) — 하루 단일요금과 낮은 쪽 적용", dayT, base, sym, dec, { breakEven: "하루 3회(€12)부터 24시간권이 유리" }));
+      rows.push(v6Row("BVG 단일 요금 (AB)", "€4.00 × " + total + "회 (120분 편도 · 2027.1.1 BVG 요금)", base, base, sym, dec, {}, true));
+      rows.push(v6Row("BVG 24시간권 (AB)", "€11.50 × " + days + "일 (성인 1명 + 어린이 최대 3명 · 2027.1.1 요금) — 하루 단일요금과 낮은 쪽 적용", dayT, base, sym, dec, { breakEven: "하루 3회(€12.00)부터 24시간권이 유리 · 2회 €8.00" }));
       if (wc != null) rows.push(v6Row("Berlin WelcomeCard (베를린 웰컴카드) " + days + "일 (AB)", "€" + wc.toFixed(2) + " · 170+ 관광지 할인 포함 · 교통만 비교하면 24시간권보다 비쌀 수 있음", wc, base, sym, dec, { breakEven: "교통 본전: 단일 " + Math.ceil(wc / rate) + "회" }));
       rows.push(v6Row("Deutschlandticket (독일 전국 정기권 · Deutschland-Ticket) 월 구독", "€66.80 / 월 (2027.1.1 시행 · 2026년 €63.00) · 전국 U/S-Bahn·버스·RE·RB (ICE/IC/EC 제외)", 66.80, base, sym, dec, { breakEven: "단일 17회(€68) 또는 24시간권 6일(€69 · 2027년 €11.50 기준)부터 본전" }));
       return { sym: sym, dec: dec, base: base, rows: rows,
-        notes: ["Deutschlandticket은 2027.1.1부터 €66.80/월로 인상되어 시행 중입니다(2026년 €63/월). 월 구독만 가능하고 매월 10일까지 해지해야 다음 달에 끝납니다.","Berlin WelcomeCard(AB): 48시간 €28.50 · 72시간 €39.50 · 4일 €49.50 · 5일 €53.50 · 6일 €58.50 (2026 확인)."],
+        notes: ["BVG 단일권 AB €4.00 유지 · 24시간권 AB €11.50 (2027.1.1 시행). 24시간권은 성인 1명 + 어린이 최대 3명까지 함께 탈 수 있습니다.","Deutschlandticket은 2027.1.1부터 €66.80/월로 인상되어 시행 중입니다(2026년 €63/월). 월 구독만 가능하고 매월 10일까지 해지해야 다음 달에 끝납니다.","Berlin WelcomeCard(AB): 48시간 €28.50 · 72시간 €39.50 · 4일 €49.50 · 5일 €53.50 · 6일 €58.50 (2026 확인)."],
         links: [["Berlin WelcomeCard 공식", "https://www.berlin-welcomecard.de/en/berlin-welcomecard-visitberlin"], ["BVG Tickets 공식", "https://www.bvg.de/de/tickets"], ["Deutschlandticket 공식 안내", "https://www.deutschlandticket.de/"]] };
     }
     function v6FareCountryData(cc) {
@@ -12342,7 +12362,7 @@ html[data-theme] #v24Modal .v23-src { display: flex; align-items: center; min-he
     function v6RenderFareModal() {
       const card = $("v6ModalCard"); if (!card) return;
       let h = '<div class="v6-modal-head"><div class="v6-modal-title" id="v6ModalTitle">💳 요금 비교 & 패스 본전 계산기</div><button type="button" class="v6-modal-x" data-v6close aria-label="요금 계산기 닫기">✕</button></div>';
-      h += '<div class="v6-notice">📅 <b>2026.12 기준 안내, 최신 요금은 공식 페이지 확인</b> · 해외 4개국(일본·미국·영국·독일) 외국인 혜택 원본 링크 포함</div>';
+      h += '<div class="v6-notice">📅 <b>2027.1 기준 안내, 최신 요금은 공식 페이지 확인</b> · 해외 4개국(일본·미국·영국·독일) 외국인 혜택 원본 링크 포함</div>';
       h += '<div class="v6-fare-quick"><button type="button" class="v6-btn gold" data-v6open="ticket">🎫 표 뽑는 법 — 5개국 단계별 애니메이션 가이드</button></div>';
       h += '<div class="v6-tabs" role="tablist" aria-label="국가 선택">' + V6_FARE_TABS.map(t => '<button type="button" class="v6-tab' + (t[0] === V6.fareCountry ? " active" : "") + '" data-v6faretab="' + t[0] + '" role="tab" aria-selected="' + (t[0] === V6.fareCountry) + '">' + t[1] + '</button>').join("") + '</div>';
       h += '<div id="v6FareControls">' + v6FareControlsHTML() + '</div>';
@@ -16022,10 +16042,67 @@ window.__collabV9 = {
         '<span class="rc-fare-note">' + esc(f.note) + '</span></div>';
     }
 
+    /* ══════════════════════════════════════════════════════════════════
+       🧭 v32 — 구글맵 원탭 연동
+       · 경로 카드: 대중교통 길안내 (좌표 우선, 없으면 현지명+도시명)
+       · 역·정류장·공항·항구 카드: 장소 검색 (maps/search/?api=1&query=...)
+       ══════════════════════════════════════════════════════════════════ */
+    function gmapLLStr(ll) { return (ll && ll.length === 2) ? (Number(ll[0]).toFixed(6) + "," + Number(ll[1]).toFixed(6)) : ""; }
+    function gmapPlaceQuery(city, raw, opts) {
+      var geo = geoOf(city) || {};
+      var ll = gmapLLStr(geo[raw]);
+      if (ll) return ll;
+      var b = stationBi(city, raw);
+      var cc = countryOf(city).id;
+      var nm = (b.native && b.native !== b.ko) ? b.native : (b.ko || String(raw || ""));
+      if (opts && opts.rawText) nm = String(raw || nm);
+      if (cc === "kr") {
+        if (opts && opts.stop) return nm + ", 대한민국";
+        return (/역$/.test(nm) ? nm : nm + "역") + ", 대한민국";
+      }
+      var cityName = cityNative(city) || cityLabel(city);
+      return nm + (cityName ? ", " + cityName : "") + ", " + (countryOf(city).label || "");
+    }
+    function gmapDirHref(city, fromRaw, toRaw, mode) {
+      var o = gmapPlaceQuery(city, fromRaw), d = gmapPlaceQuery(city, toRaw);
+      return "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(o) + "&destination=" + encodeURIComponent(d) + "&travelmode=" + (mode || "transit");
+    }
+    function gmapSearchHref(q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(String(q || "")); }
+    function naverRouteHref(city, fromRaw, toRaw, mode) {
+      var geo = geoOf(city) || {};
+      function pt(raw, ll) { return (ll ? (ll[1] + "," + ll[0]) : "") + "," + encodeURIComponent(stationText(city, raw)) + ",,"; }
+      return "https://map.naver.com/p/directions/" + pt(fromRaw, geo[fromRaw]) + "/" + pt(toRaw, geo[toRaw]) + "/-/" + (mode || "transit");
+    }
+    function kakaoRouteHref(city, fromRaw, toRaw) {
+      return "https://map.kakao.com/?sName=" + encodeURIComponent(stationText(city, fromRaw)) + "&eName=" + encodeURIComponent(stationText(city, toRaw));
+    }
+    function gmapPlaceHref(city, raw, opts) { return gmapSearchHref(gmapPlaceQuery(city, raw, opts)); }
+    window.__crGmaps = {
+      dir: gmapDirHref, place: gmapPlaceHref, search: gmapSearchHref, query: gmapPlaceQuery,
+      googlePlace: function (name, ll) {
+        var llq = gmapLLStr(ll); var q = (name ? String(name) + (llq ? " " + llq : "") : llq);
+        return gmapSearchHref(q);
+      },
+      kakao: function (q) { return "https://map.kakao.com/link/search/" + encodeURIComponent(String(q || "")); },
+      naver: function (q) { return "https://map.naver.com/p/search/" + encodeURIComponent(String(q || "")); },
+      isKr: function (ll, ccy) { return ccy === "kr" || !!(ll && ll.length === 2 && ll[0] >= 33 && ll[0] <= 39.2 && ll[1] >= 124 && ll[1] <= 132); },
+      text: function (q, city) {
+        var s = String(q || "").trim(); if (!s) return "https://www.google.com/maps/search/?api=1";
+        var cc = city ? countryOf(city).id : "";
+        if (cc === "kr") return gmapSearchHref(s + ", 대한민국");
+        var cn = city ? (cityNative(city) || cityLabel(city)) : "";
+        return gmapSearchHref(s + (cn && s.indexOf(cn) < 0 ? ", " + cn : ""));
+      }
+    };
+
     function routeCardHTML(route, idx, plan, cs) {
       const rank = idx + 1;
       const rankSym = ["①", "②", "③"][idx] || String(rank);
       const title = routeTitle(route, plan, cs);
+      const gmapsHref = gmapDirHref(cs.city, state.from, state.to, "transit");
+      const gmapsAria = stationText(cs.city, state.from) + "에서 " + stationText(cs.city, state.to) + "까지 구글맵 대중교통 길안내 열기";
+      const isKrRoute = countryOf(cs.city).id === "kr";
+      const krMapRow = isKrRoute ? '<div class="rc-krmaps"><a class="rc-krmap kakao" data-gmaps="kakao" href="' + esc(kakaoRouteHref(cs.city, state.from, state.to)) + '" target="_blank" rel="noopener noreferrer">카카오맵 길안내 ↗</a><a class="rc-krmap naver" data-gmaps="naver" href="' + esc(naverRouteHref(cs.city, state.from, state.to, "transit")) + '" target="_blank" rel="noopener noreferrer">네이버지도 길안내 ↗</a></div>' : "";
       const parts = [];
       if (route.subwayMin > 0) parts.push("지하철 " + route.subwayMin + "분");
       if (route.busMin > 0) parts.push("버스 " + route.busMin + "분");
@@ -16041,10 +16118,13 @@ window.__collabV9 = {
         '<div class="rc-stats"><span>환승 <b>' + route.transfers + '회</b></span>' + parts.map(p => '<span>' + esc(p) + '</span>').join("") +
         '<span>거리 <b>약 ' + route.distKm.toFixed(1) + 'km</b></span></div>' +
         v10FareRowHTML(route) +
-        '<div class="v6-route-extra">' + v6RouteCardExtras(route, idx, plan, cs) + '</div>' +
-        '<div class="rc-actions"><button type="button" class="map-btn" data-route-idx="' + idx + '" aria-label="' + esc(title) + ' 경로를 지도로 보기">🗺️ 지도로 보기</button>' +
-        '<button type="button" class="v6-btn gold" data-v6show="' + idx + '" aria-label="현지인에게 보여 주기 큰 글씨 카드 열기">🗣️ 보여 주기</button>' +
+        '<div class="rc-actions">' +
+        '<a class="gmaps-btn" data-gmaps="transit" href="' + esc(gmapsHref) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(gmapsAria) + '"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-pin"/></svg><span>구글맵으로 길안내</span><span class="gmaps-out" aria-hidden="true">↗</span></a>' +
+        '<button type="button" class="map-btn" data-route-idx="' + idx + '" aria-label="' + esc(title) + ' 경로를 지도로 보기">🗺️ 지도로 보기</button>' +
+        '<button type="button" class="v6-btn" data-v6show="' + idx + '" aria-label="현지인에게 보여 주기 큰 글씨 카드 열기">🗣️ 보여 주기</button>' +
         '<button type="button" class="v6-btn" data-v6favsave="' + idx + '" aria-label="이 경로를 즐겨찾기에 저장">⭐ 저장</button></div>' +
+        krMapRow +
+        '<div class="v6-route-extra">' + v6RouteCardExtras(route, idx, plan, cs) + '</div>' +
         '<div class="rc-timeline">' + route.legs.map((lg, li) => legHTML(cs, lg, li)).join("") + '</div>' +
         '</article>';
     }
@@ -17815,21 +17895,36 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     rail: { ico: "🚅", label: "고속열차역" },
     terminal: { ico: "🚌", label: "고속버스 터미널" },
     airport: { ico: "✈️", label: "공항" },
-    port: { ico: "⚓", label: "항구" }
+    port: { ico: "⚓", label: "항구" },
+    poi: { ico: "🏪", label: "주변 매장·건물" }
   };
+  /* v32 — 🏪 주변 상권·브랜드 (OpenStreetMap Overpass, 사용자 탭 시에만 조회) */
+  var POI_CATS = [
+    { k: "restaurant", label: "식당", light: "#ea580c", dark: "#fb923c" },
+    { k: "cafe", label: "카페", light: "#b45309", dark: "#fbbf24" },
+    { k: "shopping", label: "백화점·쇼핑", light: "#db2777", dark: "#f472b6" },
+    { k: "convenience", label: "편의점", light: "#059669", dark: "#34d399" },
+    { k: "pharmacy", label: "약국", light: "#0284c7", dark: "#38bdf8" },
+    { k: "medical", label: "병원·의원", light: "#dc2626", dark: "#f87171" },
+    { k: "bank", label: "은행·ATM", light: "#4f46e5", dark: "#a5b4fc" },
+    { k: "hotel", label: "호텔·숙박", light: "#7c3aed", dark: "#c4b5fd" },
+    { k: "building", label: "주요 건물", light: "#64748b", dark: "#94a3b8" }
+  ];
+  var POI_RADIUS_M = 550, POI_CAP = 120, POI_TTL = 10 * 60 * 1000, POI_CACHE = {};
 
   var WMO = { 0: ["☀️", "맑음"], 1: ["🌤️", "대체로 맑음"], 2: ["⛅", "구름 조금"], 3: ["☁️", "흐림"], 45: ["🌫️", "안개"], 48: ["🌫️", "서리 안개"], 51: ["🌦️", "약한 이슬비"], 53: ["🌦️", "이슬비"], 55: ["🌧️", "강한 이슬비"], 56: ["🌨️", "어는 이슬비"], 57: ["🌨️", "어는 이슬비"], 61: ["🌦️", "약한 비"], 63: ["🌧️", "비"], 65: ["🌧️", "강한 비"], 66: ["🌨️", "어는 비"], 67: ["🌨️", "어는 비"], 71: ["🌨️", "약한 눈"], 73: ["❄️", "눈"], 75: ["❄️", "강한 눈"], 77: ["🌨️", "싸락눈"], 80: ["🌦️", "약한 소나기"], 81: ["🌧️", "소나기"], 82: ["⛈️", "강한 소나기"], 85: ["🌨️", "소낙눈"], 86: ["❄️", "강한 소낙눈"], 95: ["⛈️", "뇌우"], 96: ["⛈️", "우박 동반 뇌우"], 99: ["⛈️", "강한 우박 뇌우"] };
   var COMPASS = ["북", "북동", "동", "남동", "남", "남서", "서", "북서"];
 
   var S = {
     open: false, bound: false,
-    layers: { subway: true, bus: true, rail: true, terminal: true, gateway: true, road: false, weather: false },
+    layers: { subway: true, bus: true, rail: true, terminal: true, gateway: true, poi: false, road: false, weather: false },
     map: { lat: 37.5228, lng: 127.0021, z: 10 },
     viewCity: "seoul", viewCcy: "kr", selected: null,
     fav: [],
     geoRes: null, geoBusy: false,
     weather: { status: "idle", rv: null, om: null, eonet: null, err: "", at: 0 },
     roads: { snapshot: undefined, data: {}, err: {}, loading: false },
+    pois: { cat: "all", status: "idle", err: "", items: [], at: 0, key: "", loading: false, promise: null },
     places: {},
     ac: { items: [], active: -1, open: false },
     tState: { ccy: "all", kind: "all" },
@@ -18053,6 +18148,7 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     updateFavCount();
     if (opts.weather) { S.layers.weather = true; toggleWeather(true); }
     syncChips();
+    renderPoiBar();
     render();
     if (S.layers.weather) ensureWeather();
     if (opts.place) { goPlace(opts.place); return; }
@@ -18292,6 +18388,26 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
       out.push('<g data-v15layer-svg="gateway">' + gh.join("") + "</g>");
     }
 
+    /* 🏪 주변 상권·브랜드 (OSM Overpass · 사용자 탭 시에만 조회) */
+    if (S.layers.poi) {
+      var plist = poiFiltered(), ph = [], plblCnt = 0;
+      for (var pii = 0; pii < plist.length; pii++) {
+        var po = plist[pii];
+        var pxy = P(po.lat, po.lng); if (!inView(pxy[0], pxy[1], 26)) continue;
+        var psel = S.selected && S.selected.id === po.id;
+        var pcol = poiColor(po.cat, th);
+        var pshow = psel || (po.brandTagged && z >= 15 && plblCnt < 24);
+        var pbadge = po.brand || po.name;
+        ph.push('<g class="v15-mark v32-poi' + (psel ? " sel" : "") + '" data-v15pid="' + esc(po.id) + '" data-poi-cat="' + esc(po.cat) + '">' +
+          '<circle class="v15-hit" cx="' + pxy[0].toFixed(1) + '" cy="' + pxy[1].toFixed(1) + '" r="11"/>' +
+          '<circle cx="' + pxy[0].toFixed(1) + '" cy="' + pxy[1].toFixed(1) + '" r="' + (psel ? 7.2 : 4.8) + '" fill="' + pcol + '" stroke="' + ring + '" stroke-width="1.3"/>' +
+          (pshow ? '<text class="v15-lbl v32-poi-lbl" x="' + (pxy[0] + 8).toFixed(1) + '" y="' + (pxy[1] + 3.6).toFixed(1) + '" font-size="10">' + esc(pbadge) + '</text>' : "") +
+          "</g>");
+        if (pshow) plblCnt++;
+      }
+      out.push('<g data-v15layer-svg="poi">' + ph.join("") + "</g>");
+    }
+
     /* 선택된 장소 강조 링 */
     if (S.selected && S.selected.ll) {
       var sp = P(S.selected.ll[0], S.selected.ll[1]);
@@ -18323,6 +18439,11 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
       if (rd && rd.ways) counts.push("🛣 " + rd.ways.length + "구간(OSM)");
       else if (S.roads.loading) counts.push("🛣 불러오는 중…");
       else if (S.roads.err[city]) counts.push("🛣 미연결");
+    }
+    if (S.layers.poi) {
+      if (S.pois.status === "loading") counts.push("🏪 불러오는 중…");
+      else if (S.pois.status === "error") counts.push("🏪 미연결");
+      else counts.push("🏪 " + poiFiltered().length + "곳(OSM)");
     }
     if (S.layers.weather) counts.push(S.weather.status === "ok" ? "🌧️ 기상 ON" : (S.weather.status === "loading" ? "🌧️ 불러오는 중…" : (S.weather.status === "error" ? "🌧️ 미연결" : "🌧️ 기상")));
     var head = flagOf(S.viewCcy) + " " + esc(S.viewCity ? cityName(S.viewCity) : (CCY[S.viewCcy] ? CCY[S.viewCcy].label : "")) + " · ×" + S.map.z;
@@ -18357,6 +18478,11 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     syncChips();
     if (k === "weather") { if (on) toggleWeather(true); else hideWeatherBar(); }
     if (k === "road" && on) ensureRoads(S.viewCity);
+    if (k === "poi") {
+      renderPoiBar();
+      if (on) ensurePois(false);
+      else if (S.selected && S.selected.kind === "poi") { S.selected = null; hideCard(); }
+    }
     render();
   }
   function updateChipState() { syncChips(); }
@@ -18579,8 +18705,143 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     });
   }
 
+  /* ── 🏪 주변 상권·브랜드 (OpenStreetMap Overpass · 사용자 탭 시에만 조회) ── */
+  function poiCatInfo(k) { for (var i = 0; i < POI_CATS.length; i++) if (POI_CATS[i].k === k) return POI_CATS[i]; return null; }
+  function poiCatLabel(k) { var c = poiCatInfo(k); return c ? c.label : "매장"; }
+  function poiColor(k, th) { var c = poiCatInfo(k); if (!c) return th === "light" ? "#64748b" : "#94a3b8"; return th === "light" ? c.light : c.dark; }
+  function poiCatOf(t) {
+    t = t || {};
+    var a = t.amenity || "", sh = t.shop || "", to = t.tourism || "";
+    if (a === "cafe") return "cafe";
+    if (a === "restaurant" || a === "fast_food") return "restaurant";
+    if (a === "pharmacy") return "pharmacy";
+    if (a === "hospital" || a === "clinic" || a === "doctors") return "medical";
+    if (a === "bank" || a === "atm") return "bank";
+    if (sh === "convenience") return "convenience";
+    if (/^(department_store|mall|shopping_centre|clothes|cosmetics|fashion|bag|shoes)$/.test(sh)) return "shopping";
+    if (/^(hotel|hostel|guest_house)$/.test(to)) return "hotel";
+    if (t.building && (t.name || t["name:ko"] || t.brand || t["brand:ko"])) return "building";
+    return "";
+  }
+  function poiDistM(lat, lng, clat, clng) {
+    var dLat = (lat - clat) * Math.PI / 180, dLng = (lng - clng) * Math.PI / 180;
+    var x = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(clat * Math.PI / 180) * Math.cos(lat * Math.PI / 180) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * 6371000 * Math.asin(Math.min(1, Math.sqrt(x)));
+  }
+  function poiQuery(lat, lng) {
+    var r = POI_RADIUS_M, a = "(around:" + r + "," + lat.toFixed(4) + "," + lng.toFixed(4) + ")";
+    return "[out:json][timeout:12];" +
+      'nwr["amenity"~"^(restaurant|fast_food)$"]' + a + ";out center 30;" +
+      'nwr["amenity"="cafe"]' + a + ";out center 16;" +
+      'nwr["shop"~"^(department_store|mall|shopping_centre|clothes|cosmetics|fashion|bag|shoes)$"]' + a + ";out center 14;" +
+      'nwr["shop"="convenience"]' + a + ";out center 10;" +
+      'nwr["amenity"="pharmacy"]' + a + ";out center 8;" +
+      'nwr["amenity"~"^(hospital|clinic|doctors)$"]' + a + ";out center 12;" +
+      'nwr["amenity"~"^(bank|atm)$"]' + a + ";out center 12;" +
+      'nwr["tourism"~"^(hotel|hostel|guest_house)$"]' + a + ";out center 10;" +
+      'nwr["building"]["name"]' + a + ";out center 18;";
+  }
+  function poiParse(js, clat, clng) {
+    var els = (js && js.elements) || [], out = [], seen = {}, perCat = {};
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], t = el.tags || {};
+      var cat = poiCatOf(t); if (!cat) continue;
+      var lat = el.lat != null ? el.lat : (el.center && el.center.lat), lng = el.lon != null ? el.lon : (el.center && el.center.lon);
+      if (lat == null || lng == null || !isFinite(lat) || !isFinite(lng)) continue;
+      var brand = t["brand:ko"] || t.brand || "";
+      var name = t.name || t["name:ko"] || brand || "";
+      if (!name && cat === "building") continue;
+      if (!name) name = poiCatLabel(cat);
+      var dk = cat + "|" + name + "|" + lat.toFixed(4) + "|" + lng.toFixed(4);
+      if (seen[dk]) continue; seen[dk] = 1;
+      perCat[cat] = (perCat[cat] || 0) + 1; if (perCat[cat] > 24) continue;
+      var addr = [t["addr:province"], t["addr:city"], t["addr:district"], t["addr:street"], t["addr:housenumber"]].filter(Boolean).join(" ").trim();
+      if (!addr && t["addr:full"]) addr = t["addr:full"];
+      out.push({
+        id: "poi|" + (el.type || "node") + "/" + el.id, osmType: el.type || "node", osmId: el.id, kind: "poi", cat: cat,
+        name: name, brand: brand, brandTagged: !!(t.brand || t["brand:ko"]), lat: +lat, lng: +lng,
+        distM: poiDistM(+lat, +lng, clat, clng),
+        tags: { openingHours: t.opening_hours || "", addr: addr, phone: t.phone || t["contact:phone"] || "", website: t.website || t["contact:website"] || "", level: t.level || "", operator: t.operator || "" }
+      });
+    }
+    out.sort(function (a, b) { return a.distM - b.distM; });
+    return out.slice(0, POI_CAP);
+  }
+  function poiFiltered() {
+    var it = S.pois.items || [], cat = S.pois.cat;
+    if (!cat || cat === "all") return it;
+    return it.filter(function (x) { return x.cat === cat; });
+  }
+  function findPoi(id) { var it = S.pois.items || []; for (var i = 0; i < it.length; i++) if (it[i].id === id) return it[i]; return null; }
+  function ensurePois(force) {
+    if (!S.layers.poi) return Promise.resolve(false);
+    var lat = Math.round(S.map.lat * 1000) / 1000, lng = Math.round(S.map.lng * 1000) / 1000;
+    var key = lat.toFixed(3) + "," + lng.toFixed(3), cached = POI_CACHE[key];
+    if (!force && cached && cached.items && (Date.now() - cached.ts) < POI_TTL) {
+      S.pois.items = cached.items; S.pois.status = "ok"; S.pois.err = ""; S.pois.at = cached.ts; S.pois.key = key;
+      renderPoiBar(); if (S.open) render(); return Promise.resolve(true);
+    }
+    if (S.pois.loading && S.pois.promise) return S.pois.promise;
+    S.pois.loading = true; S.pois.status = "loading"; S.pois.err = ""; S.pois.key = key;
+    renderStatus(); renderPoiBar();
+    var q = poiQuery(lat, lng);
+    var eps = ["https://overpass.openstreetmap.fr/api/interpreter", "https://overpass-api.de/api/interpreter"];
+    S.pois.promise = new Promise(function (resolve) {
+      var attempt = function (i) {
+        if (i >= eps.length) {
+          S.pois.loading = false; S.pois.promise = null; S.pois.status = "error"; S.pois.err = "Overpass 응답 없음/차단";
+          renderStatus(); renderPoiBar(); if (S.open) render(); resolve(false); return;
+        }
+        fetchJson(eps[i], 12000, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" }, body: "data=" + encodeURIComponent(q) })
+          .then(function (js) {
+            var items = poiParse(js, lat, lng);
+            POI_CACHE[key] = { ts: Date.now(), items: items };
+            S.pois.items = items; S.pois.at = Date.now(); S.pois.loading = false; S.pois.promise = null;
+            S.pois.status = items.length ? "ok" : "empty"; S.pois.err = "";
+            renderStatus(); renderPoiBar(); if (S.open) render(); resolve(true);
+          }).catch(function () { attempt(i + 1); });
+      };
+      attempt(0);
+    });
+    return S.pois.promise;
+  }
+  function renderPoiBar() {
+    var bar = $("v15PoiBar"); if (!bar) return;
+    bar.hidden = !S.layers.poi;
+    document.querySelectorAll("#v15PoiCats [data-v15poicat]").forEach(function (b) {
+      var on = b.getAttribute("data-v15poicat") === S.pois.cat;
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var cnt = $("v15PoiCount"), rl = $("v15PoiReload"), note = $("v15PoiNote");
+    if (cnt) {
+      if (S.pois.status === "loading") cnt.textContent = "불러오는 중…";
+      else if (S.pois.status === "error") cnt.textContent = "불러오기 실패";
+      else if (S.pois.status === "ok" || S.pois.status === "empty") { var all = S.pois.items.length, f = poiFiltered().length; cnt.textContent = "반경 " + POI_RADIUS_M + "m · " + (S.pois.cat === "all" ? all : f + "/" + all) + "곳 (OSM)"; }
+      else cnt.textContent = "반경 " + POI_RADIUS_M + "m · 탭하면 조회";
+    }
+    if (rl) { rl.disabled = !!S.pois.loading; rl.textContent = S.pois.loading ? "불러오는 중…" : "↻ 이 지역 상권 불러오기"; }
+    if (note) {
+      if (S.pois.status === "error") note.textContent = "⚠ " + (S.pois.err || "OSM 응답 없음/차단") + " — 잠시 후 ↻ 다시 시도하거나 구글맵에서 확인하세요.";
+      else if (S.pois.status === "empty") note.textContent = "반경 " + POI_RADIUS_M + "m에 OSM 등록 매장·건물이 없습니다 · 누락 매장·리뷰는 구글/카카오/네이버 원탭 연동";
+      else note.textContent = "주요 건물·상권(OSM) · 누락 매장·리뷰는 구글/카카오/네이버 원탭 연동";
+    }
+  }
+  function poiToPlace(o) { return { id: o.id, kind: "poi", ko: o.name, nat: "", city: S.viewCity, ccy: S.viewCcy, ll: [o.lat, o.lng], poi: o }; }
+
   /* ── 장소 카드 ────────────────────────────────────────── */
   function hideCard() { var c = $("v15Card"); if (c) { c.hidden = true; c.innerHTML = ""; } }
+  function v15GmapLinks(p) {
+    var gm = window.__crGmaps; if (!gm || !p.ll) return "";
+    var ll = p.ll, name = p.ko || "";
+    var gHref = gm.googlePlace ? gm.googlePlace(name, ll) : ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(name + " " + Number(ll[0]).toFixed(6) + "," + Number(ll[1]).toFixed(6)));
+    var h = '<a class="v15-c-btn primary v15-poi-gmaps" data-gmaps="place" href="' + esc(gHref) + '" target="_blank" rel="noopener noreferrer">' + (p.kind === "poi" ? "구글맵에서 리뷰·사진·영업시간 보기 ↗" : "구글맵에서 보기 ↗") + "</a>";
+    if (gm.isKr && gm.isKr(ll, p.ccy || S.viewCcy)) {
+      var q = p.kind === "poi" ? name : (name + (p.city ? " " + cityName(p.city) : ""));
+      h += '<a class="v15-c-btn v15-poi-kakao" data-gmaps="kakao" href="' + esc(gm.kakao(q)) + '" target="_blank" rel="noopener noreferrer">카카오맵에서 보기 ↗</a>';
+      h += '<a class="v15-c-btn v15-poi-naver" data-gmaps="naver" href="' + esc(gm.naver(q)) + '" target="_blank" rel="noopener noreferrer">네이버지도에서 보기 ↗</a>';
+    }
+    return h;
+  }
   function renderCard() {
     var card = $("v15Card"); if (!card) return;
     var p = S.selected;
@@ -18589,12 +18850,31 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     var kindCls = p.kind === "airport" ? "" : ("k-" + (p.kind === "subway" || p.kind === "bus" ? "st" : p.kind));
     var _tiCard = "";
     if (p.kind === "subway" && p.city) { var _rawSt = String(p.id || "").split("|").slice(2).join("|"); _tiCard = tiSubHTML(p.city, _rawSt); }
+    else if (p.kind === "poi") _tiCard = "";
     else if (p.nat) _tiCard = tiPlHTML(p.nat);
     var h = '<div class="v15-c-head"><div class="v15-c-name">' + km.ico + " " + esc(p.ko) + (p.nat ? '<span class="nat">' + esc(p.nat) + "</span>" : "") + _tiCard + '</div><button type="button" class="v15-c-x" data-v15cardclose aria-label="장소 카드 닫기">✕</button></div>';
     h += '<div class="v15-c-meta"><span class="v15-kind ' + kindCls + '">' + km.ico + " " + esc(km.label) + (p.code ? " · " + esc(p.code) : "") + "</span>";
-    if (p.city) h += '<span class="v15-kind">' + flagOf(p.ccy) + " " + esc(cityName(p.city)) + "</span>";
+    if (p.kind === "poi" && p.poi) {
+      h += '<span class="v15-kind">' + flagOf(p.ccy) + " " + esc(p.city ? cityName(p.city) : "") + "</span>";
+    } else if (p.city) h += '<span class="v15-kind">' + flagOf(p.ccy) + " " + esc(cityName(p.city)) + "</span>";
     else if (p.ccy) h += '<span class="v15-kind">' + flagOf(p.ccy) + " " + esc(CCY[p.ccy] ? CCY[p.ccy].label : "") + "</span>";
     h += "</div>";
+    /* 🏪 주변 상권·브랜드 팝업 상세 (OSM 태그가 있을 때만 표시) */
+    if (p.kind === "poi" && p.poi) {
+      var o = p.poi;
+      h += '<div class="v15-poi-card">';
+      h += '<div class="v15-poi-tags"><span class="v15-poi-cat"><i class="v15-pdot" data-cat="' + esc(o.cat) + '" aria-hidden="true"></i>' + esc(poiCatLabel(o.cat)) + "</span>";
+      if (p.poi.brandTagged && p.poi.brand) h += '<span class="v15-poi-badge">브랜드 ' + esc(p.poi.brand) + "</span>";
+      if (o.distM != null) h += '<span class="v15-poi-dist">약 ' + (o.distM < 1000 ? Math.round(o.distM) + "m" : (o.distM / 1000).toFixed(1) + "km") + "</span>";
+      h += "</div>";
+      if (o.tags && o.tags.openingHours) h += '<div class="v15-poi-kv"><b>영업시간</b><span>' + esc(o.tags.openingHours) + "</span></div>";
+      if (o.tags && o.tags.addr) h += '<div class="v15-poi-kv"><b>주소</b><span>' + esc(o.tags.addr) + "</span></div>";
+      if (o.tags && o.tags.phone) h += '<div class="v15-poi-kv"><b>전화</b><span>' + esc(o.tags.phone) + "</span></div>";
+      if (o.tags && o.tags.level) h += '<div class="v15-poi-kv"><b>층</b><span>' + esc(o.tags.level) + "</span></div>";
+      if (o.tags && o.tags.website) h += '<div class="v15-poi-kv"><b>홈페이지</b><a href="' + esc(o.tags.website) + '" target="_blank" rel="noopener noreferrer">공식 사이트 ↗</a></div>';
+      if (!o.tags || !o.tags.openingHours) h += '<div class="v15-poi-hint">영업시간은 OSM에 미등록 — 구글맵에서 실시간 확인</div>';
+      h += "</div>";
+    }
     var sub = [];
     if (p.kind === "subway" && p.lines && p.lines.length) {
       try { sub.push(p.lines.map(function (lk) { var m = R.lineMeta(p.city, lk); return m.text || m.name || lk; }).join(" · ")); } catch (_) {}
@@ -18602,10 +18882,10 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     if (p.kind === "rail" && p.lines && p.lines.length) sub.push(p.lines.join(" · "));
     if (p.sub && p.kind === "bus") sub.push(p.sub);
     if (p.note) sub.push(p.note);
-    if (p.ll) sub.push("위치 " + p.ll[0].toFixed(4) + ", " + p.ll[1].toFixed(4));
+    if (p.ll && p.kind !== "poi") sub.push("위치 " + p.ll[0].toFixed(4) + ", " + p.ll[1].toFixed(4));
     if (sub.length) h += '<div class="v15-c-sub">' + esc(sub.join(" · ")) + "</div>";
     h += '<div class="v15-c-acts">';
-    h += '<button type="button" class="v15-c-btn fav' + (isFav(p.id) ? " on" : "") + '" data-v15favtoggle="' + esc(p.id) + '" aria-pressed="' + (isFav(p.id) ? "true" : "false") + '" aria-label="즐겨찾기 핀 켜기/끄기">' + (isFav(p.id) ? "★ 즐겨찾기됨" : "☆ 즐겨찾기") + "</button>";
+    if (p.kind !== "poi") h += '<button type="button" class="v15-c-btn fav' + (isFav(p.id) ? " on" : "") + '" data-v15favtoggle="' + esc(p.id) + '" aria-pressed="' + (isFav(p.id) ? "true" : "false") + '" aria-label="즐겨찾기 핀 켜기/끄기">' + (isFav(p.id) ? "★ 즐겨찾기됨" : "☆ 즐겨찾기") + "</button>";
     if (p.kind === "subway" || p.kind === "bus") {
       h += '<button type="button" class="v15-c-btn from" data-v15set="from">🟢 출발지로</button><button type="button" class="v15-c-btn to" data-v15set="to">🔴 도착지로</button>';
     }
@@ -18615,6 +18895,7 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     if (p.gatewayId) h += '<button type="button" class="v15-c-btn primary" data-v15gwopen="' + esc(p.gatewayId) + '">✈️⚓ 환승 정보</button>';
     var gw = p.gatewayId ? gatewayById(p.gatewayId) : null;
     if (gw && gw.official) h += '<a class="v15-c-btn" href="' + esc(gw.official) + '" target="_blank" rel="noopener noreferrer">공식 홈페이지 ↗</a>';
+    if (p.ll) h += v15GmapLinks(p);
     h += "</div>";
     card.innerHTML = h; card.hidden = false;
   }
@@ -19056,6 +19337,9 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
       if (t.closest("[data-v15cardclose]")) { e.preventDefault(); S.selected = null; hideCard(); render(); return; }
       var lb = t.closest("#v15LayerChips [data-v15layer]");
       if (lb) { e.preventDefault(); var k = lb.getAttribute("data-v15layer"); setLayer(k, !S.layers[k]); return; }
+      var pcat = t.closest("#v15PoiCats [data-v15poicat]");
+      if (pcat) { e.preventDefault(); S.pois.cat = pcat.getAttribute("data-v15poicat"); renderPoiBar(); render(); return; }
+      if (t.closest("#v15PoiReload")) { e.preventDefault(); ensurePois(true); return; }
       if (t.closest("[data-v15wclose]")) { e.preventDefault(); setLayer("weather", false); hideWeatherBar(); return; }
       var ab = t.closest("[data-v15aci]");
       if (ab) { e.preventDefault(); var it = S.ac.items[parseInt(ab.getAttribute("data-v15aci"), 10)]; if (it) acPick(it); return; }
@@ -19066,7 +19350,13 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
       var pid = t.closest ? t.closest("[data-v15pid]") : null;
       if (pid) {
         if (Date.now() < (S.suppressClickUntil || 0)) return;
-        var p2 = resolvePlace(pid.getAttribute("data-v15pid"));
+        var pidv = pid.getAttribute("data-v15pid");
+        if (pidv.indexOf("poi|") === 0) {
+          var po = findPoi(pidv);
+          if (po) { hideCard(); showCard(poiToPlace(po)); render(); }
+          return;
+        }
+        var p2 = resolvePlace(pidv);
         if (p2) { hideCard(); showCard(p2); render(); }
         return;
       }
@@ -19255,7 +19545,9 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     resolvePlace: resolvePlace, searchPlaces: searchPlaces, acSearch: acSearch, quickMatch: quickMatch, setLayer: setLayer, zoomBy: zoomBy, fitView: fitView,
     toggleFav: toggleFav, isFav: isFav, geoBtnClick: geoBtnClick, jumpToRoute: jumpToRoute,
     boards: boardsList, gateways: gateways, gatewayById: gatewayById, weather: function () { return S.weather; },
-    ensureWeather: ensureWeather, ensureRoads: ensureRoads, render: render
+    ensureWeather: ensureWeather, ensureRoads: ensureRoads, render: render,
+    ensurePois: ensurePois,
+    pois: function () { return { status: S.pois.status, cat: S.pois.cat, count: S.pois.items.length, filtered: poiFiltered().length, err: S.pois.err, key: S.pois.key, loading: !!S.pois.loading, items: S.pois.items.map(function (x) { return { id: x.id, cat: x.cat, name: x.name, brand: x.brand, brandTagged: x.brandTagged, lat: x.lat, lng: x.lng, openingHours: x.tags && x.tags.openingHours, addr: x.tags && x.tags.addr }; }) }; }
   };
 })();
 
@@ -25489,6 +25781,9 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     var h = '<section class="v23-links" aria-label="실시간 도착 · 지도 검색 링크">';
     h += '<a class="v23-btn v23-btn-live" href="' + esc(L.url) + '" target="_blank" rel="noopener noreferrer"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-external"/></svg>' + esc(L.name) + " — 실시간 도착 (공식 사이트)</a>";
     var enc = encodeURIComponent(q);
+    var gmHref = "";
+    try { gmHref = (window.__crGmaps && window.__crGmaps.text) ? window.__crGmaps.text(q, ck) : ("https://www.google.com/maps/search/?api=1&query=" + enc); } catch (_) { gmHref = "https://www.google.com/maps/search/?api=1&query=" + enc; }
+    h += '<a class="v23-btn v23-btn-gm" data-gmaps="place" href="' + esc(gmHref) + '" target="_blank" rel="noopener noreferrer"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-pin"/></svg>구글맵으로 길안내 · \'' + esc(q) + "'</a>";
     h += '<div class="v23-linkgrid">'
       + '<a class="v23-btn" href="https://map.naver.com/p/search/' + enc + '" target="_blank" rel="noopener noreferrer">네이버지도 \'' + esc(q) + "' 검색</a>"
       + '<a class="v23-btn" href="https://map.kakao.com/?q=' + enc + '" target="_blank" rel="noopener noreferrer">카카오맵 \'' + esc(q) + "' 검색</a>"
@@ -26208,6 +26503,9 @@ window.V15_DATA = {"cityLL":{"seoul":{"ll":[37.5228,127.0021],"z":9},"busan":{"l
     // live links
     var c = sCity();
     h += '<div class="v23-sec"><div class="v23-sec-h"><span class="v23-sec-t">공식 시간표·실시간 링크</span><span class="v23-sec-s">새 창 열림</span></div><div class="v24-extgrid">';
+    var gmLnk = '';
+    try { gmLnk = (W.__crGmaps && W.__crGmaps.place) ? W.__crGmaps.place(SUB.city, nm) : ('https://www.google.com/maps/search/?api=1&query=' + enc(nm)); } catch (_) { gmLnk = 'https://www.google.com/maps/search/?api=1&query=' + enc(nm); }
+    h += '<a class="v24-extbtn gm" data-gmaps="place" href="' + esc(gmLnk) + '" target="_blank" rel="noopener noreferrer"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-pin"/></svg><span>구글맵으로 길안내 · ‘' + esc(nm) + '’</span></a>';
     var seen = {};
     (c.liveLinks || []).forEach(function (lk) { if (seen[lk.url]) return; seen[lk.url] = 1; h += '<a class="v24-extbtn live" href="' + esc(lk.url) + '" target="_blank" rel="noopener noreferrer"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-external"/></svg><span>' + esc(lk.name) + '</span></a>'; });
     if (line.liveUrl && !seen[line.liveUrl]) { h += '<a class="v24-extbtn live" href="' + esc(line.liveUrl) + '" target="_blank" rel="noopener noreferrer"><svg class="v22-ico" aria-hidden="true"><use href="#v22i-external"/></svg><span>' + esc(line.name) + ' 공식</span></a>'; }
@@ -27041,6 +27339,7 @@ html[data-theme] .ex-live-link { color: #04170d !important; }
     var o = aLL ? llStr(aLL) : (aName || ""), d = bLL ? llStr(bLL) : (bName || "");
     return "https://www.google.com/maps/dir/?api=1&origin=" + enc(o) + "&destination=" + enc(d) + "&travelmode=" + (mode || "walking");
   }
+  function gmapSearchUrl(q) { return "https://www.google.com/maps/search/?api=1&query=" + enc(String(q || "")); }
   function naverDirUrl(aLL, bLL, aName, bName, mode) {
     function pt(ll, nm) { return (ll ? (ll[1] + "," + ll[0]) : "") + "," + enc(nm || "") + ",,"; }
     if (aLL && bLL) return "https://map.naver.com/p/directions/" + pt(aLL, aName) + "/" + pt(bLL, bName) + "/-/" + (mode || "walk");
@@ -27171,6 +27470,8 @@ html[data-theme] .ex-live-link { color: #04170d !important; }
           '<div class="v25-p">🚶 ' + esc(platText) + '</div><div class="v25-p v25-mut">환승 도보 + 대기 약 ' + (lg.minutes || 0) + "분</div></div>" +
         '<div class="v25-sec"><div class="v25-h">🚪 빠른 환승 · 승차 칸-문 <span class="v25-tag">' + esc(lineMeta(city, lg.toLine).text) + " 승강장</span></div>" + fxHTML + "</div>" +
         '<div class="v25-sec"><div class="v25-h">🔗 공식 안내</div><div class="v25-links">' +
+          ((W.__crGmaps && W.__crGmaps.place) ? linkBtn("gm", W.__crGmaps.place(city, lg.station), "📍 구글맵에서 " + esc(stName(city, lg.station)) + "역 보기 ↗") : "") +
+          ((W.__crGmaps && isKrCity(city)) ? linkBtn("kr", W.__crGmaps.naver(stName(city, lg.station) + "역"), "🧭 네이버지도 ↗") + linkBtn("", W.__crGmaps.kakao(stName(city, lg.station) + "역"), "🗺️ 카카오맵 ↗") : "") +
           (nextSub && ttLineFor(city, lg.toLine) ? '<button type="button" class="v25-btn" data-v25sub="' + esc(city + "|" + ttLineFor(city, lg.toLine).id + "|" + lg.station) + '">⏱ ' + esc(lineMeta(city, lg.toLine).text) + " 시간표·정차표 보기 ↗</button>" : "") +
         "</div></div>";
       return info;
@@ -27237,7 +27538,9 @@ html[data-theme] .ex-live-link { color: #04170d !important; }
         var photo = rt.photo ? '<figure class="v25-photo"><img src="' + esc(rt.photo) + '" alt="' + esc(rt.type + " 버스 대표 차량 실사 사진") + '" loading="lazy" decoding="async"><figcaption>같은 유형 대표 차량 실사 사진 · Wikimedia Commons — 실제 이 노선 투입 차량과 다를 수 있습니다.</figcaption></figure>' : '<div class="v25-photo-none">📷 실사 사진 미확인 — 공개 라이선스에서 이 노선·유형 사진을 확인하지 못해 넣지 않았습니다(가짜 이미지 없음).</div>';
         var links3 = "";
         links3 += '<button type="button" class="v25-btn" data-v25bus="' + esc(city + "|" + ri) + '">🚌 이 노선 전체 노선표 보기 ↗</button>';
+        links3 += linkBtn("gm", gmapUrl(a2 && b2 ? a2 : null, a2 && b2 ? b2 : null, fromN, toN, "transit"), "🧭 구글맵으로 길안내 ↗");
         if (live) links3 += linkBtn("gm", live.url, "📡 " + esc(live.name) + " 실시간 ↗");
+        links3 += linkBtn("gm", gmapSearchUrl(fromN + (isKrCity(city) ? "" : " " + cityLabel(city))), "📍 구글맵에서 승차 정류장 보기 ↗");
         links3 += linkBtn("kr", naverSearchUrl(fromN + " " + rt.number), "🧭 네이버지도 정류장 ↗");
         links3 += linkBtn("", kakaoSearchUrl(fromN + " " + rt.number), "🗺️ 카카오맵 정류장 ↗");
         var routeBi = busBiRoute(city, rt.number);
@@ -27274,6 +27577,8 @@ html[data-theme] .ex-live-link { color: #04170d !important; }
       /* 매칭 실패 / 후보만 */
       var candList = (m && m.candidates) || [];
       var links4 = "";
+      links4 += linkBtn("gm", gmapUrl(a2 && b2 ? a2 : null, a2 && b2 ? b2 : null, fromN, toN, "transit"), "🧭 구글맵으로 길안내 ↗");
+      links4 += linkBtn("gm", gmapSearchUrl(fromN + (isKrCity(city) ? "" : " " + cityLabel(city))), "📍 구글맵에서 승차 정류장 보기 ↗");
       if (live) links4 += linkBtn("gm", live.url, "📡 " + esc(live.name) + " 실시간 ↗");
       if (busCityData(city)) links4 += '<button type="button" class="v25-btn" data-v25bus="' + esc(city + "|") + '">🚌 ' + esc(cityLabel(city)) + " 버스 노선표 보기 ↗</button>";
       links4 += linkBtn("kr", naverSearchUrl(fromN), "🧭 네이버지도 정류장 ↗");
@@ -27595,7 +27900,8 @@ html[data-theme] .ex-live-link { color: #04170d !important; }
     var sq = stationQuery(s.name, c.mode), fq = stationQuery(first.name, c.mode);
     var clean = function (x) { return String(x || "").replace(/\s*\(.*?\)\s*/g, " ").trim(); };
     var linksHTML =
-      linkBtn("gm", gmapUrl(null, null, clean(fq), clean(sq), "transit"), "🚉 구글맵 대중교통 길찾기 ↗") +
+      linkBtn("gm", gmapUrl(null, null, clean(fq), clean(sq), "transit"), "🧭 구글맵으로 길안내 ↗") +
+      linkBtn("gm", gmapSearchUrl(clean(sq) + (c.country === "kr" && !/역$/.test(clean(sq)) ? "역" : "")), "📍 구글맵에서 이 역 보기 ↗") +
       linkBtn("kr", naverSearchUrl(clean(sq) + " " + (c.lineName || "")), "🧭 네이버지도에서 보기 ↗") +
       linkBtn("", kakaoSearchUrl(clean(sq) + " " + (c.lineName || "")), "🗺️ 카카오맵에서 보기 ↗");
     return '<div class="v25-p"><b>' + esc(s.name) + "</b>" + (s.opt ? ' <span class="v25-chip warn">일부 열차만 정차' + (s.note ? " (" + esc(s.note) + ")" : "") + "</span>" : "") + ' <span class="v25-chip">' + esc(pos) + "</span>" + expBiHTML(s.name) + "</div>" +
@@ -27654,7 +27960,8 @@ html[data-theme] .ex-live-link { color: #04170d !important; }
     var ll = g.ll || null;
     var toQ = String(t.to || "");
     var links = "";
-    links += linkBtn("gm", gmapUrl(ll, null, (g.ko + " " + (g.nat || "")).trim(), toQ, "transit"), "🚉 구글맵 대중교통 길찾기 ↗");
+    links += linkBtn("gm", gmapUrl(ll, null, (g.ko + " " + (g.nat || "")).trim(), toQ, "transit"), "🧭 구글맵으로 길안내 ↗");
+    links += linkBtn("gm", gmapSearchUrl(ll ? llStr(ll) : ((g.nat || g.ko) + " " + (g.city || ""))), "📍 구글맵에서 " + esc(g.ko) + " 보기 ↗");
     links += linkBtn("kr", naverSearchUrl(g.ko + " " + t.mode), "🧭 네이버지도 " + esc(g.ko) + " ↗");
     links += linkBtn("", kakaoSearchUrl(g.ko + " " + t.mode), "🗺️ 카카오맵 " + esc(g.ko) + " ↗");
     var srcLink = t.src ? '<a class="v25-link" href="' + esc(t.src) + '" target="_blank" rel="noopener noreferrer">🔗 구간 공식 안내 ↗</a>' : "";
@@ -27715,6 +28022,10 @@ html[data-theme] .ex-live-link { color: #04170d !important; }
     var city = st.city || (R().state && R().state.city) || "seoul";
     var box = document.createElement("div"); box.className = "v25-fm-links";
     var h = "";
+    try {
+      var gmApi = W.__crGmaps, gmHref = gmApi ? (isBus ? gmApi.text(st.popKey, city) : gmApi.place(city, st.popKey)) : "";
+      if (gmHref) h += '<a class="v25-link gm" href="' + esc(gmHref) + '" target="_blank" rel="noopener noreferrer">🧭 구글맵으로 길안내 ↗</a>';
+    } catch (_) {}
     if (!isBus) {
       var sc = subCity(city);
       var ttst = sc && sc.stations && sc.stations[st.popKey];
@@ -28961,5 +29272,163 @@ html[data-theme] #v31Modal .v6-modal-x .v22-ico { width: 16px; height: 16px; }
   setInterval(updateBadge, 60000);
 })();
 </script>
+<style id="v32-polish">
+/* ══════════════════════════════════════════════════════════════════════
+   v32 — 🧭 구글맵 원탭 연동 + UI 깔끔화 (라이트·다크·네온 공통)
+   · 경로 카드 액션: 1줄차 구글맵 길안내(주) + 지도로 보기(보조) / 2줄차 보여주기·저장·GO 가이드
+   · 역·정류장·공항·항구 상세: 구글맵 길안내 1줄 버튼
+   · 1px 헤어라인 · 여백 정돈 · 가로 넘침 0
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* 1) 경로 카드 액션 그리드 */
+html[data-theme] .route-card .rc-actions {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  margin-top: 9px !important;
+  align-items: stretch;
+}
+html[data-theme] .route-card .rc-actions > * {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  gap: 4px; min-width: 0; min-height: 42px; padding: 7px 5px !important;
+  border-radius: 12px !important; font-family: inherit; font-size: 11.5px !important; font-weight: 800 !important;
+  letter-spacing: -.02em; line-height: 1.25; text-align: center; text-decoration: none; word-break: keep-all;
+  white-space: nowrap; cursor: pointer; touch-action: manipulation; box-sizing: border-box;
+  transition: background .14s ease, border-color .14s ease, filter .14s ease, transform .1s ease;
+}
+html[data-theme] .route-card .rc-actions > *:active { transform: translateY(1px) scale(.99); }
+html[data-theme] .route-card .rc-actions > *:focus-visible { outline: 2px solid var(--v11-accent-bd); outline-offset: 2px; }
+html[data-theme] .route-card .rc-actions .gmaps-btn,
+html[data-theme] .route-card .rc-actions .map-btn { grid-column: span 3; }
+html[data-theme] .route-card .rc-actions .v6-btn { grid-column: span 2; }
+html[data-theme] .route-card .rc-actions .gmaps-btn {
+  background: var(--v11-btn-bg) !important; border: 1px solid var(--v11-btn-bg) !important; color: var(--v11-btn-tx) !important;
+  font-size: 12.5px !important; font-weight: 900 !important; box-shadow: var(--v22-cta-shadow);
+}
+html[data-theme] .route-card .rc-actions .gmaps-btn:hover { filter: brightness(1.06); }
+html[data-theme] .route-card .rc-actions .gmaps-btn .v22-ico { width: 14px; height: 14px; flex: 0 0 auto; }
+html[data-theme] .route-card .rc-actions .gmaps-btn .gmaps-out { font-size: 10px; opacity: .85; }
+html[data-theme] .route-card .rc-actions .map-btn,
+html[data-theme] .route-card.rank-1 .rc-actions .map-btn,
+html[data-theme] .route-card.rank-3 .rc-actions .map-btn {
+  background: var(--v10-s1) !important; background-image: none !important;
+  border: 1px solid var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important;
+  font-size: 12px !important; font-weight: 800 !important; box-shadow: none !important; text-shadow: none !important;
+}
+html[data-theme] .route-card .rc-actions .map-btn:hover { background: var(--v11-accent-soft) !important; }
+html[data-theme] .route-card .rc-actions .map-btn.fm-hl { border-color: var(--v11-accent-bd) !important; box-shadow: 0 0 0 2px var(--v11-accent-soft) !important; }
+html[data-theme] .route-card .rc-actions .v6-btn,
+html[data-theme] .route-card .rc-actions .v6-btn.gold {
+  background: var(--v10-s1) !important; background-image: none !important;
+  border: 1px solid var(--v10-bd2) !important; color: var(--v10-tx2) !important;
+  font-size: 11px !important; font-weight: 800 !important; box-shadow: none !important;
+}
+html[data-theme] .route-card .rc-actions .v6-btn.gold { border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; }
+html[data-theme] .route-card .rc-actions .v6-btn:hover { border-color: var(--v11-accent-bd) !important; color: var(--v11-accent-text) !important; }
+
+/* 2) 경로 카드 내부 여백·테두리 정돈 (기능·데이터 그대로) */
+html[data-theme] .route-card { padding: 12px 11px 11px !important; }
+html[data-theme] .route-card .v6-route-extra { gap: 6px !important; margin-top: 8px !important; }
+html[data-theme] .route-card .v6-route-extra .v6-badge.v6-last-badge { width: 100%; border-radius: 11px; padding: 7px 9px; font-size: 10px; line-height: 1.45; }
+html[data-theme] .route-card .v6-express-box { padding: 7px 9px; gap: 3px; }
+html[data-theme] .route-card .v6-express-note { font-size: 9.5px; line-height: 1.5; }
+html[data-theme] .route-card .v6-underground-wrap { gap: 4px; }
+html[data-theme] .route-card .v6-underground-box { padding: 6px 8px; gap: 2px; }
+html[data-theme] .route-card .v6-underground-head { font-size: 10.5px; }
+html[data-theme] .route-card .v6-underground-text { font-size: 9.5px; line-height: 1.48; }
+html[data-theme] .route-card .v6-card-links .v6-btn { min-height: 34px; padding: 6px 9px; font-size: 10.5px; }
+html[data-theme] .route-card .rc-stats { gap: 3px 8px; padding: 6px 8px; }
+html[data-theme] .route-card .rc-timeline { margin-top: 8px; }
+
+/* 3) 역 상세(v24) 구글맵 1줄 버튼 */
+html[data-theme] .v24-extgrid .v24-extbtn.gm {
+  grid-column: 1 / -1; border-color: var(--v22-accent-bd) !important;
+  background: var(--v22-accent-soft) !important; color: var(--v22-accent-ink) !important;
+  font-size: 12px; font-weight: 800;
+}
+html[data-theme] .v24-extgrid .v24-extbtn.gm .v22-ico { color: var(--v22-accent); width: 15px; height: 15px; }
+html[data-theme] .v24-extgrid .v24-extbtn.gm:hover { border-color: var(--v22-accent) !important; }
+
+/* 4) 버스 정류장·노선 상세(v23) 구글맵 1줄 버튼 */
+html[data-theme] .v23-btn.v23-btn-gm {
+  border-color: var(--v22-accent-bd) !important; background: var(--v22-accent-soft) !important; color: var(--v22-accent-ink) !important;
+  font-weight: 800;
+}
+html[data-theme] .v23-btn.v23-btn-gm .v22-ico { color: var(--v22-accent); }
+html[data-theme] .v23-btn.v23-btn-gm:hover { border-color: var(--v22-accent) !important; }
+
+/* 5) 떠 있는 SOS 버튼을 컴팩트하게 — 카드 버튼 가림 최소화 */
+html[data-theme] .v8-sos-fab { padding: 8px 11px !important; gap: 4px !important; border-radius: 999px !important; font-size: 11px !important; }
+html[data-theme] .v8-sos-fab .v22-ico { width: 14px; height: 14px; }
+
+/* 6) 360px 헤더 부제목 말줄임 방지 */
+@media (max-width: 374px) {
+  html[data-theme] .v10-brand-sub { font-size: 8.8px !important; letter-spacing: -.015em; }
+}
+
+/* 7) 경로 카드 — 한국 지도 앱 보조 1줄 (카카오맵·네이버지도) */
+html[data-theme] .route-card .rc-krmaps { display: flex; gap: 6px; margin-top: 6px; }
+html[data-theme] .route-card .rc-krmaps .rc-krmap {
+  flex: 1 1 0; min-width: 0; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 32px; padding: 5px 8px; border-radius: 10px; border: 1px solid var(--v10-bd2);
+  background: transparent; color: var(--v10-tx2); font-size: 10.5px; font-weight: 800; letter-spacing: -.01em;
+  text-decoration: none; white-space: nowrap; word-break: keep-all;
+}
+html[data-theme] .route-card .rc-krmaps .rc-krmap:hover { border-color: var(--v11-accent-bd); color: var(--v11-accent-text); }
+html[data-theme] .route-card .rc-krmaps .rc-krmap:focus-visible { outline: 2px solid var(--v11-accent-bd); outline-offset: 2px; }
+
+/* 8) 🏪 주변 상권·브랜드 (v15 통합 지도 POI 레이어) */
+html[data-theme] .v15-chip.poi.on { border-color: #0f766e; background: #0f766e; color: #fff; }
+html[data-theme="dark"] .v15-chip.poi.on, html[data-theme="neon"] .v15-chip.poi.on { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); }
+html[data-theme] .v15-poibar { display: flex; flex-direction: column; gap: 5px; margin-top: 0; padding-top: 6px; border-top: 1px solid var(--v10-bd); }
+html[data-theme] .v15-poibar[hidden] { display: none !important; }
+html[data-theme] .v15-poichips { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+html[data-theme] .v15-poichips::-webkit-scrollbar { display: none; }
+html[data-theme] .v15-poichip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; min-height: 30px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--v10-bd2); background: var(--v10-s1); color: var(--v10-tx2); font-family: inherit; font-size: 10.5px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+html[data-theme] .v15-poichip.on { border-color: var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); font-weight: 800; }
+html[data-theme] .v15-pdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--v10-mu); flex: 0 0 auto; }
+html[data-theme] .v15-pdot[data-cat="restaurant"] { background: #ea580c; }
+html[data-theme] .v15-pdot[data-cat="cafe"] { background: #b45309; }
+html[data-theme] .v15-pdot[data-cat="shopping"] { background: #db2777; }
+html[data-theme] .v15-pdot[data-cat="convenience"] { background: #059669; }
+html[data-theme] .v15-pdot[data-cat="pharmacy"] { background: #0284c7; }
+html[data-theme] .v15-pdot[data-cat="medical"] { background: #dc2626; }
+html[data-theme] .v15-pdot[data-cat="bank"] { background: #4f46e5; }
+html[data-theme] .v15-pdot[data-cat="hotel"] { background: #7c3aed; }
+html[data-theme] .v15-pdot[data-cat="building"] { background: #64748b; }
+html[data-theme="dark"] .v15-pdot[data-cat="restaurant"], html[data-theme="neon"] .v15-pdot[data-cat="restaurant"] { background: #fb923c; }
+html[data-theme="dark"] .v15-pdot[data-cat="cafe"], html[data-theme="neon"] .v15-pdot[data-cat="cafe"] { background: #fbbf24; }
+html[data-theme="dark"] .v15-pdot[data-cat="shopping"], html[data-theme="neon"] .v15-pdot[data-cat="shopping"] { background: #f472b6; }
+html[data-theme="dark"] .v15-pdot[data-cat="convenience"], html[data-theme="neon"] .v15-pdot[data-cat="convenience"] { background: #34d399; }
+html[data-theme="dark"] .v15-pdot[data-cat="pharmacy"], html[data-theme="neon"] .v15-pdot[data-cat="pharmacy"] { background: #38bdf8; }
+html[data-theme="dark"] .v15-pdot[data-cat="medical"], html[data-theme="neon"] .v15-pdot[data-cat="medical"] { background: #f87171; }
+html[data-theme="dark"] .v15-pdot[data-cat="bank"], html[data-theme="neon"] .v15-pdot[data-cat="bank"] { background: #a5b4fc; }
+html[data-theme="dark"] .v15-pdot[data-cat="hotel"], html[data-theme="neon"] .v15-pdot[data-cat="hotel"] { background: #c4b5fd; }
+html[data-theme="dark"] .v15-pdot[data-cat="building"], html[data-theme="neon"] .v15-pdot[data-cat="building"] { background: #94a3b8; }
+html[data-theme] .v15-poibar-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+html[data-theme] .v15-poi-reload { flex: 0 0 auto; min-height: 30px; padding: 4px 10px; border-radius: 9px; border: 1px solid var(--v11-accent-bd); background: var(--v11-accent-soft); color: var(--v11-accent-text); font-family: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+html[data-theme] .v15-poi-reload[disabled] { opacity: .6; cursor: wait; }
+html[data-theme] .v15-poi-count { flex: 1 1 auto; min-width: 0; font-size: 10px; font-weight: 700; color: var(--v10-mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-theme] .v15-poi-note { font-size: 9.5px; font-weight: 600; color: var(--v10-mu); line-height: 1.45; word-break: keep-all; }
+html[data-theme] .v15-svg .v32-poi { cursor: pointer; }
+html[data-theme] .v15-poi-card { display: flex; flex-direction: column; gap: 4px; padding: 8px 9px; border-radius: 12px; border: 1px solid var(--v10-bd); background: var(--v10-bg2); margin: 2px 0 6px; }
+html[data-theme] .v15-poi-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+html[data-theme] .v15-poi-cat { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; color: var(--v10-tx2); }
+html[data-theme] .v15-poi-badge, html[data-theme] .v15-poi-brand { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--v22-on-bd, var(--v11-accent-bd)); background: var(--v22-on-bg, var(--v11-accent-soft)); color: var(--v22-on-ink, var(--v11-accent-text)); font-size: 9.5px; font-weight: 800; white-space: nowrap; }
+html[data-theme] .v15-poi-dist { margin-left: auto; font-size: 9.5px; font-weight: 700; color: var(--v10-mu); }
+html[data-theme] .v15-poi-kv { display: flex; gap: 6px; font-size: 10.5px; line-height: 1.45; }
+html[data-theme] .v15-poi-kv b { flex: 0 0 auto; min-width: 46px; color: var(--v10-mu); font-weight: 700; }
+html[data-theme] .v15-poi-kv span, html[data-theme] .v15-poi-kv a { flex: 1 1 auto; min-width: 0; color: var(--v10-tx); font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+html[data-theme] .v15-poi-kv a { color: var(--v11-accent-text); text-decoration: underline; }
+html[data-theme] .v15-poi-hint { font-size: 9.5px; color: var(--v10-mu); line-height: 1.4; }
+html[data-theme] .v15-c-btn.v15-poi-gmaps { flex: 1 1 100%; justify-content: center; border-color: var(--v11-btn-bg); background: var(--v11-btn-bg); color: var(--v11-btn-tx); font-weight: 800; }
+html[data-theme] .v15-c-btn.v15-poi-gmaps:hover { filter: brightness(1.06); }
+html[data-theme] .v15-c-btn.v15-poi-kakao, html[data-theme] .v15-c-btn.v15-poi-naver { flex: 1 1 0; justify-content: center; }
+html[data-theme] .v15-svg .v32-poi circle:nth-of-type(2) { stroke-width: 1.2; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme] .route-card .rc-actions > * { transition: none !important; }
+}
+</style>
 </body>
 </html>
