@@ -12288,9 +12288,9 @@ html[data-theme] #v24Modal .v23-src { display: flex; align-items: center; min-he
       rows.push(v6Row("BVG 단일 요금 (AB)", "€4.00 × " + total + "회 (120분 편도 · 2026.1.1 BVG 요금)", base, base, sym, dec, {}, true));
       rows.push(v6Row("BVG 24시간권 (AB)", "€11.20 × " + days + "일 (성인 1명 + 어린이 최대 3명) — 하루 단일요금과 낮은 쪽 적용", dayT, base, sym, dec, { breakEven: "하루 3회(€12)부터 24시간권이 유리" }));
       if (wc != null) rows.push(v6Row("Berlin WelcomeCard (베를린 웰컴카드) " + days + "일 (AB)", "€" + wc.toFixed(2) + " · 170+ 관광지 할인 포함 · 교통만 비교하면 24시간권보다 비쌀 수 있음", wc, base, sym, dec, { breakEven: "교통 본전: 단일 " + Math.ceil(wc / rate) + "회" }));
-      rows.push(v6Row("Deutschlandticket (독일 전국 정기권 · Deutschland-Ticket) 월 구독", "€63.00 / 월 (2026) · 2027.1.1부터 €66.80 · 전국 U/S-Bahn·버스·RE·RB (ICE/IC/EC 제외)", 63.00, base, sym, dec, { breakEven: "단일 16회(€64) 또는 24시간권 6일(€67.20)부터 본전" }));
+      rows.push(v6Row("Deutschlandticket (독일 전국 정기권 · Deutschland-Ticket) 월 구독", "€66.80 / 월 (2027.1.1 시행 · 2026년 €63.00) · 전국 U/S-Bahn·버스·RE·RB (ICE/IC/EC 제외)", 66.80, base, sym, dec, { breakEven: "단일 17회(€68) 또는 24시간권 6일(€69 · 2027년 €11.50 기준)부터 본전" }));
       return { sym: sym, dec: dec, base: base, rows: rows,
-        notes: ["Deutschlandticket은 2026년 €63/월이며 2027.1.1부터 €66.80으로 인상됩니다. 월 구독만 가능하고 매월 10일까지 해지해야 다음 달에 끝납니다.","Berlin WelcomeCard(AB): 48시간 €28.50 · 72시간 €39.50 · 4일 €49.50 · 5일 €53.50 · 6일 €58.50 (2026 확인)."],
+        notes: ["Deutschlandticket은 2027.1.1부터 €66.80/월로 인상되어 시행 중입니다(2026년 €63/월). 월 구독만 가능하고 매월 10일까지 해지해야 다음 달에 끝납니다.","Berlin WelcomeCard(AB): 48시간 €28.50 · 72시간 €39.50 · 4일 €49.50 · 5일 €53.50 · 6일 €58.50 (2026 확인)."],
         links: [["Berlin WelcomeCard 공식", "https://www.berlin-welcomecard.de/en/berlin-welcomecard-visitberlin"], ["BVG Tickets 공식", "https://www.bvg.de/de/tickets"], ["Deutschlandticket 공식 안내", "https://www.deutschlandticket.de/"]] };
     }
     function v6FareCountryData(cc) {
