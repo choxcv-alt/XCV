@@ -139,7 +139,9 @@
       justify-content: flex-end;
       flex-wrap: wrap;
       gap: 6px;
-      flex-shrink: 0;
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 100%;
     }
 
     @media (max-width: 420px) {
@@ -2369,6 +2371,55 @@
     .sch-view-btn.hidden { display: none; }
     body.sch-open { overflow: hidden; }
 
+    /* ═══════════ 📝 오답 노트 · 📅 오늘의 챌린지 · 토스트 (17일차) ═══════════ */
+    .wb-overlay { position: fixed; inset: 0; z-index: 13000; display: flex; align-items: flex-end; justify-content: center; background: rgba(4, 12, 24, 0.62); padding: 0; }
+    .wb-overlay[hidden] { display: none; }
+    @media (min-width: 760px) { .wb-overlay { align-items: center; } }
+    .wb-sheet { width: 100%; max-width: 520px; max-height: min(86vh, 720px); display: flex; flex-direction: column; gap: 10px;
+      background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 20px 20px 0 0;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); box-shadow: var(--shadow); animation: wbUp 0.22s ease-out; }
+    @media (min-width: 760px) { .wb-sheet { border-radius: 22px; padding-bottom: 16px; } }
+    @keyframes wbUp { from { transform: translateY(18px); opacity: 0.4; } to { transform: translateY(0); opacity: 1; } }
+    .wb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .wb-head strong { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .wb-close { min-width: 44px; min-height: 44px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-muted); color: var(--text); font-size: 16px; font-weight: 800; cursor: pointer; }
+    .wb-sub { font-size: 12.5px; color: var(--text-sub); line-height: 1.45; }
+    .wb-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .wb-stat { background: var(--surface-muted); border-radius: 12px; padding: 10px 6px; text-align: center; }
+    .wb-stat b { display: block; font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 800; }
+    .wb-stat span { font-size: 11px; color: var(--text-sub); }
+    .wb-list { flex: 1 1 auto; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; min-height: 60px; }
+    .wb-empty { padding: 22px 10px; text-align: center; color: var(--text-sub); font-size: 13px; line-height: 1.5; }
+    .wb-item { background: var(--surface-muted); border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .wb-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .wb-st { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; min-width: 0; word-break: keep-all; }
+    .wb-st small { font-weight: 600; color: var(--text-sub); font-size: 11.5px; margin-left: 4px; }
+    .wb-miss { flex: 0 0 auto; font-size: 11px; font-weight: 800; color: #b3261e; background: var(--bad-bg); border-radius: 999px; padding: 3px 8px; }
+    .wb-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .wb-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; color: #fff; padding: 3px 8px; border-radius: 999px; text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+    .wb-chip i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.92); display: inline-block; }
+    .wb-actions { display: flex; gap: 8px; }
+    .wb-actions button { flex: 1 1 0; min-height: 46px; min-width: 0; }
+    .wb-actions .btn-primary, .wb-actions .btn-secondary { font-size: 13px; padding: 10px 8px; white-space: nowrap; }
+    .wb-actions button[disabled] { opacity: 0.45; }
+    /* 빠른 버튼 4개(패스포트·돌발 미션·오답 노트·오늘의 챌린지): 좁은 화면에서는 2×2 배치 */
+    #quickRow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    #quickRow .xcv-quick-btn { min-width: 0; white-space: nowrap; padding: 9px 8px; }
+    @media (min-width: 600px) { #quickRow { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .wb-history { font-size: 12px; color: var(--text-sub); line-height: 1.5; background: var(--surface-muted); border-radius: 12px; padding: 9px 12px; }
+    .result-extra { font-size: 12.5px; font-weight: 700; color: var(--text-sub); background: var(--surface-muted); border-radius: 12px; padding: 9px 12px; line-height: 1.45; }
+    .result-extra.hidden { display: none; }
+    #sqToast { position: fixed; left: 50%; top: calc(44px + env(safe-area-inset-top)); transform: translateX(-50%) translateY(-14px); z-index: 14000;
+      max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 999px; background: rgba(10, 22, 36, 0.94); color: #eaf6ff;
+      font-size: 13px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    #sqToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .fever-burst { display: none !important; }
+      .wb-sheet { animation: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -2376,7 +2427,7 @@
     <a class="hub" href="https://choxcv-alt.github.io/XCV/" aria-label="허브로 돌아가기">⇄ 허브</a>
     <a class="sub active" href="https://choxcv-alt.github.io/XCV/subway-quiz/?v=26" aria-label="지하철 노선 맞추기로 전환" aria-current="page">🚇 지하철</a>
     <a class="bus" href="https://choxcv-alt.github.io/XCV/bus-quiz/?v=26" aria-label="버스정류장 맞추기로 전환">🚌 버스</a>
-    <a class="route" href="https://choxcv-alt.github.io/XCV/collab-router/?v=9" aria-label="통합 콜라보 길찾기로 전환">🧭 통합길찾기</a>
+    <a class="route" href="https://choxcv-alt.github.io/XCV/collab-router/?v=3" aria-label="통합 콜라보 길찾기로 전환">🧭 통합길찾기</a>
     <span class="xcv-nav-spacer"></span>
     <span class="xcv-nav-title">SUBWAY · LINE QUIZ</span>
   </nav>
@@ -2394,7 +2445,7 @@
         if (a[0]) a[0].setAttribute("href", "../");
         if (a[1]) a[1].setAttribute("href", "../subway-quiz/?v=26");
         if (a[2]) a[2].setAttribute("href", "../bus-quiz/?v=26");
-        if (a[3]) a[3].setAttribute("href", "../collab-router/?v=9");
+        if (a[3]) a[3].setAttribute("href", "../collab-router/?v=3");
       } else if (/\/(subway|bus|router)(\/|$)/.test(p)) {
         /* 통합 앱 번들(www/subway/index.html, www/bus/index.html, www/router/index.html) */
         if (a[0]) a[0].setAttribute("href", "../index.html");
@@ -2470,6 +2521,8 @@
     <div class="xcv-quick-row" id="quickRow">
       <button class="xcv-quick-btn" id="passportBtn" type="button">🎫 패스포트 <span class="q-pct" id="passportPct">0%</span></button>
       <button class="xcv-quick-btn danger" id="missionBtn" type="button">🚨 돌발 미션</button>
+      <button class="xcv-quick-btn" id="wrongBtn" type="button">📝 오답 노트 <span class="q-pct" id="wrongCount">0</span></button>
+      <button class="xcv-quick-btn" id="dailyBtn" type="button">📅 오늘의 챌린지 <span class="q-pct" id="dailyBadge">🔥0일</span></button>
     </div>
 
     <div class="hud">
@@ -2593,6 +2646,7 @@
       <div class="result-emoji" id="resultEmoji">🚇</div>
       <h2 class="result-title" id="resultTitle">운행 종료!</h2>
       <div class="new-record hidden" id="newRecordBadge">🏆 최고 기록 경신!</div>
+      <div class="result-extra hidden" id="resultExtra"></div>
       <div class="result-stats">
         <div class="stat-cell">
           <div class="stat-num" id="finalScore">0</div>
@@ -2618,6 +2672,32 @@
       <button class="btn-primary" id="restartBtn">다시 도전하기</button>
     </section>
   </div>
+
+  <div class="wb-overlay" id="wbOverlay" hidden>
+    <div class="wb-sheet" role="dialog" aria-modal="true" aria-labelledby="wbTitle">
+      <div class="wb-head"><strong id="wbTitle">📝 오답 노트</strong><button class="wb-close" id="wbClose" type="button" aria-label="닫기">✕</button></div>
+      <div class="wb-sub" id="wbSub"></div>
+      <div class="wb-list" id="wbList"></div>
+      <div class="wb-actions">
+        <button class="btn-primary" id="wbReviewBtn" type="button">🚀 오답 복습 시작</button>
+        <button class="btn-secondary" id="wbClearBtn" type="button">🗑 이 팩 비우기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wb-overlay" id="dcOverlay" hidden>
+    <div class="wb-sheet" role="dialog" aria-modal="true" aria-labelledby="dcTitle">
+      <div class="wb-head"><strong id="dcTitle">📅 오늘의 챌린지</strong><button class="wb-close" id="dcClose" type="button" aria-label="닫기">✕</button></div>
+      <div class="wb-sub" id="dcSub"></div>
+      <div class="wb-stats" id="dcStats"></div>
+      <div class="wb-history" id="dcHistory"></div>
+      <div class="wb-actions">
+        <button class="btn-primary" id="dcStartBtn" type="button">🚀 오늘의 챌린지 시작</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="sqToast" role="status" aria-live="polite"></div>
 
   <script src="sch-data.js?v=26"></script>
   <script src="transit-modes.js?v=26"></script>
@@ -5332,7 +5412,10 @@
 
     function renderGrid() {
       const pack = getPack();
-      const pool = getPool();
+      let pool = getPool();
+      if (reviewActive && current && Array.isArray(current.lines)) {
+        current.lines.forEach((id) => { if (!pool.includes(id)) pool = pool.concat([id]); });
+      }
       const grid = document.getElementById("lineGrid");
       grid.className = pool.length > 9 ? "line-grid wide-pool" : "line-grid";
       grid.innerHTML = "";
@@ -5501,6 +5584,8 @@
     }
 
     function nextQuestion() {
+      if (dailyActive && qNumber >= DAILY_COUNT) { showGameOver(); return; }
+      if (reviewActive && deck.length === 0) { showGameOver(); return; }
       qStartMs = Date.now();
       doubleActive = false;
       const bd = document.getElementById("doubleBtn");
@@ -5535,7 +5620,7 @@
         ? `🌍 전세계 · ${cityBilingual(actKey)}`
         : `${regionN.flag} ${cityBilingual(actKey)}`;
       document.getElementById("qMeta").textContent =
-        `${qNumber}번째 ${isRoute ? "경로" : "역"} · ${regionTag}${mode === "time" ? " · ⏱️ 타임어택" : isRoute ? " · 🧭 최소 환승" : ""}`;
+        `${qNumber}번째 ${isRoute ? "경로" : "역"} · ${regionTag}${mode === "time" ? " · ⏱️ 타임어택" : isRoute ? " · 🧭 최소 환승" : ""}${dailyActive ? ` · 📅 오늘의 챌린지 ${qNumber}/${DAILY_COUNT}` : reviewActive ? " · 📝 오답 복습" : ""}`;
       if (isRoute) {
         renderRouteQuestion();
       } else {
@@ -5651,6 +5736,7 @@
         fbHead.textContent = `정답! +${gained}점${feverMult > 1 ? ` 🔥×${feverMult}피버` : ""}${doubleActive ? " (×2배팅)" : ""}${mMult ? ` 🚨×${mMult}돌발` : ""}${speedBonus ? ` ⚡스피드+${speedBonus}` : ""}${combo >= 2 ? ` (${combo}콤보)` : ""}`;
         playTone(true);
         recordSubwayPassport(current._city || getActiveCity(), [current.name]);
+        wrongBookOnCorrect(current);
         const ph = ttsPhrase();
         const isDouble = doubleActive;
         const hotCombo = combo >= 3;
@@ -5676,6 +5762,7 @@
           fb.className = "feedback show bad";
           fbHead.textContent = "아쉬워요! 실제 노선은 다음과 같아요";
         }
+        wrongBookOnWrong(current);
         playTone(false);
         speak(ttsPhrase().wrong, "sad");
       }
@@ -5706,10 +5793,18 @@
       const card = document.getElementById("resultCard");
       card.classList.add("show");
 
-      const prev = getBest();
-      const isNew = score > prev;
+      const prev = (reviewActive || dailyActive) ? 0 : getBest();
+      const isNew = !reviewActive && !dailyActive && score > prev;
       if (isNew) setBest(score);
       updateHud();
+      const extraEl = document.getElementById("resultExtra");
+      if (dailyActive) {
+        recordDailyResult();
+        const recNow = dailyRecordFor(todayStr());
+        if (extraEl) { extraEl.classList.remove("hidden"); extraEl.textContent = `📅 오늘의 챌린지 — 오늘 최고 ${recNow ? recNow.score : score}점 · 🔥 연속 ${currentStreak()}일 (최고 ${dailyState.bestStreak || 0}일)`; }
+      } else if (reviewActive) {
+        if (extraEl) { extraEl.classList.remove("hidden"); extraEl.textContent = `📝 오답 복습 — ${reviewMastered}개 졸업 · 남은 오답 ${wrongEntriesForCurrent().length}개`; }
+      } else if (extraEl) { extraEl.classList.add("hidden"); }
 
       document.getElementById("finalScore").textContent = score;
       document.getElementById("finalCorrect").textContent = `${correctCount}개`;
@@ -5722,6 +5817,8 @@
       document.getElementById("resultEmoji").textContent = score >= 1000 ? "🏆" : score >= 500 ? "🚆" : "🚇";
       document.getElementById("resultTitle").textContent =
         score >= 1000 ? `${cityBilingual(city)} 지하철 마스터!` : score >= 500 ? "꽤 잘 아시는데요?" : "운행 종료!";
+      if (reviewActive) document.getElementById("resultTitle").textContent = `📝 오답 복습 완료 — ${reviewMastered}개 졸업!`;
+      else if (dailyActive) document.getElementById("resultTitle").textContent = `📅 오늘의 챌린지 · ${cityBilingual(city)} ${score}점`;
       const nickInput = document.getElementById("nickInput");
       if (nickInput && !nickInput.value) {
         nickInput.value = localStorage.getItem("player_nick") || "";
@@ -5751,6 +5848,11 @@
     async function loadLeaderboard(targetId, targetCity) {
       const box = document.getElementById(targetId);
       if (!box) return;
+      /* 정적 웹(GitHub Pages)에는 api 백엔드가 없어 fetch 404가 콘솔에 찍히므로, 백엔드 데이터(window.initialData)가 있을 때만 호출한다 */
+      if (!window.initialData) {
+        box.innerHTML = '<div style="color:var(--text-sub); padding:6px 0;">실시간 온라인 랭킹은 피클 미니앱에서 친구 초대 시 함께 공유돼요!</div>';
+        return;
+      }
       try {
         const res = await fetch(`api/leaderboard?city=${encodeURIComponent(targetCity || "all")}`);
         if (!res.ok) throw new Error("no_api");
@@ -5773,6 +5875,7 @@
       const status = document.getElementById("rankSubmitStatus");
       const name = (document.getElementById("nickInput").value || "플레이어").trim();
       localStorage.setItem("player_nick", name);
+      if (!window.initialData) { status.textContent = "온라인 랭킹 등록은 피클 미니앱에서 지원돼요!"; return; }
       btn.disabled = true;
       status.textContent = "랭킹에 올리는 중...";
       try {
@@ -5791,9 +5894,12 @@
       }
     }
 
-    function startGame(newMode) {
+    function startGame(newMode, opts) {
       stopTimer();
       if (newMode) mode = newMode;
+      reviewActive = !!(opts && opts.review);
+      dailyActive = !!(opts && opts.daily);
+      reviewMastered = 0;
       if (subwayMission) subwayMission.cancel();
       usedDouble = false; doubleActive = false;
       const bd = document.getElementById("doubleBtn");
@@ -5805,7 +5911,10 @@
       hearts = 3;
       timeLeft = 60;
       qNumber = 0;
-      deck = mode === "route" ? [] : shuffle(getStations());
+      if (mode === "route" && !reviewActive && !dailyActive) deck = [];
+      else if (reviewActive) deck = buildReviewDeck();
+      else if (dailyActive) deck = buildDailyDeck();
+      else deck = shuffle(getStations());
 
       const masterBtn = document.getElementById("modeMaster");
       const hasMaster = META_CITIES.includes(city) || Boolean(getPack().masterStations);
@@ -7321,6 +7430,282 @@
     const tglTxt = document.getElementById("mapToggleTxt");
     if (tglTxt) tglTxt.textContent = mapCollapsed ? "펼치기" : "접기";
     applyPackTheme();
+
+    /* ════════════════════════════════════════════════════════════════
+       📝 오답 노트 · 📅 오늘의 챌린지 · 토스트 (17일차 추가)
+       ════════════════════════════════════════════════════════════════ */
+    const WB_KEY = "subway_wrongbook_v1";
+    const DAILY_KEY = "subway_daily_v1";
+    const DAILY_COUNT = 10;
+    const DAILY_CITIES = ["seoul", "tokyo", "nyc", "london", "berlin", "busan", "osaka", "chicago", "manchester", "frankfurt", "daejeon", "sapporo", "boston", "glasgow", "cologne", "daegu", "yokohama", "philadelphia", "stuttgart", "edinburgh"];
+    let reviewActive = false;
+    let dailyActive = false;
+    let reviewMastered = 0;
+    let toastTimer = null;
+    let wrongBook = (function () { try { const a = JSON.parse(localStorage.getItem(WB_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch (_) { return []; } })();
+    let dailyState = (function () { try { const o = JSON.parse(localStorage.getItem(DAILY_KEY) || "{}") || {}; return { lastDate: o.lastDate || "", streak: Number(o.streak) || 0, bestStreak: Number(o.bestStreak) || 0, history: Array.isArray(o.history) ? o.history : [] }; } catch (_) { return { lastDate: "", streak: 0, bestStreak: 0, history: [] }; } })();
+
+    function pad2n(n) { return (n < 10 ? "0" : "") + n; }
+    function dateStr(d) { const x = d || new Date(); return x.getFullYear() + "-" + pad2n(x.getMonth() + 1) + "-" + pad2n(x.getDate()); }
+    function todayStr() { return dateStr(new Date()); }
+    function yesterdayStr() { const x = new Date(); x.setDate(x.getDate() - 1); return dateStr(x); }
+    function showToast(msg) {
+      const el = document.getElementById("sqToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+    function saveWrongBook() {
+      try { localStorage.setItem(WB_KEY, JSON.stringify(wrongBook)); } catch (_) {}
+      updateQuickBadges();
+    }
+    function wrongScopeCities() {
+      if (META_PACKS[city]) return META_PACKS[city].slice();
+      return [city];
+    }
+    function wrongEntriesForCurrent() {
+      const scope = wrongScopeCities();
+      return wrongBook.filter((e) => scope.includes(e.city)).sort((a, b) => (b.at || 0) - (a.at || 0));
+    }
+    function wrongBookOnWrong(st) {
+      if (!st || !st.name || !Array.isArray(st.lines) || !st.lines.length) return;
+      const ck = st._city || getActiveCity();
+      const i = wrongBook.findIndex((e) => e.city === ck && e.name === st.name);
+      if (i >= 0) {
+        wrongBook[i].miss = (wrongBook[i].miss || 1) + 1;
+        wrongBook[i].at = Date.now();
+        wrongBook[i].lines = st.lines.slice();
+        wrongBook[i].note = st.note || "";
+      } else {
+        wrongBook.push({ city: ck, name: st.name, lines: st.lines.slice(), note: st.note || "", miss: 1, at: Date.now() });
+      }
+      if (wrongBook.length > 120) {
+        wrongBook.sort((a, b) => (a.at || 0) - (b.at || 0));
+        wrongBook = wrongBook.slice(-120);
+      }
+      saveWrongBook();
+      showToast("📝 오답 노트에 저장 · " + st.name);
+    }
+    function wrongBookOnCorrect(st) {
+      if (!st || !st.name) return;
+      const ck = st._city || getActiveCity();
+      const i = wrongBook.findIndex((e) => e.city === ck && e.name === st.name);
+      if (i < 0) return;
+      wrongBook.splice(i, 1);
+      reviewMastered += 1;
+      saveWrongBook();
+      showToast("🎉 오답 노트 졸업! " + st.name);
+    }
+    function currentStreak() {
+      const t = todayStr(), y = yesterdayStr();
+      if (dailyState.lastDate && (dailyState.lastDate === t || dailyState.lastDate === y)) return dailyState.streak || 0;
+      return 0;
+    }
+    function updateQuickBadges() {
+      const wc = document.getElementById("wrongCount");
+      if (wc) wc.textContent = String(wrongBook.length);
+      const db = document.getElementById("dailyBadge");
+      if (db) db.textContent = "🔥" + currentStreak() + "일";
+    }
+    function wbChipHTML(cityKey, lineId) {
+      const pack = PACKS[cityKey];
+      const info = pack && pack.lines ? pack.lines[lineId] : null;
+      const col = (info && info.color) || "#5a7a96";
+      const nm = (info && info.name) || lineId;
+      return `<span class="wb-chip" style="background:${col}"><i></i>${escHTML(nm)}</span>`;
+    }
+    function renderWrongBookModal() {
+      const list = document.getElementById("wbList");
+      const sub = document.getElementById("wbSub");
+      const entries = wrongEntriesForCurrent();
+      const scopeName = META_PACKS[city] ? packLabelOf(city) : cityBilingual(city);
+      if (sub) sub.textContent = `${scopeName} 오답 ${entries.length}개 · 전체 오답 ${wrongBook.length}개 · 틀린 역은 여기에 모이고, 다시 맞히면 졸업!`;
+      if (list) {
+        if (!entries.length) list.innerHTML = `<div class="wb-empty">🎉 ${escHTML(scopeName)} 오답이 없어요!<br/>틀린 역은 여기에 모여 다시 복습할 수 있어요.</div>`;
+        else list.innerHTML = entries.slice(0, 60).map((e) => `
+          <div class="wb-item">
+            <div class="wb-item-top">
+              <span class="wb-st">${escHTML(e.name)}<small>${escHTML(cityBilingual(e.city))}</small></span>
+              <span class="wb-miss">${Number(e.miss) || 1}번 틀림</span>
+            </div>
+            <div class="wb-chips">${(e.lines || []).map((l) => wbChipHTML(e.city, l)).join("")}</div>
+          </div>`).join("");
+      }
+      const rb = document.getElementById("wbReviewBtn");
+      if (rb) { rb.disabled = entries.length === 0; rb.textContent = entries.length ? `🚀 복습 시작 (${entries.length}개)` : "🚀 오답 복습 시작"; }
+      const cb = document.getElementById("wbClearBtn");
+      if (cb) cb.disabled = entries.length === 0;
+    }
+    function openWrongBook() {
+      renderWrongBookModal();
+      const ov = document.getElementById("wbOverlay");
+      if (ov) { ov.hidden = false; document.body.classList.add("sch-open"); const c = document.getElementById("wbClose"); if (c) c.focus(); }
+    }
+    function closeWrongBook() {
+      const ov = document.getElementById("wbOverlay");
+      if (!ov) return;
+      ov.hidden = true;
+      const dc = document.getElementById("dcOverlay");
+      if (!dc || dc.hidden) document.body.classList.remove("sch-open");
+    }
+    function clearWrongBookScope() {
+      const scope = wrongScopeCities();
+      wrongBook = wrongBook.filter((e) => !scope.includes(e.city));
+      saveWrongBook();
+      renderWrongBookModal();
+      showToast("🗑 이 팩의 오답 노트를 비웠어요");
+    }
+    function buildReviewDeck() {
+      const entries = wrongEntriesForCurrent();
+      const seen = new Set();
+      const out = [];
+      entries.forEach((e) => {
+        const k = e.city + "|" + e.name;
+        if (seen.has(k)) return;
+        seen.add(k);
+        let note = e.note || "";
+        if (!note) {
+          const pk = PACKS[e.city];
+          if (pk) {
+            const found = (pk.coreStations || []).concat(pk.masterStations || []).find((s) => s.name === e.name);
+            if (found && found.note) note = found.note;
+          }
+        }
+        out.push({ name: e.name, lines: (e.lines || []).slice(), note: note, _city: e.city });
+      });
+      /* deck.pop()으로 꺼내므로 최근 오답이 먼저 나오도록 뒤집어 둔다 */
+      return out.slice(0, 24).reverse();
+    }
+    function highlightModeTab(m) {
+      document.querySelectorAll(".mode-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === m));
+    }
+    function startReview() {
+      if (!wrongEntriesForCurrent().length) { showToast("복습할 오답이 없어요"); return; }
+      closeWrongBook();
+      const m = (mode === "time" || mode === "route") ? "core" : mode;
+      if (m !== mode) mode = m;
+      highlightModeTab(m);
+      startGame(m, { review: true });
+      showToast("📝 오답 복습 시작 — 맞히면 노트에서 졸업!");
+    }
+    function dailyCityFor(ds) {
+      let h = 5381;
+      for (let i = 0; i < ds.length; i += 1) h = ((h * 33) ^ ds.charCodeAt(i)) >>> 0;
+      return DAILY_CITIES[h % DAILY_CITIES.length];
+    }
+    function seededRand(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function buildDailyDeck() {
+      const ds = todayStr();
+      const ck = dailyCityFor(ds);
+      const pack = PACKS[ck];
+      const src = (pack.coreStations || []).slice();
+      const rnd = seededRand(parseInt(ds.replace(/-/g, ""), 10) || 20270102);
+      for (let i = src.length - 1; i > 0; i -= 1) { const j = Math.floor(rnd() * (i + 1)); const t = src[i]; src[i] = src[j]; src[j] = t; }
+      return src.slice(0, Math.min(DAILY_COUNT, src.length)).map((st) => ({ ...st, _city: ck }));
+    }
+    function dailyRecordFor(ds) { return dailyState.history.find((h) => h.date === ds) || null; }
+    function recordDailyResult() {
+      const ds = todayStr();
+      const rec = dailyRecordFor(ds);
+      if (rec) {
+        if (score > rec.score) { rec.score = score; rec.correct = correctCount; rec.combo = maxCombo; }
+      } else {
+        const y = yesterdayStr();
+        dailyState.streak = dailyState.lastDate === y ? (dailyState.streak || 0) + 1 : 1;
+        dailyState.lastDate = ds;
+        dailyState.bestStreak = Math.max(dailyState.bestStreak || 0, dailyState.streak);
+        dailyState.history.push({ date: ds, city: city, score: score, correct: correctCount, combo: maxCombo });
+        if (dailyState.history.length > 60) dailyState.history = dailyState.history.slice(-60);
+      }
+      try { localStorage.setItem(DAILY_KEY, JSON.stringify(dailyState)); } catch (_) {}
+      updateQuickBadges();
+    }
+    function renderDailyModal() {
+      const ds = todayStr();
+      const ck = dailyCityFor(ds);
+      const rec = dailyRecordFor(ds);
+      const sub = document.getElementById("dcSub");
+      const stats = document.getElementById("dcStats");
+      const hist = document.getElementById("dcHistory");
+      if (sub) sub.innerHTML = `${escHTML(ds)} · 오늘의 도시 <strong>${escHTML(cityBilingual(ck))}</strong> · ${DAILY_COUNT}문항 · ❤️3 · 타이머 없음<br/>매일 0시에 새 도시로 바뀌고 하루 기록이 쌓여요. 시작하면 팩이 오늘의 도시로 바뀝니다.`;
+      if (stats) stats.innerHTML = `
+        <div class="wb-stat"><b>${rec ? rec.score + "점" : "—"}</b><span>오늘 기록</span></div>
+        <div class="wb-stat"><b>🔥${currentStreak()}일</b><span>연속 도전</span></div>
+        <div class="wb-stat"><b>${dailyState.bestStreak || 0}일</b><span>최고 연속</span></div>`;
+      if (hist) {
+        const rows = dailyState.history.slice(-7).reverse();
+        hist.innerHTML = rows.length ? ("최근 기록 · " + rows.map((h) => `${escHTML(h.date.slice(5))} <strong>${h.score}점</strong>`).join(" · ")) : "아직 도전 기록이 없어요. 오늘 첫 기록을 남겨 보세요!";
+      }
+      const sb = document.getElementById("dcStartBtn");
+      if (sb) sb.textContent = rec ? "🔁 다시 도전하기" : "🚀 오늘의 챌린지 시작";
+    }
+    function openDaily() {
+      renderDailyModal();
+      const ov = document.getElementById("dcOverlay");
+      if (ov) { ov.hidden = false; document.body.classList.add("sch-open"); const c = document.getElementById("dcClose"); if (c) c.focus(); }
+    }
+    function closeDaily() {
+      const ov = document.getElementById("dcOverlay");
+      if (!ov) return;
+      ov.hidden = true;
+      const wb = document.getElementById("wbOverlay");
+      if (!wb || wb.hidden) document.body.classList.remove("sch-open");
+    }
+    function startDaily() {
+      closeDaily();
+      const ck = dailyCityFor(todayStr());
+      city = ck;
+      try { localStorage.setItem("subway_pack", city); } catch (_) {}
+      nation = nationOfCity(city);
+      voiceLang = CITY_DEFAULT_LANG[city] || "ko-KR";
+      updateVoiceLangLabel();
+      renderNationRow();
+      renderMap();
+      applyPackTheme();
+      renderPackNote();
+      highlightModeTab("core");
+      startGame("core", { daily: true });
+      showToast("📅 오늘의 챌린지 · " + cityBilingual(ck));
+    }
+    function wireNewFeatures() {
+      const wb = document.getElementById("wrongBtn");
+      if (wb) wb.addEventListener("click", openWrongBook);
+      const wbc = document.getElementById("wbClose");
+      if (wbc) wbc.addEventListener("click", closeWrongBook);
+      const wbov = document.getElementById("wbOverlay");
+      if (wbov) wbov.addEventListener("click", (ev) => { if (ev.target === wbov) closeWrongBook(); });
+      const wbr = document.getElementById("wbReviewBtn");
+      if (wbr) wbr.addEventListener("click", startReview);
+      const wbcl = document.getElementById("wbClearBtn");
+      if (wbcl) wbcl.addEventListener("click", clearWrongBookScope);
+      const db = document.getElementById("dailyBtn");
+      if (db) db.addEventListener("click", openDaily);
+      const dcc = document.getElementById("dcClose");
+      if (dcc) dcc.addEventListener("click", closeDaily);
+      const dcov = document.getElementById("dcOverlay");
+      if (dcov) dcov.addEventListener("click", (ev) => { if (ev.target === dcov) closeDaily(); });
+      const dcs = document.getElementById("dcStartBtn");
+      if (dcs) dcs.addEventListener("click", startDaily);
+      document.addEventListener("keydown", (ev) => {
+        if (ev.key !== "Escape") return;
+        const wo = document.getElementById("wbOverlay");
+        if (wo && !wo.hidden) closeWrongBook();
+        const dop = document.getElementById("dcOverlay");
+        if (dop && !dop.hidden) closeDaily();
+      });
+      updateQuickBadges();
+    }
+    wireNewFeatures();
 
     initSubwayModes();
     startGame("core");
